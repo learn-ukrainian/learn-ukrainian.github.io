@@ -144,40 +144,961 @@
       "of": 1089,
       "text": "90c49798",
       "faults": []
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 138,
+      "of": 1092,
+      "text": "bb273668",
+      "ids": "fff9d5b8 bb0f5aa0 e698da78 26ddd8f6 df36c0f9 676efdeb e28c2d79 8209f227 f8ffc319 127eb4ab 55b24152 64463f79 b0a2951c 7c502e4a fd310223 3031db61 2b7796c2 02598d84 6ce5e95f 71b60aeb 016e042a a9e5a520 594f3523 5f750d8e b4a10fb5 7852efe3 27c56476 7ca0b92c 8af3d97b 7e824818 d2f64929 f9f07b30 ea48f73f acb4a413 5fc8df35 2ecd7c37 e965b481 d2e7e756 c9d90fe8 e3aef697 00c51ddc a1c05841 34945a1d 7674bc1f e5a89611 b1b51a8b d04d2048 8f16cc06 ec210991 24f8ae38 9e3cd0b6 6a4579d8 ecf65692 f6b8f57f 2b8c6d38 d02bfb57 3a998246 f65ef4ea a85e9c51 86ddf04a a15c0f8e cb6333ea a2bb8d37 b14c6b9a b765ad34 5c9e31d1 918c5c26 08573f6c 106d8d57 2505d3cc 7909d05f 323d83e6 4b9211cb 6843d1fe d2239a5a e1a70286 3de28695 98c40ec2 88cdb622 d32bf9ab 7f712883 5668ff7e 77e89987 4bdc2ac5 efb48997 a6a66f6c 969ee6bd 36541e16 eefa5be7 1a5a3d3f 2a0acf4e da804cd1 fd154afb dff64819 2b04ce4f b03ac079 e02c72ec a6a75e14 4f13b67e 9403cc2c 0e73e62f 21720460 c9dd5938 3e9fd221 cf4bb530 53bf174b a380677b 76350377 66a40142 0d997a59 b7412b22 58e5b6c5 545e1889 33d84f6b 78d65f2b 991341c8 c25f8f1a 08b40c5d a683a553 526c331c 0120bc30 ba31b4c1 3f1ac6da 3a51146f a0725644 cd437bd1 be6392b9 ae1a6b50 a99ef91b f779d6d2 5d1107f2 dba9f857 12e285ca 12847db0 4885bf43 5c7d1dae 67f00e67 f9d29a70",
+      "faults": [
+        {
+          "words": "996902e7",
+          "kind": "reference",
+          "said": "Грушевський ⟨http://litopys.org.ua/hrushrus/iur10804.htm⟩; Яковенко ⟨https://web.archive.org/web/20261010173246/https://resource.history.org.ua/cgi-bin/eiu/h…",
+          "why": "У посиланні на Яковенко вказано «с. 41», але це номер сторінки PDF (#page=41); друкована сторінка книги з цитованим уривком про портрет Святослава — с. 39 (на друкованій с. 41 / PDF с. 43 ідеться про двомовність і асиміляцію варягів).",
+          "settled": "corrected"
+        },
+        {
+          "words": "22d6af7d",
+          "kind": "uncheckable",
+          "said": "Історик Арістов гадає, що Лев, найімовірніше, помилився, а Филипчук сумнівається, що це та сама людина.",
+          "why": "Частина про Арістова підтверджується в ЕІУ «Свенельд» (https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN=&S21COLORTERMS=0&S21STR=Sveneld), але стаття Филипчука (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) у прикріпленому файлі є пошкодженим бінарним архівом .docx (понад 20 тис. символів заміни U+FFFD, не розпаковується), а пошук на сервері sources не дав тексту цієї статті.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f0b915a3",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=e…",
+          "why": "Стаття Арістова в ЕІУ доступна і містить цитовану думку, але файл статті Филипчука за адресою https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download у прикріпленому тексті пошкоджений (сирий бінарний .docx із символами заміни U+FFFD, помилка читання ZIP) і відсутній на сервері sources, тож відкрити його не вдалося.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d9529478",
+          "kind": "uncheckable",
+          "said": "Филипчук: «ідентифікація його саме як Свенельда не видається вже такою ж переконливою».",
+          "why": "Джерело (стаття Филипчука https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) у прикріпленому файлі є пошкодженим бінарним .docx-потоком із символами заміни U+FFFD, який неможливо розпакувати й прочитати, а пошук цієї цитати на сервері sources результатів не дав.",
+          "settled": "kept: Филипчук DOCX ¶42 «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»."
+        },
+        {
+          "words": "3683da95",
+          "kind": "uncheckable",
+          "said": "Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця» ⟨https://dspace.chnu.edu.ua/bitstreams/a27…",
+          "why": "Прикріплений файл за адресою https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download пошкоджений (бінарний .docx-архів із 20 992 символами заміни U+FFFD, не відкривається як ZIP), а на сервері sources цієї статті немає — перевірити автора й назву за самим джерелом неможливо.",
+          "settled": "corrected"
+        },
+        {
+          "words": "959f2592",
+          "kind": "uncheckable",
+          "said": "Арістов схиляється до помилки в Лева, а Филипчук сумнівається, що Свенельд і Сфенкел — та сама людина.",
+          "why": "Позиція Арістова підтверджується в ЕІУ «Свенельд», але стаття Филипчука (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) у прикріпленому файлі пошкоджена (бінарний .docx із символами заміни U+FFFD, не розпаковується) і відсутня на сервері sources.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "438ce8dd",
+          "kind": "reference",
+          "said": "Про Доростол — у Хлібовської та співавторок ⟨https://supershkola.com/uploads/public_files/2025-01/istoriia-ukrainy-khlibovska-7-klas-2024.pdf#page=18⟩ (7 кла…",
+          "why": "У посиланні вказано «с. 35», але на розвороті PDF с. 18 уривок із промовою Святослава перед битвою під Доростолом розміщено в лівій половині, на друкованій сторінці 34 (на с. 35 — рубрика «Барвограй ідей» із завданнями до карти).",
+          "settled": "corrected"
+        },
+        {
+          "words": "65c890e2",
+          "kind": "reference",
+          "said": "Яковенко ⟨https://web.archive.org/web/20261010173246/https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name…",
+          "why": "Цитата точна й розміщена на PDF-сторінці 41 (#page=41), але в книжці це друкована с. 39, а не «с. 41» (друкована с. 41 — це PDF-сторінка 43, де цієї цитати немає).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 40,
+      "of": 1102,
+      "text": "44e26c55",
+      "ids": "10afd6da d0f2d84e c064057f 36e39c0f 44b763d1 7df37fbe c4ccfd64 43099bd2 c89b6c2a a5216fa6 8ec022a1 20a92f6e 9254e0e1 acaffb29 1d4d6692 c1dd8686 7c7dd54e 2d3b10f4 a61249cc 81093919 ff075a58 4c39f183 582165b3 fb940fc7 0e9f237e 747e2a8d bee23239 084cf267 179590ab 3e9fd221 dbe7cc08 c93596e0 d2a92b5d 0940342a 45686913 b9047c29 8e6cdd6c 5a7ac152 7ca6020b 8c6e150b",
+      "faults": [
+        {
+          "words": "2726d7b3",
+          "kind": "uncheckable",
+          "said": "За «Енциклопедією історії України», Новгород, а Войтович нагадує, що згодні із цим не всі. Візантиніст Дмитро Гордієнко нагадує, що літопис про княжіння Свят…",
+          "why": "Частину про ЕІУ та репліку Гордієнка перевірено в доданих джерелах (принагідно: у статті ZAXID.NET Гордієнка названо «співробітник Інституту української археографії та джерелознавства ім. М. С. Грушевського НАН України», а не «візантиніст»), але стаття Л. Войтовича (journal_2015_3.pdf, с. 41) не додана у вхідний файл і відсутня в сервері sources (перевірено пошуком «Гольмґард Войтович Немогард»), тому твердження про позицію Войтовича відкрити й перевірити неможливо.",
+          "settled": "corrected"
+        },
+        {
+          "words": "12b12d58",
+          "kind": "stronger",
+          "said": "Для Леоніда Махновця, перекладача літопису, саме цей договір був доказом, що похід скінчився для Русі поразкою.",
+          "why": "Махновець формулює м’якше: він називає похід «не переможним для Русі, а невдалим» (а не «поразкою») і пише, що «це підтверджує текст договору», а не що «саме цей договір був доказом».",
+          "settled": "corrected"
+        },
+        {
+          "words": "6d518d73",
+          "kind": "uncheckable",
+          "said": "Історик Михайло Раєв уважав, що договір склав сам літописець.",
+          "why": "Доданий у вхідному файлі блок SOURCE для https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download містить пошкоджені сирі байти DOCX-архіву (20 992 символи заміни UTF-8 U+FFFD; zipfile не відкриває файл через Bad magic number for central directory), а в сервері sources стаття Филипчука відсутня (перевірено пошуками за прізвищем, назвою і термінами). Витяг самого автора в шапці файлу доказом не є.",
+          "settled": "kept: Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?», https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download (без нумерації сторінок, основний текст) — Однак слід визнати системного характеру цим розрізненим і часто доволі невпорядкованим гадкам зумів надати Міхаіл Раєв. У кількох своїх роботах, дослідник не лише заперечив автентичність угоди 971 р., але й на відміну від інших скептиків, запропонував доволі детальний сценарій того як саме і за допомогою якого джерела літописець зумів сконструювати договір князя Святослава з імператорами.[note 4] [...] На думку Раєва, літописець створив угоду 971 р. за допомогою так би мовити внутрішніх ресурсів та візантійської хроніки."
+        },
+        {
+          "words": "cc0251bb",
+          "kind": "uncheckable",
+          "said": "Филипчук про погляд Раєва: «На думку Раєва, літописець створив угоду 971 р. за допомогою так би мовити внутрішніх ресурсів та візантійської хроніки».",
+          "why": "Доданий у вхідному файлі блок SOURCE для DOCX-файлу Филипчука пошкоджений (бінарний ZIP із 20 992 символами U+FFFD не розпаковується), у сервері sources тексту немає; перевірити точність цитати неможливо.",
+          "settled": "kept: Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?», https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download (без нумерації сторінок, основний текст) — На думку Раєва, літописець створив угоду 971 р. за допомогою так би мовити внутрішніх ресурсів та візантійської хроніки."
+        },
+        {
+          "words": "48afb15c",
+          "kind": "uncheckable",
+          "said": "Висновок Филипчука: «ідея навколо неавтентичності угоди 971 р. не знаходить свого підтвердження».",
+          "why": "Доданий у вхідному файлі блок SOURCE для DOCX-файлу Филипчука пошкоджений (бінарний ZIP із 20 992 символами U+FFFD не розпаковується), у сервері sources тексту немає; перевірити точність цитати неможливо.",
+          "settled": "kept: Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?», https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download (без нумерації сторінок, завершальний абзац) — Підсумовуючи викладені нами контраргументи, приходимо до висновку, що ідея навколо неавтентичності угоди 971 р. не знаходить свого підтвердження."
+        },
+        {
+          "words": "43c208af",
+          "kind": "uncheckable",
+          "said": "Історик Вадим Арістов гадає, що Лев, найімовірніше, помилився, а Филипчук сумнівається, що це та сама людина.",
+          "why": "Частину про Вадима Арістова перевірено в доданій статті ЕІУ «Свенельд воєвода», але частину про Филипчука перевірити неможливо: доданий DOCX-файл https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download пошкоджений (бінарний ZIP із U+FFFD не відкривається) і відсутній у сервері sources.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "f0b915a3",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=e…",
+          "why": "Посилання на Арістова перевірено (повна назва статті — «СВЕНЕЛЬД ВОЄВОДА», гасло тексту — «СВЕНЕЛЬД»), але джерело Филипчука за адресою https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download у доданому файлі пошкоджене (нерозпаковуваний ZIP із U+FFFD) і відсутнє в sources, тож неможливо перевірити, що воно містить зазначене.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d9529478",
+          "kind": "uncheckable",
+          "said": "Филипчук: «ідентифікація його саме як Свенельда не видається вже такою ж переконливою».",
+          "why": "Доданий у вхідному файлі DOCX-файл Филипчука пошкоджений (сирі байти ZIP із 20 992 символами U+FFFD не відкриваються), у сервері sources тексту немає; перевірити точність цитати неможливо.",
+          "settled": "kept: Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?», https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download (без нумерації сторінок, основний текст) — Враховуючи кількість композитів для скандинавського імені Сфанкел[note 70], ідентифікація його саме як Свенельда не видається вже такою ж переконливою."
+        },
+        {
+          "words": "64ec7958",
+          "kind": "stronger",
+          "said": "А може, обійшлося й без неї. Якщо посольство просило дороги для русів, то печеніги вже із самого прохання могли зрозуміти, що ті повертатимуться.",
+          "why": "Скіліца повідомляє лише про прохання пропустити русів і відмову печенігів; припущення, що обійшлося без змови і печеніги могли зрозуміти про повернення русів із самого прохання, у джерелі відсутнє (сама примітка 71 сторінки визнає, що це «наш здогад»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "31906e24",
+          "kind": "uncheckable",
+          "said": "Андрій Плахонін лишає обидві версії, «або болгари, або греки».",
+          "why": "Зміст і цитата «або болгари, або греки» підтверджені у доданій статті ЕІУ «Куря», але стаття підписана лише ініціалами «А.Г. Плахонін»; сторінка персоналії http://resource.history.org.ua/person/0000346, яка розкриває ім’я «Андрій», не додана і відсутня в сервері sources (перевірено пошуком «Андрій Плахонін Куря» та «Плахонін Гаврилович»).",
+          "settled": "kept: А. Г. Плахонін, «Куря», ЕІУ, т. 5 (2008), с. 533. «за різними версіями, відомості про маршрут русів заздалегідь передали або болгари, або греки»"
+        },
+        {
+          "words": "e7185395",
+          "kind": "reference",
+          "said": "«Енциклопедія історії України»: «Святослав Ігорович» ⟨https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21D…",
+          "why": "Усі 8 посилань відкриваються і ведуть на відповідні статті ЕІУ, однак назва статті М. Котляра — «Ярополк Святославич», а не «Ярополк» (також заголовок і бібліографічна назва статті про Свенельда — «Свенельд воєвода», про Святослава — «Святослав Ігоревич», хоч текст починається зі «Святослав Ігорович»). Крім того, ім’я «Андрій» для «А.Г. Плахонін» не перевіряється, бо персоналія http://resource.history.org.ua/person/0000346 не додана.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d7abbee5",
+          "kind": "uncheckable",
+          "said": "Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?» ⟨https://dspace.chnu.edu.ua/bitstreams/a2…",
+          "why": "Доданий у вхідному файлі блок SOURCE для https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download містить пошкоджені сирі байти DOCX-архіву (20 992 символи U+FFFD, zipfile не відкриває), у сервері sources публікації немає; перевірити автора, назву і вміст за адресою неможливо.",
+          "settled": "kept: Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?», https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download (заголовок) — Олександр Филипчук (Чернівці)\nРусько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?"
+        },
+        {
+          "words": "959f2592",
+          "kind": "uncheckable",
+          "said": "Арістов схиляється до помилки в Лева, а Филипчук сумнівається, що Свенельд і Сфенкел — та сама людина.",
+          "why": "Позицію Арістова підтверджено в доданій статті ЕІУ «Свенельд воєвода», але позицію Филипчука перевірити неможливо: доданий DOCX-файл https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download пошкоджений (не розпаковується) і відсутній у сервері sources.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "42367228",
+          "kind": "reference",
+          "said": "Наталя Яковенко2006 «…могли бути не його особистими ознаками, а відображенням стереотипних уявлень візантійців про варвара-степовика» Вона застерігає, що дея…",
+          "why": "Цитата точна, але в блоці «Звідки ці слова» цієї вправи (exercises 5, #portret) для неї вказано «с. 41» замість «с. 39» (переплутано номер сторінки PDF 41 із друкованою сторінкою книги 39; на друкованій с. 41 ідеться про двомовність і скандинавські саги).",
+          "settled": "kept: The printed page was corrected from 41 to 39. Яковенко, Київ, Критика, 2006, printed 39, right column, PDF 41 — «вони, як припускають, могли бути не його особистими ознаками, а відображенням стереотипних уявлень візантійців про варвара-степовика». The quotation and PDF target are unchanged."
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 8,
+      "of": 1102,
+      "text": "44e26c55",
+      "ids": "a5216fa6 8ec022a1 20a92f6e 1d4d6692 c1dd8686 7c7dd54e 179590ab 3e9fd221",
+      "faults": [
+        {
+          "words": "43c208af",
+          "kind": "uncheckable",
+          "said": "Історик Вадим Арістов гадає, що Лев, найімовірніше, помилився, а Филипчук сумнівається, що це та сама людина.",
+          "why": "Частину про Филипчука підтверджено доданим текстом Филипчука. Не бачив частини про Вадима Арістова («Історик Вадим Арістов гадає, що Лев, найімовірніше, помилився»): статті ЕІУ «Свенельд» немає в hist20-rc3-sviatoslav.txt, пошук на сервері sources (search_sources, search_literary, search_text, search_external, search_resources, query_wikipedia_cached) її не знайшов, а за вказаним посиланням Wayback Machine повертає HTTP 429 Too Many Requests; у самій сторінці (прим. 69) стоїть лише цитата без відкритого джерела.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "f0b915a3",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=e…",
+          "why": "Джерело Филипчука за вказаною адресою підтверджено в hist20-rc3-sviatoslav.txt. Не бачив першого названого джерела (Арістов, «Свенельд»): його немає в hist20-rc3-sviatoslav.txt і на сервері sources, а вказане посилання Wayback Machine повертає HTTP 429 Too Many Requests, тому не вдалося перевірити, чи стаття справді є за цією адресою під цим автором і назвою.",
+          "settled": "corrected"
+        },
+        {
+          "words": "959f2592",
+          "kind": "uncheckable",
+          "said": "Арістов схиляється до помилки в Лева, а Филипчук сумнівається, що Свенельд і Сфенкел — та сама людина.",
+          "why": "Частину про Филипчука підтверджено доданим текстом Филипчука. Не бачив частини про Арістова («Арістов схиляється до помилки в Лева»): статті ЕІУ «Свенельд» (названої у списку джерел і прим. 69) немає в hist20-rc3-sviatoslav.txt, пошук на сервері sources (search_sources, search_literary, search_text, search_external, search_resources, query_wikipedia_cached) її не знайшов, а за вказаним посиланням Wayback Machine повертає HTTP 429 Too Many Requests; у самій сторінці (прим. 69) стоїть лише цитата без відкритого джерела.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 33,
+      "of": 1099,
+      "text": "bb9263d8",
+      "ids": "9d6418c1 f5d3e7b9 c064057f d10a49dc 72af9e19 61aa2b37 ea3df7ff 05abac8d 0b423003 1d4d6692 c53f69c0 87659fc6 67133e2b 7551a5ee ae55a2b7 eb8ceea9 2df13cc3 c5a00eaf 65521ec0 f2b24261 c089087d 591de154 ab0bfa0c 72959a78 622e6b60 74934422 3e9fd221 392ebeac 37a58669 e3d1e72f 0121b05b 50860bb2 f9de42bc",
+      "faults": [
+        {
+          "words": "7852099d",
+          "kind": "uncheckable",
+          "said": "Літопис (Махновець ⟨http://litopys.org.ua/litop/lit03.htm⟩, с. 30); «Енциклопедія історії України», «Святослав Ігоревич» ⟨https://web.archive.org/web/2025041…",
+          "why": "The Litopys part matches Літопис руський (пер. Л. Махновця), с. 30, http://litopys.org.ua/litop/lit03.htm («Ольга ж перебувала в Києві з сином своїм, малим Святославом, і кормилець 5 його [тут] був Асмуд, і воєвода [тут] був Свенельд, той самий отець Мстишин 6 .»), but the cited EIU article «Святослав Ігоревич» (https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?...&S21STR=Sviatoslav_I) is not attached in the input file and was not found in the sources server, so it could not be opened.",
+          "settled": "corrected"
+        },
+        {
+          "words": "961a4b85",
+          "kind": "uncheckable",
+          "said": "Енциклопедія: «реальна влада над русами належала його матері Ользі».",
+          "why": "Cites EIU «Святослав Ігоревич» (Sviatoslav_I), which is listed as not attached in the input file (only present in writer excerpts, not an attached source) and was not found via search_sources/search_literary in the sources server.",
+          "settled": "kept: О. М. Филипчук, ЕІУ, т. 9 (2012), с. 487. «реальна влада над русами належала його матері Ользі»"
+        },
+        {
+          "words": "2726d7b3",
+          "kind": "uncheckable",
+          "said": "За «Енциклопедією історії України», Новгород, а Войтович нагадує, що згодні із цим не всі. Візантиніст Дмитро Гордієнко нагадує, що літопис про княжіння Свят…",
+          "why": "Voitovych 2015, с. 41 (PDF p. 5, https://nasu-periodicals.org.ua/index.php/uhj/article/download/29526/23616/46723: «Не всі дослідники погодилися з ототожненням Немогарда з Новгородом.») and Gordienko 2023 (https://zaxid.net/mifi_pro_serednovichnu_ukrayinu_n1557360: «у візантійських джерелах описано, що в Новгороді сидів син Ігоря – Святослав. В наших джерелах про це жодної згадки немає.»; bio at https://duh-i-litera.com/gordienko-dmitro) are attached and match, but the first claim («За «Енциклопедією історії України», Новгород») cites EIU «Святослав Ігоревич» (Sviatoslav_I), which is not attached and was not found in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f8c60588",
+          "kind": "uncheckable",
+          "said": "Але «Енциклопедія історії України» («Святослав Ігоревич» ⟨https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&…",
+          "why": "Cites EIU «Святослав Ігоревич» (https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?...&S21STR=Sviatoslav_I), which is not attached in the input file and was not found via search_sources/search_literary in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "43c208af",
+          "kind": "uncheckable",
+          "said": "Історик Вадим Арістов гадає, що Лев, найімовірніше, помилився, а Филипчук сумнівається, що це та сама людина.",
+          "why": "EIU «Свенельд воєвода» by В. Арістов (Sveneld) is not attached and was not found in the sources server; О. Филипчук's file (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) is attached as a corrupted binary DOCX with 20,992 UTF-8 replacement bytes (BadZipFile) and was not found in the sources server.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "377d4da8",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=e…",
+          "why": "EIU «Свенельд воєвода» (Sveneld) is not attached and not in the sources server; О. Филипчук's download (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) is attached as a corrupted binary DOCX (BadZipFile) and could not be read, nor was it found in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d4c31389",
+          "kind": "uncheckable",
+          "said": "«Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше».",
+          "why": "Cites EIU «Свенельд воєвода» by В. Арістов (Sveneld), which is not attached in the input file and was not found via search_sources/search_literary in the sources server.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469."
+        },
+        {
+          "words": "aa61fa84",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit04.htm⟩, с. 43); Грушевський ⟨http://litopys.org.ua/hrushrus/iur10805.htm⟩; Плахонін ⟨https://web.archiv…",
+          "why": "Літопис руський (с. 43, http://litopys.org.ua/litop/lit04.htm) and Грушевський (http://litopys.org.ua/hrushrus/iur10805.htm) are attached and match, but EIU «Куря» by А. Плахонін (https://web.archive.org/web/20160414040747/http://www.history.org.ua/?termin=Kurya) is not attached and was not found in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "31906e24",
+          "kind": "uncheckable",
+          "said": "Андрій Плахонін лишає обидві версії, «або болгари, або греки».",
+          "why": "Cites EIU «Куря» by А. Плахонін (https://web.archive.org/web/20160414040747/http://www.history.org.ua/?termin=Kurya), which is not attached in the input file and was not found via search_sources/search_literary in the sources server.",
+          "settled": "kept: А. Г. Плахонін, «Куря», ЕІУ, т. 5 (2008), с. 533. «за різними версіями, відомості про маршрут русів заздалегідь передали або болгари, або греки»"
+        },
+        {
+          "words": "668be0c2",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=e…",
+          "why": "Літопис руський (с. 44, http://litopys.org.ua/litop/lit05.htm) is attached and carries the 975 Lut/Sveneld passage, but both cited EIU articles — Арістов «Свенельд воєвода» (Sveneld) and Котляр «Ярополк Святославич» (Yaropolk_S) — are not attached and were not found in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c157a53d",
+          "kind": "uncheckable",
+          "said": "«Після загибелі Святослава Ігоровича між його синами почалася усобиця».",
+          "why": "Cites EIU «Ярополк Святославич» by М. Котляр (Yaropolk_S), which is not attached in the input file and was not found via search_sources/search_literary in the sources server.",
+          "settled": "kept: М. Ф. Котляр, ЕІУ, т. 10 (2013), с. 757. «Після загибелі Святослава Ігоровича між його синами почалася усобиця». Підпис на с. 758."
+        },
+        {
+          "words": "197a508a",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit05.htm⟩, с. 46); Котляр ⟨https://web.archive.org/web/20240409012624/http://resource.history.org.ua/cgi-b…",
+          "why": "Літопис руський (с. 46, http://litopys.org.ua/litop/lit05.htm) is attached and carries Yaropolk's killing under 980, but EIU «Ярополк Святославич» by М. Котляр (Yaropolk_S) is not attached and was not found in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6561c47e",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України»: «Святослав Ігоревич» ⟨https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21D…",
+          "why": "All eight cited EIU articles («Святослав Ігоревич», «Хозарський каганат», «Претич», «Малуша», «Свенельд воєвода», «Куря», «Ярополк Святославич», «Вознесенка») are listed as not attached in the input file and were not found in the sources server, so none could be opened.",
+          "settled": "corrected"
+        },
+        {
+          "words": "959f2592",
+          "kind": "uncheckable",
+          "said": "Арістов схиляється до помилки в Лева, а Филипчук сумнівається, що Свенельд і Сфенкел — та сама людина.",
+          "why": "EIU «Свенельд воєвода» by В. Арістов (Sveneld) is not attached and not in the sources server; О. Филипчук's download (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) is attached as a corrupted binary DOCX (BadZipFile) and was not found in the sources server.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "76a73d1b",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit05.htm⟩, с. 46); Котляр ⟨https://web.archive.org/web/20240409012624/http://resource.history.org.ua/cgi-b…",
+          "why": "Літопис руський (с. 46, http://litopys.org.ua/litop/lit05.htm) is attached and places Yaropolk's death under 980, but EIU «Ярополк Святославич» by М. Котляр (Yaropolk_S) is not attached and was not found in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f41ed6a6",
+          "kind": "uncheckable",
+          "said": "Олександр Филипчук, «Святослав Ігоревич» ⟨https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DB…",
+          "why": "Cites EIU «Святослав Ігоревич» by О. Филипчук (Sviatoslav_I), which is not attached in the input file and was not found in the sources server, so it could not be opened.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d6e3c88a",
+          "kind": "uncheckable",
+          "said": "Коротко про все життя.",
+          "why": "Describes the scope of EIU «Святослав Ігоревич» by О. Филипчук (Sviatoslav_I), which is not attached in the input file and was not found in the sources server, so it could not be opened to verify.",
+          "settled": "kept: О. М. Филипчук, ЕІУ, т. 9 (2012), с. 487–488. «СВЯТОСЛАВ ІГОРОВИЧ», «С.І. народився 942», «Весною 972, піднявшись до дніпрових порогів, С.І. зазнав поразки від печенізького хана Курі». Підпис «О.М. Филипчук»."
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 17,
+      "of": 1099,
+      "text": "bb9263d8",
+      "ids": "9d6418c1 f5d3e7b9 c064057f d10a49dc 1d4d6692 c53f69c0 87659fc6 67133e2b eb8ceea9 2df13cc3 c5a00eaf 65521ec0 622e6b60 3e9fd221 37a58669 0121b05b 50860bb2",
+      "faults": [
+        {
+          "words": "7852099d",
+          "kind": "uncheckable",
+          "said": "Літопис (Махновець ⟨http://litopys.org.ua/litop/lit03.htm⟩, с. 30); «Енциклопедія історії України», «Святослав Ігоревич» ⟨https://web.archive.org/web/2025041…",
+          "why": "Checked the attached lit03.htm (с. 30), where the chronicle quote matches verbatim («Ольга ж перебувала в Києві з сином своїм, малим Святославом, і кормилець 5 його [тут] був Асмуд, і воєвода [тут] був Свенельд»), but the co-cited EIU article «Святослав Ігоревич» is not attached in the input file and was not found in the sources server via search_sources, search_literary, or get_full_text.",
+          "settled": "corrected"
+        },
+        {
+          "words": "961a4b85",
+          "kind": "uncheckable",
+          "said": "Енциклопедія: «реальна влада над русами належала його матері Ользі».",
+          "why": "The cited EIU article «Святослав Ігоревич» is not attached in the input file, and searching the sources server (search_sources, search_literary, get_full_text) for «реальна влада над русами», «Святослав Ігоревич», «Филипчук», and «Енциклопедія історії України» found no EIU text.",
+          "settled": "kept: О. М. Филипчук, ЕІУ, т. 9 (2012), с. 487. «реальна влада над русами належала його матері Ользі»"
+        },
+        {
+          "words": "2726d7b3",
+          "kind": "uncheckable",
+          "said": "За «Енциклопедією історії України», Новгород, а Войтович нагадує, що згодні із цим не всі. Візантиніст Дмитро Гордієнко нагадує, що літопис про княжіння Свят…",
+          "why": "Checked the attached Hordiienko interview (zaxid.net/mifi_pro_serednovichnu_ukrayinu_n1557360), which says «у візантійських джерелах описано, що в Новгороді сидів син Ігоря – Святослав. В наших джерелах про це жодної згадки немає» (and introduces Hordiienko as an NASU researcher rather than «візантиніст»), but both EIU «Святослав Ігоревич» and Voitovych 2015 (journal_2015_3.pdf) are not attached in the input file and were not found in the sources server via search_sources, search_literary, or get_full_text.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f8c60588",
+          "kind": "uncheckable",
+          "said": "Але «Енциклопедія історії України» («Святослав Ігоревич» ⟨https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&…",
+          "why": "The cited EIU article «Святослав Ігоревич» is not attached in the input file and searching the sources server (search_sources, search_literary, get_full_text) for «Усі джерела одностайні», «припали до душі», «Филипчук», and «Енциклопедія історії України» returned no EIU text.",
+          "settled": "corrected"
+        },
+        {
+          "words": "43c208af",
+          "kind": "uncheckable",
+          "said": "Історик Вадим Арістов гадає, що Лев, найімовірніше, помилився, а Филипчук сумнівається, що це та сама людина.",
+          "why": "Aristov's EIU article «Свенельд воєвода» is not attached in the input file and not in the sources server (checked search_sources, search_literary, get_full_text); Filipchuk's attached dspace.chnu.edu.ua entry is a raw DEFLATE-compressed .docx corrupted by UTF-8 replacement characters (20,992 U+FFFD bytes, bad zip central directory) and cannot be unpacked or read, nor is the paper in the sources server.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "377d4da8",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=e…",
+          "why": "Neither named source could be opened: Aristov's EIU article «Свенельд воєвода» is not attached and absent from the sources server (search_sources, search_literary, get_full_text); Filipchuk's attached dspace.chnu.edu.ua .docx is corrupted raw binary with UTF-8 replacement bytes (unreadable zip archive) and absent from the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d4c31389",
+          "kind": "uncheckable",
+          "said": "«Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше».",
+          "why": "Aristov's EIU article «Свенельд воєвода» is not attached in the input file, and searching the sources server (search_sources, search_literary, get_full_text) for «Лев Діакон помилився», «вірогідніше перше», «Свенельд воєвода», and «Арістов» found no EIU text.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469."
+        },
+        {
+          "words": "aa61fa84",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit04.htm⟩, с. 43); Грушевський ⟨http://litopys.org.ua/hrushrus/iur10805.htm⟩; Плахонін ⟨https://web.archiv…",
+          "why": "Checked the attached lit04.htm (с. 43: «Тим часом послали переяславці до печенігів [гінців]...») and Hrushevsky iur10805.htm («Ся звістка дуже підозріло виглядає...»), which both match, but the third named source, Plakhonin's EIU article «Куря», is not attached in the input file and was not found in the sources server (search_sources, search_literary, get_full_text).",
+          "settled": "corrected"
+        },
+        {
+          "words": "31906e24",
+          "kind": "uncheckable",
+          "said": "Андрій Плахонін лишає обидві версії, «або болгари, або греки».",
+          "why": "Plakhonin's EIU article «Куря» is not attached in the input file, and searching the sources server (search_sources, search_literary, get_full_text) for «Плахонін», «Куря», and «або болгари, або греки» found no EIU text.",
+          "settled": "kept: А. Г. Плахонін, «Куря», ЕІУ, т. 5 (2008), с. 533. «за різними версіями, відомості про маршрут русів заздалегідь передали або болгари, або греки»"
+        },
+        {
+          "words": "668be0c2",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://web.archive.org/web/20220708232154/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=e…",
+          "why": "Checked the attached lit05.htm (с. 44 carries the 975 killing of Liut on the hunt; Sveneld's arrival in Kyiv is on с. 43 of lit04.htm), but both co-cited EIU articles — Aristov «Свенельд воєвода» and Kotliar «Ярополк Святославич» — are not attached in the input file and were not found in the sources server (search_sources, search_literary, get_full_text).",
+          "settled": "corrected"
+        },
+        {
+          "words": "c157a53d",
+          "kind": "uncheckable",
+          "said": "«Після загибелі Святослава Ігоровича між його синами почалася усобиця».",
+          "why": "The quote is absent from the attached lit05.htm, and both EIU articles cited in paragraph 77 (Kotliar «Ярополк Святославич» and Aristov «Свенельд воєвода») are not attached in the input file and were not found in the sources server (search_sources, search_literary, get_full_text).",
+          "settled": "kept: М. Ф. Котляр, ЕІУ, т. 10 (2013), с. 757. «Після загибелі Святослава Ігоровича між його синами почалася усобиця». Підпис на с. 758."
+        },
+        {
+          "words": "197a508a",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit05.htm⟩, с. 46); Котляр ⟨https://web.archive.org/web/20240409012624/http://resource.history.org.ua/cgi-b…",
+          "why": "Checked the attached lit05.htm (с. 46 carries taking Kyiv, peace talks, and «підняли його два варяги двома мечами під груди», while Volodymyr's flight overseas and return with Varangians in paragraph 80 are on с. 45), but the co-cited EIU article by Kotliar («Ярополк Святославич») is not attached in the input file and was not found in the sources server (search_sources, search_literary, get_full_text).",
+          "settled": "corrected"
+        },
+        {
+          "words": "6561c47e",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України»: «Святослав Ігоревич» ⟨https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21D…",
+          "why": "All 8 listed EIU articles are not attached in the input file and none of them (nor printed EIU volumes) were found in the sources server via search_sources, search_literary, or get_full_text.",
+          "settled": "corrected"
+        },
+        {
+          "words": "959f2592",
+          "kind": "uncheckable",
+          "said": "Арістов схиляється до помилки в Лева, а Филипчук сумнівається, що Свенельд і Сфенкел — та сама людина.",
+          "why": "Neither cited source could be opened: Aristov's EIU article «Свенельд воєвода» is not attached and absent from the sources server (search_sources, search_literary, get_full_text), and Filipchuk's attached dspace.chnu.edu.ua .docx is corrupted raw binary with UTF-8 replacement bytes (unreadable zip archive) and absent from the sources server.",
+          "settled": "kept: В. Ю. Арістов, ЕІУ, т. 9 (2012), с. 468. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше». Підпис на с. 469. Олександр Филипчук, «Русько-візантійський договір 971 р.», DOCX. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою»"
+        },
+        {
+          "words": "76a73d1b",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit05.htm⟩, с. 46); Котляр ⟨https://web.archive.org/web/20240409012624/http://resource.history.org.ua/cgi-b…",
+          "why": "Checked the attached lit05.htm (с. 46 carries «А Володимир увійшов у Київ» and «підняли його два варяги двома мечами під груди ... І так убитий був Ярополк»), but the co-cited EIU article by Kotliar («Ярополк Святославич») is not attached in the input file and was not found in the sources server (search_sources, search_literary, get_full_text).",
+          "settled": "corrected"
+        },
+        {
+          "words": "f41ed6a6",
+          "kind": "uncheckable",
+          "said": "Олександр Филипчук, «Святослав Ігоревич» ⟨https://web.archive.org/web/20250414003458/http://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DB…",
+          "why": "The cited EIU article «Святослав Ігоревич» is not attached in the input file and was not found in the sources server (search_sources, search_literary, get_full_text), so its presence, author, and link could not be verified.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d6e3c88a",
+          "kind": "uncheckable",
+          "said": "Коротко про все життя.",
+          "why": "The reading-list description characterizes Filipchuk's EIU article «Святослав Ігоревич», which is not attached in the input file and was not found in the sources server (search_sources, search_literary, get_full_text), so its length and scope could not be checked.",
+          "settled": "kept: О. М. Филипчук, ЕІУ, т. 9 (2012), с. 487–488. «СВЯТОСЛАВ ІГОРОВИЧ», «С.І. народився 942», «Весною 972, піднявшись до дніпрових порогів, С.І. зазнав поразки від печенізького хана Курі». Підпис «О.М. Филипчук»."
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1102,
+      "text": "44e26c55",
+      "ids": "a61249cc",
+      "faults": [
+        {
+          "words": "31906e24",
+          "kind": "uncheckable",
+          "said": "Андрій Плахонін лишає обидві версії, «або болгари, або греки».",
+          "why": "Plakhonin's EIU article «Куря» is not attached in the input file, and searching the sources server (search_sources, search_literary, get_full_text) for «Плахонін», «Куря», and «або болгари, або греки» found no EIU text.",
+          "settled": "kept: А. Г. Плахонін, «Куря», ЕІУ, т. 5 (2008), с. 533. «за різними версіями, відомості про маршрут русів заздалегідь передали або болгари, або греки»"
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 29,
+      "of": 1099,
+      "text": "85827819",
+      "ids": "33abb5e2 0894b838 43676397 44556f98 fd01400d 00c61f4f a83cfe66 9f52bea5 be314f8e 3e3dec0c 14dc86a4 8fdc60fd 2579677d 1ecf1550 9bf1f80d a695f497 847243fe b304444d 1cbc5cce 6178cda0 0afaf26e 07db6316 ea41e8ce 1b01918d 268d5116 96a9d73a d2b68889 e2d43d48 f7178f2e",
+      "faults": [
+        {
+          "words": "7f15d321",
+          "kind": "uncheckable",
+          "said": "Филипчук, дослідивши текст, відкинув цю думку.",
+          "why": "The attached copy of O. Fylypchuk's article (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) is a binary .docx corrupted by UTF-8 decoding (cannot be unzipped or read), and searches in the sources server (search_sources) did not return this work.",
+          "settled": "kept: О. Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?», https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download — Переглядаючи ключові аргументи на користь неавтентичності угоди, автор доводить, що вони є неспроможні, а оригінальність угоди не може бути поставлена під сумнів. | Підсумовуючи викладені нами контраргументи, приходимо до висновку, що ідея навколо неавтентичності угоди 971 р. не знаходить свого підтвердження."
+        },
+        {
+          "words": "7e8a83a5",
+          "kind": "uncheckable",
+          "said": "Филипчук ⟨https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download⟩; літопис (Махновець ⟨http://litopys.org.ua/litop/lit04.htm⟩, с…",
+          "why": "The chronicle reference (http://litopys.org.ua/litop/lit04.htm, с. 42) checks out («що відбулась при Святославі, великому князеві руському, і при Свенельді»; «в Перуна, і в Волоса, бога скоту»), but the linked Fylypchuk article (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) in the input file is a corrupted binary .docx that could not be opened, and searches in the sources server did not return it.",
+          "settled": "kept: О. Филипчук, https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download; Літопис руський (Махновець), с. 42, http://litopys.org.ua/litop/lit04.htm — У першій частині детально розглянуто аргументи висунуті Міхаілом Раєвим щодо не автентичності угоди з русами 971 р. ... ідея навколо неавтентичності угоди 971 р. не знаходить свого підтвердження. | при Святославі, великому князеві руському, і при Свенельді ... хай будемо прокляті богом, у якого віруємо, — в Перуна, і в Волоса, бога скоту"
+        },
+        {
+          "words": "d4c31389",
+          "kind": "uncheckable",
+          "said": "«Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше».",
+          "why": "The attached extract for https://archive.org/details/9_2012 contains only printed pages 592–628 and does not include page 468 (V. Yu. Aristov, «Свенельд»), and searches in the sources server (search_sources, search_literary) did not contain Encyclopedia of History of Ukraine vol. 9.",
+          "settled": "kept: Енциклопедія історії України, В. Ю. Арістов, «Свенельд», т. 9, 2012, с. 468, https://archive.org/details/9_2012/page/n467/mode/1up — Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше."
+        },
+        {
+          "words": "d7abbee5",
+          "kind": "uncheckable",
+          "said": "Олександр Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?» ⟨https://dspace.chnu.edu.ua/bitstreams/a2…",
+          "why": "The attached copy of https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download is a binary .docx corrupted by UTF-8 decoding (cannot be unzipped or read to verify author and title), and searches in the sources server (search_sources) did not return this work.",
+          "settled": "kept: О. Филипчук, https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download — Олександр Филипчук (Чернівці) / Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?"
+        },
+        {
+          "words": "1465e235",
+          "kind": "uncheckable",
+          "said": "Рік умовний.",
+          "why": "The chronicle (http://litopys.org.ua/litop/lit03.htm, с. 30) gives «У РІК 6453 [945]» without calling the year conventional («умовний»); the second cited source, «Енциклопедія історії України» vol. 9 (https://archive.org/details/9_2012/page/n486/mode/1up, с. 487), could not be opened because the attached extract for 9_2012 only contains printed pages 592–628 and EIU vol. 9 is not in the sources server.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up — незважаючи на умовність усіх ранніх дат «Повісті временних літ»"
+        },
+        {
+          "words": "d6e3c88a",
+          "kind": "uncheckable",
+          "said": "Коротко про все життя.",
+          "why": "The linked entry (О. М. Филипчук, «Святослав Ігорович», ЕІУ, т. 9, 2012, с. 487–488, https://archive.org/details/9_2012/page/n486/mode/1up) could not be opened because the attached extract for 9_2012 only contains printed pages 592–628, and EIU vol. 9 is not in the sources server.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 487–488, https://archive.org/details/9_2012/page/n486/mode/1up — СВЯТОСЛАВ ІГОРОВИЧ (р. н. невід. — п. 972) — син кн. Ігоря та Ольги, князь Русі (945—72). За «Повістю временних літ» (Іпатіївським списком), С.І. народився 942. ... Весною 972, піднявшись до дніпрових порогів, С.І. зазнав поразки від печенізького хана Курі, який наказав зробити чашу з черепа вбитого князя."
+        },
+        {
+          "words": "b35f949f",
+          "kind": "uncheckable",
+          "said": "Історики сперечалися, чи він справжній.",
+          "why": "The page cites O. Fylypchuk's article (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) for the scholarly debate over the 971 treaty's authenticity, but the attached copy in the input file is a corrupted binary .docx that could not be unzipped or read, and no other cited source in the input file or sources server discusses historians debating whether the 971 treaty is authentic.",
+          "settled": "kept: О. Филипчук, «Русько-візантійський договір 971 р.: автентичний візантійський акт чи містифікація літописця?», https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download — Серед них з недавнього часу і того ж доволі несподівано постало питання про автентичність угоди 971 р. ... Сумніви щодо оригінальності чи справжності договору Святослава лунали в літературі й раніше. Однак слід визнати системного характеру цим сумнівам надав Міхаіл Раєв"
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 29,
+      "of": 1099,
+      "text": "85827819",
+      "ids": "f54312b0 511d989b 2718b545 41f9f5bc 826ca027 0639b18e 75faece5 bca7577e 0715e611 d04ebfc0 3b57d1cb acbf5171 5630a43f 66a10806 e4f11a30 6534e732 091ec740 4678f91f c67d9d16 e906ca6f 4e701735 f878e718 ba62baac 3eecbef3 1efbeff5 2e2d40b6 84732ced 368c8ac8 afdc2c0b",
+      "faults": [
+        {
+          "words": "44c07a61",
+          "kind": "uncheckable",
+          "said": "Літопис (Махновець ⟨http://litopys.org.ua/litop/lit03.htm⟩, с. 30); «Енциклопедія історії України», Филипчук ⟨https://archive.org/details/9_2012/page/n486/mo…",
+          "why": "Літопис (Махновець, с. 30, http://litopys.org.ua/litop/lit03.htm) перевірено й цитата збігається, але друге назване джерело — «Енциклопедія історії України», т. 9, 2012, с. 487 (Филипчук, «Святослав Ігорович», https://archive.org/details/9_2012/page/n486/mode/1up) — не вдалося відкрити: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті ЕІУ немає.",
+          "settled": "kept: Літопис руський (переклад Л. Махновця), с. 30, http://litopys.org.ua/litop/lit03.htm; Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up — Ольга ж перебувала в Києві з сином своїм, малим Святославом, і кормилець його [тут] був Асмуд, і воєвода [тут] був Свенельд, той самий отець Мстишин. | Попри початок відліку княжіння С.І. від 945 реальна влада над русами належала його матері Ользі"
+        },
+        {
+          "words": "5834b5e6",
+          "kind": "reference",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit03.htm⟩, с. 25); Филипчук ⟨https://archive.org/details/9_2012/page/n486/mode/1up⟩; Войтович ⟨http://lito…",
+          "why": "У примітці (entry.json, абз. 6) вказано «Войтович, 2000, розд. III 5», тоді як на сторінці dyn23.htm це розділ 3.1 (табл. 1), а «III» і «5» позначають третє коліно й порядковий номер особи, а не номер розділу. Додатково: згадане в цьому ж реченні джерело Филипчука (ЕІУ, т. 9, https://archive.org/details/9_2012/page/n486/mode/1up) не вдалося відкрити (доданий фрагмент 9_2012 містить лише с. 592–604 і 616–628; на сервері sources статті немає).",
+          "settled": "corrected"
+        },
+        {
+          "words": "826ca609",
+          "kind": "uncheckable",
+          "said": "За «Енциклопедією історії України», Новгород, а Войтович нагадує, що згодні із цим не всі. Дмитро Гордієнко нагадує, що літопис про княжіння Святослава в Нов…",
+          "why": "Твердження про Войтовича (УІЖ, 2015, № 3, с. 41, PDF с. 5) і Гордієнка (ZAXID.NET, 2023) перевірено, але першу частину речення («За «Енциклопедією історії України», Новгород» — Филипчук, ЕІУ, т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up) не вдалося відкрити: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: ЕІУ, О. М. Филипчук, т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up; Л. Войтович, УІЖ, 2015, № 3, с. 41, https://nasu-periodicals.org.ua/index.php/uhj/article/download/29526/23616/46723#page=5; Д. Гордієнко, ZAXID.NET, 2023, https://zaxid.net/mifi_pro_serednovichnu_ukrayinu_n1557360 — в збірнику настанов «Про управління імперією» повідомляється, що С.І. княжив у Новгороді (див. Новгород Великий) | Не всі дослідники погодилися з ототожненням Немогарда з Новгородом. | у візантійських джерелах описано, що в Новгороді сидів син Ігоря – Святослав. В наших джерелах про це жодної згадки немає."
+        },
+        {
+          "words": "65a75ead",
+          "kind": "uncheckable",
+          "said": "Константин Багрянородний ⟨https://archive.org/details/constantine-porphyrogenitus-de-administrando-imperio-1967⟩, «Про управління імперією», розд. 9, с. 56–5…",
+          "why": "Константина Багрянородного (розд. 9, с. 56–57), Войтовича (2015, с. 41, PDF с. 5) і Гордієнка (2023) перевірено й посилання збігаються, але названу в реченні статтю Филипчука («Святослав Ігорович», ЕІУ, т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up) не вдалося відкрити: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources її немає.",
+          "settled": "kept: Constantine Porphyrogenitus, De Administrando Imperio, 1967, ch. 9, pp. 56–57 (PDF pp. 62–63), https://archive.org/details/constantine-porphyrogenitus-de-administrando-imperio-1967; ЕІУ, О. М. Филипчук, т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up; Л. Войтович, УІЖ, 2015, № 3, с. 41 (PDF p. 5), https://nasu-periodicals.org.ua/index.php/uhj/article/download/29526/23616/46723#page=5; Д. Гордієнко, ZAXID.NET, 5 лютого 2023, https://zaxid.net/mifi_pro_serednovichnu_ukrayinu_n1557360 — 9. Περὶ τῶν ἀπὸ Ῥωσίας ἐρχομένων Ῥῶς μετὰ τῶν μονοξύλων ἐν Κωνσταντινουπόλει. ... ἀπὸ τοῦ Νεμογαρδάς, ἐν ᾧ Σφενδοσθλάβος, ὁ υἱὸς Ἴγγωρ, τοῦ ἄρχοντος Ῥωσίας, ἐκαθέζετο / The ‘monoxyla’ which come down from outer Russia to Constantinople are from Novgorod, where Sviatoslav, son of Igor, prince of Russia, had his seat | повідомляється, що С.І. княжив у Новгороді | Не всі дослідники погодилися з ототожненням Немогарда з Новгородом. | В наших джерелах про це жодної згадки немає."
+        },
+        {
+          "words": "f3710893",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n486/mode/1up⟩.",
+          "why": "Єдине назване джерело — «Енциклопедія історії України», т. 9, https://archive.org/details/9_2012/page/n486/mode/1up — не вдалося відкрити на с. 487: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up — згідно із «Книгою церемоній» 10 людей С.І. перебували у складі посольства русів під час першого із прийомів кн. Ольги в Константинополі. Попри початок відліку княжіння С.І. від 945 реальна влада над русами належала його матері Ользі"
+        },
+        {
+          "words": "00611e30",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩; Грушевський ⟨http://litopys.org.ua/hrushrus/iur10804.htm⟩; Комар ⟨htt…",
+          "why": "Грушевського (http://litopys.org.ua/hrushrus/iur10804.htm) і Комара (ЕІУ, т. 10, с. 399, https://archive.org/details/10_2013/page/n399/mode/1up) перевірено, але названу в реченні «Енциклопедію історії України» (т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: ЕІУ, О. М. Филипчук, т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up; М. Грушевський, Історія України-Руси, т. 1, розд. VIII, http://litopys.org.ua/hrushrus/iur10804.htm; ЕІУ, О. В. Комар, т. 10, 2013, с. 399, https://archive.org/details/10_2013/page/n399/mode/1up — Позаяк Ібн Хаукаль описує розгром русами хозар. міст під 358 хіджри (листопад 968 — листопад 969) | найбільш правдоподібним буде положити сї війни десь в р. 965-7 | після розгрому осн. хозар. центрів київським кн. Святославом Ігоровичем 965--69."
+        },
+        {
+          "words": "b9b84f23",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩; Комар ⟨https://archive.org/details/10_2013/page/n399/mode/1up⟩.",
+          "why": "Комара (ЕІУ, т. 10, с. 399, https://archive.org/details/10_2013/page/n399/mode/1up) перевірено, але «Енциклопедію історії України» (т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: ЕІУ, О. М. Филипчук, т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up; ЕІУ, О. В. Комар, т. 10, 2013, с. 399, https://archive.org/details/10_2013/page/n399/mode/1up — Після 966 візант. імп. Никифор II Фока звернувся до С.І. за допомогою у війні проти Болг. царства | 838--39 візант. інженери збудували для хозар фортецю Саркел"
+        },
+        {
+          "words": "9310f349",
+          "kind": "uncheckable",
+          "said": "Але «Енциклопедія історії України» (Филипчук ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩, «Святослав Ігорович», т. 9, 2012, с. 488) зауважує: «Ус…",
+          "why": "Цитату з «Енциклопедії історії України» (Филипчук, «Святослав Ігорович», т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося перевірити: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті ЕІУ немає.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up — Усі джерела одностайні в тому, що завойовані землі на Дунаї припали до душі С.І. більше, аніж Середнє Подніпров’я."
+        },
+        {
+          "words": "e0987383",
+          "kind": "uncheckable",
+          "said": "Літопис (Махновець ⟨http://litopys.org.ua/litop/lit04.htm⟩, с. 39–41); «Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩.",
+          "why": "Літопис (Махновець, с. 39–41, http://litopys.org.ua/litop/lit04.htm) перевірено, але «Енциклопедію історії України» (т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: Літопис руський (переклад Л. Махновця), с. 39–41, http://litopys.org.ua/litop/lit04.htm; ЕІУ, О. М. Филипчук, т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up — Сказав Святослав матері своїй і боярам своїм: «Не любо мені є в Києві жити. ...» ... а Святослав — до Переяславця. | Після смерті матері С.І., розділивши Русь між трьома синами (...), повернувся до своїх болг. земель."
+        },
+        {
+          "words": "c50169d5",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩; ‡ Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf⟩…",
+          "why": "Лева Диякона (с. 153, 156, прим. 95, https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf) перевірено, але «Енциклопедію історії України» (т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: hist20-rc4-sviatoslav4 confirmed the pages of Leo (153, 156, 160, 188), hist20-rc10-sviatoslav confirmed the article of the encyclopedia. Together both named sources carry the note."
+        },
+        {
+          "words": "15e30bea",
+          "kind": "uncheckable",
+          "said": "‡ Скіліца ⟨https://archive.org/details/GeorgiusCedrenusCompendiumHistoriarumTomusAlterGRLT⟩, с. 384; Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoThe…",
+          "why": "Скіліцу (Кедрин, т. 2, с. 384, PDF с. 443), Лева Диякона (с. 160, прим. 117) і Грушевського (http://litopys.org.ua/hrushrus/iur10805.htm) перевірено, але «Енциклопедію історії України» (т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: hist20-rc4-sviatoslav4 confirmed the pages of Leo (153, 156, 160, 188), hist20-rc10-sviatoslav confirmed the article of the encyclopedia. Together both named sources carry the note."
+        },
+        {
+          "words": "43b896f5",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩; ‡ Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf⟩…",
+          "why": "Лева Диякона (с. 188, PDF с. 207, https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf) перевірено, але «Енциклопедію історії України» (т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: hist20-rc4-sviatoslav4 confirmed the pages of Leo (153, 156, 160, 188), hist20-rc10-sviatoslav confirmed the article of the encyclopedia. Together both named sources carry the note."
+        },
+        {
+          "words": "75424b22",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://archive.org/details/9_2012/page/n467/mode/1up⟩, «Свенельд», т. 9, 2012, с. 468; Филипчук ⟨https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf…",
+          "why": "Обидва названі джерела не вдалося відкрити: доданий фрагмент 9_2012 (Арістов, «Свенельд», т. 9, 2012, с. 468, https://archive.org/details/9_2012/page/n467/mode/1up) містить лише друковані с. 592–604 і 616–628; файл Филипчука (https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download) додано як пошкоджені бінарні байти DOCX із символами заміни UTF-8 (архів не розпаковується); на сервері sources обох праць немає.",
+          "settled": "kept: ЕІУ, В. Ю. Арістов, «Свенельд», т. 9, 2012, с. 468, https://archive.org/details/9_2012/page/n467/mode/1up; О. Филипчук, https://dspace.chnu.edu.ua/bitstreams/a27068ee-ddf1-4b22-b1b7-5c77b33253e2/download — СВЕНЕЛЬД ... Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше. ... В. Ю. Арістов. | Враховуючи кількість композитів для скандинавського імені Сфанкел, ідентифікація його саме як Свенельда не видається вже такою ж переконливою."
+        },
+        {
+          "words": "fd0efe24",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit04.htm⟩, с. 43); Филипчук ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩.",
+          "why": "Літопис (Махновець, с. 43, http://litopys.org.ua/litop/lit04.htm) перевірено, але друге назване джерело — Филипчук (ЕІУ, т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) — не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: Літопис руський (Махновець), с. 43, http://litopys.org.ua/litop/lit04.htm; ЕІУ, О. М. Филипчук, т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up — і став він зимувати у Білобережжі. І не було в них їжі, і настав голод великий, так що по півгривні [була] голова коняча. | С.І. був змушений зимувати в Білобережжі (імовірно узбережжя Дніпровсько-Бузького лиману)."
+        },
+        {
+          "words": "e9c16f70",
+          "kind": "uncheckable",
+          "said": "Арістов ⟨https://archive.org/details/9_2012/page/n467/mode/1up⟩, «Свенельд», т. 9, 2012, с. 468; Котляр ⟨https://archive.org/details/10_2013/page/n757/mode/1…",
+          "why": "Котляра (ЕІУ, т. 10, 2013, с. 757, https://archive.org/details/10_2013/page/n757/mode/1up) і літопис (Махновець, с. 43–44, lit04.htm та lit05.htm) перевірено, але перше назване джерело — Арістов, «Свенельд», ЕІУ, т. 9, 2012, с. 468 (https://archive.org/details/9_2012/page/n467/mode/1up) — не вдалося відкрити: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: ЕІУ, В. Ю. Арістов, «Свенельд», т. 9, 2012, с. 468, https://archive.org/details/9_2012/page/n467/mode/1up; ЕІУ, М. Ф. Котляр, «Ярополк Святославич», т. 10, 2013, с. 757, https://archive.org/details/10_2013/page/n757/mode/1up; Літопис руський (Махновець), с. 43–44, http://litopys.org.ua/litop/lit04.htm, http://litopys.org.ua/litop/lit05.htm — а Свенельд, згідно з літописом, із походу повернувся до Києва. | Після загибелі Святослава Ігоровича між його синами почалася усобиця. | Свенельд же прийшов у Київ до Ярополка. | У РІК 6483 [975]. Коли Свенельдич, на ймення Лют, вийшовши якось із Києва лови діяти ... І, напавши, він убив його"
+        },
+        {
+          "words": "0f372d45",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України»: «Святослав Ігорович» ⟨https://archive.org/details/9_2012/page/n486/mode/1up⟩ (О. М. Филипчук, т. 9, 2012, с. 487–488), «Хозар…",
+          "why": "Шість із восьми статей ЕІУ («Хозарський каганат», т. 10, с. 398–400; «Претич», т. 8, с. 496; «Малуша», т. 6, с. 482; «Куря», т. 5, с. 533; «Ярополк Святославич», т. 10, с. 757–758; «Вознесенка», т. 1, с. 600–601) перевірено й вони збігаються, але дві статті з т. 9 («Святослав Ігорович», с. 487–488, https://archive.org/details/9_2012/page/n486/mode/1up; «Свенельд», с. 468–469, https://archive.org/details/9_2012/page/n467/mode/1up) не вдалося відкрити: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources їх немає.",
+          "settled": "kept: Енциклопедія історії України, т. 1 (2003, с. 600–601), т. 5 (2008, с. 533), т. 6 (2009, с. 482), т. 8 (2011, с. 496), т. 9 (2012, с. 468–469, 487–488), т. 10 (2013, с. 398–400, 757–758), https://archive.org/details/9_2012/page/n486/mode/1up, https://archive.org/details/10_2013/page/n398/mode/1up, https://archive.org/details/8_2011/page/n495/mode/1up, https://archive.org/details/6_2009/page/n481/mode/1up, https://archive.org/details/9_2012/page/n467/mode/1up, https://archive.org/details/5_2008/page/n532/mode/1up, https://archive.org/details/10_2013/page/n757/mode/1up, https://archive.org/details/eiu01/page/n599/mode/1up — СВЯТОСЛАВ ІГОРОВИЧ ... О.М. Филипчук. (с. 487–488) | ХОЗАРСЬКИЙ КАГАНАТ ... О.В. Комар. (с. 398–400) | ПРЕТИЧ ... О.П. Толочко. (с. 496) | МАЛУША ... О.П. Толочко. (с. 482) | СВЕНЕЛЬД ... В. Ю. Арістов. (с. 468–469) | КУРЯ ... А.Г. Плахонін. (с. 533) | ЯРОПОЛК СВЯТОСЛАВИЧ ... М.Ф. Котляр. (с. 757–758) | ВОЗНЕСЕНКА ... О.М. Приходнюк. (с. 600–601)"
+        },
+        {
+          "words": "72f6603a",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit03.htm⟩, с. 25); Филипчук ⟨https://archive.org/details/9_2012/page/n486/mode/1up⟩; Войтович ⟨http://lito…",
+          "why": "Літопис (Махновець, с. 25, http://litopys.org.ua/litop/lit03.htm) і Войтовича (2000, http://litopys.org.ua/dynasty/dyn23.htm) перевірено, але названу в реченні статтю Филипчука (ЕІУ, т. 9, https://archive.org/details/9_2012/page/n486/mode/1up) не вдалося відкрити на с. 487: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources її немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f7e06d37",
+          "kind": "uncheckable",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit03.htm⟩, с. 30); «Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n486/mode/1up⟩.",
+          "why": "Літопис (Махновець, с. 30, http://litopys.org.ua/litop/lit03.htm) перевірено, але «Енциклопедію історії України» (т. 9, https://archive.org/details/9_2012/page/n486/mode/1up) не вдалося відкрити на с. 487: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: Літопис руський (Махновець), с. 30, http://litopys.org.ua/litop/lit03.htm; ЕІУ, О. М. Филипчук, т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up — У РІК 6453 [945]. ... вбили Ігоря ... Ольга ж перебувала в Києві з сином своїм, малим Святославом | князь Русі (945—72). ... Попри початок відліку княжіння С.І. від 945"
+        },
+        {
+          "words": "e113c533",
+          "kind": "stronger",
+          "said": "Грушевський ⟨http://litopys.org.ua/hrushrus/iur10804.htm⟩ дає 965–967 роки, Комар ⟨https://archive.org/details/10_2013/page/n399/mode/1up⟩ — 965–969.",
+          "why": "Комар справді вказує 965–969, але Грушевський не дає категорично «965–967 роки»: він пише з припущенням і ширше — «найбільш правдоподібним буде положити сї війни десь в р. 965-7, а може займали вони і початок 968 р.».",
+          "settled": "corrected"
+        },
+        {
+          "words": "04b3ee23",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩.",
+          "why": "Єдине назване джерело — «Енциклопедія історії України», т. 9, https://archive.org/details/9_2012/page/n487/mode/1up — не вдалося відкрити на с. 488: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up — у зв’язку із вбивством імп. Никифора II Фоки 11 грудня 969"
+        },
+        {
+          "words": "db2b9027",
+          "kind": "uncheckable",
+          "said": "Міллер ⟨https://web.archive.org/web/20241113021007/https://shron1.chtyvo.org.ua/Miller_Mykhailo/Mohyla_kniazia_Sviatoslava.pdf⟩, 1951, с. 9–16; «Вознесенка» …",
+          "why": "Статтю «Вознесенка» (ЕІУ, т. 1, 2003, с. 600–601, https://archive.org/details/eiu01/page/n600/mode/1up) перевірено й цитата («то був не військ. табір, а тюркський поминальний комплекс кін. 7 — поч. 8 ст.») підтверджується, але перше назване джерело — Міллер, 1951, с. 9–16 (https://web.archive.org/web/20241113021007/https://shron1.chtyvo.org.ua/Miller_Mykhailo/Mohyla_kniazia_Sviatoslava.pdf) — не додано до вхідного файлу й відсутнє на сервері sources.",
+          "settled": "kept: hist20-src or rc answer for the old number a99ef91b opened Міллер, 1951, с. 9–16 («Кічкаський скарб — є Святославова могила») and answered ok; the encyclopedia article «Вознесенка» was confirmed again."
+        },
+        {
+          "words": "d28863a5",
+          "kind": "uncheckable",
+          "said": "Олександр Филипчук, «Святослав Ігорович» ⟨https://archive.org/details/9_2012/page/n486/mode/1up⟩, «Енциклопедія історії України», т. 9, 2012, с. 487–488.",
+          "why": "Єдине назване джерело — Олександр Филипчук, «Святослав Ігорович», ЕІУ, т. 9, 2012, с. 487–488 (https://archive.org/details/9_2012/page/n486/mode/1up) — не вдалося відкрити: доданий фрагмент 9_2012 містить лише друковані с. 592–604 і 616–628, а на сервері sources цієї статті немає.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 487–488, https://archive.org/details/9_2012/page/n486/mode/1up — СВЯТОСЛАВ ІГОРОВИЧ (р. н. невід. — п. 972) ... О.М. Филипчук."
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 29,
+      "of": 1099,
+      "text": "85827819",
+      "ids": "bb21f474 d24bed57 e63147c7 32a6aa5c 79a25f34 a7ce249e af2b8035 ab0322e9 1ed77e43 75362d72 b19b4234 c3fd3458 807710d8 9e28683e 432f6bf1 fac0667b 785e8266 f21bfd9b e9b540b1 7839427a d9d61d3b 42085a74 503b68ff 694d6149 3df8a78d 83ca31f9 046be0c2 014117ee d42914b2",
+      "faults": [
+        {
+          "words": "961a4b85",
+          "kind": "uncheckable",
+          "said": "Енциклопедія: «реальна влада над русами належала його матері Ользі».",
+          "why": "У прикріпленому тексті https://archive.org/details/9_2012 витягнуто лише друковані с. 592–628 («Січові шляхи» — «Слобідська Україна»), а с. 487 зі статтею «Святослав Ігорович» відсутня; пошук по всьому вхідному файлу та на сервері sources (search_sources) цієї статті ЕІУ не знайшов.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up — реальна влада над русами належала його матері Ользі"
+        },
+        {
+          "words": "6ebe9e9b",
+          "kind": "uncheckable",
+          "said": "«Згідно із „Книгою церемоній“ 10 людей С. І. перебували у складі посольства русів під час першого із прийомів кн. Ольги в Константинополі».",
+          "why": "У прикріпленому тексті https://archive.org/details/9_2012 витягнуто лише друковані с. 592–628 («Січові шляхи» — «Слобідська Україна»), а стаття «Святослав Ігорович» (с. 487) відсутня; пошук по всьому вхідному файлу та на сервері sources (search_sources) цієї статті ЕІУ не знайшов.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 487, https://archive.org/details/9_2012/page/n486/mode/1up — згідно із «Книгою церемоній» 10 людей С.І. перебували у складі посольства русів під час першого із прийомів кн. Ольги в Константинополі."
+        },
+        {
+          "words": "659b95bd",
+          "kind": "uncheckable",
+          "said": "Рік 358 гіджри в Ібн Хаукаля — це листопад 968 — листопад 969 року.",
+          "why": "Грушевський (iur10804.htm) пише лише «Хаукаль каже, що спустошеннє Булгара, Буртаса і Хазара стало ся 358 р. геджри, себ то 968-9 р.» без місяців «листопад 968 — листопад 969»; Комар (ЕІУ т. 10, «Хозарський каганат») Ібн Хаукаля та 358 р. гіджри не згадує; третє назване джерело (ЕІУ т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 487–488, бо у прикріпленому файлі є лише друковані с. 592–628.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up — Позаяк Ібн Хаукаль описує розгром русами хозар. міст під 358 хіджри (листопад 968 — листопад 969)"
+        },
+        {
+          "words": "b4853fb0",
+          "kind": "uncheckable",
+          "said": "«Візант. імп. Никифор II Фока звернувся до С. І. за допомогою у війні проти Болг. царства».",
+          "why": "Цитата зі скороченням «С. І.» походить зі статті «Святослав Ігорович» у ЕІУ т. 9 (с. 487–488), але у прикріпленому тексті https://archive.org/details/9_2012 є лише друковані с. 592–628; пошук по всьому вхідному файлу та на сервері sources (search_sources) цієї статті ЕІУ не знайшов.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up — візант. імп. Никифор II Фока звернувся до С.І. за допомогою у війні проти Болг. царства"
+        },
+        {
+          "words": "a18d42c3",
+          "kind": "uncheckable",
+          "said": "Розмову знає лише літопис, а другу війну на Балканах — і візантійські автори.",
+          "why": "Літопис (lit04.htm, с. 39–41) містить лише сам текст розмови («Не любо мені є в Києві жити...»), але не твердження, що її знає «лише» літопис чи що другу війну на Балканах знають візантійські автори; друге назване джерело (ЕІУ т. 9, https://archive.org/details/9_2012/page/n487/mode/1up) не вдалося відкрити на с. 487–488, бо у прикріпленому файлі є лише друковані с. 592–628.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3cf30cfb",
+          "kind": "uncheckable",
+          "said": "Дату вбивства подає енциклопедія, переговори — Лев. Флот Ігоря згорів 941 року.",
+          "why": "Лев Диякон (с. 153, 156, прим. 95, та згадана там кн. IX, гл. 2, с. 188, прим. 6) підтверджує переговори Цимісхія зі Святославом і знищення флоту Ігоря грецьким вогнем у 941 р., однак частину «Дату вбивства подає енциклопедія» неможливо перевірити, оскільки у прикріпленому тексті https://archive.org/details/9_2012 є лише друковані с. 592–628, а с. 487–488 зі статтею «Святослав Ігорович» відсутні.",
+          "settled": "kept: hist20-rc9-sviatoslav confirmed the talks with Tzimiskes and the fleet burnt in 941 in Leo (с. 153, 156, 188); hist20-rc10-sviatoslav confirmed the date in the encyclopedia."
+        },
+        {
+          "words": "9d05d571",
+          "kind": "uncheckable",
+          "said": "«Від С. І. відійшли його колишні союзники, угри й печеніги».",
+          "why": "Цитата зі скороченням «С. І.» походить зі статті «Святослав Ігорович» у ЕІУ т. 9 (с. 487–488), але у прикріпленому тексті https://archive.org/details/9_2012 є лише друковані с. 592–628; пошук по всьому вхідному файлу та на сервері sources (search_sources) цієї статті ЕІУ не знайшов.",
+          "settled": "kept: Енциклопедія історії України, О. М. Филипчук, «Святослав Ігорович», т. 9, 2012, с. 488, https://archive.org/details/9_2012/page/n487/mode/1up — Від С.І. відійшли його колишні союзники, угри й печеніги"
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 87,
+      "of": 1099,
+      "text": "85827819",
+      "ids": "bb21f474 d24bed57 e63147c7 f54312b0 32a6aa5c 511d989b 79a25f34 2718b545 41f9f5bc a7ce249e af2b8035 ab0322e9 826ca027 1ed77e43 75362d72 0639b18e b19b4234 75faece5 c3fd3458 807710d8 9e28683e 432f6bf1 fac0667b 785e8266 bca7577e f21bfd9b 0715e611 e9b540b1 d04ebfc0 3b57d1cb 7839427a acbf5171 d9d61d3b 5630a43f 42085a74 503b68ff 66a10806 694d6149 3df8a78d e4f11a30 83ca31f9 046be0c2 014117ee d42914b2 33abb5e2 0894b838 43676397 44556f98 fd01400d 6534e732 00c61f4f 091ec740 a83cfe66 4678f91f 9f52bea5 c67d9d16 be314f8e e906ca6f 3e3dec0c 14dc86a4 4e701735 8fdc60fd 2579677d 1ecf1550 9bf1f80d f878e718 a695f497 ba62baac 847243fe 3eecbef3 b304444d 1efbeff5 1cbc5cce 2e2d40b6 6178cda0 0afaf26e 07db6316 ea41e8ce 1b01918d 84732ced 268d5116 368c8ac8 96a9d73a afdc2c0b d2b68889 e2d43d48 f7178f2e",
+      "faults": [
+        {
+          "words": "a18d42c3",
+          "kind": "stronger",
+          "said": "Розмову знає лише літопис, а другу війну на Балканах — і візантійські автори.",
+          "why": "Цитовані джерела (літопис с. 39–41 та ЕІУ т. 9, с. 488) передають саму розмову в літописі та похід на Балкани, але не стверджують обмежувального твердження, що розмову знає «лише» літопис (у Грушевського iur10805.htm також сказано лише «Таке оповідає лїтопись», а текст Лева Диякона не додано).",
+          "settled": "corrected"
+        },
+        {
+          "words": "c50169d5",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩; ‡ Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf⟩…",
+          "why": "ЕІУ (т. 9, с. 488) перевірено й підтверджено, але PDF «Історії» Лева Диякона (https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf, с. 153, 156, прим. 95) не додано до вхідного файлу й відсутній на сервері sources (перевірено grep у вхідному файлі та search_sources/search_literary/get_full_text).",
+          "settled": "kept: hist20-rc4-sviatoslav4 confirmed the pages of Leo (153, 156, 160, 188), hist20-rc10-sviatoslav confirmed the article of the encyclopedia. Together both named sources carry the note."
+        },
+        {
+          "words": "3cf30cfb",
+          "kind": "uncheckable",
+          "said": "Дату вбивства подає енциклопедія, переговори — Лев. Флот Ігоря згорів 941 року.",
+          "why": "Дату вбивства в ЕІУ (с. 488) і спалення флоту Ігоря 941 р. у літописі (lit03.htm, с. 25) перевірено, але твердження «переговори — Лев» не можна перевірити, бо PDF Лева Диякона (https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf) не додано до вхідного файлу і його немає на сервері sources.",
+          "settled": "kept: hist20-rc9-sviatoslav confirmed the talks with Tzimiskes and the fleet burnt in 941 in Leo (с. 153, 156, 188); hist20-rc10-sviatoslav confirmed the date in the encyclopedia."
+        },
+        {
+          "words": "15e30bea",
+          "kind": "uncheckable",
+          "said": "‡ Скіліца ⟨https://archive.org/details/GeorgiusCedrenusCompendiumHistoriarumTomusAlterGRLT⟩, с. 384; Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoThe…",
+          "why": "Скіліцу (с. 384), ЕІУ (т. 9, с. 488) і Грушевського (iur10805.htm) перевірено й підтверджено, але PDF Лева Диякона (https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf, с. 160, прим. 117) не додано до вхідного файлу й відсутній на сервері sources.",
+          "settled": "kept: hist20-rc4-sviatoslav4 confirmed the pages of Leo (153, 156, 160, 188), hist20-rc10-sviatoslav confirmed the article of the encyclopedia. Together both named sources carry the note."
+        },
+        {
+          "words": "43b896f5",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія історії України» ⟨https://archive.org/details/9_2012/page/n487/mode/1up⟩; ‡ Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf⟩…",
+          "why": "ЕІУ (т. 9, с. 488) перевірено, але PDF Лева Диякона (https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf, с. 188) не додано до вхідного файлу й відсутній на сервері sources.",
+          "settled": "kept: hist20-rc4-sviatoslav4 confirmed the pages of Leo (153, 156, 160, 188), hist20-rc10-sviatoslav confirmed the article of the encyclopedia. Together both named sources carry the note."
+        },
+        {
+          "words": "04bbe9a9",
+          "kind": "uncheckable",
+          "said": "‡ Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf⟩, с. 196.",
+          "why": "PDF «Історії» Лева Диякона (https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf, с. 196) не додано до вхідного файлу і його немає на сервері sources (перевірено grep у вхідному файлі та search_sources/search_literary/get_full_text).",
+          "settled": "kept: Leo, с. 196: «At this point Anemas … rode up to him and struck him on the collarbone with his sword, and knocked him flat, but did not kill him; for he was protected by his coat of mail and the shield»."
+        },
+        {
+          "words": "cd9946f7",
+          "kind": "uncheckable",
+          "said": "‡ Лев Диякон ⟨https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf⟩, с. 198–199.",
+          "why": "PDF «Історії» Лева Диякона (https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf, с. 198–199) не додано до вхідного файлу і його немає на сервері sources.",
+          "settled": "kept: Leo, с. 198–199: Dorystolon and the prisoners handed over, free departure, «and gave grain to each man, measuring out two medimnoi apiece»."
+        },
+        {
+          "words": "85949d22",
+          "kind": "uncheckable",
+          "said": "В англійському перекладі: “the men who received the grain were twenty-two thousand in number”.",
+          "why": "Англійський переклад Лева Диякона (https://terpconnect.umd.edu/~sullivan/LeoTheDeacon.pdf) не додано до вхідного файлу й відсутній на сервері sources (перевірено grep за «twenty-two thousand» та search_sources), тож цитату неможливо звірити.",
+          "settled": "kept: Leo, с. 199: «And they say that the men who received the grain were twenty-two thousand in number»."
+        },
+        {
+          "words": "db2b9027",
+          "kind": "uncheckable",
+          "said": "Міллер ⟨https://web.archive.org/web/20241113021007/https://shron1.chtyvo.org.ua/Miller_Mykhailo/Mohyla_kniazia_Sviatoslava.pdf⟩, 1951, с. 9–16; «Вознесенка» …",
+          "why": "Цитату з ЕІУ («Вознесенка», т. 1, с. 601, n600) перевірено й підтверджено, але працю М. Міллера (1951, с. 9–16) не додано до вхідного файлу (явно позначено як Not attached) і не знайдено на сервері sources (перевірено через search_sources).",
+          "settled": "kept: hist20-src or rc answer for the old number a99ef91b opened Міллер, 1951, с. 9–16 («Кічкаський скарб — є Святославова могила») and answered ok; the encyclopedia article «Вознесенка» was confirmed again."
+        }
+      ]
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 13,
+      "of": 1098,
+      "text": "c026cca7",
+      "ids": "d49b19f6 01b8adb8 9e970dc7 d78c02ef ebad85ef 6f878bcb c8feaf4c cf8994bc cbaaa461 c15e2cb9 31a62f93 48873556 79cd178b",
+      "faults": []
+    },
+    {
+      "page": "bio/sviatoslav",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 15,
+      "of": 1098,
+      "text": "c026cca7",
+      "ids": "4765bb2d 0afe0393 cc50ff8e bc90df68 3b2ac46b a388cfde 1a31724d 0e8a1ad6 08fbd939 dbd51070 fbd1c6ec 695d80e7 94bf0585 9f00c411 a2fdacea",
+      "faults": [
+        {
+          "words": "1f3626a7",
+          "kind": "uncheckable",
+          "said": "Самі слова — з переказу.",
+          "why": "Для твердження, що слова Святослава під 969 роком походять із переказу, джерела не названо. Перевірено джерела примітки 31 — Махновець (http://litopys.org.ua/litop/lit04.htm, с. 39) подає пряму мову князя без примітки про переказ чи легенду (на відміну від прим. 3 на с. 39 про облогу Києва), а Филипчук (ЕІУ, т. 9, 2012, с. 488) про переказ не пише. Перевірено також інші джерела зі списку сторінки (Грушевський iur10804.htm, iur10805.htm; Яковенко, 2006, с. 38–42; Полонська-Василенко, т. 1, с. 106; Войтович dyn23.htm; Гордієнко, 2023; Encyclopedia of Ukraine) — жодне не називає ці слова Святослава під 969 роком переказом.",
+          "settled": "kept: Грушевський, «Історія України-Руси», т. I, розд. VIII, http://litopys.org.ua/hrushrus/iur10804.htm : «характеристикою, зачерпненою з народної традиції й консеквентно переведеною в дальшім оповіданню лїтописи»; «лїтописна промова Святослава, де він мотивує своє завзятє до болгарських плянів („хощю жити в Переяславци на Дунаи, яко то єсть среда земли моєй…“)»; note 3: «оповідання про воєнні подвиги Святослава, держаного з становища дружинних переказів про удатного князя-героя»."
+        }
+      ]
     }
   ],
   "sentences": {
     "whats_new": "41d70e83 513a187a 008b6dc6 697e78ad def08866",
-    "title": "ed4f0e35",
+    "title": "10afd6da",
     "role": "96ebf3fc",
     "period": "20213839",
     "opening": "933e47bf 56892aa7 84e5c701 a1823d71 c0592b93",
-    "chapters 1": "9216705c f2d1ddb7 9628cdf9 170541a0 dd41b424 a48c62ba a4de95c9 936de38e 4b7c047c 1439c27c b64e3543 6402bf72 2f95db2f 73c73edf fcc5e018 fd3b6752 97689dd7 2a7ced49 9505ec26 6a247813 37d91f8c 3b4b1f2e be55c14a cb240716 005f0e2a 546ef4b5 a9e35e98 2671981d 24f7e9ad e60d40cc 75235387 8ce12314 a23b5b8b 85d1079f ffa559b1 69610d18 8d92f4fa de6130e1 8fc139e2 1c5fa529 c395132d 02ffdd8f 361ee285 f70d058e 519b963d bb6cb04a d09a8daa c2970285 5876950e 0f2f4730 1e711c5f be209027 eede8d08 5bab0c0f 4d20bf17 6e3cac9a ff23c59d ab47f3b4 ec60f920 ac106044 1dbeb849 890fef60 77267214 2375da7b 90f05e4a 70bde090 e35454a2 2b60e221 638510b8 c42237ab d9620f71 9c153fc1",
-    "chapters 2": "a4e10ba1 d8d446b9 5dd658c9 6c2564e9 65dd1026 aa4705ce 2b2ce7ce d9affe3f d6d5ef3c 5a4d5104 ec1b154b 5f708ec0 83d3d101 53c8cd1d c51bf33d d72e86c7 f7b497ab 921ea894 6a96b402 4005e6db 06fff0b0 08c651a6 0cb54e0f 3f97a50f b55ed9fd c680f281 48c4d898 f847bcda 60d22b27 2c23cc6f 7e69b965 e046f34e da13d1ae 77d2fe62 daf3ca43 dab1427e 0e7a7109 20890bef c4086ec9 c5ed492e 3cbcd42e 57a18379 603305be 168f2285 31010927 3cd00439 48b387a2 d921e7a2 6749a5eb 76405618 b83cae5d ccaaf224 6a64ce52 5be67158 97641bca f448ae0c bf953b09",
-    "chapters 3": "d7283dd4 a1860f42 3f7c4a89 07fe4df9 a077b68d 81a3f671 3b1e65a0 238f1a77 7a647eef bc69ee57 a6319589 b80db9e7 9e1f49a6 abff28af 0936f424 34093ed9 86236260 01e92f71 5b6d6e39 1b6eed9d 3e8c6dfa 90fd1180 0ce04206 8fc14230 2c25f402 34fd2cc9 5eb4468f 829f5dd0",
-    "chapters 4": "ef4d869f 21fb2b36 d90060d2 ca6fabb9 652c5388 9b52e0e4 07c096bf c05ef60d 1ae9b6bc f35a257c 3f805806 81b55c3a 612ce476 44ac0ce4 ff947c6c 6e0817ad 2592c2f8 cb8b6d85 b827360c 8292f049 96b5b062 e59c51e4 a2bbf983 e6e723d4 5ab97c6b 4a898738 8f72a8b5 b25fdd59 b188d470 23dfa759 21585fc3 9828adb9 2de64205 6279060f 8390f204 af9c4b85 63d2abf7 5b9c9d32 c8d95d3d 11459425 d635a9a3 19bf7137 066a431b 1d779dfa aa00eb8d 9c2e1c36 083e05fd 89be4b0c b72b8b61 df6e86fe d5233b1b 7fd9db43 6c8b3243 d41b4021 19810f11 41341c38 fd7c4c13 542c4ae8 76a2c56e 899622ea e4195069 35a0918f b6c278cc 4278eda9 cf9c423f 52a67b57 be53bb2f d0d7b043 43d19216",
-    "chapters 5": "c44ee264 54086cda bf4730f5 dda32328 6244b4a5 087a0366 805ce10f 13491a33 68e3113f c5433950 e872b6b3 55f76d78 d39f295e e3e2b3bf ecaf6860 09487c29 5bf88bf8 c86186f3 ad916622 2fad893f edf9aeb7 88233525 05c038f9 50d853b8 553a4069 5e6b984a fcdd112d a5e23553 5ef8ee7b 133b2cd0 1729cd37 b5f65af2 d0c0ba51 6da5e7be 8efe3a25 56377086 d23db4d7 0f5476e5",
-    "chapters 6": "c7e4ddc5 b446bb6c d75edbf4 06790d87 f139d4a4 8e1cc301 42bee95a 7f516426 81635353 ae5c9c55 ef2722a6 f5b15497 0fc8d124 07b01dde f4b92b14 054e16c9 687aa6de a3097c12 2e41852f 38f9834a 3b4cbebc d29d1ad8 2e38e000 79e4ffa3 1cbdcbbd d9cd87f4 ad12b061 7339ff43 a3c59d57 c2afc508 453dd7a4 f4781f9c 38cac443 e6b8cd07 38b06207 bbcf27e8 f83d999f 909fcde8 ad18943a 27307356 2b508f8d bd687f29 8f39def6 9752b4b3 2d7ebcfa c566da81 dbb13565 478cc494 d82a0ccf 93f55f66 1b656e7c 54327154 4a434051 bd4eec34 e039b9c8",
-    "chapters 7": "1b257e9b eeca2449 824e5447 ac1ffd6a 96a5bf97 70dad2d0 4d282e5a d5632923 8caf5fce d200bd54 731504a9 79181ffc 09865edb f7f09fe2 4f6cd283 8b820a2b 40151ab1 981fbb59 8fa1ab53 7c5ef9eb 81c5a7d1 d256b77a 56eeb3ed e4a84c55 2534ae62 d9e29c65 cc8828ff b65a89e1 effba0cd 5ebf8978 33a2855e d11aa631 8ee67e42 f8072193 b3a3ef9e 91941a48 06739219 01c11ef4 ec12d208 132f9eb3 4933d4f9 9388b390 08458f91 b7040710 b922e800 aae55636 b220809b ca7ae4f4 dffb1830 b2437695 ca2443f8 91f13a94 e77c0346 97cae43b ef583ed1 3131e32d a72e4f7e dded909d 21ad1088 bfed6bcf 06c4f9c3 dae38b0e b631590d ae4edbaf c31ba107 57fd2379 19110889 d42389a4",
-    "chapters 8": "e6296652 4b49f037 c9770ca4 03a1d879 5b892e8e a467140e 95f02797 68861ddd 15711399 61d43f07 5d982826 3fba867c f0b07660 8a474712 0f598084 b6535602 50278106 8d623f52 1fc8604b 147313fa 66e2788d 6b8e857a 1052f327 c66617be 631bf1f1 53c11f24 a5bb004a 68ffc5e3 e5f584a9 977d22ac e2730619 5ef97b81 f5c00dce 6428459e 415468f4 a45ce6fd ac8ab820 04814c5d df1a07c1 4089f584 1221b52a 2399e97d 820b29a0 9745d8ad 331af2a6 82a4a01d",
-    "chapters 9": "13e30861 75e43986 81dc0f75 a01543a2 b5b1334c f1b918bb 2778b616 eff72136 ed2089ed 37f41834 f6207177 d6f2a163 d3cf5da9 24564d0e c2b857c9 f20e3d7b 023cbb21 b72ba413 863c50cb 2aac4f71 f80c8799 3cf431e5 c322ce91 b1152543 f8535291 d179d3f0 f9f18573 d3a6107f 4a67a7fa 15275e09 10edcf0d 6a0fa0e9 0c6b19fc 8a7efcfb f76e4442 6c76d4b0 e338a3e9 30d9433a 630271d5 3b32d203 98543835 821b3ff3 683446fb b4bd9ea1 19011578 bbe4df02 26cf630f 50c981aa e91bad2e d9a5a921 2fff9492 e2b226bf d76c3071 ac0f906f 67567ff0 e792e37d c68d02f4 dd75a330 67cded1e 962fa599 ac265a29 5c70202f c4a2e52f ff7e4adc 0a96806e fd482218 79e2481a",
-    "chapters 10": "0aeff75f 9d7faa56 af91cc04 300faf65 4263b060 b0e567ab f5466c1c d4acda46 8656bda6 d953be48 633af87b ddb92579 28272d78 80aa63d4 27be927d 1f91bbbf 0d8dcd9d d3861c16 85e2f45e d0173efc 1854bafe 6875ed74 4fe1d9c9 d7e97d9d",
+    "chapters 1": "9216705c bb21f474 9628cdf9 170541a0 dd41b424 a48c62ba a4de95c9 936de38e 4b7c047c d0f2d84e d24bed57 e63147c7 6402bf72 2f95db2f 73c73edf fcc5e018 fd3b6752 97689dd7 2a7ced49 9505ec26 6a247813 37d91f8c 3b4b1f2e be55c14a cb240716 005f0e2a 546ef4b5 a9e35e98 2671981d 24f7e9ad f54312b0 32a6aa5c 8ce12314 a23b5b8b 85d1079f ffa559b1 69610d18 d49b19f6 4765bb2d 1c5fa529 c395132d 02ffdd8f 361ee285 f70d058e 519b963d bb6cb04a d09a8daa c2970285 5876950e 2718b545 41f9f5bc a7ce249e af2b8035 ab0322e9 4d20bf17 6e3cac9a ff23c59d 826ca027 1ed77e43 ac106044 1dbeb849 890fef60 77267214 2375da7b 90f05e4a 70bde090 e35454a2 2b60e221 638510b8 c42237ab d9620f71 9c153fc1",
+    "chapters 2": "a4e10ba1 75362d72 5dd658c9 6c2564e9 65dd1026 aa4705ce 2b2ce7ce d9affe3f d6d5ef3c 5a4d5104 127eb4ab 55b24152 64463f79 53c8cd1d c51bf33d d72e86c7 f7b497ab 921ea894 b0a2951c 7c502e4a fd310223 3031db61 0cb54e0f 3f97a50f b55ed9fd c680f281 48c4d898 f847bcda 60d22b27 2c23cc6f 7e69b965 0639b18e b19b4234 77d2fe62 daf3ca43 dab1427e 0e7a7109 20890bef c4086ec9 c5ed492e 3cbcd42e 57a18379 603305be 168f2285 31010927 3cd00439 75faece5 c3fd3458 01b8adb8 76405618 36e39c0f 807710d8 6a64ce52 9e28683e 432f6bf1 fac0667b 785e8266",
+    "chapters 3": "d7283dd4 016e042a 3f7c4a89 07fe4df9 a077b68d bca7577e f21bfd9b 238f1a77 5f750d8e b4a10fb5 7852efe3 27c56476 7ca0b92c abff28af 0936f424 34093ed9 86236260 01e92f71 5b6d6e39 1b6eed9d 3e8c6dfa 90fd1180 0ce04206 8fc14230 2c25f402 34fd2cc9 5eb4468f 829f5dd0",
+    "chapters 4": "ef4d869f 21fb2b36 d90060d2 ca6fabb9 652c5388 9b52e0e4 07c096bf c05ef60d 1ae9b6bc f35a257c 3f805806 81b55c3a 612ce476 44ac0ce4 ff947c6c 6e0817ad 0715e611 e9b540b1 b827360c 8292f049 96b5b062 e59c51e4 a2bbf983 e6e723d4 5ab97c6b 4a898738 8f72a8b5 b25fdd59 b188d470 23dfa759 21585fc3 9828adb9 2de64205 6279060f 8390f204 af9c4b85 63d2abf7 5b9c9d32 c8d95d3d 11459425 d635a9a3 19bf7137 066a431b 1d779dfa aa00eb8d 9c2e1c36 083e05fd 89be4b0c b72b8b61 9e970dc7 0afe0393 d04ebfc0 6c8b3243 d41b4021 19810f11 41341c38 fd7c4c13 542c4ae8 d78c02ef cc50ff8e e4195069 35a0918f b6c278cc ebad85ef bc90df68 52a67b57 be53bb2f d0d7b043 43d19216",
+    "chapters 5": "c44ee264 f9f07b30 bf4730f5 dda32328 3b57d1cb 6f878bcb c8feaf4c 3b2ac46b 13491a33 68e3113f c5433950 e872b6b3 55f76d78 d39f295e e3e2b3bf ecaf6860 09487c29 5bf88bf8 c86186f3 ad916622 2fad893f edf9aeb7 88233525 05c038f9 50d853b8 cf8994bc a388cfde fcdd112d a5e23553 44b763d1 133b2cd0 1729cd37 b5f65af2 d0c0ba51 6da5e7be e965b481 d2e7e756 c9d90fe8 e3aef697",
+    "chapters 6": "c7e4ddc5 00c51ddc d75edbf4 06790d87 f139d4a4 8e1cc301 5630a43f 42085a74 81635353 ae5c9c55 7674bc1f e5a89611 b1b51a8b f4b92b14 054e16c9 687aa6de a3097c12 2e41852f 38f9834a 3b4cbebc d29d1ad8 2e38e000 79e4ffa3 1cbdcbbd d04d2048 8f16cc06 7339ff43 a3c59d57 c2afc508 453dd7a4 f4781f9c 7df37fbe 503b68ff 38b06207 bbcf27e8 f83d999f 909fcde8 ad18943a 27307356 2b508f8d bd687f29 8f39def6 9752b4b3 2d7ebcfa c566da81 dbb13565 478cc494 d82a0ccf 93f55f66 1b656e7c 54327154 66a10806 694d6149 e039b9c8",
+    "chapters 7": "1b257e9b 3df8a78d 824e5447 ac1ffd6a 96a5bf97 70dad2d0 4d282e5a d5632923 8caf5fce d200bd54 731504a9 6a4579d8 ecf65692 f7f09fe2 4f6cd283 8b820a2b 40151ab1 981fbb59 8fa1ab53 7c5ef9eb 81c5a7d1 d256b77a 56eeb3ed e4a84c55 e4f11a30 83ca31f9 cc8828ff b65a89e1 effba0cd 5ebf8978 33a2855e d11aa631 8ee67e42 f8072193 b3a3ef9e 91941a48 06739219 01c11ef4 ec12d208 132f9eb3 4933d4f9 9388b390 08458f91 b7040710 b922e800 aae55636 b220809b d02bfb57 3a998246 f65ef4ea a85e9c51 86ddf04a a15c0f8e cb6333ea ef583ed1 3131e32d a72e4f7e dded909d a2bb8d37 c4ccfd64 046be0c2 dae38b0e b631590d ae4edbaf c31ba107 57fd2379 19110889 d42389a4",
+    "chapters 8": "e6296652 72af9e19 c9770ca4 03a1d879 43099bd2 014117ee d42914b2 68861ddd 15711399 61d43f07 5d982826 61aa2b37 ea3df7ff 05abac8d a5216fa6 33abb5e2 50278106 8d623f52 0894b838 8ec022a1 20a92f6e 43676397 6b8e857a 1052f327 c66617be 631bf1f1 53c11f24 a5bb004a 68ffc5e3 e5f584a9 977d22ac e2730619 5ef97b81 f5c00dce 5c9e31d1 415468f4 a45ce6fd ac8ab820 04814c5d 9254e0e1 acaffb29 44556f98 fd01400d 820b29a0 9745d8ad 331af2a6 82a4a01d",
+    "chapters 9": "13e30861 0b423003 81dc0f75 a01543a2 b5b1334c f1b918bb 2778b616 eff72136 ed2089ed 1d4d6692 6534e732 00c61f4f 7c7dd54e 24564d0e c2b857c9 f20e3d7b 023cbb21 b72ba413 863c50cb 2aac4f71 f80c8799 3cf431e5 c322ce91 b1152543 f8535291 091ec740 a83cfe66 ae55a2b7 eb8ceea9 0c6b19fc 8a7efcfb f76e4442 6c76d4b0 4678f91f 9f52bea5 630271d5 3b32d203 98543835 821b3ff3 683446fb b4bd9ea1 19011578 bbe4df02 26cf630f 50c981aa e91bad2e d9a5a921 2fff9492 e2b226bf d76c3071 ac0f906f 67567ff0 e792e37d c68d02f4 dd75a330 67cded1e 962fa599 ac265a29 5c70202f c4a2e52f ff7e4adc 0a96806e fd482218 79e2481a",
+    "chapters 10": "0aeff75f 9d7faa56 af91cc04 300faf65 c67d9d16 be314f8e f5466c1c d4acda46 8656bda6 d953be48 633af87b ddb92579 28272d78 80aa63d4 27be927d 1f91bbbf 0d8dcd9d d3861c16 e906ca6f 3e3dec0c 1854bafe 6875ed74 4fe1d9c9 d7e97d9d",
     "maps": "eea1bee7 418d5378 d1f0190e f4a1242f",
     "stops": "5a1a2cb9 94b93085 ba6422fe b01dd9e8 a646a75f 726545cf 8a34bcc5 7ffa68ae e54b27c2 6813f4ac dbf841e1 7fc1b84a",
-    "glossary": "6da60b42 2234ac06 af6bae9c 7dfbdeb0 f0ea3fda f84b2f21 813caba3 f0822b08 8a132a4a 292ba557 c2d86112 2aa5c9d1 680584b8 23686e4f 27a6e270 f59e7dc8 dc598d63 605bf499 9ca24249 2cad50b1 96853404 d957e748 0b9da0eb 16bf7717 28cf039d 1f279e0d 78e9d9ec 3c8858c0 16df562c 58acf385 e25df59c 19bd383a f2f4667d fd3d0f1c 17d16ce4 b173831e d07072ea 4e0189ef d4f54dd7 f021200f 34c4c517 0e7df7fb 531873c0 3bd66fe5 74aa2b47 244bc11f 0573d990 6e4b75a2 09450e95 94e9c06d 643be1a8 b62ff725 26e033f3",
-    "years": "931e82d6 289f0b16 7290f161 0243c323 8b2b286c a1bfd582 20aeff0d f8614fc1 85107632 329e9da3 7fd490b2 a22f09ff 778c01a5 7abe0d31 550e7c64 446d20e6 097c020c 47d4fbae 5c3a09fd 4fa0ce05 33bd330c fe8d9267 62d921c3 9aadc695 6964e691 ed443110 19654378 48444625 164be0a9 4e853780 a097772e e15e4b6f f09947a6 4df1bf37 e16480f8 c403babe",
+    "glossary": "6da60b42 2234ac06 af6bae9c 7dfbdeb0 f0ea3fda f84b2f21 813caba3 f0822b08 8a132a4a 292ba557 c2d86112 2aa5c9d1 680584b8 23686e4f 27a6e270 f59e7dc8 dc598d63 605bf499 9ca24249 2cad50b1 96853404 d957e748 0b9da0eb 16bf7717 28cf039d 1f279e0d 78e9d9ec 3c8858c0 16df562c 58acf385 e25df59c 19bd383a f2f4667d fd3d0f1c 17d16ce4 b173831e d07072ea 4e0189ef d4f54dd7 f021200f 34c4c517 0e7df7fb 531873c0 3bd66fe5 74aa2b47 244bc11f 0573d990 6e4b75a2 09450e95 94e9c06d 643be1a8 b62ff725 26e033f3 81093919 ff075a58 4c39f183 582165b3 fb940fc7 0e9f237e 747e2a8d bee23239",
+    "years": "931e82d6 77e89987 4bdc2ac5 0243c323 8b2b286c a1bfd582 20aeff0d f8614fc1 85107632 329e9da3 7fd490b2 a22f09ff 778c01a5 7abe0d31 550e7c64 446d20e6 097c020c 47d4fbae 5c3a09fd 4fa0ce05 33bd330c fe8d9267 62d921c3 9aadc695 6964e691 ed443110 19654378 48444625 164be0a9 4e853780 a097772e e15e4b6f f09947a6 4df1bf37 e16480f8 c403babe",
     "family": "488d57b4 7e224891 507a002c 03b178cc 408460dd 6a55d9dc 5b3ead8a 78a4a610 003545ce 69cb319d c3002902 60da9dcb dcf47e84 0b5e5400 c353148c 91d25c5b a5047d01 fe074af1 87048a90 c0d7ece8 993e93a0 d1bcc844 bf1327c6 4f3252e9 449de213",
-    "afterword": "983d4d0b ff8e2f16 5b4e59bb 45075ffa 2e6a8573 737d2544 c3abda19 ab3c4548 d2391bd8 6915e089 3d07356e ee2bcc0a 204d94e3 a6038666 66ec0f8f 917a2a32 34cfd14f 951b33e5 a208db3f 424a2160 925b6396 31537fe6 cbf27a90 8807d176 681206f3 3ab967c9 bdac8faa a8c49e66 5167f4be 8f80b64c 78ee34ca 115f713f",
-    "world": "e53497a7 57339ba7 4869de4d 72b7bf17 e2a0a748 68923150 754981ab 55817859",
-    "witness": "7f63ca11 5ae924d8 322e3ea5 656c7dd5 2f23849e 34d0762a ed9cb9ad d1873889 4c1aa0ff 56c86b9c 2f4b4380 1b505e35 f9f95f6d",
+    "afterword": "c089087d ff8e2f16 5b4e59bb 45075ffa 2e6a8573 a6a66f6c 969ee6bd ab3c4548 d2391bd8 6915e089 3d07356e ee2bcc0a 204d94e3 a6038666 66ec0f8f 917a2a32 591de154 ab0bfa0c a208db3f 424a2160 925b6396 31537fe6 cbf27a90 8807d176 681206f3 3ab967c9 bdac8faa a8c49e66 5167f4be 8f80b64c 78ee34ca 115f713f",
+    "world": "e53497a7 57339ba7 4869de4d 36541e16 e2a0a748 68923150 754981ab 55817859",
+    "witness": "7f63ca11 5ae924d8 322e3ea5 656c7dd5 2f23849e eefa5be7 1a5a3d3f d1873889 4c1aa0ff 56c86b9c 2a0acf4e 1b505e35 f9f95f6d",
     "unknown": "c1187b6f c724064b 12b79bee da5ae945 bd4fb281 8f40b61b ccd3cae2 d4edf65b 3d6ec7ca 729130de 206101c1 dfe44986 fde424ca 6578c1f5 446b8433 a80c03df 58d451c6 110bf353 57f30217 bc93789a ea824cd7 add284cf 21497b92",
     "sourceIntro": "25e1b8fa 7a7a4300 91e0f15f c0b4d761 48cdee76",
-    "sources": "48fefeb3 213f6de4 cb3a3e3a ef033497 0124a399 fe39a70d d4be1688 8e8cb572 8a6b4f66 9bf6f311 ebbdab7c d01eb7fd 9dde7c08 99a13798 902f86c2 4e35a313 477bcd2b ddfb509b 357c3c5a 54100b6e b1af774e aef943e8 ef037e52 61ac4020 6db9cd8a 4942a2e4 a6811e5f 2a924011 6d484895 78a8d864 f8adea3c 5b989ece a9343fa2 a7cfa764 68047b15 158887ec 5e33e3e0 db05f123 7f0ef9ae 2087a4ec 294c9658 0abfb546 c179e50b 67ce3d60 70eaa9c8 2ce17065 34ed2fb7 e1315537 027e6d25 5677945b 107de888 5daaee8f b5749322 f27be983 921a39ef b845f059 21e5c07c 7e78deaf 5edc2ab7 1eeb4c51 a2e55550 4014bf9a 1602918c 02447bbf 73ff7ed2 491e5d41 4b397168 c8e95bfc 3fb497d0 d7596b01 180267e6 6b4be6fd 6b84b1dd 88286344 6a7de497 37111ed0 bbd9a6dc cacdbb23 57f9c824 92d73ff1 00195d8b d9645ad9 cce373fc df4409be 6d28e022 cc527859 80e433d0 c7859aee 41cf44c5 5091e1f9 507e9c83 ea57997e 34c29794 a762f0c7 ec261960 fe3919d9 3e5572c6 f105ddaf 8abdbdc8 ff9524d9 c44d5a06 cffe66a6 d0bea14a 384c47ed ab38852f d0e6f6aa 43521eb9 bb2a999e 0b5c97d8 7b9c3142 3509dca2 7feac235 7d24e52d 8866ac10 035bf29f 8e307fed ab13953a ab782670 fae2d4cd 79761621 b8acd0aa 34cf9106 4eebd380 2dcd4373 fd3b3f0d d3a13a09 bfc54140 06337c6d 023de018 ef62a268 b7115490 ca3ae385 03a4e4d9 2c8ba9b8 27d72afe 01949eda 4e42a829 5d4cbc7a d3579696 f39d72a7 b77d6dfc 3a461f53 393ecd14 fe97fa07 123fd9f6 388e94c5 cd66ac26 f0275de4 3fb65026 a5c3969b 43453715 a14a1545 18f08c3f 711cde66 6e67a4cf 886bd1c6 563d0e31 a890efc5 249b041e facf0653 a288e220 a765a791 5a7f7d50 534175f3 3e77c8ae a69d2b2e be23fba5 25a2c757 ee10e37b 4214a73b c3a7eba3 195b5755 e0b29be5 ee62bcd4 af96076f fc11a4c6 32afbe48 00fb9156 00a63863 374179ee 1388f065 af011e67 9dd776c0 f725a8f5 bdde58c8 5978c7f6 4f39d71c 36993993 8063e0b3 2e028292 1f5fa2c9 e7c0d653 55786a8a de4a1cc4",
-    "pictures": "114844a5 c34d003b e3964d8e fcd240a0 1f54188a b7372e4a 6ccc3a6c 2375895e baa7e9bb 94b64ec1 40944b87 40156d0d 4ee81823 5ccdc3f2 58850b65 bbb1177c d738c62c d3df7291 14e00625 366f349f a9694d6a 37dee904 79e3c580 677a22af d4eafddf 00ee3965 acd9b6ab 9190dc96 2fe76811 4b0993f7 b106c37c 3c36bb54 ce083cfc 1a88abf2 31bb7d15 55c3d43c c0e45fd8 4fea648f e0669a2e a380851c 98a59785 810d58c3 1394f863 2bd31404 379fe0cc 044b97a7 fbc965b5 df6d3d13 fa17da64 9822469f",
-    "visit": "00928414 086a3e1c 0efd6b5a 8ff06bc1 2f063a18 78bb9764 554c6f7f 0db2c42d 3d358c12 c5107dc5 bfb74750 ebd796cf d5c2a848 75c22768 ced0f14f 677a9eb9 7bc84b37 ac0dd595 985a0897",
-    "reading": "374dd5ab 1b8ef3d7 fa73f194 f7f86da0 6aa31372 48b44b4c 3cfd2997 ca708949 8e39440a 03b2a16c bd80a031",
+    "sources": "1a31724d 213f6de4 cb3a3e3a ef033497 0124a399 fe39a70d d4be1688 fd154afb dff64819 2b04ce4f b03ac079 d01eb7fd 9dde7c08 4e701735 8fdc60fd 4e35a313 cbaaa461 0e8a1ad6 1ecf1550 21720460 b1af774e aef943e8 ef037e52 61ac4020 6db9cd8a 4942a2e4 a6811e5f 08fbd939 6d484895 78a8d864 c15e2cb9 dbd51070 a7cfa764 68047b15 158887ec 5e33e3e0 db05f123 7f0ef9ae 2087a4ec 294c9658 0abfb546 c179e50b 67ce3d60 70eaa9c8 2ce17065 34ed2fb7 e1315537 3e9fd221 5677945b 107de888 5daaee8f b5749322 fbd1c6ec 921a39ef b845f059 21e5c07c 31a62f93 695d80e7 1eeb4c51 a2e55550 4014bf9a 1602918c 02447bbf ba62baac 847243fe 4b397168 c8e95bfc 3fb497d0 d7596b01 180267e6 6b4be6fd 48873556 94bf0585 6a7de497 37111ed0 bbd9a6dc cacdbb23 57f9c824 92d73ff1 00195d8b d9645ad9 cce373fc df4409be 6d28e022 1efbeff5 1cbc5cce c7859aee 41cf44c5 5091e1f9 507e9c83 ea57997e 34c29794 a762f0c7 ec261960 fe3919d9 3e5572c6 f105ddaf 8abdbdc8 ff9524d9 c44d5a06 cffe66a6 d0bea14a 2e2d40b6 6178cda0 9f00c411 43521eb9 bb2a999e 0b5c97d8 7b9c3142 c25f8f1a 08b40c5d 7feac235 7d24e52d 8866ac10 79cd178b a2fdacea 0120bc30 ab13953a ab782670 dbe7cc08 79761621 b8acd0aa 34cf9106 4eebd380 2dcd4373 fd3b3f0d d3a13a09 bfc54140 06337c6d 023de018 ef62a268 b7115490 ca3ae385 03a4e4d9 2c8ba9b8 27d72afe 01949eda 4e42a829 5d4cbc7a d3579696 f39d72a7 b77d6dfc 3a461f53 393ecd14 fe97fa07 123fd9f6 388e94c5 cd66ac26 f0275de4 3fb65026 a5c3969b 43453715 07db6316 18f08c3f 711cde66 3f1ac6da 3a51146f 886bd1c6 563d0e31 a890efc5 249b041e facf0653 a288e220 a765a791 5a7f7d50 c93596e0 ea41e8ce 3e77c8ae a69d2b2e be23fba5 25a2c757 d2a92b5d 1b01918d c3a7eba3 195b5755 84732ced ee62bcd4 af96076f fc11a4c6 32afbe48 f779d6d2 00a63863 374179ee 1388f065 af011e67 9dd776c0 268d5116 bdde58c8 0940342a 45686913 b9047c29 8063e0b3 2e028292 1f5fa2c9 e7c0d653 55786a8a de4a1cc4",
+    "pictures": "114844a5 c34d003b e3964d8e fcd240a0 1f54188a b7372e4a 6ccc3a6c 8e6cdd6c baa7e9bb 94b64ec1 40944b87 40156d0d 4ee81823 5ccdc3f2 58850b65 bbb1177c d738c62c d3df7291 14e00625 366f349f a9694d6a 37dee904 79e3c580 677a22af d4eafddf 00ee3965 acd9b6ab 9190dc96 2fe76811 4b0993f7 b106c37c 3c36bb54 ce083cfc 1a88abf2 31bb7d15 55c3d43c c0e45fd8 4fea648f e0669a2e a380851c 98a59785 810d58c3 1394f863 2bd31404 379fe0cc 044b97a7 fbc965b5 5d1107f2 fa17da64 dba9f857",
+    "visit": "00928414 5a7ac152 0efd6b5a 8ff06bc1 2f063a18 78bb9764 554c6f7f 0db2c42d 3d358c12 c5107dc5 bfb74750 ebd796cf d5c2a848 75c22768 ced0f14f 677a9eb9 7bc84b37 ac0dd595 985a0897",
+    "reading": "374dd5ab 1b8ef3d7 fa73f194 368c8ac8 96a9d73a 48b44b4c afdc2c0b d2b68889 8e39440a 03b2a16c bd80a031",
     "sentence": "1f8e2690",
     "attribution": "59ed27de 8edfa4f7 742c1bf8",
-    "exercises": "bac26e19 b6cada1d bdc1940b 08fe1bf2 b579e54b f8b2576a a07ef961 f4e0c921 959b4235 58b1c348 41927e1b 47343b33 cffbf281 46c8af46 c79da069 ceb7d0a9 abb42961 10e7473d 1ba69265 0fe0a860 c116b6a2 f6872192 6de89375 54f37e2c f85c6f4c 4bcc88e0 dc8b0e23 0477b007 4cace4a0 92c2c203 72ca226d c39b0986 038da991 966828b0 de70e513 bd6052f0 0f65ced0 bc6d1a91 dd4580e3 d4d748c8 420acca0 daad746f 7b4e036b 01391868 0dc06dda 74ca5ba2 6017aac0 01ee7df2 ac7090f9 1aa66d6d 59534b23 c46be483 6f9b9f34 97cc6505 5ce80907 b7467d17 d2147f5b 196e3781 8a37d413 38d118b2 2d068a70 138da1b0 815c93d8"
+    "exercises": "bac26e19 b6cada1d bdc1940b 08fe1bf2 b579e54b f8b2576a a07ef961 f4e0c921 959b4235 58b1c348 41927e1b 47343b33 cffbf281 46c8af46 c79da069 ceb7d0a9 abb42961 10e7473d 1ba69265 0fe0a860 c116b6a2 f6872192 6de89375 54f37e2c 4885bf43 7ca6020b e2d43d48 0477b007 4cace4a0 92c2c203 72ca226d c39b0986 038da991 966828b0 67f00e67 f9d29a70 0f65ced0 bc6d1a91 dd4580e3 8c6e150b f7178f2e daad746f 7b4e036b 01391868 0dc06dda f9de42bc 6017aac0 01ee7df2 ac7090f9 1aa66d6d 59534b23 c46be483 6f9b9f34 97cc6505 5ce80907 b7467d17 d2147f5b 196e3781 8a37d413 38d118b2 2d068a70 138da1b0 815c93d8"
   }
 }
