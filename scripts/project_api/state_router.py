@@ -1,12 +1,4 @@
-"""Product half of the State API: the curriculum summary.
-
-Mounted at /api/state/ by the product entry, next to the machinery
-``lu_machinery.api.state_router`` (routing and GitHub budgets, manifest).
-
-``GET /api/state/summary`` is the full project snapshot. It is async: a warm
-``cache_get_or_compute_async`` hit is served on the event loop. The result is
-cached in memory for 60 seconds.
-"""
+"""Curriculum summary shared by the Monitor orient and overview projections."""
 
 from __future__ import annotations
 
@@ -14,20 +6,16 @@ import logging
 from datetime import UTC, datetime
 from typing import Any
 
-from fastapi import APIRouter, Depends, Query
-from lu_machinery.api.monitor_context import MonitorContext, get_ctx
+from lu_machinery.api.monitor_context import MonitorContext
 from lu_machinery.api.state_helpers import (
     cache_get,
     cache_get_or_compute,
     cache_get_or_compute_async,
     cache_get_with_age,
-    cache_invalidate,
     ctx_scoped_ttl_key,
 )
 
 from .state_coverage import compute_summary
-
-router = APIRouter(tags=["state"])
 
 STATE_SUMMARY_TTL_S = 60.0
 
@@ -85,13 +73,10 @@ def _with_state_meta(
     return payload
 
 
-@router.get("/summary")
-async def state_summary(fresh: bool = Query(False), ctx: MonitorContext = Depends(get_ctx)):
-    """Full project snapshot. One call replaces 5 bash scripts at session start."""
+async def state_summary(ctx: MonitorContext) -> dict[str, Any]:
+    """Return the curriculum summary and its cache age."""
     cache_key = _ctx_cache_key(ctx, "summary")
-    if fresh:
-        cache_invalidate(cache_key)
-    was_warm = (not fresh) and cache_get(cache_key, STATE_SUMMARY_TTL_S) is not None
+    was_warm = cache_get(cache_key, STATE_SUMMARY_TTL_S) is not None
     result = await cache_get_or_compute_async(
         cache_key,
         STATE_SUMMARY_TTL_S,
@@ -100,7 +85,6 @@ async def state_summary(fresh: bool = Query(False), ctx: MonitorContext = Depend
             project_root=ctx.roots.project_root,
             plans_root=ctx.roots.plans_root,
         ),
-        force=fresh,
     )
     aged = cache_get_with_age(cache_key, STATE_SUMMARY_TTL_S)
     return _with_state_meta(

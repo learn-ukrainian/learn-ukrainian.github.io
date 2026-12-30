@@ -1,7 +1,6 @@
 # Ops API Reference (Monitor stream)
 
-Product name: **Ops API** (Operator API + UI). Stream / launcher key remains
-`monitor` (`./start-cursor-driver.sh --epic ops-api`). This file path keeps the
+Product name: **Ops API** (Operator API + UI). This file path keeps the
 historic `MONITOR-API` name during progressive rename (#7919 / #7968).
 
 Base URL: `http://localhost:8765`
@@ -11,7 +10,7 @@ and `http://localhost:8765/redoc` (ReDoc).
 
 **Definition authority for the public surface**: the route contract registry in `lu_machinery/api/route_contracts.py` (the full `route_contracts` + `page_contracts` registry with `purpose`, `source_of_truth`, `freshness`, `consumers`, `overlap`, `stale_risk`, `recommendation`, `mutates`, `replacement`, and `response_schema_version` for every endpoint family and every dashboard page). Since lu-machinery 0.1.31 (machinery #756) the registry is no longer served over HTTP; `GET /openapi.json` is the live machine-readable route list.
 
-This (plus the live `meta` objects returned by many endpoints) is the enforced, machine-readable definition of the declared API surface. The running code in `lu_machinery/api/**` (the installed lu-machinery release) and `scripts/project_api/**` is the ultimate behavioral authority. `docs/MONITOR-API.md` is the human narrative. Dashboards are consumers/visualizers that should (and increasingly do) derive from the contracts. See `lu_machinery/api/route_contracts.py` and `tests/test_monitor_route_contracts.py`. The 2026-06-07 Monitor API/UI Audit (#2794) is the origin of this registry.
+This (plus the live `meta` objects returned by many endpoints) is the enforced, machine-readable definition of the declared API surface. The running code in `lu_machinery/api/**` (the installed lu-machinery release) and `scripts/project_api/**` is the ultimate behavioral authority. `docs/MONITOR-API.md` is the human narrative. Dashboards are consumers/visualizers that should (and increasingly do) derive from the contracts. See `lu_machinery/api/route_contracts.py` and `tests/api/test_route_contracts.py`. The 2026-06-07 Monitor API/UI Audit (#2794) is the origin of this registry.
 
 ## Code layout: machinery and product halves (C-4687)
 
@@ -21,24 +20,19 @@ for the operator and for agents.
 - **Machinery** — `lu_machinery/api/` in the installed lu-machinery release: fleet, runtime, delegate, comms, epics,
   occupancy, rules, session, orient composition, static delivery and the
   contract registry. It never imports product code.
-- **Product** — `scripts/project_api/`: curriculum state (`/api/state/*`
-  except `routing-budget` and `manifest`), dashboard, artifacts,
-  sources, site, batch, atlas jobs and `/api/telemetry/module-builds*`.
+- **Product** — `scripts/project_api/` contributes curriculum, wiki and governance
+  sections to orient, a sources availability flag to health, and providers for
+  fleet batches and Atlas. The product still mounts the overview used by the
+  local proxy and the batch heartbeat WebSocket.
 - **The one product entry** — `scripts/curriculum/monitor_paths.v1.json` names
   `product_api` (`scripts.project_api.entry`). `lu_machinery/api/product_contribution.py`
   imports it through `lu_machinery.ops.product_entry.load_configured_module(name,
   product_root=...)` and calls `build_api(context)`. The returned
   contribution carries the product routers (mounted ahead of the machinery
-  routers, with the static catch-all last), the explicit static-file map,
-  route and page contracts, orient sections, preload names, warmup hooks,
+  routers, with the static catch-all last), route contracts, orient sections,
+  preload names, warmup hooks,
   and the Atlas provider and fleet batch projection that fleet views read.
-- **Pages** — this checkout serves only the learn-ukrainian product pages: the
-  5 files in `scripts/project_api/static/` (the home `index.html`, the
-  curriculum dashboard, artifacts, the shared `monitor.css` and
-  `product-nav.js`). They are served only when the entry declares them. The machinery pages (fleet, epics, runtime, routing,
-  delegate, ACP, orient) are served by machinery at `/machinery`. `dashboards/`
-  stays only as an empty placeholder, because the machinery release builder still
-  lists it as a required live-data path.
+- **Pages** — `/` and `/machinery` serve the machinery home. The file browser API is available under `/files/`.
 
 ## Where agents onboard (not the HTML dashboards)
 
@@ -142,11 +136,6 @@ the long-lived Monitor daemon. Pass `?session=<uuid>` or header `X-Session-Id`
 
 - Session hit → `_telemetry.ctx` reflects that session's transcript;
   `caller_match: true`.
-- A fresh notebook observer heartbeat may supply the session-bound fallback
-  when the API host cannot read the notebook transcript: `_telemetry.source`
-  is `notebook-presence`, with `age_s` and the reported `ctx` (and optional
-  `window`). The fallback requires an exact matching session id and expires
-  after one heartbeat interval plus grace; it never selects another session.
 - No session param → `_telemetry.ctx` is `null`; `_telemetry.newest_transcript`
   is a compatibility diagnostic only and must never be treated as the caller's
   context state.
@@ -191,9 +180,8 @@ ETag and cache semantics are unchanged.
 The PR-tier invariant in
 [`tests/api/opsec_sweep/test_opsec_route_sweep.py`](../tests/api/opsec_sweep/test_opsec_route_sweep.py)
 enumerates the public FastAPI route tree at test time. Its denominator is the
-OpenAPI method/template set (276 operations in the reviewed snapshot) plus the
-WebSocket route set, cross-checked against a frozen route-tree digest. Every
-product page under `scripts/project_api/static/` is scanned as a static consumer as well.
+OpenAPI method/template set and schema-hidden API operations plus the
+WebSocket route set, cross-checked against a frozen route-tree digest.
 
 The test uses `TestClient(app)` without entering the lifespan context. Existing
 module seams are redirected to an isolated temporary store whose absolute path
@@ -262,7 +250,7 @@ atomically; the following manifest is the record of those boundaries:
 
 | Emitter family | Current path-bearing fields | Known consumers | PR-B shape | Schema version |
 | --- | --- | --- | --- | --- |
-| `session_streams_router.py` | `repo_root`, `db_path` (removed) | `tests/test_session_streams_api.py` | `repo: {role, sha}`, `store: {reachable, schema_versions}` | `session-streams.v3 — DONE` |
+| `session_streams_router.py` | `repo_root`, `db_path` (removed) | `tests/api/test_session_streams_api.py` | `repo: {role, sha}`, `store: {reachable, schema_versions}` | `session-streams.v3 — DONE` |
 | `repository_authority.py`, `preparation_state.py`, `state_router.py` | checkout and authority roots (removed) | `tests/test_orient_api.py` and preparation/state clients | `primary_checkout: {role, head_sha, dirty_count}`, `cwd_role` | `authority.v2 — DONE` |
 | `worktrees_router.py` | worktree filesystem paths | worktree dashboards and guardrail consumers | opaque worktree id, branch, role | `worktrees.v2` |
 | `comms_router.py`, fleet facade collectors | broker/fleet database paths | comms and fleet dashboards | `store: {reachable, kind}` | `comms.v2` (done #7182 PR-B) |
@@ -659,22 +647,19 @@ errors.
 
 ### `GET /api/occupancy[?host_id=x][&fresh=true]`
 
-Opaque host occupancy for drivers. Reads one shared in-process host-load cache. The default payload always enumerates opaque hosts `host-teacher` and observer-only `mac-operator` (plus any additional mapped hosts). Ghost `host-job` is not a default glance row and is not queryable unless mapped via `MONITOR_OCCUPANCY_HOST_IDS`. When the map is empty, the Linux API process fills `host-teacher` in-process (local load + seats) instead of `unavailable/unreachable`. The Mac row stays visible when the observer store is empty or Monitor just restarted; with no live observer or load it is `status: "unavailable"` and is never rendered idle by omission. Live observer heartbeats still merge into that row. Host mappings are configured via `MONITOR_OCCUPANCY_HOST_IDS` (`canonical=opaque-id,...`). Unmapped remote hosts return `status: "unavailable"` with `idle_or_empty: false` — unreachable burn is unknown, not proven idle. Canonical aliases are never used as JSON keys.
+The default occupancy view includes `host-teacher` and `mac-operator`. Additional hosts come from `MONITOR_OCCUPANCY_HOST_IDS`. An unavailable host has `idle_or_empty: false`.
 
 The Hosts panel of the machinery orient page (served by machinery at `/machinery`) displays each host's observation status, source age
 at lookup, occupancy, and error. Null or missing source age displays as unknown.
 Unavailable observations display unknown age even when the API supplies a placeholder
 zero. Stale and unavailable observations display unknown occupancy.
 
-Occupants are `{kind, agent, task_id, epic}` with `kind` in `driver | worker | job | service | observer`. Each host entry includes `occupant_count`, `ai_seats` (active agent seats), `burn_state` in `active | idle | unknown`, `burn_sources` with exactly `atlas_job`, `driver`, `foundry`, `service`, and `observer` entries (each `state` is `active | clear | unknown` and `observation_age_s` is non-negative), and the compatibility boolean `idle_or_empty`, which is true only when `burn_state` is `idle`. An active source makes the host active; a source read failure is unknown and never permits idle. `burn_state` derives only from `burn_sources` — occupants are active evidence only when their owning source is marked active. Sources, in order:
+Occupants are `{kind, agent, task_id, epic}` with `kind` in `driver | worker | job | service`. Each host entry includes `occupant_count`, `ai_seats` (active agent seats), `burn_state` in `active | idle | unknown`, `burn_sources` with exactly `atlas_job`, `driver`, `foundry` and `service` entries (each `state` is `active | clear | unknown` and `observation_age_s` is non-negative), and the compatibility boolean `idle_or_empty`, which is true only when `burn_state` is `idle`. An active source makes the host active; a source read failure is unknown and never permits idle. `burn_state` derives only from `burn_sources` — occupants are active evidence only when their owning source is marked active. Sources, in order:
 
 - atlas-job registry rows in `running` / `queued` / `submitted` / `needs_finalize`
 - the cached load `job_unit` when a unit is active
 - local session-stream epic-driver leases (active, unexpired). Attached to `MONITOR_OCCUPANCY_DRIVER_HOST_ID` when that value is an enumerated opaque host, otherwise to the opaque id of `ATLAS_JOB_SELF_HOST` when that token is mapped. Remote tmux seats are not scraped.
 - optional occupancy markers (`MONITOR_OCCUPANCY_MARKERS` file or directory, else `.agent/occupancy/markers` on the live checkout). Foundry / evidence-compiler agents feed the `foundry` source; other marker services feed `service`. Both publish `{kind, agent, task_id, epic, host_id}` with an `expires_at`. `idle_or_empty` stays false while those occupants are active.
-- observer heartbeats (`POST /api/observer/presence`) feed the `observer` source (working/blocked = active; idle-only = clear).
-
-Observer heartbeats appear under their explicit opaque `host_id` (or legacy `cloud-observer`; no CPU/RAM metrics, no SSH identity). Legacy `cloud-observer` probe status/age come from the newest live heartbeat against `PRESENCE_FRESHNESS_SECONDS` (not a hardcoded fresh/0.0). Notebook session rows carry an `instance_id` and may carry `ctx_tokens`/`window_tokens`; GUI rows use `instance_id: "gui"` and remain idle. Unreachable probes return `"status": "unavailable"` and `"error": "unreachable"` with no SSH/error text and no load metrics. Unavailable hosts still report `idle_or_empty: false` (burn unknown). The load freshness and stale bounds are the existing `HOST_LOAD_FRESH_S` and `HOST_LOAD_MAX_STALE_S` constants in `scripts/project_api/atlas_jobs_router.py`; this route does not redeclare them.
 
 Top-level `attention` may include empty-host alarms when a mapped host stays `idle_or_empty` for at least **15 minutes** (`EMPTY_HOST_IDLE_THRESHOLD_S`):
 
@@ -752,99 +737,12 @@ curl -s http://localhost:8765/api/occupancy | python3 -m json.tool
 }
 ```
 
-### `POST /api/observer/presence`
-
-Loopback-only heartbeat for Grok Bot, QA Engineer, Cursor, Codex UI, and notebook Claude sessions. This is **not** a RAM lease, not evidence of a live fleet registry row, and it does not write fleet-comms. Allowed `agent` values: `grok-bot`, `qa-engineer`, `cursor`, `codex`, `claude`; Claude requires an explicit notebook host. `kind` must be `observer`. `status` is `working | blocked | idle`. `task_id` is an optional issue/PR token for GUI/session rows. Optional `epic`, `summary`, opaque `host_id`, `instance_id`, non-negative bounded `ctx_tokens`, and `window_tokens` are validated. The store key is `(host_id or cloud-observer, agent, instance_id or default)`, so notebook sessions do not clobber one another or legacy cloud rows. `summary` is ack-only on the loopback POST: occupancy never echoes free text (observers show sanitized status, task, and optional instance). `summary` rejects paths, addresses, SSH aliases, assignment-shaped secrets, and credential keywords. Extra fields such as `pid` or `reserved_ram_mb` are rejected.
-
-Rows live 15 minutes and drop when stale or when Monitor restarts. Occupancy partitions them by opaque host. The default glance always keeps the observer-only `mac-operator` row; live heartbeats merge into it, and a quiet store still leaves the empty/unavailable seat. A SessionStart marker heartbeat is the only source of `working` for notebook sessions; the Mac GUI sweep reports `idle` while a process exists. The SessionStart/SessionEnd hooks manage local markers under the observer runtime directory, and the sweeper removes dead-PID or older-than-24-hour ghosts.
-
-```bash
-curl -s -X POST http://127.0.0.1:8765/api/observer/presence \
-  -H 'Content-Type: application/json' \
-  -d '{"agent":"grok-bot","kind":"observer","task_id":"7061","status":"working","summary":"tunneled Monitor observer sweep"}'
-```
-
 ---
 
 ## State Endpoints — `/api/state/`
 
-These are the primary endpoints for understanding pipeline state. All are read-only GETs.
-
-### `GET /api/state/summary`
-
-Legacy pipeline and artifact telemetry snapshot. Use
-`lu_machinery.orchestration.curriculum_readiness`, not this route, for active curriculum
-membership or a generation decision.
-
-```bash
-curl -s http://localhost:8765/api/state/summary | python3 -m json.tool
-```
-
-Freshness:
-- Cached for 60 seconds.
-- Pass `?fresh=true` to bypass the state-summary cache.
-- `meta.generated_at`, `meta.source`, `meta.cache`, and
-  `meta.stale_after_s` describe the snapshot. `cache: "hit"` means the
-  payload is still within the TTL; clients should still surface
-  `audit_stale` when present because that is source-artifact staleness,
-  not API-cache staleness.
-
-Returns per-track counts:
-- `total` — module catalog count from `curriculum.yaml`, falling back to
-  `plans/{track}/*.yaml` when the manifest has no module list
-- `module_source` — `curriculum.yaml` or `plans-fallback`
-- `research_done` — modules with research complete in pipeline state or
-  a discovered research/dossier file
-- `dossier_done` — discovered dossier/research files, including
-  `docs/research/{track}/{slug}.md` seminar dossiers
-- `dossier_docs` / `dossier_curriculum` — split by dossier source
-- `content_done` — orchestration content/write phase complete; it does not
-  describe the canonical learner bundle or publication
-- `generated_md` — legacy direct
-  `curriculum/l2-uk-en/{track}/{slug}.md` exists
-- `published_mdx` — learner MDX exists under
-  `site/src/content/docs/{track}/{slug}.mdx`
-- `audit_passing` — generated `status/*.json` overall == "pass"; informational,
-  never preparation authority
-- `audit_stale` — status cache exists but is older than the module source
-- `reviewed` — generated `review/{slug}-review.md` exists; informational,
-  never certification authority
-- `final_review_done` — `review/*-final-review.md` exists
-- `prompt_reviewed` — `/prompt-review` done (`audit/*-prompt-review.md` exists)
-- `content_reviewed` — `/content-review` done (`audit/*-content-review.md` exists)
-- `profile` — "core" | "seminar" | "pro"
-- `is_seminar` — true for tracks listed in `SEMINAR_TRACK_IDS`
-
-Sample response:
-```json
-{
-  "generated_at": "2026-02-19T15:30:06Z",
-  "meta": {
-    "generated_at": "2026-02-19T15:30:06Z",
-    "source": "fs:plans+orchestration+artifacts+research",
-    "cache": "miss",
-    "stale_after_s": 60,
-    "stale": false
-  },
-  "tracks": {
-    "istorio": {
-      "total": 136, "profile": "seminar", "is_seminar": true,
-      "module_source": "curriculum.yaml",
-      "research_done": 26, "dossier_done": 26,
-      "generated_md": 0, "published_mdx": 136,
-      "content_done": 0, "audit_passing": 0, "final_review_done": 0
-    },
-    "hist": {
-      "total": 140, "profile": "seminar",
-      "research_done": 140, "content_done": 5,
-      "audit_passing": 4, "final_review_done": 4
-    }
-  },
-  "totals": { "total": 1778, "research_done": 400, "published_mdx": 220, ... }
-}
-```
-
----
+The Monitor serves operational state here. Read the curriculum manifest and
+module files for track membership and shippability checks.
 
 ### `GET /api/state/routing-budget` — per-account Claude rows
 
@@ -867,64 +765,25 @@ Attribution: a row is `ok` only on positive proof that it measured the bound acc
 
 ---
 
-## Existing Useful Endpoints
+## Curriculum status and Sources
 
-### Build state
+Run these commands from the product checkout.
+
 ```bash
-# What's building right now (active orchestration dirs, < 15 min old)
-curl -s http://localhost:8765/api/batch/active
+.venv/bin/python scripts/manifest_utils.py level a2
+.venv/bin/python -m scripts.build.verify_shippable a2 dative-nouns
 ```
 
-### Audit & quality (existing dashboard router)
-```bash
-# Per-module detail for a track
-curl -s http://localhost:8765/api/dashboard/track/hist
-
-# Deep module inspection (plan + meta + gates + orchestration)
-curl -s http://localhost:8765/api/dashboard/module/a1/my-world-objects
-```
-
----
-
-## Sources & Search Endpoints — `/api/sources/`
-
-Public Monitor endpoint for textbook text search. For literary texts, dictionaries and table counts use the `sources` MCP server.
-
-| Method | Path | Description |
-| --- | --- | --- |
-| GET | `/api/sources/search_text?q=...[&grade=...][&subject=...][&trust_tier=...][&limit=5]` | Search Ukrainian school textbook chunks (Grades 1–11) |
-
-`GET /api/sources/search_images` was removed in #8524. The vector image index behind it is retired. Nothing in the API logs for the previous 30 days called it.
-
-### Retired Legacy Alias — `/api/rag/*` (HTTP 404)
-
-`/api/rag/*` previously mirrored `/api/sources/*` for backward compatibility. It was retired in #7942 (closing #7939, documented in #7945) after all callers migrated. Requests to `/api/rag/*` do not operate with deprecation headers and return HTTP `404 Not Found`. Callers must use canonical `/api/sources/*`.
+Read `GET /api/delegate/active` for running dispatches and
+`GET /api/orient?sections=pipeline` for aggregate historical counts.
+Use the Sources MCP `search_text` for textbook text, `search_literary`
+for literary texts, and `collection_stats` for table counts.
 
 ### Service Boundaries: Public Monitor vs. Private Teacher
 
-- **Public Monitor (`127.0.0.1:8765`)**: Exposes pipeline dashboards, cold-start orient, state queries, comms, build events, and local sources (`/api/sources/*`).
+- **Public Monitor (`127.0.0.1:8765`)**: Serves machinery pages, cold-start orient, fleet state and comms.
 - **Private Teacher (`127.0.0.1:8443` / `127.0.0.1:8788`)**: Hramatka lesson support, linguistics verification, and teacher dashboard services (`/api/hramatka/*`) run from `./services.sh` in the private repository and are **not** mounted on the public Monitor process.
 - **Health probes**: Public Monitor's health probe is `GET /api/health`. Kubernetes-style `/api/readyz` or `/readyz` probes are not mounted (return 404).
-
----
-
-## Watchdog Script
-
-Self-healing cleanup that runs alongside batch builds:
-
-```bash
-# Single pass: check health, clean zombies, log alerts
-.venv/bin/python scripts/watchdog.py
-
-# Loop mode: every 5 min (run alongside preseed builds)
-.venv/bin/python scripts/watchdog.py --loop
-
-# Dry run: show what would be cleaned
-.venv/bin/python scripts/watchdog.py --dry-run
-```
-
-Does NOT auto-restart tracks. Cleans stale messages + orphan PIDs, alerts on stalled/dead tracks.
-Log: `logs/watchdog.log`.
 
 ---
 
@@ -991,125 +850,6 @@ Registered runtime adapters with default model and supported modes.
   ]
 }
 ```
-
-### `GET /api/runtime/acpx?days=7`
-
-Read-only ACPX shadow posture and sanitized aggregate evidence. This endpoint
-never launches an ACPX participant, checks credentials, or returns prompts,
-results, paths, commands, session identifiers, or per-call metadata. A seat
-with no records reports `no_evidence`; that is not a provider-health claim.
-
-```json
-{
-  "generated_at": "2026-07-30T12:00:00Z",
-  "transport": {
-    "mode": "off",
-    "scope": "monitor_process",
-    "default_mode": "off",
-    "authority": "native_runtime",
-    "posture": "evidence_only",
-    "writable": false
-  },
-  "compatibility": {
-    "acpx": {
-      "contract": "json-one-shot-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "agy_cli": {
-      "contract": "text-plan-sandbox-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "grok_cli": {
-      "contract": "agent-stdio-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "hermes_cli": {
-      "contract": "text-oneshot-isolated-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "opencode_cli": {
-      "contract": "native-acp-pure-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    }
-  },
-  "comparison_evidence": {
-    "window_days": 7,
-    "state": "observed",
-    "attempts": 3,
-    "comparisons": 2,
-    "classification_parity": 2,
-    "classification_mismatch": 0,
-    "duplicates_suppressed": 1,
-    "busy_refusals": 0,
-    "native": {
-      "total": 2,
-      "ok": 2,
-      "error": 0,
-      "timeout": 0,
-      "rate_limited": 0,
-      "total_duration_s": 8.2,
-      "tokens_observed": 1,
-      "total_tokens": 125
-    },
-    "shadow": {
-      "total": 2,
-      "ok": 2,
-      "error": 0,
-      "timeout": 0,
-      "rate_limited": 0,
-      "total_duration_s": 11.4,
-      "tokens_observed": 1,
-      "total_tokens": 138
-    }
-  },
-  "seats": [
-    {
-      "name": "acpx-codex-shadow",
-      "target": "codex",
-      "model": "codex-acp-default",
-      "effort": null,
-      "read_only": true,
-      "stateless": true,
-      "evidence_state": "no_evidence",
-      "evidence": {
-        "window_days": 7,
-        "total": 0,
-        "ok": 0,
-        "error": 0,
-        "timeout": 0,
-        "rate_limited": 0,
-        "total_duration_s": 0.0
-      }
-    }
-  ],
-  "safety": {
-    "max_in_flight": 1,
-    "explicit_pilot_only": true,
-    "backlog": false,
-    "retries": false,
-    "sessions": false,
-    "chat": false,
-    "mutations": false,
-    "dispatch_authority": false,
-    "routing_authority": false,
-    "failover_authority": false,
-    "review_authority": false
-  }
-}
-```
-
-ACPX, Grok, AGY, OpenCode, and Hermes intentionally use command-surface
-compatibility rather than runtime semver pins. Immediately before each spawn,
-the adapter verifies the exact command and flags it invokes. Compatible CLI
-upgrades therefore work without adapter churn; an incompatible surface is
-refused before prompt delivery. Versions remain per-call telemetry only. The
-ACPX manifest range accepts versions from `0.13.0` onward, while the committed
-lockfile keeps installs reproducible until an intentional lock refresh.
 
 ### `GET /api/runtime/routing`
 
@@ -1279,110 +1019,12 @@ Response:
 ]
 ```
 
-## Module Build Token Telemetry — `/api/telemetry/module-builds`
+## Module Build Token Telemetry
 
-Persists module-build token telemetry as local runtime state. This is the
-canonical place to record whether a build used a swarm or ran solo. The data
-is stored in `data/telemetry/module_builds.db`; the database is ignored by git
-and must not be included in content/code PRs.
+Record the build's token telemetry in the PR body or orchestration report using
+the [module-build telemetry runbook](runbooks/module-build-token-telemetry.md).
 
-### `POST /api/telemetry/module-builds`
-
-Upserts one build-run telemetry record. `swarm_used`, `swarm_note`, `level`,
-`slug`, and `source` are required. Re-posting the same `run_id` updates the
-run and replaces its participant rows.
-
-```bash
-curl -s -X POST http://localhost:8765/api/telemetry/module-builds \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "run_id": "b1-m13-pr3148",
-    "level": "b1",
-    "slug": "alternation-consonants-verbs",
-    "branch": "codex/b1-m13-alternation-verbs",
-    "commit_sha": "7066d5f506",
-    "pr_number": 3148,
-    "status": "merged",
-    "swarm_used": true,
-    "swarm_label": "thin",
-    "swarm_note": "Used bounded reviewers and validation runner.",
-    "wall_clock_minutes": 30.5,
-    "source": "codex-final",
-    "participants": [
-      {
-        "role": "main",
-        "agent": "codex",
-        "model": "gpt-5.5",
-        "effort": "xhigh",
-        "prompt_tokens": 120000,
-        "response_tokens": 18000,
-        "token_source": "estimated"
-      }
-    ]
-  }'
-```
-
-Response:
-```json
-{"ok": true, "run_id": "b1-m13-pr3148"}
-```
-
-### `GET /api/telemetry/module-builds`
-
-Returns recent build-run telemetry. Supported filters: `level`, `slug`,
-`swarm_used`, and `limit`.
-
-```bash
-curl -s 'http://localhost:8765/api/telemetry/module-builds?level=b1&swarm_used=true'
-```
-
-Response:
-```json
-{
-  "generated_at": "2026-06-14T12:34:56Z",
-  "records_total": 1,
-  "totals": {
-    "runs": 1,
-    "swarm_runs": 1,
-    "solo_runs": 0,
-    "participants": 1,
-    "prompt_tokens": 120000,
-    "response_tokens": 18000,
-    "total_tokens": 138000,
-    "cost_usd_est": 0.0
-  },
-  "runs": [
-    {
-      "run_id": "b1-m13-pr3148",
-      "level": "b1",
-      "slug": "alternation-consonants-verbs",
-      "swarm_used": true,
-      "swarm_note": "Used bounded reviewers and validation runner.",
-      "participants": [
-        {
-          "role": "main",
-          "agent": "codex",
-          "model": "gpt-5.5",
-          "effort": "xhigh",
-          "prompt_tokens": 120000,
-          "response_tokens": 18000,
-          "total_tokens": 138000,
-          "token_source": "estimated"
-        }
-      ]
-    }
-  ]
-}
-```
-
-### `GET /api/telemetry/module-builds/{level}/{slug}`
-
-Returns telemetry for one module, with `latest` set to the newest matching
-run or `null` when no record exists.
-
-```bash
-curl -s 'http://localhost:8765/api/telemetry/module-builds/b1/alternation-consonants-verbs'
-```
+---
 
 ## Delegation — `/api/delegate/`
 
@@ -1608,35 +1250,26 @@ Payload allowlist is exactly `{task_id, research_id, surface, status}` on top of
 emitter envelope — never a digest body, title, summary, source URL, prompt, role,
 task family, track, owned paths, or context fingerprint.
 
-## Rollover Registry
-
-`GET /api/rollovers` was removed in lu-machinery 0.1.31 (machinery #756). The
-`rollovers` section in `/api/orient` is the compact cold-start projection:
-counts plus live pending or confirmed-but-incompletely-cleaned entries.
-lu-machinery 0.1.32 (machinery #768) removed `rollover_registry_cli`;
-exact reconciliation and maintenance use the retained bootstrap and
-library APIs.
-
 ## Orientation — `/api/orient`
 
 ### `GET /api/orient`
 
 One-call agent orientation: git, issues, the cache-first idle PR feed, pipeline,
-runtime, delegate, rollovers, wiki, health, and session hints.
+runtime, delegate, capacity, wiki, health, and session hints.
 
 Query params:
 
 - `fresh=true` — invalidate orient-layer caches before gathering (see below).
 - `lean=true` — use the lightweight cold-start preset and omit the heavy
   `pipeline`, `issues`, and `wiki` sections. An explicit `sections` list wins.
-  `capacity`, `health`, `delegate`, and `rollovers` stay in the lean preset
+  `capacity`, `health`, and `delegate` stay in the lean preset
   but are cache-first / detached (#6983, #10866): a hung collector returns
   `meta.error` plus the empty/default payload and must not stall the
   rest of the gather. A later request inside the section TTL serves the
   stored value without waiting on a new hang.
 - `sections=git,runtime` — comma-separated subset of section keys to
   collect. Valid keys: `git`, `issues`, `pipeline`, `runtime`,
-  `idle_prs`, `delegate`, `bridge_pending`, `rollovers`, `wiki`, `governance`,
+  `idle_prs`, `delegate`, `bridge_pending`, `capacity`, `wiki`, `governance`,
   `health`, `session_hints`. Unknown keys return `400`. Omitted = full payload
   (back-compat). Skipped sections are not collected and are omitted
   from both the top-level payload and `meta`.
@@ -1690,11 +1323,10 @@ failure retries on the next call.
 | `git` | 30 | `git` | branch, head, ahead_of_origin, recent_commits |
 | `issues` | 120 | `gh` | top 10 open issues; slow API, rare updates |
 | `idle_prs` | 60 | `gh` | green, reviewed, open PRs idle for more than one hour; detached refresh |
-| `pipeline` | 0 | `fs` | wraps `/api/state/summary`, which carries its **own** 60 s cache. Caching again at the orient layer would stack windows and label up-to-119 s-old data as fresh (#1309 reviewer BLOCKER B2). |
+| `pipeline` | 0 | `fs` | uses the curriculum summary's own 60 s cache. Caching again at the orient layer would stack windows and label up-to-119 s-old data as fresh (#1309 reviewer BLOCKER B2). |
 | `runtime` | 60 | `fs` | agent registry + headroom + recent outcomes |
 | `delegate` | 30 | `fs` | active delegate/codex tasks; cache-first detached worker so a hung collector never pins `/api/orient` (#10866) |
 | `capacity` | 15 | `fs` | routing-budget lane snapshot; cache-first detached worker so CodexBar never pins `/api/orient` (#6983) |
-| `rollovers` | 15 | `fs` | compact fleet rollover counts plus actionable pending or incompletely cleaned entries; cache-first detached worker (#10866) |
 | `wiki` | 120 | `fs` | per-track wiki compilation coverage |
 | `health` | 15 | `probe` | API/DB/MCP port + integrity canaries; cache-first detached worker (#6983) |
 | `session_hints` | 60 | `fs` | recent `docs/session-state/*.md` entries |
@@ -2001,7 +1633,7 @@ filenames (newest first). The default agent is `orchestrator`; use
 mapped handoff file. The Codex orchestrator handoff lives at
 `docs/session-state/codex-orchestrator-handoff.md`; other durable agent
 handoffs normally use `docs/session-state/current.<agent>.md`. Codex UI
-rollovers read `docs/session-state/current.orchestrator.md`, which is a
+rollover sessions read `docs/session-state/current.orchestrator.md`, which is a
 thin pointer to the durable orchestrator handoff above. Pass
 `agent=router` only when you need the small compatibility router at
 `docs/session-state/current.md`.
@@ -2101,10 +1733,10 @@ The following legacy endpoints and route aliases have been completely retired an
 
 | Retired Route | Canonical Replacement | Status | Notes |
 |---|---|---|---|
-| `GET /api/blue/live-status` | `GET /api/batch/active` (running module builds) | 404 Not Found | Retired in #7942 (#7945) |
-| `GET /api/blue/*` | `GET /api/state/summary` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
-| `GET /api/gold/*` | `GET /api/dashboard/module/{track}/{slug}`, `GET /api/state/*` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
-| `GET /api/rag/*` | `GET /api/sources/*` | 404 Not Found | Retired in #7942 (#7945); alias prefix unmounted, canonical endpoints are under `/api/sources/*` |
+| `GET /api/blue/live-status` | `GET /api/delegate/active` (active dispatches) | 404 Not Found | Retired in #7942 (#7945) |
+| `GET /api/blue/*` | `GET /api/orient?sections=pipeline` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
+| `GET /api/gold/*` | `.venv/bin/python -m scripts.build.verify_shippable <track> <slug>` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
+| `GET /api/rag/*` | Sources MCP | 404 Not Found | Retired in #7942 (#7945); alias prefix unmounted |
 | `GET /api/state/ready-to-build` | `lu_machinery.orchestration.curriculum_readiness` | 404 Not Found | Retired in #7947 |
 | `GET /api/cost/*` | none | 404 Not Found | Retired in #7947; its canonical `/api/analytics/cost/*` was removed in the 2026-11-12 product page trim |
 | `GET /api/analytics/cost/*` | `LU_PRODUCT_ROOT="$PWD" .venv/bin/python -m lu_machinery.telemetry.cost_report` | 404 Not Found | Removed in the 2026-11-12 product page trim; every cost window was empty |
@@ -2118,11 +1750,11 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /api/state/reviewer-ghosts/{track}` | none | 404 Not Found | Removed in machinery#3334; the curriculum has no ghost-review file |
 | `/api/wiki/*` | `GET /api/orient?sections=wiki` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/dashboard/activity-config` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
-| `GET /api/dashboard/comms*` | `GET /api/comms/messages` | 404 Not Found | Removed in machinery#3334; the addresses only returned a retirement notice |
-| `GET /api/dashboard/pipeline` | `GET /api/state/summary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
-| `GET /api/dashboard/track/{track_id}/summary` | `GET /api/dashboard/track/{track_id}` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
-| `/api/batch/checkpoints`, `/api/batch/dispatcher*`, `/api/batch/failures`, `/api/batch/usage` | `GET /api/batch/active` (running module builds) | 404 Not Found | Removed in machinery#3334; nothing reads them |
-| `GET /api/comms/batch-progress*` | `GET /api/fleet/operations` (batch section) | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/dashboard/comms*` | `GET /api/comms/inbox?agent={name}` | 404 Not Found | Removed in machinery#3334; the addresses only returned a retirement notice |
+| `GET /api/dashboard/pipeline` | `GET /api/orient?sections=pipeline` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/dashboard/track/{track_id}/summary` | `.venv/bin/python scripts/manifest_utils.py level <track>` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `/api/batch/checkpoints`, `/api/batch/dispatcher*`, `/api/batch/failures`, `/api/batch/usage` | `GET /api/delegate/active` (active dispatches) | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/comms/batch-progress*` | `GET /api/delegate/active` (active dispatches) | 404 Not Found | Removed in machinery#3334; nothing reads them |
 | `GET /api/config` | `GET /api/health` (version) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/sources/browse_images` | none | 404 Not Found | Removed in machinery#3334; no textbook image index exists |
 | `GET /api/sources/search_literary` | `sources` MCP `search_literary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
@@ -2130,29 +1762,21 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /images/{path}` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/artifacts/{track}/{slug}` and its `/drift`, `/files`, `/force-preview`, `/review-snapshot` | none | 404 Not Found | Removed in machinery#3334; nothing reads them |
 | `GET /api/state/preparation/{track}/{slug}` | `python -m lu_machinery.orchestration.curriculum_readiness --track {track} --slug {slug}` | 404 Not Found | Removed in machinery#3334; the command gives the same decision |
-| `GET /api/state/pipeline/{track}`, `/build-status/{track}`, `/range/{track}`, `/research/{track}`, `/track-health/{track}` | `GET /api/dashboard/track/{track_id}` | 404 Not Found | Removed in machinery#3334; nothing reads them |
-| `GET /api/state/module/{track}/{num}`, `/module/{track}/slug/{slug}` | `GET /api/dashboard/module/{track_id}/{slug}` | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/state/pipeline/{track}`, `/build-status/{track}`, `/range/{track}`, `/research/{track}`, `/track-health/{track}` | `.venv/bin/python scripts/manifest_utils.py level <track>` | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/state/module/{track}/{num}`, `/module/{track}/slug/{slug}` | `.venv/bin/python -m scripts.build.verify_shippable <track> <slug>` | 404 Not Found | Removed in machinery#3334; nothing reads them |
 | `GET /api/state/build-stats*`, `/final-reviews/{track}`, `/llm-qg/{track}`, `/module-range/{track}`, `/review-coverage`, `/scores/{track}*` | none | 404 Not Found | Removed in machinery#3334; nothing reads them |
 | `/api/atlas-jobs*` | `.venv/bin/python -m scripts.lexicon.runner.atlas_job` (`submit`, `status`, `close`, `list`); host load: `GET /api/occupancy` | 404 Not Found | Removed in machinery#3334; nothing reads them |
 
 
 ---
 
-## Public site deployments — `/api/site/*` (#1309)
+## Public site deployments
 
-### `GET /api/site/deployments[?limit=5]`
-
-Recent `pages-build-deployment` workflow runs via `gh run list`.
-Returns `{runs: [...], error?: "..."}`. An empty `runs` list with
-an `error` string means the CLI call failed (not authenticated, not
-installed, etc.) — check the string and retry, don't retry blindly.
+Use `gh run list --workflow deploy-pages.yml --limit 5` for recent deployments.
 
 ---
 
 ## Codex-Requested Follow-ups (#1313)
-
-After the P0-P3 work shipped, Codex asked for ten deterministic
-scoped views. Those still served follow below.
 
 ### Worktree registry — `GET /api/worktrees`
 
@@ -2244,78 +1868,17 @@ Worktree classification:
 - `disk_bytes` comes from portable `du -sk` output. If `du` cannot read
   a worktree, `disk_bytes` is `null` and the total ignores that entry.
 
-### Issues map — `GET /api/issues/map?limit=50`
-
-Open issues grouped by label category. Extracts `superseded-by: #N`
-and `merged-in: PR #N` references from issue bodies so queue
-management stops being manual. Categories:
-`infrastructure` / `pipeline` / `content` / `wiki` / `agent` /
-`priority:high` / `other`.
-
-### Runtime auth snapshot — `GET /api/runtime/auth`
-
-Per-agent auth mode. For Gemini: resolved `auto` / `subscription` /
-`api` mode + `auth_mode_raw_valid` (did `GEMINI_AUTH_MODE` hold one
-of the accepted values?) + `auth_mode_raw_length` (length only) +
-whether `GEMINI_API_KEY` / `GOOGLE_API_KEY` is set + whether
-`~/.gemini/oauth_creds.json` exists. For Claude / Codex: which env
-var would provide the key (if any).
-
-**Never echoes env-var values** — only presence booleans, source env
-name, and the resolved enum. A test pins this contract so a future
-change can't accidentally leak a value through the raw passthrough
-that used to exist here (the `auth_mode_raw` string from an earlier
-revision of this endpoint was removed per reviewer BLOCKER on
-#1312 pre-merge).
-
 ---
 
-## UI Pages
+## Monitor pages and compatibility overview
 
-Home polls the overview every 30 seconds while visible, matching the curriculum
-page. Refreshes read local curriculum files and use no model tokens. The overview
-has one on-demand background refresher per app context; it does not run an
-independent periodic scan. With no readers, the saved snapshot can age until the
-next request starts a refresh.
+The machinery home is served at `/` and `/machinery`. The API reference is at `/docs`.
 
-`meta.age_s` measures elapsed time since `meta.generated_at`, including after a
-process restart. Cache insertion age and the response timestamp do not reset it.
-An absent or invalid source time yields `age_s: null` and `stale: true`. A source
-older than `stale_after_s` is stale even on a cache hit. Home shows the source age
-and a visible **Stale** label, including while the first scan is warming.
-
-`GET /api/dashboard/overview` is cache-first (#6983 / #7024): the request path
-never walks the curriculum tree. `meta.cache` remains the state-summary
-cache signal; `meta.track_scan` is `hit` / `stale` / `skipped`. A cold
-miss may include `meta.error=overview_warming` and `meta.refreshing=true`
-while a detached worker fills last-good. Last-good is persisted under
-`.cache/dashboard_overview_last_good.json` so a Monitor bounce reloads it
-instead of sitting at 0/total-missing. Cheap warming and overlays treat
-`published_mdx` as presence (`totals.missing` is not `total` when
-published > 0) and never copy published onto `totals.pass`. After a
-successful scan, `track_scan=hit` and `refreshing` is absent; a stale
-last-good does not keep flipping `refreshing=true`. The live Monitor
-process does not pick up this behavior until restart.
-
-| Page | URL | Data source |
-|------|-----|-------------|
-| Home | `/` | `/api/dashboard/overview` — client abort budget **20s** (#7976) |
-| Curriculum | `/curriculum-dashboard.html` | `/api/dashboard/overview`, `/api/dashboard/track/{track}`, `/api/dashboard/module/{track}/{slug}` |
-| Artifacts | `/artifacts/` | `/api/artifacts/html` |
-| API Docs | `/docs` | FastAPI auto-generated OpenAPI (**Ops API 2.0.0**) |
-
-Dashboard consolidation status:
-- `/curriculum-dashboard.html` is the one curriculum page: per-track
-  published, plan-review and research totals, then per-module inspection.
-- The 2026-11-12 product page trim removed `/progress.html`, `/quality.html`,
-  `/build-events.html`, `/cost.html`, `/consultation.html`,
-  `/image-explorer.html`, `/wiki.html` and `/admin.html`; they now return 404.
-  Their V7 pipeline, build-event, cost, consultation, image and wiki data was
-  empty or stale. The `/api/state/*` routes stay for agents.
-- The redirect-only pages `/audit-dashboard.html`, `/track-health.html`,
-  `/channels.html`, `/comms.html` and `/images.html` were removed earlier in
-  the Monitor cull (C-4686, C-4687). The fleet view is served by machinery at
-  `/machinery`.
+`GET /api/dashboard/overview` remains available for the local proxy. The
+request uses the cached curriculum summary and schedules a detached background
+scan as needed. When available, the last successful scan is loaded from
+`.cache/dashboard_overview_last_good.json`. The response reports source age
+in `meta.age_s` and scan status in `meta.track_scan`.
 
 ---
 
@@ -2396,15 +1959,14 @@ store summaries rather than full arguments or raw tool results.
 
 ---
 
-## Documentation Artifacts — `/artifacts/` (#1814)
+## Documentation files
 
-> **Mounted prefix:** `/artifacts` (NOT `/api/artifacts` and NOT `/files`).
-> Browser-friendly: `localhost:8765/artifacts/docs/MONITOR-API.md` renders a tracked doc directly. The `/api/` prefix is reserved for JSON endpoints.
+`/files/` lists readable documentation roots. Existing links to individual files under `/artifacts/` also work.
 
 Local API serving for project documentation, reports, and session state. Supports
 both directory listings and raw file serving (HTML, MD, assets).
 
-### `GET /artifacts/`
+### `GET /files/`
 
 List all approved documentation roots. Returns a list of root IDs and their
 filesystem status.
@@ -2419,7 +1981,7 @@ filesystem status.
 }
 ```
 
-### `GET /artifacts/{path:path}`
+### `GET /files/{path:path}`
 
 Serve a documentation artifact or list a subdirectory.
 

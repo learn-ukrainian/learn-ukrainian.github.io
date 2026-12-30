@@ -37,6 +37,7 @@ IN_ENGLISH = {
     ),
 }
 GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
+LEARNER = "You"
 WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand in the text of the lesson
 # The button above a conversation in a table. It belongs to the table, never to the exercise that stands before it: the
 # exercises “talk” and “order” hold the recording of their conversation in their own data.
@@ -285,7 +286,8 @@ def _type_words(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
 
 def _dialogue(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for line in props["exchanges"]:
-        if not ((line.get("audioUrl") or quiet(line["text"])) and line.get("translationEn")):
+        learner_turn = props.get("conversation") is False and line.get("speaker") == LEARNER
+        if not ((learner_turn or line.get("audioUrl") or quiet(line["text"])) and line.get("translationEn")):
             yield f"“{line['text']}”: a line needs a recording and its English"
 
 
