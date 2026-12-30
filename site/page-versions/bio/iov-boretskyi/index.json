@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/iov-boretskyi",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-29",
     "change": "Розрізнили дати памфлету та відповіді вельмож і виправили приклад написання слова «всі».",
-    "sha256": "cfb0c318a2ef019b54e8ef40bfbe3c67d13fd477f563de57d62734a48a741e5f"
+    "sha256": "cfb0c318a2ef019b54e8ef40bfbe3c67d13fd477f563de57d62734a48a741e5f",
+    "proof": {
+      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+      "inputs_sha256": "2de2e8d83506461e8bfd8175e0834f2d3beafca98a4639cba166263f0e9a4bef"
+    }
   },
   "kept": [
     {
