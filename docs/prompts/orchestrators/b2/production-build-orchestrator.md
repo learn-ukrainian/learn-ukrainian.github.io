@@ -197,8 +197,7 @@ curriculum `review/*-review.md`, or `data/telemetry/**`.
 
 ## Telemetry Workflow
 
-For module-build PRs, persist telemetry through `POST /api/telemetry/module-builds`
-and include the same summary in PR text. Required fields include `pr_number`,
+For module-build PRs, include the token telemetry summary in the PR body. Required fields include `pr_number`,
 `pr_url`, `swarm_used`, `swarm_label`, and `swarm_note`. If no module is built,
 state that telemetry is not applicable for the prompt/gate PR.
 

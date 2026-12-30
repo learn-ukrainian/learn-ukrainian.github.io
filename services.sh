@@ -121,15 +121,10 @@ mkdir -p "$LOGS_DIR" "$PIDS_DIR"
 
 # Bridge defaults for learn-ukrainian. Other projects can set AB_* explicitly.
 #
-# GH #7489 — two typed URL concepts, normalized once, never concatenated:
-#   AB_MONITOR_URLS — comma/space-separated Monitor BASE URLs (bare
-#                     scheme://host:port; a path here concatenates into
-#                     requests like /api/state/summary/api/state/manifest).
-#   AB_MONITOR_URL  — one ENDPOINT URL for the state-summary snapshot consumed
-#                     by the agent bridge; an explicit empty string disables
-#                     snapshot injection (documented contract).
-# An unset (never exported) variable falls back to the default; an explicitly
-# EMPTY variable means "disabled", not "use the default".
+# AB_MONITOR_URLS is a comma/space-separated list of Monitor origins.
+# AB_MONITOR_URL defaults to the first origin for clients that take one URL.
+# Older explicit endpoint overrides still supply an origin for the URL list.
+# An explicitly empty override disables the corresponding default.
 _ab_monitor_env_defaults() {
     if [[ -z "${AB_MONITOR_URLS+x}" ]]; then
         if [[ -n "${AB_MONITOR_URL:-}" ]]; then
@@ -144,21 +139,15 @@ _ab_monitor_env_defaults() {
         elif [[ -z "${AB_MONITOR_URL+x}" ]]; then
             export AB_MONITOR_URLS="http://localhost:8765"
         else
-            # AB_MONITOR_URL="" (explicit disable) disables the client list too.
+            # An explicitly empty single URL also disables the default list.
             export AB_MONITOR_URLS=""
         fi
     fi
     if [[ -z "${AB_MONITOR_URL+x}" ]]; then
-        # Derive the snapshot endpoint from the first base URL. Never copy a
-        # bare base URL into the endpoint var — the bridge consumer appends no
-        # path itself and would fetch the origin instead of the summary.
+        # Release clients append their own API paths to the base URL.
         local ab_first
         ab_first="$(printf '%s' "$AB_MONITOR_URLS" | tr ',' ' ' | awk '{print $1}')"
-        if [[ -n "$ab_first" ]]; then
-            export AB_MONITOR_URL="${ab_first%/}/api/state/summary"
-        else
-            export AB_MONITOR_URL=""
-        fi
+        export AB_MONITOR_URL="${ab_first%/}"
     fi
 }
 _ab_monitor_env_defaults

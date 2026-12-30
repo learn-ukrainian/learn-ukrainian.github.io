@@ -25,6 +25,34 @@ The first reading covered the walk from the metro to the café, the conversation
 - The Ukrainian reader also reported a map caption on the opening sign and the notice board. The caption comes from the picture transcription in `scripts/review/teacher_read.py` (`_render_readable_page_txt` and the SVG label extraction). It is absent from the page. The two picture descriptions in `scenes.ts` identify a hanging sign and a wooden board. No change to those descriptions is needed for this finding.
 
 
-## Sound and reading
+## Edition 1.0 sound and reading
 
 The exit and opening signs each have one word card in Anna Ohoiko’s voice. The two smoking verbs stay in print. The door questions use the pictures because the entrance and exit lack a matched pair in one voice. The three café sentences use punctuation alone because isolated words cannot model sentence intonation. The greeting button plays only the greeting. The typing task gives English prompts and leaves the exit sentence in print because there is no continuous take of it.
+
+## Edition 1.1
+
+The owner of the course chose the two conversations and the caption. `plan.md` has them with their models.
+
+| Place | Edition 1.0 | Edition 1.1 | Why |
+| --- | --- | --- | --- |
+| Opening | Andrii is already inside, and Mariia is early. | The café opens at eleven. Andrii goes in early with the van that brings the pictures. | Now it is clear why he is inside a closed café. |
+| Which door? | A man comes out and the conversation begins at once. | вхід and ви́хід have cards with sound, and «Ще зачи́нено.» is explained. Then come exercise 3 and the first three turns. | First the pieces, then the talk. |
+| The man’s answer | «Ні, це ви́хід. Вхід там.» | «До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено.» | He returns the greeting and saves her a wasted trip. |
+| Times | 08:50 and nine, breakfast | 10:50 and eleven, coffee | The café opens at eleven in the new scene. The shop still closes at six. |
+| Opening time | The man holds the door for a driver, and Mariia asks «Кафе́ відчи́нено?». | A van is unloading at the entrance. The man turns the sign at eleven. The question stands apart, for someone who can’t see the sign. | Mariia no longer asks it in this visit. |
+| The whole conversation | It ended with «А де тут туале́т?», «Там.» and «Ду́же дя́кую!». | He turns the sign and opens the door: «Будь ла́ска!» «Дя́кую!» | The approved scene. ТУАЛЕТ stays as a sign in part 1 and in the word list. |
+| «Будь ла́ска!» | — | Explained as an invitation before the conversation | The learner knows it as “please” and “you’re welcome”. |
+| «Тут вхід?» | “Is the entrance here?” | “Is this the entrance?”, with one paragraph on both ways of asking | That is what an English speaker says. |
+| Exercise 9 | The two reach the entrance. | Mariia arrives just after eleven and stays at the side door. She can’t see the sign and asks. The table ends with «Дя́кую!». | The question is a real one. |
+| Exercise 9, question 2 | The whole line played. | Only ви́хід plays. | The man’s answer is one recording now and would give away question 3. |
+| Exercise 10 | Four cues, two of them about the toilet | вхід, ви́хід, зачи́нено, «Дя́кую!» | Three of the old actions are gone. |
+| End of part 5 | “It still needs a caption.” | “A proper caption can wait.” | The photograph in part 6 has the word фо́то under it. |
+| Part 6 | «Що це?» «Це фо́то.» as a conversation | A photograph of the bowl with фо́то under it | Nobody asks what a photograph is. |
+| а in the word list | “and… (starting a new question)”, print only | “and”, with a button | The question that it began is gone. |
+| Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, Halia Raptova and a computer voice | Anna Ohoiko and the computer voices Leda and Puck | магази́н and «Що це?» are Anna Ohoiko’s now. |
+
+- «Що це?» and «Це борщ.» about the bowl in part 1 stay.
+- «Це вхід?» in the paragraph on both ways of asking and «Вхід там.» in exercises 4 and 9 have a recording of their own.
+
+Questions for the owner: none

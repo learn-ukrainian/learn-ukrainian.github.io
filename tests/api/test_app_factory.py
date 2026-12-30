@@ -24,7 +24,8 @@ from lu_machinery.session_streams.model import LeaseHolder
 from lu_machinery.session_streams.store import SessionStreamStore
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from scripts.project_api.context import product_roots, sources_db
+from scripts.project_api.context import product_roots
+from scripts.project_api.orient import collect_pipeline_orient_data
 
 pytestmark = [pytest.mark.repo_invariant, pytest.mark.reads_content]
 
@@ -122,7 +123,7 @@ def test_fixture_context_resolves_roots_and_rejects_symlink_escape(tmp_path: Pat
             assert Path(path).resolve().is_relative_to(tmp_path.resolve())
 
     assert context.roots.plans_root == context.roots.curriculum_root / "plans"
-    assert sources_db(context).path.resolve().is_relative_to(tmp_path.resolve())
+    assert product_roots(context).sources_db_path.resolve().is_relative_to(tmp_path.resolve())
     assert context.stores.session_streams_database.path.resolve().is_relative_to(tmp_path.resolve())
     assert context.stores.epics_database.path.resolve().is_relative_to(tmp_path.resolve())
 
@@ -281,14 +282,16 @@ def test_step2_state_router_cluster_isolation(tmp_path: Path) -> None:
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
         # No fresh=true / no manual cache_invalidate: proves ctx-scoped keys.
-        first_summary = first_client.get("/api/state/summary").json()
-        second_summary = second_client.get("/api/state/summary").json()
+        first_summary = first_client.get("/api/orient?sections=pipeline").json()["pipeline"]["summary"]
+        second_summary = second_client.get("/api/orient?sections=pipeline").json()["pipeline"]["summary"]
         assert first_summary["tracks"]["a1"]["total"] == 1
         assert second_summary["tracks"]["a1"]["total"] == 1
         assert first_summary.get("meta", {}).get("cache") == "miss"
         assert second_summary.get("meta", {}).get("cache") == "miss"
 
-        first_summary_hit = first_client.get("/api/state/summary").json()
+        # Orient can return an earlier section value during refresh. Check the
+        # summary collector directly for the underlying context's cache hit.
+        first_summary_hit = asyncio.run(collect_pipeline_orient_data(first_ctx))["summary"]
         assert first_summary_hit.get("meta", {}).get("cache") == "hit"
         assert first_summary_hit["tracks"]["a1"]["total"] == 1
 
@@ -326,52 +329,7 @@ def test_step8_ops_git_cluster_isolation(tmp_path: Path) -> None:
             assert cleanup_payload["protected_worktrees"] == []
 
 
-def _seed_sources_db(path: Path, *, rows: int) -> None:
-    import sqlite3
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(path)
-    connection.execute("CREATE TABLE textbooks (id INTEGER PRIMARY KEY, text TEXT)")
-    connection.executemany("INSERT INTO textbooks (text) VALUES (?)", [("chunk",)] * rows)
-    connection.commit()
-    connection.close()
-
-
-def test_step10_sources_router_cluster_isolation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Defect class: a text search in one app reads the sources database of another app."""
-    from rag import query
-
-    @asynccontextmanager
-    async def no_lifespan(_app):
-        yield
-
-    def count_rows(_query: str, **_filters: object) -> list[dict[str, int]]:
-        connection = query.sources_db._get_conn()
-        return [{"rows": connection.execute("SELECT COUNT(*) FROM textbooks").fetchone()[0]}]
-
-    monkeypatch.setattr(query, "search_text", count_rows)
-    first_root = tmp_path / "first"
-    second_root = tmp_path / "second"
-    first_root.mkdir()  # the release refuses a product root that does not exist
-    second_root.mkdir()
-    first_ctx = fixture_context(first_root)
-    second_ctx = fixture_context(second_root)
-    _seed_sources_db(product_roots(first_ctx).sources_db_path, rows=3)
-    _seed_sources_db(product_roots(second_ctx).sources_db_path, rows=7)
-
-    first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
-    second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
-
-    with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
-        url = "/api/sources/search_text?q=chunk"
-        assert first_client.get(url).json() == [{"rows": 3}]
-        assert second_client.get(url).json() == [{"rows": 7}]
-        assert first_client.get(url).json() == [{"rows": 3}]
-
-        assert first_client.get("/api/rag/stats").status_code == 404
-
-
-def test_step12d_site_wiki_worktrees_telemetry_isolation(tmp_path: Path) -> None:
+def test_step12d_worktrees_and_telemetry_isolation(tmp_path: Path) -> None:
     @asynccontextmanager
     async def no_lifespan(_app):
         yield
@@ -494,28 +452,17 @@ def test_step13_core_router_isolation(tmp_path: Path) -> None:
     (second_root / "dashboards").mkdir(parents=True, exist_ok=True)
     (second_root / "dashboards" / "index.html").write_text("<html>Second Dashboard</html>\n", encoding="utf-8")
 
-    # A module build that is running in each checkout
-    for root, slug in ((first_root, "first-module"), (second_root, "second-module")):
-        build = root / "curriculum" / "l2-uk-en" / "a1" / "orchestration" / slug
-        build.mkdir(parents=True, exist_ok=True)
-        (build / "state.json").write_text("{}", encoding="utf-8")
-
     first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
         # Static serving isolation
-        # The product owns "/" (C-4687); the machinery home is always at /machinery.
         first_static = first_client.get("/machinery")
         second_static = second_client.get("/machinery")
         assert "First Dashboard" in first_static.text
         assert "Second Dashboard" not in first_static.text
         assert "Second Dashboard" in second_static.text
         assert "First Dashboard" not in second_static.text
-
-        # Active build isolation
-        assert [build["slug"] for build in first_client.get("/api/batch/active").json()] == ["first-module"]
-        assert [build["slug"] for build in second_client.get("/api/batch/active").json()] == ["second-module"]
 
 
 def _prometheus_samples(body: str) -> list[tuple[str, dict[str, str], float]]:

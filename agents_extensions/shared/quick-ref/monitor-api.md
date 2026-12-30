@@ -14,7 +14,6 @@ curl -s 'http://localhost:8765/api/session/current?agent=orchestrator'
 
 # 3. Full orient snapshot (git + delegate + runtime + health + pipeline)
 curl -s http://localhost:8765/api/orient          # or ?fresh=true
-curl -s http://localhost:8765/api/state/summary   # tracks overview (published_mdx, audit etc.)
 ```
 
 ## What's active right now
@@ -42,24 +41,18 @@ Bridge for comms/discuss: `.venv/bin/python -m lu_machinery.ai_agent_bridge ask-
 LU_PRODUCT_ROOT="$PWD" .venv/bin/python -m lu_machinery.orchestration.curriculum_readiness --track hist --slug <slug>
 ```
 
-## State Endpoint Summary
-
-| Endpoint | When to use |
-|----------|-------------|
-| `/api/state/summary` | Session start — total snapshot |
-| `/api/dashboard/track/{track}` | One track, module by module |
-
-## Other Useful Endpoints
+## Track and module status
 
 ```bash
-curl -s http://localhost:8765/api/dashboard/module/{t}/{slug} # Deep module inspection
+.venv/bin/python scripts/manifest_utils.py level a2
+.venv/bin/python -m scripts.build.verify_shippable a2 dative-nouns
 ```
 
 ## Retired Endpoints (HTTP 404)
 
 Retired in #7942 (#7945) and #7947; return HTTP 404 without deprecation headers:
-- `GET /api/blue/live-status` → use `GET /api/batch/active`
-- `GET /api/rag/*` → use canonical `GET /api/sources/*`
+- `GET /api/blue/live-status` → use `GET /api/delegate/active`
+- `GET /api/rag/*` → use the Sources MCP
 - `GET /api/state/ready-to-build` → use `lu_machinery.orchestration.curriculum_readiness`
 - `GET /api/cost/*` → removed with `/api/analytics/cost/*` below
 
