@@ -1,0 +1,43 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/kryshtof-kosynskyi",
+  "sha256": "b785910a8559ff74d28abd33a0eaff756905abfca949df88eadf8ef525a88bf7",
+  "files": {
+    "plans/bio-drafts/kryshtof-kosynskyi/changes.md": "e37a9d3849c121855859d383cd25d031a405f5c4ea25dec51070cd283bd6ee6b",
+    "plans/bio-drafts/kryshtof-kosynskyi/draft.md": "f27119de67f95ae472b1ef2ba56c7252fa979059726385f8bb2d48b1a680b739",
+    "plans/bio-drafts/kryshtof-kosynskyi/fact-check.md": "b06a415c5b3b4cc790783f35183a26ba8b5f01d10cc7e667124c32ed1c06fb6c",
+    "plans/bio-drafts/kryshtof-kosynskyi/scenes.md": "f39849f5b6e80e1f988ea683c955f17db7aaaf62742fbafc48468fe6b59f90d0",
+    "plans/bio-drafts/kryshtof-kosynskyi-sources/sources.md": "2af636373672128de59c57f011fa831be8c104e969e07a08f3f0f06e185de2ab",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/entry.json": "cccda252c9b6305554c8526e493dbac459ce8a2830f206746e22e929ad220eca",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/kostiantyniv.webp": "42c8160cb8ef95c4457809066f1c940e047bcdb0bee71c9f76fa37b13f996b5a",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/kostiantyniv@2x.webp": "896af01e5801aa0ca55a08a894acc4b9ef4b1b16fbc2ecaab09920b530cd2c43",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/lybid.webp": "75d825848d57875650d7a96c854e6cc76ff230ea1a6aaa76d31b5af27e62b80e",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/lybid@2x.webp": "244dd616b12a0b352a16444c308bd568b4a31bc0667c5649f13a9db3b4ecbe72",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/lyst-1591.webp": "5b6697907f980b45faee378fbff05b1ca8433b8aefb8c0db6007b2a4c488e67a",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/lyst-1591@2x.webp": "78ac4c6f49d161bceb945762591cc56329feb58a1357376c1854d85cf51fcd3b",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/lyst-1592.webp": "2b078a45f8a2d6a7c47b37f581d4689a8ba9150c90e9f80d4e81d4f00f3d1284",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/lyst-1592@2x.webp": "884d32a0bc3329d3337cb9383593dd6e58064360c55275e26fd442a5991e945d",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/marka.webp": "286354384003e2a4137bee284d55244bf5b066f3440c7e215ed8478a5529c790",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/marka@2x.webp": "49ffa8fe81f383b7438639d64167722e218117c97aa570137789830b52290a9c",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/pidpys.webp": "10084383a2b0ba6b44c96fc4e50014550e719f624efd4d5be22eb7ef1b297be0",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/pidpys@2x.webp": "20329ac84226424ce629f5e62133222c7628b8683264a65406acbefcdc624861",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/vasyl-kostiantyn.webp": "28292ec59e85259fbf18cf896dd006ddb49409e032c86c4c7a6d926578b96b5f",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/vasyl-kostiantyn@2x.webp": "0fc473f3bce032bcfedd366b99a97d15418c07373fdf20613a364cc3955655e5",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/yanush.webp": "732c1fb519d73663a922ca424281046205750cc17e9ba3a1446deb09a6405652",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/yanush@2x.webp": "bcc72d0614f13d82b05ef92bd017529d6d24af11ce9f6062e26484cf9a84cb2f",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/zamoiskyi.webp": "c609a8695e8d59b5bd4dc4453b347059aa80c15ffda8ca25f5ca65cb2460b369",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/zamoiskyi@2x.webp": "ad4ec94747027f30eaf2cb11a0f9c3495a6ea375c272de06dcc4f99be3f29dfe",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/znak.webp": "3b00427effb75e357d622bada9354b0777c490703cdb4e0f85fc6eb754646229",
+    "site/src/data/bio/entries/kryshtof-kosynskyi/znak@2x.webp": "bb86be7936a45344e7735aa2cee7d70beae7053fe324e6c625ea73e87b02e880",
+    "site/src/data/language-checks/bio/kryshtof-kosynskyi.json": "9ef09cf5aba4b3c956fb930f864fde89353c759082230f1de8dfdffccf05aba5"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "2f887d67276e577f5951aa97146a8eaf556caaf5308998f8a09fa4c00b76ee48",
+    "site/src/data/bio/timeline.json": "3a04e4946d4c1440fcff3ec18bb43348171b34fb73669979ac8e595c91d7ec5a",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:ggbNc5qXB0pT3ZhoHuvBWTa5f-mtiqoNefxYBaW1B2w"
+}

@@ -1,0 +1,89 @@
+{
+  "page": "bio/kryshtof-kosynskyi",
+  "fingerprint": "sha256-v2-b64:eDHZZjioxuRRUH5PLBz1jSouN-VvwkPwI7A3wVc_NBY",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "df8575cb8b6a240fa14c4ea9376de20959e6f141699727a6d755640fea28db9e",
+  "model": "gemini-4-neon",
+  "date": "2026-12-30",
+  "recordings_checked": false,
+  "could_count": 9,
+  "about_plan": [],
+  "must": [
+    {
+      "place": "Частина II. Від Криштофа, абзац 10",
+      "issue": "Factual geographical error: Підляшшя (Podlasie — historical Дорогичинська, Мельницька та Більська землі; modern Podlaskie Voivodeship and northern Lublin Voivodeship along the middle Bug and Narew, bordering Belarus and Lithuania) lies in northeastern/eastern Poland (на північному сході / на сході Польщі), not southeastern Poland (which is Підкарпаття / Малопольща / Надсяння). Although the cited ESU article contains this slip, repeating it misleads the learner into placing Kosynskyi's homeland in the wrong part of Poland.",
+      "status": "repaired",
+      "proof": "на південному сході Польщі → на сході Польщі (10, замінено посилання). Michał Konopski, с. 205–206 «north-eastern Poland», «Podlasie». Ширше означення охоплює й південне Підляшшя. Леп’явко, 2019, с. 64 «na Podlasiu».",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина V. Друге вухо, абзац 44",
+      "issue": "Misleading unglossed homograph and missing stressed word card: here «образи́» is О́БРАЗ² (СУМ-20: «О́БРАЗ², а, ч. (мн. образи́, і́в). 1. Те саме, що іко́на»), not modern «о́брази» (images/characters) or «обра́зи» (insults, plural of «обра́за»). Without a stressed word card (о́браз, мн. образи́ — ікона) or inline gloss, an intermediate learner can easily misread the sentence as «insults» or «images» rather than church icons, and it misses the standing decision that every hard or archaic word has a stressed word card.",
+      "status": "repaired",
+      "proof": "Образи без пояснення → картка о́браз, «Тут: ікона» (44, мовні джерела). УМІФ 142241 «о́браз (ікона)», множина «о́брази». У картці подано однину. Вона відрізняє церковний предмет від образи як кривди.",
+      "added": "Тут: ікона.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0,
+      "added_before": [
+        0,
+        0
+      ]
+    },
+    {
+      "place": "Частина V. Друге вухо, абзац 48",
+      "issue": "Orthography error under Український правопис (2019), § 39.1 and § 114: indefinite pronouns with the prefix аби- without an intervening preposition are written as one word («аби́хто», «аби́кому», not «аби кому»). Note 48 shows this is a modern Ukrainian translation of Polish «liada komu», not preserved old orthography; writing it separately teaches the wrong spelling instead of «Абикому».",
+      "status": "repaired",
+      "proof": "«Аби кому» → «Абикому» (48). Правопис, §§ 39.1, 114 «аби́хто (аби́кого, аби́кому та ін.)». Лист, 15 вересня 1592, знімок 3 «liada komu nad sobą przewodzicz niedali». Українською це переклад.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина VI. Сім бочок вина, абзац 50 (також підпис під портретом у розділі «Що залишилося сьогодні»)",
+      "issue": "Misleading title for a learner: everywhere else on the page, «гетьман» exclusively refers to a Cossack hetman (Микошинський, брати Ружинські, Косинський). Calling Jan Zamoyski simply «Гетьман Замойський» (and «Гетьман Ян Замойський» under his portrait) right after mentioning the royal army omits that he was the Polish Grand Crown Hetman (великий коронний гетьман, commander-in-chief of the Crown army, as the Latin inscription on his portrait confirms), leading a learner to the wrong conclusion that Zamoyski was a Cossack hetman.",
+      "status": "repaired",
+      "proof": "Гетьман Замойський → Коронний гетьман Ян Замойський (50, примітка, портрет 7). Грушевський, VII, IV, стор. 1 «шефи польського війська — коронний гетьман Замойский і польний Жолкевский». Титул відрізняє посаду від козацької.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина X. Як його звали, абзац 92",
+      "issue": "Grammatical error (broken subject-verb agreement in the relative clause): in Hrushevskyi's original (note 92: «минї, малому хлопцеви, колись жалем і гнївом стискала серце»), the feminine noun («оповідь» / «легенда») is the nominative subject of the feminine verb «стискала». Using the prepositional phrase «від якої» leaves the finite feminine verb «стискала» without a grammatical subject (an impersonal construction would require neuter «стискало»). Use nominative «яка»: «Оповідь, яка йому «жалем і гнївом стискала серце», була така.»",
+      "status": "repaired",
+      "proof": "Оповідь, від якої йому → Оповідь, яка йому (92). Грушевський, VII, IV, стор. 1 «минї, малому хлопцеви, колись жалем і гнївом стискала серце». «Яка» є підметом при «стискала».",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:hSeDbci2mRzB91t0LryNFFrRWe9FeXYU6PAQzlHkI-E\", \"plan_sha256\": \"df8575cb8b6a240fa14c4ea9376de20959e6f141699727a6d755640fea28db9e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Частина II. Від Криштофа, абзац 10\", \"issue\": \"Factual geographical error: Підляшшя (Podlasie — historical Дорогичинська, Мельницька та Більська землі; modern Podlaskie Voivodeship and northern Lublin Voivodeship along the middle Bug and Narew, bordering Belarus and Lithuania) lies in northeastern/eastern Poland (на північному сході / на сході Польщі), not southeastern Poland (which is Підкарпаття / Малопольща / Надсяння). Although the cited ESU article contains this slip, repeating it misleads the learner into placing Kosynskyi's homeland in the wrong part of Poland.\", \"quote\": \"Це край на південному сході Польщі.\"}, {\"place\": \"Частина V. Друге вухо, абзац 44\", \"issue\": \"Misleading unglossed homograph and missing stressed word card: here «образи́» is О́БРАЗ² (СУМ-20: «О́БРАЗ², а, ч. (мн. образи́, і́в). 1. Те саме, що іко́на»), not modern «о́брази» (images/characters) or «обра́зи» (insults, plural of «обра́за»). Without a stressed word card (о́браз, мн. образи́ — ікона) or inline gloss, an intermediate learner can easily misread the sentence as «insults» or «images» rather than church icons, and it misses the standing decision that every hard or archaic word has a stressed word card.\", \"quote\": \"Образи потрощили, мертвих викопали з могил.\"}, {\"place\": \"Частина V. Друге вухо, абзац 48\", \"issue\": \"Orthography error under Український правопис (2019), § 39.1 and § 114: indefinite pronouns with the prefix аби- without an intervening preposition are written as one word («аби́хто», «аби́кому», not «аби кому»). Note 48 shows this is a modern Ukrainian translation of Polish «liada komu», not preserved old orthography; writing it separately teaches the wrong spelling instead of «Абикому».\", \"quote\": \"«Аби кому» верховодити над собою не дали: ні воєводі з військом, ні переяславцям.\"}, {\"place\": \"Частина VI. Сім бочок вина, абзац 50 (також підпис під портретом у розділі «Що залишилося сьогодні»)\", \"issue\": \"Misleading title for a learner: everywhere else on the page, «гетьман» exclusively refers to a Cossack hetman (Микошинський, брати Ружинські, Косинський). Calling Jan Zamoyski simply «Гетьман Замойський» (and «Гетьман Ян Замойський» under his portrait) right after mentioning the royal army omits that he was the Polish Grand Crown Hetman (великий коронний гетьман, commander-in-chief of the Crown army, as the Latin inscription on his portrait confirms), leading a learner to the wrong conclusion that Zamoyski was a Cossack hetman.\", \"quote\": \"Гетьман Замойський, який колись виклопотав для Косинського два села, казав, що це приватна справа Острозького і його ж таки вина.\"}, {\"place\": \"Частина X. Як його звали, абзац 92\", \"issue\": \"Grammatical error (broken subject-verb agreement in the relative clause): in Hrushevskyi's original (note 92: «минї, малому хлопцеви, колись жалем і гнївом стискала серце»), the feminine noun («оповідь» / «легенда») is the nominative subject of the feminine verb «стискала». Using the prepositional phrase «від якої» leaves the finite feminine verb «стискала» without a grammatical subject (an impersonal construction would require neuter «стискало»). Use nominative «яка»: «Оповідь, яка йому «жалем і гнївом стискала серце», була така.»\", \"quote\": \"Оповідь, від якої йому «жалем і гнївом стискала серце», була така.\"}], \"could\": [{\"place\": \"Частина III. До осені, абзац 24\", \"issue\": \"«пан Претвич» is never identified in the main text (only in notes 30 and 46 as the royal official Якуб Претвич who brought the money), and «На святого Яна» (24 June) is not dated; a brief inline cue would help learners follow why waiting until autumn was a broken promise.\", \"quote\": \"Скажіть слузі пана Претвича від імені війська, що більше чекати його не будуть.\"}, {\"place\": \"Частина V, абзаци 40, 46, 47; Частина IX, абзац 84\", \"issue\": \"Several archaic or historical terms have no word card or inline gloss («молойці» — not in VESUM; «кіп» — gen. pl. of «копа́», 60 groschen; «сейм»; «біскуп»), whereas everyday words like «скринька» and «печатка» have cards.\", \"quote\": \"«Криштоф Косинський, гетьман Війська Запорозького, і всі молойці»\"}, {\"place\": \"Частина VI. Сім бочок вина, абзац 53\", \"issue\": \"Without «коней» or a gloss, «під’їжджає четвіркою» can read in modern Ukrainian as «arrives in a group of four» (СУМ-20 «четві́рка», sense 3) rather than «arrives in a four-horse carriage»; «четвіркою коней» removes the ambiguity.\", \"quote\": \"Косинський під’їжджає четвіркою.\"}, {\"place\": \"Частина VI, абзац 51 та «Що залишилося сьогодні»\", \"issue\": \"Worth noting that 16th-century «Костянтинів» is modern «Старокостянтинів», matching how the page pairs Прилука / Стара Прилука, Козлов / Євпаторія, and Рокитна / Рокитне.\", \"quote\": \"Замок Острозьких у Старокостянтинові. Узимку 1593 року в цьому місті збиралася шляхта проти Косинського\"}, {\"place\": \"Частина IX. Опівночі над Либіддю, абзац 91\", \"issue\": \"Opening sentence 2 with «Але гетьман загинув» places the adversative conjunction on the concession rather than the contrast; wording like «Гетьман справді загинув, але домовлятися...» or «Хоч гетьман і загинув, домовлятися...» reads more clearly.\", \"quote\": \"Дехто пише, що повстання придушили. Але гетьман загинув, а домовлятися з козаками довелося і князеві, і Києву.\"}, {\"place\": \"Частина VIII, абзац 77; Частина IX, абзац 89; «Після розповіді» («Як загинув гетьман?»)\", \"issue\": \"Minor euphony polish: «військо й з кількома сотнями» (prefer «і з» or «та з»), «без стріляння й без пролиття крові» (Правопис 2019 § 24.4 recommends «і»/«та» after «я»), and «Яку з цих трьох оповідей» (§ 25.2 recommends «із» before «ц»).\", \"quote\": \"Косинський випередив військо й з кількома сотнями козаків в’їхав до Черкас.\"}, {\"place\": \"Навігація («Назад · 17»)\", \"issue\": \"This page consistently writes «Василь-Костянтин Острозький», while the link to bio 17 reads «Костянтин-Василь Острозький»; both orders are standard, though consistent naming across adjacent pages avoids a minor pause for beginners.\", \"quote\": \"Костянтин-Василь Острозький\"}]}\n{\"fingerprint\": \"sha256-v2-b64:dZkMqUlVPdkFAQd4S1Y6E57sZG1ZJWOLZCiSwCCkJ_4\", \"plan_sha256\": \"df8575cb8b6a240fa14c4ea9376de20959e6f141699727a6d755640fea28db9e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"картка «копа́» (абз. 46)\", \"quote\": \"Тут — шістдесят литовських грошей.\", \"note\": \"Хоча в ЕІУ («Копа») та історичних працях трапляється сполука «литовських грошей», за УМІФ (гріш, 55674: род. мн. гроші́в; гроші, 55840: множ., род. грошей), ВЕСУМ і Правописом 2019 (§§ 89.1, 100.2.1) форма для лічильної монети — «грошів»; варіант «шістдесят литовських грошів (монет)» усунув би ризик, що учень сприйме «гроші» як лічильне слово.\"}, {\"place\": \"картка «о́браз» (абз. 44)\", \"quote\": \"о́браз — Тут: ікона.\", \"note\": \"Оскільки в тексті слово вжито в множині, у картці можна додатково зазначити наголос множини (УМІФ 142241 подає «о́брази», СУМ-20 і Орфоепічний словник — «образи́»), щоб учень не прочитав його як «обра́зи» (від «образа»).\"}]}\n{\"fingerprint\": \"sha256-v2-b64:eDHZZjioxuRRUH5PLBz1jSouN-VvwkPwI7A3wVc_NBY\", \"plan_sha256\": \"df8575cb8b6a240fa14c4ea9376de20959e6f141699727a6d755640fea28db9e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n",
+  "response_sha256": "85388b8fd8fe24b6f31a9b7c37349d44e26ad858df3c3460c49f6e9b56848ece",
+  "must_count": 5,
+  "before_fingerprint": "sha256-v2-b64:hSeDbci2mRzB91t0LryNFFrRWe9FeXYU6PAQzlHkI-E",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "recorded_at": "2026-12-30T11:34:30Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-29T11:59:59Z",
+    "teacher_reread": "2026-12-30T11:21:47Z"
+  },
+  "task": [
+    "hist20-teach-kosynskyi",
+    "hist20-teach3-kosynskyi",
+    "hist20-teach4-kosynskyi"
+  ]
+}

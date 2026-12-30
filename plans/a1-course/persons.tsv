@@ -2,7 +2,7 @@ person	voice	model	from_lesson	reference
 Andrii	Puck		10	""
 Anna			10	""
 Anton	Puck		10	""
-Boy	Sulafat		10	""
+Boy			10	""
 Dad	Puck		10	""
 Denys	Puck		10	""
 Dmytro	Puck		10	""
@@ -10,15 +10,15 @@ Editor	Gacrux		10	""
 Girl			10	""
 Ivan	Puck		10	""
 Man	Puck		10	""
-Mariia	Leda		10	audio/a1/lesson-04/mariia-i-vira.mp3
+Mariia	Achernar		10	""
 Marko	Puck		10	""
 Mum	Leda		10	audio/a1/lesson-04/mariia-i-vira.mp3
 Nazar	Achird	gemini-3.8-flash-tts	10	audio/a1/lesson-10/library-nazar.mp3
 Nina	Gacrux		10	""
-Nina Melnyk	Sulafat		10	""
+Nina Melnyk			10	""
 Oksana			10	""
-Olena	Leda		10	audio/a1/lesson-04/mariia-i-vira.mp3
+Olena	Autonoe		10	""
 Olha	voice_h5mqoljvmpq9	gemini-3.8-flash-tts	10	audio/a1/lesson-10/library-olha.mp3
 Pavlo	Puck		10	""
-Vira	Sulafat		10	""
+Vira	Achernar		10	""
 Woman			10	""
