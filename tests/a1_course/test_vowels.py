@@ -286,7 +286,8 @@ def test_a_whole_end_proof_belongs_to_the_file_and_its_fade(monkeypatch: pytest.
 
 def test_each_google_voice_of_the_course_is_known_without_words_of_its_own() -> None:
     """Defect class: a lesson with few lines of a Google voice sends each of its sentences with “и” to a person."""
-    assert {"computer-Leda", "computer-Zephyr", "computer-Puck", "computer-Gacrux", "computer-Sulafat"} <= centres([]).keys()
+    voices = ("Achernar", "Autonoe", "Gacrux", "Leda", "Puck", "Sulafat", "Zephyr")
+    assert {f"computer-{name}" for name in voices} <= centres([]).keys()
 
 
 def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
