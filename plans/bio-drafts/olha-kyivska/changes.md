@@ -15,3 +15,12 @@ The biography test reads `olha-team/draft.md`. The life workflow reads `olha-kyi
 - **Footer.** The version tool keeps the preceding 0.9 and dates the corrected 0.9 record 2026-12-29. Its summary is «Уточнили розповідь про переговори й додали пояснення слів.»
 
 [The passages](additions.md) distinguish the earlier spelling corrections in notes 48, 51 and 61 from this work. The timeline, series, announcement, map drawings, family relations and exercises remain unchanged. The two men named Олег are identified at entry as Ігор’s predecessor (4) and Святослав’s son (71). The map labels and the three places described as outside the map agree.
+
+## Teacher suggestions, 2026-12-30
+
+1. **Taken.** A learner could read «перед світом» as «before the world». A note after the quotation explains all three expressions. The language sources credit УМІФ for «зірниця».
+2. **Declined.** Махновець, p. 35, note 3, defines «устави і уроки» together. Neither that note nor Котляр’s account of collection norms assigns a separate rate to «урок».
+3. **Taken for meaning.** «Тут це люди…» limits «по́чет» to Olha’s entourage in paragraph 53. The other four cards already mark the local meaning with «Тут». Punctuation alone would change no meaning.
+4. **Taken.** Cards in 7, 36 and 77 explain repeated visits, dusk and illness. The adverb «смерко́м» has a different stress from the instrumental of «смерк». The exercise repeats the quotation after the reader has met the card.
+
+All 79 paragraphs retain their wording and numbering. The exercise, timeline, map, captions and both draft copies remain unchanged. The 0.9 index retains the edition on main. The unlanded December 29 revision is in Git.
