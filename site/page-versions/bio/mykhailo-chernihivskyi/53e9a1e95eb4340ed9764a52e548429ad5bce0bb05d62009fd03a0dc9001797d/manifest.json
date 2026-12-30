@@ -1,0 +1,43 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/mykhailo-chernihivskyi",
+  "sha256": "53e9a1e95eb4340ed9764a52e548429ad5bce0bb05d62009fd03a0dc9001797d",
+  "files": {
+    "plans/bio-drafts/mykhailo-chernihivskyi/changes.md": "a9b804ec89bb3127faaf0d6f038186ff0d4a0145056fc7974e548609891a8b92",
+    "plans/bio-drafts/mykhailo-chernihivskyi/draft.md": "8c29b480217786f0080f2e04b75c1260762e63f961890b819fb27a47a1313a99",
+    "plans/bio-drafts/mykhailo-chernihivskyi/fact-check.md": "fb3ad276299fd1d2201457070a05b1a9b8a4cf14071bfbc07cbe6e1555ba12f3",
+    "plans/bio-drafts/mykhailo-chernihivskyi-sources/sources.md": "f7e84153ef4320ce13701fbe8bee3aca054d6c899a4af306ba503f3afb0375c9",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/bakota.webp": "39062de625a1dd06e233577408500e18cef3d65457f166ee52d51f5d5a3bea50",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/bakota@2x.webp": "529ebec46f99f302c55f098f12ce426041f1295e29dc8f1ce09342b2c3efff35",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/batyi.webp": "c125533d6f44974ff6ec4d276851ca9380c6700cac0c18a36223b64ff99a7857",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/batyi@2x.webp": "e65abf071801344c7d853b1ed45be7aa0cad8407959435acc5cc0163f2e31146",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/entry.json": "8ada81da3002d5b9b71347822946001b53812fea4324874aea95eefba34c5371",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/halych.webp": "7d2f0afd555dfebef1119c73c9c35652e283efb65004bbc1b4cba9360da861fe",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/halych@2x.webp": "ed60805617c0e2bf463016b21107524a44cadf79e8c94792938a8fd5df886192",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/konrad.webp": "01157948485beb9399884ba4ab01bc94100424c201434ee929334660c9ec00ae",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/konrad@2x.webp": "1ad7cd42bbddd40878c4137b0014a863df46eb7baac22443f7fc135cc7dca9da",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/mashyna.webp": "ea09a2583cf251edb741098957c4821039aed6804b12074eabe1b16335156fd4",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/mashyna@2x.webp": "8f09a36dcc7a6c542094c91de2a79b009d874faf3d25e9052e063cbbca6e52bb",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/mykhailafedora.webp": "3e29525e9a215d2c6d7aba2606aeb070f0885c2cc71958359d10847880dcc23e",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/mykhailafedora@2x.webp": "66ffcc52e231b7f6f2b35b50bb97e0bc1c90f3e83411366f916ab2f3b0665bc9",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/novhorod.webp": "3487281605c11d245a37a23064d9b7baaa885948f6a956c37451a2fc4f4d7f5d",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/novhorod@2x.webp": "4c74c210d161a89f819619f5f37b003bb0a669f3e71606a5788a1ce694c2c1a9",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/sereda.webp": "fae2f982ea13f799e5f561b20567152f7b39672e8aea7979fa96e740832ab0d0",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/sereda@2x.webp": "6bf8ca068acfd9c87b176a589febb03ea51cd1dfd3a56d51d61f987bb664e055",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/sobor.webp": "0f011ecf8f7337679485c397729379c47b9c5a03a1c9fd0ad4075490e9e49dd6",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/sobor@2x.webp": "9b220330733d66ea1efa1e9586e27aaf06d4dc111c99cf6654d08ed9a818b558",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/vseredyni.webp": "ddd5d8b35b25c6ba9ca797f91dce46d40e9f27948719de8e336508882b52a0d3",
+    "site/src/data/bio/entries/mykhailo-chernihivskyi/vseredyni@2x.webp": "122e4c21928d02ae386d87f036b869c1c251cba61f657aa864e2c08aa16ee25a",
+    "site/src/data/language-checks/bio/mykhailo-chernihivskyi.json": "3aea4d5e5cd68de8770eb96a811507dc17a57b02e1dc6d8cef68704436f02e4d",
+    "site/src/data/source-checks/bio/mykhailo-chernihivskyi.json": "eb06907921fefbb1e72425bc1dc0585a3dc0d3576e68b2472452efa46a0d9d48"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:gH9tMueX7vRGnicXr3zwdD9tiiweDjBh6luY9gOXOlQ"
+}

@@ -2,7 +2,7 @@
 
 From draft #14328, saved at `0c47c7875deae83b3410b007dbca10cdb2acdf16`. [The last review](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14328#issuecomment-8011956539).
 
-Findings on `scenes.md`. These findings are **not corrected** in the pack: the file is an exact copy of the draft. Its first finding, F1, is settled by saving both files: the scene list pointed to a `sources.md` that was not beside it.
+Findings on `scenes.md`. These findings are **not corrected** in the pack: the original file was an exact copy of the draft. The later place-name corrections in scenes 6 and 13 do not change these findings. Its first finding, F1, is settled by saving both files: the scene list pointed to a `sources.md` that was not beside it.
 
 The last column compares the public page as it stood on `main` on 2026-12-24 with the finding. Note numbers are those on the page.
 

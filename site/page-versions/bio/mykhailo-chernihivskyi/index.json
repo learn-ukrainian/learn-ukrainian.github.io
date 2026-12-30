@@ -3,9 +3,17 @@
   "page": "bio/mykhailo-chernihivskyi",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "53e9a1e95eb4340ed9764a52e548429ad5bce0bb05d62009fd03a0dc9001797d"
+    "date": "2026-12-29",
+    "change": "Упорядкували події за роками, пояснили давні слова й уточнили цитати.",
+    "sha256": "e99c0e3f206b8e5c08a5da5dfa2a187689bace8ecc35ccdcdfab2293da541900"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "53e9a1e95eb4340ed9764a52e548429ad5bce0bb05d62009fd03a0dc9001797d",
+      "state": "former"
+    }
+  ]
 }
