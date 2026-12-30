@@ -134,3 +134,8 @@ Earlier entries describe the previous text. R numbers refer to required points a
 - **Optional 1 · Taken** (Sources, Де він учився). After «називають», «учителів» follows Правопис § 23.1.1, «Наш учитель».
 - **Optional 2 · Taken** (Berestove, alternative text). «каменю та цегли» follows the specific rule for a conjunction after ю in § 24.4.
 - **f3984d34 · Taken** (45, card 56). Removed the credit for the animate noun. The СУМ-20 mirror gives both the stress and the meaning of the adverb.
+
+## Final reading, 30 December 2026
+
+- **F1 · Taken** (Sources, Мовні джерела). The note names СУМ-20 (copy on slovnyk.me) for the stress of «нільга». УМІФ has only the animate noun.
+- **F2 · Taken** (Sources, Чиї це голоси). «Слуга Конєцпольського», the word of paragraph 51 and its note.
