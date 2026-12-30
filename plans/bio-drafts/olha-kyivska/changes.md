@@ -24,3 +24,17 @@ The biography test reads `olha-team/draft.md`. The life workflow reads `olha-kyi
 4. **Taken.** Cards in 7, 36 and 77 explain repeated visits, dusk and illness. The adverb «смерко́м» has a different stress from the instrumental of «смерк». The exercise repeats the quotation after the reader has met the card.
 
 All 79 paragraphs retain their wording and numbering. The exercise, timeline, map, captions and both draft copies remain unchanged. The 0.9 index retains the edition on main. The unlanded December 29 revision is in Git.
+
+## Reading record
+
+All three teacher answers identify the same plan. [The fact-check index](fact-check.md) preserves the December 29 copy used in that plan. [The additions](additions.md#пояснення-після-першого-читання) give the later wording and sources for the cards in paragraphs 7, 36, 53 and 77.
+
+| Finished in UTC | Page revision | Check | Result |
+|---|---|---|---|
+| 2026-12-29 13:41:06 | `e387026d4de8` | First teacher reading | Four suggestions, no required changes |
+| 2026-12-29 22:16:26 | `e387026d4de8` | Source comparison | 55 `ok`, 7 `none` |
+| 2026-12-30 03:04:32 | `2fe61ae29f3d` | Second teacher reading | No required changes |
+| 2026-12-30 03:05:07 | `2fe61ae29f3d` | Source comparison | 6 `ok`, 1 `none` |
+| 2026-12-30 04:29:10 | `2fe61ae29f3d` | Third teacher reading | No required changes |
+
+The new attribution beside «Мовні джерела» changed the heading’s comparison ID. The first comparison covers `c826be13` on the earlier page only. The second covers `dbd32721` on the current page.
