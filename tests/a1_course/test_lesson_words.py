@@ -69,8 +69,8 @@ def lesson_word_faults(
         lesson = row["lesson"]
         label = f"row {idx} ({row['word']}, lesson {lesson})"
 
-        if not (11 <= lesson <= 114):
-            errors.append(f"RANGE {label}: lesson must be in 11..114")
+        if not (10 <= lesson <= 114):
+            errors.append(f"RANGE {label}: lesson must be in 10..114")
         if lesson > 99:
             errors.append(f"CUTOFF {label}: every lesson word must be introduced by lesson 99")
         if lesson in by_num and by_num[lesson]["kind"] == "review":
@@ -144,15 +144,17 @@ def test_lesson_words_table_meets_schedule_and_source_contract() -> None:
     lessons = data.table("lessons.tsv")
     words = data.table("words.tsv")
     assert lesson_word_faults(rows, lessons, words) == []
-    # Lesson 16 must introduce the three core classroom commands named in the course plan.
+    # Lesson 10 introduces the fixed opening instruction verbs; lesson 16 keeps teacher-spoken classroom commands.
+    l10 = {_norm_word(r["word"]) for r in rows if r["lesson"] == 10}
+    assert l10 == {"послухайте", "повторіть", "виберіть"}
     l16 = {_norm_word(r["word"]) for r in rows if r["lesson"] == 16}
-    assert l16 == {"слухайте", "читайте", "повторіть"}
+    assert l16 == {"скажіть", "відповідайте"}
 
 
 @pytest.mark.parametrize(
     ("code", "mutator"),
     [
-        ("RANGE", lambda rows: rows[0].update({"lesson": 10})),
+        ("RANGE", lambda rows: rows[0].update({"lesson": 9})),
         ("RANGE", lambda rows: rows[0].update({"lesson": 115})),
         ("CUTOFF", lambda rows: rows[-1].update({"lesson": 101})),
         ("REVIEW", lambda rows: rows[0].update({"lesson": 17})),
@@ -162,7 +164,7 @@ def test_lesson_words_table_meets_schedule_and_source_contract() -> None:
             lambda rows: rows.append(
                 {
                     **rows[0],
-                    "lesson": 16,
+                    "lesson": 10,
                     "word": "Зразо́к",
                     "lemma": "зразок",
                     "stressed": "зразо́к",
@@ -170,8 +172,8 @@ def test_lesson_words_table_meets_schedule_and_source_contract() -> None:
                 }
             ),
         ),
-        ("RETURNS", lambda rows: rows[0].update({"returns": "11 14 18 21"})),
-        ("RETURNS", lambda rows: rows[0].update({"returns": "14 18 21"})),
+        ("RETURNS", lambda rows: rows[4].update({"returns": "11 14 18 21"})),
+        ("RETURNS", lambda rows: rows[4].update({"returns": "14 18 21"})),
     ],
 )
 def test_lesson_words_validator_catches_each_schedule_defect(code: str, mutator: object) -> None:
