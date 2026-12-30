@@ -304,7 +304,7 @@ def test_the_command_of_the_doubt_measures_a_new_voice_from_its_single_lines(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Defect class: the doubt names no way out, or a whole conversation or two words give a voice its values."""
-    pair, new = "computer-Gacrux and computer-Achernar", "computer-Achernar"
+    pair, new = "computer-Gacrux and computer-Aoede", "computer-Aoede"
     [doubt] = judge("ми", says("ми"), None, computer=True, speaker=pair)[1]
     assert f"to measure {new}, " in doubt and doubt.endswith(f"run: {vowels.MEASURE}")
     assert "to measure" not in judge("ми", says("ми"), None, speaker="Olha of Commons")[1][0]

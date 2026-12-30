@@ -15,12 +15,13 @@ from tests.a1_course.test_check import island
 from tests.a1_course.test_lesson import NEW, built, button, gaps, play, row
 
 LEDA, PUCK, ZEPHYR, SULAFAT, GACRUX = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Sulafat", "Gacrux"))
+ACHERNAR, AUTONOE = "computer-Achernar", "computer-Autonoe"
 ASKS, SAYS = "Хто там?", "Це я!"
 FLASH = "gemini-2.5-flash-preview-tts"
 OTHER = "gemini-3.8-flash-tts"
 
 
-def said(text: str, voice: str = LEDA, **more: str) -> dict[str, str]:
+def said(text: str, voice: str = AUTONOE, **more: str) -> dict[str, str]:
     return {"uk": text, "voice": voice, **more}
 
 
@@ -364,14 +365,14 @@ def test_a_non_reader_line_in_prose_cannot_use_the_readers_model(tmp_path: Path)
 @pytest.mark.parametrize(
     ("person", "voice"),
     [
-        ("Olena", LEDA),
-        ("Mariia", LEDA),
+        ("Olena", AUTONOE),
+        ("Mariia", ACHERNAR),
         ("Mum", LEDA),
         ("Nina", GACRUX),
         ("Editor", GACRUX),
         ("Andrii", PUCK),
         ("Dad", PUCK),
-        ("Vira", SULAFAT),
+        ("Vira", ACHERNAR),
     ],
 )
 def test_a_person_of_the_course_keeps_the_voice_from_lesson_ten(person: str, voice: str, tmp_path: Path) -> None:
@@ -446,7 +447,7 @@ def test_one_person_cannot_change_model_between_a_scene_and_a_single_line(tmp_pa
 def test_a_forbidden_model_fails_even_on_one_line(tmp_path: Path, model: str) -> None:
     """The reader's model and the lite model cannot speak for a person, even in an early lesson."""
     page = built(tmp_path, box(("Guest", "a", ASKS)) + button("b", "кіт"), 1)
-    about = {"a": said(ASKS, source=GEMINI), "b": said("кіт", source=GEMINI)}
+    about = {"a": said(ASKS, source=GEMINI), "b": said("кіт", LEDA, source=GEMINI)}
     register = {play(name, "")["url"][1:]: {"model": model} for name in "ab"}
     faults = conversation.conversation_faults(page, about, tmp_path, register)
     assert len(faults) == 1 and all(word in str(faults[0]) for word in ("lesson 1", "Guest", "a.mp3", model))
@@ -482,7 +483,7 @@ def test_the_learner_and_the_partner_have_two_voices(tmp_path: Path) -> None:
     body = box(("Olena", "a", ASKS), ("You", "a", ASKS), ("You", "b", SAYS))
     assert rules(tmp_path, body, a=said(ASKS), b=said(SAYS, ZEPHYR)) == []
     found = rules(tmp_path, body, a=said(ASKS), b=said(SAYS))
-    assert found == [("shared", "You and Olena speak with the same voice: computer-Leda")]
+    assert found == [("shared", "You and Olena speak with the same voice: computer-Autonoe")]
 
 
 def test_repeating_a_partner_does_not_change_the_learners_pitch(tmp_path: Path) -> None:
