@@ -1,0 +1,25 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/kost-hordiyenko",
+  "sha256": "459bbe52f5aa21e6b5b7a3ce1d9ca142914f40f0b22fff84102e51f8d24b620d",
+  "files": {
+    "plans/bio-drafts/kost-hordiyenko-sources/sources.md": "3fafe21d4ac609f98046cccc8becfaa1b59945193f2185460dda64cc70bc7fbc",
+    "site/src/data/bio/entries/kost-hordiyenko/cross.webp": "050a296ca2b22f5dbbf61c987f177001c424ad537502a71a9e87540727f9e3cb",
+    "site/src/data/bio/entries/kost-hordiyenko/cross@2x.webp": "baf864af9ea7c6cbcfc97ea9d5af427d1f7f012a1d5c234e621ba2be5b22ffea",
+    "site/src/data/bio/entries/kost-hordiyenko/entry.json": "f2f311ee490734739d36ac82635fe0fe843aa9c0a59738021b6bac89b7e664f1",
+    "site/src/data/bio/entries/kost-hordiyenko/kamianka.webp": "5ac6aedb5a6f560a0acd144ba893ebbee441d8f5272de16eb729c38d7e2a16c0",
+    "site/src/data/bio/entries/kost-hordiyenko/kamianka@2x.webp": "5c0bd95c9f8ad16a2dbd59448544196b29734d35a5d3949fd0af69f87b1c8098",
+    "site/src/data/bio/entries/kost-hordiyenko/pacts.webp": "c744221adb79c0fe3f13887703bef033088ec42b7c5625bc00360a8da3b9e7f6",
+    "site/src/data/bio/entries/kost-hordiyenko/pacts@2x.webp": "46a24148ed2ec2dbf62f41393c96deaf1d1f5fc10870f7c10f55e25872949c02",
+    "site/src/data/language-checks/bio/kost-hordiyenko.json": "e706454dbb7913b668e9718de45151d16645545f0892e1af2e3265204887335c"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:A7ALu9yKWc-ClxUEiYsfN7IIj5UOndH8_Ez3qNjDA5k"
+}
