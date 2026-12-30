@@ -158,6 +158,32 @@ def test_voice_distance_at_the_new_take_limit_fails(monkeypatch: pytest.MonkeyPa
     assert len(faults) == 1
 
 
+def test_new_take_pitch_limit_rejects_just_below_the_border() -> None:
+    """Defect class: lowering CLOSE_IN_A_TAKE from 1.5 to 1.4 lets a 1.47-semitone take slip past."""
+    base = (1.0,) + (0.0,) * 19
+    far = (1.0,) + (0.0,) * 14 + (4.0,) + (0.0,) * 4
+    lines = scene("N180 M196 N180 M196", base, far)
+    [pair] = pairs.compare(lines)
+    assert pair.apart == pytest.approx(1.474, abs=0.005)
+    assert pair.voices is not None and pair.voices > 1.0
+    assert not pair.like_one()
+    faults, _ = pairs.take_faults(lines)
+    assert len(faults) == 1 and "semitones apart" in faults[0]
+
+
+def test_new_take_voice_limit_rejects_just_below_the_border() -> None:
+    """Defect class: lowering ALIKE_IN_A_TAKE by 0.05 lets synthetic voices at 0.27 distance slip past."""
+    base = (1.0,) + (0.0,) * 19
+    near = (1.0,) + (0.0,) * 14 + (2.19,) + (0.0,) * 4
+    lines = scene("N180 M205 N180 M205", base, near)
+    [pair] = pairs.compare(lines)
+    assert pair.apart is not None and pair.apart > 2.0
+    assert pair.voices == pytest.approx(0.272, abs=0.005)
+    assert not pair.like_one()
+    faults, _ = pairs.take_faults(lines)
+    assert len(faults) == 1 and "apart (0 is one voice)" in faults[0]
+
+
 def save(path: Path, *sounds: numpy.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), "wb") as out:
@@ -185,10 +211,54 @@ def test_the_course_reports_a_pair_when_its_only_deciding_pitch_is_missing(
     faults = pairs.page_faults(built(tmp_path, TALK), ABOUT, tmp_path)
     if measured_colour:
         assert faults == []
-        assert "no measured pitch" in capsys.readouterr().out
+        out = capsys.readouterr().out
+        assert "not measured" in out and "no measured pitch" in out
     else:
         [fault] = faults
-        assert "no measured pitch" in fault.reason
+        assert "not measured" in fault.reason and "no measured pitch" in fault.reason
+
+
+@pytest.mark.parametrize("case", ["differing_colour", "alike_colour", "missing_colour"])
+def test_the_course_never_passes_an_unmeasured_pitch_in_silence_with_two_lines_each(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str
+) -> None:
+    """Defect class: a two-line pair with no measured pitch passes in silence when voice colours differ."""
+    about = {
+        "a1": {"source": GEMINI, "voice": "computer-Leda", "uk": "Хто там?"},
+        "b1": {"source": GEMINI, "voice": "computer-Gacrux", "uk": "Це я!"},
+        "a2": {"source": GEMINI, "voice": "computer-Leda", "uk": "Так."},
+        "b2": {"source": GEMINI, "voice": "computer-Gacrux", "uk": "Ні."},
+    }
+    talk = (
+        f"<table>{row('Olena', 'a1', 'Хто там?')}{row('Nina', 'b1', 'Це я!')}"
+        f"{row('Olena', 'a2', 'Так.')}{row('Nina', 'b2', 'Ні.')}</table>"
+    )
+    short = buzz(200, 0.95, seconds=0.1)
+    if case == "missing_colour":
+        olena_sound = numpy.zeros_like(short)
+        nina_sound = buzz(160, 0.5)
+    elif case == "alike_colour":
+        olena_sound = buzz(200, 0.8, seconds=0.1)
+        nina_sound = buzz(200, 0.8)
+    else:
+        olena_sound = short
+        nina_sound = buzz(160, 0.5)
+    for name in ("a1", "a2"):
+        save(tmp_path / play(name, "")["url"][1:], olena_sound)
+    for name in ("b1", "b2"):
+        save(tmp_path / play(name, "")["url"][1:], nina_sound)
+
+    faults = pairs.page_faults(built(tmp_path, talk), about, tmp_path)
+    out = capsys.readouterr().out
+    if case == "differing_colour":
+        assert faults == []
+        assert "not measured" in out and "no measured pitch" in out
+    elif case == "alike_colour":
+        [fault] = faults
+        assert "two people sound like one" in fault.reason
+    else:
+        [fault] = faults
+        assert "not measured" in fault.reason and "no measured pitch" in fault.reason
 
 
 def test_only_the_owners_ear_allows_a_scene_and_only_these_files(
