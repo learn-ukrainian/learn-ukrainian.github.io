@@ -79,7 +79,7 @@ describe('The magazine picture index', () => {
         const [token] = tokens;
         if (token.type !== 'sound') throw new Error('Silent turn');
         const key = token.sound.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
-        expect(recordings[key].voice).toBe(speaker === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+        expect(recordings[key].voice).toBe(speaker === 'Andrii' ? 'computer-Puck' : 'computer-Achernar');
         return token.sound;
       });
       expect(conversation?.text).toBe(lines.map(line => line.text).join(' '));

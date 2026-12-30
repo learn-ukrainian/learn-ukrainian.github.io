@@ -9,7 +9,7 @@ borshch	борщ	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/u
 brat	брат	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/77_brat.mp3	0.93	0.40
 chai	чай	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/54_chai.mp3	—	—
 conversation-lesson-01-reply	Як вас зва́ти? Мене́ зва́ти …	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-01-strangers	До́брий день! До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти? Мене́ зва́ти Іва́н. Ду́же приє́мно!	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+conversation-lesson-01-strangers	До́брий день! До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти? Мене́ зва́ти Іва́н. Ду́же приє́мно!	computer-Puck and computer-Autonoe	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 de	де	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_de.mp3	0.95	0.33
 den	день	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3	0.93	0.49
 dobryi-den	До́брий день!	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3	0.94	0.18
@@ -56,8 +56,8 @@ sklad	склад	computer-Leda	none exists	—	—
 sto	сто	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sto.mp3	0.95	0.33
 strangers-ivan-hello	До́брий день!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 strangers-ivan-name	Мене́ зва́ти Іва́н.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-strangers-you-introduce	До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-strangers-you-pleased	Ду́же приє́мно!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+strangers-you-introduce	До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?	computer-Autonoe	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+strangers-you-pleased	Ду́же приє́мно!	computer-Autonoe	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 sup	суп	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/7/79/Uk-%D1%81%D1%83%D0%BF.ogg	0.94	0.54
 sup-anna	суп	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/42_sup.mp3	—	—
 supermarket	суперма́ркет	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/75_supermarket.mp3	1.00	0.35

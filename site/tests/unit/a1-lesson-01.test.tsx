@@ -154,9 +154,9 @@ describe('A1 lesson 1: what the learner reads', () => {
     const own = [...used].map((url) => url.split('/').pop()!);
     expect(own.filter((file) => kept.includes(file))).toEqual([]);
     expect([...own, ...kept].sort()).toEqual(files);
-    // The learner hears only Anna Ohoiko and the two computer voices. Other people read in the files kept for other lessons.
+    // The learner hears only Anna Ohoiko and the three computer voices. Other people read in the files kept for other lessons.
     const heard = Object.entries(recordings).filter(([key]) => !(key in forOtherLessons));
-    expect([...new Set(heard.flatMap(([, { voice }]) => voice.split(' and ')))].sort()).toEqual(['anna', 'computer-Leda', 'computer-Puck']);
+    expect([...new Set(heard.flatMap(([, { voice }]) => voice.split(' and ')))].sort()).toEqual(['anna', 'computer-Autonoe', 'computer-Leda', 'computer-Puck']);
     for (const [key, { source: from, voice }] of Object.entries(recordings)) {
       if (voice.startsWith('computer-')) {
         expect(from).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
@@ -165,7 +165,7 @@ describe('A1 lesson 1: what the learner reads', () => {
       expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
     }
     const credits = lesson.credits.text.join(' ');
-    const names = { 'computer-Puck': 'Puck', 'computer-Leda': 'Leda', anna: 'Anna Ohoiko' };
+    const names = { 'computer-Puck': 'Puck', 'computer-Leda': 'Leda', 'computer-Autonoe': 'Autonoe', anna: 'Anna Ohoiko' };
     for (const [, { voice, source: from }] of heard) {
       for (const one of voice.split(' and ')) expect(credits, one).toContain(names[one as keyof typeof names]);
       expect(credits, from).toContain(from);
@@ -391,7 +391,7 @@ describe('A1 lesson 1: every exercise can be solved, explains a mistake and play
     const right = order.correct_order.map((index) => order.items[index]);
     const shown = lines.table.map(([speaker, line, en]) => {
       const recording = recordings[line.slice(1, -1) as data.Key];
-      expect(recording.voice).toBe(speaker === 'You' ? 'computer-Leda' : 'computer-Puck');
+      expect(recording.voice).toBe(speaker === 'You' ? 'computer-Autonoe' : 'computer-Puck');
       expect(en).toBe(recording.en);
       return recording.uk;
     });

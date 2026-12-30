@@ -69,6 +69,21 @@ describe('A1 lesson 4: recordings', () => {
     }
   });
 
+  test('defect class: Mariia, Andrii or the shop assistant changes voice, or a whole conversation is credited to other voices', () => {
+    const voices: Record<string, string> = { Mariia: 'computer-Achernar', Andrii: 'computer-Puck', 'Shop assistant': 'computer-Leda' };
+    const talks = blocks.flatMap((block) => 'table' in block && block.conversation ? [block] : []);
+    expect(talks).toHaveLength(2);
+    for (const { table, conversation } of talks) {
+      const said = table.map(([speaker, line]) => {
+        const { voice } = recordings[line.slice(1, -1) as keyof typeof recordings];
+        expect(voice, line).toBe(voices[speaker]);
+        return voice;
+      });
+      const whole = conversation!.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
+      expect(recordings[whole].voice).toBe([...new Set(said)].join(' and '));
+    }
+  });
+
   test('defect class: the shop table and practice disagree about who greets first or which take they play', () => {
     const shop = lesson.parts.find(({ id }) => id === 'shop')!;
     const table = shop.blocks.find((block) => 'table' in block)!;

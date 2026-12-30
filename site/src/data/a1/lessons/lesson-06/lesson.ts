@@ -12,32 +12,33 @@ import { closeUp, counter, indexCards, lunch, nameLabel, portraits, detail } fro
 const anna = 'https://www.ukrainianlessons.com/';
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna', source: anna + page });
-const computer = (name: 'Leda' | 'Puck') => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
+const computer = (name: 'Achernar' | 'Leda' | 'Puck') => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
 const leda = computer('Leda');
 const puck = computer('Puck');
+const mariia = computer('Achernar');
 /**
- * The key is the file name in site/public/audio/a1/lesson-06. Andrii is Puck and Mariia is Leda in every line.
+ * The key is the file name in site/public/audio/a1/lesson-06. Andrii is Puck and Mariia is Achernar in every line.
  * Where a line returns, the first recording in this list plays.
  */
 const own = {
   'red-patch-andrii-patch': puck('Що це?', 'What’s that?'),
-  'red-patch-mariia-borshch': leda('Це борщ.', 'It’s borshch.'),
+  'red-patch-mariia-borshch': mariia('Це борщ.', 'It’s borshch.'),
   'red-patch-andrii-girl': puck('А це хто?', 'And who’s that?'),
-  'red-patch-mariia-me': leda('Це я!', 'That’s me!'),
+  'red-patch-mariia-me': mariia('Це я!', 'That’s me!'),
   'print-what-this': puck('Що це?', 'What’s this?'),
-  'this-photo': leda('Це фо́то.', 'It’s a photo.'),
+  'this-photo': mariia('Це фо́то.', 'It’s a photo.'),
   'phone-andrii-phone': puck('Де телефо́н?', 'Where’s my phone?'),
-  'phone-mariia-found': leda('Ось тут.', 'Right here.'),
+  'phone-mariia-found': mariia('Ось тут.', 'Right here.'),
   'phone-andrii-thanks': puck('Дя́кую!', 'Thanks!'),
   'still-there': puck('Ти ще тут?', 'Are you still there?'),
-  'yes-goodnight': leda('Так. Добра́ніч!', 'Yes. Good night!'),
+  'yes-goodnight': mariia('Так. Добра́ніч!', 'Yes. Good night!'),
   'goodnight-andrii': puck('Добра́ніч!', 'Good night!'),
   'this-jam': leda('Це джем.', 'It’s jam.'),
   'this-cafe': leda('Це кафе́.', 'It’s a café.'),
   'this-andrii': leda('Це Андрі́й.', 'It’s Andrii.'),
-  'mariia-city': leda('Я живу́ в Ки́єві.', 'I live in Kyiv.'),
-  'mariia-repeat': leda('Повторі́ть, будь ла́ска.', 'Please say that again.'),
-  'mariia-thanks': leda('Ду́же дя́кую!', 'Thank you very much!'),
+  'mariia-city': mariia('Я живу́ в Ки́єві.', 'I live in Kyiv.'),
+  'mariia-repeat': mariia('Повторі́ть, будь ла́ска.', 'Please say that again.'),
+  'mariia-thanks': mariia('Ду́же дя́кую!', 'Thank you very much!'),
   shcho: ohoiko('що', 'what', 'ph-essential/'),
   telefon: ohoiko('телефо́н', 'phone', 'ph-language/'),
   imia: ohoiko('ім’я́', 'first name', 'plural-of-ukrainian-nouns-special-forms/'),
@@ -108,7 +109,7 @@ export const recordings = {
   ...clips,
   ...Object.fromEntries([redPatch, print, phone, lateCall].map(({ conversation, file }) => [
     file,
-    { uk: conversation.text, en: 'conversation', voice: 'computer-Puck and computer-Leda', source: gemini },
+    { uk: conversation.text, en: 'conversation', voice: 'computer-Puck and computer-Achernar', source: gemini },
   ])),
 };
 const card = (key: Key) => ({ ...sound(key), en: clips[key].en });
@@ -411,7 +412,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaCredits}. Her [alphabet videos](${anna}ukrainian-alphabet/) show the three letters.`,
-      `Leda and Puck are computer-made voices from [Google Gemini](${gemini}). Puck reads Andrii’s lines. Leda reads Mariia’s lines, the other answers in “Two views” and the words ${ledaWords}.`,
+      `Achernar, Leda and Puck are computer-made voices from [Google Gemini](${gemini}). Puck reads Andrii’s lines and Achernar reads Mariia’s. Leda reads the other answers in “Two views” and the words ${ledaWords}.`,
       'Anna Ohoiko’s short recordings were trimmed and their volume adjusted. The [complete alphabet](https://podorozhiua.com/1-0/1-3m/) is by Alla Nedashkivska and Olena Sivachenko, PodorozhiUA ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).',
       'The illustrations and handwriting are by Learn Ukrainian ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The bowl and the sleeping lions follow [a bowl from Pistyn](https://honchar.org.ua/collections/detail/2276) and [a clay lion from Ichnia](https://honchar.org.ua/collections/detail/1065) in the Ivan Honchar Museum. The tailor’s shirt follows [an embroidered shirt](https://museum.kh.ua/kolektsiia/tk-5267/) in the Sumtsov Kharkiv Historical Museum.',
     ],

@@ -29,7 +29,7 @@ The first reading covered the lesson at `09247597350775e53edc9fea08b046f079f19de
 ## Whole lines (#14882)
 
 - Every whole Ukrainian sentence of the page has a sound, except «Ки́їв — столи́ця.». Its recording does not show the stress of Ки́їв clearly, so the line stands in print until a new take is there. Exercise 8, question 6 is solved by reading and plays nothing after the answer. After a right answer the learner hears the whole sentence or phrase (exercises 5, 8 and 9).
-- Andrii is Puck and Mariia is Leda in the whole lesson. Leda also reads the captions. The words are unchanged.
+- Andrii is Puck and Mariia is Achernar in the whole lesson. Leda reads the captions that Mariia does not say herself. The words are unchanged.
 - Exercise 7 stays as it was. Its first gap already plays all that is printed, and the other two are single words.
 - The teacher who read this text (27 December) had no point that must change. The optional idea, play buttons for the four captions in the table above exercise 8, is not taken: the learner reads the captions there and hears each one after the right answer.
 - The line «Це лі́тера? Ні, це алфа́віт.» is out. It repeated lesson 6, and no take had the printed stress. Andrii now runs his finger along the letters to м. Both words stay in the word list: лі́тера with the recording of lesson 6, алфа́віт in print only.

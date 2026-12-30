@@ -105,7 +105,7 @@ Provide day and night views. Set sign text without accents as in the street and 
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda and Puck. Recordings by other people are no longer used. Leda reads Mariia, the signs and the other single words. Puck reads the man at the café.
+Two kinds of recordings: Anna Ohoiko’s, and the computer voices Achernar, Leda and Puck. Recordings by other people are no longer used. Achernar reads Mariia. Leda reads the signs and the other single words. Puck reads the man at the café.
 
 | Word | Voice | Where it comes from |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda and Puck.
 | магазин | Anna Ohoiko | her page on the town, the same cut as in lesson 8 |
 | відчинено, зачинено, вихід | Anna Ohoiko | Five Minute Ukrainian 1-18 and 1-43 |
 | добрий день, так, ні, де, я, тут, борщ, ресторан | Anna Ohoiko | files of lesson 1, public already |
-| the two conversations | Leda and Puck | one take of each whole conversation; every line is cut from it |
+| the two conversations | Achernar and Puck | one take of each whole conversation; every line is cut from it |
 | Вхід там. in exercise 4 and 9 | Puck | a line of its own from an earlier take of 28 December 2026 |
 | the other words, signs and sentences | Leda | takes of 28 December 2026 or later, files of this lesson; [`voices.tsv`](voices.tsv) gives the reason for each single word |
 

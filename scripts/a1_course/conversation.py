@@ -12,7 +12,7 @@ import math
 import re
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import combinations
 from pathlib import Path
 from typing import Any
@@ -118,6 +118,13 @@ LOWEST, HIGHEST = 65, 400  # Hz
 VOICED = 0.7  # how alike two periods of the sound must be
 ENOUGH = 15  # voiced moments of 10 ms; the middle of fewer says little
 
+# The learner's lines that belong to a person of the story, by recording. The page prints “You” beside them and says
+# before the conversation whose part the learner takes. In lesson 1 “You” also answers a stranger, as no one in particular.
+PARTS = {
+    "/audio/a1/lesson-01/strangers-you-introduce.mp3": "Olena",
+    "/audio/a1/lesson-01/strangers-you-pleased.mp3": "Olena",
+}
+
 About = dict[str, dict[str, str]]
 Found = Iterator[tuple[str, str, str]]  # rule, place, reason
 REPAIRS = {
@@ -178,6 +185,16 @@ def _nameless_table(page: Page) -> Iterator[tuple[str, list[Turn]]]:
 
 def _said(address: str, about: About) -> str:
     return about.get(Path(address).stem, {}).get("uk", "")
+
+
+def _with_parts(talks: list[tuple[str, list[Turn]]]) -> list[tuple[str, list[Turn]]]:
+    """The same conversations with the person of ``PARTS`` in the place of “You”."""
+
+    def person(turn: Turn) -> str:
+        parts = {PARTS.get(address, LEARNER) for address in turn.addresses}
+        return parts.pop() if turn.speaker == LEARNER and len(parts) == 1 else turn.speaker
+
+    return [(place, [replace(turn, speaker=person(turn)) for turn in talk]) for place, talk in talks]
 
 
 def _voices(turn: Turn, about: About) -> list[str]:
@@ -451,6 +468,7 @@ def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]], about: About
 def all_faults(page: Page, about: About, dist: Path, register: About | None = None) -> list[tuple[str, str, str]]:
     """Every fault with its rule, also those of the lessons in ``KNOWN_FAULTS``."""
     talks = [*conversations(page)]
+    people = _with_parts(talks)  # whose voice it is; the learner still needs another voice than the partner
     ordered = [(p.place, lines) for p in page.components if p.name == "Order" and (lines := _ordered_lines(p.props))]
     ordered_takes = [
         (p.place, _ordered_lines(p.props, whole=bool(p.props.get("conversation"))))
@@ -474,11 +492,11 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
             for turn in talk
             if not (turn.own and not any(turn.addresses)) and (why := _line_fault(turn, about))
         ),
-        *_voice_faults(page.lesson, talks, about, register or {}),
+        *_voice_faults(page.lesson, people, about, register or {}),
         *_playback_faults(page, talks, whole_files, about, register or {}),
         *_shared_faults(talks, about),
         *(fault for place, lines in ordered for fault in _one_voice(place, lines, about)),
-        *_pitch_faults(talks, about, dist),
+        *_pitch_faults(people, about, dist),
         *_phrase_rows(page, everywhere),
         *_take_faults([*playback, *ordered_takes, *printed, *nameless], about, register or {}),
         *_repeat_faults(page, everywhere, about),

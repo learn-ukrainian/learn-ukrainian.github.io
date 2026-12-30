@@ -136,7 +136,7 @@ test('each whole conversation and its printed turns link to cuts from the same t
       expect(block.conversation.text).toBe(turns.map(turn => turn.text).join(' '));
       const take = block.conversation.url.slice(`${base}conversation-`.length, -'.mp3'.length);
       expect(block.conversation.url).toBe(`${base}conversation-${take}.mp3`);
-      expect(credited.get(`conversation-${take}`)?.voice).toBe('computer-Leda and computer-Puck');
+      expect(credited.get(`conversation-${take}`)?.voice).toBe('computer-Achernar and computer-Puck');
       expect(found.has(take)).toBe(false);
       found.set(take, turns.map(turn => turn.url.slice(base.length, -'.mp3'.length)));
     }

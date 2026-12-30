@@ -36,7 +36,7 @@ The first reading covered the two magazine photos, all thirteen exercises and th
 
 ## Edition 1.1 audio
 
-- Andrii’s recorded turns use Puck and Mariia’s use Leda. Exercise 1 plays the complete replies and Exercise 11 plays Mariia’s complete lines at the counter. Exercise 12 plays the words tested in the quiz.
+- Andrii’s recorded turns use Puck and Mariia’s use Achernar. Exercise 1 plays the complete replies and Exercise 11 plays Mariia’s complete lines at the counter. Exercise 12 plays the words tested in the quiz.
 - Every line of every conversation has its own button, the late call too. The word алфа́віт stands in print, because its only recording uses a different stress from the one taught here. See `voices.tsv` for the reasons and sources.
 - Mariia’s standalone farewell in the word list uses the Leda take from lesson 8. In the late call each friend says the farewell in their own voice.
 - The exchange about the alphabet is gone. Nobody looks at a row of 33 letters and asks if it’s a letter. One English sentence introduces the row and the two words for “alphabet”.
