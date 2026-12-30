@@ -1,4 +1,4 @@
-import type { Story } from '../shell/story';
+import { familyHeading, type Story } from '../shell/story';
 import type { loadPublished } from './catalog';
 import { CHROME_STRINGS } from '../../lib/i18n/chrome';
 
@@ -935,10 +935,10 @@ export function renderBiographyMarkdown(
   );
   sections.push(['## Роки', yearLines.join('\n'), '### Карта', stopLines.join('\n')].join('\n\n'));
 
-  const familyHeading = story.family.list ? '## Рідні й близькі' : '## Рідні';
+  const familyTitle = `## ${familyHeading(story.family)}`;
   if (story.family.list) {
     const familyHtml = `<ul>${story.family.list.map((item) => `<li>${item}</li>`).join('')}</ul>`;
-    sections.push([familyHeading, htmlToMarkdown(familyHtml, 3)].join('\n\n'));
+    sections.push([familyTitle, htmlToMarkdown(familyHtml, 3)].join('\n\n'));
   } else {
     const members = [...story.family.before, ...story.family.beside, ...story.family.after];
     const familyItems = members.map((member) => {
@@ -949,7 +949,7 @@ export function renderBiographyMarkdown(
         '\n',
       );
     });
-    sections.push([familyHeading, familyItems.join('\n')].join('\n\n'));
+    sections.push([familyTitle, familyItems.join('\n')].join('\n\n'));
   }
 
   if (story.world?.length) {

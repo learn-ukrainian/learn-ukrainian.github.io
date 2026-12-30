@@ -1,0 +1,41 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/yurii-lvovych",
+  "sha256": "8e6fa22748a612d8fc8b9b476b69e11e52f22f80ce84cd3d80ae10f41e7a762a",
+  "files": {
+    "plans/bio-drafts/yurii-lvovych/changes.md": "38f81cd21c480522e6fbe445b4e9e815f7d7984b365049d14d5caef6f97b54e1",
+    "plans/bio-drafts/yurii-lvovych/draft.md": "2ab30aa6b5980bb0b22f908bf7747e0c687e3c1b984636845e59f173d3401f3b",
+    "plans/bio-drafts/yurii-lvovych/fact-check.md": "03ac34883d8ce925dc36504dbab77092f72c6ee7c752ba1f9960b99a4a3e24d3",
+    "plans/bio-drafts/yurii-lvovych-sources/sources.md": "9adb3ed0d15a707bf16327480112569ec4f957c168130f7c92c4ae509c7a075c",
+    "site/src/data/bio/entries/yurii-lvovych/bela.webp": "2884d50c4baaa89bbdddbbaab0b6c33a5c6855063c1005fbc82c14935597dcd4",
+    "site/src/data/bio/entries/yurii-lvovych/bela@2x.webp": "bba2691939f412b68e829518fe4e75b581bfe043d0e27dace323ace54ac11a75",
+    "site/src/data/bio/entries/yurii-lvovych/dorohychyn.webp": "9fc7a5b13bdbc649ff87e8a4aae97c68a928cfc0ac5c8f77e127da2c4f9e9991",
+    "site/src/data/bio/entries/yurii-lvovych/dorohychyn@2x.webp": "e6aeae17c5c25b54d51d8bb54058f559f229eb40ccf1ce5c9031e9b6443c3dd6",
+    "site/src/data/bio/entries/yurii-lvovych/entry.json": "19efc74de06305e0688879161e551ac11f7149751e2d061e36b0f7d4dd3c7090",
+    "site/src/data/bio/entries/yurii-lvovych/liublin.webp": "228b71e8c2e01ffbad4f1ad0d1c4157a2ade8e9a295328153f63a5addb560999",
+    "site/src/data/bio/entries/yurii-lvovych/liublin@2x.webp": "8e46664f657fac94c737a652daa9d92d3fb69a90e587a81d7598cc71f8abe87f",
+    "site/src/data/bio/entries/yurii-lvovych/mielnik.webp": "a35881ae255171ea9dad0f1b915bfb89cc08f02d0ed98a4b9e0e7a3e9c8e1516",
+    "site/src/data/bio/entries/yurii-lvovych/mielnik@2x.webp": "a4c235450df2832f7aab6028d959c4b25ac7830354b87b73f5beaf83f02b3420",
+    "site/src/data/bio/entries/yurii-lvovych/otto.webp": "67cbfc9357512b7e86ce7235057d367e0bfe98809cbd96acb6dc25739bbdaae3",
+    "site/src/data/bio/entries/yurii-lvovych/otto@2x.webp": "5ee2a37c269461da7efb0ad28db6877950df2c7b1f345793fa6ad3ea22b7238c",
+    "site/src/data/bio/entries/yurii-lvovych/pechatka.webp": "beddfa3aae4bc807adb15e917ce6ec51110df7949d95a0db04fd39880af114f0",
+    "site/src/data/bio/entries/yurii-lvovych/pechatka@2x.webp": "094aae3cfad4a2f75e7233bd8913994a53dc8e1d146321aff41b44c86869280d",
+    "site/src/data/bio/entries/yurii-lvovych/prorys.webp": "d2b1c56d5d2de07600674c62949f414d5bb6ee1d76b9d0d34a4dfff94eae0168",
+    "site/src/data/bio/entries/yurii-lvovych/prorys@2x.webp": "312c2ed2a7e839eddcc604f631096f745193bf5d27f83e304758ca525ba2622c",
+    "site/src/data/bio/entries/yurii-lvovych/yurii-lvovych.webp": "76aef835c00cdf068e14a314aed95a5df9813b62e2bdd0f1383d011bff82947e",
+    "site/src/data/bio/entries/yurii-lvovych/yurii-lvovych@2x.webp": "7d5fa4c2f99f759af6747ddc5a507b34f73b2648124762ff2b2925adff43a24e",
+    "site/src/data/bio/entries/yurii-lvovych/zvorot.webp": "1548847d8378bcd152d937e02663888e5082213edec57ce33f59b7f3de9f4e3d",
+    "site/src/data/bio/entries/yurii-lvovych/zvorot@2x.webp": "288318c02623f1ce611a9252ee53b910e740a6dedf4db1010381a496928ae3c1",
+    "site/src/data/language-checks/bio/yurii-lvovych.json": "88f0fc98ceb9f65eb75af99d2efa1d92a3a2cd7878c7ac734e62fae25d7a87a6",
+    "site/src/data/source-checks/bio/yurii-lvovych.json": "7fe2115734133ad494b5eacada1f48216fd61e6174cf87c269d0e5dace51c432"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:Ji_cheV2lytL0CW2Gmg7ZKulp-JoQm4wAojDn4-Xbls"
+}
