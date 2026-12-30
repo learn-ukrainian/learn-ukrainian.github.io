@@ -110,7 +110,6 @@ KNOWN_REPO_WIDE_FUNCTIONS = (
     "tests/review/test_prompts.py::test_template_lint_refuses_unresolved_placeholders_in_what_a_template_renders",
     "tests/review/test_prompts.py::test_the_shipped_templates_pass_the_lint_and_are_all_linted",
     "tests/storage/test_no_tracked_data.py::test_tracked_data_paths_are_all_allowlisted",
-    "tests/test_dashboards.py::TestApiEndpoints.test_endpoints_defined_in_router",
     "tests/test_landings_use_levellanding.py::test_arc_landings_are_generated_pages_the_router_mounts_from_frontmatter",
     "tests/test_llm_reviewer_dispatch.py::test_no_production_entrypoint_constructs_bare_bakeoff_arm",
     "tests/test_manifest_io.py::test_lexicon_scripts_do_not_open_manifest_inplace",
@@ -182,9 +181,6 @@ NOT_REPO_WIDE = {
     ),
     "tests/test_ci_pr_triggers.py::test_exactly_one_ci_gate_job_across_workflows": (
         "Scans .github/workflows; .github/ is on the shared-root denylist, so any change already forces the full tier."
-    ),
-    "tests/test_dashboards.py::TestApiEndpoints.test_fetch_calls_in_html": (
-        "Scans only the product pages in scripts/project_api/static/, one fixed directory, not a repository tree."
     ),
     "tests/test_layerb_candidates.py::test_ci_differential_replays_all_unit_fixtures_at_pinned_base_values": (
         "Scans tests/fixtures/qg_bakeoff; fixture files are not test modules, so any change "

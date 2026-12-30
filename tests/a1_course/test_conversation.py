@@ -270,20 +270,16 @@ def test_an_unassigned_nazar_keeps_one_voice_across_scenes(tmp_path: Path, monke
     assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, PUCK), b=said(SAYS, LEDA))] == ["voice"]
 
 
-def test_nazar_is_limited_to_the_candidates_until_a_voice_is_chosen(tmp_path: Path) -> None:
-    """A pending choice between two voices must not let a third voice through."""
-    body = box(("Назар", "a", ASKS))
-    for candidate in ("computer-Achird", "computer-Umbriel"):
-        assert rules(tmp_path, body, a=said(ASKS, candidate)) == []
-    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, PUCK))] == ["voice"]
-
-
-@pytest.mark.parametrize(("person", "voice"), [("Anton", PUCK), ("Nina Melnyk", SULAFAT)])
+@pytest.mark.parametrize(("person", "voice"), [
+    ("Anton", PUCK), ("Nina Melnyk", SULAFAT), ("Назар", "computer-Achird"), ("Ольга", "computer-voice_h5mqoljvmpq9"),
+])
 def test_the_new_cast_members_have_their_own_assignments(tmp_path: Path, person: str, voice: str) -> None:
-    """The visitor and Anton must not inherit the voice of another person."""
-    body = box((person, "a", ASKS))
-    assert rules(tmp_path, body, a=said(ASKS, voice)) == []
-    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, GACRUX))] == ["voice"]
+    """A person with a chosen voice must not get that of another person, nor keep the one from before the choice."""
+    def heard(voice: str) -> list[str]:
+        return [rule for rule, _ in rules(tmp_path, box((person, "a", ASKS)), a=said(ASKS, voice)) if rule == "voice"]
+
+    assert heard(voice) == []
+    assert heard(GACRUX) == ["voice"]
 
 
 @pytest.mark.parametrize("line", [
@@ -365,13 +361,6 @@ def test_a_non_reader_line_in_prose_cannot_use_the_readers_model(tmp_path: Path)
     assert len(faults) == 1 and all(word in str(faults[0]) for word in ("a.mp3", PUCK, model))
 
 
-def test_olha_has_gacrux_even_on_her_first_line(tmp_path: Path) -> None:
-    """Defect class: the first line assigns Olha another woman's voice."""
-    body = box(("Ольга", "a", ASKS))
-    assert rules(tmp_path, body, a=said(ASKS, GACRUX)) == []
-    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, LEDA))] == ["voice"]
-
-
 @pytest.mark.parametrize(
     ("person", "voice"),
     [
@@ -424,13 +413,13 @@ def test_you_keeps_one_voice_and_model_across_printed_turns(tmp_path: Path) -> N
 
 def test_a_person_may_change_voice_between_early_lessons(tmp_path: Path) -> None:
     """A single voice in lesson 9 may differ from the voice assigned from lesson 10."""
-    body = table(row("Olha", "a", ASKS))
+    body = table(row("Nina", "a", ASKS))
     about = {"a": said(ASKS, LEDA, source=GEMINI)}
     register = register_for("a")
     for number in (1, 9):
         assert conversation.all_faults(built(tmp_path, body, number), about, tmp_path, register) == []
     faults = conversation.all_faults(built(tmp_path, body, 10), about, tmp_path, register)
-    assert len(faults) == 1 and all(word in faults[0][2] for word in ("Olha", LEDA, GACRUX, "a.mp3", FLASH))
+    assert len(faults) == 1 and all(word in faults[0][2] for word in ("Nina", LEDA, GACRUX, "a.mp3", FLASH))
 
 
 def test_one_person_cannot_change_model_between_a_scene_and_a_single_line(tmp_path: Path) -> None:
@@ -543,6 +532,20 @@ def test_a_nameless_conversation_in_an_exercise_is_checked(tmp_path: Path) -> No
                  f"<tr><td>{SAYS}</td><td>It’s me!</td></tr>")  # fmt: skip
     found = rules(tmp_path, f"<h3>Exercise 1. Two views</h3>{rows}", a=said("хто"), b=said("там"))
     assert [rule for rule, _ in found] == ["glued", "silent"]
+
+
+def test_one_sentence_with_three_final_marks_is_no_conversation(tmp_path: Path) -> None:
+    """Defect class: a table that compares a question, a statement and an exclamation in the same words is told to use one
+    take of a conversation. A different answer in the last row makes it a conversation again."""
+
+    def found(last: str) -> list[str]:
+        lines = {"a": "Кафе́ відчи́нено?", "b": "Кафе́ відчи́нено.", "c": last}
+        rows = "".join(f"<tr><td>{button(name, text)}</td><td>English</td></tr>" for name, text in lines.items())
+        about = {name: said(text, source=GEMINI) for name, text in lines.items()}
+        return [rule for rule, _ in rules(tmp_path, f"<h3>Exercise 1. The sign</h3><table>{rows}</table>", **about)]
+
+    assert found("Кафе́ відчи́нено!") == []
+    assert found("Так, відчи́нено!") == ["take", "take", "take"]
 
 
 def test_a_row_that_nobody_says_is_no_conversation(tmp_path: Path) -> None:

@@ -11,7 +11,7 @@ from itertools import combinations
 from pathlib import Path
 
 from scripts.a1_course.page import Fault, Page
-from scripts.a1_course.sound import GEMINI, GOOGLE_VOICES, MEN, WOMEN, conversations, google_voices
+from scripts.a1_course.sound import GEMINI, GOOGLE_VOICES, MADE_VOICES, MEN, WOMEN, conversations, google_voices
 
 TICKET = "#14882"
 # Older lessons may have the gaps listed here, and a lesson with no gaps left passes with a note to remove its entry.
@@ -22,8 +22,9 @@ KNOWN_GAPS: dict[int, dict[str, int]] = {
 
 # Who speaks in our recordings. A person or a voice without an entry is not judged.
 MEN_VOICES = {"computer-Achird", "computer-Puck", "computer-Umbriel", "computer-dad"}
-WOMEN_VOICES = {"computer-Gacrux", "computer-Leda", "computer-Sulafat", "computer-Zephyr", "computer-olena", "computer-nina", "anna",
-                "halia", "svitlana", "andriana", "female-mezzo-senior-warm"}  # fmt: skip
+WOMEN_VOICES = {"computer-Achernar", "computer-Aoede", "computer-Autonoe", "computer-Gacrux", "computer-Laomedeia",
+                "computer-Leda", "computer-Sulafat", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia", "svitlana", "andriana", "female-mezzo-senior-warm",
+                *(f"computer-{name}" for name in MADE_VOICES)}  # fmt: skip
 
 
 def _joined(about: dict[str, dict[str, str]]) -> Iterator[tuple[str, str]]:

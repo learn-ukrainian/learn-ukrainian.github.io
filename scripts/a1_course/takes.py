@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import hashlib
 import json
 import math
 import re
@@ -36,7 +37,7 @@ from typing import Any
 from lu_machinery.common.scratch import ensure_scratch_root
 
 from scripts.a1_course.conversation import pitch
-from scripts.a1_course.sound import measure, recording_faults
+from scripts.a1_course.sound import MADE_VOICES, measure, recording_faults
 from scripts.a1_course.vowels import MODEL, QUIET, REVISION, STEP, _places, letters
 
 AT_ONCE = 6
@@ -57,7 +58,7 @@ ODD = -0.5  # for each letter: a listener should hear this line
 FASTEST, SLOWEST = 0.035, 0.30  # seconds for each letter of a line
 CHILDREN = {"Boy", "Girl"}  # a man who plays a boy sounds like a woman, so only a listener can tell
 MEN = {"Puck", "Achird", "Umbriel"}
-WOMEN = {"Leda", "Zephyr", "Sulafat", "Gacrux", "Aoede", "Autonoe", "Despina"}
+WOMEN = {"Achernar", "Laomedeia", "Leda", "Zephyr", "Sulafat", "Gacrux", "Aoede", "Autonoe", "Despina", *MADE_VOICES}
 # Weights of the pitch and of the 20 numbers of ``colour``: above zero a man speaks, below it a woman. Found by linear
 # discriminant analysis of 407 lines, 139 of them from the lessons, where Puck often reads as high as a woman.
 MANLY = (
@@ -465,7 +466,8 @@ def write(take: Take, out: Path, work: Path) -> None:
     new.mkdir()
     for name, samples in files.items():
         encode(samples, new / name)
-        for fault in recording_faults(measure(new / name), LOUDNESS):
+        digest = hashlib.sha256((new / name).read_bytes()).hexdigest()
+        for fault in recording_faults(measure(new / name) | {"sha256": digest}, LOUDNESS):
             (take.doubts if " dB beside " in fault else take.faults).append(f"{name} {fault}")
     if take.faults:
         take.chosen = False

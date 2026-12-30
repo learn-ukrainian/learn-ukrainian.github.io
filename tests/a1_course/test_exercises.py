@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from scripts.a1_course.conversation import all_faults
 from scripts.a1_course.exercises import RULES, exercise_faults
 from scripts.a1_course.page import read_page
 
@@ -53,6 +54,39 @@ def _island(name: str, props: dict[str, list]) -> str:
     return (
         f"<astro-island opts='{json.dumps({'name': name})}' props=\"{html.escape(json.dumps(props))}\"></astro-island>"
     )
+
+
+def test_role_play_allows_only_the_learner_to_go_without_a_recording(tmp_path: Path) -> None:
+    """Defect class: a role-play rejects the learner's silent line or lets the speaking partner go silent."""
+    prompt = {"speaker": "Anna", "text": "Це сік?", "audioUrl": "/a.mp3", "translationEn": "Is it juice?"}
+    response = {"speaker": "You", "text": "Так, це сік.", "translationEn": "Yes, it is juice."}
+
+    def faults(lines: list[dict[str, str]], mode: bool | None) -> tuple[list[str], list[str]]:
+        props = {
+            "isUkrainian": [0, False],
+            "exchanges": [1, [[0, {key: [0, value] for key, value in line.items()}] for line in lines]],
+        }
+        if mode is not None:
+            props["conversation"] = [0, mode]
+        built = tmp_path / "index.html"
+        talk = _island("DialogueBox", props)
+        built.write_text(
+            f"<main><div data-exercise='1'><h3>Exercise 1. Talk</h3><p>Take turns.</p>{talk}</div></main>",
+            encoding="utf-8",
+        )
+        page = read_page(built, 1)
+        return (
+            [fault.reason for fault in exercise_faults(page, 1, {})],
+            [reason for _, _, reason in all_faults(page, {}, tmp_path)],
+        )
+
+    assert faults([prompt, response], False) == ([], [])
+    for lines, mode in [([prompt, response], None), ([{**prompt, "audioUrl": ""}, response], False)]:
+        exercise, conversation = faults(lines, mode)
+        assert len(exercise) == len(conversation) == 1
+    exercise, conversation = faults([prompt, {**response, "translationEn": ""}], False)
+    assert len(exercise) == 1
+    assert not conversation
 
 
 def test_a_conversation_after_an_exercise_is_no_part_of_it(tmp_path: Path) -> None:
