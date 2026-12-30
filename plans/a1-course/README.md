@@ -172,7 +172,7 @@ promise and the lesson just taught? A greeting and thanks alone won’t practise
 6. `OUT/takes.jsonl` says for each take: ok, refused or unclear, why, the cuts, how sure each cut is (0 to 1), the middle pitch of each line, and in `listen` what a person should hear again.
 7. Prefer the good take with fewer doubts and surer cuts unless the ordering rules call for the listener to choose. Use `--take NAME=2` to choose by hand. Refused takes are never used. An unclear take needs a listener’s approval and manual selection.
 8. `--listen DIR` packs the takes in use for a listener, up to seven files in a pack, with `lines.md`, which also names the doubts. `--check-cuts` draws `OUT/cuts-1.png` and so on: look at them once.
-9. The program cannot tell two women apart, and it does not judge the tune. A man who plays a boy sounds like a woman: it only names such lines for the listener.
+9. The program cannot tell two women apart, and it does not judge the tune. Before anybody listens, run `.venv/bin/python -m scripts.a1_course.pairs JOBS.json OUT TAKE.wav`: it says whether two women or two men sound different enough. A man who plays a boy sounds like a woman: it only names such lines for the listener.
 10. The limits were set on 47 drafts of 27 December 2026: it refused the 7 that a listener had found wrong, called 1 unclear and passed 39. In copies of the good ones it found every line taken out (40 of 40) and every line said twice (40 of 40). Of 120 lines in talks of a man and a woman it called 2 unclear and refused none; said by the other person it would refuse 107 of them, call 12 unclear and miss 1. Each talk was judged by weights found without it.
 
 ## How a lesson is made
@@ -283,7 +283,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | credit the source and licence on the page and name computer voices; each phrase plays one unbroken file; no file is silent, cut, joined, late or much louder than its neighbours; up to five words may stay in print with a reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
-| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print. The check reads the speaker on the page and the model in the file’s `recordings.tsv`. Each person keeps one voice and model in the lesson and follows `persons.tsv` from lesson 10. Two people of one conversation have two voices, the learner’s part too. The pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
+| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print. The check reads the speaker on the page and the model in the file’s `recordings.tsv`. Each person keeps one voice and model in the lesson and follows `persons.tsv` from lesson 10. Two people of one conversation have two voices, the learner’s part too, and two of the same sex must also sound different. The pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one, unless an earlier lesson with new letters gave exactly that form with its meaning on a letter card, a word card or in a word list; a position such as “at the end” is no meaning |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
@@ -339,6 +339,29 @@ was set on 27 December 2026 with lessons 1 to 10, where a person says two or mor
 
 A line with less than 0.15 seconds of voice is not measured. The check hears a jump, not whether a voice is pleasant or
 fits the scene.
+
+**Two people, two voices.** For two computer voices of the same sex in one conversation the check compares the middle
+pitches and the colour of the voices (`scripts/a1_course/pairs.py`). The voices number is 0 when the two differ no more than one voice
+does from line to line. The three colour axes were fitted from 1,627 lines by nine women, excluding the test scenes, and the
+fitting calculation lives outside this repository. The limits follow four scenes that the owner of the course heard on
+29 December 2026:
+
+| Scene | Semitones apart | Voices | The owner heard |
+| --- | ---: | ---: | --- |
+| Lesson 9, guest book | 1.5 | 0.37 | two women |
+| Lesson 9, loose card | 1.1 | −0.8 | one woman |
+| Lesson 3, photo | 0.4 | −0.8 | one woman |
+| Lesson 5, magazine | 0.0 | −0.6 | one woman |
+
+The course check refuses less than 1 semitone or a voices number of 0 or less. A new take needs at least 1.5 semitones and a
+voices number above 0.3, with no jump of more than six semitones within one person. Where a person says only one line, only
+the pitch decides. Without a pitch difference, the course check prints a notice when there is only a single-line colour
+comparison and reports a fault when colour is missing too. A good result never replaces the listener.
+
+`OLD_SCENES` lists two previously published scenes by the checksum of their line files. The check prints a notice for
+lesson 5’s “A copy to take home” (`074c17e7dd349544`) and lesson 9’s “The boy’s questions” (`a3eef5fe0720bcc9`). Each exception applies
+to those exact files until the next edition of its lesson. Other failing scenes can pass when `HEARD` records the date
+the owner heard those exact files.
 
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on

@@ -223,7 +223,7 @@ def table(clips: list[dict[str, str]], answers: Answers) -> str:
 HEARD = re.compile(r"stress|sounds like|pronounc|vowel|«?[оа]»? (?:for|as|instead)|may be|perhaps|unclear|doubt", re.IGNORECASE)
 CHECKS = ("scripts.a1_course.takes", "scripts.a1_course.sound")  # they find what needs no ear: a missing line, a cut, silence
 NEW, CHANGED = "\0new", "\0changed"  # no reason can have these names
-FILE = re.compile(r"audio/a1/lesson-\d\d/[\w-]+\.mp3")
+FILE = re.compile(r"audio/a1/lesson-\d{2,3}/[\w-]+\.mp3")
 
 
 def proof_fault(fault: Any, clips: list[dict[str, str]], answers: Answers) -> str | None:
@@ -231,7 +231,7 @@ def proof_fault(fault: Any, clips: list[dict[str, str]], answers: Answers) -> st
     very file, or a check that counts and measures."""
     if not isinstance(fault, dict) or not FILE.fullmatch(str(fault.get("file", ""))):
         return "names no recording of the course"
-    if not str(fault.get("wrong", "")).strip():
+    if not str(fault.get("wrong") or "").strip():
         return "does not say what is wrong"
     proof = fault.get("proof")
     if not isinstance(proof, dict):
@@ -239,7 +239,7 @@ def proof_fault(fault: Any, clips: list[dict[str, str]], answers: Answers) -> st
     if OWNER.fullmatch(str(proof.get("owner", ""))):
         return None
     if proof.get("check") in CHECKS:
-        says = str(proof.get("says", "")).strip()
+        says = str(proof.get("says") or "").strip()
         if not says:
             return "does not quote the check"
         return "a doubt about a sound is no proof; let a person hear it" if HEARD.search(f"{says} {fault['wrong']}") else None
@@ -256,7 +256,7 @@ def proof_fault(fault: Any, clips: list[dict[str, str]], answers: Answers) -> st
 def on_file(lesson: str) -> set[str]:
     """The names of the recordings a lesson already has."""
     path = LESSONS / f"lesson-{lesson}" / "recordings.tsv"
-    return {Path(row["file"]).stem for row in rows(path)} if re.fullmatch(r"\d\d", lesson) and path.is_file() else set()
+    return {Path(row["file"]).stem for row in rows(path)} if re.fullmatch(r"\d{2,3}", lesson) and path.is_file() else set()
 
 
 def order_faults(jobs: Any, clips: list[dict[str, str]], answers: Answers) -> tuple[list[str], dict[str, Counter[str]]]:
