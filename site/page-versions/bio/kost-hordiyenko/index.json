@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/kost-hordiyenko",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили свідчення про запорожців, додали пояснення слів і застереження щодо поїздок.",
-    "sha256": "3eee525ffbc39579cbbaa1fb4962f4fb25fe54cd113dced28c8e33f0fb795ab4"
+    "sha256": "3eee525ffbc39579cbbaa1fb4962f4fb25fe54cd113dced28c8e33f0fb795ab4",
+    "proof": {
+      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+      "inputs_sha256": "21c82c6cc00c02d17019f29ff568d722f91a48851bb3b749159909ba4d139541"
+    }
   },
   "kept": [
     {

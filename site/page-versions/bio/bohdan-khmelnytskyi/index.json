@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/bohdan-khmelnytskyi",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили розповідь про визволення Богдана з полону, пояснення слова «осавул» і мовні джерела.",
-    "sha256": "1a88f67995bad043f84610ff14bf575574ea24e75924b7c6e69d56bb28b25819"
+    "sha256": "1a88f67995bad043f84610ff14bf575574ea24e75924b7c6e69d56bb28b25819",
+    "proof": {
+      "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
+      "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
+      "inputs_sha256": "d75ad2820e813ad5100745ee8a5955a740ffccdde97f1ac1206e7c75504c519c"
+    }
   },
   "kept": [
     {
