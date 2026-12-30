@@ -113,3 +113,13 @@ Rechecked all nine decisions above. F1 stands on T075, T079 and T080 (pp. 141, 1
 The first mentions in 12, 72 and the fifth afterword item now give the initials or name printed by Данилова and colleagues, Крайня and Жиленко. Kept the spelling of the quotation in note 12 and used Правопис §144 in the story. The sound check covered all 76 paragraphs and the surrounding text. Changed «вв» after consonants in 27, 54, the third disagreement and the dig exercise (§23), the conjunction in 15 and 53 (§24), and «з» before ц and ч in 1, 52 and 71 (§25). Quoted speech retains its own forms. No paragraph moved. The edition line describes this correction.
 
 The printed page of Ісіченко, p. 140, reads «визначення дня його пам’яти (в день іменин, 27 жовтня)». The references and the words in 69 and the afterword stand.
+
+## Last open sentences of the source comparison · 30 December 2026
+
+| Place | Decision and evidence |
+| --- | --- |
+| Note 15 | The Life, §27, calls the scribe only «один з-поміж братії, на ім'я Ларіон». The note no longer says that he is another man than the priest of Берестове. |
+| Note 52 | The quotation «Де є бог їхній?…» runs from p. 141 to p. 142 in Махновець. |
+| Note 53 | The chronicle tells the divination without calling it a legend. The note now says that the comparison in the text is ours. |
+| Note 54 | Restored Толочко's caution «Існують серйозні підстави гадати, що», also in the additions and the source pack. |
+| Afterword 5 | The sentence stays. Грушевський, vol. 2, «Старий київський літопис», carries it. The note now quotes him and gives Ісіченко's pages, 139 for the year 1635 and 140 for the title page. |
