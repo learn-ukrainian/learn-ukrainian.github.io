@@ -91,21 +91,21 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— До́брий день! Два квитки́ до Льво́ва на за́втра, будь ла́ска.  
-— До́брий день! На ра́нок чи на ве́чір?  
-— На ве́чір. Коли́ вируша́є по́їзд?  
-— О деся́тій ве́чора, у купе́. Це сімсо́т гри́вень за оди́н квито́к.  
-— До́бре, беремо́. Мо́жна плати́ти ка́рткою?  
-— Так, звича́йно. Ось ва́ші квитки́.  
+— До́брий день! Два квитки́ до Льво́ва на за́втра, будь ла́ска.\
+— До́брий день! На ра́нок чи на ве́чір?\
+— На ве́чір. Коли́ вируша́є по́їзд?\
+— О деся́тій ве́чора, у купе́. Це сімсо́т гри́вень за оди́н квито́к.\
+— До́бре, беремо́. Мо́жна плати́ти ка́рткою?\
+— Так, звича́йно. Ось ва́ші квитки́.
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Ви́бачте, з яко́ї платфо́рми відхо́дить авто́бус до Ки́єва?  
-— З дру́гої платфо́рми. Але́ сього́дні є затри́мка на де́сять хвили́н.  
-— А коли́ він приїжджа́є в Ки́їв?  
-— О п'я́тій ве́чора.  
-— Цей авто́бус ї́де без переса́дки чи з переса́дкою?  
-— Без переса́дки.  
+— Ви́бачте, з яко́ї платфо́рми відхо́дить авто́бус до Ки́єва?\
+— З дру́гої платфо́рми. Але́ сього́дні є затри́мка на де́сять хвили́н.\
+— А коли́ він приїжджа́є в Ки́їв?\
+— О п'я́тій ве́чора.\
+— Цей авто́бус ї́де без переса́дки чи з переса́дкою?\
+— Без переса́дки.
 
 **Take care:** Ready phrases used here: `до Львова`, `до Києва`, `з якої платформи`, `без пересадки`, `з пересадкою`, `о сьомій годині`, `о десятій вечора` (genitive and instrumental patterns already met as chunks). All vocabulary is in lessons 1–84 (`туди` lesson 76, `назад` lesson 77, `дешевий` lesson 32). In Dialogue 1, `сімсот гривень` is an example fare for dialogue practice, not a current ticket price. Keep sentence stresses exact: `о во́сьмій`, `два квитки́`, and `затри́мка` (ULIF allows dual stress `за́три́мка`).
 
@@ -113,22 +113,22 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| квито́к |  | ticket | use | СУМ-20 (copy) | ULIF |
-| вокза́л |  | railway station | use | СУМ-20 (copy) | ULIF |
-| автовокза́л |  | bus station | use | СУМ-20 (copy) | ULIF |
-| ро́зклад |  | timetable | use | СУМ-20 (copy) | ULIF |
-| по́їзд |  | train | use | СУМ-20 (copy) | ULIF |
-| приїжджа́ти |  | to arrive (by transport) | use | СУМ-20 (copy) | ULIF |
-| до́рого |  | expensive; at a high price | use | ВТС, under дорогий | ULIF |
-| по́тяг |  | train | use | ULIF | ULIF |
-| платфо́рма |  | platform | use | СУМ-20 (copy) | ULIF |
-| вируша́ти |  | to set off; to depart | use | СУМ-20 (copy) | ULIF |
-| ко́лія |  | track; platform track | understand | СУМ-20 (copy) | ULIF |
-| купе́ |  | compartment | understand | СУМ-20 (copy) | ULIF |
-| відпра́влення |  | departure (on a timetable) | understand | СУМ-20 (copy) | ULIF |
-| за́три́мка |  | hold-up; delay | understand | ВТС | ULIF |
-| відхо́дити |  | to depart (train, bus); to walk away | understand | ULIF ("walk away"); СУМ-20 (copy) ("depart") | ULIF |
-| переса́дка |  | change (of train, of bus) | understand | СУМ-20 (copy) | ULIF |
+| квито́к | | ticket | use | СУМ-20 (copy) | ULIF |
+| вокза́л | | railway station | use | СУМ-20 (copy) | ULIF |
+| автовокза́л | | bus station | use | СУМ-20 (copy) | ULIF |
+| ро́зклад | | timetable | use | СУМ-20 (copy) | ULIF |
+| по́їзд | | train | use | СУМ-20 (copy) | ULIF |
+| приїжджа́ти | | to arrive (by transport) | use | СУМ-20 (copy) | ULIF |
+| до́рого | | expensive; at a high price | use | ВТС, under дорогий | ULIF |
+| по́тяг | | train | use | ULIF | ULIF |
+| платфо́рма | | platform | use | СУМ-20 (copy) | ULIF |
+| вируша́ти | | to set off; to depart | use | СУМ-20 (copy) | ULIF |
+| ко́лія | | track; platform track | understand | СУМ-20 (copy) | ULIF |
+| купе́ | | compartment | understand | СУМ-20 (copy) | ULIF |
+| відпра́влення | | departure (on a timetable) | understand | СУМ-20 (copy) | ULIF |
+| за́три́мка | | hold-up; delay | understand | ВТС | ULIF |
+| відхо́дити | | to depart (train, bus); to walk away | understand | ULIF ("walk away"); СУМ-20 (copy) ("depart") | ULIF |
+| переса́дка | | change (of train, of bus) | understand | СУМ-20 (copy) | ULIF |
 
 **Doubtful:** `за́три́мка`: ULIF allows both stresses (`за́тримка` and `затри́мка`); the course word list keeps both marks. `до́рого` (adverb) differs in stress from `доро́го` (vocative of `доро́га`). `по́тяг` (train) differs from `потя́г` (past of `потягти`). `ко́лія` (railway track) differs from `колія́` (form of another word). `відхо́дити` (imperfective, to depart / walk away) differs in stress from `відходи́ти` (perfective, to finish walking). СУМ-20 (copy) defines `відправлятися` as «вирушати в дорогу, відходити, від'їжджати і т. ін. куди-небудь»; this course chooses `вирушати` as its main verb. For `білет`, СУМ-20 (copy) marks the ticket sense as dated («заст.»); teach `квиток` for a modern ticket.
 
@@ -156,8 +156,8 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 
 ### 6. One fact of Ukrainian life
 
-The first passenger train on Ukrainian territory ran on **4 November 1861**, when the steam locomotive «Ярослав» arrived in **Львів** from Перемишль, linking Galicia with the European railway network. Since 2002 Ukraine marks Railway Worker’s Day on 4 November each year.
-Source: ZAXID.NET railway history (<https://zaxid.net/zaliznitseyu_lvivperemishl_n1373684/amp>).
+The first passenger train on Ukrainian territory ran on **4 November 1861**, when the steam locomotive «Ярослав» arrived in **Львів** from Перемишль, linking Galicia with the European railway network. A December 2002 presidential decree (11 December 2002, amending the 1993 decree) designated 4 November as Ukraine’s annual Railway Worker’s Day.
+Source: ZAXID.NET railway history (<https://zaxid.net/zaliznitseyu_lvivperemishl_n1373684/amp>); Presidential Decree № 257/93 as amended by Decree № 1140/2002 of 11 December 2002 (<https://docs.dtkt.ua/doc/257/93>).
 
 ## Lesson 85. On the train
 
@@ -198,22 +198,22 @@ Source: ZAXID.NET railway history (<https://zaxid.net/zaliznitseyu_lvivperemishl
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— До́брий ве́чір! Це ва́ше купе́?  
-— До́брий ве́чір! Так. Моє́ мі́сце ни́жнє, но́мер п'ять.  
-— А моє́ ве́рхнє, но́мер шість. Мо́жна поста́вити валі́зу тут?  
-— Звича́йно! Мене́ зва́ти Оле́на. Ду́же приє́мно познайо́митися!  
-— І мені́! Я Тара́с. Ви ї́дете до Льво́ва?  
-— Так, до Льво́ва.  
+— До́брий ве́чір! Це ва́ше купе́?\
+— До́брий ве́чір! Так. Моє́ мі́сце ни́жнє, но́мер п'ять.\
+— А моє́ ве́рхнє, но́мер шість. Мо́жна поста́вити валі́зу тут?\
+— Звича́йно! Мене́ зва́ти Оле́на. Ду́же приє́мно познайо́митися!\
+— І мені́! Я Тара́с. Ви ї́дете до Льво́ва?\
+— Так, до Льво́ва.
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— До́брий ве́чір, пасажи́ри! Ва́ші квитки́, будь ла́ска.  
-— Ось мій квито́к, па́не провіднику́.  
-— Дя́кую. По́стіль тре́ба?  
-— Так, будь ла́ска. І мо́жна попроси́ти два чаї́?  
-— Звича́йно! За́раз бу́де.  
-— Скажі́ть, по́їзд зупиня́ється у Ві́нниці?  
-— Так, на п'ять хвили́н.  
+— До́брий ве́чір, пасажи́ри! Ва́ші квитки́, будь ла́ска.\
+— Ось мій квито́к, па́не провіднику́.\
+— Дя́кую. По́стіль тре́ба?\
+— Так, будь ла́ска. І мо́жна попроси́ти два чаї́?\
+— Звича́йно! За́раз бу́де.\
+— Скажі́ть, по́їзд зупиня́ється у Ві́нниці?\
+— Так, на п'ять хвили́н.
 
 **Take care:** `зупинено` is a passive form taught for recognition only (from the Standard's announcement). `познайомилися з цікавою людиною`, `біля вікна`, `біля вокзалу`, `із запізненням` use cases taught as ready phrases. All vocabulary is in lessons 1–85. Note sentence stresses: `во́ду` (accusative of `вода́`; our local ULIF copy mis-stresses it as `воду́`), `о во́сьмій`, plural `два чаї́` (not locative `ча́ї`), and imperative `зачині́ть` (`-іть`).
 
@@ -222,21 +222,21 @@ Source: ZAXID.NET railway history (<https://zaxid.net/zaliznitseyu_lvivperemishl
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
 | пасажи́р | пасажи́рка | passenger | use | СУМ-20 (copy) | ULIF |
-| валі́за |  | suitcase | use | СУМ-20 (copy) | ULIF |
-| бага́ж |  | luggage | use | СУМ-20 | ULIF |
-| сі́сти |  | to sit down; to get on | use | СУМ-20 (copy), under сідати | ULIF |
-| зупиня́тися |  | to stop; to stay (at a hotel) | use | ВТС ("stop"); GRAC «зупинилися в готелі» ("stay") | ULIF |
-| познайо́митися |  | to get to know | use | ВТС, under знайомитися | ULIF |
-| поста́вити |  | to set, put in position | use | ULIF | ULIF |
-| відчини́ти |  | to open (a door, a window) | use | СУМ-20 (copy), under відчиняти | ULIF |
-| зачини́ти |  | to close (a door, a window) | use | ВТС, under зачиняти | ULIF |
-| попроси́ти |  | to ask for | use | СУМ-20 (copy) | ULIF |
+| валі́за | | suitcase | use | СУМ-20 (copy) | ULIF |
+| бага́ж | | luggage | use | СУМ-20 | ULIF |
+| сі́сти | | to sit down; to get on | use | СУМ-20 (copy), under сідати | ULIF |
+| зупиня́тися | | to stop; to stay (at a hotel) | use | ВТС ("stop"); GRAC «зупинилися в готелі» ("stay") | ULIF |
+| познайо́митися | | to get to know | use | ВТС, under знайомитися | ULIF |
+| поста́вити | | to set, put in position | use | ULIF | ULIF |
+| відчини́ти | | to open (a door, a window) | use | СУМ-20 (copy), under відчиняти | ULIF |
+| зачини́ти | | to close (a door, a window) | use | ВТС, under зачиняти | ULIF |
+| попроси́ти | | to ask for | use | СУМ-20 (copy) | ULIF |
 | провідни́к | провідни́ця | train attendant | use | СУМ-20 (copy) | ULIF |
-| зупини́ти |  | to stop (something) | understand | ВТС, under зупиняти | ULIF |
-| ве́рхній |  | upper | understand | СУМ-20 (copy) | ULIF |
-| ни́жній |  | lower | understand | СУМ-20 (copy) | ULIF |
-| по́стіль |  | bedding | understand | СУМ-20 (copy) | ULIF (dual: по́сті́ль) |
-| запі́знення |  | lateness; delay (of a train) | understand | ВТС (запізнення → запізнитися → запізнюватися) | ULIF |
+| зупини́ти | | to stop (something) | understand | ВТС, under зупиняти | ULIF |
+| ве́рхній | | upper | understand | СУМ-20 (copy) | ULIF |
+| ни́жній | | lower | understand | СУМ-20 (copy) | ULIF |
+| по́стіль | | bedding | understand | СУМ-20 (copy) | ULIF (dual: по́сті́ль) |
+| запі́знення | | lateness; delay (of a train) | understand | ВТС (запізнення → запізнитися → запізнюватися) | ULIF |
 
 **Doubtful:** `по́стіль`: ULIF and СУМ-20 (copy) allow two stresses (`по́сті́ль`); the course word list (`words.tsv`) chooses `по́стіль`. `зупиня́тися` in ВТС covers stopping; staying at a hotel is attested in GRAC (`зупинилися в готелі`) and СУМ-20 (copy) under `готель` ("що зупиняються в готелях"). `бага́ж` is usually singular in this travel context (though ВЕСУМ also attests plural forms `багажі`, `багажів`). `провідни́к` in ULIF has only the short gloss `(супровідник; залізничник; керівник)`; СУМ-20 (copy) defines the railway carriage attendant specifically (and notes other senses such as "guide" or "conductor"). `запі́знення` in ВТС is defined as «Дія та її результат за знач. запізнитися» (→ `запізнюватися`), used here for train lateness/delay.
 
@@ -307,22 +307,22 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— До́брий день! Ваш па́спорт, будь ла́ска.  
-— До́брий день! Ось мій па́спорт.  
-— Зві́дки ви?  
-— Я з Кана́ди.  
-— Яка́ мета́ по́дорожі?  
-— Я ї́ду на відпочи́нок і до дру́зів.  
-— Дя́кую. Мо́жна йти да́лі.  
+— До́брий день! Ваш па́спорт, будь ла́ска.\
+— До́брий день! Ось мій па́спорт.\
+— Зві́дки ви?\
+— Я з Кана́ди.\
+— Яка́ мета́ по́дорожі?\
+— Я ї́ду на відпочи́нок і до дру́зів.\
+— Дя́кую. Мо́жна йти да́лі.
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— До́брий день! Де реєстра́ція на рейс до Ри́ма?  
-— Ліво́руч, зал но́мер два.  
-— А коли́ поса́дка?  
-— О двана́дцятій три́дцять.  
-— Дя́кую! А на ми́тниці тре́ба відкри́ти валі́зу?  
-— Ті́льки якщо́ попро́сять.  
+— До́брий день! Де реєстра́ція на рейс до Ри́ма?\
+— Ліво́руч, зал но́мер два.\
+— А коли́ поса́дка?\
+— О двана́дцятій три́дцять.\
+— Дя́кую! А на ми́тниці тре́ба відкри́ти валі́зу?\
+— Ті́льки якщо́ попро́сять.
 
 **Take care:** All vocabulary is in lessons 1–86 (`тривати` lesson 52, `зал` lesson 80, `далі` lesson 40, `просити` lesson 79). `вашої подорожі`, `до друзів`, `перетин кордону` are ready phrases. Note sentence stress: `у ме́не` (stress shifts onto the first syllable after a preposition; Авраменко 6, § 102, p. 200) and neuter `старе́` (not `ста́ре`). The stress of the feminine noun `прикордонниця` remains open (attested in ВЕСУМ, but absent from ULIF, СУМ-20 and ВТС; `<!-- VERIFY -->`), so the sentences use `прикордо́нник`.
 
@@ -330,24 +330,24 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| аеропо́рт |  | airport | use | СУМ-20 | ULIF |
-| па́спорт |  | passport | use | СУМ-20 (copy) | ULIF |
-| кордо́н |  | border | use | СУМ-20 (copy) | ULIF |
-| літа́к |  | plane | use | СУМ-20 (copy) | ULIF |
-| леті́ти |  | to fly (in a specific direction) | use | СУМ-20 (copy) | ULIF |
-| ві́за |  | visa | use | СУМ-20 (copy) | ULIF |
-| рейс |  | flight; transport trip | use | СУМ-20 (copy) ("transport trip"); GRAC «рейс до Варшави» ("flight") | ULIF |
-| реєстра́ція |  | check-in; registration | use | СУМ-20 (copy), under реєструвати; GRAC «реєстрація на рейс» | ULIF |
-| контро́ль |  | control; check | use | СУМ-20 (copy) | ULIF |
-| ми́тниця |  | customs | use | СУМ-20 (copy) | ULIF |
-| мета́ |  | purpose; goal | use | СУМ-20 (copy) | ULIF |
-| лето́вище |  | airport; airfield | understand | СУМ-20 (copy) ("airfield"); Standard ("airport") | ULIF |
-| ми́тний |  | customs (adjective) | understand | СУМ-20 (copy) | ULIF |
-| пере́тин |  | crossing | understand | СУМ-20 (copy), under перетинати; GRAC «перетин кордону» | ULIF |
+| аеропо́рт | | airport | use | СУМ-20 | ULIF |
+| па́спорт | | passport | use | СУМ-20 (copy) | ULIF |
+| кордо́н | | border | use | СУМ-20 (copy) | ULIF |
+| літа́к | | plane | use | СУМ-20 (copy) | ULIF |
+| леті́ти | | to fly (in a specific direction) | use | СУМ-20 (copy) | ULIF |
+| ві́за | | visa | use | СУМ-20 (copy) | ULIF |
+| рейс | | flight; transport trip | use | СУМ-20 (copy) ("transport trip"); GRAC «рейс до Варшави» ("flight") | ULIF |
+| реєстра́ція | | check-in; registration | use | СУМ-20 (copy), under реєструвати; GRAC «реєстрація на рейс» | ULIF |
+| контро́ль | | control; check | use | СУМ-20 (copy) | ULIF |
+| ми́тниця | | customs | use | СУМ-20 (copy) | ULIF |
+| мета́ | | purpose; goal | use | СУМ-20 (copy) | ULIF |
+| лето́вище | | airport; airfield | understand | СУМ-20 (copy) ("airfield"); Standard ("airport") | ULIF |
+| ми́тний | | customs (adjective) | understand | СУМ-20 (copy) | ULIF |
+| пере́тин | | crossing | understand | СУМ-20 (copy), under перетинати; GRAC «перетин кордону» | ULIF |
 | прикордо́нник | прикордонниця <!-- VERIFY --> | border guard | understand | СУМ-20 (copy) (masc.); ВЕСУМ (fem. form) | ULIF (masc.); none for fem. <!-- VERIFY --> |
-| поса́дка |  | boarding | understand | ULIF | ULIF |
-| відкри́ти |  | to open (a suitcase, a bottle, an account; for a door: відчинити) | understand | СУМ-20 (copy), under відкривати | ULIF |
-| закри́ти |  | to close (a suitcase, eyes, an account; for a door: зачинити) | understand | ВТС, under закривати | ULIF |
+| поса́дка | | boarding | understand | ULIF | ULIF |
+| відкри́ти | | to open (a suitcase, a bottle, an account; for a door: відчинити) | understand | СУМ-20 (copy), under відкривати | ULIF |
+| закри́ти | | to close (a suitcase, eyes, an account; for a door: зачинити) | understand | ВТС, under закривати | ULIF |
 
 **Doubtful:** `рейс` in ULIF has only the short gloss `(шлях транспорту)`; СУМ-20 (copy) defines a transport route/trip (including `чартерний рейс` by aircraft), and GRAC (`рейс до Варшави`) supports the airline-flight sense. `ми́тниця` in ULIF has only `(установа)`; СУМ-20 (copy) and ВТС define it as «Установа, що здійснює контроль за провезенням товарів через кордон і за їх оподаткуванням». `реєстра́ція` in СУМ-20 (copy) defines general registration; airport check-in rests on GRAC (`реєстрація на рейс`). `лето́вище` is marked western/airfield in СУМ-20 (copy) and paired with `аеропорт` in the Standard (line 522). `прикордонниця` is attested in ВЕСУМ, but has no dictionary entry or stress in ULIF, СУМ-20 or ВТС; its stress remains open (`<!-- VERIFY -->`). `відкрити` and `закрити` appear here for a suitcase at customs, contrasting directly with lesson 85’s `відчинити` / `зачинити` (doors and windows).
 
@@ -413,25 +413,25 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (24 February 2022, <http
 | Мо́жна залиши́ти бага́ж тут до ве́чора? | B | GRAC «залишити багаж» |
 | Я покла́ла па́спорт на стіл. | B | ULIF «покласти» |
 | Де тут ключ? — Ось бі́ля двере́й. | B | ULIF «ключ» |
-| У кімна́ті є вели́ке вікно́ і бага́то сві́тла. | B | ULIF «світло»; GRAC «багато світла» |
+| У кімна́ті є вели́ке вікно́ й бага́то сві́тла. | B | ULIF «світло»; GRAC «багато світла» |
 | Зали́ште, будь ла́ска, ключ в адміністра́тора. | B | ВТС «залишати» |
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— До́брий день! Я забронюва́в одномі́сний но́мер на дві доби́.  
-— До́брий день! Ва́ше прі́звище, будь ла́ска?  
-— Ковале́нко, Андрі́й.  
-— Так, ба́чу. Запо́вніть, будь ла́ска, цей бланк і покажі́ть па́спорт.  
-— Ось, будь ла́ска. У но́мері є вай-фай?  
-— Так, паро́ль на ка́ртці. Ваш но́мер — три́ста чоти́ри, із га́рним краєви́дом на парк.  
+— До́брий день! Я забронюва́в одномі́сний но́мер на дві доби́.\
+— До́брий день! Ва́ше прі́звище, будь ла́ска?\
+— Ковале́нко, Андрі́й.\
+— Так, ба́чу. Запо́вніть, будь ла́ска, цей бланк і покажі́ть па́спорт.\
+— Ось, будь ла́ска. У но́мері є вай-фай?\
+— Так, паро́ль на ка́ртці. Ваш но́мер — три́ста чоти́ри, із га́рним краєви́дом на парк.
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Ви́бачте, па́ні адміністра́торко! Мо́жна залиши́ти валі́зу тут на годи́ну?  
-— Звича́йно! Покладі́ть її́ сюди́.  
-— Дя́кую! А коли́ в готе́лі сніда́нок?  
-— Із сьо́мої до деся́тої ра́нку.  
-— Чудо́во! Це ду́же комфо́ртний готе́ль.  
+— Ви́бачте, па́ні адміністра́торко! Мо́жна залиши́ти валі́зу тут на годи́ну?\
+— Звича́йно! Покладі́ть її́ сюди́.\
+— Дя́кую! А коли́ в готе́лі сніда́нок?\
+— Із сьо́мої до деся́тої ра́нку.\
+— Чудо́во! Це ду́же комфо́ртний готе́ль.
 
 **Take care:** All vocabulary is in lessons 1–87 (`вільний` lesson 56, `ключ` lesson 39, `десятий` lesson 51, `пароль` lesson 62). `вай-фай` has no dictionary stress or definition in ULIF/СУМ-20/ВТС (`<!-- VERIFY -->`) and is left unstressed in sentences. Note `хо́чемо` (never `хоче́мо`), dual stress `залиши́ти / зали́шити` (imperative `зали́ште`), and `на дві доби́`. `за добу`, `із вікна`, `до вечора`, `біля дверей`, `із гарним краєвидом`, `багато світла` are ready phrases.
 
@@ -439,22 +439,22 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (24 February 2022, <http
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| готе́ль |  | hotel | use | СУМ-20 (copy) | ULIF |
-| забронюва́ти |  | to book | use | ВТС | ULIF |
-| запо́внити |  | to fill in | use | GRAC «заповнити бланк» ("fill in a form"); ВТС excerpt under заповнювати ("fill space") | ULIF |
-| зупини́тися |  | to stop; to stay (at a hotel) | use | ВТС, under зупинятися; GRAC «зупинилися в готелі» | ULIF |
-| двомі́сний |  | for two people | use | ВТС | ULIF |
-| одномі́сний |  | for one person | use | СУМ-20 (copy) | ULIF |
+| готе́ль | | hotel | use | СУМ-20 (copy) | ULIF |
+| забронюва́ти | | to book | use | ВТС | ULIF |
+| запо́внити | | to fill in | use | GRAC «заповнити бланк» ("fill in a form"); ВТС excerpt under заповнювати ("fill space") | ULIF |
+| зупини́тися | | to stop; to stay (at a hotel) | use | ВТС, under зупинятися; GRAC «зупинилися в готелі» | ULIF |
+| двомі́сний | | for two people | use | ВТС | ULIF |
+| одномі́сний | | for one person | use | СУМ-20 (copy) | ULIF |
 | адміністра́тор | адміністра́торка | receptionist; administrator | use | СУМ-20 ("administrator"); GRAC «адміністратор готелю» ("receptionist") | ULIF |
-| зали́ши́ти |  | to leave (something) | use | ВТС, under залишати | ULIF |
-| сві́тло |  | light | use | ULIF | ULIF |
-| краєви́д |  | view; landscape | use | СУМ-20 (copy) | ULIF |
-| покла́сти |  | to put; to place | use | ULIF | ULIF |
-| вай-фай |  | Wi-Fi | understand | none <!-- VERIFY --> | none <!-- VERIFY --> |
-| бланк |  | form (sheet) | understand | СУМ-20 (copy) | ULIF |
-| доба́ |  | day and night; 24 hours | understand | ВТС | ULIF |
-| комфо́ртний |  | comfortable | understand | СУМ-20 (copy), under комфорт | ULIF |
-| по́слуга |  | service | understand | СУМ-20 (copy) | ULIF |
+| зали́ши́ти | | to leave (something) | use | ВТС, under залишати | ULIF |
+| сві́тло | | light | use | ULIF | ULIF |
+| краєви́д | | view; landscape | use | СУМ-20 (copy) | ULIF |
+| покла́сти | | to put; to place | use | ULIF | ULIF |
+| вай-фай | | Wi-Fi | understand | none <!-- VERIFY --> | none <!-- VERIFY --> |
+| бланк | | form (sheet) | understand | СУМ-20 (copy) | ULIF |
+| доба́ | | day and night; 24 hours | understand | ВТС | ULIF |
+| комфо́ртний | | comfortable | understand | СУМ-20 (copy), under комфорт | ULIF |
+| по́слуга | | service | understand | СУМ-20 (copy) | ULIF |
 
 **Doubtful:** `вай-фай`: in VESUM and PULS, but neither ULIF, СУМ-20 nor ВТС lists its stress or definition (`<!-- VERIFY -->`; for reading recognition only). `зали́ши́ти`: ULIF permits both stresses (`зали́шити` and `залиши́ти`); the word list keeps both marks. `по́слуга` ("service") has stress on the first syllable; `послу́га` in СУМ-20 (copy) is an archaic word ("servitude, servant"). For `заповнити`, the inspected ВТС excerpt under `заповнювати` covers filling space; filling in a form is attributed to GRAC (`заповнити бланк`). `адміністратор` in Official СУМ-20 defines a manager/administrator; hotel receptionist rests on GRAC (`адміністратор готелю`).
 
@@ -524,18 +524,18 @@ Source: Center for Urban History of East Central Europe (<https://lia.lvivcenter
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— Приві́т, Окса́но! Ти змо́жеш приї́хати за́втра о п'я́тій?  
-— Приві́т! Так, змо́жу. Я приї́ду на вокза́л о четве́ртій три́дцять.  
-— Чудо́во! Я почека́ю на те́бе бі́ля вхо́ду.  
-— До́бре! Якщо́ бу́де затри́мка, я одра́зу напишу́.  
-— Домо́вилися! До за́втра!  
+— Приві́т, Окса́но! Ти змо́жеш приї́хати за́втра о п'я́тій?\
+— Приві́т! Так, змо́жу. Я приї́ду на вокза́л о четве́ртій три́дцять.\
+— Чудо́во! Я почека́ю на те́бе бі́ля вхо́ду.\
+— До́бре! Якщо́ бу́де затри́мка, я одра́зу напишу́.\
+— Домо́вилися! До за́втра!
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Па́не Іва́не, коли́ ви прочита́єте на́шу анке́ту?  
-— Сього́дні вве́чері. А за́втра вра́нці я все скажу́ вам.  
-— Дя́кую! А коли́ ви пове́рнетеся в Ки́їв?  
-— У п'я́тницю. Я обов'язко́во принесу́ докуме́нти.  
+— Па́не Іва́не, коли́ ви прочита́єте на́шу анке́ту?\
+— Сього́дні вве́чері. А за́втра вра́нці я все скажу́ вам.\
+— Дя́кую! А коли́ ви пове́рнетеся в Ки́їв?\
+— У п'я́тницю. Я обов'язко́во принесу́ докуме́нти.
 
 **Take care:** All vocabulary is in lessons 1–88 (`домовитися` lesson 61, `документ` lesson 71). Note the stresses `о четве́ртій` (never `четверті́й`), `ви пове́рнетеся` (corrected after СУМ-20; raw ULIF has `повернете́ся`) vs `я поверну́ся`, and `на те́бе` (stress shifts onto the first syllable after a preposition; Авраменко 6, § 102, p. 200). Do not introduce the synthetic imperfective future (`читатиму`) at A1.
 
@@ -543,22 +543,22 @@ Source: Center for Urban History of East Central Europe (<https://lia.lvivcenter
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| змогти́ |  | to be able to; can | use | ULIF | ULIF |
-| приї́хати |  | to come; to arrive (by transport) | use | СУМ-20 (copy), under приїжджати | ULIF |
-| зрозумі́ти |  | to understand | use | ВТС | ULIF |
-| поверну́тися |  | to come back | use | СУМ-20 (copy), under повертатися | ULIF |
+| змогти́ | | to be able to; can | use | ULIF | ULIF |
+| приї́хати | | to come; to arrive (by transport) | use | СУМ-20 (copy), under приїжджати | ULIF |
+| зрозумі́ти | | to understand | use | ВТС | ULIF |
+| поверну́тися | | to come back | use | СУМ-20 (copy), under повертатися | ULIF |
 | взя́ти | узя́ти | to take | use | СУМ-20 (copy), under узяти | ULIF |
-| принести́ |  | to bring | use | СУМ-20 (copy), under приносити | ULIF |
-| розпові́сти |  | to tell | use | СУМ-20 (copy), under розповідати | ULIF (dual: розпові́сти́) |
+| принести́ | | to bring | use | СУМ-20 (copy), under приносити | ULIF |
+| розпові́сти | | to tell | use | СУМ-20 (copy), under розповідати | ULIF (dual: розпові́сти́) |
 | почека́ти | зачека́ти | to wait a little | use | СУМ-20 (copy) | ULIF |
-| поба́чити |  | to see | use | СУМ-20 (copy) | ULIF |
-| обов'язко́во |  | certainly; without fail | use | СУМ-20 (copy), under обов'язковий | ULIF |
-| пізні́ше |  | later | use | ВТС (пізніше → пізніший → пізній); СУМ-20 (copy), under пізній (adj. base) | ULIF |
-| переда́ти |  | to pass on; to hand over | understand | СУМ-20 (copy), under передавати | ULIF |
-| ви́рішити |  | to decide | understand | СУМ-20 (copy), under вирішувати | ULIF |
-| дізна́тися |  | to find out | understand | ВТС, under дізнаватися | ULIF |
+| поба́чити | | to see | use | СУМ-20 (copy) | ULIF |
+| обов'язко́во | | certainly; without fail | use | СУМ-20 (copy), under обов'язковий | ULIF |
+| пізні́ше | | later | use | ВТС (пізніше → пізніший → пізній); СУМ-20 (copy), under пізній (adj. base) | ULIF |
+| переда́ти | | to pass on; to hand over | understand | СУМ-20 (copy), under передавати | ULIF |
+| ви́рішити | | to decide | understand | СУМ-20 (copy), under вирішувати | ULIF |
+| дізна́тися | | to find out | understand | ВТС, under дізнаватися | ULIF |
 | одра́зу | відра́зу | at once | understand | СУМ-20 (copy), under відразу | ULIF |
-| спро́бувати |  | to try | understand | СУМ-20 (copy) | ULIF |
+| спро́бувати | | to try | understand | СУМ-20 (copy) | ULIF |
 
 **Doubtful:** `розпові́сти`: ULIF and СУМ-20 (copy) allow two stresses (`розпові́сти́`); the course word list (`words.tsv`) chooses `розпові́сти`. For `пізні́ше`, ВТС defines `пізніше` as «Присл. до пізніший» and `пізніший` as «Вищ. ст. до пізній», while СУМ-20 (copy) defines the base adjective `пізній` (the adverbial sense "later" follows from that chain and context, rather than being defined directly under `пізній`). `одра́зу` redirects to `відразу` in СУМ-20 (copy). `взяти` / `узяти` and `одразу` / `відразу` are euphony variants; speakers often prefer `взяти` after a vowel and `узяти` after a consonant or pause, though the preference is not absolute (compare `Я взяв` in lesson 91).
 
@@ -584,8 +584,8 @@ Source: Center for Urban History of East Central Europe (<https://lia.lvivcenter
 
 ### 6. One fact of Ukrainian life
 
-All of Ukraine uses one time zone — **київський час** (UTC+2 in winter, UTC+3 in summer) — and the railway departure and arrival board on p. 113 of Листопад 3 uses the **24-hour clock** (`20:05`, `20:12`), even when people say `о п'ятій вечора` in speech. As documented by the Ministry of Economy, Ukraine’s timekeeping and seasonal clock changes remain governed by Cabinet of Ministers Resolution № 509 (13 May 1996); the July 2024 parliamentary bill to end seasonal clock changes had not been signed into law (current legal status should be re-checked if legislation changes).
-Source: Ministry of Economy of Ukraine (<https://me.gov.ua/News/Print/d9a8e60f-9c0e-476c-8237-0363f099a528?lang=uk-UA>, confirming Kyiv time and Resolution № 509 of 13 May 1996); Tribun (<https://tribun.com.ua/>); Листопад 3, part 1, p. 113 (24-hour train board).
+All of Ukraine uses one time zone — **київський час** (UTC+2 in winter, UTC+3 in summer) — and the railway departure and arrival board on p. 113 of Листопад 3 uses the **24-hour clock** (`20:05`, `20:12`), even when people say `о п'ятій вечора` in speech. As documented by the Ministry of Economy, Ukraine’s timekeeping and seasonal clock changes remain governed by Cabinet of Ministers Resolution № 509 (13 May 1996); parliamentary bill № 4201 to end seasonal clock changes (adopted 16 July 2024) was sent to the President for signature on 21 August 2024 and had not been signed into law on the Rada docket (current legal status should be re-checked if legislation changes).
+Source: Ministry of Economy of Ukraine (<https://me.gov.ua/News/Print/d9a8e60f-9c0e-476c-8237-0363f099a528?lang=uk-UA>, confirming Kyiv time and Resolution № 509 of 13 May 1996); Verkhovna Rada bill № 4201 docket (<https://itd.rada.gov.ua/billinfo/Bills/Card/4294>); Листопад 3, part 1, p. 113 (24-hour train board).
 
 ## Lesson 89. I'm going to Spain
 
@@ -607,11 +607,11 @@ Source: Ministry of Economy of Ukraine (<https://me.gov.ua/News/Print/d9a8e60f-9
 | Я був в Іта́лії. | B | outline; GRAC «був в Італії» |
 | Вона́ ї́де в Іспа́нію. | B | outline; Standard, line 627; GRAC «їде в Іспанію» |
 | Украї́на — вели́ка краї́на в Євро́пі. | B | Standard, line 620 |
-| У сві́ті шість части́н сві́ту. | B | Тарасенкова 6, part 1, p. 182; Грущинська 2, p. 86; ULIF «світ» |
-| Євро́па, А́зія, А́фрика, Аме́рика, Австра́лія і Антаркти́да — це части́ни сві́ту. | B | Тарасенкова 6, part 1, p. 182; Грущинська 2, p. 86 |
+| У сві́ті шість части́н сві́ту. | B | Тарасенкова 6, part 1, pp. 181–182; ULIF «світ» |
+| Євро́па, А́зія, А́фрика, Аме́рика, Австра́лія і Антаркти́да — це части́ни сві́ту. | B | Тарасенкова 6, part 1, pp. 181–182 |
 | Львів — на за́ході Украї́ни. | B | GRAC «на заході України» |
 | Оде́са — на пі́вдні Украї́ни. | B | GRAC «на півдні України» |
-| Ха́рків — на схо́ді, а Черні́гів — на пі́вночі. | B | Грущинська 2, p. 83 |
+| Ха́рків — на схо́ді, а Черні́гів — на пі́вночі. | B | Грущинська 2, p. 83 (compass wording; city locations need a map reference if reused as geography evidence) |
 | Мину́лого лі́та ми були́ в Туре́ччині. | B | Standard, line 619 pattern |
 | У че́рвні вони́ летя́ть у Туре́ччину. | B | Standard, line 619 pattern |
 | Мій брат живе́ в Япо́нії. | B | Standard, line 627 pattern |
@@ -626,20 +626,20 @@ Source: Ministry of Economy of Ukraine (<https://me.gov.ua/News/Print/d9a8e60f-9
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— Приві́т! Куди́ ти ї́деш у се́рпні?  
-— В Іспа́нію! Я ще ніко́ли там не була́.  
-— Чудо́во! А де ти була́ мину́лого лі́та?  
-— В Іта́лії та у Фра́нції. Мені́ ду́же сподо́балося!  
-— А куди́ ти мрі́єш пої́хати по́тім?  
-— У Япо́нію або́ в Австра́лію!  
+— Приві́т! Куди́ ти ї́деш у се́рпні?\
+— В Іспа́нію! Я ще ніко́ли там не була́.\
+— Чудо́во! А де ти була́ мину́лого лі́та?\
+— В Іта́лії та у Фра́нції. Мені́ ду́же сподо́балося!\
+— А куди́ ти мрі́єш пої́хати по́тім?\
+— У Япо́нію або́ в Австра́лію!
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Скажі́ть, будь ла́ска, де Іва́но-Франкі́вськ — на пі́вночі чи на пі́вдні Украї́ни?  
-— На за́ході!  
-— А Оде́са?  
-— Оде́са на пі́вдні, бі́ля мо́ря.  
-— Дя́кую! Я хо́чу поба́чити й за́хід, і пі́вдень.  
+— Скажі́ть, будь ла́ска, де Іва́но-Франкі́вськ — на пі́вночі чи на пі́вдні Украї́ни?\
+— На за́ході!\
+— А Оде́са?\
+— Оде́са на пі́вдні, бі́ля мо́ря.\
+— Дя́кую! Я хо́чу поба́чити й за́хід, і пі́вдень.
 
 **Take care:** `Між Європою і Америкою` uses instrumental (not yet taught systematically; in learner exercises prefer `На карті є великий океан` or `Я бачив океан`; `і` follows `Європою` under Правопис 2019 § 24.4 because the word ends in `ю`, and GRAC attests `Між Європою і Америкою`). Remember Правопис 2019 § 24 euphony: use `і` before words starting with `й, є, ї, ю, я` (`і Японію`, `і Європу`, § 24.3.2), and use `і` or `та` after `й, я, ю, є, ї` (`Між Євро́пою і Аме́рикою`, `У Фра́нції та в Іта́лії`, `В Іта́лії та у Фра́нції`, § 24.4). Also note that `в` vs `у` before `Італія`/`Іспанія` is `в Італії`, `в Іспанію`, while before `Європа` it is `в Європі` or `у Європі` (Standard line 620 writes `у Європі`). For compass-point stems, vowel alternation `і → о` applies to `пі́вніч → на пі́вночі`, `за́хід → на за́ході`, `схід → на схо́ді`, while `пі́вдень → на пі́вдні` loses `е` and retains `і`. For the time contrast ("at midnight"), use the adverb `опі́вночі` (СУМ-20 copy: «Серед ночі, о дванадцятій чи близько дванадцятої години ночі»). Note that `біля моря` is a ready phrase.
 
@@ -647,25 +647,25 @@ Source: Ministry of Economy of Ukraine (<https://me.gov.ua/News/Print/d9a8e60f-9
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| світ |  | world | use | ULIF | ULIF |
-| части́на |  | part | use | СУМ-20 (copy) | ULIF |
-| Євро́па |  | Europe | use | proper name | ULIF |
-| А́зія |  | Asia | use | proper name | ULIF |
-| А́фрика |  | Africa | use | proper name | ULIF |
-| Іспа́нія |  | Spain | use | proper name | ULIF |
-| Іта́лія |  | Italy | use | proper name | ULIF |
-| пі́вніч |  | north; midnight | use | ULIF | ULIF |
-| пі́вдень |  | south; midday | use | ULIF | ULIF |
-| за́хід |  | west | use | ULIF | ULIF |
-| схід |  | east | use | ULIF | ULIF |
-| Австра́лія |  | Australia | understand | proper name | ULIF |
-| Антаркти́да |  | Antarctica | understand | proper name | ULIF |
-| Туре́ччина |  | Turkey | understand | proper name | ULIF |
-| Япо́нія |  | Japan | understand | proper name | ULIF |
-| о́стрів |  | island | understand | СУМ-20 (copy) | ULIF |
-| океа́н |  | ocean | understand | СУМ-20 (copy) | ULIF |
+| світ | | world | use | ULIF | ULIF |
+| части́на | | part | use | СУМ-20 (copy) | ULIF |
+| Євро́па | | Europe | use | proper name | ULIF |
+| А́зія | | Asia | use | proper name | ULIF |
+| А́фрика | | Africa | use | proper name | ULIF |
+| Іспа́нія | | Spain | use | proper name | ULIF |
+| Іта́лія | | Italy | use | proper name | ULIF |
+| пі́вніч | | north; midnight | use | ULIF | ULIF |
+| пі́вдень | | south; midday | use | ULIF | ULIF |
+| за́хід | | west | use | ULIF | ULIF |
+| схід | | east | use | ULIF | ULIF |
+| Австра́лія | | Australia | understand | proper name | ULIF |
+| Антаркти́да | | Antarctica | understand | proper name | ULIF |
+| Туре́ччина | | Turkey | understand | proper name | ULIF |
+| Япо́нія | | Japan | understand | proper name | ULIF |
+| о́стрів | | island | understand | СУМ-20 (copy) | ULIF |
+| океа́н | | ocean | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** `за́хід` ("west") has first-syllable stress; ULIF lists a dual `за́хі́д` for another homonym ("measure/event; setting of the sun"). `пі́вніч` means both "north" and "midnight", and `пі́вдень` both "south" and "midday" (both in ULIF); explain that context (`на пі́вночі` vs the adverb `опі́вночі`, СУМ-20 copy) makes them clear. Notice the stem changes in `на пі́вночі`, `на за́ході`, `на схо́ді` (`і → о`) and `на пі́вдні` (fleeting `е`).
+**Doubtful:** `за́хід` ("west") has first-syllable stress; ULIF lists a dual `за́хі́д` for another homonym ("setting of the sun") and first-syllable `за́хід` for "measure/action". `пі́вніч` means both "north" and "midnight", and `пі́вдень` both "south" and "midday" (both in ULIF); explain that context (`на пі́вночі` vs the adverb `опі́вночі`, СУМ-20 copy) makes them clear. Notice the stem changes in `на пі́вночі`, `на за́ході`, `на схо́ді` (`і → о`) and `на пі́вдні` (fleeting `е`).
 
 ### 4. What English speakers get wrong
 
@@ -691,8 +691,8 @@ Wikimedia Commons `File:Uk-*.ogg` searches returned no recordings for the contin
 
 ### 6. One fact of Ukrainian life
 
-Near the village of **Ділове** in Zakarpattia (Рахівський район) stands a stone marker erected in **1887** by geographers from Vienna to mark a **geographical centre of Europe** (with a taller stele added in 1977). Several European countries have their own centre markers depending on the calculation method, and Ділове is a well-known stop on Carpathian trips.
-Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel notes (<https://karpaty.rocks/>).
+Near the village of **Ділове** in Zakarpattia (Рахівський район) stands a stone marker erected in **1887** by geographers from Vienna to mark a **geographical centre of Europe** (with a taller metal stele added in the 1970s). Several European countries have their own centre markers depending on the calculation method, and Ділове is a well-known stop on Carpathian trips.
+Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/location/heohrafichnyy-tsentr-yevropy/>); Rakhiv local travel notes (<https://karpaty.rocks/geografichnyy-centr-yevropy-dilove>).
 
 ## Lesson 90. What did you see?
 
@@ -705,7 +705,7 @@ Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel
 3. **Жаркова 1, part 2, p. 82 (scan p. 85).** Introduces historical landmarks of Ukraine (`Пам'ятки старовини України та рідного краю`) through photos and short captions of historic sites across the country.
 4. **Standard, lines 526, 639–650, 680.** Lists tourist sights (`туристичні принади`) and gives the accusative adjective model: `Віра читає цікаву книжку`.
 
-**For our lesson:** show four photos of Ukrainian sights with captions (`старий замок`, `гарна церква`, `велике озеро`, `старі будинки`), then put `Ми бачили…` in front of all four so the learner sees at once that only the feminine changes (`гарна церква → гарну церкву`). *Picture idea:* a travel photo album page with four captions under `Що ми бачили?`.
+**For our lesson:** show four photos of Ukrainian sights with captions (`старий замок`, `гарна церква`, `велике озеро`, `старі будинки`), then put `Ми бачили…` in front of all four so the learner sees at once that only the feminine example changes (`гарна церква → гарну церкву`). *Picture idea:* a travel photo album page with four captions under `Що ми бачили?`.
 
 ### 2. Sentences and dialogues
 
@@ -733,20 +733,20 @@ Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— Приві́т! Що ви ба́чили в Лу́цьку?  
-— Ми ба́чили стари́й за́мок і га́рну це́ркву!  
-— І які́ вра́ження?  
-— Прекра́сні! Наш гід розпові́в ду́же ціка́ву леге́нду про висо́ку ве́жу.  
-— А сувені́р купи́ли?  
-— Так, купи́ли мале́нький сувені́р ма́мі.  
+— Приві́т! Що ви ба́чили в Лу́цьку?\
+— Ми ба́чили стари́й за́мок і га́рну це́ркву!\
+— І які́ вра́ження?\
+— Прекра́сні! Наш гід розпові́в ду́же ціка́ву леге́нду про висо́ку ве́жу.\
+— А сувені́р купи́ли?\
+— Так, купи́ли мале́нький сувені́р ма́мі.
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Що ти ба́чила в Кам'янці́-Поді́льському?  
-— Я огля́нула стару́ форте́цю та істори́чний центр.  
-— Там га́рна архітекту́ра?  
-— Ду́же! Ми ба́чили вели́кий пала́ц і ціка́ву ви́ставку в музе́ї.  
-— Я теж хо́чу відві́дати це мі́сто!  
+— Що ти ба́чила в Кам'янці́-Поді́льському?\
+— Я огля́нула стару́ форте́цю та істори́чний центр.\
+— Там га́рна архітекту́ра?\
+— Ду́же! Ми ба́чили вели́кий пала́ц і ціка́ву ви́ставку в музе́ї.\
+— Я теж хо́чу відві́дати це мі́сто!
 
 **Take care:** All vocabulary is in lessons 1–90 (`турист` lesson 75, `відомий` lesson 75, `фотографувати` lesson 56). `історичних пам'яток` is a genitive plural chunk (for simpler A1 drills use singular `Це цікава історична пам'ятка`). Note `у ме́не` (stress shifts onto the first syllable after a preposition; Авраменко 6, § 102, p. 200).
 
@@ -754,28 +754,28 @@ Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| за́мок |  | castle | use | ВТС | ULIF |
-| па́м'ятник |  | monument | use | СУМ-20 (copy) | ULIF |
-| пала́ц |  | palace | use | СУМ-20 (copy) | ULIF |
-| сувені́р |  | souvenir | use | СУМ-20 (copy) | ULIF |
-| відві́дати |  | to visit | use | СУМ-20 (copy), under відвідувати | ULIF |
-| туристи́чний |  | tourist (adjective) | use | СУМ-20 (copy) | ULIF |
-| істори́чний |  | historic | use | ВТС | ULIF |
-| гід |  | guide | use | СУМ-20 (copy) | ULIF |
-| ве́жа |  | tower | use | СУМ-20 (copy) | ULIF |
-| прекра́сний |  | beautiful; lovely | use | СУМ-20 (copy) | ULIF |
-| па́м'ятка |  | place of interest; monument | understand | СУМ-20 (copy) | ULIF |
-| форте́ця |  | fortress | understand | СУМ-20 (copy) | ULIF |
-| огля́нути |  | to look round; to examine | understand | СУМ-20 (copy), under оглядати | ULIF |
-| леге́нда |  | legend | understand | СУМ-20 (copy) | ULIF |
-| вра́ження |  | impression | understand | ULIF | ULIF |
-| архітекту́ра |  | architecture | understand | СУМ-20 | ULIF |
+| за́мок | | castle | use | ВТС | ULIF |
+| па́м'ятник | | monument | use | СУМ-20 (copy) | ULIF |
+| пала́ц | | palace | use | СУМ-20 (copy) | ULIF |
+| сувені́р | | souvenir | use | СУМ-20 (copy) | ULIF |
+| відві́дати | | to visit | use | СУМ-20 (copy), under відвідувати | ULIF |
+| туристи́чний | | tourist (adjective) | use | СУМ-20 (copy) | ULIF |
+| істори́чний | | historic | use | ВТС | ULIF |
+| гід | | guide | use | СУМ-20 (copy) | ULIF |
+| ве́жа | | tower | use | СУМ-20 (copy) | ULIF |
+| прекра́сний | | beautiful; lovely | use | СУМ-20 (copy) | ULIF |
+| па́м'ятка | | place of interest; monument | understand | СУМ-20 (copy) | ULIF |
+| форте́ця | | fortress | understand | СУМ-20 (copy) | ULIF |
+| огля́нути | | to look round; to examine | understand | СУМ-20 (copy), under оглядати | ULIF |
+| леге́нда | | legend | understand | СУМ-20 (copy) | ULIF |
+| вра́ження | | impression | understand | ULIF | ULIF |
+| архітекту́ра | | architecture | understand | СУМ-20 | ULIF |
 
 **Doubtful:** `за́мок` ("castle") has first-syllable stress; `замо́к` is "lock" (both in ULIF for stress; ULIF gives only `(будівля)` for `за́мок`, so the castle definition «Укріплене житло феодала доби середньовіччя» comes from ВТС). `леге́нда` in ULIF has only `(оповідання)`, so the folk-legend definition comes from СУМ-20 (copy). `па́м'ятник` is a statue or memorial structure; `па́м'ятка` is a historic site, cultural monument or landmark (both in СУМ-20 copy; also beware `пам'ятка́`, the feminine form of the adjective `пам'яткий`).
 
 ### 4. What English speakers get wrong
 
-- **Changing masculine or neuter objects.** Teacher: “For **inanimate singular** objects, only feminine changes in the accusative: `гарна церква → гарну церкву`, `синя вежа → синю вежу`. Inanimate masculine singular (`старий замок`) and neuter singular (`велике озеро`) stay unchanged (Пономарьова 4, p. 66 notes that masculine accusative matches either nominative or genitive depending on animacy).”
+- **Changing masculine or neuter objects.** Teacher: “In these examples, the feminine adjective and the noun ending in `-а` or `-я` change in the accusative: `гарна церква → гарну церкву`, `синя вежа → синю вежу`. Inanimate masculine singular (`старий замок`) and neuter singular (`велике озеро`) stay unchanged (Пономарьова 4, p. 66 shows the adjective endings: masculine accusative matches nominative or genitive, feminine takes `-у`, and neuter matches nominative).”
 - **Forgetting to change the adjective with the noun.** Teacher: “Both words move together: `стару фортецю`, not `стара фортецю`.”
 - **`За́мок` vs `замо́к`.** Teacher: “Stress the first syllable for a castle (`старий за́мок`); the second syllable is a door lock (`замо́к`).”
 - **`Пам'ятник` vs `пам'ятка`.** Teacher: “A statue is `пам'ятник`; a historic church or castle is `пам'ятка`.”
@@ -801,7 +801,7 @@ Note: listen to `File:Uk-замок.ogg` before using it, to confirm it says `з
 ### 6. One fact of Ukrainian life
 
 The 14th-century **Замок Любарта** (Луцький замок) in Lutsk was the largest castle in Volhynia, and its Entrance Tower (**В'їзна вежа**) appears on the back of Ukraine’s **200-hryvnia banknote**. Visitors often take a photo holding a 200-hryvnia note up in front of the real tower.
-Source: Назаренко 10–11, p. 197 (scan p. 198; history of the 14th-century castle of Prince Liubart); Lutsk City Council (<https://www.lutskrada.gov.ua/pages/worth-seeing>); National Bank of Ukraine 200-hryvnia banknote design (<https://bank.gov.ua/>).
+Source: Назаренко 10–11, p. 197 (scan p. 198; history of the 14th-century castle of Prince Liubart); Lutsk City Council (<https://www.lutskrada.gov.ua/pages/worth-seeing>); National Bank of Ukraine 200-hryvnia banknote design (<https://bank.gov.ua/en/uah/obig-banknote/200_2019>).
 
 ## Lesson 91. Mountains and sea
 
@@ -842,19 +842,19 @@ Source: Назаренко 10–11, p. 197 (scan p. 198; history of the 14th-cen
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— Де ви відпочива́ли в ли́пні?  
-— У го́рах, у Карпа́тах!  
-— Ви жили́ в готе́лі?  
-— Ні, у наме́ті на краю́ лі́су!  
-— І як? Не було́ хо́лодно?  
-— Ні, було́ те́пло. Уве́чері ми сиді́ли бі́ля бага́ття і диви́лися на зірки́ на не́бі.  
+— Де ви відпочива́ли в ли́пні?\
+— У го́рах, у Карпа́тах!\
+— Ви жили́ в готе́лі?\
+— Ні, у наме́ті на краю́ лі́су!\
+— І як? Не було́ хо́лодно?\
+— Ні, було́ те́пло. Уве́чері ми сиді́ли бі́ля бага́ття і диви́лися на зірки́ на не́бі.
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Ти лю́биш го́ри чи мо́ре?  
-— Я люблю́ мо́ре, вели́кі хви́лі й га́рний бе́рег. А ти?  
-— А мені́ подо́баються го́ри, ліс і глибо́ке о́зеро.  
-— Тоді́ пої́демо в Украї́ну — там є і Карпа́ти, і Чо́рне мо́ре!  
+— Ти лю́биш го́ри чи мо́ре?\
+— Я люблю́ мо́ре, вели́кі хви́лі й га́рний бе́рег. А ти?\
+— А мені́ подо́баються го́ри, ліс і глибо́ке о́зеро.\
+— Тоді́ пої́демо в Украї́ну — там є і Карпа́ти, і Чо́рне мо́ре!
 
 **Take care:** All vocabulary is in lessons 1–91 (`вузький` lesson 42, `повітря` lesson 78). `вузькою стежкою` uses the instrumental of route as a ready phrase (for simpler A1 drills use `Ось стежка до озера`); `біля багаття`, `до озера`, `на березі річки`, `на краю лісу`, `багато зірок` are ready phrases. Note ULIF stresses: `у го́рах` (stem-stressed), plural `зірки́` / genitive plural `зіро́к`, `на краю́` (end-stressed) vs `у кра́ї` (stem-stressed), and `на бе́резі` (`г → з` mutation).
 
@@ -862,23 +862,23 @@ Source: Назаренко 10–11, p. 197 (scan p. 198; history of the 14th-cen
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| гора́ |  | mountain | use | СУМ-20 (copy) | ULIF |
-| ліс |  | forest | use | СУМ-20 (copy) | ULIF |
-| о́зеро |  | lake | use | СУМ-20 (copy) | ULIF |
-| рі́чка |  | river | use | СУМ-20 (copy), under ріка | ULIF |
-| край |  | land, region; edge | use | ULIF | ULIF |
-| приро́да |  | nature | use | СУМ-20 (copy) | ULIF |
-| бе́рег |  | shore; bank | use | СУМ-20 (copy) | ULIF |
-| по́ле |  | field | use | СУМ-20 (copy) | ULIF |
-| не́бо |  | sky | use | СУМ-20 (copy) | ULIF |
-| рюкза́к |  | backpack | use | СУМ-20 (copy) | ULIF |
-| земля́ |  | earth; ground; land | use | ULIF | ULIF |
-| наме́т |  | tent | understand | СУМ-20 (copy) | ULIF |
-| бага́ття |  | campfire | understand | СУМ-20 | ULIF |
-| сте́жка |  | path | understand | СУМ-20 (copy) | ULIF |
-| глибо́кий |  | deep | understand | СУМ-20 (copy) | ULIF |
-| зі́рка |  | star | understand | ВТС | ULIF |
-| хви́ля |  | wave | understand | ULIF | ULIF |
+| гора́ | | mountain | use | СУМ-20 (copy) | ULIF |
+| ліс | | forest | use | СУМ-20 (copy) | ULIF |
+| о́зеро | | lake | use | СУМ-20 (copy) | ULIF |
+| рі́чка | | river | use | СУМ-20 (copy), under ріка | ULIF |
+| край | | land, region; edge | use | ULIF | ULIF |
+| приро́да | | nature | use | СУМ-20 (copy) | ULIF |
+| бе́рег | | shore; bank | use | СУМ-20 (copy) | ULIF |
+| по́ле | | field | use | СУМ-20 (copy) | ULIF |
+| не́бо | | sky | use | СУМ-20 (copy) | ULIF |
+| рюкза́к | | backpack | use | СУМ-20 (copy) | ULIF |
+| земля́ | | earth; ground; land | use | ULIF | ULIF |
+| наме́т | | tent | understand | СУМ-20 (copy) | ULIF |
+| бага́ття | | campfire | understand | СУМ-20 | ULIF |
+| сте́жка | | path | understand | СУМ-20 (copy) | ULIF |
+| глибо́кий | | deep | understand | СУМ-20 (copy) | ULIF |
+| зі́рка | | star | understand | ВТС | ULIF |
+| хви́ля | | wave | understand | ULIF | ULIF |
 
 **Doubtful:** `зі́рка` ("star") has first-syllable stress; `зірка́` is the feminine adjective "keen-sighted". `край` has two locatives with different meanings in the Standard (line 616): `на краю́` ("at the edge", e.g. `на краю лісу`) and `у кра́ї` ("in the land/region", e.g. `у цьому краї`). `земля́` means earth, soil and land (ULIF).
 
@@ -948,19 +948,19 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, pp. 112–114
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— Приві́т, ма́мо! Ти вже отри́мала мою́ листі́вку зі Льво́ва?  
-— Приві́т, до́нько! Так, сього́дні вра́нці! Ду́же га́рна листі́вка! У вас усе́ до́бре?  
-— Так, усе́ до́бре, але́ я ду́же суму́ю за тобо́ю!  
-— І я теж ду́же суму́ю! Як пого́да у Льво́ві?  
-— Те́пло й со́нячно. Незаба́ром поверну́ся додо́му! Обійма́ю!  
+— Приві́т, ма́мо! Ти вже отри́мала мою́ листі́вку зі Льво́ва?\
+— Приві́т, до́нько! Так, сього́дні вра́нці! Ду́же га́рна листі́вка! У вас усе́ до́бре?\
+— Так, усе́ до́бре, але́ я ду́же суму́ю за тобо́ю!\
+— І я теж ду́же суму́ю! Як пого́да у Льво́ві?\
+— Те́пло й со́нячно. Незаба́ром поверну́ся додо́му! Обійма́ю!
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— До́брий день! Мо́жна купи́ти дві листі́вки?  
-— До́брий день! Які́ са́ме? Ось є листі́вки з краєви́дами Льво́ва.  
-— Дві з краєви́дами Льво́ва, будь ла́ска. Хо́чу надісла́ти листі́вку в Кана́ду.  
-— До́бре, ось ва́ші листі́вки!  
-— Щи́ро дя́кую!  
+— До́брий день! Мо́жна купи́ти дві листі́вки?\
+— До́брий день! Які́ са́ме? Ось є листі́вки з краєви́дами Льво́ва.\
+— Дві з краєви́дами Льво́ва, будь ла́ска. Хо́чу надісла́ти листі́вку в Кана́ду.\
+— До́бре, ось ва́ші листі́вки!\
+— Щи́ро дя́кую!
 
 **Take care:** All vocabulary is in lessons 1–92 (`надіслати` lesson 62, `відомий` lesson 75, `пошта` lesson 81). `за тобою` uses the instrumental pronoun as a ready phrase (lesson 63 taught `з` + instrumental as set phrases). Notice euphony: `Привіт зі Львова!` (`зі` before `Льв-`) vs `Привіт із Києва!` (`із` between consonants).
 
@@ -968,21 +968,21 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, pp. 112–114
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| листі́вка |  | postcard; greeting card | use | СУМ-20 (copy) | ULIF |
-| віта́ння |  | greeting; congratulations | use | СУМ-20 (copy) | ULIF |
-| га́рно |  | beautifully; nicely | use | СУМ-20 (copy), under гарний | ULIF |
+| листі́вка | | postcard; greeting card | use | СУМ-20 (copy) | ULIF |
+| віта́ння | | greeting; congratulations | use | СУМ-20 (copy) | ULIF |
+| га́рно | | beautifully; nicely | use | СУМ-20 (copy), under гарний | ULIF |
 | обійма́ти | обніма́ти | to hug | use | СУМ-20 (copy) | ULIF |
-| сумува́ти |  | to miss; to be sad | use | СУМ-20 (copy) | ULIF |
-| дале́кий |  | distant; far-away | use | ВТС | ULIF |
-| те́плий |  | warm | use | СУМ-20 (copy) | ULIF |
-| місце́вий |  | local | use | СУМ-20 (copy) | ULIF |
-| найкра́щий |  | best | use | СУМ-20 (copy) | ULIF |
-| приго́да |  | adventure | use | СУМ-20 (copy) | ULIF |
-| подя́кувати |  | to thank | use | СУМ-20 (copy) | ULIF |
-| цілува́ти |  | to kiss | understand | СУМ-20 (copy) | ULIF |
-| надсила́ти |  | to send | understand | СУМ-20 (copy) | ULIF |
-| щи́ро |  | sincerely | understand | СУМ-20 (copy), under щирий | ULIF |
-| незаба́ром |  | soon; before long | understand | СУМ-20 (copy) | ULIF |
+| сумува́ти | | to miss; to be sad | use | СУМ-20 (copy) | ULIF |
+| дале́кий | | distant; far-away | use | ВТС | ULIF |
+| те́плий | | warm | use | СУМ-20 (copy) | ULIF |
+| місце́вий | | local | use | СУМ-20 (copy) | ULIF |
+| найкра́щий | | best | use | СУМ-20 (copy) | ULIF |
+| приго́да | | adventure | use | СУМ-20 (copy) | ULIF |
+| подя́кувати | | to thank | use | СУМ-20 (copy) | ULIF |
+| цілува́ти | | to kiss | understand | СУМ-20 (copy) | ULIF |
+| надсила́ти | | to send | understand | СУМ-20 (copy) | ULIF |
+| щи́ро | | sincerely | understand | СУМ-20 (copy), under щирий | ULIF |
+| незаба́ром | | soon; before long | understand | СУМ-20 (copy) | ULIF |
 | мандрі́вник | мандрі́вниця | traveller | understand | СУМ-20 (copy) (both entries) | ULIF (dual: мандрі́вни́к, мандрі́вни́ця) |
 
 **Doubtful:** `мандрі́вник` and `мандрі́вниця` each have their own СУМ-20 (copy) entry (`МАНДРІ́ВНИ́ЦЯ, і, ж. Жін. до мандрі́вни́к`) and allow dual stress in both ULIF and СУМ-20 (copy) (`мандрі́вни́к`, `мандрі́вни́ця`); the course word list (`words.tsv`) and this pack choose `мандрі́вник` / `мандрі́вниця`. `сумува́ти` takes `за` + instrumental for missing someone (`сумувати за тобою`, `сумувати за Україною` — attested in СУМ-20 copy). `обійма́ти` is standard; `обніма́ти` is a variant.
@@ -1011,7 +1011,7 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, pp. 112–114
 
 ### 6. One fact of Ukrainian life
 
-The first regular European-style postal service in **Львів** started in **1629**, run by the Florentine merchant **Роберто Бандінеллі** from his Renaissance townhouse on Market Square (`площа Ринок, 2`). That building houses the Bandinelli Palace / Postal Museum alongside an **Укрпошта** branch, where a published museum report documents a commemorative «Пошта на Ринку. 1629» postmark; current availability of that postmark at the branch remains open and needs checking before promising it to travellers.
+The first regular European-style postal service in **Львів** started in **1629**, run by the Florentine merchant **Роберто Бандінеллі** from his Renaissance townhouse on Market Square (`площа Ринок, 2`), now the Bandinelli Palace branch of the Lviv Historical Museum. A postal museum opened in the palace in 2008 (later reported closed), and a published report documents a commemorative «Пошта на Ринку. 1629» postmark at the ground-floor post office; current museum status and postmark availability remain open and need checking before promising them to travellers.
 Source: Lviv Historical Museum / Bandinelli Palace (<https://lhm.lviv.ua/location/bandinelli.html>); Postal Museum report (<https://natalia18.com.ua/muzej-poshty-u-lvovi/>).
 
 ## Lesson 93. Review: a trip across Ukraine
@@ -1052,21 +1052,21 @@ Source: Lviv Historical Museum / Bandinelli Palace (<https://lhm.lviv.ua/locatio
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
-— Приві́т, Тара́се! Куди́ ти ї́деш у відпу́стку?  
-— У по́дорож Украї́ною! Споча́тку в Ки́їв, а по́тім у Львів і в Карпа́ти.  
-— Ти вже забронюва́в готе́ль?  
-— Так, у Ки́єві й у Льво́ві. А в го́рах ми бу́демо жи́ти в наме́ті на краю́ лі́су!  
-— Чудо́во! Не забу́дь надісла́ти мені́ листі́вку!  
-— Обов'язко́во надішлю́!  
+— Приві́т, Тара́се! Куди́ ти ї́деш у відпу́стку?\
+— У по́дорож Украї́ною! Споча́тку в Ки́їв, а по́тім у Львів і в Карпа́ти.\
+— Ти вже забронюва́в готе́ль?\
+— Так, у Ки́єві й у Льво́ві. А в го́рах ми бу́демо жи́ти в наме́ті на краю́ лі́су!\
+— Чудо́во! Не забу́дь надісла́ти мені́ листі́вку!\
+— Обов'язко́во надішлю́!
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Приві́т! Як ва́ша по́дорож Украї́ною?  
-— Прекра́сна! Ми ба́чили стари́й за́мок у Лу́цьку й га́рну архітекту́ру у Льво́ві.  
-— А на мо́рі були́?  
-— Так, в Оде́сі! Там було́ те́пло й со́нячно.  
-— Коли́ ми зустрі́немося?  
-— У субо́ту! Я покажу́ фо́то й розпові́м про всі приго́ди!  
+— Приві́т! Як ва́ша по́дорож Украї́ною?\
+— Прекра́сна! Ми ба́чили стари́й за́мок у Лу́цьку й га́рну архітекту́ру у Льво́ві.\
+— А на мо́рі були́?\
+— Так, в Оде́сі! Там було́ те́пло й со́нячно.\
+— Коли́ ми зустрі́немося?\
+— У субо́ту! Я покажу́ фо́то й розпові́м про всі приго́ди!
 
 **Take care:** All vocabulary is in lessons 1–93 (`спочатку` lesson 44, `планувати` lesson 60, `зустрітися` lesson 61, `надіслати` lesson 62, `парасолька` lesson 69). `подорож Україною` uses the instrumental of route as a ready phrase. Keep checked sentence stresses: `о во́сьмій`, `у го́рах`, `на краю́ лі́су`, and `ми пове́рнемося` (corrected after СУМ-20; raw ULIF has `повернемо́ся`).
 
