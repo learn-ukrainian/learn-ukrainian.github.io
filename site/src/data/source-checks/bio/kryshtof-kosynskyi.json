@@ -1,0 +1,412 @@
+{
+  "page": "bio/kryshtof-kosynskyi",
+  "checks": [
+    {
+      "page": "bio/kryshtof-kosynskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1074,
+      "of": 1074,
+      "text": "14f0d0a8",
+      "ids": "2e3678d1 947557cd 86a38972 e701ed88 9d6ceaa7 0e35d35a c750b945 a72cf15b d4bf3415 777f5f99 3f478dc0 9216705c 35c11bb1 6280b187 b07b66a9 5d843177 faf921fe e0210ca9 8067fbf9 429ab4f3 3ece45cf a7ead5ae f0c33026 dd2edaa3 cad91b7b 154761f3 7fd6b2fe 2b23bdb0 6c0db570 ac0c3893 959703cc 3d0a414e c0ef58ea 8fb73c39 ec06b623 f11efa3d 5910296b 5965a522 504568dd c6e7bad0 783ef3a5 28ee194e 2151fa83 1ade758a 038a2306 1b9fb004 05efcf96 0c4da23c c0655278 e88ce5bd 4ed6dbd0 16a9ca7b f8f810c5 bbb57178 914876db a4e10ba1 6475b161 9afdb2b4 e07bc8cb ae7b3bd8 3d155989 4b6472e3 631fc67b 617fbf30 ac0fe129 b4025bc6 2e48f950 fd67d8c2 f5c946bc 087654b5 3da78d33 2d73fec1 f46e7400 e5b89719 0537fcf5 535cdfdd 3397600a 007aef2c 72d13f3f b47a9b4a 9a136366 8a528d30 3ca42569 8c13302a 376a1add e5848214 58aee7ac 4faef89d fc4442ec 911d31e9 955b005a 41305cfa 8b584190 3ac6d604 b6a487c1 1b4956ee 0de971a5 3bd9a83f 3c682deb 693250fc 5e58c0fd dc5f10fe 793820ad 6b9b1fce 3faa663c 57c1f1dd dd9edbb4 f6439d9b fbbdebcc 7ad2db87 1312ffff ed6f1916 99bb0fa7 5b727a5e 597c2d69 a0ab4801 91353ca0 173f3a7e 91d842ec f592b828 5246eae2 d7283dd4 f752efe6 272ba34e 5d5b11c9 8579e7b3 92d9dc08 14c8666f 4140b6ae 676594fa 1c4a4d40 efc91388 a4262b64 861e16b8 dcb4b63c eabc98d0 4ba96a80 86906cb9 1825e66a 73c2f189 fe8f0a02 7b496393 fcfa3c64 0804f844 e369a3f4 0d2d4170 ee98a5ee c90ce28a 435393f2 77b375f2 2b8df19f 73b60b01 59840566 0c8a4f9a c30c8804 2c2b45a5 4aa44c2e e2aed41b d5dc8822 1d6a53a1 7c657d71 2f47c3ad 9d73fd34 dab184f8 e6077c69 f0a18a82 a05166ae eb1dbf85 ebb660b0 5630776f 57b1bd0a d7daa26f 52173d48 b56a72f5 c67ae4eb 1d0242be 02ff8925 d2feb91f c944274d 7f4a3ce1 ef4d869f 507118de 005b63a2 68ae5950 091f192f 1b498157 b39bf8a7 00c595ae 2e48063d b5894953 1c0bf26b ae4a3386 9bd1e658 0b3cd4d9 d2997cfd d850db4a 09dded7f 48efaf81 000dee7b 8fe353cd 43b134d8 f0304578 d827a14c 5eb8148a 5d858d72 fff6566c 6efb968a c3f64266 9f12fb46 a27cee04 5cb4f994 b2d511ac 22180f3e 47e5f438 b4173e50 fa4dc928 c6bf67f1 2c0877c7 245f0f24 8b84452d a2e37c97 2545ba70 c44ee264 ab2b3c3a bc446ce1 d1b4480f d96bbb9f a4fbefd0 5d75923d 4b4cb7ff 1584f00e ed8dcead 3224e4d4 a48fceb2 8a7110d3 7f482a55 51247622 78960ff2 cf84814a 92da85bc ab8eb8f7 f6b046ba a63e0d05 1cb49bd9 caed68ff 26a8cd6f ba960d71 a72c7eb6 cbe5a249 e279a7ad c08f3309 53299cbe f2151fb2 2c297d96 5fbc7b2c c21a6f49 897ad480 699c8878 172f9fe2 3b8487e1 8f2cee8b 91517289 1f6f18c0 982397a8 eb5c2064 881e706f be0eedaf 4508431c e95e07d3 e402c12e 7943fbf0 89be97ee 799587a5 eabfb6be ae506b39 382dc5c1 e99c3061 52808621 9a5692a3 a57df7be 25afae11 9573a2a8 40c8457e 89c804ee 03c56cee 8ca9c5bd b810bb10 d4cbf66e a39bd71a d61b176b ff144577 83a33ec0 fc21b2c2 b38086e3 483a86ac 0d17699d 5a4984aa ab96aaf2 ac9e3c5d c1b7b4e2 9a3e7f26 a627d35b 51699e56 c7e4ddc5 4b660a7f b98a392b 48719e49 afcca7ff d6290a1e 09daa005 fc97ddb4 b064c627 d3dfb4d1 17923d3b eb8d3642 f92d5e98 7cb7e61b 8c4b4016 114abd72 d546d795 64b6e424 560177c5 7982bb34 1db658ce 2b21a06b 362543a5 adb2b071 885ebcca 99dd9dd3 620f5c2f 690d0226 21f095cd 0e9fa04e bbcbf230 9bc45b8e f385e351 4bae6a9b 94a38741 0f6d4a77 8f68ea7f c7eee9c6 cab89946 67bfa6de bceb3e67 583823bd 0b9171a3 f01ec53c 507c23ce f730e830 23e2b059 ff63baec fbd48f57 e831d740 46ff8a7c e84782bb ab7e4290 acee41ec 8b750750 564d4834 c8866e35 03520b3e 21ec1c43 c9f127d0 2738efc1 70e67341 66aff129 9c629d84 75d5705a 7e6d3ecb b44320b8 b9d7db0f 1b257e9b 2356d887 079e51a2 6e0670cc 5f8a3f55 defd1c6b 8b6037b9 5d1a2bde f6838154 50bafb85 4f2b5ba7 57b183c9 4ff2d113 f8747b0f c9038fef aad06067 33379dd5 0bde7498 c56b5011 7e9bb5e9 0661de8f 8eed69ae 28b4bb4d 1d3e219a ba046599 fe9985c0 dd0face4 5e56ccc8 ac4866f5 6f03a9ea 5b50e383 f1030858 aa544002 02048042 780ca0d0 1f84fbe0 ecb2f416 f77febed 451411a2 4945b24f 6b24cd9e e034b2a2 f32c5569 8345f74f 744df8ff 4692de42 0288801a 226ff9aa 6221debd 11471f1f 08d1c0fa 21a395ef c199d45c 73b60b01 de1a8b0c 44846cff 0b4b18c9 d278b5d3 1518a11e 5004c735 0ac13412 66d46f10 be8d362b e6296652 de1ba250 0579cb82 bae370a7 1b1d2479 4eef856c b57fe274 e56cb8f5 29720884 34c9bb35 91915ed8 4dd12277 20ee0452 abcf96d4 2ad121c9 42bcc187 d38e1726 01442fe5 a753cbc5 a481026a 778291eb 52904736 209ee0c6 4c1ce5ea 06446a66 3fa99c86 7f7369f8 19207ab8 c950af79 613c1b1e 959ff5a4 09465239 9a9582df 8f15f9af 19e1bd87 d551581e 0edd86f2 8d2a7c1e 14be849a f881ab17 2bc71906 89788f20 4d953fb2 d0aff77e 1db3a164 6472fa29 ade64519 12a3978f f8238c81 2eceeeae a0c134e0 936b4c55 8df994c0 13e30861 93a4b391 ed54cc00 af187841 2e492c63 ec3173e3 927bba7e b549073b 5ac293f8 cac64924 f4c3dd8b 246fd442 db196758 dd1dc8ce aa91220d b022435e cc540a2f 8b9ec172 9943a15c bc24dfc3 ac721a80 906c8eb5 fd984e7a 7f75f043 a24a41ea c549d947 e245044e 4c03f08e 6de7d0fa a9f48d3b 3900e947 539123ea 59cf990e 928adf97 ac422ec5 b43bf15f 940280f8 3e2731be f118a5c1 8dc11da8 c09fecb6 b98fdff5 ce0cf4b3 fbf92d8c 84d44036 4afc3f84 68d5fcee 26dd97b4 f784bd82 110de34f b05cb807 66847040 6b087542 4fc9e537 0aeff75f 005ea8af 3d30cbd3 ab71532d 65e8e7c2 53d132c4 096ea217 f80929d4 f538cf1c e657ddd7 0a3266d0 5e9a933c 627c922f dad236c6 d18d8b00 0efcf21d 089ca03f 891acf71 ee8ed223 97a010bd 6107adc5 4ae231fd 53818039 49256a2f 43cf1fd0 c59e7631 cc05c86f 1a96e1f6 e146db03 8aa2dc2e 98797335 542675e8 ff521506 6c19b394 7e22f8be c3e729ba 1537dfec 17e45085 345c5a3e 61914e0a 87d5b236 5e529481 97827af0 71d28d59 db68a861 efb372b5 0be3d6de 1e4dbc97 6c45c3cf 7a6fd555 bcbb20cf b67fc6f8 51e9e75f 4b2e1fd5 2edf89e4 c1efe0b0 6852a8d3 53579cb2 af2b7e00 0100f943 3e5c0b6d c77a027e 32c080cf abc47d70 a235e6cc c401760a fbff38a1 2e9b4902 65584271 b1362d0e 12f9fbd0 c8bb47b6 ecd19df3 8f12ed4c 4c084599 facf6b51 702e58c8 27f219b2 5625ad4a 0c163100 3b9bd18e 6a186ee1 e637e782 d923b4b9 9f566aa5 f8948b12 873d61d3 fa6e6086 0e50af02 88ea3f09 419d00c9 cbcbe75f aa432379 de3deca1 1935cf24 d68d6103 ba4f60b2 4bc2f6f6 f7fc70db 19839e7b 03226bd3 8bab7e5c d40dfaa7 60d411a8 b55e6515 5e35a814 0b6d0c7d 4baf3a5c 05b94a0c 29f03183 d7d091a9 a03e3129 0de83e6e c6d05ebd 25a3d870 eafe5a01 9a6fe523 a1bcd14d f15a6be9 d8da827e d0d27bbe 9b2f53ba 48830bec 50f09df9 284271af 7132ebd3 94d5afb3 f102f5c8 40d585fc df2a43ff 2d7061fc 72e401a2 4c37fb6c 07d1d31c 74707da4 14fcea01 fd4d172e f32b55bb 859533ef 711e138a 8a24504c 75c1f45e 36706698 ef09f2c8 41883b53 4ab9c5d0 94a20d1b ea40f18c 9e12e49c 4ce473ab edaee390 e1624580 d9f9618e b0b91f6d 40462ed8 9d655f90 e4832d81 6dc9ca93 2f645268 223568a5 dace680c cfe62125 de637a99 cc6e4e85 7702e993 ca24158b c464e204 136db990 e9a7e7d8 0a589b37 99845bd6 1c0b4d4d 97e83d4c 812f4d76 e6df52d5 d8d5ea57 ff4e449c 15526d82 ced01fed 2963194f 6a570aca e0ad635c 5b217828 605df276 d3c0c411 901b6754 55857eea ba4f72b6 03a9c49e b0b1b0b9 6970f506 5f3bb7d1 76863b85 8fe18795 e163a134 1c81154e 41249a7a 38db5722 257b7682 0d860c25 1d0dfe5d 5da18a32 b4f20cbb 25e1b8fa 7a7a4300 b27bd12e 8b432c34 b8f23f38 45f1340f 3a75f1c4 b840a6f6 08e6928d 936b190d 2a05f4f9 7c71833a be695c2f 38bb93b7 bcbae930 ee79c9d7 e1b3ed7d 87f41ee4 16352057 37fa3ccf fa125265 dcda8b33 6c9caa9e cb57628e ba56f2b2 c1dd6f19 c5fab69c dafcbd57 6800556b 7a6f028a 3bd41390 760ae981 9b7528d8 67822fa8 7b732863 1b71a2bb 8d52571c 0b0e000d b088b6a7 106b5996 0e5898ee 0923d88d 596c81f2 792a0c3c b40493b6 be392da3 f60bd9a6 b25ef89e 19da4622 b9a7246e d845e6be 1072bbd3 438ea0d6 db72df58 50ffda46 cb7272b7 5f56a39a 3b1f5038 f0c97a89 6d87004f 76e1ab02 130b5b48 d88a1bc8 6c7bfdfe 6231f789 98534e81 378fc74a 840cc4c2 fa7838f8 818858a9 c8842290 1d8a049f 735d09b2 2ec47e7c ad242256 fe49319d 6673aa17 145d0d2a b5749322 4a757b12 921a39ef b845f059 f6925788 c152869f 9f60a6cf 6186cf08 346fd7b2 6b546170 32991490 e2211228 e1e53d8b 470be795 55a34341 fcd8cbf6 ba11c42f f2377bb2 96fc1913 2a4f69af 5d561244 2848347b fa9c1075 4c8d25ae 2783909b 3ba321cd 9a8c70ff 34e78df2 65cf11aa 85512745 1fb16c16 a833a2a1 4cbcca80 b653336b 3d9681cf 1b0f1569 5f4e2092 d3740483 b3d70482 c83bba97 e0de839a fab5810c 64334ba0 beb1dcd4 2c9396de b5978c0e 4a19fef3 072e5cbd bc9764ef a79571a6 4dbef3ab 78b06115 e59f710a 69316d91 435f8076 2324297b b2c885ed 10cfacd7 2db3cbca f517724d 54213154 67cb1506 6a8b8d6d 8f325d0e 1723c3da 2e246230 f89989cc e683d451 325552ee 861c1968 509a5f02 dc6442f1 73f07152 b4831081 ad04da20 e231899c 3194d50b e78fc963 2a36adb3 d2143169 9dc75d97 3abddc91 6c9eeb9c 4e58f629 99044bec 231fab3c 4030fee1 73455c4e 03fd73e2 420d81b8 b3039b83 2b8fe05a f41d795d 5b50cf4b 9786ad86 05fee213 ed07fda6 7321482c 567a9cd1 9b22391b 38f36a8b af0f618b 2db4bde7 299f9f32 f1d0865b 013b993d fe9cbbdd c62db2dc e79e8bca 8ef144d5 98fe847c 6f16c062 51e4a81f f0bc2e3f 2a68e704 621921dc cc87cfef 2c842190 0c42fc3a 16865b9f d4b3be02 f05743b9 02a64fbf ad469960 e460b8e4 8b6622d7 245b408c d032e71d 2cd044a2 857c4e44 de42c1b4 d69644b0 54107bab c361922e 1c056f4e a0617723 c19ac471 1b6fad29 00b5b659 40c0bf07 bebf6ed0 f7e23663 7f17f0f6 92fc56a7 3e3c6b86 fd824cbe 4b62e349 66996bab 4d32d355 c672c11a 50a3b357 e775fffc 8f475536 99348351 baff204e 1b1314fe 09a798f4 b3909ce6 19e0936c dad95a63 7cad0789 110cc25a 4e0e6040 47fa8565 77bf8e8a b7792ee7 f08731be d532da77 f9d53d19 9b7208b8 2c9f550c f87d9545 e76c74c5 b3dbc6fe 00928414 be7be460 338759b0 e1125b0a dbe1497d 7460ebfc 9f08d370 1d724c72 f1896a7c f44e5d45 7f1f33e5 bb4c045b 639ed11c d3f38874 fc930020 c0c5b6c9 40f66570 ce74d43f a96f494b e1ff5cf2 0dee6694 45dc8422 fb2b52de e6d9ef3a 0feee3e5 5170de24 232f3f3f 996de945 d68cec20 9de75ed2 c2645bc2 02756ab0 b9098b76 94b04174 71a71fa2 90b2ce1d 7ef1e65f 77501cbf 94a5d545 6cff0524 c4858dff 1c205b43 f5373be1 d8a501ed 25ba9a04 cae0dab1 100ab718 97a1c75b 337480db 617ee9a8 6f04a7cf f7d2c627 9a364834 5a4a9d62 54aa3d46 4ad9d0b4 b16ec6d4 e4102135 e6cda49e 3c8ed1e0 4f413286 c71354e8 871b7ba8 81988d43 7eca811f c21ead4b 2d718bb5 f9d0712f ae85b292 9b48d012 566c1515 03b12d8a acebf696 e75e77db 64b88cde bfa35e38 9cc338fb 1adda279 7ac52e21",
+      "faults": [
+        {
+          "words": "8d658df8",
+          "kind": "uncheckable",
+          "said": "Прижиттєвого портрета Косинського ми не знайшли",
+          "why": "На сторінці й у її переліку джерел (entry.json, ЕІУ «Косинський», Леп’явко 1994/2019, Тесленко 2024, Грушевський т. VII розд. IV) не названо джерела щодо наявності чи пошуків прижиттєвого портрета Косинського.",
+          "settled": "corrected"
+        },
+        {
+          "words": "50d6905b",
+          "kind": "stronger",
+          "said": "Іншого свідка тієї п’ятниці ми не маємо.",
+          "why": "Лист Острозького називає шпигуна учасником ради в минулу середу («we srodę przesłą», «Beł w ty radzie then tho spieg») і повідомляє, що Косинський призначив присягу на прийдешню п’ятницю («w przyszły piątek»), але не каже, що відмова посланців відбулася в п’ятницю чи що шпигун був свідком самої тієї п’ятниці.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4d1c4660",
+          "kind": "uncheckable",
+          "said": "Нині це переважно схід Польщі.",
+          "why": "У примітках абзацу 10 та в усіх джерелах зі списку сторінки (Леп’явко 1994 № 4 с. 125, Леп’явко 2019 с. 64, Грушевський т. VII розд. IV стор. 1, ЕІУ «Косинський», entry.json ev0–ev8) не подано джерела про сучасне географічне розташування Підляшшя на сході Польщі.",
+          "settled": "corrected"
+        },
+        {
+          "words": "19a597ca",
+          "kind": "stronger",
+          "said": "Коли таке сталося, мапа мовчить.",
+          "why": "Вирський наводить лише скорочений уривок латинського запису (з трикрапкою на початку) і не стверджує, що мапа 1613 року не подає часу події; самої мапи на сторінці не зазначено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1252b2ab",
+          "kind": "reference",
+          "said": "A mowczie słudze Pana Pretficowemu imjeniem woiskowęm, ze więceij Jego Mczij czekacz niebendą, musim o sobie przemyslacz», «Podobno w zimę nas prziwodzą tak …",
+          "why": "У друкованому оригіналі на с. 22 надруковано «w zime» (без огонка), а на сторінці процитовано «w zimę» (помилка OCR-шару Archive.org).",
+          "settled": "corrected"
+        },
+        {
+          "words": "110345ea",
+          "kind": "stronger",
+          "said": "Лист пропав, але вціліла відповідь Бориса Годунова, і з неї видно, що писали козаки: їх у Києві три тисячі.",
+          "why": "Жодне з указаних джерел (ні Леп’явко 1994, № 5, с. 117–118, ні Леп’явко 2019, с. 63–68) не твердить, що лист Косинського до царя «пропав»; джерела лише повідомляють, що збереглася відповідна грамота Бориса Годунова, яка переказує зміст козацької грамоти.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8f6ad1cd",
+          "kind": "stronger",
+          "said": "Так бачив його поет, а не свідок.",
+          "why": "У вступній довідці до названого джерела прямо зазначено, що Пекалід «можливо, брав участь у війні проти збунтованого козацького гетьмана К. Косинського», тож категоричне «а не свідок» сильніше за джерело.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6a850905",
+          "kind": "uncheckable",
+          "said": "Цю сцену знає лише поема.",
+          "why": "Жодне з указаних на сторінці джерел не містить твердження, що цю сцену знає лише поема Пекаліда; перевірено Пекаліда (sources: 004505f2_c0608), Кралюка (с. 156–160), Грушевського (т. VII, розд. IV, стор. 1), Леп’явка (1994, № 5, с. 119) та Ярмошика (с. 7–8).",
+          "settled": "corrected"
+        },
+        {
+          "words": "771f9d8d",
+          "kind": "reference",
+          "said": "«Listy», 1868, с. 26 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n37⟩, № 16: «użaliwszy sie ych a zwłaszcza ludzi Ukrainnych starostw swoych».",
+          "why": "У друкованому тексті с. 26 стоїть «uzałiwszy» (без крапки над z і з перекресленим ł), а на сторінці процитовано «użaliwszy».",
+          "settled": "corrected"
+        },
+        {
+          "words": "94d2a6f5",
+          "kind": "uncheckable",
+          "said": "Про це маємо три оповіді, і всі від переможців.",
+          "why": "Жодне з указаних на сторінці джерел не стверджує, що про перепрошення Косинського існує рівно три оповіді і всі вони походять від переможців; перевірено «Listy» (№ 16, с. 26), Леп’явка (1994, № 5, с. 119–120), Грушевського (т. VII, розд. IV, стор. 1), Пекаліда, Кралюка та Ярмошика.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f486cd97",
+          "kind": "reference",
+          "said": "«Listy», 1868, с. 24 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n35⟩, № 15: «strelb hdekolwek wziata na zamkach, w mestech i derżawach JM. o…",
+          "why": "У друкованому тексті с. 24 надруковано «oprocz» (без знака наголосу над o), а на сторінці процитовано «oprócz».",
+          "settled": "corrected"
+        },
+        {
+          "words": "2187e3eb",
+          "kind": "reference",
+          "said": "«Listy», 1868, с. 25 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n36⟩, № 15: «Kosiński Ręką własną».",
+          "why": "У друкованому тексті с. 25 стоїть «Kosinski» (звичайне s, без діакритика), а на сторінці процитовано «Kosiński».",
+          "settled": "corrected"
+        },
+        {
+          "words": "5b84affe",
+          "kind": "uncheckable",
+          "said": "Чи скористалася цим Маруша, ми не знаємо.",
+          "why": "Жодне з указаних на сторінці джерел не згадує Марушу в контексті серпневої угоди 1593 року і не стверджує, чи скористалася вона правом судитися з Вишневецьким; перевірено Леп’явка (1994, № 5, с. 121–122), Грушевського (т. VII, розд. IV, стор. 2) та ЕІУ («Ружинські», «Косинський», «Вишневецькі»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "8046dfa7",
+          "kind": "reference",
+          "said": "«Listy», 1868, с. 28 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n39⟩, № 18, 4 жовтня 1593 року: «iednego na męce umorzili a drugiego ledwie …",
+          "why": "У друкованому тексті с. 28 стоїть «Woznego» (звичайне z, без діакритика), а на сторінці процитовано «Woźnego» (також дата 4 жовтня 1593 року надрукована в кінці листа на с. 30).",
+          "settled": "corrected"
+        },
+        {
+          "words": "b5e1e513",
+          "kind": "reference",
+          "said": "«Listy», 1868, с. 29 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n40⟩, № 18: «na iednym uroczijsku nazwiskiem Lijbieda», «Kozacy o pułnocy», …",
+          "why": "У друкованому тексті с. 29 стоїть «Kiiowską» (з діакритиком ą) та друкарське «uazwiskiem», а на сторінці процитовано «Kiiowska» і «nazwiskiem».",
+          "settled": "corrected"
+        },
+        {
+          "words": "49cad1e0",
+          "kind": "reference",
+          "said": "«Listy», 1868, с. 29 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n40⟩, № 18: «abij mie przez to Szalamayne hasło Kozacji poznali», «nazaiutrz…",
+          "why": "У друкованому тексті с. 29 надруковано «przipłijnęło» (перенос przi- / płijnęło, без j у першому складі), а на сторінці процитовано «przijpłijnęło».",
+          "settled": "corrected"
+        },
+        {
+          "words": "1961a9ff",
+          "kind": "uncheckable",
+          "said": "Танцюра, «Історія України», 2014, с. 158: «Повстання було придушене.»",
+          "why": "На сторінці немає посилання на книгу; пошук на сервері sources, у репозиторії ХНУ ім. Каразіна (404) та на archive.org (0 результатів) не дав змоги відкрити текст видання 2014 року на с. 158.",
+          "settled": "kept: Відхилено (hist20-settle15036c): Танцюра, Куліш, Пересада, 2014, с. 158, Sources uni-istoriya-tantsiura-2014_s0215 «Повстання було придушене». Текст відкрито за ідентифікатором з добірки."
+        },
+        {
+          "words": "936c91ce",
+          "kind": "uncheckable",
+          "said": "Написи на карті: Біла Церква, Київ, Козлов (Євпаторія), ЧОРНЕ МОРЕ, Черкаси",
+          "why": "Позначення «Козлов (Євпаторія)» спирається на книгу Вирського, але сайт chtyvo.org.ua закрито (видає двосторінкове повідомлення про завершення проєкту), Wayback Machine повертає 503 на PDF, НБУВ — 403, а в базі sources книги немає.",
+          "settled": "kept: Відхилено (hist20-settle15036c): Вирський, с. 124 «Козлов-Євпаторію», с. 135 «Козлова-Євпаторії». Обидві назви засвідчено."
+        },
+        {
+          "words": "8fc1be9c",
+          "kind": "uncheckable",
+          "said": "Можливо, 1589 · Козлов (Євпаторія)",
+          "why": "Книгу Вирського не вдалося відкрити: chtyvo.org.ua закрито, Wayback Machine повертає 503 на PDF, НБУВ — 403, у базі sources праці немає.",
+          "settled": "kept: Відхилено (hist20-settle15036c): Вирський, с. 125–126 «Ймовірно, що це був той самий напад». Непевність позначено."
+        },
+        {
+          "words": "ca5daac8",
+          "kind": "uncheckable",
+          "said": "1589?: Мапа 1613 року каже, що Косинський спустошив Козлов.",
+          "why": "Книгу Вирського не вдалося відкрити: chtyvo.org.ua закрито, Wayback Machine повертає 503 на PDF, НБУВ — 403, у базі sources книги немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "04970646",
+          "kind": "uncheckable",
+          "said": "1589?: Року на ній немає.",
+          "why": "Книгу Вирського не вдалося відкрити: chtyvo.org.ua закрито, Wayback Machine повертає 503 на PDF, НБУВ — 403, у базі sources книги немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "bdac9ba4",
+          "kind": "uncheckable",
+          "said": "Що з нею було після смерті чоловіка, не знаємо.",
+          "why": "У розділі джерел до рідних (ev3) названо лише ЕІУ «Ружинські», де Марушу згадано побіжно як дружину Косинського, але нічого не сказано про те, чи відома її доля після смерті чоловіка; іншого джерела для цього твердження на сторінці немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "90c8b703",
+          "kind": "uncheckable",
+          "said": "Відомостей про них ми не знайшли.",
+          "why": "У списку джерел (ev3) не названо жодного джерела про дітей Косинського, а переглянуті джерела сторінки не обговорюють питання його нащадків.",
+          "settled": "corrected"
+        },
+        {
+          "words": "ad2f3b71",
+          "kind": "uncheckable",
+          "said": "1613. На мапі з’явився латинський запис про Косинського й Козлов.",
+          "why": "Книгу Вирського не вдалося відкрити: chtyvo.org.ua закрито, Wayback Machine повертає 503 на PDF, НБУВ — 403, у базі sources книги немає.",
+          "settled": "kept: Відхилено (hist20-settle15036c): Вирський, с. 125 «на мапі ВКЛ М. Радзивіла з 1613 р.», «Kosinscio Kozlovum». Рік карти підтверджено."
+        },
+        {
+          "words": "2f9eed47",
+          "kind": "stronger",
+          "said": "В обох ідеться про обіцяні гроші.",
+          "why": "Про гроші, які «мали нам дати», йдеться в пиківському листі (№ 13); у канівському листі 1592 р. до короля козаки просять не про «обіцяні гроші», а про ласкаве ґрунтовне встановлення на майбутнє їхнього «заслуженого щорічного жолду» (платні).",
+          "settled": "corrected"
+        },
+        {
+          "words": "fa94d1bf",
+          "kind": "stronger",
+          "said": "Вишневецький виправдовується, бо гетьмана вбили його люди.",
+          "why": "Джерела не кажуть, що Вишневецький «виправдовується» через убивство гетьмана його людьми: у листі № 17 він подає це як перемогу над «зрадником» і просить війська проти козацької помсти, Грушевський називає це донесенням про «тріумф», а Леп’явко зазначає, що князь роздув бійку до битви й за сеймовою постановою не ніс відповідальності за вбивство.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5315bd59",
+          "kind": "stronger",
+          "said": "Біскуп Верещинський мирив обидві сторони й не забув похвалити своїх музик.",
+          "why": "Верещинський справді мирив сторони, але музик своїх у листі не хвалить: він лише пише, що наказав їм заграти псалом як умовний знак («Szalamayne hasło»), а порятунок приписує «Божій помочі та шаламайній мелодії».",
+          "settled": "corrected"
+        },
+        {
+          "words": "344328e4",
+          "kind": "stronger",
+          "said": "Кожен бачив свій шматок.",
+          "why": "Не кожен зі згаданих оповідачів бачив події сам: Острозький про Білу Церкву пише зі слів шпигуна, Чешинський про П’ятку — зі слів слуг Вишневецького, а особиста участь Пекаліда лише припускається.",
+          "settled": "corrected"
+        },
+        {
+          "words": "eb88b617",
+          "kind": "stronger",
+          "said": "Про наказ пише лише князь Острозький зі слів шпигуна — Тесленко, с. 120 ⟨https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10⟩: «thych pią…",
+          "why": "Цитата точна і лист справді передає розповідь шпигуна, але ані Тесленко, ані Леп’явко не стверджують, що про цей наказ пише «лише» князь Острозький.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7039071a",
+          "kind": "reference",
+          "said": "ЕІУ, «Ружинські» ⟨https://history.org.ua/?termin=Ruzhynski_rid⟩: «У шлюбі з Богданою Олізарівною-Волчківною», «Михайла, Богдана, Кирика, Миколая, Ганну та Ма…",
+          "why": "У другій цитаті обірвано закривальну дужку «)»: на сторінці подано «... (дружину гетьмана Війська Запорозького К.Косинського» без «)».",
+          "settled": "corrected"
+        },
+        {
+          "words": "94ec4e72",
+          "kind": "uncheckable",
+          "said": "За життя Косинського водосховищ на Дніпрі не було.",
+          "why": "На сторінці та в її списку джерел не вказано джерела для твердження, що за життя Косинського водосховищ на Дніпрі не було; на сторінці Natural Earth (10m-physical-vectors) йдеться лише про сучасний набір векторів («Lakes + Reservoirs. Natural and artificial lakes.»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "c3cb26c1",
+          "kind": "reference",
+          "said": "замурувавши в одному кляшторі в стовп кам’яний, названий кліткою, заморили голодом «Історія Русів» розділ про Косинського",
+          "why": "Цитата точна, але в «Історії Русів» (http://litopys.org.ua/istrus/rusiv2.htm) немає окремого «розділу про Косинського»: текст має назву «Частина 2. Історія Русів.» і йде суцільним викладом без розділів.",
+          "settled": "corrected"
+        }
+      ],
+      "started_at": "2026-12-29T03:05:33Z",
+      "finished_at": "2026-12-29T03:35:25Z"
+    },
+    {
+      "page": "bio/kryshtof-kosynskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 41,
+      "of": 1072,
+      "text": "affed861",
+      "ids": "cc60bd35 77769f66 f2441909 85c7f29f 17aef5e8 2c447b2c 6ac75bf8 1af9f4bc 584b0ff9 8d11e470 c41fa5f9 d7bb8e1a 528fe76f 62e877a9 97d1e5ee a61446fe 0ddff506 71159bdc 949d1778 9436941c 4e405816 db6d77aa e0ad01ed 53b07bbf 46a91b37 846170da 85a56c8e ad316530 7c454e88 ff24d9e0 c7e1edc5 0f4e6788 3b894b8b 76a1b2ec 999e57eb 6b002de2 47894f97 b3218b3c 70946b72 b0b5e351 e3513849",
+      "faults": [
+        {
+          "words": "3656fbdb",
+          "kind": "uncheckable",
+          "said": "ЕІУ, «Ружинські» ⟨https://history.org.ua/?termin=Ruzhynski_rid⟩: «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу», «Пізніше був київ. підвоєводою кн. В.-…",
+          "why": "Сторінку https://history.org.ua/?termin=Ruzhynski_rid не додано до вхідного файлу (вебдоступ у пісочниці вимкнено); пошук у сервері sources (search_sources, search_literary) тексту статті ЕІУ «Ружинські» не повернув.",
+          "settled": "kept: Відхилено (hist20-fix-15036): ЕІУ, «Ружинські» «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу», «Пізніше був київ. підвоєводою кн. В.-К.Острозького (1575–81)». Повторна звірка hist20-rc3-15036p2, c41fa5f9: ok."
+        },
+        {
+          "words": "88b611ee",
+          "kind": "uncheckable",
+          "said": "A mowczie słudze Pana Pretficowemu imjeniem woiskowęm, ze więceij Jego Mczij czekacz niebendą, musim o sobie przemyslacz», «Podobno w zime nas prziwodzą tak …",
+          "why": "page image needed (Listy, 1868, с. 22 / PDF page 34 / n33): скан розпізнано OCR із пошкодженням окремих літер і давнього правопису («A mowczie studze Pana Pretficowemu imjeniem woiskowem, -26 wieceij Jego Mczij czekacz niebendg ... Podobno м zime nas prziwodzq ... przisto»), тому неможливо перевірити дослівність «woiskowęm» проти «woiskowem» і «ze» проти «-26» без зображення сторінки.",
+          "settled": "kept: Відхилено (hist20-fix-15036): Listy, 1868, с. 22, № 13, скан 34 «imjeniem woiskowęm, ze więceij Jego Mczij czekacz niebendą». Повторна звірка hist20-rc3-15036p2, 528fe76f: ok."
+        },
+        {
+          "words": "45171125",
+          "kind": "uncheckable",
+          "said": "«Listy», 1868, с. 29 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n40⟩, № 18: «na iednym uroczijsku uazwiskiem Lijbieda», «Kozacy o pułnocy», …",
+          "why": "page image needed (Listy, 1868, с. 29 / PDF page 41 / n40): сторінка наводить «na iednym uroczijsku uazwiskiem Lijbieda», тоді як OCR читає «na iednym uroczijsku na- zwiskiem Lijbieda»; чи у друці 1868 р. стоїть «u» чи «n» (а також окремі літери у «strażą/strata», «pułnocy/pul- nocy»), без зображення сторінки перевірити неможливо.",
+          "settled": "kept: Відхилено (hist20-fix-15036): Listy, с. 29, № 18, скан 41 «uroczijsku ua- / zwiskiem Lijbieda», «strażą Kiiowską». Перенос знято, друковане u збережено. Повторна звірка hist20-rc4-images, 53b07bbf: ok."
+        },
+        {
+          "words": "0a2eabaa",
+          "kind": "uncheckable",
+          "said": "«Listy», 1868, с. 29 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n40⟩, № 18: «abij mie przez to Szalamayne hasło Kozacji poznali», «nazaiutrz…",
+          "why": "page image needed (Listy, 1868, с. 29 / PDF page 41 / n40): у цитованому уривку OCR спотворює окремі слова й давній правопис («abij mie przez to Szalamayne hasto Kozacji poznali», «przi- plijneto Panu Bogu czeéé у chwale dali, 26 sweij broni wna- _8zelj krwi niewinneij przez swoig strasz niezamoczijli»), тому дослівну точність «ze», «w naszeij», «cześć y chwałę», «przipłijnęło», «swoię» неможливо перевірити без зображення сторінки.",
+          "settled": "kept: Відхилено (hist20-fix-15036): Listy, с. 29, № 18, скан 41 «przipłijnęło Panu Bogu cześć y chwałę dali, ze sweij broni w naszeij krwi niewinneij przez swoię strasz niezamoczijli». Повторна звірка hist20-rc3-15036p2, 46a91b37: ok."
+        },
+        {
+          "words": "3fb315b7",
+          "kind": "uncheckable",
+          "said": "Дмитро Вирський, «Війни українні» ⟨https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykord…",
+          "why": "У доданому тексті PDF джерела наявні лише сторінки 124–129 і 134–138 (колонтитул «ВІЙНИ УКРАЇННІ»); титульної сторінки та вихідних даних (с. 1–4 із повним іменем автора, місцем «Київ» і роком «2016») у доданому джерелі немає, а пошук у сервері sources цієї книги не знайшов.",
+          "settled": "kept: Відхилено (hist20-fix-15036): Титул і зворот, с. 3–4 «Дмитро Вирський», «ВІЙНИ УКРАЇННІ», «Київ», «2016». Повторна звірка hist20-rc3-15036p2, 3b894b8b: ok."
+        },
+        {
+          "words": "513440cd",
+          "kind": "uncheckable",
+          "said": "ЕІУ, «Ружинські» ⟨https://history.org.ua/?termin=Ruzhynski_rid⟩: «У шлюбі з Богданою Олізарівною-Волчківною», «Михайла, Богдана, Кирика, Миколая, Ганну та Ма…",
+          "why": "Сторінку https://history.org.ua/?termin=Ruzhynski_rid не додано до вхідного файлу (вебдоступ у пісочниці вимкнено); пошук у сервері sources (search_sources, search_literary) статті ЕІУ «Ружинські» не повернув.",
+          "settled": "kept: Відхилено (hist20-fix-15036): ЕІУ, «Ружинські» «У шлюбі з Богданою Олізарівною-Волчківною», далі перелік дітей, як у 20. Повторна звірка hist20-rc3-15036p2, 6b002de2: ok."
+        }
+      ],
+      "started_at": "2026-12-29T12:07:34Z",
+      "finished_at": "2026-12-29T12:17:46Z"
+    },
+    {
+      "page": "bio/kryshtof-kosynskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 75,
+      "of": 1079,
+      "text": "1b01fe40",
+      "ids": "29ce48c5 b22ac8b2 38679374 c3b1d03b 866ccf45 69339530 e4110742 2f3a1903 d766aa04 0fbb768f c41fa5f9 e0cc8395 f1d6c4ed aa7a411c ea7d87aa c7d01e61 528fe76f 2addcbd9 6d3e7b99 7e2f45fd be21606e 7ae4e9f6 5264afe5 59340f16 6919a0ba a4fada87 cdec2f3d 51c74b6e 1217ce26 5f42a47d 69ec9506 8e6026dc 6de7d6f9 1e261440 e8c3eede 253ddd99 8ac2a1c3 ce5417a1 f1de1462 12359766 5497525f 1841868e 78fa1ba4 e7314643 7162cb0c 53b07bbf 46a91b37 464ee48d 9c2d28d3 785f63b7 102085be 9e67747b 785ebcd8 fd8fa6a6 30fe3de5 0642450f a6ca7ea6 ce7182fb 04cf38c3 cf56972b ad497bcf 2b446bf8 e6bd4d82 3b894b8b 280748cc 49726127 b9e9166c 6b002de2 c102e0e9 ca239992 24e9c529 2b3c44fb 6ab6463e 97f91491 3b1af038",
+      "faults": [
+        {
+          "words": "ba0bac34",
+          "kind": "uncheckable",
+          "said": "Лист Косинського 1592 року, знімок 3 ⟨https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg⟩: «Krzÿsztoph Kosinskÿ Hetman woiska zaporoskie…",
+          "why": "Full manuscript image needed: the attached Wikimedia Commons file contains only page metadata (Date: 15 September 1592) with no image or transcription; the checkout crop pidpys@2x.webp shows only «Krzÿsztoph Kosinskÿ Hetman woiska zaporoskie[go] ÿ wszÿsczÿ moloÿczÿ» and not «Dath Wkaniewie 15 Septembr[is] Anno 1592». Checked attached sources and sources MCP (search_sources, search_literary).",
+          "settled": "kept: Повторна звірка hist20-rc4-images, 7e2f45fd: ok, «Dath Wkaniewie :15. Septembr[is]. Anno 15.9.2. .. Krzÿsztoph Kosinskÿ Hetman woiska zaporoskie° ÿ wszÿsczÿ moloÿczÿ»."
+        },
+        {
+          "words": "c7f6a9d3",
+          "kind": "uncheckable",
+          "said": "«Абикому» верховодити над собою не дали: ні воєводі з військом, ні переяславцям.",
+          "why": "Full manuscript image needed: the attached Wikimedia Commons file contains only metadata HTML with no image or transcription; checkout crops lyst-1592@2x.webp and pidpys@2x.webp do not include the passage about «liada komu nad sobą przewodzicz niedali» or the voivode with troops (only «Pereasławczom» is partially visible at the top edge of lyst-1592@2x.webp). Checked attached sources and sources MCP.",
+          "settled": "kept: Повторна звірка hist20-rc4-images, be21606e: ok, «liada komu nad sobą przewodzicz niedali. Tak ie° mczi Panu Wo:iewodzie Zwoiski ie° ÿako ÿ Pereaslawczom»."
+        },
+        {
+          "words": "05e41126",
+          "kind": "uncheckable",
+          "said": "Лист Косинського 1592 року, знімок 3 ⟨https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg⟩: «liudzie Rÿczerzsczÿ sludzÿ», «liada komu nad…",
+          "why": "Full manuscript image needed: the attached Wikimedia Commons file contains only metadata HTML with no image or transcription, and checkout crops lyst-1592@2x.webp and pidpys@2x.webp do not contain «liudzie Rÿczerzsczÿ sludzÿ» or «liada komu nad sobą przewodzicz niedali». Checked attached sources and sources MCP.",
+          "settled": "kept: Повторна звірка hist20-rc4-images, 7ae4e9f6: ok, «iako liudzie Rÿczerzsczÿ sludzÿ. W. Kro: mczi nasze° mcziwe° Pana liada komu nad sobą przewodzicz niedali.»."
+        },
+        {
+          "words": "8ac6a305",
+          "kind": "uncheckable",
+          "said": "Далі названо воєводу «zwoiski» та переяславців.",
+          "why": "Full manuscript image needed: the attached Wikimedia Commons file contains only metadata HTML with no image or transcription; checkout crop lyst-1592@2x.webp begins mid-line at «...ako y Pereasławczom» and does not show the voivode «zwoiski». Checked attached sources and sources MCP.",
+          "settled": "kept: Повторна звірка hist20-rc4-images, 5264afe5: ok, «Tak ie° mczi Panu Wo:iewodzie Zwoiski ie° ÿako ÿ Pereaslawczom»."
+        },
+        {
+          "words": "45171125",
+          "kind": "uncheckable",
+          "said": "«Listy», 1868, с. 29 ⟨https://archive.org/details/listystanislawa00lubogoog/page/n40⟩, № 18: «na iednym uroczijsku uazwiskiem Lijbieda», «Kozacy o pułnocy», …",
+          "why": "page image needed (page 41 of the PDF, printed p. 29, marked scan read by OCR): the sentence quotes «na iednym uroczijsku uazwiskiem Lijbieda», whereas the OCR text reads «na iednym uroczijsku na-zwiskiem Lijbieda» («nazwiskiem»); cannot verify from OCR alone whether the 1868 print has an inverted n («uazwiskiem») or the quotation contains a single-letter typo.",
+          "settled": "kept: Відхилено (hist20-fix-15036): Listy, с. 29, № 18, скан 41 «uroczijsku ua- / zwiskiem Lijbieda», «strażą Kiiowską». Перенос знято, друковане u збережено. Повторна звірка hist20-rc4-images, 53b07bbf: ok."
+        },
+        {
+          "words": "93313c6a",
+          "kind": "uncheckable",
+          "said": "15 вересня 1592 · Канів",
+          "why": "Full manuscript image needed: the attached Wikimedia Commons metadata page states «Date: 15 September 1592» but does not mention Канів or include the manuscript image/transcription («Dath Wkaniewie 15 Septembr[is] Anno 1592»), and checkout crops pidpys@2x.webp and lyst-1592@2x.webp omit the dateline. Checked all attached sources and sources MCP.",
+          "settled": "kept: Повторна звірка hist20-rc4-images, 04cf38c3: ok, «Dath Wkaniewie :15. Septembr[is]. Anno 15.9.2.»."
+        }
+      ],
+      "started_at": "2026-12-29T15:42:23Z",
+      "finished_at": "2026-12-29T15:52:16Z"
+    },
+    {
+      "page": "bio/kryshtof-kosynskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1079,
+      "text": "1b01fe40",
+      "ids": "7e2f45fd be21606e 7ae4e9f6 5264afe5 53b07bbf 04cf38c3",
+      "faults": [],
+      "started_at": "2026-12-29T16:34:08Z",
+      "finished_at": "2026-12-29T16:39:47Z"
+    }
+  ],
+  "sentences": {
+    "whats_new": "2e3678d1 947557cd 86a38972 e701ed88",
+    "title": "9d6ceaa7",
+    "role": "0e35d35a",
+    "period": "c750b945",
+    "opening": "a72cf15b cc60bd35 3f478dc0",
+    "chapters 1": "9216705c 6280b187 77769f66 faf921fe 429ab4f3 3ece45cf a7ead5ae f0c33026 dd2edaa3 cad91b7b 154761f3 7fd6b2fe 2b23bdb0 6c0db570 ac0c3893 959703cc f2441909 c0ef58ea 8fb73c39 ec06b623 85c7f29f 504568dd c6e7bad0 783ef3a5 28ee194e 2151fa83 1ade758a 038a2306 1b9fb004 05efcf96 0c4da23c c0655278 e88ce5bd 4ed6dbd0 16a9ca7b f8f810c5 bbb57178 914876db",
+    "chapters 2": "a4e10ba1 29ce48c5 9afdb2b4 e07bc8cb ae7b3bd8 3d155989 4b6472e3 631fc67b 617fbf30 ac0fe129 b4025bc6 2e48f950 fd67d8c2 f5c946bc 087654b5 b22ac8b2 38679374 f46e7400 c3b1d03b 866ccf45 69339530 e4110742 2f3a1903 d766aa04 72d13f3f b47a9b4a 6ac75bf8 1af9f4bc 584b0ff9 8d11e470 58aee7ac 4faef89d fc4442ec 911d31e9 955b005a 41305cfa 8b584190 3ac6d604 b6a487c1 1b4956ee 0de971a5 3bd9a83f 3c682deb 693250fc 5e58c0fd dc5f10fe 793820ad 6b9b1fce 3faa663c 57c1f1dd dd9edbb4 f6439d9b fbbdebcc 7ad2db87 1312ffff ed6f1916 99bb0fa7 5b727a5e 597c2d69 a0ab4801 91353ca0 173f3a7e 91d842ec f592b828 5246eae2",
+    "chapters 3": "d7283dd4 0fbb768f 272ba34e 5d5b11c9 8579e7b3 92d9dc08 14c8666f 4140b6ae 676594fa 1c4a4d40 efc91388 a4262b64 861e16b8 dcb4b63c eabc98d0 4ba96a80 86906cb9 c41fa5f9 d7bb8e1a 7b496393 fcfa3c64 0804f844 e369a3f4 0d2d4170 ee98a5ee c90ce28a 435393f2 77b375f2 2b8df19f 73b60b01 59840566 e0cc8395 f1d6c4ed aa7a411c ea7d87aa c7d01e61 4aa44c2e e2aed41b d5dc8822 1d6a53a1 7c657d71 528fe76f dab184f8 e6077c69 f0a18a82 a05166ae eb1dbf85 ebb660b0 5630776f 57b1bd0a d7daa26f 52173d48 b56a72f5 c67ae4eb 1d0242be 02ff8925 d2feb91f c944274d 7f4a3ce1",
+    "chapters 4": "ef4d869f 507118de 005b63a2 68ae5950 091f192f 1b498157 b39bf8a7 00c595ae 2e48063d b5894953 1c0bf26b ae4a3386 9bd1e658 0b3cd4d9 d2997cfd d850db4a 09dded7f 48efaf81 000dee7b 8fe353cd 43b134d8 f0304578 d827a14c 5eb8148a 5d858d72 fff6566c 6efb968a c3f64266 9f12fb46 a27cee04 5cb4f994 b2d511ac 22180f3e 47e5f438 b4173e50 fa4dc928 c6bf67f1 2c0877c7 245f0f24 8b84452d a2e37c97 2545ba70",
+    "chapters 5": "c44ee264 2addcbd9 bc446ce1 d1b4480f d96bbb9f a4fbefd0 5d75923d 4b4cb7ff 1584f00e ed8dcead 3224e4d4 a48fceb2 8a7110d3 7f482a55 51247622 78960ff2 cf84814a 92da85bc ab8eb8f7 f6b046ba a63e0d05 1cb49bd9 caed68ff 26a8cd6f ba960d71 a72c7eb6 cbe5a249 e279a7ad c08f3309 6d3e7b99 7e2f45fd f2151fb2 2c297d96 5fbc7b2c c21a6f49 897ad480 699c8878 172f9fe2 3b8487e1 8f2cee8b 62e877a9 982397a8 eb5c2064 4508431c e95e07d3 e402c12e 7943fbf0 89be97ee 799587a5 eabfb6be ae506b39 382dc5c1 e99c3061 52808621 9a5692a3 a57df7be 25afae11 9573a2a8 40c8457e 89c804ee 03c56cee 8ca9c5bd b810bb10 d4cbf66e a39bd71a d61b176b ff144577 83a33ec0 fc21b2c2 be21606e 7ae4e9f6 5264afe5 5a4984aa ab96aaf2 ac9e3c5d c1b7b4e2 9a3e7f26 a627d35b 51699e56",
+    "chapters 6": "c7e4ddc5 59340f16 b98a392b 48719e49 6919a0ba a4fada87 cdec2f3d 51c74b6e 1217ce26 5f42a47d 17923d3b 69ec9506 8e6026dc 6de7d6f9 1e261440 114abd72 d546d795 64b6e424 560177c5 7982bb34 1db658ce 2b21a06b 362543a5 e8c3eede 253ddd99 a61446fe 8ac2a1c3 ce5417a1 620f5c2f 690d0226 21f095cd 0e9fa04e bbcbf230 9bc45b8e f385e351 4bae6a9b 94a38741 0f6d4a77 8f68ea7f c7eee9c6 cab89946 67bfa6de bceb3e67 583823bd 0b9171a3 f01ec53c 507c23ce f730e830 23e2b059 ff63baec fbd48f57 e831d740 46ff8a7c e84782bb ab7e4290 acee41ec 8b750750 564d4834 c8866e35 03520b3e 21ec1c43 c9f127d0 2738efc1 70e67341 66aff129 9c629d84 75d5705a 7e6d3ecb b44320b8",
+    "chapters 7": "1b257e9b 079e51a2 6e0670cc 5f8a3f55 defd1c6b 8b6037b9 71159bdc 50bafb85 949d1778 4ff2d113 aad06067 33379dd5 0bde7498 c56b5011 7e9bb5e9 0661de8f 8eed69ae 28b4bb4d 1d3e219a ba046599 fe9985c0 dd0face4 5e56ccc8 ac4866f5 6f03a9ea 5b50e383 f1030858 aa544002 02048042 780ca0d0 1f84fbe0 ecb2f416 f77febed 451411a2 4945b24f 6b24cd9e 9436941c 8345f74f 744df8ff 4692de42 0288801a 226ff9aa 6221debd 11471f1f 4e405816 c199d45c 73b60b01 de1a8b0c 44846cff 0b4b18c9 d278b5d3 1518a11e 5004c735 0ac13412 66d46f10 be8d362b",
+    "chapters 8": "e6296652 f1de1462 0579cb82 bae370a7 1b1d2479 4eef856c b57fe274 e56cb8f5 29720884 34c9bb35 91915ed8 4dd12277 20ee0452 abcf96d4 2ad121c9 42bcc187 d38e1726 01442fe5 a753cbc5 12359766 5497525f 52904736 1841868e 78fa1ba4 e7314643 3fa99c86 7f7369f8 19207ab8 c950af79 613c1b1e 959ff5a4 09465239 9a9582df 8f15f9af 19e1bd87 d551581e 0edd86f2 8d2a7c1e 14be849a f881ab17 2bc71906 89788f20 4d953fb2 d0aff77e 1db3a164 6472fa29 ade64519 12a3978f f8238c81 2eceeeae a0c134e0 936b4c55 8df994c0",
+    "chapters 9": "13e30861 7162cb0c ed54cc00 af187841 2e492c63 ec3173e3 927bba7e b549073b db6d77aa f4c3dd8b dd1dc8ce aa91220d b022435e cc540a2f e0ad01ed 9943a15c bc24dfc3 ac721a80 906c8eb5 fd984e7a 7f75f043 a24a41ea c549d947 e245044e 4c03f08e 6de7d0fa a9f48d3b 3900e947 539123ea 53b07bbf ac422ec5 b43bf15f 46a91b37 3e2731be f118a5c1 8dc11da8 464ee48d 9c2d28d3 785f63b7 102085be 9e67747b 4afc3f84 68d5fcee 26dd97b4 f784bd82 110de34f b05cb807 66847040 6b087542 4fc9e537",
+    "chapters 10": "0aeff75f 785ebcd8 3d30cbd3 fd8fa6a6 30fe3de5 53d132c4 0642450f a6ca7ea6 ce7182fb e657ddd7 0a3266d0 5e9a933c 627c922f dad236c6 d18d8b00 0efcf21d 089ca03f 891acf71 ee8ed223 97a010bd 6107adc5 4ae231fd 53818039 49256a2f 43cf1fd0 c59e7631 cc05c86f 1a96e1f6 e146db03 8aa2dc2e 98797335 542675e8 ff521506 6c19b394 7e22f8be c3e729ba 1537dfec",
+    "maps": "17e45085 345c5a3e",
+    "stops": "5e529481 97827af0 71d28d59 db68a861 efb372b5 04cf38c3 1e4dbc97 6c45c3cf 7a6fd555 bcbb20cf",
+    "glossary": "b67fc6f8 51e9e75f 4b2e1fd5 2edf89e4 c1efe0b0 6852a8d3 53579cb2 af2b7e00 0100f943 3e5c0b6d c77a027e 32c080cf abc47d70 a235e6cc c401760a fbff38a1 2e9b4902 65584271 b1362d0e 12f9fbd0 c8bb47b6 ecd19df3 8f12ed4c 4c084599 facf6b51 702e58c8 27f219b2 5625ad4a 0c163100 3b9bd18e 6a186ee1 e637e782 d923b4b9 9f566aa5 f8948b12 873d61d3 fa6e6086 0e50af02 88ea3f09 419d00c9 cbcbe75f aa432379 de3deca1 1935cf24 d68d6103 ba4f60b2 4bc2f6f6 f7fc70db 19839e7b 03226bd3 cf56972b ad497bcf 2b446bf8 e6bd4d82",
+    "years": "8bab7e5c d40dfaa7 60d411a8 846170da 4baf3a5c 05b94a0c 29f03183 d7d091a9 a03e3129 0de83e6e c6d05ebd 25a3d870 eafe5a01 9a6fe523 a1bcd14d f15a6be9 d8da827e d0d27bbe 9b2f53ba 48830bec 50f09df9 284271af 7132ebd3 94d5afb3 f102f5c8 40d585fc df2a43ff 2d7061fc 72e401a2 4c37fb6c 07d1d31c 74707da4 14fcea01",
+    "family": "fd4d172e f32b55bb 859533ef 711e138a 85a56c8e 75c1f45e 36706698 ef09f2c8 41883b53 4ab9c5d0 94a20d1b ea40f18c 9e12e49c 4ce473ab edaee390 e1624580 d9f9618e b0b91f6d ad316530",
+    "world": "9d655f90 e4832d81 6dc9ca93 2f645268 223568a5 dace680c cfe62125 de637a99 cc6e4e85",
+    "witness": "7702e993 7c454e88 136db990 e9a7e7d8 ff24d9e0 c7e1edc5 97e83d4c 812f4d76 0f4e6788 ff4e449c 15526d82 ced01fed",
+    "unknown": "2963194f 6a570aca e0ad635c 5b217828 605df276 d3c0c411 901b6754 55857eea ba4f72b6 03a9c49e b0b1b0b9 6970f506 5f3bb7d1 76863b85 8fe18795 e163a134 1c81154e 41249a7a 38db5722 257b7682 0d860c25 1d0dfe5d 5da18a32 b4f20cbb",
+    "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 8b432c34 b8f23f38 45f1340f 3a75f1c4 b840a6f6",
+    "sources": "936b190d 2a05f4f9 7c71833a be695c2f 38bb93b7 bcbae930 ee79c9d7 e1b3ed7d 87f41ee4 16352057 37fa3ccf fa125265 dcda8b33 6c9caa9e 3b894b8b c1dd6f19 c5fab69c dafcbd57 6800556b 7a6f028a 760ae981 9b7528d8 67822fa8 7b732863 1b71a2bb 8d52571c 0b0e000d b088b6a7 106b5996 0e5898ee 0923d88d 76a1b2ec b40493b6 be392da3 f60bd9a6 b25ef89e 19da4622 b9a7246e d845e6be 1072bbd3 438ea0d6 db72df58 50ffda46 cb7272b7 5f56a39a 3b1f5038 f0c97a89 6d87004f 76e1ab02 130b5b48 d88a1bc8 6c7bfdfe 6231f789 98534e81 378fc74a 840cc4c2 fa7838f8 818858a9 c8842290 1d8a049f 735d09b2 2ec47e7c ad242256 fe49319d 6673aa17 145d0d2a b5749322 280748cc 921a39ef b845f059 f6925788 c152869f 9f60a6cf 6186cf08 346fd7b2 6b546170 49726127 b9e9166c e1e53d8b 470be795 55a34341 fcd8cbf6 ba11c42f f2377bb2 96fc1913 2a4f69af 5d561244 2848347b fa9c1075 4c8d25ae 2783909b 3ba321cd 9a8c70ff 34e78df2 65cf11aa 85512745 1fb16c16 a833a2a1 4cbcca80 b653336b 3d9681cf 1b0f1569 5f4e2092 d3740483 b3d70482 c83bba97 e0de839a fab5810c 64334ba0 beb1dcd4 2c9396de b5978c0e 4a19fef3 072e5cbd bc9764ef a79571a6 4dbef3ab 78b06115 e59f710a 69316d91 435f8076 2324297b b2c885ed 10cfacd7 2db3cbca f517724d 67cb1506 6a8b8d6d 8f325d0e 1723c3da 6b002de2 e683d451 325552ee 861c1968 509a5f02 dc6442f1 73f07152 ad04da20 e231899c 3194d50b e78fc963 2a36adb3 d2143169 9dc75d97 3abddc91 47894f97 99044bec 231fab3c 4030fee1 73455c4e 03fd73e2 420d81b8 b3039b83 2b8fe05a f41d795d 5b50cf4b 9786ad86 05fee213 ed07fda6 7321482c b3218b3c 38f36a8b af0f618b 2db4bde7 299f9f32 f1d0865b 013b993d fe9cbbdd c62db2dc e79e8bca 8ef144d5 98fe847c 6f16c062 51e4a81f f0bc2e3f 2a68e704 621921dc cc87cfef 2c842190 0c42fc3a 16865b9f d4b3be02 f05743b9 02a64fbf ad469960 c102e0e9 8b6622d7 245b408c d032e71d ca239992 24e9c529 d69644b0 54107bab c361922e",
+    "pictures": "a0617723 c19ac471 1b6fad29 00b5b659 40c0bf07 bebf6ed0 f7e23663 7f17f0f6 92fc56a7 3e3c6b86 fd824cbe 4b62e349 66996bab 4d32d355 c672c11a 50a3b357 e775fffc 8f475536 99348351 baff204e 1b1314fe 09a798f4 b3909ce6 19e0936c dad95a63 7cad0789 110cc25a 70946b72 2b3c44fb 6ab6463e b7792ee7 f08731be b0b5e351 9b7208b8 2c9f550c f87d9545 e76c74c5 b3dbc6fe",
+    "visit": "00928414 be7be460 338759b0 e1125b0a dbe1497d 7460ebfc 9f08d370 1d724c72 f1896a7c f44e5d45 7f1f33e5 bb4c045b 639ed11c d3f38874 fc930020 c0c5b6c9 40f66570 ce74d43f a96f494b e1ff5cf2",
+    "sentence": "0dee6694",
+    "attribution": "45dc8422",
+    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 232f3f3f 996de945 d68cec20 9de75ed2 c2645bc2 02756ab0 b9098b76 94b04174 71a71fa2 90b2ce1d 7ef1e65f 77501cbf 94a5d545 6cff0524 c4858dff 1c205b43 f5373be1 d8a501ed 25ba9a04 cae0dab1 100ab718 97a1c75b 337480db 617ee9a8 6f04a7cf f7d2c627 9a364834 5a4a9d62 54aa3d46 4ad9d0b4 b16ec6d4 e4102135 e6cda49e 3c8ed1e0 4f413286 c71354e8 871b7ba8 81988d43 7eca811f c21ead4b 2d718bb5 f9d0712f ae85b292 9b48d012 566c1515 97f91491 3b1af038 e75e77db 64b88cde bfa35e38 e3513849 1adda279 7ac52e21"
+  }
+}
