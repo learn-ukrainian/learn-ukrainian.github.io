@@ -17,7 +17,7 @@
     "width": 227,
     "height": 361,
     "alt": "Кам’яна постать королеви в короні. У неї довгі коси, на руці вона тримає маленьку церкву",
-    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">Статуя Анни в Санлісі, біля колишнього абатства святого Вінсента</a>",
+    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">Статуя Анни в Санлісі, біля колишнього абатства Святого Вінсента</a>",
     "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">Статуя Анни в Санлісі</a> · P.poschadel, 2011, фрагмент · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a>"
   },
   "chapters": [
@@ -79,7 +79,7 @@
               "word": 5,
               "label": "хроніки"
             },
-            " і щоразу казатимемо, хто саме говорить."
+            " й щоразу казатимемо, хто саме говорить."
           ],
           "evidence": "<strong>4. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1037 рік</a>.</strong> «І до книг він мав нахил, читаючи [їх] часто вдень і вночі.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1043 рік</a>.</strong> «І знялась буря велика, і розбила кораблі русі.» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1050 рік</a>.</strong> «Преставилася жона Ярославова, княгиня [Ірина, у Новгороді місяця] лютого в десятий [день].»"
         }
@@ -92,12 +92,22 @@
         {
           "n": 5,
           "text": [
-            "Під 1037 роком у «Літописі руському» читаємо про Київ, який будував Ярослав. «Заложив Ярослав ",
+            "Під 1037 роком у «Літописі руському» читаємо про Київ, який будував Ярослав. «",
+            {
+              "word": 54,
+              "label": "Заложив"
+            },
+            " Ярослав ",
             {
               "word": 6,
               "label": "город"
             },
-            " — великий Київ, а в города сього ворота є Золоті». У тій самій розповіді є й церква святої Софії. А ще Ярослав зібрав багатьох ",
+            " — великий Київ, а в города ",
+            {
+              "word": 55,
+              "label": "сього"
+            },
+            " ворота є Золоті». У тій самій розповіді є й церква Святої Софії. А ще Ярослав зібрав багатьох ",
             {
               "word": 7,
               "label": "писців"
@@ -130,7 +140,7 @@
           "text": [
             "А коли народилася Анна, певних свідчень немає. Ворд називає приблизно 1024 рік, Луняк — 1030-й, Микола Котляр — 1032-й. Місцем народження «Енциклопедія України» вважає Київ, а Луняк допускає й Новгород."
           ],
-          "evidence": "<strong>8. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Скоріше за все, Анна народилася близько 1030 р.» <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «b 1024/25 or 1032 in Kyiv, d after 1075». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Не виключено, що саме там і могла з’явитися на світ його дочка Анна.» Близько 1024 року пише <a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд</a>, близько 1032-го — Котляр у <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>."
+          "evidence": "<strong>8. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Скоріше за все, Анна народилася близько 1030 р.» <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «b 1024/25 or 1032 in Kyiv, d after 1075». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Не виключено, що саме там і могла з’явитися на світ його дочка Анна.» Близько 1024 року пише <a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд</a>, близько 1032-го — Котляр в <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>."
         },
         {
           "n": 9,
@@ -299,7 +309,12 @@
         {
           "n": 23,
           "text": [
-            "Про весілля згадано мимохідь у «Житії Літберта». Самого Літберта мали висвятити на єпископа Камбре. Довідавшись про це, Генріх попросив на тих самих зборах ",
+            "Про весілля згадано мимохідь у «Житії Літберта». Самого Літберта мали ",
+            {
+              "word": 56,
+              "label": "висвятити"
+            },
+            " на єпископа Камбре. Довідавшись про це, Генріх попросив на тих самих зборах ",
             {
               "word": 20,
               "label": "благословити"
@@ -365,7 +380,7 @@
         {
           "n": 28,
           "text": [
-            "За хронікою Вільгельма Жюм’єзького, була в Генріха ще й дочка. Фліш переказує це обережно, бо хроніст назвав дружину короля Матильдою. Дочку звичайно називають Еммою. А дослідниця Таля Заяць, як переказує Ворд, припускає, що Емма могла бути дочкою Матильди Фризької."
+            "За хронікою Вільгельма Жюм’єзького, була в Генріха ще й дочка. Огюстен Фліш переказує це обережно, бо хроніст назвав дружину короля Матильдою. Дочку звичайно називають Еммою. А дослідниця Таля Заяць, як переказує Ворд, припускає, що Емма могла бути дочкою Матильди Фризької."
           ],
           "evidence": "<strong>28. <a href=\"https://archive.org/details/lergnedephilip00flic/page/2/mode/1up\">Фліш, с. 2</a>.</strong> «Selon Guillaume de Jumièges, Anne aurait également donné le jour à une fille.» Прим. 1: «On ne peut attacher un grand crédit à ce témoignage». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 423, прим. 109</a>.</strong> «Zajac suggests Emma may in fact be the daughter of Henry I’s previous wife, Matilda of Frisia»."
         },
@@ -526,7 +541,7 @@
         {
           "n": 43,
           "text": [
-            "У цій історії ми чуємо скаргу Елеонори, знаємо зі слів Жерве, як тяжко було Філіппові, і нічого не чуємо від Анни. За легендою, вона вийшла на прогулянку поблизу Санліса, і там її викрали люди Рауля. Про викрадення француз Мезере оповідав 1643 року, майже через шість століть після весілля. «Я не знаю, чи була на це її згода», — додав він, як перекладає Луняк."
+            "У цій історії ми чуємо скаргу Елеонори, знаємо зі слів Жерве, як тяжко було Філіппові, і нічого не чуємо від Анни. За легендою, вона вийшла на прогулянку поблизу Санліса, і там її викрали люди Рауля. Про викрадення француз Франсуа де Мезере оповідав 1643 року, майже через шість століть після весілля. «Я не знаю, чи була на це її згода», — додав він, як перекладає Луняк."
           ],
           "evidence": "<strong>43. <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 4</a>.</strong> «Regina enim nostra comiti Radulpho nupsit, quod factum rex noster quam maxime dolet. At custodes ipsius non aeque graviter ferunt.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Лист Жерве в Луняка</a>.</strong> «se a viro injuria esse dimissam». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/2Marriage.html\">Луняк, «Другий шлюб»</a>.</strong> «Під час однієї з прогулянок околицями улюбленого Санліса королева-вдова була викрадена людьми Рауля». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historians.html\">Мезере в перекладі Луняка</a>.</strong> «Я не знаю, чи була на це її згода»."
         },
@@ -536,7 +551,7 @@
             "Луняк сумнівається, що Анна й Рауль кохалися ще за життя Генріха. А Вортман припускає, що ",
             {
               "word": 34,
-              "label": "удова"
+              "label": "вдова"
             },
             " могла шукати для себе й синів захисту в могутнього графа. Яким сусідом бував Рауль, видно з його суперечки з єпископом Вердена. Граф ",
             {
@@ -573,7 +588,7 @@
         {
           "n": 46,
           "text": [
-            "У Суассоні 1063 року єпископ попросив Філіппа підтвердити за монастирем святого Криспіна права на два сільські ",
+            "У Суассоні 1063 року єпископ попросив Філіппа підтвердити за монастирем Святого Кріспіна права на два сільські ",
             {
               "word": 38,
               "label": "вівтарі"
@@ -585,7 +600,7 @@
         {
           "n": 47,
           "text": [
-            "Серед радників бачимо архієпископа Жерве, графа Балдуїна й того самого єпископа Елінана, що писав про десятий рік Філіппа. Названо й Роберта, королевого брата. А поруч із опікуном хлопця і архієпископом, який писав папі про його сум, стоїть ім’я графа Рауля."
+            "Серед радників бачимо архієпископа Жерве, графа Балдуїна й того самого єпископа Елінана, що писав про десятий рік Філіппа. Названо й Роберта, королевого брата. А поруч з опікуном хлопця і архієпископом, який писав папі про його сум, стоїть ім’я графа Рауля."
           ],
           "evidence": "<strong>47. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «Il nous faut rejeter le témoignage de la charte d’Élinand qui en 1059 donne dix ans à Philippe Ier.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Кларій у Луняка</a>.</strong> «Balduinus vero, comes Flandrensis, regem parvulum, Philippum, aluit, et Franciam gubernavit.» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/48/mode/1up\">Пру, с. 48</a>.</strong> «quorum consilio meum regebatur palatium». <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 4</a>.</strong> «Regina enim nostra comiti Radulpho nupsit, quod factum rex noster quam maxime dolet. At custodes ipsius non aeque graviter ferunt.»"
         },
@@ -625,7 +640,7 @@
           "text": [
             "А 1069 року в Ам’єні граф Рауль скріпив дар церкві. У грамоті сказано: «моєю рукою й рукою дружини моєї Анни». Отже, дар скріпили обоє. Та чи брала Анна перо в руки, з цих слів не видно."
           ],
-          "evidence": "<strong>51. <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 2</a>.</strong> «Hec autem cartula mea manu atque uxoris mee Anne». Загалом Вортман налічив двадцять вісім документів, укладених від імені Анни або за її участю як королеви (<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>)."
+          "evidence": "<strong>51. <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 2</a>.</strong> «Hec autem cartula mea manu atque uxoris mee Anne». За Вортманом, відомо двадцять вісім актових документів, укладених від імені Анни або за її участю як королеви (<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>)."
         }
       ]
     },
@@ -653,7 +668,7 @@
               "word": 42,
               "label": "сенешаль"
             },
-            " Амальрик. А найбільше ми довідуємося з грамоти для церкви святого Вінсента в Санлісі, де Анна говорить про свій дар від першої особи."
+            " Амальрик. А найбільше ми довідуємося з грамоти для церкви Святого Вінсента в Санлісі, де Анна говорить про свій дар від першої особи."
           ],
           "evidence": "<strong>53. <a href=\"https://epistolae.ctl.columbia.edu/letter/1194.html\">Epistolae, лист 1194</a>.</strong> «cum bobus et ceteris animalibus et pecoribus necnon etiam cum totis frugibus». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/105/mode/1up\">Пру, с. 105–106</a>.</strong> «Amalricus reginae siniscalus». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «Ego autem Anna, corde intelligens, mente pertractans tantam pulchritudinem tantumque decus»."
         },
@@ -674,7 +689,12 @@
         {
           "n": 56,
           "text": [
-            "Натомість у грамоті можна прочитати, що саме Анна дала церкві. Дев’ятьох поселенців із їхніми повинностями, млин і піч, а ще три ліври з грошей, які приносило ",
+            "Натомість у грамоті можна прочитати, що саме Анна дала церкві. Дев’ятьох поселенців із їхніми ",
+            {
+              "word": 57,
+              "label": "повинностями"
+            },
+            ", млин і піч, а ще три ліври з грошей, які приносило ",
             {
               "word": 43,
               "label": "карбування"
@@ -740,26 +760,31 @@
           "text": [
             "Тут так і хочеться знову розгорнути літопис і пошукати Анну серед її братів. Але її там немає, а звістка про повернення є тільки в «Історії франкській». Котляр пише, що після смерті Рауля Анна повернулася до двору сина."
           ],
-          "evidence": "<strong>60. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/191/mode/1up\">Пру, с. 191</a>.</strong> «S. Anne, matris Philippi regis». <strong>† <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Quo mortuo, nativum repetiit solum.» <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Котляр, ЕІУ</a>.</strong> «однак цьому немає підтвердження в джерелах»."
+          "evidence": "<strong>60. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/191/mode/1up\">Пру, с. 191</a>.</strong> «S. Annę, matris Philippi regis». <strong>† <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Quo mortuo, nativum repetiit solum.» <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Котляр, ЕІУ</a>.</strong> «однак цьому немає підтвердження в джерелах»."
         },
         {
           "n": 61,
           "text": [
-            "Там 1075 року вона підписала грамоту для Понлевуа. Поряд з її ім’ям, де ми чекали б слова «королева», читаємо, ким вона доводиться Філіппові. «S. Anne, matris Philippi regis» — підпис Анни, матері короля Філіппа."
+            "1075 року в Парижі вона підписала грамоту для Понлевуа. Поряд з її ім’ям, де ми чекали б слова «королева», читаємо, ким вона доводиться Філіппові. «S. Annę, matris Philippi regis» — підпис Анни, матері короля Філіппа."
           ],
-          "evidence": "<strong>61. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «транскрипція старофранц. словосполучення „Anna Reine“». <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Ана ръина — очевидно regina». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/191/mode/1up\">Пру, с. 191</a>.</strong> «S. Anne, matris Philippi regis»."
+          "evidence": "<strong>61. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «транскрипція старофранц. словосполучення „Anna Reine“». <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Ана ръина — очевидно regina». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/191/mode/1up\">Пру, с. 191</a>.</strong> «S. Annę, matris Philippi regis»."
         },
         {
           "n": 62,
           "text": [
-            "Це остання певна звістка про Анну. Луняк і Вортман гадають, що вона померла між 1075 і 1079 роками, Фліш залишає довший проміжок, аж до 1089 року. Її молодший син Гуго, граф Вермандуа, стане одним з очільників першого хрестового походу. А всі королі Франції після XI століття, пише Луняк, були її нащадками."
+            "Це остання певна звістка про Анну. Луняк і Вортман гадають, що вона померла між 1075 і 1079 роками, Фліш залишає довший проміжок, аж до 1089 року. Її молодший син Гуго, граф Вермандуа, стане одним з очільників Першого хрестового походу. А всі королі Франції після XI століття, пише Луняк, були її нащадками."
           ],
           "evidence": "<strong>62. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Death.html\">Луняк, «Смерть і місце поховання»</a>.</strong> «Підпис, що вона поставила на документі 1075 р., був останнім точним свідченням її життя та діяльності.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Death.html\">Луняк, «Смерть і місце поховання»</a>.</strong> «вірогідно, Анна померла в період між 1075 і 1079 рр.» <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/97/mode/1up\">Фліш, с. 97</a>.</strong> «Anne est donc morte entre 1075 et 1089, sans qu’il soit possible de déterminer avec plus de précision la date de cette mort». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Significance.html\">Луняк, «Значення королеви Анни…»</a>.</strong> «нащадками якої були всі королі Франції після ХІ ст.» <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «засн. династії графів Вермандуа, один з очільників 1-го Хрестового походу»."
         },
         {
           "n": 63,
           "text": [
-            "1682 року єзуїт Менестріє оголосив, що в ",
+            "1682 року ",
+            {
+              "word": 58,
+              "label": "єзуїт"
+            },
+            " Клод-Франсуа Менестріє оголосив, що в ",
             {
               "word": 49,
               "label": "абатстві"
@@ -813,7 +838,7 @@
         {
           "n": 67,
           "text": [
-            "Наприкінці XIX століття, за часів союзу Франції з Російською імперією, знадобилася й грамота із Суассона про два вівтарі. 1896 року виготовили знімок цієї грамоти, який Національна бібліотека Франції мала подарувати російському цареві Миколі II. А 29 травня 2017 року у Версалі Путін назвав дочку київського князя «російською Анною»."
+            "Наприкінці XIX століття, за часів союзу Франції з Російською імперією, знадобилася й грамота із Суассона про два вівтарі. 1896 року виготовили знімок цієї грамоти, який Національна бібліотека Франції мала подарувати російському цареві Миколі II. А 29 травня 2017 року у Версалі Володимир Путін назвав дочку київського князя «російською Анною»."
           ],
           "evidence": "<strong>67. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong><a href=\"https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1\">Національна бібліотека Франції</a>.</strong> «avec la souscription de la reine Anne de Kiev». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historiography.html\">Луняк, «Анна Ярославна як об’єкт…»</a>.</strong> «виникло, так би мовити, соціальне замовлення на історичні розвідки щодо взаємин двох держав». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/48/mode/1up\">Пру, с. 48</a>.</strong> «exécuté en 1896 pour être offert par la Bibliothèque nationale à S. M. l’Empereur de Russie, Nicolas II». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/download/184216/183954/409465\">Богуславська, с. 9</a>.</strong> «назвав Анну Київську „російською Анною“»."
         },
@@ -832,7 +857,7 @@
         {
           "n": 69,
           "text": [
-            "Ця сама назва стояла колись і в Санлісі. Там коло входу до колишнього абатства святого Вінсента стоїть статуя королеви. На давній світлині під нею можна прочитати «Anne de Russie Reine de France». На світлині 2011 року під тією ж статуєю вже інший напис — «Anne de Kiev Reine de France». Анна Київська, королева Франції. Як сказано в довіднику київської бібліотеки, змінити напис просила українська громада Франції."
+            "Назва «Anne de Russie» стояла колись і в Санлісі. Там коло входу до колишнього абатства Святого Вінсента стоїть статуя королеви. На давній світлині під нею можна прочитати «Anne de Russie Reine de France». На світлині 2011 року під тією ж статуєю вже інший напис — «Anne de Kiev Reine de France». Анна Київська, королева Франції. Як сказано в довіднику київської бібліотеки, змінити напис просила українська громада Франції."
           ],
           "evidence": "<strong>69. <a href=\"https://lukl.kyiv.ua/wp-content/uploads/2020/11/%D0%90%D0%BD%D0%BD%D0%B0-%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0.pdf\">Довідник, 2022, с. 33</a>.</strong> «29 вересня 1996 року за запитом української громади Франції та за сприяння тодішнього посла України у Франції Юрія Кочубея оригінальний напис під статуєю змінили». Написи видно на <a href=\"https://commons.wikimedia.org/wiki/File:Statue_Anne_de_Russie_Reine_de_France_(Senlis).jpg\">давній світлині</a> та на <a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">світлині 2011 року</a>. Точний день заміни називає цей довідник."
         },
@@ -1120,8 +1145,8 @@
       "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
     },
     {
-      "word": "удова́",
-      "meaning": "Жінка, у якої помер чоловік і яка не вийшла заміж удруге. Те саме, що вдова.",
+      "word": "вдова́",
+      "meaning": "Жінка, у якої помер чоловік і яка не вийшла заміж удруге. Те саме, що удова.",
       "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
     },
     {
@@ -1136,7 +1161,7 @@
     },
     {
       "word": "відлучи́ти",
-      "meaning": "Тут вигнати людину з церковної громади за провину.",
+      "meaning": "Тут вигнати людину із церковної громади за провину.",
       "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
     },
     {
@@ -1218,6 +1243,31 @@
       "word": "князі́вна",
       "meaning": "Незаміжня дочка князя.",
       "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "заложи́ти",
+      "meaning": "Тут закласти місто, почати його будувати.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "сього́",
+      "meaning": "У літописі «города сього» означає «цього міста».",
+      "source": "УМІФ"
+    },
+    {
+      "word": "ви́святити",
+      "meaning": "Через церковний обряд надати людині духовне звання.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пови́нність",
+      "meaning": "Тут обов’язок, який мав виконувати поселенець.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "єзуї́т",
+      "meaning": "Член католицького чернечого ордену «Товариство Ісуса».",
+      "source": "УМІФ · ВТС"
     }
   ],
   "years": [
@@ -1360,7 +1410,7 @@
       },
       {
         "name": "Гуго",
-        "note": "<p><strong>Син — Гуго.</strong> Граф Вермандуа, один з очільників першого хрестового походу.</p>"
+        "note": "<p><strong>Син — Гуго.</strong> Граф Вермандуа, один з очільників Першого хрестового походу.</p>"
       },
       {
         "name": "Емма, можлива дочка",
@@ -1373,13 +1423,13 @@
     "title": "Що про неї розповідають",
     "body": [
       "<p>Про Анну часто чують раніше, ніж про неї читають. Ось що розповідають, а поруч — що видно в джерелах.</p>",
-      "<ul>\n<li><strong>Анна навчила французів їсти виделкою і митися.</strong> Про застілля і гігієну пише київський бібліотечний довідник 2022 року, але джерела там не названо.</li>\n<li><strong>Генріх був старим і неписьменним.</strong> На весіллі він мав від сорока одного до сорока трьох років. А хрестик на грамоті ще не доводить, що людина не вміла писати.</li>\n<li><strong>Анна сама правила Францією.</strong> Опікуном малого короля був граф Балдуїн. Але син написав, що прийняв королівство разом із матір’ю, і викреслити її теж не можна.</li>\n<li><strong>Рауль викрав її в лісі.</strong> Давні джерела говорять про шлюб, а не про викрадення. Цю історію знаємо з книжки 1643 року.</li>\n<li><strong>На Анниному Євангелії присягали всі французькі королі.</strong> До Реймського собору книжка потрапила 1574 року. Реймська бібліотека припускає, що на ній присягали, але тільки від часів Генріха III.</li>\n<li><strong>Її дочкою була баварська свята Едігна.</strong> За переказом, Едігна жила в дуплі старої липи. Луняк відносить її життя майже цілком до легенд.</li>\n</ul>"
+      "<ul>\n<li><strong>Анна навчила французів їсти виделкою і митися.</strong> Про застілля і гігієну пише київський бібліотечний довідник 2022 року, але джерела там не названо.</li>\n<li><strong>Генріх був старим і неписьменним.</strong> На весіллі він мав від сорока одного до сорока трьох років. А хрестик на грамоті ще не доводить, що людина не вміла писати.</li>\n<li><strong>Анна сама правила Францією.</strong> Опікуном малого короля був граф Балдуїн. Але син написав, що прийняв королівство разом із матір’ю, і викреслити її теж не можна.</li>\n<li><strong>Рауль викрав її в лісі.</strong> Давні джерела говорять про шлюб, а не про викрадення. Цю історію знаємо з книжки 1643 року.</li>\n<li><strong>На Анниному Євангелії присягали всі французькі королі.</strong> До Реймського собору книжка потрапила 1574 року. Реймська бібліотека припускає, що на ній присягали, але тільки від часів французького короля Генріха III.</li>\n<li><strong>Її дочкою була баварська свята Едігна.</strong> За переказом, Едігна жила в дуплі старої липи. Луняк відносить її життя майже цілком до легенд.</li>\n</ul>"
     ]
   },
   "world": [
     "<strong>1043.</strong> Русь востаннє пішла морем на Царгород.",
     "<strong>1046.</strong> Андрій, який жив на Русі вигнанцем, став угорським королем.",
-    "<strong>1049.</strong> 3 жовтня папа Лев IX відкрив собор у Реймсі.",
+    "<strong>1049.</strong> 3 жовтня папа Лев IX відкрив церковний собор у Реймсі.",
     "<strong>1051.</strong> Русин Іларіон став київським митрополитом.",
     "<strong>1054.</strong> У ніч на 20 лютого у Вишгороді помер Ярослав. У Франції під Мортемером потрапив у полон граф Рауль.",
     "<strong>1066.</strong> Навесні на небі бачили комету Галлея. Того ж року Вільгельм переміг при Гастінгсі й завоював Англію.",
@@ -1473,7 +1523,7 @@
       "id": "ev7",
       "title": "Одне речення",
       "body": [
-        "<p><a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, грамота XIII, с. 40, і с. XXXII</a>: «dum ego Philippus, filius ejus, admodum parvulus, regnum una cum matre suscepissem». Переклад з латини наш.</p>"
+        "<p><a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, грамота XIII, с. 40, і с. XXXII</a>: «dum ego Philippus, filius ejus, admodum parvulus, regnum una cum matre suscepissem». Переклад із латини наш.</p>"
       ]
     },
     {
@@ -1538,9 +1588,9 @@
       "file": "abatstvo",
       "width": 600,
       "height": 375,
-      "alt": "Довга кам’яна будівля з церквою і високою дзвіницею під синім небом",
-      "caption": "Колишнє абатство святого Вінсента в Санлісі. Більшість будівель постала вже після Анни<small><a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent_depuis_l%27est.jpg\">P.poschadel, 2011, фрагмент</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a></small>",
-      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent_depuis_l%27est.jpg\">Колишнє абатство святого Вінсента в Санлісі</a> · P.poschadel, 2011, фрагмент · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a>"
+      "alt": "Довга кам’яна будівля із церквою і високою дзвіницею під синім небом",
+      "caption": "Колишнє абатство Святого Вінсента в Санлісі. Більшість будівель постала вже після Анни<small><a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent_depuis_l%27est.jpg\">P.poschadel, 2011, фрагмент</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent_depuis_l%27est.jpg\">Колишнє абатство Святого Вінсента в Санлісі</a> · P.poschadel, 2011, фрагмент · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a>"
     },
     {
       "file": "yevanheliie",
@@ -1561,19 +1611,19 @@
   ],
   "visit": [
     "<h3>Куди можна поїхати</h3>",
-    "<ul>\n<li><strong>Київ, Софія Київська.</strong> У <a href=\"https://st-sophia.org.ua/\">соборі</a> можна побачити фреску княжої родини й самому подумати, хто на ній.</li>\n<li><strong>Київ, Львівська площа.</strong> У сквері стоїть <a href=\"https://kyivpastfuture.com.ua/pamyatnyk-anni-yaroslavni/\">маленька Анна</a> скульптора Костянтина Скритуцького.</li>\n<li><strong>Санліс, колишнє абатство святого Вінсента.</strong> Статуя з новим написом стоїть біля входу. Тепер тут приватний ліцей, і, як каже <a href=\"https://www.chantilly-senlis-tourisme.com/wp-content/uploads/2023/05/Guide-de-promenade-en-francais-avec-plan_compressed.pdf\">путівник</a>, двері відчиняють на Дні європейської спадщини.</li>\n<li><strong>Санліс, церква святих Бориса і Гліба.</strong> Стару церкву <a href=\"https://risu.ua/en/ukrainians-purchase-church-in-senlis-france_n65146\">купила 2013 року</a> українська греко-католицька єпархія. Борис і Гліб були Анниними дядьками.</li>\n<li><strong>Реймс.</strong> У <a href=\"https://www.cathedrale-reims.fr/\">соборі</a> коронували французьких королів, хоча нинішня будівля пізніша за Анну. Реймське Євангеліє зберігає <a href=\"https://www.bm-reims.fr/PATRIMOINE/manuscrits.aspx\">міська бібліотека</a>.</li>\n<li><strong>Сен-Дені.</strong> У <a href=\"https://www.saint-denis-basilique.fr/\">базиліці</a> поховано Генріха I.</li>\n</ul>",
+    "<ul>\n<li><strong>Київ, Софія Київська.</strong> У <a href=\"https://st-sophia.org.ua/\">соборі</a> можна побачити фреску княжої родини й самому подумати, хто на ній.</li>\n<li><strong>Київ, Львівська площа.</strong> У сквері стоїть <a href=\"https://kyivpastfuture.com.ua/pamyatnyk-anni-yaroslavni/\">маленька Анна</a> скульптора Костянтина Скритуцького.</li>\n<li><strong>Санліс, колишнє абатство Святого Вінсента.</strong> Статуя з новим написом стоїть біля входу. Тепер тут приватний ліцей, і, як каже <a href=\"https://www.chantilly-senlis-tourisme.com/wp-content/uploads/2023/05/Guide-de-promenade-en-francais-avec-plan_compressed.pdf\">путівник</a>, двері відчиняють на Дні європейської спадщини.</li>\n<li><strong>Санліс, церква Святих Бориса і Гліба.</strong> Стару церкву <a href=\"https://risu.ua/en/ukrainians-purchase-church-in-senlis-france_n65146\">купила 2013 року</a> українська греко-католицька єпархія. Борис і Гліб були Анниними дядьками.</li>\n<li><strong>Реймс.</strong> У <a href=\"https://www.cathedrale-reims.fr/\">соборі</a> коронували французьких королів, хоча нинішня будівля пізніша за Анну. Реймське Євангеліє зберігає <a href=\"https://www.bm-reims.fr/PATRIMOINE/manuscrits.aspx\">міська бібліотека</a>.</li>\n<li><strong>Сен-Дені.</strong> У <a href=\"https://www.saint-denis-basilique.fr/\">базиліці</a> поховано Генріха I.</li>\n</ul>",
     "<p>Перед поїздкою перевірте години роботи. У Києві під час війни вони можуть змінюватися.</p>"
   ],
   "reading": [
     "<ul>\n<li><a href=\"https://epistolae.ctl.columbia.edu/woman/116.html\">Листи й грамоти Анни</a> латиною та англійською. Почніть із <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">грамоти про кухарів</a>, вона зовсім коротка.</li>\n<li><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus.html\">Книжка Євгена Луняка про Анну</a>. Там є давні свідчення українською і окремий розділ <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Significance/Myths.html\">про міфи</a>.</li>\n<li><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Дві статті про Анну</a> в «Енциклопедії історії України». Цікаво порівняти, що змінилося між 2003 і 2025 роками.</li>\n<li><a href=\"https://nrpcult.ukma.edu.ua/article/download/184216/183954/409465\">Стаття Катерини Богуславської</a> про те, як Анну згадують тепер в Україні, Франції та Росії.</li>\n<li><a href=\"https://www.radiosvoboda.org/a/29305070.html\">Розмова з Олександром Тіточкою</a> на Радіо Свобода, 2018. Про вигадки, які досі повторюють.</li>\n</ul>"
   ],
   "sentence": ["«…Я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю»."],
-  "attribution": "Філіпп I про час після смерті батька. Грамота 1061 року, переклад з латини.",
+  "attribution": "Філіпп I про час після смерті батька. Грамота 1061 року, переклад із латини.",
   "exercises": [
     "<p class=\"lede\">Розповідь закінчилася. До якої розмови ви хотіли б повернутися? Можна почати з будь-якої. Правильних відповідей тут немає, писати нічого не треба.</p>",
-    "<nav aria-label=\"Три розмови\"><ol>\n<li><a href=\"#vlada\"><b>Мати й граф</b><span>Хто правив за малого короля</span></a></li>\n<li><a href=\"#tserkva\"><b>Одна церква</b><span>Дві грамоти про церкву святого Вінсента</span></a></li>\n<li><a href=\"#pid-sklom\"><b>Під склом</b><span>Як підписати грамоту 1063 року в музеї</span></a></li>\n</ol></nav>",
-    "<section aria-labelledby=\"h-vlada\" id=\"vlada\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Два речення про ті самі роки</p>\n<h2 id=\"h-vlada\">Мати й граф</h2>\n<p>Генріх помер, король іще дитина. Про ті самі роки збереглися два короткі речення, і в кожному названо когось одного.</p>\n<div class=\"sheet\">\n<div aria-label=\"Два речення про ті самі роки\" class=\"cards\" data-pick=\"a\" role=\"group\"><div class=\"cell\"><button aria-controls=\"a-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Філіпп<span class=\"when\">грамота 1061 року</span></span><span class=\"say\">«я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю»</span></button><div class=\"note\" id=\"a-n0\"><p>Графа Балдуїна в цих словах немає.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Кларій<span class=\"when\">хроніка, початок XII століття</span></span><span class=\"say\">«А Балдуїн, граф Фландрський, виховав малого короля Філіппа й Францією правив»</span></button><div class=\"note\" id=\"a-n1\"><p>Матері в цих словах немає.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"a-after\"><p>Обидва кажуть про одні й ті самі роки. І в кожному уривку когось немає.</p></div>\n</div>\n<p class=\"coda\">Як би ви розповіли про ці роки, щоб не загубити ні матері, ні графа?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. XXXII, примітка; грамота XIII, с. 40</span></li><li><q>А Балдуїн, граф Фландрський, виховав малого короля Філіппа й Францією правив</q> <span class=\"src-w\">Кларій у книжці Луняка, переклад з латини наш</span> <span class=\"src-id\">«Balduinus vero, comes Flandrensis, regem parvulum, Philippum, aluit, et Franciam gubernavit.»</span></li></ul></details>\n</section>",
-    "<section aria-labelledby=\"h-tserkva\" id=\"tserkva\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Мати й син про Санліс</p>\n<h2 id=\"h-tserkva\">Одна церква</h2>\n<p>Анна й Філіпп говорять про ту саму церкву. Слова обом міг добирати писар.</p>\n<div class=\"sheet\">\n<div aria-label=\"Мати й син про Санліс\" class=\"cards\" data-pick=\"b\" role=\"group\"><div class=\"cell\"><button aria-controls=\"b-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Анна<span class=\"when\">грамота для Санліса</span></span><span class=\"say\">«на прощення гріхів короля Генріха, синів і друзів моїх та моїх власних хай моляться Богові вдень і вночі»</span></button><div class=\"note\" id=\"b-n0\"><p>Так Анна пояснює, чого чекає від каноніків.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Філіпп<span class=\"when\">грамота 1069 року</span></span><span class=\"say\">«перед тим довго була пусткою, але вона побожно й ласкаво, за душу мого батька та за свою, власним коштом її відновила»</span></button><div class=\"note\" id=\"b-n1\"><p>Син каже, якою церква була до матері й чиї то були гроші.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"b-after\"><p>Мати дивиться вперед, на молитви. Син — назад, на порожні стіни.</p></div>\n</div>\n<p class=\"coda\">Чиї слова, матері чи сина, більше кажуть вам про те, навіщо Анна взялася за цю церкву?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>на прощення гріхів короля Генріха, синів і друзів моїх та моїх власних хай моляться Богові вдень і вночі</q> <span class=\"src-w\">Epistolae, переклад з латини наш</span> <span class=\"src-id\">лист 1195</span></li><li><q>перед тим довго була пусткою, але вона побожно й ласкаво, за душу мого батька та за свою, власним коштом її відновила</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. 122</span></li></ul></details>\n</section>",
+    "<nav aria-label=\"Три розмови\"><ol>\n<li><a href=\"#vlada\"><b>Мати й граф</b><span>Хто правив за малого короля</span></a></li>\n<li><a href=\"#tserkva\"><b>Одна церква</b><span>Дві грамоти про церкву Святого Вінсента</span></a></li>\n<li><a href=\"#pid-sklom\"><b>Під склом</b><span>Як підписати грамоту 1063 року в музеї</span></a></li>\n</ol></nav>",
+    "<section aria-labelledby=\"h-vlada\" id=\"vlada\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Два речення про ті самі роки</p>\n<h2 id=\"h-vlada\">Мати й граф</h2>\n<p>Генріх помер, король іще дитина. Про ті самі роки збереглися два короткі речення, і в кожному названо когось одного.</p>\n<div class=\"sheet\">\n<div aria-label=\"Два речення про ті самі роки\" class=\"cards\" data-pick=\"a\" role=\"group\"><div class=\"cell\"><button aria-controls=\"a-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Філіпп<span class=\"when\">грамота 1061 року</span></span><span class=\"say\">«я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю»</span></button><div class=\"note\" id=\"a-n0\"><p>Графа Балдуїна в цих словах немає.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Кларій<span class=\"when\">хроніка, початок XII століття</span></span><span class=\"say\">«А Балдуїн, граф Фландрський, виховав малого короля Філіппа й Францією правив»</span></button><div class=\"note\" id=\"a-n1\"><p>Матері в цих словах немає.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"a-after\"><p>Обидва кажуть про одні й ті самі роки. І в кожному уривку когось немає.</p></div>\n</div>\n<p class=\"coda\">Як би ви розповіли про ці роки, щоб не загубити ні матері, ні графа?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. XXXII, примітка; грамота XIII, с. 40</span></li><li><q>А Балдуїн, граф Фландрський, виховав малого короля Філіппа й Францією правив</q> <span class=\"src-w\">Кларій у книжці Луняка, переклад із латини наш</span> <span class=\"src-id\">«Balduinus vero, comes Flandrensis, regem parvulum, Philippum, aluit, et Franciam gubernavit.»</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-tserkva\" id=\"tserkva\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Мати й син про Санліс</p>\n<h2 id=\"h-tserkva\">Одна церква</h2>\n<p>Анна й Філіпп говорять про ту саму церкву. Слова обом міг добирати писар.</p>\n<div class=\"sheet\">\n<div aria-label=\"Мати й син про Санліс\" class=\"cards\" data-pick=\"b\" role=\"group\"><div class=\"cell\"><button aria-controls=\"b-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Анна<span class=\"when\">грамота для Санліса</span></span><span class=\"say\">«на прощення гріхів короля Генріха, синів і друзів моїх та моїх власних хай моляться Богові вдень і вночі»</span></button><div class=\"note\" id=\"b-n0\"><p>Так Анна пояснює, чого чекає від каноніків.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Філіпп<span class=\"when\">грамота 1069 року</span></span><span class=\"say\">«перед тим довго була пусткою, але вона побожно й ласкаво, за душу мого батька та за свою, власним коштом її відновила»</span></button><div class=\"note\" id=\"b-n1\"><p>Син каже, якою церква була до матері й чиї то були гроші.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"b-after\"><p>Мати дивиться вперед, на молитви. Син — назад, на порожні стіни.</p></div>\n</div>\n<p class=\"coda\">Чиї слова, матері чи сина, більше кажуть вам про те, навіщо Анна взялася за цю церкву?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>на прощення гріхів короля Генріха, синів і друзів моїх та моїх власних хай моляться Богові вдень і вночі</q> <span class=\"src-w\">Epistolae, переклад із латини наш</span> <span class=\"src-id\">лист 1195</span></li><li><q>перед тим довго була пусткою, але вона побожно й ласкаво, за душу мого батька та за свою, власним коштом її відновила</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. 122</span></li></ul></details>\n</section>",
     "<section aria-labelledby=\"h-pid-sklom\" id=\"pid-sklom\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Два дослідники про два слова</p>\n<h2 id=\"h-pid-sklom\">Під склом</h2>\n<p>Перед вами «АНА РЪИНА». Двоє дослідників дивилися на ті самі літери.</p>\n<div class=\"sheet\">\n<div aria-label=\"Два дослідники про два слова\" class=\"cards\" data-pick=\"c\" role=\"group\"><div class=\"cell\"><button aria-controls=\"c-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Моріс Пру<span class=\"when\">1908</span></span><span class=\"say\">«Здається, саме власною рукою вона підписала грамоту 1063 року»</span></button><div class=\"note\" id=\"c-n0\"><p>Він каже «здається».</p></div></div><div class=\"cell\"><button aria-controls=\"c-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Дмитро Вортман<span class=\"when\">«Енциклопедія історії України», 2025</span></span><span class=\"say\">«напис зробила або сама А.Я., або хтось з руської частини її почту»</span></button><div class=\"note\" id=\"c-n1\"><p>Він залишає дві можливості. А.Я. — це Анна Ярославна.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"c-after\"><p>Літери певні. Не певна рука.</p></div>\n</div>\n<p class=\"coda\">Що б ви написали під цією грамотою в музеї, щоб не сказати більше, ніж знаєте?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>Здається, саме власною рукою вона підписала грамоту 1063 року</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. CXXXIV</span></li><li><q>напис зробила або сама А.Я., або хтось з руської частини її почту</q> <span class=\"src-w\">Дмитро Вортман, «Анна Ярославна»</span> <span class=\"src-id\">«Енциклопедія історії України»</span></li></ul></details>\n</section>",
     "<footer><p>Латинські й французькі уривки переклали ми. Джерела — у списку «Звідки ці слова». Ваш вибір ніде не зберігається.</p></footer>"
   ]
