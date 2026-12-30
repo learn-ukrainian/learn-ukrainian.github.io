@@ -121,3 +121,7 @@ Note 58 no longer claims exclusive knowledge from one chronicle. [Грушевс
 [Дашкевич, p. 68](https://web.archive.org/web/20260805133041/https://history.org.ua/LiberUA/978-966-441-031-8/978-966-441-031-8.pdf#page=68) dates the inscription to 1677, after repairs to the walls. Note 39 keeps the date and drops the absolute judgement about its evidentiary value.
 
 The final pass covered all 108 paragraph references and [Правопис 2019, §§ 23–25](https://www.ulif.org.ua/system/files/pravopus-new.pdf). § 25.2 gives «із» between consonants in 94, before с in the здобич card and before ц in the question about two pages. Quoted prepositions remain as printed. No paragraph moved.
+
+## Correction after the final reading of 0.9
+
+The note «Мовні джерела» now names «дружина» beside «город» and «домовина» among the words explained from УМІФ. The card takes its meaning from [УМІФ](https://lcorp.ulif.org.ua/dictua), record 65844. The dictionaries named in the note match those on all 53 word cards.
