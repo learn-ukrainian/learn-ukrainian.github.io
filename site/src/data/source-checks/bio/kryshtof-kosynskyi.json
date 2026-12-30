@@ -445,6 +445,63 @@
           "settled": "kept: hist19-src-kos4, c464e204 (ok). «Listy», 1868, с. 22, № 13; Лист Косинського 1592 року, знімки 1–3 — «Dan z Pijkowa miesiąca augusta ... Krzistow Kosinsky i wsitko Riczerstwo / naonczas kiedy Białą czerkiew woiował (єдина згадка про Білу Церкву в обох листах; жодного слова про п’ятьох білоцерківців немає)»."
         }
       ]
+    },
+    {
+      "page": "bio/kryshtof-kosynskyi",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 11,
+      "of": 1079,
+      "text": "43b31026",
+      "ids": "3b0ffcd7 ca9b1e57 f7b7d06e b2d116bf 78513be5 8b1d5eba afcb7e49 84eaca46 d2a4f7e1 4aacd461 705e8551",
+      "faults": [
+        {
+          "words": "0e0baea4",
+          "kind": "uncheckable",
+          "said": "Із цих двох паперів цього не видно.",
+          "why": "Checked teslenko_u_peredden.pdf (PDF pp. 8–11, printed pp. 118–121, readable), but could not open АЮЗР, ч. III, т. 1, с. 31–32: in hist20-rc4-15036e.txt, aruzr-3-1 only attaches PDF pages 28–105 (Roman-numbered preface xx–xcvii, not printed pp. 31–32), attached aruzr-3-1/page/31.jpg and page/32.jpg are corrupted UTF-8-mangled binary JPEG bytes, and sources MCP (search_sources, search_literary) holds only partial secondary excerpts (Hrushevskyi, Shcherbak); page image needed for АЮЗР, ч. III, т. 1, с. 31–32.",
+          "settled": "kept: АЮЗР, ч. III, т. 1, с. 31–32 (Janusz Ostrozkyi's complaint, one attack) and Тесленко, с. 120: neither paper mentions a second visit or explains the two dates."
+        },
+        {
+          "words": "4d4df2e7",
+          "kind": "uncheckable",
+          "said": "АЮЗР, ч. III, т. 1, с. 32 ⟨https://archive.org/details/aruzr-3-1/page/32⟩: 29 грудня.",
+          "why": "Checked aruzr-3-1 in hist20-rc4-15036e.txt (attached PDF pages 28–105 contain only the Roman-numbered preface xx–xcvii, not printed p. 32), checked attached aruzr-3-1/page/32.jpg (corrupted UTF-8-mangled binary JPEG bytes, unreadable), and searched sources MCP (search_sources, search_literary), which does not contain АЮЗР, ч. III, т. 1, с. 32; page image needed for АЮЗР, ч. III, т. 1, с. 32.",
+          "settled": "kept: АЮЗР, ч. III, т. 1, с. 32 prints «месеца декабра двадцатъ-девятого дня»."
+        },
+        {
+          "words": "28d4076e",
+          "kind": "uncheckable",
+          "said": "Януш підозрював, що Косинського хтось намовив: «снать зъ направы чиее».",
+          "why": "Checked aruzr-3-1 in hist20-rc4-15036e.txt (attached PDF pages 28–105 contain only the Roman-numbered preface xx–xcvii, not printed pp. 31–32), checked attached aruzr-3-1/page/31.jpg and page/32.jpg (corrupted UTF-8-mangled binary JPEG bytes, unreadable), and checked Hrushevskyi (iur70401.htm) and sources MCP (search_sources, search_literary), where Hrushevskyi only gives a secondary paraphrase with different spelling («снать зъ направы чиєє» instead of «снать зъ направы чиее»); page image needed for АЮЗР, ч. III, т. 1, с. 31–32.",
+          "settled": "kept: The same page prints «снать зъ направы чиее»."
+        },
+        {
+          "words": "bad26e9a",
+          "kind": "uncheckable",
+          "said": "Косинський пише, що короля ввели в оману.",
+          "why": "Checked https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg in hist20-rc4-15036e.txt (contains only the Wikimedia Commons HTML metadata page without the image or transcription), grepped all other attached sources, and searched sources MCP (search_sources, search_literary); page image needed for File:Kryshtof_Kosynsky_letter_02.jpg.",
+          "settled": "kept: Commons, Kryshtof_Kosynsky_letter_02.jpg reads «A za daniem sprawÿ onass slug W. Kro. Mczi … przes Pana starostę Trębowelskie° omÿlneÿ … on Decret bÿl od W. Kro: Mczi skasowanÿ». Тесленко, с. 115, 121: the starosta of Terebovlia was Якуб Претвич."
+        },
+        {
+          "words": "01cae3fb",
+          "kind": "uncheckable",
+          "said": "Лист Косинського 1592 року, знімок 2 ⟨https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg⟩: «omÿlneÿ», тобто неправдивої, справи королеві…",
+          "why": "Checked https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg in hist20-rc4-15036e.txt (contains only the Wikimedia Commons HTML metadata page without the image or transcription), grepped all other attached sources (Teslenko 2024, pp. 115, 121 confirms Yakub Pretvych as Terebovlia starosta, but does not contain the 1592 letter), and searched sources MCP (search_sources, search_literary); page image needed for File:Kryshtof_Kosynsky_letter_02.jpg.",
+          "settled": "kept: Commons, Kryshtof_Kosynsky_letter_02.jpg reads «A za daniem sprawÿ onass slug W. Kro. Mczi … przes Pana starostę Trębowelskie° omÿlneÿ … on Decret bÿl od W. Kro: Mczi skasowanÿ». Тесленко, с. 115, 121: the starosta of Terebovlia was Якуб Претвич."
+        },
+        {
+          "words": "65d33430",
+          "kind": "uncheckable",
+          "said": "копа: Шістдесят штук. Тут — шістдесят литовських грошів. УМІФ · СУМ-20 (копія slovnyk.me) · ЕІУ, «Копа»",
+          "why": "Checked УМІФ (query_ulif_records, entry 101481 «копа́»: headword/paradigm only, no monetary gloss) and СУМ-20 mirror (query_sum20: sense 2 confirms «Одиниця лічби, що дорівнює 60», while sense 3 only gives 50 kopecks, not 60 Lithuanian groschen); the cited historical source ЕІУ, «Копа» (https://history.org.ua/?termin=Kopa) and Krykun (https://history.org.ua/LiberUA/978-617-607-240-9/978-617-607-240-9.pdf) are not attached in hist20-rc4-15036e.txt and were not found in sources MCP (search_sources, search_literary, query_wikipedia_cached).",
+          "settled": "kept: ЕІУ, т. 5, «Копа»: «в 17 ст. копа становила 75 польс. грошей або 60 литов. грошей». The form «литовських грошів» follows УМІФ entry 55674."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -456,8 +513,8 @@
     "chapters 1": "9216705c 6c691428 6280b187 77769f66 7a5dd581 faf921fe d2fddcd1 b3fb21b7 429ab4f3 3ece45cf a7ead5ae f0c33026 dd2edaa3 cad91b7b 154761f3 7fd6b2fe 2b23bdb0 6c0db570 ac0c3893 959703cc f2441909 c0ef58ea 8fb73c39 ec06b623 85c7f29f 70db880f c7afdc1a 504568dd c6e7bad0 783ef3a5 28ee194e 2151fa83 1ade758a 038a2306 1b9fb004 05efcf96 0c4da23c c0655278 e88ce5bd 4ed6dbd0 16a9ca7b f8f810c5 bbb57178 914876db",
     "chapters 2": "a4e10ba1 29ce48c5 9afdb2b4 e07bc8cb ae7b3bd8 3d155989 4b6472e3 631fc67b 617fbf30 ac0fe129 b4025bc6 2e48f950 fd67d8c2 f5c946bc 087654b5 b22ac8b2 38679374 f46e7400 c3b1d03b 866ccf45 69339530 e4110742 2f3a1903 d766aa04 72d13f3f b47a9b4a 6ac75bf8 1af9f4bc 3878cc87 584b0ff9 8d11e470 42855090 58aee7ac 4faef89d fc4442ec 911d31e9 955b005a 41305cfa 8b584190 3ac6d604 b6a487c1 1b4956ee 0de971a5 3bd9a83f 3c682deb 693250fc 5e58c0fd dc5f10fe 793820ad 6b9b1fce 3faa663c 57c1f1dd dd9edbb4 f6439d9b fbbdebcc 7ad2db87 1312ffff ed6f1916 99bb0fa7 5b727a5e 597c2d69 a0ab4801 91353ca0 173f3a7e 91d842ec f592b828 5246eae2",
     "chapters 3": "d7283dd4 0fbb768f 272ba34e 5d5b11c9 8579e7b3 92d9dc08 14c8666f 4140b6ae 676594fa 1c4a4d40 efc91388 a4262b64 861e16b8 dcb4b63c eabc98d0 4ba96a80 86906cb9 c41fa5f9 fbbee777 d7bb8e1a 7b496393 fcfa3c64 0804f844 e369a3f4 0d2d4170 ee98a5ee c90ce28a 435393f2 77b375f2 2b8df19f 73b60b01 59840566 e0cc8395 f1d6c4ed aa7a411c ea7d87aa c7d01e61 4aa44c2e e2aed41b d5dc8822 1d6a53a1 7c657d71 528fe76f 9f23dd73 dab184f8 e6077c69 f0a18a82 a05166ae eb1dbf85 ebb660b0 5630776f 57b1bd0a d7daa26f 52173d48 b56a72f5 c67ae4eb 1d0242be 02ff8925 d2feb91f c944274d 7f4a3ce1",
-    "chapters 4": "ef4d869f 507118de 005b63a2 68ae5950 091f192f 1b498157 b39bf8a7 00c595ae 2e48063d b5894953 1c0bf26b ae4a3386 9bd1e658 0b3cd4d9 d2997cfd d850db4a 09dded7f 48efaf81 000dee7b 8fe353cd 43b134d8 f0304578 d827a14c 5eb8148a 5d858d72 fff6566c 6efb968a c3f64266 9f12fb46 a27cee04 5cb4f994 b2d511ac 22180f3e 47e5f438 b4173e50 fa4dc928 c6bf67f1 2c0877c7 245f0f24 8b84452d a2e37c97 2545ba70",
-    "chapters 5": "c44ee264 2addcbd9 bc446ce1 d1b4480f d96bbb9f a4fbefd0 5d75923d 4b4cb7ff 1584f00e ed8dcead 3224e4d4 a48fceb2 8a7110d3 7f482a55 51247622 78960ff2 cf84814a 92da85bc ab8eb8f7 f6b046ba a63e0d05 1cb49bd9 caed68ff 26a8cd6f ba960d71 a72c7eb6 cbe5a249 e279a7ad c08f3309 6d3e7b99 7e2f45fd f2151fb2 2c297d96 5fbc7b2c c21a6f49 897ad480 699c8878 172f9fe2 3b8487e1 8f2cee8b 62e877a9 8bf38638 982397a8 eb5c2064 01f222a2 a0b65959 4508431c e95e07d3 e402c12e 7943fbf0 89be97ee 799587a5 eabfb6be ae506b39 382dc5c1 e99c3061 52808621 9a5692a3 a57df7be 25afae11 9573a2a8 40c8457e 89c804ee 03c56cee 8ca9c5bd b810bb10 d4cbf66e a39bd71a d61b176b ff144577 83a33ec0 fc21b2c2 be21606e 7ae4e9f6 5264afe5 5a4984aa ab96aaf2 ac9e3c5d c1b7b4e2 9a3e7f26 a627d35b 51699e56",
+    "chapters 4": "ef4d869f 3b0ffcd7 005b63a2 68ae5950 091f192f 1b498157 b39bf8a7 00c595ae 2e48063d b5894953 1c0bf26b ae4a3386 9bd1e658 0b3cd4d9 d2997cfd d850db4a 09dded7f 48efaf81 000dee7b 8fe353cd 43b134d8 f0304578 d827a14c 5eb8148a 5d858d72 fff6566c 6efb968a c3f64266 9f12fb46 a27cee04 5cb4f994 b2d511ac 22180f3e 47e5f438 b4173e50 fa4dc928 c6bf67f1 2c0877c7 ca9b1e57 f7b7d06e b2d116bf 78513be5",
+    "chapters 5": "c44ee264 8b1d5eba bc446ce1 d1b4480f d96bbb9f a4fbefd0 5d75923d 4b4cb7ff 1584f00e ed8dcead 3224e4d4 a48fceb2 8a7110d3 7f482a55 51247622 78960ff2 cf84814a 92da85bc ab8eb8f7 f6b046ba a63e0d05 1cb49bd9 caed68ff 26a8cd6f ba960d71 a72c7eb6 cbe5a249 e279a7ad c08f3309 6d3e7b99 7e2f45fd f2151fb2 2c297d96 5fbc7b2c c21a6f49 897ad480 699c8878 172f9fe2 3b8487e1 8f2cee8b 62e877a9 8bf38638 982397a8 eb5c2064 01f222a2 a0b65959 4508431c e95e07d3 e402c12e 7943fbf0 89be97ee 799587a5 eabfb6be ae506b39 382dc5c1 e99c3061 52808621 9a5692a3 a57df7be 25afae11 9573a2a8 40c8457e afcb7e49 84eaca46 8ca9c5bd d2a4f7e1 4aacd461 a39bd71a d61b176b ff144577 83a33ec0 fc21b2c2 be21606e 7ae4e9f6 5264afe5 5a4984aa ab96aaf2 ac9e3c5d c1b7b4e2 9a3e7f26 a627d35b 51699e56",
     "chapters 6": "c7e4ddc5 59340f16 b98a392b 48719e49 6919a0ba a4fada87 cdec2f3d 51c74b6e 1217ce26 5f42a47d 17923d3b 69ec9506 8e6026dc 6de7d6f9 1e261440 114abd72 d546d795 64b6e424 560177c5 7982bb34 1db658ce 2b21a06b 362543a5 e8c3eede 253ddd99 a61446fe 8ac2a1c3 ce5417a1 620f5c2f 690d0226 21f095cd 0e9fa04e bbcbf230 9bc45b8e f385e351 4bae6a9b 94a38741 0f6d4a77 8f68ea7f c7eee9c6 cab89946 67bfa6de bceb3e67 583823bd 0b9171a3 f01ec53c 507c23ce f730e830 23e2b059 ff63baec fbd48f57 e831d740 46ff8a7c e84782bb ab7e4290 acee41ec 8b750750 564d4834 c8866e35 03520b3e 21ec1c43 c9f127d0 2738efc1 70e67341 66aff129 9c629d84 75d5705a 7e6d3ecb b44320b8",
     "chapters 7": "1b257e9b ef89245a 079e51a2 6e0670cc 5f8a3f55 defd1c6b 8b6037b9 71159bdc 8e047bb1 50bafb85 949d1778 eb13c170 4ff2d113 e5dac881 f21d75b2 aad06067 33379dd5 0bde7498 c56b5011 7e9bb5e9 0661de8f 8eed69ae 28b4bb4d 1d3e219a ba046599 fe9985c0 dd0face4 5e56ccc8 ac4866f5 6f03a9ea 5b50e383 f1030858 aa544002 02048042 780ca0d0 1f84fbe0 ecb2f416 f77febed 451411a2 4945b24f 6b24cd9e 9436941c d6e2605b 8345f74f 744df8ff 4692de42 0288801a 226ff9aa 6221debd 11471f1f 4e405816 2d5beda7 c199d45c 73b60b01 de1a8b0c 44846cff 0b4b18c9 d278b5d3 1518a11e 5004c735 0ac13412 66d46f10 be8d362b",
     "chapters 8": "e6296652 f1de1462 0579cb82 bae370a7 1b1d2479 4eef856c b57fe274 e56cb8f5 29720884 34c9bb35 91915ed8 4dd12277 20ee0452 abcf96d4 2ad121c9 42bcc187 d38e1726 01442fe5 a753cbc5 12359766 5497525f 52904736 1841868e 78fa1ba4 e7314643 3fa99c86 7f7369f8 19207ab8 c950af79 613c1b1e 959ff5a4 09465239 9a9582df 8f15f9af 19e1bd87 d551581e 0edd86f2 8d2a7c1e 14be849a f881ab17 2bc71906 89788f20 4d953fb2 d0aff77e 1db3a164 6472fa29 ade64519 12a3978f f8238c81 2eceeeae a0c134e0 936b4c55 8df994c0",
@@ -465,7 +522,7 @@
     "chapters 10": "0aeff75f 785ebcd8 3d30cbd3 fd8fa6a6 30fe3de5 53d132c4 0642450f a6ca7ea6 ce7182fb e657ddd7 0a3266d0 5e9a933c 627c922f dad236c6 d18d8b00 0efcf21d 089ca03f 891acf71 ee8ed223 97a010bd 6107adc5 4ae231fd 53818039 49256a2f 43cf1fd0 c59e7631 cc05c86f 1a96e1f6 e146db03 8aa2dc2e 98797335 542675e8 ff521506 6c19b394 7e22f8be c3e729ba 1537dfec",
     "maps": "17e45085 345c5a3e",
     "stops": "17e40aef 06b72621 5e529481 97827af0 71d28d59 db68a861 efb372b5 04cf38c3 1e4dbc97 6c45c3cf 7a6fd555 bcbb20cf",
-    "glossary": "b67fc6f8 51e9e75f 4b2e1fd5 2edf89e4 c1efe0b0 6852a8d3 53579cb2 af2b7e00 0100f943 3e5c0b6d c77a027e 32c080cf abc47d70 a235e6cc c401760a fbff38a1 2e9b4902 65584271 b1362d0e 12f9fbd0 c8bb47b6 ecd19df3 8f12ed4c 4c084599 facf6b51 702e58c8 27f219b2 5625ad4a 0c163100 3b9bd18e 6a186ee1 e637e782 d923b4b9 9f566aa5 f8948b12 873d61d3 fa6e6086 0e50af02 88ea3f09 419d00c9 cbcbe75f aa432379 de3deca1 1935cf24 d68d6103 ba4f60b2 4bc2f6f6 f7fc70db 19839e7b 03226bd3 cf56972b ad497bcf 2b446bf8 e6bd4d82",
+    "glossary": "b67fc6f8 51e9e75f 4b2e1fd5 2edf89e4 c1efe0b0 6852a8d3 53579cb2 af2b7e00 0100f943 3e5c0b6d c77a027e 32c080cf abc47d70 a235e6cc c401760a fbff38a1 2e9b4902 65584271 b1362d0e 12f9fbd0 c8bb47b6 ecd19df3 8f12ed4c 4c084599 facf6b51 702e58c8 27f219b2 5625ad4a 0c163100 3b9bd18e 6a186ee1 e637e782 d923b4b9 9f566aa5 f8948b12 873d61d3 fa6e6086 0e50af02 88ea3f09 419d00c9 cbcbe75f aa432379 de3deca1 1935cf24 d68d6103 ba4f60b2 4bc2f6f6 f7fc70db 19839e7b 03226bd3 cf56972b 705e8551 2b446bf8 e6bd4d82",
     "years": "8bab7e5c d40dfaa7 60d411a8 846170da 93b81175 4baf3a5c 05b94a0c 29f03183 d7d091a9 a03e3129 0de83e6e c6d05ebd 25a3d870 eafe5a01 9a6fe523 a1bcd14d f15a6be9 d8da827e d0d27bbe 9b2f53ba 48830bec 50f09df9 284271af 7132ebd3 94d5afb3 f102f5c8 40d585fc df2a43ff 2d7061fc 72e401a2 4c37fb6c 07d1d31c 74707da4 14fcea01",
     "family": "fd4d172e f32b55bb 859533ef 711e138a 85a56c8e 75c1f45e 36706698 ef09f2c8 41883b53 4ab9c5d0 94a20d1b ea40f18c 9e12e49c 4ce473ab edaee390 e1624580 d9f9618e b0b91f6d ad316530",
     "world": "9d655f90 e4832d81 6dc9ca93 2f645268 223568a5 dace680c cfe62125 de637a99 cc6e4e85",
