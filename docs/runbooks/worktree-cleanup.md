@@ -75,7 +75,7 @@ retain their existing scratch-cleanup behavior.
 
 ### Remove helper-created trees (#12602)
 
-`scripts.dispatcher.git.create_worktree` records the creating actor and checkout
+`lu_machinery.dispatcher.git.create_worktree` records the creating actor and checkout
 identity under the owning repository's Git common directory,
 `lu-worktree-creators/`. Callers can pass `creator_actor="claude-driver"`.
 The default actor is the dispatch task identity, or the local uid outside a task.
@@ -86,7 +86,7 @@ After every borrowing task is terminal, remove the tree without
 `--owner-task-id`:
 
 ```bash
-"$PRIMARY_REPO/.venv/bin/python" -m scripts.orchestration.worktree_claims remove \
+"$PRIMARY_REPO/.venv/bin/python" -m lu_machinery.orchestration.worktree_claims remove \
     .worktrees/dispatch/claude/source-author --reason 'terminal helper borrowers' --json
 ```
 
@@ -105,7 +105,7 @@ The remover never forces helper removal. Branch refs remain unchanged.
 For a helper tree created before this fix, attest its provenance once:
 
 ```bash
-"$PRIMARY_REPO/.venv/bin/python" -m scripts.orchestration.worktree_claims attribute-helper \
+"$PRIMARY_REPO/.venv/bin/python" -m lu_machinery.orchestration.worktree_claims attribute-helper \
     .worktrees/dispatch/claude/source-author --actor claude-driver \
     --reason 'pre-fix dispatcher helper creation' --json
 ```
@@ -129,7 +129,6 @@ If either command refuses, resolve its stated condition without forcing removal.
 | `sibling_git.worktree_remove` | Shared locked remover; preservation uses the public control plane. |
 | `task_family.git_safety.remove_unclaimed_worktree`: executor cleanup | Shared locked remover. |
 | `worktree_claims remove`, `wt.sh`, RB2 failed-dispatch cleanup | Guarded CLI, then shared locked remover. |
-| `tmp_leak_sweep._remove_path`: `shutil.rmtree` | Refuses linked worktree markers, including nested checkouts and unreadable scans. |
 | `review.isolation._remove_review_temp_tree`: `shutil.rmtree` | Repairs review permissions without following symlinks, then refuses linked worktree markers, nested checkouts and unreadable scans before deletion. Root symlinks are refused; the orphan sweep reports refusals as errors. Plain temporary trees and disposable clones remain eligible. |
 
 The remaining recursive deletion and `rmdir` hits operate on runtime leases,
@@ -544,7 +543,7 @@ The worktree reaper (the common reaper, the post-task reaper and the
 dispatch-admission disk reaper) and its `learn-ukrainian-worktree-reaper`
 service and timer are gone: the dispatcher removes each task's own worktree
 when the task settles. Remove one leftover worktree by hand with
-`python -m scripts.orchestration.worktree_claims remove <path> --owner-task-id <id> --reason '<why>'`.
+`python -m lu_machinery.orchestration.worktree_claims remove <path> --owner-task-id <id> --reason '<why>'`.
 On a host that still has the units installed:
 
 ```bash
@@ -559,11 +558,11 @@ systemctl --user daemon-reload && systemctl --user reset-failed
 Untracked files that a shell call left in the primary checkout itself are a
 separate path: `lu_machinery.hygiene.primary_dirt_cleanup` removes only the files
 an audit record proves the calling session created
-([`primary-checkout-dirt.md`](primary-checkout-dirt.md), #11253).
+([`primary-checkout-dirt.md`](https://github.com/agentic-machinery/machinery/blob/main/docs/runbooks/primary-checkout-dirt.md), #11253).
 
 Every worktree removal goes through one guarded chokepoint (#8610): Python
 callers use `worktree_claims.remove_unclaimed_worktree`, and shell and YAML
-callers use `python -m scripts.orchestration.worktree_claims remove PATH`
+callers use `python -m lu_machinery.orchestration.worktree_claims remove PATH`
 (`lu_machinery/wt.sh clean`, the RB2 trail's `cleanup_failed_worktree`). Holding
 the per-worktree lock dispatch holds from attach until its task record is
 published, it runs the caller's ownership proof, proves a forced target clean,
@@ -575,8 +574,6 @@ The shared remover checks approved deletion roots for forced removals. Non-force
 callers retain Git's ordinary removal
 rules, including sibling worktrees created by `wt.sh` and task-family cleanup
 when `TMPDIR` is unset.
-`tests/orchestration/test_worktree_removal_invariant.py` fails on any other
-removal call site under `scripts/`.
 
 Callers and their ownership proofs:
 
@@ -949,70 +946,9 @@ pre-flight warning). Probe:
 
 Uninstalling preserves receipts and logs for audit and recovery.
 
-## Ad-hoc `/tmp` leak sweep
+## System temporary files
 
-Agents sometimes leave full clones under `/tmp` outside the formal review isolation
-prefixes (`review-6621`, `pr6591-exact-*`, `lu-*`, local CI fixtures). Those trees do
-not match `sweep_review_temp_orphans` and will refill the disk within hours.
-
-```bash
-# dry-run
-.venv/bin/python -m lu_machinery.orchestration.tmp_leak_sweep
-
-# apply
-.venv/bin/python -m lu_machinery.orchestration.tmp_leak_sweep --apply
-```
-
-The scheduled git-hygiene runner (`scheduled_worktree_cleanup.py`) invokes the same
-sweep after the review-temp reaper. Age gates: 2h normally, 30m when free space is
-below the configured pressure floor. Live and liveness-unknown paths are skipped (see below for the proof).
-
-### Atlas/QA legacy residue (#8738)
-
-Only five exact names are ever auto-deleted by the sweep, once the age, ownership and
-liveness gates pass: the #8307 Atlas 410k outputs `atlas-8307-410k-final.db`,
-`atlas-8307-410k-r2.db`, `atlas-8307-synthetic-410k.json`, and the #8686 QA scratch
-directories `qa-8686-ui-r2`, `qa-8686-exercises-r2`. Every other `atlas-<n>-*` /
-`qa-<n>-*` entry is **inventoried** (`inventory_only` count and list in the report)
-but never deleted without fresh ownership proof. Names containing `promotion`, and
-any `decision*.yaml`/`.yml`, are protected: never deleted, never listed as residue.
-
-Liveness is not `pgrep -f` alone. The actual proof required before a deletion is
-both of:
-
-1. `pgrep -f <path>` exits 1 (no command line of any user names the path); and
-2. a `/proc` walk in which **every** process except the sweep itself was fully
-   probed (scheduler state, command line, working directory, environment, open
-   descriptors) and none references the path or a descendant.
-
-Every process is probed the same way regardless of its owner. A foreign-uid
-process can hold a world-readable legacy file open without naming it on its
-command line, so ownership is never treated as proof of absence. Any process that
-refuses inspection of any probe, for any reason (`EACCES`/`EPERM` from a
-non-dumpable same-uid daemon, a root-owned service or a kernel thread, `EIO`, an
-unreadable `stat` or `cmdline`), makes the verdict unknown, and unknown preserves
-the entry (`skipped` reason `liveness_unknown`, distinct from `live_process`). Only
-two things turn an unreadable process into "holds nothing": `/proc/<pid>` has
-vanished (the process exited), or its state is zombie/dead. A host without `/proc`
-(macOS) cannot detect a process that holds a candidate as its cwd or through an
-open descriptor, so a negative `pgrep` there is `liveness_unknown`, never clear.
-
-Consequence: the legacy auto-sweep is **inventory-only in practice**. On the
-primary Linux host, root-owned services and kernel threads deny cwd/fd/environ to
-the sweep's uid, and `systemd --user`, `(sd-pam)`, `ssh-agent`, `sshd-session` are
-non-dumpable same-uid daemons, so every deletable candidate is reported as
-`liveness_unknown` and nothing is deleted (verified on 2026-09-24 after this
-change: `path_liveness` on a fresh, unreferenced path returned `unknown`; 94
-same-uid processes probed clear, 4 same-uid and every foreign-uid process were
-unknown). On macOS the sweep is inventory-only by construction. That is intended:
-the legacy allowlist is a best-effort drain, and the reliable path for large
-residue is the managed `task-scratch` lifecycle below, whose recovery proves
-ownership from recorded metadata instead of guessing from `/proc`. Drain legacy
-names by hand after confirming with `lsof`/`fuser` that nothing holds them.
-
-The managed `task-scratch` namespace, every scratch root (`/var/tmp/lu`, the
-`<tmp>/lu-scratch` fallback, `$LU_RUNTIME_TMP_BASE_ROOT`) and their ancestors are
-excluded from the scan even when a basename matches a pattern.
+The hourly `lu_machinery.hygiene.tmp_sweep` service handles system temporary files.
 
 ## Claude session scratch and one-off reporting (#8783)
 
@@ -1050,7 +986,7 @@ resuming sessions during an apply run; use dry-run when that cannot be ensured.
 To inspect session scratch independently:
 
 ```bash
-.venv/bin/python -m scripts.maintenance.claude_session_scratch
+.venv/bin/python -m lu_machinery.maintenance.claude_session_scratch
 ```
 
 Add `--rollover-root .agent/thread-rollovers/claude` to read confirmed lineage
@@ -1143,7 +1079,7 @@ entirely; migrate each producer by pointing its output flags at
 "$PRIMARY_REPO/.venv/bin/python" -m lu_machinery.tools.task_scratch recover --apply
 ```
 
-`scheduled_worktree_cleanup.py` runs the same recovery after the `/tmp` leak sweep.
+`scheduled_worktree_cleanup.py` runs the same recovery during scheduled cleanup.
 A lease is reclaimed only when **all** of the following hold:
 
 1. the entry is a plain directory owned by the current uid on the namespace's device,
