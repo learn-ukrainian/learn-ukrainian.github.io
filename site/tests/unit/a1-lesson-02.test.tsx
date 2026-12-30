@@ -101,7 +101,7 @@ describe('A1 lesson 2: words and voices', () => {
   test('defect class: a line of a conversation is said in the voice of another person, or has no English beside it', () => {
     const rows = blocks.flatMap((block) => ('table' in block && !block.head ? block.table : [])).filter(([, said]) => said.startsWith('{'));
     expect(rows.length).toBeGreaterThan(10);
-    const cast: Record<string, string> = { Olena: 'Leda', Nina: 'Gacrux', Dad: 'Puck', Someone: 'Leda', You: 'Gacrux' };
+    const cast: Record<string, string> = { Olena: 'Autonoe', Nina: 'Gacrux', Dad: 'Puck', Someone: 'Achernar', You: 'Gacrux' };
     for (const [speaker, said, english] of rows) {
       const recording = recordings[said.slice(1, -1) as data.Key];
       expect(recording.voice, said).toBe(`computer-${cast[speaker]}`);
@@ -331,7 +331,7 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     expect(exercises.talk.map(({ audioUrl }) => file(audioUrl)!.replace('.mp3', ''))).toEqual(read);
     for (const { speaker, text, audioUrl } of exercises.talk) {
       const { voice, uk } = recordings[file(audioUrl)!.replace('.mp3', '') as data.Key];
-      expect(voice, text).toBe(speaker === 'Olena' ? 'computer-Leda' : 'computer-Gacrux');
+      expect(voice, text).toBe(speaker === 'Olena' ? 'computer-Autonoe' : 'computer-Gacrux');
       expect(uk).toBe(text);
     }
     expect(exercises.talk.filter(({ speaker }) => speaker === 'You')).toHaveLength(3); // “your three lines”

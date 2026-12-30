@@ -99,7 +99,7 @@ Only letters of lessons 1 and 2 are printed in Ukrainian words, apart from Пр�
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s and the computer voices Leda, Gacrux and Puck. Only the five lines of exercise 10 are by others.
+Two kinds of recordings: Anna Ohoiko’s and the computer voices Leda, Autonoe, Achernar, Gacrux and Puck. Only the five lines of exercise 10 are by others.
 
 | Word | Voice | File |
 | --- | --- | --- |
@@ -117,7 +117,9 @@ Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn
 
 | Computer voice | Who |
 | --- | --- |
-| Leda | Olena, the woman at the door, the captions, the sentences of explanations and exercises, the café order |
+| Autonoe | Olena |
+| Achernar | the woman at the door |
+| Leda | the captions, the sentences of explanations and exercises, the café order |
 | Gacrux | Nina and the learner: her part in exercise 13 and the reply at the door |
 | Puck | Dad |
 

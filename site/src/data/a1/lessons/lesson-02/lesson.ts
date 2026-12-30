@@ -14,7 +14,7 @@ import { chest } from './scenes';
  */
 const anna = 'https://www.ukrainianlessons.com/';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Computer = 'computer-Leda' | 'computer-Gacrux' | 'computer-Puck';
+type Computer = 'computer-Leda' | 'computer-Autonoe' | 'computer-Achernar' | 'computer-Gacrux' | 'computer-Puck';
 type Voice = 'anna' | 'podorozhi' | Computer;
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
@@ -24,6 +24,8 @@ const ohoiko = by('anna', anna);
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const line = (voice: Computer) => (uk: string, en: string): Recording => ({ uk, en, voice, source: gemini });
 const leda = line('computer-Leda');
+const olena = line('computer-Autonoe');
+const stranger = line('computer-Achernar');
 const nina = line('computer-Gacrux');
 const dad = line('computer-Puck');
 
@@ -49,29 +51,29 @@ export const own = {
   'metro-word': leda('метро́', 'metro'),
   // Five lines of a free course, whole and unchanged, as its licence asks. The page does not write them down.
   podorozhi: by('podorozhi', 'https://podorozhiua.com/')('Оди́н. Це метро́. Два. Я Окса́на. До́брого дня! Три. Це банк. Чоти́ри. Приві́т! Я Лука. П’ять. Це о́пера.', 'five short lines', '1-0/1-3m/'),
-  // The conversations. Olena is Leda, Nina is Gacrux and Dad is Puck. Each line is cut from the take of its whole conversation.
+  // The conversations. Olena is Autonoe, Nina is Gacrux and Dad is Puck. Each line is cut from the take of its whole conversation.
   'hall-nina-voice': nina('Це ма́ма?', 'Is that your mum?'),
-  'hall-olena-confirm': leda('Так, це ма́ма.', 'Yes, that’s Mum.'),
+  'hall-olena-confirm': olena('Так, це ма́ма.', 'Yes, that’s Mum.'),
   'guest-dad-guess': dad('Це Окса́на?', 'Is that Oksana?'),
-  'guest-olena-correct': leda('Ні, це не Окса́на. Це Ні́на.', 'No, it’s not Oksana. It’s Nina.'),
+  'guest-olena-correct': olena('Ні, це не Окса́на. Це Ні́на.', 'No, it’s not Oksana. It’s Nina.'),
   'juice-nina-juice': nina('Це сік?', 'Is this juice?'),
-  'juice-olena-juice': leda('Так, це сік.', 'Yes, it’s juice.'),
+  'juice-olena-juice': olena('Так, це сік.', 'Yes, it’s juice.'),
   'poppy-nina-first-parcel': nina('Тут мак?', 'Is this the poppy one?'),
-  'poppy-olena-village': leda('Ні, тут село́.', 'No, that’s the village one.'),
+  'poppy-olena-village': olena('Ні, тут село́.', 'No, that’s the village one.'),
   'poppy-nina-next-parcel': nina('А тут?', 'And this one?'),
-  'poppy-olena-poppy': leda('Так, тут мак!', 'Yes, that’s the poppy one!'),
+  'poppy-olena-poppy': olena('Так, тут мак!', 'Yes, that’s the poppy one!'),
   'back-door-nina-noise': nina('Це кіт?', 'Is that the cat?'),
-  'back-door-olena-dad': leda('Ні, це не кіт. Це та́то!', 'No, it’s not the cat. It’s Dad!'),
+  'back-door-olena-dad': olena('Ні, це не кіт. Це та́то!', 'No, it’s not the cat. It’s Dad!'),
   'cat-nina-find-cat': nina('А кіт тут?', 'Is the cat in here?'),
-  'cat-olena-window': leda('Ні, там.', 'No, he’s out there.'),
-  'olena-hi': leda('Приві́т!', 'Hi!'),
+  'cat-olena-window': olena('Ні, там.', 'No, he’s out there.'),
+  'olena-hi': olena('Приві́т!', 'Hi!'),
   'guest-hi': nina('Приві́т!', 'Hi!'),
-  'olena-juice': leda('Сік?', 'Juice?'),
+  'olena-juice': olena('Сік?', 'Juice?'),
   'you-yes-please': nina('Так, будь ла́ска!', 'Yes, please!'),
   'guest-thanks': nina('Дя́кую!', 'Thank you!'),
-  'olena-offer': leda('Будь ла́ска!', 'You’re welcome!'),
-  // At the door Leda is a woman with heavy bags. Gacrux is the learner, as at Olena’s table.
-  'welcome-thanks': leda('Дя́кую!', 'Thank you!'),
+  'olena-offer': olena('Будь ла́ска!', 'You’re welcome!'),
+  // At the door Achernar is a woman with heavy bags. Gacrux is the learner, as at Olena’s table.
+  'welcome-thanks': stranger('Дя́кую!', 'Thank you!'),
   'welcome-reply': nina('Будь ла́ска!', 'You’re welcome!'),
   // The captions of the pictures, and the sentences of the explanations and the exercises.
   'olena-this-is-mum': leda('Це ма́ма, а це та́то.', 'This is Mum, and this is Dad.'),
@@ -88,7 +90,8 @@ export const own = {
   'a-village': leda('Це село́.', 'This is a village.'),
   'a-cinema': leda('Це кіно́.', 'This is a cinema.'),
   'yes-cat': leda('Так, це кіт.', 'Yes, it’s the cat.'),
-  'no-not-cat': leda('Ні, це не кіт.', 'No, it’s not the cat.'),
+  // Olena’s answer from the back door, alone.
+  'no-not-cat': olena('Ні, це не кіт.', 'No, it’s not the cat.'),
   'no-not-poppy': leda('Ні, це не мак.', 'No, it’s not a poppy.'),
   'not-juice': leda('Це не сік.', 'This isn’t juice.'),
   'no-nina': leda('Ні, це Ні́на.', 'No, this is Nina.'),
@@ -509,7 +512,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words and phrases from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `Everything else outside exercise 10 is read by three computer-made voices from [Google Gemini](${gemini}). Leda speaks for Olena and the woman at the door. She reads the lines under the pictures, the sentences in the exercises and the café order. She also reads the words for ${listed.format(ledaWords.map((key) => named(recordings[key].en)))}. Gacrux is Nina and reads your lines. Puck is Dad.`,
+      `Everything else outside exercise 10 is read by five computer-made voices from [Google Gemini](${gemini}). Autonoe is Olena, and Achernar is the woman at the door. Leda reads the lines under the pictures, the sentences in the exercises and the café order. She also reads the words for ${listed.format(ledaWords.map((key) => named(recordings[key].en)))}. Gacrux is Nina and reads your lines. Puck is Dad.`,
       `The five lines in exercise 10 are the unchanged recording from [PodorozhiUA](${recordings.podorozhi.source}) by Alla Nedashkivska and Olena Sivachenko ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).`,
       `The cat sits on [a painted chest](${honchar}2964) used in the Chernivtsi region. The windmill in the painting of the village follows [a decorated egg](${honchar}1083) from Novyi Dorohyn. Both are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
