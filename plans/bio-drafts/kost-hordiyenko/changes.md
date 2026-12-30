@@ -448,7 +448,7 @@ The narrative still has 63 paragraphs. The author’s notes retain the 937 origi
 
 The scope of a gap matters. The article by Stanislavskyi supplies a region and a college. The account of the council reports a decision. Ohloblyn describes the soldiers’ morale. Paragraphs 4, 21, 24 and 34 and the corresponding notes now name what those accounts leave out. Paragraph 59 retains the explicit gap recorded by Horobets on p. 127. The account of the fortresses, the request for help, the Prut truce and the two definitions now stay within the cited passages. The bibliography follows the actual starts and ends of the adjacent essays on pp. 109–131 and 132–148. The photograph and both credits describe the 2014 view.
 
-The shared family heading still awaits the series lead’s option for «Сучасники». The entry now uses «Місця цієї історії» in place of «Куди можна поїхати». The places section now warns against travel and cites the separate entries for Respublikanets, Kapulivka and Oleshky. The closing guillemet already touches «вольностей» in the text, Markdown and expanded browser view.
+The list and its source link now use «Сучасники» under the heading option added in #15157. The entry now uses «Місця цієї історії» in place of «Куди можна поїхати». The places section now warns against travel and cites the separate entries for Respublikanets, Kapulivka and Oleshky. The closing guillemet already touches «вольностей» in the text, Markdown and expanded browser view.
 
 ### Optional reading points
 
@@ -481,11 +481,11 @@ In row 209 (e44d8ae8 → 2e6f0946), «На допомогу Яковлєву п�
 
 ## Teacher readings of edition 0.9
 
-Gemini 4 Neon read four successive texts. The [teacher record](../../teacher-reads/bio/kost-hordiyenko.json) pairs the second reading (the required correction in paragraph 22) with the fourth (the current text). Its earlier plan is the one the teacher received for both of the first two readings. The first and third answers below belong to different text and plan combinations. Neither counts as a reading of the current text.
+Gemini 4 Neon read four successive texts. The [teacher record](../../teacher-reads/bio/kost-hordiyenko.json) pairs the second reading (the required correction in paragraph 22) with the fourth (before the heading and paragraph 30 note changed). Its earlier plan is the one the teacher received for both of the first two readings. The first and third answers below belong to different text and plan combinations. Neither counts as a reading of the current text.
 
 | Reading | Text | Finished in UTC | Result |
 | --- | --- | --- | --- |
-| hist20-teach-kost | 4510c4db95 | 2026-12-29T14:40:03Z | Four required points. The family heading remains open with the series lead. The closing mark was checked and retained. The place name and travel heading were corrected. |
+| hist20-teach-kost | 4510c4db95 | 2026-12-29T14:40:03Z | Four required points. The family heading was open at this reading and has since been corrected. The closing mark was checked and retained. The place name and travel heading were corrected. |
 | hist20-teach2-kost | aa3dd326dd | 2026-12-30T04:41:14Z | One required point, corrected in paragraph 22 in 984e82d588. |
 | hist20-teach3-kost | 984e82d588 | 2026-12-30T06:41:51Z | No required points. This reading preceded the correction to paragraph 31. |
 | hist20-teach4-kost | 5afe143358 | 2026-12-30T09:19:32Z | No required points on the text after the correction to paragraph 31. |

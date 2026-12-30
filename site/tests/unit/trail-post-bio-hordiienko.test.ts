@@ -173,9 +173,6 @@ test('series pass preserves a neutral place heading, sourced evidence, clean Ukr
     expect(visitHtml).toContain(`href="${noteId}"`);
   }
 
-  const ev2 = story.sources.find((section) => section.id === 'ev2');
-  expect(ev2?.body).toContain('<h3><a href="#family">Люди · Рідні й близькі</a></h3>');
-
   const p30 = paragraphs.find((p) => p.n === 30);
   expect(p30?.evidence).toContain('див. розділ IX праці Оглоблина');
 
@@ -195,6 +192,11 @@ test('series pass preserves a neutral place heading, sourced evidence, clean Ukr
   try {
     const doc = window.document;
     doc.write(html);
+    const peopleHeading = doc.querySelector('#family > summary')?.textContent;
+    expect(peopleHeading).toBe('Сучасники');
+    expect(doc.querySelector('#ev2 h3 a[href="#family"]')?.textContent).toBe(
+      `Люди · ${peopleHeading}`,
+    );
     const visitHeading = doc.querySelector('#now ~ h3');
     expect(visitHeading?.tagName).toBe('H3');
     expect(visitHeading?.textContent).toBe('Місця цієї історії');
