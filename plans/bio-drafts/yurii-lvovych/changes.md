@@ -159,3 +159,8 @@ Spelling was checked across the page against §§ 23–25 and 53 of the 2019 П�
 - 4820d8d0. Used Холмська гора in the visit and the corresponding notes. The geographic index under «Холм» and the basilica’s own name for the hill agree.
 
 Checked у/в, і/й and з/із/зі across the page against §§ 23–25. The source quotations, paired conjunctions, emphatic particles, and the 87 paragraph numbers and their references stay in place. The selected edition remains 0.9.
+
+## Kholm visit, edition 0.9
+
+- ca22d882. Changed «Тут» to «У Холмі» in the visit and aligned the source tables. The chronicle (p. 436) locates the church in the city. The crypts page gives no location for Danylo’s church.
+- Optional note 49. Kept «на полях» for page margins. ULIF gives «на/у поля́х» and «На полях сторінок» under «поле», and the СУМ-20 mirror (slovnyk.me, «поле», sense 7) gives «перев. мн.».
