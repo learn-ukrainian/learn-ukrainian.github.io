@@ -92,3 +92,24 @@ I wrote [additions.md](additions.md) retrospectively, after 0.9 was already publ
 | Links and edition line | Updated 25 destinations throughout the notes, sources and visits. Five EIU articles timed out and now use readable Internet Archive copies, including Aristov's article on Sylvester. The old caves link led to the home page and now opens the reserve's caves page. Link labels are unchanged. The version tool kept 0.9, dated the correction 29 December and supplied the new change line. |
 
 Rechecked all nine decisions above. F1 stands on T075, T079 and T080 (pp. 141, 153 and 161). F2 and the repeated reference in 71 stand on the 1982 article, pp. 3, 5 and 15. F3 stands on T021–T022, which give no date for the foreigners. F4 remains an inference in 50 (T005, T034 and T072), and 59 keeps the date in words from T084. The exclusions above still stand. This preparation records no new independent verdict or reading.
+
+## First whole reading · 30 December 2026
+
+| Point | Decision and evidence |
+| --- | --- |
+| R1 | Corrected the seven letters in notes 49 and 62 against the page images of the 1989 edition, pp. 128 n. 1 and VII. Both notes and the parallel quotations now link to the scans. |
+| R2 | Declined. In the original build the Markdown and HTML read «било», and «хори». Chromium at widths 390 and 1280 measured zero pixels between each word and its closing mark. Both match Махновець, pp. 128 and 141. |
+| R3 | Removed both questions about researchers from the list of unknowns. The two remaining historical questions link to the same discussions at paragraph 20 and the conflicting accounts. |
+| R4 | Dated the article itself in reading 5. The journal dates it 29 January 2026 and Кралюк calls the attribution a myth on p. 6. |
+| R5 | Explained «мир» beside the quotation in 59 and on card 57. УМІФ 118628 gives «громада». |
+| R6 | Moved the book sense of «Літописець» to 64. Жиленко explicitly discusses Полікарп's use of the chronicle in her introduction. Card 6 remains the person in 6. |
+| O1 | Taken. Readers first need the two definitions in 9 and 15. Moved the buttons from 36 and 18, keeping their glossary numbers and both passages intact. |
+| O2 | Taken for «побіда». Card 56 marks the word as old, following ВТС. Kept «од» in 53, an УМІФ preposition (144039) and the form in Махновець, p. 153. |
+| O3 | Declined. УМІФ 41444 gives «зараховувати кого-, що-небудь до когось, чогось». The isolated correction in UA-GEC 0595 does not decide the attribution of the two texts to a decade. |
+| O4 | Taken. The first «[біля мене]» could be mistaken for Nestor's own words. Added the explanation from the exercise to 2, beside the quotation in Жиленко's translation. |
+| O5 | Declined. The spaced hyphens are in the cited electronic texts, «Читання», introduction, and «Житіє Феодосія», §49. Kept the same punctuation in both exercise copies. |
+| O6 | Taken. Matched the locative to УМІФ 111144 and the other narrative uses. Matched the source heading to «Що залишилося невідомим» so the reader can find it. |
+
+The first mentions in 12, 72 and the fifth afterword item now give the initials or name printed by Данилова and colleagues, Крайня and Жиленко. Kept the spelling of the quotation in note 12 and used Правопис §144 in the story. The sound check covered all 76 paragraphs and the surrounding text. Changed «вв» after consonants in 27, 54, the third disagreement and the dig exercise (§23), the conjunction in 15 and 53 (§24), and «з» before ц and ч in 1, 52 and 71 (§25). Quoted speech retains its own forms. No paragraph moved. The edition line describes this correction.
+
+The printed page of Ісіченко, p. 140, reads «визначення дня його пам’яти (в день іменин, 27 жовтня)». The references and the words in 69 and the afterword stand.
