@@ -56,6 +56,22 @@ def _island(name: str, props: dict[str, list]) -> str:
     )
 
 
+def test_exercise_controls_only_require_english_in_the_published_editions(tmp_path: Path) -> None:
+    built = tmp_path / "lesson.html"
+    talk = _island("DialogueBox", {"isUkrainian": [0, True]})
+    built.write_text(f"<main><h3>Exercise 1. Talk</h3><p>Take turns.</p>{talk}</main>", encoding="utf-8")
+
+    def language_faults(number: int) -> list[str]:
+        return [
+            fault.reason
+            for fault in exercise_faults(read_page(built, number), 2, {})
+            if "buttons and feedback can turn Ukrainian" in fault.reason
+        ]
+
+    assert language_faults(10)
+    assert not language_faults(11)
+
+
 def test_role_play_allows_only_the_learner_to_go_without_a_recording(tmp_path: Path) -> None:
     """Defect class: a role-play rejects the learner's silent line or lets the speaking partner go silent."""
     prompt = {"speaker": "Anna", "text": "Це сік?", "audioUrl": "/a.mp3", "translationEn": "Is it juice?"}

@@ -1,0 +1,8 @@
+# Only the project owner may lower a range, delay a step or drop a step.
+first_lesson	last_lesson	words_met_before	minimum	maximum	guidance
+10	17	80	45	60	Titles and headings in Ukrainian. A line the learner can read stands on its own. English is for directions, one short line of a rule, and new words.
+18	26	154	55	70	Directions in Ukrainian, each with English beside it the first time only.
+27	46	256	65	80	Directions, buttons and feedback in Ukrainian, with a short Ukrainian text in every part.
+47	64	536	75	90	An example shows the rule, and one easy Ukrainian line explains it. English may follow as help.
+65	83	790	85	95	Rules in easy Ukrainian. English gives the meanings of new words.
+84	114	1073	100	100	Everything in easy Ukrainian. Explain new words with a picture, an example or an easier word. English meanings in the word list are available on tap. A2 starts this way.

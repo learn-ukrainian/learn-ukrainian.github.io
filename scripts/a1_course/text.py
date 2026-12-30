@@ -1,5 +1,5 @@
 """What the text of an A1 lesson must not hold: production notes, descriptions of sounds, orders outside an exercise,
-directions in Ukrainian before the learner can read them, and a syllable called a beat."""
+and a syllable called a beat."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from scripts.a1_course.immersion import FIRST_IMMERSION_LESSON, LAST_LEGACY_IMMERSION_LESSON
 from scripts.a1_course.page import CYRILLIC, Fault, Line, Page, plain
 from scripts.audit.check_lesson_text import scan_text
 from scripts.audit.cleaners import calculate_immersion
@@ -43,7 +44,7 @@ BEAT = re.compile(
 )
 APOLOGY = "AI apology text"  # as the shared scan calls it
 TAUGHT_APOLOGY = re.compile(r"\bsorry,? (?:but )?I\b", re.I)
-# Units 1-6 explain in English and give directions in English; from unit 7 on, familiar directions are Ukrainian.
+# The earlier policy for published editions.
 ENGLISH_UNTIL_UNIT = 6
 DIRECTIONS = {"instruction", "title", "hint", "label"}
 
@@ -52,7 +53,7 @@ def _described(line: Line) -> str:
     return f"“{line.text[:90]}”"
 
 
-def _line_faults(line: Line, unit: int, title: str) -> Iterator[str]:
+def _line_faults(line: Line, legacy_english: bool, title: str) -> Iterator[str]:
     if found := PRODUCTION_NOTE.search(line.text):
         yield f"a note about the making of the lesson, “{found[0]}”: {_described(line)}"
     if found := SOUND_DESCRIPTION.search(line.text):
@@ -64,7 +65,7 @@ def _line_faults(line: Line, unit: int, title: str) -> Iterator[str]:
         yield f"gives an order outside an exercise: “{found[1][:90]}”"
     is_direction = line.kind in ("heading", "label") or line.key in DIRECTIONS
     only_ukrainian = CYRILLIC.search(line.text) and not re.search("[A-Za-z]", line.text)
-    if unit <= ENGLISH_UNTIL_UNIT and is_direction and only_ukrainian:
+    if legacy_english and is_direction and only_ukrainian:
         yield f"a direction or heading only in Ukrainian: {_described(line)}"
 
 
@@ -74,8 +75,11 @@ def _surface(text: str) -> list[dict[str, Any]]:
 
 
 def text_faults(page: Page, unit: int) -> list[Fault]:
+    legacy_english = page.lesson <= LAST_LEGACY_IMMERSION_LESSON and unit <= ENGLISH_UNTIL_UNIT
     faults = [
-        Fault(page.lesson, line.place, reason) for line in page.lines for reason in _line_faults(line, unit, page.title)
+        Fault(page.lesson, line.place, reason)
+        for line in page.lines
+        for reason in _line_faults(line, legacy_english, page.title)
     ]
     # “Sorry, I don't understand” is the title of lesson 16; the shared scan takes it for the apology of a model.
     english = [page.title, *page.meanings.values(), *(line.text for line in page.lines if line.key == "translationEn")]
@@ -93,18 +97,23 @@ def text_faults(page: Page, unit: int) -> list[Fault]:
 
 
 def unit_faults(page: Page, unit: int) -> list[Fault]:
-    """Apply the language roles and inclusive passage lengths in the course outline."""
+    """Keep the original checks for published editions and a passage minimum for new editions."""
     faults = []
-    prose = " ".join(line.text for line in page.lines if line.kind in ("text", "heading") and not line.in_exercise)
-    minimum, maximum = get_immersion_range("a1", page.lesson)
-    print(f"lesson {page.lesson}: {calculate_immersion(prose):.1f}% Ukrainian in prose (advice: {minimum}–{maximum}%)")
+    legacy = page.lesson <= LAST_LEGACY_IMMERSION_LESSON
+    if page.lesson < FIRST_IMMERSION_LESSON:
+        prose = " ".join(line.text for line in page.lines if line.kind in ("text", "heading") and not line.in_exercise)
+        minimum, maximum = get_immersion_range("a1", page.lesson)
+        print(f"lesson {page.lesson}: {calculate_immersion(prose):.1f}% Ukrainian in prose (advice: {minimum}–{maximum}%)")
     low, high = ((15, 40), (40, 70), (70, 100), (100, 150), (150, 200))[(unit - 1) // 3]
     if page.passage is None:
         faults.append(Fault(page.lesson, "main text", "mark one passage with id=main-text"))
     else:
         count = len(re.findall(r"[а-яіїєґ]+(?:['’ʼ-][а-яіїєґ]+)*", plain(" ".join(page.passage))))
-        if not low <= count <= high:
-            faults.append(Fault(page.lesson, "main text", f"{count} Ukrainian words, unit {unit} needs {low}–{high}"))
+        if count < low or (legacy and count > high):
+            limits = f"{low}–{high}" if legacy else f"at least {low}"
+            faults.append(Fault(page.lesson, "main text", f"{count} Ukrainian words, unit {unit} needs {limits}"))
+    if not legacy:
+        return faults
     for line in page.lines:
         uk, en = CYRILLIC.search(line.text), re.search("[A-Za-z]", line.text)
         if 4 <= unit <= 6 and line.key == "lesson-heading" and not (uk and en):
