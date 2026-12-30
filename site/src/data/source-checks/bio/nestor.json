@@ -143,6 +143,198 @@
       "of": 1071,
       "text": "5aafe89b",
       "faults": []
+    },
+    {
+      "page": "bio/nestor",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 92,
+      "of": 1071,
+      "text": "a12e141e",
+      "ids": "0ed479af fc003ccc ca0747cf 3c8ed95e cf35328c 44a5319a 7e230d26 549301e7 e357acac dd48fbb4 dd641782 2c12fdfc b100721f 40e43777 cb4e885e c8285784 32d7f09a 6bc46398 4c7610e9 3c647f4a 2690921c 05db83df 352f4e78 5fa58cbc cfc66f7e a7fddfcb 09bdad3e 1fa15f5e 70a3fefa 10ab35ef d3102814 7c2fa6a6 ca3e200c 9affc770 185fc46b bd1b2f53 52895dda 3267d613 8f1fac90 ac381ec9 ae96c7cb 71255206 85e4be6a 6ee94758 6a675685 dc255278 f1c937fa 8baf964a a7bfb14e 72914185 f80b7ad4 fc5f41ef 9368afef 476733e2 098cfdc6 66d8d92e 2658712f 47933ec9 f7358044 6eacc893 b88736dc 7545e7e4 daa60459 43874e3a 267162c1 c8a83115 e67b9c2e ca73a51d d488d00e e32eeebf e1623a2b bfb81e12 d9e5304c 1f1c0cdb 190eb80d 3f818029 dda4ac57 e3266ed6 17cbb7e4 213cdd73 cafa0e20 75489c9e d8b83078 4f369357 5555a0a8 09a89bb9 236d6f6e 816cb31b fa68eb3b bd179e60 c2fca307 7d988e03",
+      "faults": [
+        {
+          "words": "17c4b98e",
+          "kind": "uncheckable",
+          "said": "Жуковський ⟨https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CN%5CE%5CNestortheChronicler.htm⟩; Котляр, «Нестор» ⟨https://web.archive.org/we…",
+          "why": "Zhukovsky, Kotliar, and Ukrinform match, and Isichenko handle/PDF p. 3 (printed p. 140) exist, but the embedded text layer on page 3 of the Isichenko PDF is severely garbled OCR ('D>t3tta•1eHW1 AllJJ 1 oro naM'RTH (a AeHb L-<eHHH, 27 )1(08THJ!)'), so we cannot verify that p. 140 carries the claim about 'іменини'; page image needed (page 3 of the PDF / printed p. 140).",
+          "settled": "kept: hist20-rc3-nestor answered ok: Nestor the Chronicler (Nestor litopysets), b ca 1056, d ca 27 October 1114 in Kyiv . / НЕСТОР (р. н. невід. — п. після 1111) / Визнання святости прп. Нестора й визначення дня його пам’яти (в день іменин, 27 жовтня) дозволило включити до книги і його житіє / В Україні 27 жовтня відзначається День української писемності та мови. ... До 2023 року його відзначали 9 листопада — у день вшанування пам'яті преподобного Нестора Літописця за юліанським календарем."
+        },
+        {
+          "words": "5378e688",
+          "kind": "uncheckable",
+          "said": "Ісіченко: «визначення дня його пам’яти (в день іменин, 27 жовтня)».",
+          "why": "The quoted passage on page 3 of the PDF (printed p. 140) is garbled OCR ('D>t3tta•1eHW1 AllJJ 1 oro naM'RTH (a AeHb L-<eHHH, 27 )1(08THJ!)'), so the verbatim quote (including 'іменин' and spelling 'пам’яти') cannot be verified; page image needed (page 3 of the PDF / printed p. 140).",
+          "settled": "kept: hist20-rc3-nestor answered ok: Визнання святости прп. Нестора й визначення дня його пам’яти (в день іменин, 27 жовтня) дозволило включити до книги і його житіє"
+        },
+        {
+          "words": "9b80d8b7",
+          "kind": "uncheckable",
+          "said": "За Ісіченком, це день його іменин.",
+          "why": "The cited passage on page 3 of the PDF (printed p. 140) is garbled OCR ('D>t3tta•1eHW1 AllJJ 1 oro naM'RTH (a AeHb L-<eHHH, 27 )1(08THJ!)'), where the key word ('L-<eHHH') cannot be verified as 'іменин'; page image needed (page 3 of the PDF / printed p. 140).",
+          "settled": "kept: hist20-rc3-nestor answered ok: Визнання святости прп. Нестора й визначення дня його пам’яти (в день іменин, 27 жовтня) дозволило включити до книги і його житіє"
+        }
+      ]
+    },
+    {
+      "page": "bio/nestor",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 93,
+      "of": 1072,
+      "text": "0361364b",
+      "ids": "de68c4ee ffadb615 3f37524c 63da1c4f 7611c49f 1b6b36b3 2be67f3b a58f4a4a b02d4fc8 ca313927 e4b7afb6 8e6d5c6b 3b2d2b8d d9974085 4e56cd66 4f5e2077 c50ea369 1c19e3b2 28b92653 d9d9fee6 da9794df b096c03a 3081d522 cc71a5a1 8c0f0198 b343e26c 40a55d31 0f9e23dd 87795ce2 d7f2637d d45201a9 4932265c 29c4caa5 a6220434 11a7f9d5 3ffc7bf8 b8fff05f 5aa8a548 6ec275e7 0d304b1d 02f479b4 eb71a5ea 49639b65 f92518ff 31a73fe8 7017c056 9796d6d9 e2964753 792620b1 057e0d9f e416fb35 c9a5ccd1 f898d20a 89779192 20a20bc1 1cd86190 0c78e1ee 6fbee9b5 85e4d043 fdc779c9 002faa77 d962394b 6ee94758 6a675685 2b5598ba 4ce96369 bd0c21b4 a29076a3 a8fc692f afab0d2c 58c10ad3 1f214ed5 35ca6794 e77d8380 1507e4c6 75dfa8c4 0585f1dd 361b7200 2af0dc02 bd57502d f7358044 888d7714 581ca570 440aff2c 514cc08d 7a1a7ee5 4601b67f 3a461f53 9c1c6f3b 22e7c6d2 39363efa b86f1d4a a5e0a29f",
+      "faults": [
+        {
+          "words": "2e713c47",
+          "kind": "uncheckable",
+          "said": "Цей Ларіон — не священник Іларіон із Берестового.",
+          "why": "No source is named for this claim; checked Житіє Феодосія розд. 27 and its notes (pat08.htm), Літопис с. 95 and note 1 (lit08.htm), Жиленко (patchyt.htm), Чижевський (chy05.htm), Грушевський (hrush202.htm), and the sources MCP server — none explicitly states that the monk Larion in ch. 27 is not priest/Metropolitan Ilarion of Berestove.",
+          "settled": "corrected"
+        },
+        {
+          "words": "259b4b33",
+          "kind": "reference",
+          "said": "† Літопис (Махновець ⟨http://litopys.org.ua/litop/lit12.htm⟩, с. 141). «…вдершись у притвор коло гробу Феодосія і забравши ікони, підпалювали [олтарні] двері…",
+          "why": "The page reference gives only с. 141, whereas the quoted sentence («Де є бог їхній? Хай він поможе їм і збавить їх од нас») wraps across the page break onto с. 142 (as does «насміхаючись» / «погані глумителі»); it should cite с. 141–142.",
+          "settled": "corrected"
+        },
+        {
+          "words": "46be0332",
+          "kind": "uncheckable",
+          "said": "Ворожіння — легенда.",
+          "why": "No source is named for calling the divination a legend; checked Літопис руський (Махновець, lit12.htm с. 153 and 1989spisk с. 153) and all attached sources — the chronicle narrates Bonyak's howling without calling it a legend.",
+          "settled": "corrected"
+        },
+        {
+          "words": "cfafbf86",
+          "kind": "uncheckable",
+          "said": "Олексій Толочко гадає, що окремої Несторової редакції літопису взагалі не було.",
+          "why": "The cited source О. Толочко, «Повість временних літ» (https://web.archive.org/web/20160409220326/http://history.org.ua/?termin=Povist_vremenykh) is not attached in the input file and was not found in the sources MCP server, so it could not be opened.",
+          "settled": "kept: hist20-rc8-nestor answered ok: Існують серйозні підстави гадати, що списки «П.в.л.» представляють її єдину редакцію, створену ігуменом Сильвестром у 1116 і доведену до статті 1115 р. включно."
+        },
+        {
+          "words": "f463ff0e",
+          "kind": "uncheckable",
+          "said": "Махновець ⟨http://litopys.org.ua/litop/lit11.htm⟩, с. 136; О. Толочко, «Повість временних літ» ⟨https://web.archive.org/web/20160409220326/http://history.org…",
+          "why": "Махновець (http://litopys.org.ua/litop/lit11.htm, с. 136) was verified, but the second cited source О. Толочко, «Повість временних літ» (https://web.archive.org/web/20160409220326/http://history.org.ua/?termin=Povist_vremenykh) is not attached and was not found in the sources MCP server, so it could not be opened.",
+          "settled": "kept: hist20-rc3-nestor answered ok: Тут закінчується літописне зведення ігумена Іоанна, а далі йде текст Нестора, доповнений вставками третього редактора 1118-1119 рр. (розповідь Гуряти Роговича, повість Василя про осліплення Василька Ростиславича). / Існують серйозні підстави гадати, що списки «П.в.л.» представляють її єдину редакцію, створену ігуменом Сильвестром у 1116 і доведену до статті 1115 р. включно."
+        },
+        {
+          "words": "61e1f486",
+          "kind": "uncheckable",
+          "said": "Толочко: списки «представляють її єдину редакцію, створену ігуменом Сильвестром у 1116».",
+          "why": "The cited source О. Толочко, «Повість временних літ» (https://web.archive.org/web/20160409220326/http://history.org.ua/?termin=Povist_vremenykh) is not attached in the input file and was not found in the sources MCP server, so it could not be opened.",
+          "settled": "corrected"
+        },
+        {
+          "words": "20ae0278",
+          "kind": "uncheckable",
+          "said": "Махновець ⟨https://archive.org/details/1989spisk/page/n9/mode/1up⟩, передмова, с. VII. Давньоруською мовою: «Игуменъ Силивестръ святаго Михаила написахъ книг…",
+          "why": "Page image needed for page 10 of the PDF (с. VII): the OCR text of 1989spisk reads «святаго М ихайла» and «чтеть книгы сия», whereas the sentence quotes «святаго Михаила» and «чтеть книги сия» (which matches the digital text in sources MCP chunk 45f18a4c_c0239); checking the exact Old Rus spelling printed on с. VII requires the page image.",
+          "settled": "kept: hist20-rc3-nestor answered ok: «Игуменъ Силивестръ святаго Михаила написахъ книгы си Лѣтописець, надѣяся отъ бога милость прияти, при князи Володимерѣ, княжащю ему Кыевѣ, а мнѣ в то время игуменящю оу святаго Михаїла, въ 6624, индикта 9 лѣта; а иже чтеть книги сия, то буди ми въ молитвахъ»."
+        },
+        {
+          "words": "17c4b98e",
+          "kind": "uncheckable",
+          "said": "Жуковський ⟨https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CN%5CE%5CNestortheChronicler.htm⟩; Котляр, «Нестор» ⟨https://web.archive.org/we…",
+          "why": "Жуковський (encyclopediaofukraine.com) and Укрінформ were verified, but Котляр, «Нестор» (https://web.archive.org/web/20160306130734/http://history.org.ua/?termin=Nestor) is not attached and not found in the sources MCP server, and Ісіченко с. 140 (https://ekmair.ukma.edu.ua/bitstreams/58ec683c-2091-45db-b5bc-24c5f3f2e18d/download) has severely garbled OCR (page image needed, page 3 of the PDF).",
+          "settled": "kept: hist20-rc3-nestor answered ok: Nestor the Chronicler (Nestor litopysets), b ca 1056, d ca 27 October 1114 in Kyiv . / НЕСТОР (р. н. невід. — п. після 1111) / Визнання святости прп. Нестора й визначення дня його пам’яти (в день іменин, 27 жовтня) дозволило включити до книги і його житіє / В Україні 27 жовтня відзначається День української писемності та мови. ... До 2023 року його відзначали 9 листопада — у день вшанування пам'яті преподобного Нестора Літописця за юліанським календарем."
+        },
+        {
+          "words": "5378e688",
+          "kind": "uncheckable",
+          "said": "Ісіченко: «визначення дня його пам’яти (в день іменин, 27 жовтня)».",
+          "why": "Page image needed, page 3 of the PDF (с. 140): the attached PDF text layer is severely corrupted OCR («D>t3tta•1eHW1 AllJJ 1 oro naM'RTH (a AeHb L-<eHHH, 27 )1(08THJ!)») and cannot verify the exact wording or spelling of the quotation; not found in the sources MCP server.",
+          "settled": "kept: hist20-rc3-nestor answered ok: Визнання святости прп. Нестора й визначення дня його пам’яти (в день іменин, 27 жовтня) дозволило включити до книги і його житіє"
+        },
+        {
+          "words": "e25e4ec1",
+          "kind": "uncheckable",
+          "said": "А Толочко гадає, що редакція була одна, Сильвестрова.",
+          "why": "The cited source О. Толочко, «Повість временних літ» (https://web.archive.org/web/20160409220326/http://history.org.ua/?termin=Povist_vremenykh) is not attached in the input file and was not found in the sources MCP server, so it could not be opened.",
+          "settled": "kept: hist20-rc3-nestor answered ok: Існують серйозні підстави гадати, що списки «П.в.л.» представляють її єдину редакцію, створену ігуменом Сильвестром у 1116 і доведену до статті 1115 р. включно."
+        },
+        {
+          "words": "86a0860d",
+          "kind": "uncheckable",
+          "said": "Без сумніву Несторове там тільки Житіє Феодосія.",
+          "why": "In ev7 under «Патерик» only Ісіченко (ekmair) is cited, which does not state that only «Житіє Феодосія» is undoubtedly Nestor's in the Paterik; Котляр (https://web.archive.org/web/20160306130734/http://history.org.ua/?termin=Nestor), who discusses undisputed authorship of the two lives, is not attached and not found in the sources MCP server; checked attached sources (hrush305.htm, patchyt.htm, journals.oa.edu.ua), none of which states this exact claim.",
+          "settled": "kept: hist20-rc3-nestor3 answered ok: Вона послідовно, протягом століть, розширяла авторство Нестора на все, так чи інакше зв'язане з Печерським монастирем, хоч єдиним певним, що вона знала про Нестора,— се було його авторство житія Феодосія, і тільки."
+        },
+        {
+          "words": "9b80d8b7",
+          "kind": "uncheckable",
+          "said": "За Ісіченком, це день його іменин.",
+          "why": "Page image needed, page 3 of the PDF (с. 140): in the attached PDF text layer the word corresponding to «іменин» is unreadable garbled OCR («(a AeHb L-<eHHH, 27 )1(08THJ!)»), and the article was not found in the sources MCP server.",
+          "settled": "kept: hist20-rc3-nestor answered ok: Визнання святости прп. Нестора й визначення дня його пам’яти (в день іменин, 27 жовтня) дозволило включити до книги і його житіє"
+        }
+      ]
+    },
+    {
+      "page": "bio/nestor",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 1072,
+      "text": "0361364b",
+      "ids": "3081d522 49639b65 9796d6d9 792620b1 0c78e1ee 6ee94758 6a675685 361b7200 bd57502d f7358044",
+      "faults": [
+        {
+          "words": "2e713c47",
+          "kind": "uncheckable",
+          "said": "Цей Ларіон — не священник Іларіон із Берестового.",
+          "why": "У вказаному джерелі (Нестор, Житіє Феодосія, розд. 27, http://litopys.org.ua/paterikon/pat08.htm) та примітках І. Жиленко до нього не сказано, що книгописець Ларіон — інша особа, ніж священник Іларіон із Берестового; перевірено також решту прикріплених джерел (Махновець, Грушевський, Жиленко, Чижевський) і сервер sources — жодне з них цього твердження не містить.",
+          "settled": "corrected"
+        },
+        {
+          "words": "46be0332",
+          "kind": "uncheckable",
+          "said": "Ворожіння — легенда.",
+          "why": "У вказаному джерелі (Літопис руський у перекладі Л. Махновця, с. 153, http://litopys.org.ua/litop/lit12.htm і скан https://archive.org/details/1989spisk) оповідь про виття Боняка подано без примітки чи оцінки про ворожіння як легенду; перевірено також решту прикріплених джерел (Грушевський, Чижевський та ін.) і сервер sources — жодне з них не називає це ворожіння легендою.",
+          "settled": "corrected"
+        },
+        {
+          "words": "61e1f486",
+          "kind": "stronger",
+          "said": "Толочко: списки «представляють її єдину редакцію, створену ігуменом Сильвестром у 1116».",
+          "why": "Цитата опускає застереження «Існують серйозні підстави гадати, що», подаючи обережне припущення Толочка як пряме твердження про списки.",
+          "settled": "corrected"
+        },
+        {
+          "words": "86a0860d",
+          "kind": "uncheckable",
+          "said": "Без сумніву Несторове там тільки Житіє Феодосія.",
+          "why": "У примітці ev7 («Патерик») названо лише Ісіченка без сторінки (https://ekmair.ukma.edu.ua/handle/123456789/12658); у вхідних даних є лише сторінка репозитарію та образ с. 140 (isichenko-p140-3.jpg), де цього твердження немає, а решти сторінок PDF (с. 138–139, 141–143) не прикріплено й відкрити їх неможливо. Перевірено інші прикріплені джерела (Котляр у ЕІУ т. 7 (2010) говорить про безумовне авторство двох житій без прив’язки до складу Патерика; Грушевський у т. 3 описує склад редакцій Патерика і вставки імені Нестора Касіяном; Жиленко в «Слові до читача» відносить до Нестора також «Слово про перенесення мощей прп. Феодосія») і сервер sources — жодне відкрите джерело прямо не формулює, що без сумніву Несторове в Патерику тільки Житіє Феодосія.",
+          "settled": "kept: hist20-rc3-nestor3 answered ok: Вона послідовно, протягом століть, розширяла авторство Нестора на все, так чи інакше зв'язане з Печерським монастирем, хоч єдиним певним, що вона знала про Нестора,— се було його авторство житія Феодосія, і тільки."
+        }
+      ]
+    },
+    {
+      "page": "bio/nestor",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 11,
+      "of": 1072,
+      "text": "7e64e272",
+      "ids": "10a50d1d f252ee9b 860eb3c9 20263a79 f624208d 7017c056 d8da1f62 fa90cf98 4c08dba4 cf98814c 5186f7a6",
+      "faults": []
     }
   ],
   "sentences": {
@@ -151,32 +343,32 @@
     "role": "faecc22b",
     "period": "bd30348f",
     "opening": "9abfafb9 b51ca87b 6e61a452 cd1e8e17",
-    "chapters 1": "9216705c 16b05940 0bab4187 1b50857b 9af7989d c81bf72a 6ee2aeb4 e3c24abd 9975eab9 c445fcd0 eb833783 8f0528bd c5028b0a 15a7b93e 51054700 7e15ccc2 184ce172 bdbacd48 f96576f0 3b4d5070 2f9abd3e 9e1331fb 0bc90da6 a54b7698 d6b767bb ed58d964 80caac3c b42021ad 3957f17a 011d9e25 ba21618a 7a566c2c 80091d88 732f09d2 4520694a e4266747 f980982e b8886b94 0ef078f8 793a5af6 9b5b6404 2e019adf",
-    "chapters 2": "a4e10ba1 712c6251 10354373 5e479bcb 9458042e 471b2b81 22ad7b9c 2e048a55 e8debac4 a049ddc5 96356de4 f0a31179 5cdecc9a 72d05115 dcb76082 0f127013 098286fc 9bb7908f ae569f07 2f759137 3284638f 50e9f676 6c441c19 be67bc9c 951c26ee f58a5e5c 80aa8498 12fb55a7 ef03b904 5593e89f f1bb4147 288def48 a92ec16f 86cf7984 0ca1f5c5 c33145a7 0f64eab0 caf32259 bfb86770 76c442ac b94dcc87 af7555f6 193efde9 7e2b3777 f3b53a9c 81136527 98a3b1a0 bf4180ba cc61027e de0120cf 9b8f5b9d 3eba37d7 177b46bf 5384fb3b 9b0414df 9e641e34 51b4c837 34a43e2c 8053c2d7 e2511eff 8e531e8e 63847488 d9cf3ebb 4410d500 52952709 e56e7940",
-    "chapters 3": "d7283dd4 a3e6495d 5f7641b8 2f22f814 e6b0099d e1994a19 d763d589 4489587d 502c295c a25b9882 02231bcd 6fc203a6 70ddf941 f13afbc5 6c0760e6 e7c6a5df 171b75b1 5470644e 9c5a3ca8 2aec110d b86df558 4aaded51 073a20a3 2f7c7cbb 33a64329 a5acb563 a6b509dd dbcc4cf8 7baa668c 9e3581d0 90a3eb36 a5be8382 d4f6474c 6883db1d 2d47c524 3005eb96 8c02ddbd 2883bca3 1ea69c52 56a14539 8d34cded 8f79f1fd 94489dda e533d035",
-    "chapters 4": "ef4d869f 509274ea 51a4222d 9c15d69b dbe7a7bc 29996701 c237db2f 88b051dc 9c0847b3 95a006ad 7d7b8fdf 71d9fc84 4ee55d56 9916019b b4e25dd3 b5115010 8e22cf6d f9b2f7ee c93513f0 6a303554 44da1827 a9f4edf1 bdd43d7f c78ce9a7 6efdfb8d 1d9a427b a03182ec 05e86a20 e910c27f 17eb57c8 36d0a68f bc642484 6ebac792 98872af1 cc975a64 a0f8439b d56c7343 54142933 d59d85a8 abb9dd5e 4fdbea26 0ec88119 e0854981 a188b120 a2e6896d a8c8761b 4bb648c4 54e10b60 b60cce6b 28ec51b9 9eabcd81 0af612c1 2cfcdc26 4c5b52e8",
-    "chapters 5": "c44ee264 b310c88d 8388c1d6 961e262d 7829c365 006b19ed 3d672ee3 4b4bc880 62cea315 3223d34d c3482324 11672d39 a6344f41 f6b94ea2 acfbed0a d98e3f1c 5b993b01 05ab628a 7ae3e275 96866b7b 34ed2259 824f6874 a6986f98 9ab596a7 2aeff367 86cce92b 7ea6d221 a8af38ef 2e1e2892 068679bc 616bc08c d3174df3 d1843159 ccb40fe6 4ea9a62b 0fbf724b b25cf56d 85d898b9 3ad7f578 9dfd5102 a12a9606 158fe74d e636ab8f daf8ea0d d50118dc 8cb05184 3ace1175 a49acd41 e24c0a58 0698d0fc 12e93506 9cd9f96d dabb5587 69ba025f 72cc8578",
-    "chapters 6": "c7e4ddc5 a8e795b2 c04beefa a53c8411 75d254b4 545c6014 fd247613 72c61255 77567f50 2a553f3b 7239a410 cf106563 a0638908 a94cd931 d427581f ead6f136 64ca4d67 5f3fc088 4086cb59 a6d8c6ce 977f4970 70f25eeb aed50423 425f94a5 7934fb69 a3e118e9 ef1f75d8 48cc0f81 b485f62f fceaf955 6d694a6b 683716dd a547a622",
-    "chapters 7": "1b257e9b 89008d02 2ca85241 05ca6440 61da0d33 f7426e75 f0ec6070 bc916dc2 7fd6099b 951802e6 d54e035a f667351e 1228a2a1 b2c55c10 5938e1e0 c49ce9bf 1c164b2f db3b12cf bfa623a7 14bf5491 02f53d28 d85187d9 2a738417 b90e15fb b8990923 642f8b49 75cd6557 ae0efc30 344ce9ec f0f90167 268a9d7f f4a9c580 543f594d b42ab74a 3cb58c79 8bd09d1e 0837f6a5 e61abe4b c742cbdb ea093f5f 4e4666cc d6cd1193 b069b865 e5f43b52 59dde54d ac25cb8f 989caefb b50a1b4e 243454d4",
-    "chapters 8": "e6296652 f5a89bd7 46f47943 1b310ccc baefcd49 4ffd969d 1c21bc2e 4d89fd7d 1536585f f983a37f 09a0b866 5c1a19d2 0f390acd 7b2fa65c b803d942 719134ad a3e70b8e 345aa9a9 eb8e41a0 a09d5212 7fe64183 bbe4fdb0 cde04877 246982a0 927d422f e64a4721 634d5aab 59034ec9 f4f776d8 6ea4d983 22212d4b 89e46b3f f1b4c57b 1c65a8cc dd74b5d8 cbe06951 7d246fca 849748d2 39cc2ac9 fafc745a 6c05c4d2 0632b83d f8a5a6e6 de0d0f35 63aed358 cef884bd c4888f84 630e01ac",
-    "chapters 9": "13e30861 74c30249 6cf3217d a4d4088f 84a5d9ed f5016efc d6d0f422 6ce4e814 3f3887ac 217ee32d 8aa98088 1bcf1fbf 8dab4eeb da0a0f70 eaf48c8d 0dce9e95 8faa4ab0 8647577c 2864d098 480e04e5 aaa9738c 5b2c4a93 7162329c b1dd9fb1 4d725d2a 1f373ef1 d11b0147 68e84023 f03ba51b f9f9d29e be40ae4c 0be49375 166ad60e c8caf9ca c0102c03 6d960391 a9a423e3 9fb30080 f2ea16cb 36e3e239 1f7d0afd 24feab82 049ca98a dec14007 6f9431cd 264fde6d 9e2fdf2c 5bb0a778 4c5e5672 345edd32 4708325d 2dfaad66 388dee46 49bc0b36 839359ff 28a70ac9 f156acbf 6ef5a841 9fa85e4c 9013514a 9b069046 0838a3ff c974464a d4d33cd5 991bab29 169672ca c066cced f25483ed df55bc27 46e2854f db3ae557 1cc4939d 18dfc58c 88b6963e",
-    "chapters 10": "0aeff75f 96a8ee03 3d9e58b8 f5f878d8 5eb41db5 f595c8cb 168cc85d 50e238ea 16b91b16 45129cfa 55f9f1c0 63bc1bc6 d33542cf 1992ebe1 43d815c6 c9bbc5da 0dfb4919 97ac33b8 bf318b15 b5a85a47 a2f66865 6e5fb704 3346349e b89af9e6 5e945677 ecdee0f1 46e17b14 02c63a7d 940d9fd2 41b4b1cc 0425cdc4 be49d210 7e4f2b78 34e12906 863eb0b3 3afe7b32 41921ff1 51099967 c7d888c9 bd5a9c23 8bdf1925 a3dbf1f8 5b8ddc4b 3de584ff fd441b9b e4377844 c86aab00 37ccb652",
+    "chapters 1": "9216705c de68c4ee 0bab4187 1b50857b 9af7989d ffadb615 3f37524c 63da1c4f 7611c49f 1b6b36b3 eb833783 8f0528bd c5028b0a 15a7b93e 2be67f3b a58f4a4a b02d4fc8 ca313927 bdbacd48 f96576f0 3b4d5070 2f9abd3e 9e1331fb 0bc90da6 a54b7698 d6b767bb ed58d964 80caac3c b42021ad 3957f17a 011d9e25 ba21618a 0ed479af fc003ccc 732f09d2 4520694a e4266747 f980982e b8886b94 ca0747cf 3c8ed95e 9b5b6404 2e019adf",
+    "chapters 2": "a4e10ba1 e4b7afb6 10354373 5e479bcb 9458042e 471b2b81 22ad7b9c 2e048a55 e8debac4 a049ddc5 96356de4 f0a31179 5cdecc9a 72d05115 dcb76082 0f127013 098286fc 9bb7908f ae569f07 2f759137 3284638f 50e9f676 6c441c19 be67bc9c 951c26ee cf35328c 44a5319a 12fb55a7 ef03b904 5593e89f f1bb4147 288def48 a92ec16f 86cf7984 0ca1f5c5 c33145a7 0f64eab0 caf32259 bfb86770 76c442ac b94dcc87 af7555f6 193efde9 8e6d5c6b 3b2d2b8d 81136527 d9974085 4e56cd66 4f5e2077 c50ea369 9b8f5b9d 3eba37d7 177b46bf 5384fb3b 9b0414df 7e230d26 549301e7 34a43e2c 8053c2d7 e2511eff 8e531e8e 63847488 d9cf3ebb 4410d500 52952709 e56e7940",
+    "chapters 3": "d7283dd4 1c19e3b2 5f7641b8 28b92653 d9d9fee6 e1994a19 da9794df b096c03a 10a50d1d a25b9882 02231bcd 6fc203a6 70ddf941 f13afbc5 6c0760e6 e7c6a5df 171b75b1 5470644e 9c5a3ca8 2aec110d b86df558 4aaded51 073a20a3 2f7c7cbb 33a64329 a5acb563 a6b509dd dbcc4cf8 7baa668c 9e3581d0 90a3eb36 a5be8382 d4f6474c 6883db1d 2d47c524 3005eb96 8c02ddbd 2883bca3 1ea69c52 56a14539 8d34cded 8f79f1fd 94489dda e533d035",
+    "chapters 4": "ef4d869f cc71a5a1 51a4222d 9c15d69b dbe7a7bc 29996701 c237db2f 88b051dc 9c0847b3 95a006ad 7d7b8fdf dd48fbb4 dd641782 2c12fdfc b4e25dd3 b5115010 8e22cf6d f9b2f7ee c93513f0 6a303554 44da1827 a9f4edf1 bdd43d7f c78ce9a7 6efdfb8d 1d9a427b a03182ec 05e86a20 e910c27f 17eb57c8 36d0a68f bc642484 6ebac792 98872af1 cc975a64 a0f8439b 8c0f0198 b343e26c d59d85a8 40a55d31 0f9e23dd 87795ce2 d7f2637d a188b120 a2e6896d a8c8761b 4bb648c4 54e10b60 b60cce6b 28ec51b9 9eabcd81 0af612c1 2cfcdc26 4c5b52e8",
+    "chapters 5": "c44ee264 b100721f 8388c1d6 961e262d 7829c365 006b19ed 3d672ee3 4b4bc880 62cea315 40e43777 cb4e885e 11672d39 a6344f41 c8285784 acfbed0a d98e3f1c 5b993b01 05ab628a 7ae3e275 96866b7b 34ed2259 824f6874 a6986f98 9ab596a7 2aeff367 86cce92b 7ea6d221 a8af38ef 2e1e2892 068679bc 616bc08c d3174df3 d1843159 ccb40fe6 4ea9a62b 0fbf724b b25cf56d 85d898b9 3ad7f578 9dfd5102 a12a9606 158fe74d e636ab8f daf8ea0d d50118dc 8cb05184 3ace1175 32d7f09a 6bc46398 4c7610e9 12e93506 9cd9f96d dabb5587 69ba025f 72cc8578",
+    "chapters 6": "c7e4ddc5 3c647f4a c04beefa a53c8411 75d254b4 545c6014 fd247613 72c61255 77567f50 2a553f3b 7239a410 cf106563 a0638908 a94cd931 d427581f ead6f136 64ca4d67 5f3fc088 4086cb59 a6d8c6ce 2690921c 05db83df 352f4e78 5fa58cbc cfc66f7e a3e118e9 ef1f75d8 48cc0f81 b485f62f fceaf955 6d694a6b 683716dd a547a622",
+    "chapters 7": "1b257e9b 89008d02 2ca85241 05ca6440 61da0d33 f7426e75 f0ec6070 bc916dc2 7fd6099b 951802e6 d54e035a f667351e 1228a2a1 b2c55c10 5938e1e0 c49ce9bf 1c164b2f db3b12cf bfa623a7 14bf5491 02f53d28 d85187d9 2a738417 b90e15fb b8990923 642f8b49 75cd6557 ae0efc30 344ce9ec f0f90167 268a9d7f f4a9c580 543f594d b42ab74a 3cb58c79 8bd09d1e 0837f6a5 d45201a9 4932265c 29c4caa5 4e4666cc d6cd1193 b069b865 e5f43b52 59dde54d ac25cb8f 989caefb b50a1b4e 243454d4",
+    "chapters 8": "e6296652 a6220434 46f47943 1b310ccc baefcd49 4ffd969d 1c21bc2e 4d89fd7d 1536585f f983a37f 09a0b866 11a7f9d5 f252ee9b 860eb3c9 b803d942 719134ad 5aa8a548 6ec275e7 eb8e41a0 a09d5212 0d304b1d 02f479b4 eb71a5ea 20263a79 f624208d e64a4721 31a73fe8 7017c056 f4f776d8 9796d6d9 e2964753 d8da1f62 fa90cf98 1c65a8cc dd74b5d8 cbe06951 7d246fca 849748d2 39cc2ac9 fafc745a 6c05c4d2 0632b83d f8a5a6e6 de0d0f35 63aed358 cef884bd c4888f84 630e01ac",
+    "chapters 9": "13e30861 e416fb35 6cf3217d a4d4088f 84a5d9ed f5016efc d6d0f422 6ce4e814 3f3887ac 217ee32d c9a5ccd1 f898d20a 1bcf1fbf 89779192 20a20bc1 1cd86190 8faa4ab0 8647577c 2864d098 480e04e5 aaa9738c 5b2c4a93 7162329c b1dd9fb1 4d725d2a 1f373ef1 d11b0147 68e84023 f03ba51b f9f9d29e 0c78e1ee 6fbee9b5 166ad60e c8caf9ca 70a3fefa 10ab35ef a9a423e3 d3102814 7c2fa6a6 ca3e200c 1f7d0afd 24feab82 85e4d043 fdc779c9 002faa77 264fde6d 9e2fdf2c 5bb0a778 4c5e5672 345edd32 4708325d 2dfaad66 388dee46 49bc0b36 839359ff 28a70ac9 9affc770 185fc46b 9fa85e4c 9013514a 9b069046 0838a3ff c974464a bd1b2f53 52895dda 169672ca c066cced f25483ed 3267d613 8f1fac90 ac381ec9 ae96c7cb 71255206 85e4be6a",
+    "chapters 10": "0aeff75f d962394b 3d9e58b8 f5f878d8 5eb41db5 6ee94758 6a675685 50e238ea 16b91b16 45129cfa 55f9f1c0 63bc1bc6 d33542cf 1992ebe1 43d815c6 2b5598ba 4ce96369 97ac33b8 bd0c21b4 b5a85a47 a29076a3 a8fc692f afab0d2c 58c10ad3 1f214ed5 ecdee0f1 46e17b14 02c63a7d 940d9fd2 41b4b1cc 0425cdc4 be49d210 7e4f2b78 34e12906 863eb0b3 3afe7b32 41921ff1 51099967 c7d888c9 bd5a9c23 8bdf1925 a3dbf1f8 5b8ddc4b 3de584ff fd441b9b e4377844 c86aab00 37ccb652",
     "maps": "382833b2 878d9bdd 9ef92235",
-    "stops": "9cffd30f e86c6429 0395cbfe 6665fbba c5f3c824 4a662110 acc9406f 3df732b9 fbf7c064 adf3b855 d800f370 f5b71690",
-    "glossary": "59ace663 86ab3bf9 4ca31910 7b70fc9c c2edf9d1 2234ac06 7492698e bf74ca73 1c06ce2e e5a53e21 85ef83fe ff9378a1 27637de4 865eff24 58af3b72 de35a553 9ad9cc47 73643d56 5bc75299 4a5293d3 caa6ac92 b8a50366 12fa2003 7388df4d 94140aa8 f5175fa0 a02bd173 015a94cb 7e18349f 81502375 2b578d89 e7cec0ee cf7d9c75 84876498 003146ec 96eade5a 7026cea0 3c98eb1f 9857376d e56d7cce 44cc7a98 8f185de5 a9206e0a 573a2b76 01185b7c bc268b76 4b07326d 301b46e3 a459b761 8750fe7b bc2a297a 0a40b16b 6e4b75a2 b40500fb 754032ce",
-    "years": "9aac83be 8e97af8e 732b274e d1153fd7 f43b64fc 20dc2219 e7210596 56ee2155 ca42b6c4 0a556653 a6ca9971 66d3232a e379b7dc 3e6bebf9 5134984a 961b4c49 024b0fc2 0ce49e9f 1a60d9e2 33c191a6 ce8e3492 938ab597 92f5045f f90800ec a3d3d7b3 ee37c202 6987fcfa 74c037d9 7884f04d 3200f87c 359afbdf c2f66cac 3870cdd0 fb850c2d df86fcd0 2f02c2ca 8c8c4258 54a95eee 6ba13323 2c819317 74f9e07b",
-    "family": "cc6b54bb 29d2f39b e204ff06 7f9485e0 ef40440c 0ff8fa66 3ee4c64b a9c6be50 4f16362f 7e286dbd c4ade207 af4d18b4 b0141fe9 3fe0914f 525d8299 1e8827f5 89a74fab 5ea1e521 d3966637",
-    "afterword": "d545ca60 78412d64 f8a102d2 cd9c7339 ed6987f2 82b02323 e771edc7 a776c46e 1e6f97e7 8d798bd4 9cc502e7 df948ff7 21fa9873 c427d62b 7a3057e3 32cc5e94 f0193ee7 f30c6beb fce26c00 99216d22 7a56eb4f f1de5532 0695a015 a65cf2b0 219835c0 b10dae5a 1458f743",
+    "stops": "35ca6794 e86c6429 0395cbfe 6665fbba c5f3c824 4a662110 acc9406f 3df732b9 fbf7c064 adf3b855 d800f370 f5b71690",
+    "glossary": "59ace663 86ab3bf9 4ca31910 7b70fc9c c2edf9d1 2234ac06 7492698e bf74ca73 1c06ce2e e5a53e21 85ef83fe ff9378a1 27637de4 865eff24 58af3b72 de35a553 9ad9cc47 73643d56 5bc75299 4a5293d3 caa6ac92 b8a50366 12fa2003 7388df4d 94140aa8 f5175fa0 dc255278 015a94cb 7e18349f 81502375 2b578d89 f1c937fa cf7d9c75 84876498 003146ec 96eade5a 7026cea0 3c98eb1f 9857376d e56d7cce 44cc7a98 8f185de5 a9206e0a 573a2b76 01185b7c bc268b76 4b07326d 301b46e3 8baf964a 8750fe7b bc2a297a a7bfb14e 6e4b75a2 b40500fb 754032ce e77d8380 1507e4c6",
+    "years": "9aac83be 8e97af8e 732b274e d1153fd7 f43b64fc 20dc2219 e7210596 56ee2155 ca42b6c4 0a556653 a6ca9971 66d3232a e379b7dc 3e6bebf9 5134984a 961b4c49 024b0fc2 0ce49e9f 1a60d9e2 33c191a6 ce8e3492 938ab597 92f5045f f90800ec a3d3d7b3 ee37c202 6987fcfa 74c037d9 7884f04d 3200f87c 359afbdf c2f66cac 3870cdd0 fb850c2d df86fcd0 2f02c2ca 8c8c4258 72914185 f80b7ad4 2c819317 74f9e07b",
+    "family": "cc6b54bb fc5f41ef 9368afef 7f9485e0 ef40440c 0ff8fa66 3ee4c64b a9c6be50 4f16362f 7e286dbd c4ade207 af4d18b4 b0141fe9 3fe0914f 525d8299 1e8827f5 89a74fab 5ea1e521 d3966637",
+    "afterword": "75dfa8c4 098cfdc6 cd9c7339 0585f1dd 361b7200 e771edc7 66d8d92e 2658712f 47933ec9 9cc502e7 df948ff7 21fa9873 c427d62b 7a3057e3 32cc5e94 f0193ee7 2af0dc02 bd57502d 99216d22 7a56eb4f f1de5532 0695a015 a65cf2b0 219835c0 f7358044 6eacc893",
     "world": "395d61a7 ef210bd3 8482c896 4a9daf95 677d5159 869da3be 822c90f7 a939f688 0e4fc733 7ae09a99 a36cbf5f",
     "witness": "d4b8833f 90dbe744 95845349 9c66c2f3 b44f129c af41018f 7d58485d e1c066e1 7e02b28d 07de01be deace163 42b43bc4",
-    "unknown": "2963194f cea20385 c8682400 6ed1539b 1b3834e9 050d860a d8427dec 4a815381 4036a5fa 5b69141a 633260a0 4fcc0970 6b5f5d7a c74ec0dc 3d0e927b bda6fd3f 1244f93c f1b21d15 d7863f66 a42cad3f 2fb06ea1 b43695f6",
+    "unknown": "2963194f cea20385 c8682400 6ed1539b 1b3834e9 050d860a d8427dec 888d7714 5b69141a 633260a0 4fcc0970 581ca570 3d0e927b bda6fd3f 1244f93c f1b21d15 d7863f66 a42cad3f 2fb06ea1 b43695f6",
     "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 b3ee63a6 1c36fead",
-    "sources": "3dde499e d7ecf4d2 b912c678 a28fc9a9 83a8ac8d 39666ea3 41ead8e3 d7d7f76c dc83bc4a 74372494 07263daa ccfe9485 ab4f7325 e49822d6 455ece58 7c714451 2c31bcf4 99584d1a 074f3f6f d9236194 092113ba 5ec10bc9 42fce949 9762f625 dcddedea 1d0ee792 81a427b9 ecf8653f 862b6f24 65c79572 99e971f8 c57fcf12 b558a2e5 9fb754cc 1c8af90b c9a55e71 6984da1e 0247e811 6231b6e4 f4e025f4 40c85ef1 f6fa0120 0fa0cea3 c51adf05 722f5ca5 5c3734bd 2f9dc525 76ca5c71 b3052048 974bdc47 b478b387 2f27c256 5e685fd2 f1d8fc9d bfa3b0a9 8b0a4868 714707db 4f260d3e 2835d4ac 64a52b0e 018eb343 8e902884 df5ae116 9b735c9c 4a8f01b5 56fde60b b38d3c2d 307167a7 b5749322 2bb95d77 921a39ef b845f059 2b260f82 0731b763 6dacb2db 43846d5e d6baf3cc 9655527c 8f8f877c 72c1ea0f c486ff24 b9aa220b b6223931 ad670dac 63cc859f 2f35c2e6 f6187e61 28313269 b85f345b 1512139c e22b7d27 b8e9ea29 0f84510f 491e3504 ec27bd5f 9146043f 3e50731b b89f6d32 fd026877 dae5df42 a5a981f3 53edff4e ac7bbf72 5f5c537b 9a8940dd 855a41d2 d27dbb6d d62978cc 674e600d bddb9085 735a1e5c 79eab551 68107718 c4ea5126 a905ccf1 7a8453b5 21c03f84 d9881c01 373fa33e 28a21ea8 6915e35e 25ad5473 34f9f8d5 6a42f098 f27b05ec a8bf418a 5fba32d7 43de0335 e2e6185b 14e0efd6 3169cd38 26816dbf 5f4dbb16 daacddbf 35e41a4e a90570f7 df9b70f0 294ce4a8 b5eb991e e48534a3 daa27635 5a542032 8593b684 5b049e4d 06337c6d a36205e5 f9ba4f1a b7115490 4dec65d9 7ed197de feff68fc ab34633f f97c89ed 9218f1a8 f2eebfdf 27d72afe e504f4bb 9d3e2756 d3579696 60410a6b eb11481c 07b083cf cb4228d5 7755d8d7 fcb01a36 1a426bdf f7a15bbd 8b0c9d7b 5012e992 1e2f3f95 12f38b5b 4c7f3b04 0a2790dc bfc76ffd b719ae43 7dd85172 72ce1517 5b38b304 6e06829d 8505c2d5 211a9f6e f50a345b 71c6ffea f1fcd3ec 4a45cd11 fe8bdca1 afe8b268 81a4e5bb 96275790 d26ffc61 0be3e5d6 2e028292 e9bcca1c a933341a 08d1c37b aed55c6c 443bd167 1d2af0ba",
+    "sources": "b88736dc d7ecf4d2 b912c678 a28fc9a9 83a8ac8d 39666ea3 41ead8e3 d7d7f76c dc83bc4a 74372494 07263daa ccfe9485 ab4f7325 e49822d6 455ece58 7c714451 2c31bcf4 99584d1a 7545e7e4 daa60459 43874e3a 267162c1 c8a83115 9762f625 dcddedea 1d0ee792 81a427b9 ecf8653f 862b6f24 65c79572 99e971f8 c57fcf12 b558a2e5 9fb754cc 1c8af90b 440aff2c 6984da1e 0247e811 6231b6e4 f4e025f4 ca73a51d d488d00e e32eeebf 0fa0cea3 c51adf05 722f5ca5 5c3734bd 2f9dc525 76ca5c71 b3052048 974bdc47 b478b387 2f27c256 514cc08d 7a1a7ee5 bfa3b0a9 8b0a4868 714707db 4f260d3e 2835d4ac 64a52b0e 018eb343 8e902884 df5ae116 9b735c9c 4a8f01b5 56fde60b b38d3c2d 307167a7 b5749322 e1623a2b 921a39ef b845f059 2b260f82 0731b763 6dacb2db 43846d5e d6baf3cc 9655527c 8f8f877c 72c1ea0f c486ff24 b9aa220b b6223931 ad670dac bfb81e12 d9e5304c f6187e61 28313269 b85f345b 1512139c e22b7d27 b8e9ea29 0f84510f 491e3504 ec27bd5f 9146043f 3e50731b b89f6d32 fd026877 dae5df42 1f1c0cdb 190eb80d ac7bbf72 5f5c537b 9a8940dd 855a41d2 d27dbb6d d62978cc 674e600d bddb9085 735a1e5c 79eab551 68107718 c4ea5126 a905ccf1 7a8453b5 21c03f84 d9881c01 373fa33e 28a21ea8 6915e35e 25ad5473 34f9f8d5 6a42f098 f27b05ec a8bf418a 5fba32d7 43de0335 e2e6185b 14e0efd6 3169cd38 26816dbf 5f4dbb16 daacddbf 35e41a4e a90570f7 df9b70f0 294ce4a8 b5eb991e e48534a3 daa27635 5a542032 8593b684 3f818029 06337c6d a36205e5 f9ba4f1a b7115490 4dec65d9 7ed197de feff68fc dda4ac57 f97c89ed e3266ed6 17cbb7e4 27d72afe 213cdd73 4601b67f d3579696 75489c9e 3a461f53 9c1c6f3b cb4228d5 7755d8d7 4c08dba4 1a426bdf 4f369357 5555a0a8 09a89bb9 1e2f3f95 12f38b5b 4c7f3b04 0a2790dc bfc76ffd b719ae43 7dd85172 72ce1517 cf98814c 5186f7a6 8505c2d5 211a9f6e f50a345b 71c6ffea f1fcd3ec 4a45cd11 fe8bdca1 afe8b268 81a4e5bb 96275790 d26ffc61 0be3e5d6 2e028292 e9bcca1c a933341a 08d1c37b aed55c6c 443bd167 1d2af0ba",
     "pictures": "3163826a 82df745c 5eb57e47 3f4473f8 6256c17e 5178d904 31220050 ae78c1f9 341bca65 9aa9dc13 4ea4c2f1 f772669e 6b9f75a6 510c0aa4 459c4525 238666fc 7913758b 9804bb11 ba6726c0 aea72b5e dc57883b 340e712a dd897933 f43466de c4a5102a 6008cda7 a4822dbe 869cc3b0 08b3dbc9 36edda64 17abba52 badadf32 cfa03992 d39391e2 567969a0 8e619e89 9147071b 0f33103e 2a3e648d e6b3a42c c010bfba 327cd499 33a2f8aa 84e98b76 1cb4e501 a3a9f9ce 53efe37e 5773dbb5 1c8b9b11 b0da2d0a 8bea1fa7 1b21c299",
-    "visit": "00928414 086a3e1c 857951ad b6ed31de f6bf4dcb 79ab5bf6 f313257c c8957d2c 9fc7c94e 118b24eb c8d34953 0b392a6e f1d4e7aa f96b028f ee5e7881 2dc47ea1 53845b78",
-    "reading": "ddc3951d bbd954ed c5b1c427 48d7c48e 2fab001f 6543e5c0 655789df 98b3e7de bbcf603b ef6cdf77 b96b7a52 558989aa 1b87cefa",
+    "visit": "00928414 086a3e1c 857951ad b6ed31de f6bf4dcb 236d6f6e 816cb31b c8957d2c 9fc7c94e 118b24eb c8d34953 0b392a6e f1d4e7aa f96b028f ee5e7881 2dc47ea1 53845b78",
+    "reading": "ddc3951d bbd954ed c5b1c427 48d7c48e 2fab001f 6543e5c0 655789df 98b3e7de fa68eb3b bd179e60 22e7c6d2 39363efa 1b87cefa",
     "sentence": "d797a825",
     "attribution": "b9ae8cfc 585ac74a e7647c1a",
-    "exercises": "0beb53fb 2df36e33 e193a201 32173547 b232ec31 20ac0c3f 0c3d771b 4f3fefa1 8c9cb008 0c1ee0bd 3019513d d0663114 801a3855 d6e40ca2 b07d80d6 491aef4b 74e6b89d 786da07f a64e08d9 7abf1de1 0160891a 03910ac1 17cc006b 949bcb10 eb05bc2e 0322e623 864694b4 1916ad4e 61fd9ddb 88b3e7fc 600c9abf 9bcb7be0 e7c8960d 31171284 a6c38133 aa1b2ffb a613fa1e b63c3397 48bc5f5a 7b535bb7 96107a58 a6e6c461 5ee19727 d8cc9e39 8f9afa26 35df9e14 5318c88a a14a178e eb2f6529 03dcfdaf 0e97150d 732aad94 3c9256af 1d3e35aa ff723614"
+    "exercises": "0beb53fb 2df36e33 e193a201 32173547 b232ec31 20ac0c3f 0c3d771b 4f3fefa1 8c9cb008 0c1ee0bd 3019513d d0663114 801a3855 d6e40ca2 b07d80d6 491aef4b 74e6b89d 786da07f a64e08d9 7abf1de1 0160891a 03910ac1 b86f1d4a a5e0a29f eb05bc2e 0322e623 864694b4 1916ad4e 61fd9ddb 88b3e7fc 600c9abf 9bcb7be0 e7c8960d 31171284 a6c38133 aa1b2ffb a613fa1e b63c3397 48bc5f5a 7b535bb7 96107a58 a6e6c461 5ee19727 d8cc9e39 8f9afa26 35df9e14 5318c88a a14a178e eb2f6529 03dcfdaf 0e97150d 732aad94 3c9256af 1d3e35aa ff723614"
   }
 }
