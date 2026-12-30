@@ -384,6 +384,6 @@
 
 [^83]: † [Острозький літописець, с. 131–132](http://litopys.org.ua/ostrog/ostr02.htm). Податок ішов «на подеймоване зацных людей гостей»: [Тесленко, с. 384](https://heritage.oa.edu.ua/assets/files/teslenko_smert%27_i_pokhovannya.pdf#page=8). Здетел — тепер [Дятлово в Білорусі](https://www.wikidata.org/wiki/Q1025883).
 
-[^84]: [Тесленко, с. 384](https://heritage.oa.edu.ua/assets/files/teslenko_smert%27_i_pokhovannya.pdf#page=8). Усе це відомо зі скарг княжих слуг і суду. Селянську громаду чути в записі возного про копний суд ([с. 389–390](https://heritage.oa.edu.ua/assets/files/teslenko_smert%27_i_pokhovannya.pdf#page=13)).
+[^84]: [Тесленко, с. 384](https://heritage.oa.edu.ua/assets/files/teslenko_smert%27_i_pokhovannya.pdf#page=8). Тесленко посилається на інвентар маєтку 1580 року з описом податків (прим. 26). Селянську громаду чути в записі возного про копний суд ([с. 389–390](https://heritage.oa.edu.ua/assets/files/teslenko_smert%27_i_pokhovannya.pdf#page=13)).
 
 [^85]: † [Скарга Якуба Микулицького, с. 391–392](https://heritage.oa.edu.ua/assets/files/teslenko_smert%27_i_pokhovannya.pdf#page=16). «дылею чырвонѹю, жѹпан зеленыи».
