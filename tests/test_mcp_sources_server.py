@@ -833,6 +833,30 @@ class TestLiveSourceUnavailable:
             result = _run(server_module.handle_query_slovnyk_me({"word": "жжжнемає", "dict": "vts"}))
         assert "No entry found" in result[0].text
 
+    def test_slovnyk_me_unparseable_boundary_omits_text_with_short_notice(self, server_module):
+        """Defect class: unattributable slovnyk.me page fails to explain why text was omitted (#15186 AC-07)."""
+        unparseable = {
+            "status": "unavailable",
+            "word": "вигаданка",
+            "dict": "vts",
+            "url": "https://slovnyk.me/dict/vts/вигаданка",
+            "http_status": 200,
+            "challenge": False,
+            "reason": "unparseable_page",
+        }
+        with patch("rag.source_query.slovnyk_me_lookup", return_value=unparseable):
+            one = _run(server_module.handle_query_slovnyk_me({"word": "вигаданка", "dict": "vts"}))[0].text
+        assert "boundary between the requested article and extracts" in one
+        assert "unattributed text was omitted" in one
+        assert "No entry found" not in one
+
+        outage = [{"dictionary_slug": "vts", "word": "вигаданка", "error": "unparseable_page"}]
+        with patch("wiki.sources_db.search_slovnyk_me_with_status", return_value=([], outage)):
+            many = _run(server_module.handle_search_slovnyk_me({"query": "вигаданка", "dictionaries": ["vts"]}))[0].text
+        assert "boundary between the requested article and extracts" in many
+        assert "unattributed text was omitted" in many
+        assert "No slovnyk.me results" not in many
+
     def test_search_slovnyk_me_names_the_use_role_of_restricted_rows(self, server_module):
         rows = [
             {"word": "шуба", "dictionary_slug": "newsum", "dictionary_label": "СУМ-20", "use_role": "candidate-discovery",
