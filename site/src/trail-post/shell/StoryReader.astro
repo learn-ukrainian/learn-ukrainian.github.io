@@ -7,7 +7,7 @@ import FamilyTree from './FamilyTree.astro';
 import Passage from './Passage.astro';
 import Band from './Band.astro';
 import { TRAIL_POST_STRINGS as labels } from '../strings';
-import type { Story } from './story';
+import { familyHeading, storySources, type Story } from './story';
 import portrait from './portrait.svg?raw';
 import './reader.css';
 
@@ -25,7 +25,7 @@ const familyList = story.family.list;
 const contents = {
   ...(story.afterword ? { [story.afterword.id]: story.afterword.title } : {}),
   years: 'Роки',
-  family: familyList ? 'Рідні й близькі' : 'Рідні',
+  family: familyHeading(story.family),
   ...(story.world?.length ? { world: 'Тим часом у світі' } : {}),
   witness: 'Звідки ми це знаємо',
   now: 'Що залишилося сьогодні',
@@ -150,7 +150,7 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
       <details class="fold" id="sources"><summary>{sourcesLabel}</summary>
         <div class="inside">
           <p set:html={story.sourceIntro} />
-          {story.sources.map(source => <details class="fold" id={source.id}>
+          {storySources(story).map(source => <details class="fold" id={source.id}>
             <summary>{sourceHeading(source.title)}</summary>
             <div class="inside">
               {source.id === 'ev1' && paragraphs.map(p => p.evidence && <p id={'e' + p.n}>
