@@ -1182,6 +1182,16 @@ def _run_ab_monitor_env_defaults(env_overrides: dict) -> tuple:
     return urls, url
 
 
+def test_ab_monitor_default_is_a_base_for_release_clients() -> None:
+    """Defect class: a default URL with an API path sends Fleet reads to the wrong address."""
+    origin = "http://examplehost:9999"
+    urls, url = _run_ab_monitor_env_defaults(
+        {"AB_MONITOR_URL": None, "AB_MONITOR_URLS": f"{origin}/,http://backuphost:9999"}
+    )
+    assert urls.split(",")[0] == f"{origin}/"
+    assert f"{url}/api/git/pull-requests" == f"{origin}/api/git/pull-requests"
+
+
 def test_ab_monitor_urls_never_keeps_endpoint_path() -> None:
     """GH #7489 regression: deriving the base list from an endpoint URL must
     drop the path — otherwise requests become /api/state/summary/api/state/manifest."""

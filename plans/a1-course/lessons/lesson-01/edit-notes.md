@@ -111,3 +111,45 @@ A second teacher reading saw the repaired page. Not taken from it: “супер
 On a screen of 320 px words such as молоко́ and “restaurant” were broken in the middle, and the kind of exercise 12 lay over its number. Both are repaired in the design of the lesson page. Italics there now have a serif font, because the sans-serif of the text only leans the letters.
 
 Questions for the owner: none
+
+## Edition 1.2, 28 December 2026
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Exercise 1 | a tattoo (feedback: The three letters after ТА complete the word for “taxi”.) | a tattoo (feedback: The last three letters complete the word for “taxi”.) |
+| Meeting someone | Your name goes straight after Мене́ зва́ти … | Here’s a polite way to ask someone’s name. Your name goes straight after the two words of the reply. |
+| Meeting someone | Як вас зва́ти? is a polite way to ask someone’s name, as polite as the greeting До́брий день! In this question вас means “you”, said politely to one person, or to several people. It isn’t the only Ukrainian word for “you”: other sentences need another form, and with one friend or child you usually use another word. You’ll meet those later in the course. | Play the conversation |
+| Meeting someone | — | \| Stranger \| Як вас зва́ти? \| What is your name? \| |
+| Meeting someone | — | \| You \| Мене́ зва́ти … \| My name is … \| |
+| Meeting someone | — | In this question вас means “you”, said politely to one person, or to several people. It isn’t the only Ukrainian word for “you”: other sentences need another form, and with one friend or child you usually use another word. You’ll meet those later in the course. |
+| Exercise 16 | Instruction: You greet someone and ask their name, and they answer. Tap the lines in the right order. You hear each line as you tap it. | Instruction: You and a stranger are waiting at the same table. You greet him, ask his name and say “Nice to meet you!” after he answers. Tap the lines in the right order. You hear each line as you tap it. |
+| Exercise 17 | Anna asks the question, then you say До́брий день! | You say До́брий день! before Anna asks the question. |
+| Credits | Anna Ohoiko of Ukrainian Lessons reads most of the words. They come from her pages about essential words and phrases (yes, no, “I”, who, where, she, we, son, brother, day, Hi!, Hello! Good afternoon!, What is your name?, My name is …, Nice to meet you!), places (here, taxi, restaurant, museum, pharmacy, bank, hotel, school, metro, supermarket), numbers (a hundred, seven, three, euro), basic needs (water), food (juice, cheese), education (exam, football), family (mum, dad), animals (cat, whale, zebra), national symbols (borshch), words of support (I’m here) and introducing yourself (Hello! My name is Anna.). The letter videos are hers too. | Anna Ohoiko of Ukrainian Lessons reads most of the words. They come from her pages about essential words and phrases (yes, no, “I”, who, where, she, we, son, brother, day, Hi!, Hello! Good afternoon!, What is your name?, My name is …, Nice to meet you!), places (here, taxi, restaurant, museum, pharmacy, bank, hotel, school, supermarket), numbers (a hundred, seven, three), basic needs (water), food (juice, cheese), education (exam, football), family (mum, dad), animals (cat, whale, zebra), national symbols (borshch), words of support (I’m here) and introducing yourself (Hello! My name is Anna.). The letter videos are hers too. |
+| Credits | Three people recorded words for the Shtooka Project ( CC BY 3.0 US). Halia Raptova reads soup, coffee, milk, topic, theatre, alphabet, syllable, button, magazine, lemon, menu, centre, tea, the vowel А, the vowel У and the vowel І. Zhenia Muzyka reads Andrii, Olha, Ukraine, Ivan, Olena, Iryna and Oksana. Nicolas Vion made these recordings with them. Svitlana Churak reads Hello! and Nice to meet you! | Halia Raptova reads soup, coffee, milk, topic, theatre, alphabet, syllable, button, magazine, lemon, menu, centre, tea, the vowel А, the vowel У and the vowel І. Zhenia Muzyka reads Andrii, Olha, Ukraine, Ivan, Olena, Iryna and Oksana. Nicolas Vion made these recordings with them for the Shtooka Project ( CC BY 3.0 US). |
+| Credits | Two people recorded words for Lingua Libre. Tohaomg reads Kyiv, the vowel О and the vowel Е ( CC BY-SA 4.0). Andriana reads the vowel И ( CC0). | Three people recorded words for Lingua Libre. Tohaomg reads Kyiv, the vowel О and the vowel Е ( CC BY-SA 4.0). Andriana reads the vowel И and UnconcernedCape reads you ( CC0). |
+| Credits | Some of the sentences are read by a computer-made voice from Google Gemini, called Zephyr. | The conversations use a computer-made voice from Google Gemini for your lines (Leda) and for the stranger’s lines (Puck). Leda reads the words for “metro” and “euro”. |
+
+The greeting in exercise 17 now comes between Anna’s introduction and her question. The name exchange has a recording for both lines together. In exercise 16 the learner hears the whole meeting after putting the lines in order.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Exercise 17 instruction | Listen to Anna and say your own lines aloud. | Play each of Anna’s lines, then say your next line aloud. |
+| Exercise 17 playback | Six lines have buttons and can play in sequence. | Anna’s three lines have individual buttons. Say the three lines marked “You” aloud. |
+
+### The approved scene and new sounds
+
+This part wins over the ones above. The owner of the course chose the scene of exercise 16. `plan.md` has it with its models.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Exercise 16 | “A first conversation”: «До́брий день!» «Як вас зва́ти?» «Мене́ зва́ти …» «Ду́же приє́мно!» at a table where two people wait | “Two strangers”: «До́брий день!» «До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?» «Мене́ зва́ти Іва́н.» «Ду́же приє́мно!» at a language class | The scene as approved. Both greet, and the learner gives a name before asking for one. |
+| Exercise 16, instruction | “You greet him, ask his name and say ‘Nice to meet you!’ after he answers.” | “Your partner greets you. Introduce yourself as Olena, ask his name and say you’re pleased to meet him.” | It says who begins, so there is one right order. |
+| Exercise 16, feedback | “The greeting comes first, then the question, the name and ‘Nice to meet you!’” | It says what each of the two does in turn. | The learner’s line now has three steps. |
+| Before exercise 16 | — | Two sentences and a table with the four lines, sorted by speaker | The learner hears each line alone and sees its meaning before the whole is played. The cards of the exercise show neither the speaker nor the English. |
+| Exercise 15, “Hello!” and “Nice to meet you!” | Leda, from the old scene | Anna Ohoiko | The old scene is gone, and her recordings come first. |
+| The name pattern | The button for the whole stood above the lines. | It stands below them. | First the lines, then the whole. |
+| ка́ва, молоко́, суп, чай | Halia Raptova | Anna Ohoiko | Her recordings come first. |
+| The six vowels, the names, вас, Ки́їв, Украї́на and nine more words | Five other people | Leda | Only Anna Ohoiko and new takes are heard. |
+| Credits | Anna Ohoiko, five other people and two computer voices | Anna Ohoiko, Leda and Puck | They name exactly who is heard. |
+
+Questions for the owner: none

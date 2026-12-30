@@ -1,8 +1,8 @@
 """Product sections of ``GET /api/orient``: pipeline, wiki and governance, plus a health field.
 
 The machinery orient endpoint composes these with its own sections in the
-order the response always had: ``pipeline`` after ``idle_prs``, ``wiki``
-after ``rollovers`` and ``governance`` after ``wiki`` (Monitor split, C-4687).
+order ``pipeline`` after ``idle_prs``, ``wiki`` after ``capacity``
+and ``governance`` after ``wiki``.
 :func:`orient_sections` reads the collectors from this module when called, so
 a collector replaced here is the one that runs.
 """
@@ -34,7 +34,7 @@ GOVERNANCE_FALLBACK = {
 
 async def collect_pipeline_orient_data(ctx: MonitorContext | None = None) -> dict:
     resolved_ctx = resolve_context(ctx)
-    return {"summary": await state_api.state_summary(fresh=False, ctx=resolved_ctx)}
+    return {"summary": await state_api.state_summary(ctx=resolved_ctx)}
 
 
 def collect_wiki_orient_data(ctx: MonitorContext | None = None) -> dict:
@@ -53,7 +53,7 @@ def orient_sections() -> Mapping[str, OrientSection]:
         "pipeline": OrientSection(
             module.collect_pipeline_orient_data, {"summary": {}}, True, 0.0, "fs", after="idle_prs"
         ),
-        "wiki": OrientSection(module.collect_wiki_orient_data, {"by_track": {}}, False, 120.0, "fs", after="rollovers"),
+        "wiki": OrientSection(module.collect_wiki_orient_data, {"by_track": {}}, False, 120.0, "fs", after="capacity"),
         "governance": OrientSection(
             module.collect_governance_orient_data,
             GOVERNANCE_FALLBACK,

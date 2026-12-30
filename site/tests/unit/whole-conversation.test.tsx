@@ -34,6 +34,23 @@ test('defect class: a dialogue has two buttons for the whole of it, or a line an
   expect(heard).toEqual(['/audio/whole.mp3', '/audio/line.mp3', '/audio/whole.mp3']);
 });
 
+test('defect class: a role-play offers sequence playback or plays a line after its recording ends', () => {
+  const exchanges = [
+    { speaker: 'Anna', text: 'First prompt', audioUrl: '/audio/first.mp3' },
+    { speaker: 'You', text: 'My response' },
+    { speaker: 'Anna', text: 'Second prompt', audioUrl: '/audio/second.mp3' },
+  ];
+  render(<DialogueBox isUkrainian={false} exchanges={exchanges} conversation={false} />);
+  expect(screen.getAllByRole('button')).toHaveLength(2);
+  expect(screen.getByText('My response')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: /^Play line 1/ }));
+  const player = vi.mocked(HTMLMediaElement.prototype.play).mock.contexts[0] as HTMLAudioElement;
+  fireEvent.ended(player);
+  expect(heard).toEqual(['/audio/first.mp3']);
+  fireEvent.click(screen.getByRole('button', { name: /^Play line 3/ }));
+  expect(heard).toEqual(['/audio/first.mp3', '/audio/second.mp3']);
+});
+
 test('defect class: the whole conversation tells the right order before the learner has it, or plays on without its button', () => {
   render(<Order isUkrainian={false} items={lines} correct_order={[1, 0]} conversation={conversation} />);
   const put = (...order: string[]) => {

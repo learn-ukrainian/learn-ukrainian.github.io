@@ -47,14 +47,25 @@ export const street: DrawnScene = {
     + '<circle cx="576" cy="322" r="7" fill="#fff1cf"/></g>',
 };
 
+/** A picture as a file of its own. Its colours stay light on both themes for legibility. */
+const standalone = (width: number, height: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${body}</svg>`
+    .replaceAll(ink, '#472a23').replaceAll(green, '#176353').replaceAll(glass, '#80bfb3').replaceAll(cream, '#fff1cf')
+    .replaceAll(gold, '#efab32').replaceAll(red, '#ad3422').replaceAll('var(--art-bark)', '#9a6a45'));
+export const bowlPhoto = {
+  src: standalone(400, 240, box(-4, -4, 408, 248, 'var(--art-bark)', 0) + [58, 120, 182].map(y => path(`M-4 ${y}H404`)).join('')
+    + '<g transform="rotate(-4 200 120)">' + box(66, 18, 268, 204, '#fffaf0', 4) + box(80, 32, 240, 150, glass, 2)
+    + path('M200 32V182M80 82H320') + box(80, 156, 240, 26, green, 0) + group(135, 100, bowl, 1.6) + '</g>'),
+  alt: 'A photograph lies on a wooden table. It shows a bowl of borshch by a café window.',
+  caption: '**фо́то** photograph',
+};
+
 const door = (word: string, id: string) => box(0, 0, 206, 164, green, 7) + box(12, 12, 182, 140, glass)
   + label(103, 34, id, 23) + box(8, 41, 190, 51, cream) + label(103, 78, word, 34)
   + box(165, 111, 12, 31, gold, 6) + path('M15 140L49 106M41 140L75 106');
 export function doors(left: string, right: string) {
-  // Quiz pictures are standalone images. The frame stays light on both themes for legibility.
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190">${group(10, 12, door(left, 'A'))}${group(244, 12, door(right, 'B'))}</svg>`
-    .replaceAll(ink, '#472a23').replaceAll(green, '#176353').replaceAll(glass, '#80bfb3').replaceAll(cream, '#fff1cf').replaceAll(gold, '#efab32');
-  return { src: 'data:image/svg+xml,' + encodeURIComponent(svg), alt: `Door A on the left reads ${left}. Door B on the right reads ${right}.` };
+  const svg = standalone(460, 190, group(10, 12, door(left, 'A')) + group(244, 12, door(right, 'B')));
+  return { src: svg, alt: `Door A on the left reads ${left}. Door B on the right reads ${right}.` };
 }
 
 function corner(n: number, atLeft: boolean) {
@@ -79,9 +90,9 @@ const hanging = (word: string) => path('M28 66L139 7L250 66') + box(3, 54, 272, 
   + label(139, 103, word, 32) + `<circle cx="139" cy="10" r="6" fill="${red}"/>`;
 export const beforeAfter: DrawnScene = {
   width: 600, height: 190,
-  alt: 'Two sides of the same hanging sign. At 08:50 it reads ЗАЧИНЕНО. At 09:00 it reads ВІДЧИНЕНО.',
+  alt: 'Two sides of the same hanging sign. At 10:50 it reads ЗАЧИНЕНО. At 11:00 it reads ВІДЧИНЕНО.',
   svg: box(-3, -3, 606, 196, 'var(--art-wall)') + group(9, 9, hanging('ЗАЧИНЕНО'))
-    + group(311, 9, hanging('ВІДЧИНЕНО')) + label(148, 174, '08:50') + label(450, 174, '09:00'),
+    + group(311, 9, hanging('ВІДЧИНЕНО')) + label(148, 174, '10:50') + label(450, 174, '11:00'),
 };
 
 export const board: DrawnScene = {

@@ -2,10 +2,23 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-10",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First edition of this lesson.",
-    "sha256": "7d227c14d999e31dcb5abd14dd6200b125e5c3f594d9e3b0276d55fa8b9b3dac"
+    "version": "1.1",
+    "date": "2026-12-29",
+    "change": "Meet Olha and Nazar at the library, play each turn and the full conversation, and practise asking for a name.",
+    "sha256": "cec757d9f57dae200e6ef9da3d1ee380dad5c3c79c26652babe34fa96c09ed93",
+    "proof": {
+      "head": "d3b537d7b3edbc82f64f8107591c2f6ebed727f4",
+      "sha256": "8fe09eeaa31847bfb35b699256d8cd8d1df08cc46ca9ad547ef21388d53d1a0b",
+      "inputs_sha256": "fb8982ee5dfb3cc935cb81df108cc25189603768128987e12e6a36d52b9262e2"
+    }
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of this lesson.",
+      "sha256": "7d227c14d999e31dcb5abd14dd6200b125e5c3f594d9e3b0276d55fa8b9b3dac",
+      "state": "former"
+    }
+  ]
 }
