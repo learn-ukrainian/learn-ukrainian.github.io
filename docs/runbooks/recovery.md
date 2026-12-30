@@ -15,7 +15,7 @@ Related runbooks:
 
 - [Data backup and recovery](data-backup.md) covers snapshot verification and
   the restore drill when a release asset is not the right recovery source.
-- [launchd inventory](launchd-inventory.md) — the scheduled jobs to reinstall
+- [launchd inventory](https://github.com/agentic-machinery/machinery/blob/main/docs/runbooks/launchd-inventory.md) — the scheduled jobs to reinstall
   and verify after a full machine-local loss.
 - [Worktree cleanup](worktree-cleanup.md) — reaper rescue refs for recovering
   a wrongly reaped dispatch worktree.
@@ -191,15 +191,13 @@ check passes; only then resume writers.
 
 Reinstall the project's LaunchAgents only from the merged primary checkout on
 `main`; each plist persists absolute checkout paths, so never install from a
-dispatch worktree. The [launchd inventory](launchd-inventory.md) lists every
+dispatch worktree. The [launchd inventory](https://github.com/agentic-machinery/machinery/blob/main/docs/runbooks/launchd-inventory.md) lists every
 job, its installer, and its log locations.
 
 ```bash
 ./services.sh status api
 ./services.sh supervise api install
 .venv/bin/python -m lu_machinery.orchestration.install_worktree_cleanup_launchd install
-.venv/bin/python -m lu_machinery.orchestration.install_archived_thread_cleanup_launchd install \
-  --repo-root "$PWD"
 ```
 
 Restore private backup wrappers and their environment only through the
