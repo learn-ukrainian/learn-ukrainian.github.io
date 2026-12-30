@@ -4,6 +4,11 @@
  * Steps for whoever sees this fail: docs/bio-epic/source-check.md.
  * The check cannot judge truth. It catches a page, or a sentence, that nobody compared.
  */
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   addCheck,
@@ -26,9 +31,8 @@ describe('public pages', () => {
     expect(pages).toContain('hist/orsha-1514');
   });
   it.each(pages)('%s was compared, or waits for its record from before the check', (name) => {
-    const [page, record, repairs] = [loadPage(name), loadRecord(name), loadRepairs(name)];
-    if (!waits(name, page, record))
-      expect(problems(name, page, record, repairs).join('\n')).toBe('');
+    const [page, record] = [loadPage(name), loadRecord(name)];
+    if (!waits(name, page, record)) expect(problems(name, page, record).join('\n')).toBe('');
   });
 });
 
@@ -702,5 +706,212 @@ describe('link repairs', () => {
       n: 9,
     });
     expect(uncompared(duplicated, compared, links).length).toBeGreaterThan(0);
+  });
+
+  // Defect class: receipt-position — overlapping (A->B, B->C) or one-to-many (A->B, A->C) receipts pass swapped/split links.
+  it('refuses overlapping (A->B, B->C then swapped to C, B), swap/circle, and split (A, A -> B, C) receipts', () => {
+    // Reviewer example 1: original has A and B; receipt lists A->B and B->C; page is later swapped to C, B.
+    const swappedToCB = changed('https://example.org/a#1', 'https://example.org/c');
+    const overlapLinks = receipt([
+      {
+        links: [
+          { old: 'https://example.org/a#1', new: 'https://example.org/b' },
+          { old: 'https://example.org/b', new: 'https://example.org/c' },
+        ],
+      },
+    ]);
+    expect(uncompared(swappedToCB, compared, overlapLinks)).toHaveLength(1);
+    const overlapProblems = problems('bio/x', swappedToCB, compared, overlapLinks);
+    expect(overlapProblems.length).toBeGreaterThanOrEqual(2);
+    expect(overlapProblems[0]).toContain('new comparison');
+    expect(overlapProblems[0]).not.toContain('\n');
+
+    // A swap/circle (A->B, B->A) also gets no credit.
+    const swappedAB = JSON.parse(
+      JSON.stringify(page)
+        .replace('https://example.org/a#1', 'https://example.org/tmp')
+        .replace('https://example.org/b', 'https://example.org/a#1')
+        .replace('https://example.org/tmp', 'https://example.org/b'),
+    );
+    const swapLinks = receipt([
+      {
+        links: [
+          { old: 'https://example.org/a#1', new: 'https://example.org/b' },
+          { old: 'https://example.org/b', new: 'https://example.org/a#1' },
+        ],
+      },
+    ]);
+    expect(uncompared(swappedAB, compared, swapLinks)).toHaveLength(2);
+    expect(problems('bio/x', swappedAB, compared, swapLinks)[0]).toContain('new comparison');
+
+    // Reviewer example 2: two sentences with A replaced by B and C (one old to two new) must stay open.
+    const bothA = changed('https://example.org/b', 'https://example.org/a#1');
+    const bothAAnswers = readerText(bothA).map(({ id }) => ({ ...ok, id }));
+    const bothARecord = check(check(undefined, sol, { page: bothA, answers: bothAAnswers }), neon, {
+      page: bothA,
+      answers: bothAAnswers,
+    });
+    const splitBC = structuredClone(bothA) as any;
+    splitBC.chapters[0].paragraphs[0].evidence = splitBC.chapters[0].paragraphs[0].evidence.replace(
+      'https://example.org/a#1',
+      'https://example.org/b',
+    );
+    splitBC.chapters[0].paragraphs[1].evidence = splitBC.chapters[0].paragraphs[1].evidence.replace(
+      'https://example.org/a#1',
+      'https://example.org/c',
+    );
+    const splitLinks = receipt([
+      {
+        links: [
+          { old: 'https://example.org/a#1', new: 'https://example.org/b' },
+          { old: 'https://example.org/a#1', new: 'https://example.org/c' },
+        ],
+      },
+    ]);
+    expect(uncompared(splitBC, bothARecord, splitLinks)).toHaveLength(2);
+    const splitProblems = problems('bio/x', splitBC, bothARecord, splitLinks);
+    expect(splitProblems.length).toBeGreaterThanOrEqual(2);
+    expect(splitProblems[0]).toContain('new comparison');
+    expect(splitProblems[0]).not.toContain('\n');
+  });
+
+  // Defect class: merged-links — two old addresses merged into one new address are credited instead of asking for a new comparison.
+  it('gives no credit when two old addresses map to one new address and says why in one plain line', () => {
+    const mergedBoth = JSON.parse(
+      JSON.stringify(page)
+        .replace('https://example.org/a#1', 'https://example.org/c')
+        .replace('https://example.org/b', 'https://example.org/c'),
+    );
+    const links = receipt([
+      {
+        links: [
+          { old: 'https://example.org/a#1', new: 'https://example.org/c' },
+          { old: 'https://example.org/b', new: 'https://example.org/c' },
+        ],
+      },
+    ]);
+    expect(uncompared(mergedBoth, compared, links)).toHaveLength(2);
+    expect(order('bio/x', mergedBoth, compared, 'RULES', [], links).match(/^- \[/gm)).toHaveLength(2);
+    const found = problems('bio/x', mergedBoth, compared, links);
+    expect(found.length).toBeGreaterThanOrEqual(2);
+    expect(found[0]).toContain('new comparison');
+    expect(found[0]).not.toContain('\n');
+    expect(found.join('\n')).toContain('2 sentence(s)');
+  });
+
+  // Defect class: record-refresh — addCheck drops a repaired sentence's compared id when recording a later answer.
+  it('keeps a repaired sentence recognised after addCheck records a later answer', () => {
+    const repairedAndEdited = JSON.parse(
+      JSON.stringify(page)
+        .replace('https://example.org/a#1', 'https://example.org/a-repaired')
+        .replace('три дні', 'чотири дні'),
+    );
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/a-repaired' }] },
+    ]);
+    const askedText = order('bio/x', repairedAndEdited, compared, 'RULES', [], links);
+    expect(askedText).not.toContain('a-repaired');
+    const asked = [...askedText.matchAll(/^- \[([0-9a-f]+)\]/gm)].map(([, id]) => ({ ...ok, id }));
+    expect(asked.length).toBeGreaterThan(0);
+
+    const refreshed = addCheck(compared, {
+      page: repairedAndEdited,
+      answers: asked,
+      checker: sol,
+      wrote: [opus],
+      date: '2026-12-25',
+      repairs: links,
+    });
+    expect(uncompared(repairedAndEdited, refreshed, links)).toEqual([]);
+    expect(problems('bio/x', repairedAndEdited, refreshed, links)).toEqual([]);
+    // Without the receipt the repaired sentence still is not credited as newly answered.
+    expect(uncompared(repairedAndEdited, refreshed, undefined)).toHaveLength(1);
+  });
+
+  const withIsolatedScript = async (
+    setup: (root: string) => void,
+    run: (mod: any, root: string) => void | Promise<void>,
+  ) => {
+    const root = mkdtempSync(join(tmpdir(), 'source-check-'));
+    try {
+      const scriptDir = join(root, 'site/scripts');
+      mkdirSync(scriptDir, { recursive: true });
+      const srcScript = resolve(
+        dirname(fileURLToPath(import.meta.url)),
+        '../../scripts/source-check.mjs',
+      );
+      const copyScript = join(scriptDir, 'source-check.mjs');
+      cpSync(srcScript, copyScript);
+      setup(root);
+      const mod = await import(pathToFileURL(copyScript).href);
+      await run(mod, root);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  };
+
+  // Defect class: publication-readers — callers that omit the repairs argument miss the page's receipt on disk.
+  it('loads the page receipt from the same tree when callers omit repairs', async () => {
+    const repaired = changed('https://example.org/a#1', 'https://example.org/a-repaired');
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/a-repaired' }] },
+    ]);
+    await withIsolatedScript(
+      (root) => {
+        mkdirSync(join(root, 'plans/link-repairs/bio'), { recursive: true });
+        writeFileSync(join(root, 'plans/link-repairs/bio/x.json'), JSON.stringify(links));
+      },
+      (mod) => {
+        expect(mod.problems('bio/x', repaired, compared)).toEqual([]);
+        expect(mod.uncompared(repaired, compared)).toEqual([]);
+        expect(mod.order('bio/x', repaired, compared, 'RULES')).not.toMatch(/^- \[/m);
+        const refreshed = mod.addCheck(compared, {
+          page: repaired,
+          answers: [],
+          checker: sol,
+          wrote: [opus],
+          date: '2026-12-25',
+        });
+        expect(mod.problems('bio/x', repaired, refreshed)).toEqual([]);
+        expect(mod.uncompared(repaired, refreshed, undefined)).toHaveLength(1);
+      },
+    );
+  });
+
+  // Defect class: receipt-utf8 — invalid UTF-8 bytes in a receipt file or git blob are silently decoded instead of rejected.
+  it('treats invalid UTF-8 bytes in a receipt as unreadable from both disk and git', async () => {
+    const repaired = changed('https://example.org/a#1', 'https://example.org/a-repaired');
+    const badUtf8 = Buffer.concat([
+      Buffer.from(
+        '{"schema":"link-repairs.v1","page":"bio/x","repairs":[{"links":[{"old":"https://example.org/a#1","new":"https://example.org/a-repaired","reason":"bad ',
+        'utf8',
+      ),
+      Buffer.from([0xff, 0xfe]),
+      Buffer.from(' bytes"}]}]}', 'utf8'),
+    ]);
+    await withIsolatedScript(
+      (root) => {
+        mkdirSync(join(root, 'plans/link-repairs/bio'), { recursive: true });
+        writeFileSync(join(root, 'plans/link-repairs/bio/x.json'), badUtf8);
+        execFileSync('git', ['init'], { cwd: root, stdio: 'ignore' });
+        execFileSync('git', ['add', 'plans/link-repairs/bio/x.json'], { cwd: root, stdio: 'ignore' });
+        execFileSync(
+          'git',
+          ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', 'commit', '-m', 'bad utf8'],
+          { cwd: root, stdio: 'ignore' },
+        );
+      },
+      (mod) => {
+        const fromDisk = mod.loadRepairs('bio/x');
+        const fromGit = mod.loadRepairs('bio/x', 'HEAD');
+        expect(fromDisk).toBeInstanceOf(Error);
+        expect(fromGit).toBeInstanceOf(Error);
+        const found = mod.problems('bio/x', repaired, compared);
+        expect(found.length).toBeGreaterThanOrEqual(2);
+        expect(found[0]).toContain('unreadable');
+        expect(found[0]).not.toContain('\n');
+        expect(found.join('\n')).toContain('1 sentence(s)');
+      },
+    );
   });
 });

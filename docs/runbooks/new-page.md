@@ -229,7 +229,7 @@ The dictionary and source checks have their own records and stay necessary.
 target address changes (no other text, formatting or proof files change), `site/page-versions/<page>/index.json`
 updates the digest and matches the repair date, and `plans/link-repairs/<page>.json` (`schema: "link-repairs.v1"`)
 appends a receipt entry listing `date`, `before_sha256`, `after_sha256` and `links` (`old`, `new` and `reason`)
-without changing earlier entries. The comparison record in `site/src/data/source-checks/<page>.json` stays untouched because the source check recognises addresses listed in that receipt. One exception: an address written with `&amp;` in the HTML text of a life or
+without changing earlier entries. The comparison record in `site/src/data/source-checks/<page>.json` stays untouched when the receipt's net address pairs are one to one and no address is both old and new; merged links (two old addresses to one new), splits, swaps and circles get no credit from the source check and need a new comparison. One exception: an address written with `&amp;` in the HTML text of a life or
 history lesson needs a new version of the page until the publisher supports it.
 
 Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
