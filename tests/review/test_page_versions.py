@@ -2616,7 +2616,7 @@ def test_link_repair_refuses_escaped_html_address_and_accepts_plain_address(tmp_
 def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """AC-03: every accepted and refused link-repair case agrees with lu_machinery.ops.page_proof."""
+    """AC-03: catches link-repair agreement drift against lu_machinery.ops.page_proof (refuse_kyiv_escaped_amp checks page_versions only during the &amp; transition)."""
     from contextlib import contextmanager
 
     from lu_machinery.ops import page_proof, page_state
@@ -2818,7 +2818,9 @@ def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
         assert pv_ok is expected_ok, f"{name}: page_versions got {pv_ok}, expected {expected_ok}"
         assert pub_ok is expected_ok, f"{name}: page_proof got {pub_ok}, expected {expected_ok}"
 
-    # Real built-page link comparison cases on hist/kyiv-1240: &amp; refused by both, plain URL accepted by both.
+    # Real built-page link comparison cases on hist/kyiv-1240: plain URL is checked against both, while
+    # refuse_kyiv_escaped_amp checks only page_versions because page_proof is being repaired to accept encoded
+    # &amp; (agentic-machinery/machinery#3170) and can be made strict again once that release is in use.
     kyiv_amp_old = (
         "https://resource.history.org.ua/cgi-bin/eiu/history.exe"
         "?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20"
@@ -2827,9 +2829,9 @@ def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
         "&amp;S21STR=kyjiv_shturm_batyjem_1240&amp;Z21ID="
     )
     kyiv_plain_old = "https://mdch.kyiv.ua/node/705"
-    for name, old_url, expected_ok in (
-        ("refuse_kyiv_escaped_amp", kyiv_amp_old, False),
-        ("accept_kyiv_plain_url", kyiv_plain_old, True),
+    for name, old_url, expected_ok, check_publisher in (
+        ("refuse_kyiv_escaped_amp", kyiv_amp_old, False, False),
+        ("accept_kyiv_plain_url", kyiv_plain_old, True, True),
     ):
         new_url = f"https://web.archive.org/web/20250501000000/{old_url}"
         r = tmp_path / name
@@ -2847,9 +2849,10 @@ def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
             proof=proof,
         )
         pv_ok = not versions.check(r, base)[0]
-        pub_ok = publisher_source_ok(r, "hist/kyiv-1240", base, real_built_compare=True)
         assert pv_ok is expected_ok, f"{name}: page_versions got {pv_ok}, expected {expected_ok}"
-        assert pub_ok is expected_ok, f"{name}: page_proof got {pub_ok}, expected {expected_ok}"
+        if check_publisher:
+            pub_ok = publisher_source_ok(r, "hist/kyiv-1240", base, real_built_compare=True)
+            assert pub_ok is expected_ok, f"{name}: page_proof got {pub_ok}, expected {expected_ok}"
 
     # Rendering-grammar cases: page_versions refuses up front; page_proof's DOM comparator refuses at build check.
     literal_before = f'<a href="{mono_old}">[source]({mono_old})</a>'

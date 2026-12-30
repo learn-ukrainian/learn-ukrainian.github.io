@@ -4761,20 +4761,6 @@
       "scope": "_check_build_processes"
     },
     {
-      "code": "DTZ005",
-      "line_fingerprint": "4c821fb1c41aca6b15d0572948bc564593454a89e20357935db80434ba987102",
-      "occurrence": 0,
-      "path": "scripts/project_api/batch_router.py",
-      "scope": "get_active_orchestration"
-    },
-    {
-      "code": "DTZ005",
-      "line_fingerprint": "578a7cbf237047cd022206d1bdcaf0ccdf7def9fed1b27bb2fce9146b3ccfca1",
-      "occurrence": 0,
-      "path": "scripts/project_api/batch_router.py",
-      "scope": "get_active_orchestration"
-    },
-    {
       "code": "BLE001",
       "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
       "occurrence": 0,
@@ -4827,36 +4813,8 @@
       "code": "BLE001",
       "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
       "occurrence": 0,
-      "path": "scripts/project_api/curriculum_state.py",
-      "scope": "read_v2_state"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 0,
       "path": "scripts/project_api/dashboard_helpers.py",
       "scope": "extract_review_info"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 1,
-      "path": "scripts/project_api/dashboard_helpers.py",
-      "scope": "extract_review_info"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 0,
-      "path": "scripts/project_api/dashboard_helpers.py",
-      "scope": "friction_counts"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 0,
-      "path": "scripts/project_api/dashboard_helpers.py",
-      "scope": "read_yaml_file"
     },
     {
       "code": "LU001",
@@ -4864,13 +4822,6 @@
       "occurrence": 0,
       "path": "scripts/project_api/dashboard_helpers.py",
       "scope": "compute_track_stats"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 0,
-      "path": "scripts/project_api/dashboard_router.py",
-      "scope": "module_detail"
     },
     {
       "code": "BLE001",
@@ -8483,13 +8434,6 @@
       "occurrence": 0,
       "path": "tests/test_process_group_child.py",
       "scope": "test_the_death_of_the_calling_process_kills_the_child_and_its_grandchild"
-    },
-    {
-      "code": "PLW1510",
-      "line_fingerprint": "0bb8fafe2022eacf21fe2b83887b18a12e0d176180642715b5a25d288ab39d1d",
-      "occurrence": 0,
-      "path": "tests/test_publish_diagnostics.py",
-      "scope": "transport.run"
     },
     {
       "code": "PLW1510",

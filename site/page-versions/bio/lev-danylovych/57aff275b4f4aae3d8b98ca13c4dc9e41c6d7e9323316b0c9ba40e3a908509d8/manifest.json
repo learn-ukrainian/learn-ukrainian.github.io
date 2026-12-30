@@ -1,0 +1,42 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/lev-danylovych",
+  "sha256": "57aff275b4f4aae3d8b98ca13c4dc9e41c6d7e9323316b0c9ba40e3a908509d8",
+  "files": {
+    "plans/bio-drafts/lev-danylovych/changes.md": "1e6de58f858b1af61ed14983d61aff0e1617f3d87c081364ee53a4abfd867306",
+    "plans/bio-drafts/lev-danylovych/draft.md": "2f5e3da8a15afd5487a7a96786d9ea4add033fb0e973e020056f3950f65c6741",
+    "plans/bio-drafts/lev-danylovych/fact-check.md": "35eb37965c21a748b4f8074b559b496b5e99d0944050f32394b4d2f9e834dd98",
+    "plans/bio-drafts/lev-danylovych/scenes.md": "250f5b1d1873d3405b02f158d63384a8934f0e6ae540413d0607c15397168d14",
+    "plans/bio-drafts/lev-danylovych-sources/sources.md": "c3ca97bddf97ffca2c5ada59c27e5a87af149347b8e76493e89e8a1a9dcd4f28",
+    "site/src/data/bio/entries/lev-danylovych/entry.json": "55820fe5938b78a733d3e33127285482221be2b94ed4881ce4c6e09d9466f643",
+    "site/src/data/bio/entries/lev-danylovych/hramota.webp": "2ac4ff37a90eab398ac8ab34ac3d64070feb79f8839376f8facbdc4fc813c2f0",
+    "site/src/data/bio/entries/lev-danylovych/hramota@2x.webp": "02d20397e42c1e78f0d8fd6ba5d80e3580c919bc9a3ba2277ba2846a604569d7",
+    "site/src/data/bio/entries/lev-danylovych/lavriv.webp": "5060fdc8f02c192869632544aa4aae3a55030a2b122b66a82c3dc783e5575b18",
+    "site/src/data/bio/entries/lev-danylovych/lavriv@2x.webp": "142c385247613e4ec8b88eccecd5466af85b027b75b14f4f91b0649d6bda85ce",
+    "site/src/data/bio/entries/lev-danylovych/lev.webp": "d169d117c4047e4bd6256ff3da15ae6c72bf88663a7800a9e6b7938169c41793",
+    "site/src/data/bio/entries/lev-danylovych/lev@2x.webp": "5113609d44bb9c5219e42a39d5a479cbc2a57540d59e3a49674a632c17971873",
+    "site/src/data/bio/entries/lev-danylovych/litopys.webp": "56493fb6f2768fcfe8041d38437e096e23bcbf8d02fffec6d8d22606519bc44b",
+    "site/src/data/bio/entries/lev-danylovych/litopys@2x.webp": "a400c419243a328154125c7cc534e39ae3a8e179bb346481fb2adaa107658085",
+    "site/src/data/bio/entries/lev-danylovych/lviv.webp": "f3264c8aa834d08371eb4480d942dd5d875e845c2a9e758a9187ff7a622f14a8",
+    "site/src/data/bio/entries/lev-danylovych/lviv@2x.webp": "e8cb2119afea0d2f808c05f9cfe4a70fa3255ae9ce3d84100599b9e3967a05df",
+    "site/src/data/bio/entries/lev-danylovych/lytsar.webp": "b1852bebb777f169ea144474ad91572457fd36199475796c90afc0631fcaea99",
+    "site/src/data/bio/entries/lev-danylovych/lytsar@2x.webp": "b00f137d43a1153a21b554970c8374a4e5d0958f7f5c7543635878549d384b09",
+    "site/src/data/bio/entries/lev-danylovych/onufrii.webp": "8f79505c4c3b50e451508d5d93b29f9a25cd663f9203b54690cf33e4b60970e4",
+    "site/src/data/bio/entries/lev-danylovych/onufrii@2x.webp": "8c961e42d23cd014aea205b206d114a80cfce48ae97f5930c7a7837ed8b3fb5f",
+    "site/src/data/bio/entries/lev-danylovych/spas.webp": "74730cdea9c9feb37b09e3bca409c15e46b05ab8c7b46c0ee8ef6721a52f9fb1",
+    "site/src/data/bio/entries/lev-danylovych/spas@2x.webp": "a881235942bc1f274870b56d91028ea1922e2892fe4951d38e47472c292e862e",
+    "site/src/data/bio/entries/lev-danylovych/zvir.webp": "7db24f20a38ed7b809b49c961ba25ad9570dcf7956364d806d458951bd538529",
+    "site/src/data/bio/entries/lev-danylovych/zvir@2x.webp": "d3eaa4cd903769853fadc4274331292b9849f8cc76521601ae00225395b831d9",
+    "site/src/data/language-checks/bio/lev-danylovych.json": "4a126efaa36b3456d5ea9759c660df6ddd37d3b670a6bbbf697857723ca5410c",
+    "site/src/data/source-checks/bio/lev-danylovych.json": "c51ec4983502934f986c8270dd0e019e9d97dc3da8883240339a5210bf93e283"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:URu0weVLxnHHywNrPpG1I4PPAt_vC_pHoFfGeJw78fs"
+}

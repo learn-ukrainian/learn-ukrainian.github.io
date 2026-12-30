@@ -36,7 +36,6 @@ _REVIEW_ROUTING_TEST_MODULES = frozenset({
     "test_model_catalog_roles.py",
     "test_repo_wide_marker_invariant.py",
     "test_review_reviewer_resolver.py",
-    "test_reviewer_language_lanes.py",
 })
 
 
