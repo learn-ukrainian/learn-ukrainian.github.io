@@ -10,36 +10,20 @@ Example:
 
 from __future__ import annotations
 
-from pathlib import Path
-from types import MappingProxyType
 from typing import Any
 
+from fastapi import APIRouter, HTTPException
 from lu_machinery.api.monitor_context import MonitorContext
 from lu_machinery.api.product_contribution import ProductContribution, RouterMount
 
 from . import (
-    artifacts_router,
     atlas_jobs_router,
     batch_progress,
     batch_router,
     dashboard_router,
-    module_builds,
     orient,
     route_contracts,
-    site_router,
-    sources_router,
     state_router,
-)
-
-# The product pages and assets the Monitor serves, by URL path. Only these are
-# served; the static catch-all never lists or walks this directory.
-STATIC_ROOT = Path(__file__).resolve().parent / "static"
-STATIC_FILES = (
-    "index.html",
-    "artifacts.html",
-    "curriculum-dashboard.html",
-    "monitor.css",
-    "product-nav.js",
 )
 
 # Product modules whose import closure the startup preload warms.
@@ -50,17 +34,19 @@ PRELOAD_MODULES = (
     "lu_machinery.research.research_quality",
 )
 
-OPTIONAL_PRELOAD_MODULES = ("rag.query",)
+_retired_ingest = APIRouter()
 
-# Same prefixes, tags and relative order as before the split.
+
+@_retired_ingest.post("/api/telemetry/module-builds", include_in_schema=False)
+def _module_build_ingest_removed() -> None:
+    # The release's GET-only static catch-all otherwise gives unknown POSTs a 405.
+    raise HTTPException(status_code=404)
+
+
 ROUTERS = (
-    RouterMount(artifacts_router.router, "/api/artifacts", ("artifacts",)),
     RouterMount(dashboard_router.router, "/api/dashboard"),
-    RouterMount(sources_router.router, "/api/sources", ("sources",)),
-    RouterMount(site_router.router, "/api/site", ("site",)),
-    RouterMount(state_router.router, "/api/state"),
-    RouterMount(module_builds.router),
     RouterMount(batch_router.router),
+    RouterMount(_retired_ingest),
 )
 
 
@@ -86,11 +72,9 @@ def build_api(context: MonitorContext) -> ProductContribution:
     """
     return ProductContribution(
         routers=ROUTERS,
-        static_files=MappingProxyType({name: STATIC_ROOT / name for name in STATIC_FILES}),
         route_contracts=route_contracts.ROUTE_CONTRACTS,
         page_contracts=route_contracts.PAGE_CONTRACTS,
         preload=PRELOAD_MODULES,
-        preload_optional=OPTIONAL_PRELOAD_MODULES,
         warmup=(_warm_state_scans,),
         orient_sections=orient.orient_sections,
         health=_health_fields,

@@ -7,7 +7,6 @@ import fnmatch
 import importlib
 import json
 import os
-import shutil
 import socket
 import sqlite3
 import subprocess
@@ -301,7 +300,6 @@ def isolated_fixture(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Isolate
     # a prior test (or a background projection build) to replay another root's
     # logical work ids into this sweep.
     monkeypatch.setattr(state_helpers, "_ttl_cache", {})
-    dashboard_helpers._track_cache.clear()
     dashboard_helpers._summary_cache.clear()
     fixture_ctx = fixture_context(root)
     monkeypatch.setattr(api_main.app.state, "ctx", fixture_ctx)
@@ -453,13 +451,6 @@ def isolated_fixture(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Isolate
     dashboards_root.mkdir(parents=True, exist_ok=True)
     for filename in ("index.html", "artifacts.html"):
         (dashboards_root / filename).write_text("<html><body>synthetic artifacts</body></html>\n", encoding="utf-8")
-    # The product pages live in the product package (C-4687); scan them.
-    shutil.copytree(
-        Path(__file__).resolve().parents[3] / "scripts" / "project_api" / "static",
-        dashboards_root,
-        dirs_exist_ok=True,
-    )
-
     # Snapshot routes serve only what the lifespan writer collected; the sweep's
     # TestClient runs no lifespan, so collect once here and scan real payloads
     # instead of the "snapshot not ready" 503.
@@ -789,10 +780,6 @@ def test_route_registry_matches_openapi_and_classifies_every_operation(
     _assert_filtered_walk_still_fails_the_denominator(monkeypatch)
     assert {record.classification for record in records} >= {"read", "mutation", "stream"}
     by_key = {record.key: record for record in records}
-    assert {"GET /api/sources/search_text"} == registry.FIXTURE_EMPTY_ROUTE_KEYS
-    for key in registry.FIXTURE_EMPTY_ROUTE_KEYS:
-        assert by_key[key].fixture == "isolated"
-        assert by_key[key].expected_statuses == (200,)
     find_record = by_key["GET /api/knowledge/find"]
     assert find_record.expected_statuses == (503,)
     assert find_record.expected_detail == {"code": "CalledProcessError", "message": "request rejected"}
@@ -1447,10 +1434,6 @@ def test_opsec_route_sweep_isolated_and_bounded(
                 failures.append(f"{record.key} detail={detail!r}")
             if str(isolated_fixture.root) in response.text:
                 failures.append(f"{record.key} leaked the fixture root path")
-        if record.key in registry.FIXTURE_EMPTY_ROUTE_KEYS and response.status_code >= 500:
-            failures.append(f"{record.key} real-database failure status={response.status_code}")
-        if record.key in registry.FIXTURE_EMPTY_ROUTE_KEYS and response.status_code == 200:
-            assert _response_payload(response) == [], f"{record.key} did not return its empty fixture envelope"
         findings.extend(_scan_response(record, response, isolated_fixture.canaries))
 
     _exercise_mutations(records, isolated_fixture, monkeypatch, findings, failures)

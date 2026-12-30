@@ -31,7 +31,7 @@ Use these notes to write unit 5. Each lesson has the same six parts: how Ukraini
 | Жаркова, «Я досліджую світ», 1 клас, 2024, part 1, pp. 37–38 [34–35] | A question about the child's own visits comes first. Then the class makes the rules for a guest from pictures. The next page gives the rules for a host. | Act out the scenes in the pictures | A door opens and a guest stands there |
 | Жаркова, «Я досліджую світ», 3 клас, 2020, part 1, p. 28 | The book names private places (flat, house, yard) and public ones (street, playground, park, school), with rules for both | Make a list of rules for public places from the pictures | A plan with a home and a street |
 | Anna Ohoiko, FMU 1-42 | Kinds of home first, then the rooms one by one, each with its place phrase | Name the rooms in your home | A flat seen from above |
-| Anna Ohoiko, ULP 2-45 | Six questions before listening, then one person describes a home | Listen for the rooms, then describe your own home | A walk through a flat |
+| Anna Ohoiko, ULP 2-45 | One speaker describes her home, then the listener answers six questions (episode outline) | Listen for the rooms, then describe your own home | A walk through a flat |
 
 **For the lesson:** open the door to a guest, say *Ласкаво просимо! Сідайте*, then walk through the flat with *Це… Тут… Там…* The place forms (*на кухні*) come in lessons 40 and 41.
 
@@ -53,7 +53,7 @@ Use these notes to write unit 5. Each lesson has the same six parts: how Ukraini
 | 12 | Віта́льня вели́ка, а спа́льня мале́нька. | GRAC *велика вітальня* |
 | 13 | Це не кварти́ра, а прива́тний буди́нок. | GRAC *приватний будинок* |
 | 14 | Це стари́й буди́нок. | GRAC *це старий будинок* |
-| 15 | Мій дім — Украї́на. | GRAC *мій дім Україна*, 2 examples |
+| 15 | Мій дім — Украї́на. | GRAC *мій дім Україна*, 1 passage returned twice |
 | 16 | Бабу́ся вдо́ма. | GRAC *бабуся вдома* |
 | 17 | У нас гість. | GRAC *у нас гість* |
 | 18 | Ласка́во про́симо! | GRAC *ласкаво просимо*; State Standard, A1 |
@@ -132,7 +132,7 @@ Ukrainians describe a flat by the number of rooms, and the kitchen is not counte
 | --- | --- | --- | --- |
 | Захарійчук, «Українська мова та читання», 4 клас, 2021, part 1, p. 23 | The child goes back from many to one (*столи → стіл, ножі → ніж*) and sees that the root changes | Write the missing word of the pair and mark the root | Two columns, one and many |
 | Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 18 | Words for one thing and words for many, then a gnome's magic wand turns one thing into many | Find the things the wand has not changed yet and write the pairs | A gnome with a wand and a growing pile of things |
-| Anna Ohoiko, ULP 2-42 | A question before listening, then a student describes a dormitory room by counting the furniture. The plural is sorted by the last sound. The vowel change comes after that. | Count the furniture in your room | A dormitory room |
+| Anna Ohoiko, ULP 2-42 | The notes give a question above the dialogue. A student describes a dormitory room by counting the furniture. The plural is sorted by the last sound. The vowel change comes after that. | Count the furniture in your room | A dormitory room |
 | Anna Ohoiko, FMU 1-46 | The plural endings by the last sound, then the dropped vowel (*перець → перці*), then the changed vowel (*кіт → коти, річ → речі*). The advice is to notice, not to memorise. | Say one, then two | A cat, then two cats |
 | O. Wallo, «Добра форма», 2022, chapter 2.3 | The learner compares captions for one thing and for many, then listens to sentences | Hear a sentence and choose one or many | Pairs of pictures |
 
@@ -449,7 +449,7 @@ Patterns: Большакова, 2 клас, part 2, p. 65 (where is the kitten);
 | O. Wallo, «Добра форма», 2022, chapter 4.3 | Feminine words with a place for each, then the words that change a sound before *-і* | Say where people are | A pharmacy, a library and a bus stop |
 | Кравцова, «Українська мова та читання», 4 клас, 2021, part 1, p. 50 | Pairs of forms (*книжка — на книжці*), then a table of cases, so that the child finds where the sound changes | Write the letters that change in pairs | Two cards joined by an arrow |
 | Anna Ohoiko, FMU 1-42 | Every room comes with its place: *у квартирі, на кухні, у спальні* | Say where you eat, sleep and cook | Rooms with people in them |
-| Anna Ohoiko, ULP 2-45 | Six questions before listening. The speaker says what is on the table and what is on the shelf. | Listen and put the things in their places | A desk and a bookshelf |
+| Anna Ohoiko, ULP 2-45 | The speaker says what is on the table and what is on the shelf. Six questions follow the story (episode outline). | Listen and put the things in their places | A desk and a bookshelf |
 
 **For the lesson:** play a search: *Що ти шукаєш? — Сіль. — На кухні, на полиці.* Choose words that only add *-і*: *на кухні, у шафі, на плиті, у спальні, на полиці*.
 
@@ -457,7 +457,7 @@ Patterns: Большакова, 2 клас, part 2, p. 65 (where is the kitten);
 
 | | Sentence | Rests on |
 | --- | --- | --- |
-| 1 | Хліб на ку́хні, на поли́ці. | GRAC *хліб на полиці*, 1 example |
+| 1 | Хліб на ку́хні, на поли́ці. | GRAC *хліб на полиці*, 1 exact match and 2 with *хліба* |
 | 2 | Ча́йник на ку́хні. | GRAC *чайник на кухні* |
 | 3 | Кастру́ля на плиті́. | GRAC *каструлі на плиті* |
 | 4 | Що ти шука́єш? | GRAC *що ти шукаєш* |
@@ -834,8 +834,8 @@ Patterns: FMU 1-45 (cleaning); ULP 6-213 (*у — в*).
 
 **Watch**
 
-- **The rule in short.** Between two consonants use *у* and *і*. After a vowel use *в* and *й*. Before *в* and *ф* use *у*: *телевізор у вітальні*.
-- *Вже — уже* and *вдома — удома* follow the same melody: *посуд уже чистий*, but *рушники вже чисті*.
+- **The rule in short.** Between two consonants use *у* and *і*. After a vowel, *в* and *й* are common. Use *у* before *в, ф, льв-, зв-, св-, дв-, тв-, гв-, хв-* even after a vowel (*сестра у Львові*). Use *і* before *й, я, ю, є, ї* (*Одеса і Ялта*). Sources: *Український правопис* 2019, §§ 23–24; Авраменко, 5 клас, 2022, p. 117.
+- In these examples use *у-* between consonants (*посуд уже чистий*) and *в-* after a vowel (*рушники вже чисті*). Compare *вдома* and *удома* in the same way (*Український правопис* 2019, § 23).
 - **смі́ття**: ULIF accepts *смі́ття* and *сміття́*. The sentences print *смі́ття*.
 - **Saturday** is a word of lesson 50. Use it only in the English title.
 - **допомага́ти** needs a person in a case that is not taught. Use it alone: *Діти допомагають.*
@@ -968,7 +968,7 @@ Patterns: ULP 2-44 (pets); FMU 1-47 (garden).
 
 ### 6. A fact of Ukrainian life
 
-Plants by the house have a meaning in Ukraine. The oak stands for strength, and in old times a father planted one by the house when a son was born. Many families, above all in villages, have cherry trees. Mallows (*мальви*), tall pink flowers, often grow by the house. Source: ULP 4-128, «Рослини — символи України».
+Plants by the house have a meaning in Ukraine. The oak stands for strength, and in old times a father planted one by the house when a son was born. Many families, above all in villages, have cherry trees. Mallows (*мальви*), big pink flowers, often grow by the house. Source: ULP 4-128, «Рослини — символи України».
 
 ## Lesson 46. Review: come and visit us
 
@@ -977,8 +977,8 @@ Plants by the house have a meaning in Ukraine. The oak stands for strength, and 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
 | Жаркова, «Я досліджую світ», 4 клас, 2021, part 1, pp. 31–32 | Rules for a guest, then rules for a host, with a tale about a fox and a crane and a proverb about visiting and welcoming | Say which rules the fox and the crane broke | A fox and a crane at a table |
-| Anna Ohoiko, ULP 2-45 | Six questions before listening, then the whole home in one talk | Answer the questions, then give your own talk | A house with open rooms |
-| Anna Ohoiko, ULP 2-58 | Two questions before listening, then a phone call: one friend invites, the other asks when to come and what to bring | Invite a friend by phone | A phone and a door |
+| Anna Ohoiko, ULP 2-45 | One talk about the whole home, then six questions (episode outline) | Answer the questions, then give your own talk | A house with open rooms |
+| Anna Ohoiko, ULP 2-58 | The notes give two questions above a phone call. One friend invites the other, who asks when to come and what to bring. | Invite a friend by phone | A phone and a door |
 | Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 28 | The words that put a story in order, such as *спочатку, потім, далі* | Tell a story from the pictures and the scheme | Three numbered pictures |
 
 **For the lesson:** one visit from the door to the garden. The learner is the host, shows the rooms, uses *цей* or *той* once, says where one thing is, and gives the address.

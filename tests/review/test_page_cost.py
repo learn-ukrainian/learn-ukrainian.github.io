@@ -339,6 +339,52 @@ def test_sound_cli_prescreens_measurable_faults_and_packs_short_sounds(
     assert rc2 == 0 and plan2["batches"] == [] and len(plan2["skipped"]) == 21
 
 
+def _lost_words(text: str, said: str, sha256: str = "") -> bool:
+    fact = _good_fact(text, sha256=sha256 or _sha("one-breath"), said=said)
+    return any("missing word" in fault for fault in sound.prescreen_faults(fact, fact["loudness"], word=text, computer=True))
+
+
+@pytest.mark.parametrize(
+    ("text", "said"),
+    [
+        ("Як вас зва́ти?", "як васвати"),
+        ("Як вас зва́ти?", "як вазвати"),
+        ("Так, тут мак!", "так тотмак"),
+        ("Це мій та́то.", "це мітато"),
+        # Tie boundary: edits(without, heard) == edits(whole, heard) == 1 (one swallowed letter in a two-letter word).
+        ("Це не кіт.", "це нкіт"),
+    ],
+)
+def test_words_said_in_one_breath_are_not_reported_as_missing(text: str, said: str) -> None:
+    """Defect class: run-together words or a single swallowed letter (including the edits(without) == whole tie) are falsely reported as missing."""
+    assert not _lost_words(text, said)
+
+
+@pytest.mark.parametrize(
+    ("text", "said"),
+    [
+        ("Як вас зва́ти?", "як звати"),
+        ("Як вас зва́ти?", "як вас"),
+        ("Як вас зва́ти?", "вазвати"),
+        ("Це не кіт.", "це кіт"),
+        # The lost word also stands inside another word or a second time in the line.
+        ("Це не ме́неджер.", "це менеджер"),
+        ("Так, це так.", "так це"),
+    ],
+)
+def test_a_lost_word_is_refused_even_when_its_letters_stand_elsewhere(text: str, said: str) -> None:
+    assert _lost_words(text, said)
+
+
+def test_a_proven_row_settles_lost_words_only_for_its_own_file_and_words(monkeypatch: pytest.MonkeyPatch) -> None:
+    mine, text = _sha("proven"), "Як вас зва́ти?"
+    monkeypatch.setitem(sound.vowels.MISHEARD_SOUND, mine, ("як вас звати", "як звати"))
+    assert not _lost_words(text, "як звати", mine)
+    assert _lost_words(text, "як звати", _sha("another file"))
+    assert _lost_words(text, "як вас", mine)
+    assert _lost_words("Як тебе́ зва́ти?", "як звати", mine)
+
+
 def test_changed_stress_or_punctuation_or_bytes_requeues_listening(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

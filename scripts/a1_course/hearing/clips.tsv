@@ -1,0 +1,444 @@
+id	kind	voice	sex	place	text	claim	said	wrong	source	ulif	sha256
+r1-001	stress	person	woman	alone	музей	музе́й	музе́й	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/64_muzei.mp3	музей#1	89b31abc25c6feb1
+r1-002	o	person	woman	alone	тато	та́то	та́то	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3	тато#1	1e656762f9035b17
+r1-004	stress	person	woman	alone	ніна	ні́на	ні́на	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/b/bf/Uk-%D0%9D%D1%96%D0%BD%D0%B0.ogg	ніна#1	5160e32358666026
+r1-005	stress	person	woman	alone	футбол	футбо́л	футбо́л	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/87_futbol.mp3	футбол#1	6ab2d5c787020aac
+r1-006	stress	person	woman	alone	один	оди́н	оди́н	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_odyn.mp3	один#1	6801ed077dafb7cc
+r1-007	o	person	woman	end	дуже приємно	приє́мно	приє́мно	no	Svitlana Churak, https://upload.wikimedia.org/wikipedia/commons/c/c2/Uk-%D0%B4%D1%83%D0%B6%D0%B5_%D0%BF%D1%80%D0%B8%D1%94%D0%BC%D0%BD%D0%BE.ogg	приємно#1	160c4e627bd950eb
+r1-008	stress	person	woman	end	як тебе звати	зва́ти	зва́ти	no	Anna Ohoiko, https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3 (302.74–304.04 s)	звати#1	e722498d709a9b75
+r1-009	stress	person	woman	alone	ресторан	рестора́н	рестора́н	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/69_restoran.mp3	ресторан#1	252d6484dee421b8
+r1-010	o	person	woman	alone	слово	сло́во	сло́во	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/5/55/Uk-%D1%81%D0%BB%D0%BE%D0%B2%D0%BE.ogg	слово#1	e0037b5a1ee0ea11
+r1-011	stress	person	woman	alone	кава	ка́ва	ка́ва	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/5/58/Uk-%D0%BA%D0%B0%D0%B2%D0%B0.ogg	кава#1	3e576400f5445535
+r1-012	stress	person	woman	end	мене звати	зва́ти	зва́ти	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3	звати#1	b877d231bef32f34
+r1-013	stress	person	woman	alone	зачинено	зачи́нено	зачи́нено	no	Anna Ohoiko, https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (49.8–51.0 s)	зачинити#1	d6bf1a0197fb524d
+r1-014	stress	person	woman	alone	оксана	окса́на	окса́на	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/8/89/Uk-%D0%9E%D0%BA%D1%81%D0%B0%D0%BD%D0%B0.ogg	оксана#1	3006be2f7cd5f975
+r1-015	stress	person	woman	alone	живу	живу́	живу́	no	Anna Ohoiko, https://www.buzzsprout.com/1370836/episodes/5566330 (near 8:20, https://www.ukrainianlessons.com/episode4/)	жити#1	4722f391fa673fa4
+r1-016	stress	person	woman	alone	лимон	лимо́н	лимо́н	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/1/19/Uk-%D0%BB%D0%B8%D0%BC%D0%BE%D0%BD.ogg	лимон#1	67be4e2bfb8f514c
+r1-017	stress	person	woman	alone	зебра	зе́бра	зе́бра	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2020/09/36.zebra_.mp3	зебра#1	1d1c01d5c204c55c
+r1-018	stress	person	woman	alone	школа	шко́ла	шко́ла	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/70_shkola.mp3	школа#1	fee5c456fe930180
+r1-019	stress	person	woman	alone	мама	ма́ма	ма́ма	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3	мама#2	57c7d8368c52abdd
+r1-020	stress	person	woman	alone	вихід	ви́хід	ви́хід	no	Anna Ohoiko, https://www.buzzsprout.com/1370695/episodes/8050345-fmu-1-43-how-to-describe-your-house-apartment-in-ukrainian-5-minute-ukrainian.mp3 (242.5–243.6 s)	вихід#1	7f982431492360d5
+r1-021	stress	person	woman	alone	меню	меню́	меню́	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/5/53/Uk-%D0%BC%D0%B5%D0%BD%D1%8E.ogg	меню#1	10275d07d62f2214
+r1-022	stress	person	woman	alone	олена	оле́на	оле́на	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/f/f9/Uk-%D0%9E%D0%BB%D0%B5%D0%BD%D0%B0.ogg	олена#1	db4fcb4f5fc83319
+r1-023	stress	person	woman	end	повторіть будь ласка	ла́ска	ла́ска	no	Anna Ohoiko, https://www.buzzsprout.com/1370836/episodes/5566309 (near 6:10, https://www.ukrainianlessons.com/episode11/)	ласка#1	4c7af7a907e61158
+r1-024	stress	person	man	alone	київ	ки́їв	ки́їв	no	Tohaomg, https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q8798_%28ukr%29-Tohaomg-%D0%9A%D0%B8%D1%97%D0%B2.wav	київ#1	1d0bcab76d48fd90
+r1-025	stress	person	woman	alone	ольга	о́льга	о́льга	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/0/0f/Uk-%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0.ogg	ольга#1	7c105528104b432f
+r1-026	stress	person	woman	alone	павло	павло́	павло́	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/1/18/Uk-%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE.ogg	павло#1	140947eb08677da2
+r1-027	stress	person	woman	alone	журнал	журна́л	журна́л	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/f/f9/Uk-%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB.ogg	журнал#1	eb5c94c50acdf5a1
+r1-028	stress	person	woman	alone	екзамен	екза́мен	екза́мен	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/69_ekzamen.mp3	екзамен#1	69ad8522028863dd
+r1-029	stress	person	woman	end	як вас звати	зва́ти	зва́ти	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3	звати#1	e38c1fd4f2430e1d
+r1-030	stress	person	woman	alone	катерина	катери́на	катери́на	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/f/f2/Uk-%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0.ogg	катерина#1	988ad7f64d3c1a18
+r1-031	stress	person	woman	alone	андрій	андрі́й	андрі́й	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/1/11/Uk-%D0%90%D0%BD%D0%B4%D1%80%D1%96%D0%B9.ogg	андрій#1	1410ad26c531532b
+r1-032	stress	person	woman	alone	аптека	апте́ка	апте́ка	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/65_apteka.mp3	аптека#1	55db284bb1cefddc
+r1-033	stress	person	woman	start	добрий день	до́брий	до́брий	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3	добрий#1	9e1fe2c1c7df0e48
+r1-034	stress	person	woman	alone	тема	те́ма	те́ма	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/b/bf/Uk-%D1%82%D0%B5%D0%BC%D0%B0.ogg	тема#2	52484a4a8a5991e0
+r1-035	stress	person	woman	alone	абетка	абе́тка	абе́тка	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/b/b6/Uk-%D0%B0%D0%B1%D0%B5%D1%82%D0%BA%D0%B0.ogg	абетка#1	5395db2c4da3f456
+r1-036	stress	person	woman	alone	готель	готе́ль	готе́ль	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/58_hotel.mp3	готель#1	081db8e41bbb225d
+r1-037	stress	person	woman	alone	дмитро	дмитро́	дмитро́	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/1/1c/Uk-%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE.ogg	дмитро#1	9380d48667e9b30e
+r1-038	stress	person	woman	alone	привіт	приві́т	приві́т	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3	привіт#1	a45a27f10e501e60
+r1-039	o	person	woman	alone	євро	є́вро	є́вро	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/64_odne_yevro.mp3	євро#1	11c07e1c0c43faa0
+r1-040	stress	person	woman	end	добрий день мене звати анна	а́нна	а́нна	no	Anna Ohoiko, https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3	анна#1	6f89c29e5a4eb2a5
+r1-041	stress	person	woman	alone	україна	украї́на	украї́на	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/2/21/Uk-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0.ogg	україна#2	9481c3b5dcc676b9
+r1-042	stress	person	woman	end	дуже приємно	приє́мно	приє́мно	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3	приємно#1	2c79bc89593f6666
+r1-043	stress	person	woman	alone	ґудзик	ґу́дзик	ґу́дзик	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/4/4e/Uk-%D2%91%D1%83%D0%B4%D0%B7%D0%B8%D0%BA.ogg	ґудзик#1	49f4721806eb76ba
+r1-044	stress	person	woman	alone	метро	метро́	метро́	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/74_stantsiia_metro.mp3	метро#1	0eb7dc55eb172c3c
+r1-045	stress	person	woman	alone	одна	одна́	одна́	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/199_odna_khvylyna.mp3 (first word)	один#1	695af64e8c1f25be
+r1-046	o	person	woman	end	дуже приємно	приє́мно	приє́мно	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3	приємно#1	2c79bc89593f6666
+r1-047	stress	person	man	alone	віра	ві́ра	ві́ра	no	Tohaomg, https://upload.wikimedia.org/wikipedia/commons/9/91/LL-Q8798_%28ukr%29-Tohaomg-%D0%92%D1%96%D1%80%D0%B0.wav	віра#2	cf94766fd409e8cf
+r1-048	stress	person	woman	start	добрий день	до́брий	до́брий	no	Svitlana Churak, https://upload.wikimedia.org/wikipedia/commons/f/f9/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C.ogg	добрий#1	11bd56d9b57808ac
+r1-049	stress	person	woman	end	дуже приємно	приє́мно	приє́мно	no	Svitlana Churak, https://upload.wikimedia.org/wikipedia/commons/c/c2/Uk-%D0%B4%D1%83%D0%B6%D0%B5_%D0%BF%D1%80%D0%B8%D1%94%D0%BC%D0%BD%D0%BE.ogg	приємно#1	160c4e627bd950eb
+r1-050	stress	person	woman	alone	тато	та́то	та́то	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3	тато#1	1e656762f9035b17
+r1-051	o	person	woman	alone	зачинено	зачи́нено	зачи́нено	no	Anna Ohoiko, https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (49.8–51.0 s)	зачинити#1	d6bf1a0197fb524d
+r1-052	stress	person	woman	alone	ірина	іри́на	іри́на	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%86%D1%80%D0%B8%D0%BD%D0%B0.ogg	ірина#1	579e6f8204ff3c10
+r1-053	stress	person	woman	alone	іван	іва́н	іва́н	no	Zhenia Muzyka, https://upload.wikimedia.org/wikipedia/commons/6/62/Uk-%D0%86%D0%B2%D0%B0%D0%BD.ogg	іван#1	fd3399870416700e
+r1-054	stress	person	woman	alone	євро	є́вро	є́вро	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/64_odne_yevro.mp3	євро#1	11c07e1c0c43faa0
+r1-055	stress	person	woman	alone	театр	теа́тр	теа́тр	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/6/69/Uk-%D1%82%D0%B5%D0%B0%D1%82%D1%80.ogg	театр#1	53490b051b31c65b
+r1-056	stress	person	woman	alone	одне	одне́	одне́	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/64_odne_yevro.mp3 (first word)	один#1	31ab8278f96873f4
+r1-057	stress	person	woman	alone	таксі	таксі́	таксі́	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/89_taksi.mp3	таксі#1	3527a82fb8f925c0
+r1-058	stress	person	woman	alone	слово	сло́во	сло́во	no	Halia Raptova, https://upload.wikimedia.org/wikipedia/commons/5/55/Uk-%D1%81%D0%BB%D0%BE%D0%B2%D0%BE.ogg	слово#1	e0037b5a1ee0ea11
+r1-059	stress	person	woman	alone	відчинено	відчи́нено	відчи́нено	no	Anna Ohoiko, https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (39.2–40.8 s)	відчинити#1	c85404a9c139208c
+r1-060	stress	person	woman	alone	вода	вода́	вода́	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/40_voda.mp3	вода#1	4563d5c7ddd70729
+r1-061	o	person	woman	alone	відчинено	відчи́нено	відчи́нено	no	Anna Ohoiko, https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (39.2–40.8 s)	відчинити#1	c85404a9c139208c
+r1-062	stress	person	woman	alone	супермаркет	суперма́ркет	суперма́ркет	no	Anna Ohoiko, https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/75_supermarket.mp3	супермаркет#1	7422eac130229b85
+r2-001	o	person	woman	alone	потрібно	потрі́бно	потрі́бно	no	FLEURS uk_ua train/15431074855049534051.wav, 12.96–13.51 s, CC BY 4.0	потрібно#1	421c38d868eeee7e
+r2-002	stress	person	woman	middle	причину переїзду туди а відвідувачі	туди́	туди́	no	FLEURS uk_ua train/7319945052012973769.wav, 5.12–7.88 s, CC BY 4.0	туди#1	ae17abd6a298f16f
+r2-003	stress	person	man	alone	місця	мі́сця	мі́сця	no	FLEURS uk_ua test/9874395675737418490.wav, 2.95–3.33 s, CC BY 4.0	місце#1	d362be9d0c6346e9
+r2-004	o	person	man	alone	звичайна	звича́йно	звича́йна	yes	FLEURS uk_ua test/8398889173997861903.wav, 5.99–6.82 s, CC BY 4.0	звичайний#1	85b87a0972b3d5ee
+r2-005	stress	person	woman	alone	голови	го́лови	голови́	yes	FLEURS uk_ua train/11980380132732496658.wav, 3.76–4.48 s, CC BY 4.0	голова#1	26b357418282798b
+r2-006	stress	person	woman	alone	зони	зони́	зо́ни	yes	FLEURS uk_ua train/12466461682056376525.wav, 4.81–5.48 s, CC BY 4.0	зона#1	9bbf60fc6c6b60d7
+r2-007	stress	person	woman	alone	жінки	жі́нки	жінки́	yes	FLEURS uk_ua train/8958373951900258412.wav, 0.54–1.21 s, CC BY 4.0	жінка#1	c79d102269db62b5
+r2-008	o	person	woman	alone	зруйнована	зруйно́вано	зруйно́вана	yes	FLEURS uk_ua train/9559567915068356589.wav, 2.79–3.73 s, CC BY 4.0	зруйнований#1	16a15b1836c15f66
+r2-009	stress	person	woman	alone	моря	моря́	мо́ря	yes	FLEURS uk_ua train/3788984997183262531.wav, 6.44–7.11 s, CC BY 4.0	море#1	b508ec2252155238
+r2-010	o	person	man	alone	чудова	чудо́во	чудо́ва	yes	FLEURS uk_ua test/8153066312812998195.wav, 0.38–0.91 s, CC BY 4.0	чудовий#1	e1c2125a0c9471c1
+r2-011	o	person	man	alone	показало	показа́ло	показа́ло	no	FLEURS uk_ua train/15950566067706919663.wav, 1.71–2.25 s, CC BY 4.0	показати#1	8b479b2d1bf3dcaf
+r2-012	o	person	man	alone	керівництво	керівни́цтво	керівни́цтво	no	FLEURS uk_ua dev/11263960587745060844.wav, 3.63–4.28 s, CC BY 4.0	керівництво#1	53e3f2b91a3cef1a
+r2-013	stress	person	woman	start	більшість смертей відбуваються у	бі́льшість	бі́льшість	no	FLEURS uk_ua train/3578924144588630982.wav, 0.16–2.23 s, CC BY 4.0	більшість#1	a0734d3cbbfba144
+r2-014	stress	person	man	alone	села	се́ла	села́	yes	FLEURS uk_ua train/11292193920249290939.wav, 1.44–1.92 s, CC BY 4.0	село#2	5940ca673fa85d5a
+r2-015	stress	person	woman	alone	дорога	дорога́	доро́га	yes	FLEURS uk_ua train/17587164041284439557.wav, 1.51–2.15 s, CC BY 4.0	дорога#1	cdeecb4283beac1f
+r2-016	o	person	woman	alone	батько	ба́тько	ба́тько	no	FLEURS uk_ua train/687224394825649115.wav, 2.65–3.31 s, CC BY 4.0	батько#1	b13553105e269cd9
+r2-017	o	person	woman	alone	багатства	бага́тство	бага́тства	yes	FLEURS uk_ua train/1216049232981960698.wav, 5.45–5.99 s, CC BY 4.0	багатство#1	3e546e2ab901e187
+r2-018	stress	person	woman	alone	вікна	вікна́	ві́кна	yes	FLEURS uk_ua train/8889836682173474910.wav, 9.27–9.88 s, CC BY 4.0	вікно#2	ebb5337f263c8280
+r2-019	stress	person	man	end	деякі дієслова та предмети	предме́ти	предме́ти	no	FLEURS uk_ua test/11429595225259689399.wav, 2.48–4.72 s, CC BY 4.0	предмет#1	1eb9fa09e0709cf3
+r2-020	stress	person	man	end	колекціонуванні тільки його робіт	робі́т	робі́т	no	FLEURS uk_ua test/1463163930940258118.wav, 10.59–12.78 s, CC BY 4.0	робота#1	cf6ecbfeb10b0dc3
+r2-021	stress	person	woman	alone	води	во́ди	води́	yes	FLEURS uk_ua train/14762019914834889021.wav, 8.08–8.66 s, CC BY 4.0	вода#1	b753ce8ae9460651
+r2-022	o	person	man	alone	порушувала	пору́шувало	пору́шувала	yes	FLEURS uk_ua test/3429298642685485458.wav, 3.08–3.58 s, CC BY 4.0	порушувати#1	e0d235f741ed424b
+r2-023	stress	person	woman	alone	руки	ру́ки	руки́	yes	FLEURS uk_ua train/10385534248854410804.wav, 2.37–2.63 s, CC BY 4.0	рука#1	4cda55d1ea715324
+r2-024	stress	person	man	middle	церква що стала багатою і	ста́ла	ста́ла	no	FLEURS uk_ua test/7641593887698065625.wav, 3.15–4.66 s, CC BY 4.0	стати#1	3440a87b80c1dfa4
+r2-025	stress	person	woman	start	хоча її фізичний стан	хоча́	хоча́	no	FLEURS uk_ua train/13517970239006261221.wav, 0.28–1.77 s, CC BY 4.0	хоча#1	5337fb4db026560c
+r2-026	stress	person	woman	alone	місяці	мі́сяці	мі́сяці	no	FLEURS uk_ua train/18183474432410674991.wav, 5.07–5.70 s, CC BY 4.0	місяць#2	d03b96aa9bbebdff
+r2-027	o	person	woman	alone	світла	сві́тло	сві́тла	yes	FLEURS uk_ua train/7054637767805604114.wav, 9.21–10.06 s, CC BY 4.0	світло#1	0a301a7e23009e17
+r2-028	stress	person	man	start	ведення блогу це інструмент	ве́дення	ве́дення	no	FLEURS uk_ua test/11001100789501868682.wav, 0.06–1.85 s, CC BY 4.0	ведення#1	6ff869ea29e4aef1
+r2-029	o	person	man	alone	зроблена	зро́блено	зро́блена	yes	FLEURS uk_ua train/9177657952922008636.wav, 2.03–2.63 s, CC BY 4.0	зроблений#1	f9142bbb74106e12
+r2-030	o	person	woman	alone	фактично	факти́чно	факти́чно	no	FLEURS uk_ua train/787912261088793407.wav, 5.41–5.96 s, CC BY 4.0	фактично#1	4a89137fcfb566a6
+r2-031	stress	person	woman	alone	води	во́ди	води́	yes	FLEURS uk_ua train/7076882121636222055.wav, 2.94–3.46 s, CC BY 4.0	вода#1	accf28c873588ff8
+r2-032	o	person	man	alone	людства	лю́дство	лю́дства	yes	FLEURS uk_ua train/9789549937124347582.wav, 11.95–12.64 s, CC BY 4.0	людство#1	57083a8baf3b3c56
+r2-033	o	person	man	alone	зробила	зроби́ло	зроби́ла	yes	FLEURS uk_ua dev/17151062357459355887.wav, 0.99–1.51 s, CC BY 4.0	зробити#1	f196f4ce1c39b22c
+r2-034	o	person	woman	alone	оголосила	оголоси́ло	оголоси́ла	yes	FLEURS uk_ua train/12394300602283349944.wav, 1.59–2.19 s, CC BY 4.0	оголосити#1	75155b9a7bb1b1a8
+r2-035	o	person	woman	alone	безпечна	безпе́чно	безпе́чна	yes	FLEURS uk_ua train/8652895469716874986.wav, 2.13–2.67 s, CC BY 4.0	безпечний#1	84792cd390c89b6a
+r2-036	stress	person	man	middle	молодого динозавра зразок демонструє доросле	зразо́к	зразо́к	no	FLEURS uk_ua dev/7436365895612488314.wav, 3.62–6.66 s, CC BY 4.0	зразок#1	56c59e003bcedc92
+r2-037	stress	person	woman	end	свободі може настати кінець	кіне́ць	кіне́ць	no	FLEURS uk_ua train/10206759352108966241.wav, 2.45–4.50 s, CC BY 4.0	кінець#1	91bf10606950e88b
+r2-038	stress	person	man	alone	слова	слова́	сло́ва	yes	FLEURS uk_ua test/1182450899807209309.wav, 3.09–4.30 s, CC BY 4.0	слово#1	d72ac1c6f0c4b8b8
+r2-039	o	person	man	alone	будівництва	будівни́цтво	будівни́цтва	yes	FLEURS uk_ua train/6080115790625277089.wav, 4.47–5.09 s, CC BY 4.0	будівництво#1	d6e2e725d353f3ac
+r2-040	stress	person	woman	end	лампочка більше не працює	працю́є	працю́є	no	FLEURS uk_ua train/5656320734503533096.wav, 4.71–6.46 s, CC BY 4.0	працювати#1	4ef151894ed52b81
+r2-041	stress	person	woman	middle	країни до країни і залежать	краї́ни	краї́ни	no	FLEURS uk_ua train/12243735075806705341.wav, 3.54–5.89 s, CC BY 4.0	країна#1	854de74405da5290
+r2-042	stress	person	woman	alone	війни	війни́	ві́йни	yes	FLEURS uk_ua train/12961276997650514418.wav, 2.66–3.02 s, CC BY 4.0	війна#1	6dc8d644770536e7
+r2-043	stress	person	man	alone	війни	війни́	ві́йни	yes	FLEURS uk_ua dev/5010644124150845678.wav, 8.62–9.08 s, CC BY 4.0	війна#1	9aaa59697e03b574
+r2-044	stress	person	woman	middle	нам потрібною тобто немає принципового	то́бто	то́бто	no	FLEURS uk_ua train/7832905092353873251.wav, 3.42–6.06 s, CC BY 4.0	тобто#1	dad94df72d679934
+r2-045	stress	person	man	end	цих осіб не постраждав	постражда́в	постражда́в	no	FLEURS uk_ua dev/7212678290702247584.wav, 6.07–7.74 s, CC BY 4.0	постраждати#1	ebd3602a6bb844f1
+r2-046	o	person	man	alone	насильства	наси́льство	наси́льства	yes	FLEURS uk_ua test/15207119305322687635.wav, 10.29–11.18 s, CC BY 4.0	насильство#1	776219cf5bc8cb6a
+r2-047	stress	person	woman	end	каву які варто спробувати	спро́бувати	спро́бувати	no	FLEURS uk_ua train/14539529364820231829.wav, 5.86–8.56 s, CC BY 4.0	спробувати#1	6ff7720f7312bcf6
+r2-048	o	person	woman	alone	офіційно	офіці́йно	офіці́йно	no	FLEURS uk_ua train/17997621380346164939.wav, 8.45–9.32 s, CC BY 4.0	офіційно#1	51cd24c0cf66242f
+r2-049	stress	person	man	alone	поля	по́ля	по́ля	no	FLEURS uk_ua test/9899809824565679312.wav, 5.58–6.18 s, CC BY 4.0	поле#2	e2f47c9fed9bb2a5
+r2-050	stress	person	man	alone	яйця	я́йця	я́йця	no	FLEURS uk_ua test/4394521133260348002.wav, 3.55–4.26 s, CC BY 4.0	яйце#1	034b3166d1345c35
+r2-051	stress	person	woman	middle	світових воєн тоді вони були	тоді́	тоді́	no	FLEURS uk_ua train/6801056259967597900.wav, 4.13–6.69 s, CC BY 4.0	тоді#1	8829d7faa2522ea3
+r2-052	stress	person	woman	alone	крила	крила́	кри́ла	yes	FLEURS uk_ua train/4661374140592595230.wav, 3.87–4.26 s, CC BY 4.0	крило#1	7768716765a49730
+r2-053	stress	person	woman	alone	слова	сло́ва	слова́	yes	FLEURS uk_ua train/8747581147112549626.wav, 1.55–1.89 s, CC BY 4.0	слово#1	76e8a6b5bb5ea3e6
+r2-054	o	person	man	alone	природна	приро́дно	приро́дна	yes	FLEURS uk_ua train/3599814538383397878.wav, 4.84–5.30 s, CC BY 4.0	природний#1	92a8741593125365
+r2-055	stress	person	man	start	поверхня місяця складається з	пове́рхня	пове́рхня	no	FLEURS uk_ua test/14723530716710254038.wav, 0.74–2.71 s, CC BY 4.0	поверхня#1	7151abdf3008ed14
+r2-056	o	person	man	alone	потенційно	потенці́йно	потенці́йно	no	FLEURS uk_ua train/9418064229189277675.wav, 9.24–9.75 s, CC BY 4.0	потенційно#1	4bf5d5bc0bd684a5
+r2-057	stress	person	man	alone	озера	озе́ра	озе́ра	no	FLEURS uk_ua test/9583803176428867760.wav, 1.86–2.56 s, CC BY 4.0	озеро#3	1e37891d9521c01f
+r2-058	stress	person	woman	end	планети обертаються навколо сонця	со́нця	со́нця	no	FLEURS uk_ua train/14437883165205924432.wav, 10.39–12.60 s, CC BY 4.0	сонце#1	f41f67b64446efb7
+r2-059	stress	person	man	start	одразу після цього у	одра́зу	одра́зу	no	FLEURS uk_ua train/18059747984921855005.wav, 0.50–2.01 s, CC BY 4.0	одразу#1	9beb7547e75c95a7
+r2-060	o	person	woman	alone	зруйновано	зруйно́вано	зруйно́вано	no	FLEURS uk_ua train/10871663005470505454.wav, 6.64–7.36 s, CC BY 4.0	зруйнувати#1	52cf068f2560c55d
+r2-061	stress	person	woman	alone	кози	кози́	ко́зи	yes	FLEURS uk_ua train/3419597754612058815.wav, 1.18–1.48 s, CC BY 4.0	коза#3	7d8edec757c72290
+r2-062	stress	person	man	alone	тіла	тіла́	ті́ла	yes	FLEURS uk_ua train/11629191279720014219.wav, 6.44–6.79 s, CC BY 4.0	тіло#1	f583a83a7b219ffa
+r2-063	o	person	man	alone	стало	ста́ло	ста́ло	no	FLEURS uk_ua test/5931677922219265664.wav, 7.70–8.09 s, CC BY 4.0	стати#1	492faa158707bfd6
+r2-064	stress	person	woman	start	ірландський уряд наголошує що	ірла́ндський	ірла́ндський	no	FLEURS uk_ua train/13699809657710603180.wav, 0.40–3.00 s, CC BY 4.0	ірландський#1	918599d683c86a7c
+r2-065	stress	person	woman	start	оскільки ці райони малонаселені	оскі́льки	оскі́льки	no	FLEURS uk_ua train/10899810698344538547.wav, 0.44–2.75 s, CC BY 4.0	оскільки#1	bc4d9586b3341c04
+r2-066	stress	person	woman	start	поверхневий натяг виникає через	поверхне́вий	поверхне́вий	no	FLEURS uk_ua train/13629765906906093126.wav, 0.46–3.12 s, CC BY 4.0	поверхневий#1	e2723b3756f23434
+r2-067	o	person	man	alone	зроблено	зро́блено	зро́блено	no	FLEURS uk_ua test/1383649828280443434.wav, 1.93–2.51 s, CC BY 4.0	зробити#1	5ab837c79ec91107
+r2-068	stress	person	woman	alone	гори	го́ри	гори́	yes	FLEURS uk_ua train/1009571455578291144.wav, 3.67–4.30 s, CC BY 4.0	гора#2	5e12168165ff5d7f
+r2-069	stress	person	man	alone	війни	ві́йни	війни́	yes	FLEURS uk_ua test/16540229547691688969.wav, 0.84–1.16 s, CC BY 4.0	війна#1	d379966900be8441
+r2-070	stress	person	woman	middle	бога до місцевих жителів тому	місце́вих	місце́вих	no	FLEURS uk_ua train/16734825649572151101.wav, 3.55–5.87 s, CC BY 4.0	місцевий#1	18f555d78240705c
+r2-071	stress	person	man	end	були такими вже важливими	важли́вими	важли́вими	no	FLEURS uk_ua test/3243053285026949148.wav, 3.19–4.86 s, CC BY 4.0	важливий#1	52dd9864b0a44e21
+r2-072	o	person	woman	alone	ліжка	лі́жко	лі́жка	yes	FLEURS uk_ua train/464669202680302119.wav, 8.91–9.38 s, CC BY 4.0	ліжко#1	e0668f8701c29a11
+r2-073	stress	person	man	alone	міста	міста́	мі́ста	yes	FLEURS uk_ua test/2541126686096200235.wav, 11.31–12.08 s, CC BY 4.0	місто#1	08ee4fe318690e9b
+r2-074	stress	person	man	alone	зони	зони́	зо́ни	yes	FLEURS uk_ua test/5956377976918873145.wav, 6.29–6.85 s, CC BY 4.0	зона#1	eaa28246d3af084c
+r2-075	stress	person	man	middle	нігерії де мали місце кілька	ма́ли	ма́ли	no	FLEURS uk_ua dev/3038761863273827709.wav, 1.54–3.67 s, CC BY 4.0	мати#2	4583e68562ab86a9
+r2-076	stress	person	man	alone	землі	зе́млі	землі́	yes	FLEURS uk_ua dev/17648688551418502430.wav, 2.93–3.62 s, CC BY 4.0	земля#2	1aaed8c0af7be24e
+r2-077	stress	person	woman	alone	дерева	де́рева	дере́ва	yes	FLEURS uk_ua train/18304329228108271038.wav, 2.27–2.75 s, CC BY 4.0	дерево#1	5ca967e98acd49b9
+r2-078	o	person	woman	alone	погана	пога́но	пога́на	yes	FLEURS uk_ua train/8845716419441548180.wav, 4.15–4.63 s, CC BY 4.0	поганий#1	9dee22b96ffdbdaf
+r2-079	stress	person	woman	middle	разів чи забивав більше голів	забива́в	забива́в	no	FLEURS uk_ua train/10034566298092049834.wav, 2.80–5.01 s, CC BY 4.0	забивати#1	729ccfa60f975de5
+r2-080	stress	person	man	start	відомі співаки по всій	відо́мі	відо́мі	no	FLEURS uk_ua dev/16366470736087101233.wav, 0.12–1.48 s, CC BY 4.0	відомий#1	6bb303c90e7578f0
+r2-081	o	person	man	alone	безпечно	безпе́чно	безпе́чно	no	FLEURS uk_ua test/13121319791550323993.wav, 6.85–7.78 s, CC BY 4.0	безпечно#1	14abdd638744071b
+r2-082	stress	person	woman	alone	дерева	дере́ва	де́рева	yes	FLEURS uk_ua train/9809123376015448680.wav, 4.96–5.65 s, CC BY 4.0	дерево#1	bfb47a34b0d39e92
+r2-083	stress	person	woman	alone	сторони	сторони́	сто́рони	yes	FLEURS uk_ua train/5702329069851753830.wav, 0.64–1.43 s, CC BY 4.0	сторона#2	bd967616d3d97069
+r2-084	stress	person	woman	end	більше стилю ніж змісту	змі́сту	змі́сту	no	FLEURS uk_ua train/3557380441759263754.wav, 5.40–7.56 s, CC BY 4.0	зміст#1	3adb85c3c454760a
+r2-085	o	person	woman	alone	світло	сві́тло	сві́тло	no	FLEURS uk_ua train/17297316626928841025.wav, 1.51–2.04 s, CC BY 4.0	світло#1	31234ec0610fa332
+r2-086	stress	person	man	end	як розкішні пляжні курорти	куро́рти	куро́рти	no	FLEURS uk_ua test/15326666614202462095.wav, 5.51–7.48 s, CC BY 4.0	курорт#1	47aaecae6721db3a
+r2-087	stress	person	woman	start	станом на другу половину	ста́ном	ста́ном	no	FLEURS uk_ua train/18084854333013965572.wav, 0.76–2.37 s, CC BY 4.0	стан#1	8528eaeafe8ab48d
+r2-088	stress	person	woman	start	оголошення що з'явилося сьогодні	оголо́шення	оголо́шення	no	FLEURS uk_ua train/10626701937998197487.wav, 0.66–3.64 s, CC BY 4.0	оголошення#1	ac446cb6b036a1cf
+r2-089	stress	person	woman	alone	ядра	ядра́	ядра́	no	FLEURS uk_ua train/4726593093493908449.wav, 6.55–7.38 s, CC BY 4.0	ядро#1	4f397a554eaae032
+r2-090	stress	person	man	middle	особливо як утворилася земля адже	утвори́лася	утвори́лася	no	FLEURS uk_ua test/16394677717048728732.wav, 2.83–5.29 s, CC BY 4.0	утворитися#1	60404f039db97118
+r2-091	stress	person	woman	alone	голови	го́лови	голови́	yes	FLEURS uk_ua train/17014156692858140197.wav, 7.07–7.46 s, CC BY 4.0	голова#1	58e7edc701785f46
+r2-092	stress	person	man	alone	моря	моря́	мо́ря	yes	FLEURS uk_ua test/12701931191774945405.wav, 9.19–9.95 s, CC BY 4.0	море#1	918d0d6212962282
+r2-093	stress	person	man	alone	гори	гори́	го́ри	yes	FLEURS uk_ua dev/12055947677736583094.wav, 3.75–3.98 s, CC BY 4.0	гора#2	dd12f9b3ebb0310c
+r2-094	stress	person	man	alone	міста	міста́	мі́ста	yes	FLEURS uk_ua train/11704246782389280036.wav, 1.27–1.65 s, CC BY 4.0	місто#1	4282cb4b780feacd
+r2-095	stress	person	woman	alone	тіла	ті́ла	ті́ла	no	FLEURS uk_ua train/8155204054467313216.wav, 6.73–7.32 s, CC BY 4.0	тіло#1	9d883615cf6b7700
+r2-096	o	person	woman	alone	законодавство	законода́вство	законода́вство	no	FLEURS uk_ua train/12579808854612906658.wav, 8.31–9.72 s, CC BY 4.0	законодавство#1	5b5e71d681c7d0d9
+r2-097	stress	person	woman	end	від двигунів зміни положення	поло́ження	поло́ження	no	FLEURS uk_ua train/16337818814378019858.wav, 4.71–6.86 s, CC BY 4.0	положення#1	6b657a7bdb3dafd0
+r2-098	stress	person	man	middle	представників церемонію річниці було заплановано	річни́ці	річни́ці	no	FLEURS uk_ua train/2301299124653470545.wav, 2.23–5.84 s, CC BY 4.0	річниця#1	32965ecb0baed0c7
+r2-099	stress	person	man	alone	ядра	ядра́	я́дра	yes	FLEURS uk_ua test/6854531746909315237.wav, 2.23–2.89 s, CC BY 4.0	ядро#1	1e7a412bf2b20ead
+r2-100	stress	person	man	alone	війська	ві́йська	війська́	yes	FLEURS uk_ua test/2992468644248703320.wav, 6.80–7.17 s, CC BY 4.0	військо#1	e23fe09faf0b0aa2
+r2-101	stress	person	woman	alone	гори	гори́	гори́	no	FLEURS uk_ua train/13343378683122014787.wav, 1.25–1.67 s, CC BY 4.0	гора#2	4581faf0be33076c
+r2-102	stress	person	man	middle	вивело органи влади на цього	вла́ди	вла́ди	no	FLEURS uk_ua train/17366273064659983647.wav, 5.56–7.29 s, CC BY 4.0	влада#2	5b36d644e01552bd
+r2-103	stress	person	man	middle	популярної культури допомогли зробити місто	допомогли́	допомогли́	no	FLEURS uk_ua train/8953979656961907319.wav, 4.54–7.00 s, CC BY 4.0	допомогти#1	72275d1d4d7675a6
+r2-104	stress	person	woman	alone	вікна	вікна́	ві́кна	yes	FLEURS uk_ua train/15050242892508252599.wav, 3.54–3.95 s, CC BY 4.0	вікно#2	382de24b55823002
+r2-105	stress	person	man	end	метафору екзотичних далеких країн	краї́н	краї́н	no	FLEURS uk_ua dev/2257235402262467388.wav, 5.67–7.98 s, CC BY 4.0	країна#1	1949b8deec81d676
+r2-106	stress	person	man	middle	курсу вороже середовище ймовірно видасть	середо́вище	середо́вище	no	FLEURS uk_ua test/5877800709739899272.wav, 1.54–4.62 s, CC BY 4.0	середовище#1	e16a3a417f69fa95
+r2-107	stress	person	man	start	місцеві змі повідомляють що	місце́ві	місце́ві	no	FLEURS uk_ua train/8413999472238330718.wav, 0.88–3.08 s, CC BY 4.0	місцевий#1	fbb20ba90694f8e9
+r2-108	stress	person	man	alone	місця	мі́сця	місця́	yes	FLEURS uk_ua test/13712473657490099636.wav, 5.97–6.78 s, CC BY 4.0	місце#1	3f482ec3ac2dfb1e
+r2-110	stress	person	man	alone	сторони	сторони́	сторони́	no	FLEURS uk_ua train/11802333175794875319.wav, 8.81–9.46 s, CC BY 4.0	сторона#2	ebf9df9a419503b2
+r2-111	stress	person	man	end	а також їхньої взаємодії	взаємоді́ї	взаємоді́ї	no	FLEURS uk_ua test/10551141587887233928.wav, 5.56–7.22 s, CC BY 4.0	взаємодія#1	139bb687d7838212
+r2-112	stress	person	woman	alone	вина	вина́	ви́на	yes	FLEURS uk_ua train/2559092161129441686.wav, 6.17–6.63 s, CC BY 4.0	вино#1	ba99175668a61d10
+r2-113	stress	person	man	alone	ріки	ріки́	ріки́	no	FLEURS uk_ua train/889145640861953196.wav, 2.81–3.27 s, CC BY 4.0	ріка#1	9f36e7be1db2d679
+r2-114	stress	person	man	start	кожен хто планує їхати	ко́жен	ко́жен	no	FLEURS uk_ua test/7848072497664907604.wav, 0.37–1.99 s, CC BY 4.0	кожен#1	2555680744f087d9
+r2-115	stress	person	woman	middle	червнем і серпнем цього року	се́рпнем	се́рпнем	no	FLEURS uk_ua train/7245457003814278185.wav, 4.25–5.95 s, CC BY 4.0	серпень#1	a20f83d54e81ef2b
+r2-116	o	person	man	alone	виробництва	виробни́цтво	виробни́цтва	yes	FLEURS uk_ua dev/4912637543204160260.wav, 6.33–7.16 s, CC BY 4.0	виробництво#1	708243479dac63b4
+r2-117	stress	person	woman	start	причиною смерті назвали рак	причи́ною	причи́ною	no	FLEURS uk_ua train/10106363626126732043.wav, 0.34–2.16 s, CC BY 4.0	причина#1	48ab19366588c46c
+r2-118	o	person	man	alone	мистецтво	мисте́цтво	мисте́цтво	no	FLEURS uk_ua train/12299867634698430907.wav, 6.91–7.54 s, CC BY 4.0	мистецтво#1	67b479ab7ed5dbb4
+r2-119	stress	person	man	alone	війни	ві́йни	війни́	yes	FLEURS uk_ua test/144959510759514546.wav, 2.50–3.09 s, CC BY 4.0	війна#1	7e64e39237476375
+r2-120	stress	person	man	end	що тривають декілька мілісекунд	мілісеку́нд	мілісеку́нд	no	FLEURS uk_ua test/13536877145462719512.wav, 6.77–8.98 s, CC BY 4.0	мілісекунда#1	9a1234530d0e2799
+r2-121	stress	person	man	start	пошук був ускладнений тією	по́шук	по́шук	no	FLEURS uk_ua train/4832111335266693517.wav, 0.76–2.67 s, CC BY 4.0	пошук#1	47f1695c201df8c2
+r2-122	stress	person	woman	alone	жінки	жі́нки	жінки́	yes	FLEURS uk_ua train/14533140398779141991.wav, 1.92–2.31 s, CC BY 4.0	жінка#1	a6a6372147893b14
+r2-123	stress	person	woman	start	клітини настільки основні та	кліти́ни	кліти́ни	no	FLEURS uk_ua train/274161046377229478.wav, 0.22–2.35 s, CC BY 4.0	клітина#1	d266237336a94182
+r2-124	stress	person	woman	alone	води	во́ди	води́	yes	FLEURS uk_ua train/16389398882003712639.wav, 7.27–7.58 s, CC BY 4.0	вода#1	4dad49d28558ec39
+r2-125	o	person	man	alone	точно	то́чно	то́чно	no	FLEURS uk_ua test/14968595407793600077.wav, 9.41–9.81 s, CC BY 4.0	точно#1	9d76a10efd0bc1c7
+r2-126	o	person	woman	alone	християнства	христия́нство	христия́нства	yes	FLEURS uk_ua train/3248218072582742456.wav, 6.58–7.96 s, CC BY 4.0	християнство#1	8a4301f0287322f0
+r2-127	o	person	man	alone	звичайно	звича́йно	звича́йно	no	FLEURS uk_ua test/10125576923505377212.wav, 4.68–5.85 s, CC BY 4.0	звичайно#1	e528b9d9b158e6e6
+r2-128	o	person	man	alone	переважна	перева́жно	перева́жна	yes	FLEURS uk_ua test/7433022010667064257.wav, 7.69–8.29 s, CC BY 4.0	переважний#1	1d4e9241d6fbe856
+r2-129	stress	person	man	start	столицею молдови є кишинів	столи́цею	столи́цею	no	FLEURS uk_ua test/8191242937651703918.wav, 0.12–2.32 s, CC BY 4.0	столиця#1	1b205516399f232e
+r2-130	stress	person	woman	alone	гори	гори́	го́ри	yes	FLEURS uk_ua train/16739696840703078245.wav, 0.52–1.20 s, CC BY 4.0	гора#2	f2bbd96cf95c5714
+r2-131	o	person	woman	alone	зрозуміло	зрозумі́ло	зрозумі́ло	no	FLEURS uk_ua train/16116021939749521815.wav, 3.91–4.81 s, CC BY 4.0	зрозуміло#1	aedb18fabe6d222f
+r2-132	stress	person	man	alone	озера	озе́ра	о́зера	yes	FLEURS uk_ua train/10275943663243104734.wav, 11.86–12.33 s, CC BY 4.0	озеро#3	b7376cdf1508c05d
+r2-133	stress	person	woman	end	ватикан використовує італійську мову	мо́ву	мо́ву	no	FLEURS uk_ua train/4532848215969552888.wav, 4.17–6.70 s, CC BY 4.0	мова#1	e7427ebb96feaaad
+r2-134	stress	person	man	end	релігія молдови православне християнство	христия́нство	христия́нство	no	FLEURS uk_ua dev/17008663919649257280.wav, 1.14–4.12 s, CC BY 4.0	християнство#1	8367bba22441810e
+r2-135	stress	person	woman	alone	брати	брати́	бра́ти	yes	FLEURS uk_ua train/8073657103972086253.wav, 1.19–1.57 s, CC BY 4.0	брати#1	493e32c901dd22d7
+r2-136	stress	person	man	alone	нори	нори́	но́ри	yes	FLEURS uk_ua train/18166148187491823383.wav, 3.41–3.69 s, CC BY 4.0	нора#2	0b9563dbc04a3036
+r2-137	o	person	man	alone	незалежно	незале́жно	незале́жно	no	FLEURS uk_ua test/10021730821550109934.wav, 4.44–4.96 s, CC BY 4.0	незалежно#1	b8faf2a35db29e2b
+r2-138	o	person	woman	alone	повідомила	повідо́мило	повідо́мила	yes	FLEURS uk_ua train/17106867645373822572.wav, 1.25–2.00 s, CC BY 4.0	повідомити#1	84bbe6d930c7da56
+r2-139	stress	person	man	alone	землі	зе́млі	землі́	yes	FLEURS uk_ua test/11760059681421698716.wav, 7.10–7.81 s, CC BY 4.0	земля#2	9ecb3dfe728fa4eb
+r2-140	stress	person	man	alone	брати	бра́ти	бра́ти	no	FLEURS uk_ua test/13747685295195989218.wav, 6.03–6.38 s, CC BY 4.0	брати#1	5a013088065e8639
+r2-141	stress	person	woman	end	центрів кафе і ресторанів	рестора́нів	рестора́нів	no	FLEURS uk_ua train/14525814539445681262.wav, 8.37–10.86 s, CC BY 4.0	ресторан#1	da8e7963dd961721
+r2-142	o	person	woman	alone	містечка	місте́чко	місте́чка	yes	FLEURS uk_ua train/8480329360972153052.wav, 4.39–5.44 s, CC BY 4.0	містечко#2	87ee2cb5f1a9d131
+r2-143	o	person	woman	alone	погано	пога́но	пога́но	no	FLEURS uk_ua train/6324665746060311525.wav, 9.36–9.82 s, CC BY 4.0	погано#1	be352fd4b3a90bc7
+r2-144	stress	person	woman	alone	слова	сло́ва	слова́	yes	FLEURS uk_ua train/17478362763944393707.wav, 5.35–5.69 s, CC BY 4.0	слово#1	70da2cfebb7ffc09
+r2-145	stress	person	woman	alone	замок	замо́к	за́мок	yes	FLEURS uk_ua train/6825486034955606623.wav, 2.10–2.54 s, CC BY 4.0	замок#2	026eadfd13753a67
+r2-146	stress	person	man	alone	місяці	місяці́	мі́сяці	yes	FLEURS uk_ua test/12793221193270973491.wav, 0.93–1.40 s, CC BY 4.0	місяць#2	9741e49e0cf221ec
+r2-147	stress	person	man	alone	колеса	коле́са	коле́са	no	FLEURS uk_ua dev/9129276566877533987.wav, 1.36–1.77 s, CC BY 4.0	колесо#1	f53a37968714d718
+r2-148	stress	person	man	middle	ядерної енергії стане економічно життєздатним	ста́не	ста́не	no	FLEURS uk_ua train/14448886651235482736.wav, 3.23–5.99 s, CC BY 4.0	стати#1	bc3598fcc4eb9618
+r2-149	stress	person	woman	alone	стіни	сті́ни	сті́ни	no	FLEURS uk_ua train/18345992298539254878.wav, 2.81–3.19 s, CC BY 4.0	стіна#2	dbb79ef8c1e4530f
+r2-150	stress	person	man	middle	в індійському океані біля східного	океа́ні	океа́ні	no	FLEURS uk_ua dev/11299678918452970734.wav, 3.03–5.10 s, CC BY 4.0	океан#1	e1e29edc6d9dceb3
+r2-151	stress	person	man	end	виборів буде суперечити конституції	конститу́ції	конститу́ції	no	FLEURS uk_ua train/12022524553940558868.wav, 5.65–8.14 s, CC BY 4.0	конституція#1	e5074ae8ea9c17ed
+r2-152	stress	person	woman	alone	числа	числа́	чи́сла	yes	FLEURS uk_ua train/15492295864814608663.wav, 13.11–13.60 s, CC BY 4.0	число#1	f65b2dcc980c3f4e
+r2-153	stress	person	man	alone	місця	місця́	мі́сця	yes	FLEURS uk_ua test/2561163384081993747.wav, 10.75–11.23 s, CC BY 4.0	місце#1	8383456e55c460f7
+r2-154	o	person	man	alone	важливо	важли́во	важли́во	no	FLEURS uk_ua train/16094435213871940434.wav, 6.51–7.03 s, CC BY 4.0	важливо#1	900b97ed3dc6b5d4
+r2-155	stress	person	woman	alone	руки	руки́	ру́ки	yes	FLEURS uk_ua train/17919917753703876368.wav, 0.56–1.04 s, CC BY 4.0	рука#1	d82ba138786f601f
+r2-156	o	person	woman	alone	заявила	заяви́ло	заяви́ла	yes	FLEURS uk_ua train/9903279252034422456.wav, 2.44–3.06 s, CC BY 4.0	заявити#1	d3fbeb4e386d501f
+r2-157	stress	person	woman	end	високоякісних варіантів для сімей	сіме́й	сіме́й	no	FLEURS uk_ua train/3564270373398506242.wav, 6.36–8.80 s, CC BY 4.0	сім'я#2	7c2af206cfb67904
+r2-158	stress	person	man	start	кур'єрським компаніям добре платять	кур'є́рським	кур'є́рським	no	FLEURS uk_ua dev/2888174171484915260.wav, 0.30–2.81 s, CC BY 4.0	кур'єрський#1	89f69efd981e2b44
+r2-159	o	person	woman	alone	багато	бага́то	бага́то	no	FLEURS uk_ua train/16886638673667733517.wav, 7.31–7.70 s, CC BY 4.0	багато#1	6e370e60ae5feba2
+r2-160	stress	person	woman	middle	сталося ще декілька сутичок та	де́кілька	де́кілька	no	FLEURS uk_ua train/5640868842787710141.wav, 2.41–4.59 s, CC BY 4.0	декілька#1	653b63f22ee11062
+r2-161	stress	person	man	alone	місця	мі́сця	місця́	yes	FLEURS uk_ua test/5805479795623966015.wav, 1.99–2.34 s, CC BY 4.0	місце#1	91172b72f2cbc4f6
+r2-162	stress	person	woman	middle	номіновані в категорії кращий актор	катего́рії	катего́рії	no	FLEURS uk_ua train/10891283707894925351.wav, 1.49–3.43 s, CC BY 4.0	категорія#1	d316c65b436cabd6
+r2-163	stress	person	man	alone	числа	чи́сла	числа́	yes	FLEURS uk_ua test/12321148702091610584.wav, 3.69–4.01 s, CC BY 4.0	число#1	a9177202c0b5fb32
+r2-164	stress	person	woman	middle	трава навколо лунки підстригається коротше	лу́нки	лу́нки	no	FLEURS uk_ua train/8280954657728029810.wav, 2.79–5.98 s, CC BY 4.0	лунка#2	76d1891636333f85
+r2-165	o	person	woman	alone	негативно	негати́вно	негати́вно	no	FLEURS uk_ua train/8650805669007480865.wav, 7.27–8.32 s, CC BY 4.0	негативно#1	2c17530cab497a15
+r2-166	stress	person	man	start	один спостерігач описав бішкек	оди́н	оди́н	no	FLEURS uk_ua test/15797072323416769517.wav, 0.77–3.55 s, CC BY 4.0	один#1	a5a4dbd1fbe576ba
+r2-167	stress	person	woman	end	пакистану пішли у відставку	відста́вку	відста́вку	no	FLEURS uk_ua train/2916493142406184585.wav, 6.41–8.50 s, CC BY 4.0	відставка#1	a2b3d9224fd6cf1c
+r3-001	stress	computer	woman	start	Гуляти — це добре.	гуля́ти	гу́ляти	yes	gemini-3.8-flash-tts, Leda	гуляти#1	23ca8a8c1a13dd1c
+r3-002	stress	computer	woman	start	Автобус там.	авто́бус	а́втобус	yes	gemini-3.8-flash-tts, Zephyr	автобус#1	1ee57cff550edcb3
+r3-003	stress	computer	man	end	Ось кафе.	кафе́	ка́фе	yes	gemini-3.8-flash-tts, Achird	кафе#1	7d8413543965c2f4
+r3-004	stress	computer	woman	middle	Там сніданок і парк.	сніда́нок	снідано́к	yes	gemini-3.8-flash-tts, Sulafat	сніданок#1	9b0f6f0265c2f16b
+r3-005	stress	computer	man	start	Павло сьогодні тут.	павло́	па́вло	yes	gemini-3.8-flash-tts, Umbriel	павло#1	35c7b39bff6e9fca
+r3-006	o	computer	woman	end	Тут відчинено.	відчи́нено	відчи́нено	no	gemini-3.8-flash-tts, Leda	відчинити#1	09350ac6ea1cd311
+r3-007	stress	computer	man	end	Це сусідка.	сусі́дка	сусі́дка	no	gemini-3.8-flash-tts, Charon	сусідка#1	d2811913a2480f3c
+r3-008	stress	computer	woman	alone	Крамниця.	крамни́ця	кра́мниця	yes	gemini-3.8-flash-tts, Leda	крамниця#1	7534c6350ae85db3
+r3-009	stress	computer	woman	start	Каша там.	ка́ша	каша́	yes	gemini-3.8-flash-tts, Sulafat	каша#1	2181a6b7d9f00f7c
+r3-010	stress	computer	woman	end	Дуже дякую!	дя́кую	дякую́	yes	gemini-3.8-flash-tts, Aoede	дякувати#1	a794db7471d724e8
+r3-011	stress	computer	woman	end	Ось вікно.	вікно́	ві́кно	yes	gemini-3.8-flash-tts, Sulafat	вікно#2	e40c451bd5c93af1
+r3-012	stress	computer	woman	alone	Олена.	оле́на	о́лена	yes	gemini-3.8-flash-tts, Sulafat	олена#1	b2350a4d7a06f234
+r3-013	stress	computer	woman	alone	Полтава.	полта́ва	полта́ва	no	gemini-3.8-flash-tts, Aoede	полтава#1	665ecccf15f5fd89
+r3-014	stress	computer	woman	start	Купити — це добре.	купи́ти	купи́ти	no	gemini-3.8-flash-tts, Sulafat	купити#1	c79db13d888c7010
+r3-015	stress	computer	woman	alone	Київ.	ки́їв	киї́в	yes	gemini-3.8-flash-tts, Zephyr	київ#1	8b809373b5a7476d
+r3-016	stress	computer	woman	alone	Зошит.	зо́шит	зо́шит	no	gemini-3.8-flash-tts, Sulafat	зошит#1	9f860117d423cdc7
+r3-017	stress	computer	woman	start	Писати — це добре.	писа́ти	пи́сати	yes	gemini-3.8-flash-tts, Leda	писати#1	982a9272211a3df4
+r3-018	o	computer	woman	end	Ось місто.	мі́сто	мі́ста	yes	gemini-3.8-flash-tts, Leda	місто#1	32e849d6016abac6
+r3-019	stress	computer	woman	start	Питати — це добре.	пита́ти	пи́тати	yes	gemini-3.8-flash-tts, Aoede	питати#1	1da0e0267bf7e59c
+r3-020	stress	computer	man	end	Це Одеса.	оде́са	о́деса	yes	gemini-3.8-flash-tts, Puck	одеса#1	ca6152bee8fb8274
+r3-021	stress	computer	man	alone	Марія.	марі́я	марі́я	no	gemini-3.8-flash-tts, Achird	марія#1	8235b8fafba88748
+r3-022	stress	computer	man	middle	Там яблуко і парк.	я́блуко	яблуко́	yes	gemini-3.8-flash-tts, Achird	яблуко#1	6ad783711d9d36b7
+r3-023	stress	computer	man	alone	Говорити.	говори́ти	говори́ти	no	gemini-3.8-flash-tts, Umbriel	говорити#1	c47a8d63167ba72a
+r3-024	stress	computer	man	start	Музей там.	музе́й	му́зей	yes	gemini-3.8-flash-tts, Umbriel	музей#1	83b8d6fffe9ce6f3
+r3-025	stress	computer	man	middle	Там журнал і парк.	журна́л	жу́рнал	yes	gemini-3.8-flash-tts, Umbriel	журнал#1	0da17a8b0feb8ee1
+r3-026	stress	computer	man	middle	Там сніданок і парк.	сніда́нок	сніда́нок	no	gemini-3.8-flash-tts, Puck	сніданок#1	21798b4708568ea1
+r3-027	stress	computer	woman	alone	Кава.	ка́ва	кава́	yes	gemini-3.8-flash-tts, Leda	кава#1	15b5e5ec8cfe7f49
+r3-028	stress	computer	woman	middle	Там сусідка і брат.	сусі́дка	су́сідка	yes	gemini-3.8-flash-tts, Zephyr	сусідка#1	5c0087211b7d4ef4
+r3-029	stress	computer	woman	start	Огірок там.	огіро́к	огіро́к	no	gemini-3.8-flash-tts, Leda	огірок#1	e40183b80864f4b5
+r3-030	stress	computer	woman	middle	Там ресторан і парк.	рестора́н	ресто́ран	yes	gemini-3.8-flash-tts, Leda	ресторан#1	1911de7824be05db
+r3-031	stress	computer	man	alone	Питати.	пита́ти	пита́ти	no	gemini-3.8-flash-tts, Achird	питати#1	d0b9a845df43641b
+r3-032	stress	computer	man	end	Ось картопля.	карто́пля	картопля́	yes	gemini-3.8-flash-tts, Puck	картопля#1	33c12ba2562404fa
+r3-033	stress	computer	man	end	Ось стілець.	стіле́ць	стіле́ць	no	gemini-3.8-flash-tts, Umbriel	стілець#1	7659b17440930088
+r3-034	stress	computer	man	end	Ось вулиця.	ву́лиця	ву́лиця	no	gemini-3.8-flash-tts, Puck	вулиця#1	1eba6e6a9dba22a0
+r3-035	stress	computer	man	end	Ось музей.	музе́й	му́зей	yes	gemini-3.8-flash-tts, Charon	музей#1	228828f14d7e201c
+r3-036	stress	computer	woman	middle	Там Іван і брат.	іва́н	іва́н	no	gemini-3.8-flash-tts, Leda	іван#1	86cd24cc28a87916
+r3-037	stress	computer	man	start	Бабуся сьогодні тут.	бабу́ся	бабуся́	yes	gemini-3.8-flash-tts, Puck	бабуся#2	a4a09cba3e10d2d7
+r3-038	stress	computer	woman	alone	Добраніч!	добра́ніч	до́браніч	yes	gemini-3.8-flash-tts, Aoede	добраніч#1	7efe9492ade1e278
+r3-039	stress	computer	woman	middle	Я хочу говорити зараз.	говори́ти	говори́ти	no	gemini-3.8-flash-tts, Zephyr	говорити#1	21a608385b94062e
+r3-040	stress	computer	man	middle	Там Оксана і брат.	окса́на	о́ксана	yes	gemini-3.8-flash-tts, Achird	оксана#1	2b25c8e2ec692c8e
+r3-041	stress	computer	woman	alone	Дякую!	дя́кую	дякую́	yes	gemini-3.8-flash-tts, Leda	дякувати#1	104c478fc7632022
+r3-042	stress	computer	woman	end	Це Андрій.	андрі́й	а́ндрій	yes	gemini-3.8-flash-tts, Sulafat	андрій#1	c1b935a449fca535
+r3-043	stress	computer	woman	end	Це Іван.	іва́н	і́ван	yes	gemini-3.8-flash-tts, Zephyr	іван#1	759935d23d85f010
+r3-044	stress	computer	woman	start	Олена сьогодні тут.	оле́на	оле́на	no	gemini-3.8-flash-tts, Zephyr	олена#1	11825fbaf20fdb60
+r3-045	stress	computer	man	alone	Добраніч!	добра́ніч	добрані́ч	yes	gemini-3.8-flash-tts, Puck	добраніч#1	bc3b13c23090a48c
+r3-046	stress	computer	woman	end	Ось книга.	кни́га	книга́	yes	gemini-3.8-flash-tts, Leda	книга#1	0de438f272ae799d
+r3-047	stress	computer	man	middle	Там лимон і парк.	лимо́н	ли́мон	yes	gemini-3.8-flash-tts, Achird	лимон#1	b94fdcea00eb0adf
+r3-048	stress	computer	woman	middle	Там Андрій і брат.	андрі́й	андрі́й	no	gemini-3.8-flash-tts, Zephyr	андрій#1	4858add3f35d105c
+r3-049	stress	computer	man	middle	Там телефон і парк.	телефо́н	теле́фон	yes	gemini-3.8-flash-tts, Umbriel	телефон#1	0b6d2b4f5829222d
+r3-050	stress	computer	man	middle	Там машина і парк.	маши́на	маши́на	no	gemini-3.8-flash-tts, Puck	машина#2	eeba17f73caa33b1
+r3-051	stress	computer	man	end	Ось кафе.	кафе́	ка́фе	yes	gemini-3.8-flash-tts, Achird	кафе#1	de0f6f3c7f5d6fb8
+r3-052	o	computer	woman	end	Дуже приємно!	приє́мно	приє́мна	yes	gemini-3.8-flash-tts, Leda	приємно#1	a2e72d7da9c97c9d
+r3-053	stress	computer	woman	alone	Музей.	музе́й	му́зей	yes	gemini-3.8-flash-tts, Zephyr	музей#1	2d4e9ac5082dfd5b
+r3-054	stress	computer	woman	end	Це Полтава.	полта́ва	полта́ва	no	gemini-3.8-flash-tts, Sulafat	полтава#1	efd7b64685a294e6
+r3-055	stress	computer	man	end	Ось школа.	шко́ла	школа́	yes	gemini-3.8-flash-tts, Umbriel	школа#1	e9d7c8c8d75debf8
+r3-056	stress	computer	man	end	Ось автобус.	авто́бус	автобу́с	yes	gemini-3.8-flash-tts, Achird	автобус#1	100a68c3ec3521a7
+r3-057	stress	computer	man	middle	Там Чернігів і Львів.	черні́гів	чернігі́в	yes	gemini-3.8-flash-tts, Umbriel	чернігів#1	02cd954f667f36cc
+r3-058	stress	computer	man	middle	Там Ніна і брат.	ні́на	ні́на	no	gemini-3.8-flash-tts, Puck	ніна#1	92b8c93d7898cdf3
+r3-059	stress	computer	woman	middle	Там Україна і Львів.	украї́на	у́країна	yes	gemini-3.8-flash-tts, Leda	україна#2	cc5cc95c8c17e71d
+r3-060	stress	computer	man	middle	Там Дмитро і брат.	дмитро́	дми́тро	yes	gemini-3.8-flash-tts, Achird	дмитро#1	b713fd39d826b929
+r3-061	stress	computer	woman	start	Стілець там.	стіле́ць	стіле́ць	no	gemini-3.8-flash-tts, Aoede	стілець#1	a2474eede70f929c
+r3-062	stress	computer	woman	end	Ось вулиця.	ву́лиця	вулиця́	yes	gemini-3.8-flash-tts, Zephyr	вулиця#1	d6adbdeedfc302c8
+r3-063	stress	computer	woman	start	Працювати — це добре.	працюва́ти	працювати́	yes	gemini-3.8-flash-tts, Aoede	працювати#1	1bae8d93647e4c9e
+r3-064	stress	computer	woman	alone	Книга.	кни́га	кни́га	no	gemini-3.8-flash-tts, Leda	книга#1	f246a79a9cff04b2
+r3-065	stress	computer	woman	start	Катерина сьогодні тут.	катери́на	кате́рина	yes	gemini-3.8-flash-tts, Sulafat	катерина#1	9a52f5e45f72616a
+r3-066	o	computer	woman	end	Там зачинено.	зачи́нено	зачи́нено	no	gemini-3.8-flash-tts, Leda	зачинити#1	9b93da4471b295ab
+r3-067	stress	computer	woman	start	Салат там.	сала́т	са́лат	yes	gemini-3.8-flash-tts, Zephyr	салат#1	8933875ec5740fb5
+r3-068	stress	computer	woman	start	Собака там.	соба́ка	со́бака	yes	gemini-3.8-flash-tts, Leda	собака#1	dfb0ff53479c5a6a
+r3-069	stress	computer	woman	alone	Одеса.	оде́са	оде́са	no	gemini-3.8-flash-tts, Leda	одеса#1	090eefa1c07ab311
+r3-070	stress	computer	man	start	Марія сьогодні тут.	марі́я	марія́	yes	gemini-3.8-flash-tts, Puck	марія#1	9b985d216ef53b3b
+r3-071	stress	computer	woman	alone	Сестра.	сестра́	се́стра	yes	gemini-3.8-flash-tts, Zephyr	сестра#2	a220d5d2d00606dd
+r3-072	stress	computer	woman	start	Дякую, все добре.	дя́кую	дякую́	yes	gemini-3.8-flash-tts, Sulafat	дякувати#1	ec48ad60b9474acb
+r3-073	stress	computer	man	alone	Огірок.	огіро́к	огі́рок	yes	gemini-3.8-flash-tts, Puck	огірок#1	bf415bea99917080
+r3-074	stress	computer	man	middle	Там Київ і Львів.	ки́їв	киї́в	yes	gemini-3.8-flash-tts, Achird	київ#1	f511c10205463c4c
+r3-075	stress	computer	man	end	Ось ресторан.	рестора́н	ре́сторан	yes	gemini-3.8-flash-tts, Achird	ресторан#1	473cc2393ade15d2
+r3-076	stress	computer	woman	alone	Сестра.	сестра́	се́стра	yes	gemini-3.8-flash-tts, Zephyr	сестра#2	aa857f2e751c36ba
+r3-077	stress	computer	man	start	Київ — це тут.	ки́їв	ки́їв	no	gemini-3.8-flash-tts, Charon	київ#1	21896b05bd73e868
+r3-078	stress	computer	man	alone	Робота.	робо́та	робота́	yes	gemini-3.8-flash-tts, Puck	робота#1	66d59cbc4017626f
+r3-079	stress	computer	man	middle	Там лимон і парк.	лимо́н	лимо́н	no	gemini-3.8-flash-tts, Umbriel	лимон#1	03c2c9bd328fd81d
+r3-080	stress	computer	woman	end	Я хочу працювати.	працюва́ти	працю́вати	yes	gemini-3.8-flash-tts, Zephyr	працювати#1	bf538c7c021ebb74
+r3-081	stress	computer	man	start	Метро там.	метро́	ме́тро	yes	gemini-3.8-flash-tts, Charon	метро#1	bc0f7b5ce8fd9464
+r3-082	stress	computer	woman	middle	Я хочу писати зараз.	писа́ти	писати́	yes	gemini-3.8-flash-tts, Sulafat	писати#1	dce5b6ec020e83cc
+r3-083	stress	computer	man	middle	Там Віра і брат.	ві́ра	віра́	yes	gemini-3.8-flash-tts, Umbriel	віра#2	1374ebf16092f6b0
+r3-084	o	computer	woman	end	Дуже приємно!	приє́мно	приє́мно	no	gemini-3.8-flash-tts, Leda	приємно#1	d1f9614cd2024a45
+r3-085	stress	computer	woman	alone	Тарас.	тара́с	та́рас	yes	gemini-3.8-flash-tts, Zephyr	тарас#3	650e77b52ffdde89
+r3-086	stress	computer	woman	end	Ось крамниця.	крамни́ця	крамниця́	yes	gemini-3.8-flash-tts, Zephyr	крамниця#1	1bfc0c20bbf521a9
+r3-087	o	computer	woman	end	Там зачинено.	зачи́нено	зачи́нена	yes	gemini-3.8-flash-tts, Leda	зачинити#1	a985f42b2980b977
+r3-088	stress	computer	man	middle	Там Павло і брат.	павло́	па́вло	yes	gemini-3.8-flash-tts, Achird	павло#1	bbaf9600efcf2038
+r3-089	stress	computer	woman	start	Поїзд там.	по́їзд	по́їзд	no	gemini-3.8-flash-tts, Zephyr	поїзд#1	ca5a6ad039dd6306
+r3-090	stress	computer	man	alone	Квартира.	кварти́ра	квартира́	yes	gemini-3.8-flash-tts, Umbriel	квартира#1	4eb40d2a58142f50
+r3-091	stress	computer	woman	middle	Там театр і парк.	теа́тр	теа́тр	no	gemini-3.8-flash-tts, Zephyr	театр#1	9bebf0234c5f935c
+r3-092	stress	computer	woman	alone	Чернігів.	черні́гів	черні́гів	no	gemini-3.8-flash-tts, Aoede	чернігів#1	a718d3d6f5c7dda4
+r3-093	stress	computer	man	start	Бабуся сьогодні тут.	бабу́ся	ба́буся	yes	gemini-3.8-flash-tts, Achird	бабуся#2	5e32f94ae82425b5
+r3-094	stress	computer	man	start	Телефон там.	телефо́н	телефо́н	no	gemini-3.8-flash-tts, Achird	телефон#1	d475921599d89099
+r3-095	stress	computer	woman	middle	Там Віра і брат.	ві́ра	віра́	yes	gemini-3.8-flash-tts, Leda	віра#2	659c07c57dc03f46
+r3-096	stress	computer	man	alone	Телефон.	телефо́н	те́лефон	yes	gemini-3.8-flash-tts, Umbriel	телефон#1	f24cf7123ad76971
+r3-097	stress	computer	man	start	Кава там.	ка́ва	кава́	yes	gemini-3.8-flash-tts, Puck	кава#1	88d95c8012262417
+r3-098	stress	computer	man	end	Ось молоко.	молоко́	молоко́	no	gemini-3.8-flash-tts, Achird	молоко#1	96b747c4cbf50cf2
+r3-099	stress	computer	man	middle	Там школа і парк.	шко́ла	школа́	yes	gemini-3.8-flash-tts, Charon	школа#1	0882db77e918f749
+r3-100	stress	computer	man	start	Поїзд там.	по́їзд	по́їзд	no	gemini-3.8-flash-tts, Puck	поїзд#1	78ca9292a6c45489
+r3-101	o	computer	woman	end	Тут відчинено.	відчи́нено	відчи́нена	yes	gemini-3.8-flash-tts, Leda	відчинити#1	02b2a37110d2afe1
+r3-102	stress	computer	woman	alone	Картопля.	карто́пля	ка́ртопля	yes	gemini-3.8-flash-tts, Leda	картопля#1	58f393179d8fe6d3
+r3-103	o	computer	woman	end	Ось місто.	мі́сто	мі́сто	no	gemini-3.8-flash-tts, Leda	місто#1	95b8997950f75156
+r3-104	stress	computer	woman	alone	Яблуко.	я́блуко	я́блуко	no	gemini-3.8-flash-tts, Zephyr	яблуко#1	e886d1ee6b2c155d
+r3-105	stress	computer	woman	middle	Там Ніна і брат.	ні́на	ні́на	no	gemini-3.8-flash-tts, Sulafat	ніна#1	818cc67e12dc22c0
+r3-106	stress	computer	man	alone	Машина.	маши́на	ма́шина	yes	gemini-3.8-flash-tts, Charon	машина#2	eff5939796d2e769
+r3-107	stress	computer	woman	alone	Собака.	соба́ка	собака́	yes	gemini-3.8-flash-tts, Sulafat	собака#1	5d3f7a619211bb44
+r3-108	stress	computer	woman	alone	Квиток.	квито́к	кви́ток	yes	gemini-3.8-flash-tts, Sulafat	квиток#1	45b0c5897fb0c5f4
+r3-109	stress	computer	man	end	Ось вечеря.	вече́ря	вече́ря	no	gemini-3.8-flash-tts, Puck	вечеря#1	4faee8021cfdbbd3
+r3-110	stress	computer	woman	end	Ось вікно.	вікно́	вікно́	no	gemini-3.8-flash-tts, Leda	вікно#2	8c329ac3a6df5517
+r3-111	stress	computer	woman	alone	Метро.	метро́	метро́	no	gemini-3.8-flash-tts, Sulafat	метро#1	49a00a93396c3592
+r3-112	stress	computer	woman	start	Читати — це добре.	чита́ти	читати́	yes	gemini-3.8-flash-tts, Leda	читати#1	04662e7830e81555
+r3-113	stress	computer	man	end	Це Київ.	ки́їв	киї́в	yes	gemini-3.8-flash-tts, Umbriel	київ#1	ed7a1fc44b8f02d4
+r3-114	stress	computer	woman	middle	Там Наталка і брат.	ната́лка	на́талка	yes	gemini-3.8-flash-tts, Sulafat	наталка#1	45b5b2c990495f3e
+r3-115	stress	computer	woman	start	Співати — це добре.	співа́ти	спі́вати	yes	gemini-3.8-flash-tts, Leda	співати#1	fb97db055abe565c
+r3-116	stress	computer	man	end	Я хочу гуляти.	гуля́ти	гуля́ти	no	gemini-3.8-flash-tts, Umbriel	гуляти#1	9aca25df5e5deb1b
+r3-117	stress	computer	man	alone	Театр.	теа́тр	те́атр	yes	gemini-3.8-flash-tts, Charon	театр#1	45648aed79bd8631
+r3-118	stress	computer	man	start	Добраніч, мамо!	добра́ніч	до́браніч	yes	gemini-3.8-flash-tts, Umbriel	добраніч#1	5a417bb39393a744
+r3-119	stress	computer	man	alone	Україна.	украї́на	україна́	yes	gemini-3.8-flash-tts, Achird	україна#2	52c70a0091ec9190
+r3-120	stress	computer	man	middle	Там Оксана і брат.	окса́на	оксана́	yes	gemini-3.8-flash-tts, Puck	оксана#1	930ad6356db27e61
+r3-121	stress	computer	woman	middle	Там Олена і брат.	оле́на	олена́	yes	gemini-3.8-flash-tts, Aoede	олена#1	35de9708776a2cb6
+r3-122	stress	computer	woman	start	Вода там.	вода́	во́да	yes	gemini-3.8-flash-tts, Zephyr	вода#1	f374f687ed0646fa
+r3-123	stress	computer	woman	alone	Катерина.	катери́на	ка́терина	yes	gemini-3.8-flash-tts, Sulafat	катерина#1	1dc692963c1bfd6b
+r3-124	stress	computer	woman	start	Співати — це добре.	співа́ти	співати́	yes	gemini-3.8-flash-tts, Sulafat	співати#1	edde06b6ecf4ae68
+r3-125	stress	computer	man	end	Це Наталка.	ната́лка	ната́лка	no	gemini-3.8-flash-tts, Umbriel	наталка#1	347a7bc1af00b085
+r3-126	stress	computer	man	alone	Вода.	вода́	во́да	yes	gemini-3.8-flash-tts, Puck	вода#1	ba5a7a5915da665e
+r3-127	stress	computer	woman	start	Озеро там.	о́зеро	озеро́	yes	gemini-3.8-flash-tts, Sulafat	озеро#3	9be41d0dd0a7750e
+r3-128	stress	computer	man	end	Дуже дякую!	дя́кую	дяку́ю	yes	gemini-3.8-flash-tts, Achird	дякувати#1	2e4a46be27b58ad6
+r3-129	stress	computer	man	end	Ось вечеря.	вече́ря	вечеря́	yes	gemini-3.8-flash-tts, Puck	вечеря#1	efb32f27b12e5f47
+r3-130	stress	computer	man	end	Я хочу купити.	купи́ти	ку́пити	yes	gemini-3.8-flash-tts, Puck	купити#1	2ad9d0a4ec93bdd5
+r3-131	stress	computer	woman	end	Це Тарас.	тара́с	та́рас	yes	gemini-3.8-flash-tts, Aoede	тарас#3	e642a25a30e4d451
+r3-132	stress	computer	woman	start	Дмитро сьогодні тут.	дмитро́	дми́тро	yes	gemini-3.8-flash-tts, Zephyr	дмитро#1	f545ebb4172703e8
+r3-133	o	computer	woman	end	Це слово.	сло́во	сло́ва	yes	gemini-3.8-flash-tts, Leda	слово#1	1d15b5852c67e8fd
+r3-134	stress	computer	man	middle	Там Олена і брат.	оле́на	о́лена	yes	gemini-3.8-flash-tts, Charon	олена#1	356ee9a81820985b
+r3-135	stress	computer	woman	end	Ось цукор.	цу́кор	цу́кор	no	gemini-3.8-flash-tts, Leda	цукор#1	5a3d4e4acc8e9a2a
+r3-136	stress	computer	man	alone	Гуляти.	гуля́ти	гуляти́	yes	gemini-3.8-flash-tts, Achird	гуляти#1	d8aa4c6482eff6bc
+r3-137	stress	computer	man	middle	Там квиток і парк.	квито́к	кви́ток	yes	gemini-3.8-flash-tts, Puck	квиток#1	dc4900f6aa07e01b
+r3-138	stress	computer	woman	end	Я хочу читати.	чита́ти	чи́тати	yes	gemini-3.8-flash-tts, Leda	читати#1	8ca8d13afa99a744
+r3-139	stress	computer	man	end	Ось цукор.	цу́кор	цуко́р	yes	gemini-3.8-flash-tts, Charon	цукор#1	b26190277cacc5c2
+r3-140	stress	computer	man	middle	Там квартира і парк.	кварти́ра	ква́ртира	yes	gemini-3.8-flash-tts, Umbriel	квартира#1	59aeca93b2cc66a5
+r3-141	stress	computer	man	alone	Робота.	робо́та	ро́бота	yes	gemini-3.8-flash-tts, Umbriel	робота#1	f7ff18ed4619109d
+r3-142	stress	computer	man	middle	Там салат і парк.	сала́т	са́лат	yes	gemini-3.8-flash-tts, Puck	салат#1	7425b8151a976165
+r3-143	stress	computer	man	start	Зошит там.	зо́шит	зо́шит	no	gemini-3.8-flash-tts, Achird	зошит#1	67e5f383bd3d7de7
+r3-144	o	computer	woman	end	Це слово.	сло́во	сло́во	no	gemini-3.8-flash-tts, Leda	слово#1	2d8c2eb121b75f6a
+r3-145	stress	computer	man	start	Журнал там.	журна́л	жу́рнал	yes	gemini-3.8-flash-tts, Umbriel	журнал#1	15e9fe161a7c2e54
+r3-146	stress	computer	man	start	Аптека там.	апте́ка	апте́ка	no	gemini-3.8-flash-tts, Achird	аптека#1	840dba36564a5add
+r3-147	stress	computer	man	end	Ось озеро.	о́зеро	о́зеро	no	gemini-3.8-flash-tts, Umbriel	озеро#3	6419e48287be1227
+r3-148	stress	computer	woman	end	Ось каша.	ка́ша	ка́ша	no	gemini-3.8-flash-tts, Sulafat	каша#1	9b5799885d80c440
+r3-149	stress	computer	man	middle	Там аптека і парк.	апте́ка	апте́ка	no	gemini-3.8-flash-tts, Charon	аптека#1	93bd6509b6a44b9b
+r3-150	stress	computer	woman	middle	Там молоко і парк.	молоко́	моло́ко	yes	gemini-3.8-flash-tts, Aoede	молоко#1	5dd9372e5aaa563b
+r4-001	stress	person	woman	alone	стали	стали́	ста́ли	yes	FLEURS uk_ua train/6000160768549930285.wav, 3.66–4.15 s, CC BY 4.0	стати#1	933372523abfc4d6
+r4-002	stress	person	man	alone	рідини	ріди́ни	рідини́	yes	FLEURS uk_ua dev/13491213514926838272.wav, 3.15–3.84 s, CC BY 4.0	рідина#1	d075f3cfa0736c51
+r4-003	stress	person	woman	alone	жили	жи́ли	жили́	yes	FLEURS uk_ua train/14833824050974879936.wav, 3.72–4.50 s, CC BY 4.0	жити#1	b54c1cc618535a30
+r4-004	stress	person	man	alone	мету	ме́ту	мету́	yes	FLEURS uk_ua test/12696773820655176725.wav, 4.01–4.42 s, CC BY 4.0	мета#2	51912c8742b6a791
+r4-005	stress	person	man	alone	джерела	джере́ла	джерела́	yes	FLEURS uk_ua test/12738223126047825759.wav, 11.40–12.12 s, CC BY 4.0	джерело#2	6937429161e280dc
+r4-006	stress	person	man	alone	місця	мі́сця	місця́	yes	FLEURS uk_ua dev/18056089187508734943.wav, 2.54–2.98 s, CC BY 4.0	місце#1	44eee0632ea639db
+r4-007	stress	person	man	alone	чутки	чу́тки	чутки́	yes	FLEURS uk_ua test/2422911546537549626.wav, 1.20–1.66 s, CC BY 4.0	чутка#1	371f034cf909887d
+r4-008	stress	person	man	alone	озера	о́зера	озе́ра	yes	FLEURS uk_ua train/624102544887853000.wav, 4.27–4.75 s, CC BY 4.0	озеро#3	bc1aeb178ef1efbb
+r4-009	stress	person	woman	alone	жінки	жі́нки	жінки́	yes	FLEURS uk_ua train/6402516387340173305.wav, 9.51–10.07 s, CC BY 4.0	жінка#1	91b2c348634b07ec
+r4-010	stress	person	woman	alone	війни	ві́йни	війни́	yes	FLEURS uk_ua train/15389016216589912344.wav, 1.36–1.72 s, CC BY 4.0	війна#1	5d04afe8a1b8490a
+r4-011	stress	person	man	alone	церкви	це́ркви	церкви́	yes	FLEURS uk_ua test/18186372093602187070.wav, 1.46–2.11 s, CC BY 4.0	церква#1	aa8a88335e0bb005
+r4-012	stress	person	man	alone	вести	ве́сти	вести́	yes	FLEURS uk_ua dev/14407570312958074203.wav, 1.41–1.75 s, CC BY 4.0	вести#1	3d131ff287855d70
+r4-013	stress	person	woman	alone	стає	ста́є	стає́	yes	FLEURS uk_ua train/17109302853583910169.wav, 9.09–9.51 s, CC BY 4.0	ставати#1	58ca392d8b67372a
+r4-014	stress	person	woman	alone	кільця	кі́льця	кільця́	yes	FLEURS uk_ua train/17473636733400992450.wav, 7.44–7.99 s, CC BY 4.0	кільце#1	42f5337fd9e81618
+r4-015	stress	person	man	alone	церкви	церкви́	це́ркви	yes	FLEURS uk_ua test/8338649719644748139.wav, 1.15–1.78 s, CC BY 4.0	церква#1	e1d29d6b09ee3860
+r4-016	stress	person	woman	alone	стіни	стіни́	сті́ни	yes	FLEURS uk_ua train/2689183549029733473.wav, 0.58–1.34 s, CC BY 4.0	стіна#2	8e2c75150d907d48
+r4-017	stress	person	man	alone	міста	міста́	мі́ста	yes	FLEURS uk_ua test/17099348474842616507.wav, 3.19–3.53 s, CC BY 4.0	місто#1	127a7853938c62df
+r4-018	stress	person	man	alone	велика	ве́лика	вели́ка	yes	FLEURS uk_ua test/15587607056776130293.wav, 7.08–7.50 s, CC BY 4.0	великий#2	e34f862bf242f989
+r4-019	stress	person	woman	alone	програми	про́грами	програ́ми	yes	FLEURS uk_ua train/16959856074527774924.wav, 2.00–2.51 s, CC BY 4.0	програма#1	84a3bf09046576e9
+r4-020	stress	person	man	alone	матері	матері́	ма́тері	yes	FLEURS uk_ua test/4064869312133226138.wav, 4.57–5.33 s, CC BY 4.0	мати#1	95d28e40c5669393
+r4-021	stress	person	woman	alone	зуби	зуби́	зу́би	yes	FLEURS uk_ua train/5492281697807476492.wav, 0.68–1.19 s, CC BY 4.0	зуб#1	0d93983a8f068dfe
+r4-022	stress	person	woman	alone	води	во́ди	води́	yes	FLEURS uk_ua train/16940306459568351788.wav, 4.71–5.26 s, CC BY 4.0	вода#1	0dfef416b68ba071
+r4-023	stress	person	man	alone	горі	го́рі	горі́	yes	FLEURS uk_ua test/14966331379914740789.wav, 10.70–10.94 s, CC BY 4.0	гора#2	45b7b48d3c0685f3
+r4-024	stress	person	man	alone	дорогою	доро́гою	дорого́ю	yes	FLEURS uk_ua dev/14773227449104798336.wav, 3.79–4.62 s, CC BY 4.0	дорогий#1	b88593b40f349d47
+r4-025	stress	person	woman	alone	глави	глави́	гла́ви	yes	FLEURS uk_ua train/2662143692806430447.wav, 7.64–8.11 s, CC BY 4.0	глава#1	ae26442a69832b43
+r4-026	stress	person	man	alone	парку	парку́	па́рку	yes	FLEURS uk_ua train/17110275171905033916.wav, 2.19–2.50 s, CC BY 4.0	парк#1	83f4e8a6d96b91d7
+r4-027	stress	person	man	alone	роботи	ро́боти	робо́ти	yes	FLEURS uk_ua test/12707492304660696999.wav, 1.56–2.27 s, CC BY 4.0	робота#1	f970cba9328e24c3
+r4-028	stress	person	man	alone	назву	назву́	на́зву	yes	FLEURS uk_ua test/11689973522456065033.wav, 7.53–8.18 s, CC BY 4.0	назва#1	0206616554a67201
+r4-029	stress	person	man	alone	зараз	зара́з	за́раз	yes	FLEURS uk_ua test/13669521745412773903.wav, 6.22–6.54 s, CC BY 4.0	зараз#1	73893eff0474c03d
+r4-030	stress	person	woman	alone	місця	мі́сця	місця́	yes	FLEURS uk_ua train/6175342052773640241.wav, 7.42–7.96 s, CC BY 4.0	місце#1	502e9fc53e6f8376
+r4-031	stress	person	man	alone	весни	ве́сни	весни́	yes	FLEURS uk_ua test/6722414405476559638.wav, 5.44–5.73 s, CC BY 4.0	весна#1	e083503f13b3181d
+r4-032	stress	person	woman	alone	таксі	та́ксі	таксі́	yes	FLEURS uk_ua train/15426659534394845402.wav, 9.59–10.20 s, CC BY 4.0	таксі#1	834dc5f9fd7b57f9
+r4-033	stress	person	man	alone	душі	ду́ші	душі́	yes	FLEURS uk_ua train/18133930026012829113.wav, 4.00–4.58 s, CC BY 4.0	душа#1	9a645af679a7575c
+r4-034	stress	person	woman	alone	трубки	тру́бки	трубки́	yes	FLEURS uk_ua train/14145919346786634267.wav, 10.45–10.96 s, CC BY 4.0	трубка#1	3d981186a2d50820
+r4-035	stress	person	man	alone	місця	місця́	мі́сця	yes	FLEURS uk_ua dev/13075390102466100250.wav, 1.53–1.91 s, CC BY 4.0	місце#1	cb68b0727198097a
+r4-036	stress	person	woman	alone	одяг	одя́г	о́дяг	yes	FLEURS uk_ua train/9879140586980114973.wav, 11.03–11.80 s, CC BY 4.0	одяг#1	e6316c025c8f098a
+r4-037	stress	person	man	alone	зміни	зміни́	змі́ни	yes	FLEURS uk_ua test/15085199154292558883.wav, 3.75–4.08 s, CC BY 4.0	зміна#1	6760a607022f70ab
+r4-038	stress	person	man	alone	почути	почути́	почу́ти	yes	FLEURS uk_ua test/9860344929419659329.wav, 11.75–12.28 s, CC BY 4.0	почути#1	ad6ea950fab0080c
+r4-039	stress	person	woman	alone	саме	саме́	са́ме	yes	FLEURS uk_ua train/5629071595087336104.wav, 3.69–4.02 s, CC BY 4.0	саме#1	ee68c5bdf3407156
+r4-040	stress	person	woman	alone	саме	саме́	са́ме	yes	FLEURS uk_ua train/7698953006682879353.wav, 8.59–9.13 s, CC BY 4.0	саме#1	a5f5eb7500f6a85d
+r4-041	stress	person	woman	alone	зірки	зі́рки	зірки́	yes	FLEURS uk_ua train/15793678301356300645.wav, 5.63–6.03 s, CC BY 4.0	зірка#2	6df1559a97ae474f
+r4-042	stress	person	man	alone	бомби	бомби́	бо́мби	yes	FLEURS uk_ua dev/9639447221999003976.wav, 1.22–1.57 s, CC BY 4.0	бомба#1	6109233a72eb8a56
+r4-043	stress	person	woman	alone	джерела	джерела́	джере́ла	yes	FLEURS uk_ua train/7309435914334306026.wav, 3.41–3.92 s, CC BY 4.0	джерело#2	cf13d9a4f0da016e
+r4-044	stress	person	woman	alone	програми	про́грами	програ́ми	yes	FLEURS uk_ua train/9039733521436623968.wav, 1.91–2.44 s, CC BY 4.0	програма#1	e4268425df4ff291
+r4-045	stress	person	woman	alone	замки	замки́	за́мки	yes	FLEURS uk_ua train/6587266625759112653.wav, 1.60–1.92 s, CC BY 4.0	замок#2	5e623217bcbdbf88
+r4-046	stress	person	woman	alone	таксі	та́ксі	таксі́	yes	FLEURS uk_ua train/14283088208524698789.wav, 0.40–1.10 s, CC BY 4.0	таксі#1	ba75c2479d7cc55e
+r4-047	stress	person	man	alone	подій	по́дій	поді́й	yes	FLEURS uk_ua train/3796637352549147331.wav, 3.05–3.56 s, CC BY 4.0	подія#1	8f04d2d9a4546ca5
+r4-048	stress	person	woman	alone	місяці	місяці́	мі́сяці	yes	FLEURS uk_ua train/13022713365316558870.wav, 5.62–6.55 s, CC BY 4.0	місяць#2	dbbbdb4080b5ca00
+r4-049	stress	person	woman	alone	дорогу	дорогу́	доро́гу	yes	FLEURS uk_ua train/15108449404918965282.wav, 10.98–11.73 s, CC BY 4.0	дорога#1	2886c626919879f9
+r4-050	stress	person	man	alone	назву	назву́	на́зву	yes	FLEURS uk_ua test/3086918025530686048.wav, 3.36–4.00 s, CC BY 4.0	назва#1	be4b2ad4375eaed6
+r4-051	stress	person	man	alone	новини	новини́	нови́ни	yes	FLEURS uk_ua train/2834352429180115374.wav, 2.94–3.52 s, CC BY 4.0	новина#2	edd0d51b14f70a17
+r4-052	stress	person	woman	alone	моря	моря́	мо́ря	yes	FLEURS uk_ua train/2544975447817759067.wav, 9.24–9.86 s, CC BY 4.0	море#1	84f2aa695b94d05a
+r4-053	stress	person	woman	alone	слова	сло́ва	слова́	yes	FLEURS uk_ua train/4799952781073184257.wav, 3.47–4.37 s, CC BY 4.0	слово#1	e1e5a2982f626a1d
+r4-054	stress	person	woman	alone	сідла	сі́дла	сідла́	yes	FLEURS uk_ua train/9372428381408533856.wav, 5.61–6.24 s, CC BY 4.0	сідло#1	57f97ddf1bef1828
+r4-055	stress	person	man	alone	своїм	сво́їм	свої́м	yes	FLEURS uk_ua dev/16456068369025060811.wav, 10.69–11.00 s, CC BY 4.0	свій#1	a4c2f4846acc6e51
+r4-056	stress	person	woman	alone	подій	по́дій	поді́й	yes	FLEURS uk_ua train/16070301685340391667.wav, 4.66–5.32 s, CC BY 4.0	подія#1	3d6dfdfb89868b1e
+r4-057	stress	person	man	alone	своїм	сво́їм	свої́м	yes	FLEURS uk_ua test/18038121667285106320.wav, 1.43–1.73 s, CC BY 4.0	свій#1	0cc4ed5f5eb15f3e
+r4-058	stress	person	man	alone	суму	суму́	су́му	yes	FLEURS uk_ua test/13280247163090500061.wav, 6.21–6.50 s, CC BY 4.0	сума#3	f93135e2476f723b
+r4-059	stress	person	man	alone	землі	зе́млі	землі́	yes	FLEURS uk_ua test/14371079314839170718.wav, 7.52–8.03 s, CC BY 4.0	земля#2	5287a80ec0bed27b
+r4-060	stress	person	man	alone	ринок	рино́к	ри́нок	yes	FLEURS uk_ua train/13404586035572957401.wav, 9.53–9.90 s, CC BY 4.0	ринок#1	2610e8a7e5540a9c
+r4-061	stress	person	man	alone	зміни	зміни́	змі́ни	yes	FLEURS uk_ua test/5851886915329118776.wav, 8.29–8.63 s, CC BY 4.0	зміна#1	4ae0300cc150ea2a
+r4-062	stress	person	woman	alone	події	по́дії	поді́ї	yes	FLEURS uk_ua train/3382043765549288835.wav, 3.83–4.33 s, CC BY 4.0	подія#1	e00034e9ec72f480
+r4-063	stress	person	woman	alone	березі	бере́зі	бе́резі	yes	FLEURS uk_ua train/3790446142938233011.wav, 4.83–5.35 s, CC BY 4.0	берег#3	2e3f62089949f77c
+r4-064	stress	person	woman	alone	сили	сили́	си́ли	yes	FLEURS uk_ua train/14836045663024144141.wav, 4.53–4.83 s, CC BY 4.0	сила#2	51ba2bb61b870e8e
+r4-065	stress	person	woman	alone	стали	стали́	ста́ли	yes	FLEURS uk_ua train/8532094221037290281.wav, 1.07–1.36 s, CC BY 4.0	стати#1	781eed36c087ba7e
+r4-066	stress	person	man	alone	роботи	ро́боти	робо́ти	yes	FLEURS uk_ua test/370281443941835346.wav, 0.71–1.23 s, CC BY 4.0	робота#1	28172c11e9649c10
