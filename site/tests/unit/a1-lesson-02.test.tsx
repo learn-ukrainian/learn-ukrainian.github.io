@@ -109,6 +109,17 @@ describe('A1 lesson 2: words and voices', () => {
     }
   });
 
+  test('the English story repeats the cat conversation with its speakers in order', () => {
+    const evening = lesson.parts.find(({ id }) => id === 'main-text')!.blocks;
+    const talk = evening.find((block) => 'table' in block && block.conversation);
+    if (!talk || !('table' in talk)) throw new Error('The evening has no conversation');
+
+    const quiz = evening.findIndex((block) => 'exercise' in block);
+    expect(quiz).toBeGreaterThan(evening.indexOf(talk));
+    const translations = evening.slice(quiz + 1).flatMap((block) => 'table' in block ? block.table : []);
+    expect(translations).toEqual(talk.table.map(([speaker, , english]) => [speaker, english]));
+  });
+
   test('defect class: two speakers say the two words that an exercise asks to tell apart by ear', () => {
     expect(recordings.ni.voice).toBe(recordings.ne.voice);
     expect(exercises.gaps.map(({ sound }) => sound!.url)).toEqual(expect.arrayContaining(['ni', 'ne'].map((key) => `/audio/a1/lesson-02/${key}.mp3`)));

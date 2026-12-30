@@ -4,21 +4,22 @@ The title is the one in `plans/a1-course/lessons.tsv`. “Six letters and the so
 
 The page is built from `site/src/data/a1/lessons/lesson-02/` with the template of lesson 1. `lesson.ts` has every sentence of it.
 The first text was `lesson.md` in this folder at 093c8d2b37. [`edit-notes.md`](edit-notes.md) lists what changed since then.
+Edition 1.1 uses the prose of the public lesson where it fits the eight conversations. The hall, parcel, cat and juice scenes have brief changes where their action differs.
 Afterwards the learner reads six more letters, says what something is and isn’t, asks “Is this…?”, answers yes or no, and can take a glass of juice politely.
 
 ## Situation
 
-Nina visits Olena for the first time. Mum is in the room beside the hall. Dad is out in the garden, comes in, asks who the guest is and goes out again. He knows about both of Olena’s friends and has met neither, so he guesses that Nina is Oksana. The cat has no name. It sleeps on the painted chest when Nina arrives and on a bench in the garden later. In lesson 3 it is back inside.
+Nina visits Olena for the first time. She hears Mum call from the next room. The picture of the house shows Dad at the garden gate. He has heard about both of Olena’s friends and has met neither, so he guesses that Nina is Oksana. The cat starts on the painted chest. Olena points him out on the garden bench after he leaves the chest. In lesson 3 he is back inside.
 
 ## Order
 
 | Part | What the learner gets | Exercises | Minutes |
 | --- | --- | --- | ---: |
-| 1 At Olena’s | це, тут, там and а with their meanings, then the photograph, the voice from the next room and the picture of the house | 1 | 5 |
+| 1 At Olena’s | the meanings of це, тут, там and а, the photograph caption, the voice from the next room and the house caption | 1 | 5 |
 | 2 Six letters | Н І Е С Ц Л, each with print, handwriting, a word and a video; five whole words | 2 to 5 | 13 |
 | 3 Hard and soft | what a soft consonant is; Н, Л, С, Ц before е and before і, four pairs by ear | 6, 7 | 7 |
 | 4 Yes, no and not | ні and не, a question by voice; Dad’s guess, the jug, the three parcels, the back door | 8 to 10 | 10 |
-| 5 The whole evening | the evening in pictures and the search for the cat, 16 words | 11 | 3 |
+| 5 The whole evening | the evening in pictures, the search for the cat and the English of the captions and scene | 11 | 3 |
 | 6 Thank you | Дякую and the two uses of будь ласка | 12, 13 | 5 |
 | 7 By hand | the six letters explained one by one, three joined words, then practice | 14 | 12 |
 | 8 Words from this lesson | to use, to recognise | 15 | 4 |
@@ -44,7 +45,7 @@ Why each person asks:
 - **Hall.** Nina hears a woman in the next room and can’t see her.
 - **Guest.** Dad has never met either friend.
 - **Table.** The jug is dark, so Nina can’t tell what is in it.
-- **Picture.** Olena wrapped the three paintings and knows the ribbons. Nina knows which painting she must take to Oksana, but not its ribbon. A third parcel stays closed, so the second answer is not given away.
+- **Picture.** Olena can tell Nina which parcel holds the poppy painting. A third parcel stays closed, so the second answer is not given away.
 - **Back door.** Only Olena can see the step from her seat.
 - **Evening.** The cat has left the chest. Olena sees him through the window and points, so «Ні, там.» is enough.
 
@@ -87,13 +88,13 @@ Two more conversations keep their lines: the glass of juice on another evening (
 | 16 Five questions | Quiz | a look back | 5 |
 
 Sixteen exercises, ten types, 88 items. All types are the site’s own.
-In part 5 the captions stand without their English until exercise 11 is done. The two spoken lines have it beside them.
+In part 5 the first two captions have their English under “The story in English” after exercise 11. The two spoken lines have English beside them, and the same translation also appears there.
 
 ## Words
 
 All ten words that `words.tsv` gives lesson 2 are in the text. Back from lesson 1: мама, тато, тут, так, Привіт!, and the names Олена and Оксана. як does not come back here: я is not taught yet.
 It also teaches там and мак: там in part 1, before the first sentence that uses it, and мак in part 2. The name Ніна is new as well.
-In «Тут мак?» тут asks what is inside a parcel, and «А тут?» is “And this one?”. Part 4 explains both before the lines.
+In «Тут мак?» тут asks what is inside a parcel, and «А тут?» is “And this one?”. Part 4 introduces each use before its line.
 Two words are extra, to recognise only, because the soft Л and Ц need one each: літо (`words.tsv`: lesson 70) and ціна (lesson 32).
 Only letters of lessons 1 and 2 are printed in Ukrainian words, apart from Привіт!, Дякую! and Будь ласка!, which the learner hears.
 
@@ -125,7 +126,7 @@ Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn
 
 - Each conversation is one take, and every line is cut from it. [`recordings.tsv`](recordings.tsv) names the model and the take of each file.
 - не and ні are told apart by ear in exercises 7 and 16. One voice says both, in one take.
-- [`receipt.json`](receipt.json) has the result of the sound check for each file.
+- [`receipt.json`](receipt.json) binds the sound check to the recording digests.
 - The PodorozhiUA licence (CC BY-NC-ND 4.0) allows the whole file with credit and no changes. The page has the original file, byte for byte, and `sound.py` compares its SHA-256. It is about 10 dB quieter than the other recordings.
 
 ## Drawings
@@ -158,7 +159,6 @@ The alphabet of lesson 1 was approved with the former drawings of these letters 
 - Stress: ULIF. For Дякую it also knows a second verb with another stress; here it is дя́кувати.
 - Hard and soft Н, Л, С, Ц: Большакова, grade 2, 2019, page 42; Заболотний, grade 5, 2023, page 75. The place of the tongue: Авраменко, grade 5, 2022, page 75; Купчинська and Пілецький, 2024, page 169 (“підняття середньої частини спинки язика до твердого піднебіння”).
 - Будь ласка has two meanings here. “Please”: Ukrainian Lessons Podcast, lesson 12, «Яблучний сік, будь ласка». “You’re welcome”: Ukrainian Lessons Podcast, lesson 54, and Захарійчук, grade 4, 2021, page 9. “Here you are” comes in the first shop lesson.
-- The text, exercise and link rules of `scripts/a1_course` find nothing.
 
 ## Open
 

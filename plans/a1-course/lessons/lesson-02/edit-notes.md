@@ -226,3 +226,11 @@ The owner of the course chose the six scenes of the first visit. `plan.md` has t
 - The two captions have a sound button, because every Ukrainian phrase on the page has one. Leda reads them. They belong to no conversation.
 - The print of the windmill is gone with the picture on the wall. Its poppies would have fitted «Тут мак?» as well. The small village painting has a windmill after the same decorated egg and no poppies.
 - `make_lines.py` is gone. It made lines that no lesson plays any more.
+
+## Edition 1.1: public English around the new scenes
+
+The public lesson supplies the English introductions, explanations, headings and exercise directions. The photo and house captions take the place of Olena’s introductions, the wrapped paintings take the place of the print on the wall, and the cat’s lines follow the picture of the empty chest. The English after the evening quiz gives the public caption translations and the new cat exchange. The thanks section uses the six recorded lines, so its introduction includes the greeting and offer and the practice asks for three replies.
+
+The listening exercises retain whole answers, playable choices and the questions that fit the new pictures and conversations. The credits describe the voices and the art in this edition. The Ukrainian in the recordings, its stress marks and all audio files are the same as in the previous edition 1.1 draft.
+
+Questions for the owner: none
