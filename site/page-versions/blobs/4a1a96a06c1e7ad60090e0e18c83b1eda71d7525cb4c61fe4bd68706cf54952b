@@ -1,0 +1,286 @@
+{
+  "page": "bio/anna-yaroslavna",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1013,
+      "of": 1013,
+      "text": "1d790b17",
+      "faults": [],
+      "statements": 421,
+      "named": {
+        "wrong": 4,
+        "stronger": 32,
+        "reference": 3,
+        "uncheckable": 4
+      },
+      "settled_in": "#14392"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 62,
+      "of": 1016,
+      "text": "f7c1ebf3",
+      "faults": [
+        {
+          "words": "3925e911",
+          "kind": "uncheckable",
+          "said": "У тій самій розповіді є й церква святої Софії.",
+          "why": "Cited source Махновець, Літопис руський (1037) at http://litopys.org.ua/litop/lit08.htm could not be opened: sandbox egress blocks plain HTTP (403) and https://litopys.org.ua redirects to HTTP; local MCP sources DB is empty and no copy was found on archive.org or uk.wikisource.org.",
+          "settled": "kept: the checker could not open the site; opened since: the chronicle under 1037 names the church of Saint Sophia"
+        },
+        {
+          "words": "c56fe1fc",
+          "kind": "uncheckable",
+          "said": "Дослідниця Софії Надія Нікітенко звертає увагу на написи на стінах із двома датами, 1018 і 1019 роками.",
+          "why": "Cited source Нікітенко, с. 125 at https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939 could not be opened: nrpcult.ukma.edu.ua and Wayback Machine returned tunnel 403 Forbidden, and no copy was found on archive.org.",
+          "settled": "kept: the article did not open again; the first check had compared these words with p. 125"
+        },
+        {
+          "words": "11635678",
+          "kind": "uncheckable",
+          "said": "«Заложив він також церкву святої Софії…»",
+          "why": "Cited source Махновець, Літопис руський (1037) at http://litopys.org.ua/litop/lit08.htm could not be opened: sandbox egress blocks plain HTTP (403) and https://litopys.org.ua redirects to HTTP; local MCP sources DB is empty and no copy was found on archive.org or uk.wikisource.org.",
+          "settled": "kept: the checker could not open the site; opened since: the chronicle under 1037 has these words"
+        },
+        {
+          "words": "40785b58",
+          "kind": "stronger",
+          "said": "Луняк припускає, що писар міг помилитися на одну літеру, а мало бути «rusam», «руську».",
+          "why": "Lunyak writes that both rufa and rusa mean red/red-haired (червона, руда) and are synonyms, and only adds that it is not ruled out (не виключено) that the chronicler meant Rus' origin; glossing «rusam», «руську» omits that rusa itself means red-haired and states his suggestion more strongly than he does.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f76d2835",
+          "kind": "reference",
+          "said": "Фліш, с. 1 ⟨https://archive.org/details/lergnedephilip00flic/page/1/mode/1up⟩.",
+          "why": "The note cites Fliche p. 1 and links /page/1/mode/1up, whereas the quoted sentence appears at the top of page 2.",
+          "settled": "kept: this note stands at paragraph 27, whose words are on p. 1; the same note at paragraph 28 is corrected to p. 2"
+        },
+        {
+          "words": "9b03f5bf",
+          "kind": "reference",
+          "said": "Прим. 3: «On ne peut attacher un grand crédit à ce témoignage».",
+          "why": "The quotation is exact, but in Fliche it is note 1 on page 2, not note 3 (Прим. 3).",
+          "settled": "corrected"
+        },
+        {
+          "words": "4fae7ea6",
+          "kind": "wrong",
+          "said": "Там, де йдеться про спасіння матері й сина, писар копії поставив їхні імена поруч і обидва вивів великими літерами — ANNE і PHILIPPI.",
+          "why": "Ward attributes the majuscule names and placement to the scribe of the original 1059 diploma (William), not to the scribe of a later copy (писар копії); the pro salute clause also names King Henry's soul alongside Anne's and Philip's.",
+          "settled": "corrected"
+        },
+        {
+          "words": "faacc13c",
+          "kind": "uncheckable",
+          "said": "Наприкінці XIX століття, за часів союзу Франції з Російською імперією, знадобилася й грамота із Суассона про два вівтарі. 1896 року виготовили знімок цієї гр…",
+          "why": "The first two sentences match Lunyak Historiography, BnF Picardie 294 fol. 38, and Prou p. 48, but the third sentence (29 May 2017, Versailles, Putin calling her 'російською Анною') relies on Boguslavska 2019, p. 9 at https://nrpcult.ukma.edu.ua/article/download/184216/183954, which could not be opened due to sandbox egress tunnel 403 Forbidden (Wayback Machine also returned 403; not on archive.org).",
+          "settled": "kept: the checker could not open the site; opened since: Bohuslavska, p. 9, has the date and the words"
+        },
+        {
+          "words": "69cd1a17",
+          "kind": "uncheckable",
+          "said": "Точний день заміни називає лише цей довідник.",
+          "why": "No source is named to prove that only Dovidnyk 2022 gives the exact day 29 September 1996, and Boguslavska 2019 at https://nrpcult.ukma.edu.ua/article/download/184216/183954 could not be opened due to sandbox egress tunnel 403 Forbidden to check whether it also gives the date.",
+          "settled": "corrected"
+        },
+        {
+          "words": "284f092c",
+          "kind": "uncheckable",
+          "said": "худоба: Свійські тварини, яких тримають у господарстві. Тут велика рогата худоба. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "ULIF (https://lcorp.ulif.org.ua/dictua/) confirmed only the stressed headword and grammar ('худо́ба – іменник жіночого роду') with no definition; the local MCP sources DB is empty, query_sum20 has no entry for 'худоба', and slovnyk.me (newsum) could not be opened due to sandbox egress tunnel 403 Forbidden.",
+          "settled": "kept: the checker could not open the dictionary; opened since: the copy of the twenty-volume dictionary has this meaning"
+        },
+        {
+          "words": "eb4835b4",
+          "kind": "uncheckable",
+          "said": "канонік: Священник у католицькій церкві, де духівництво живе за спільним уставом. УМІФ · ВТС",
+          "why": "ULIF (https://lcorp.ulif.org.ua/dictua/) confirmed only the stressed headword and grammar ('кано́нік – іменник чоловічого роду, істота') with no definition; the local MCP sources DB is empty, and slovnyk.me (vts) timed out via MCP and returned sandbox egress tunnel 403 Forbidden.",
+          "settled": "corrected"
+        },
+        {
+          "words": "965e4588",
+          "kind": "uncheckable",
+          "said": "1054. У ніч на 20 лютого у Вишгороді помер Ярослав.",
+          "why": "The page's source for Yaroslav's death (Махновець, Літопис руський, 1054, http://litopys.org.ua/litop/lit08.htm) could not be opened because sandbox egress blocks plain HTTP (403) and https://litopys.org.ua redirects to HTTP; local MCP sources DB is empty and no copy was found on archive.org or uk.wikisource.org.",
+          "settled": "kept: the checker could not open the site; opened since: the chronicle under 1054 has Vyshhorod and the night before 20 February"
+        },
+        {
+          "words": "703607ef",
+          "kind": "uncheckable",
+          "said": "Певного прижиттєвого портрета немає.",
+          "why": "No source is named on the page or in its source lists proving that no certain lifetime portrait exists (Lunyak only questions whether the Saint Sophia fresco depicts Anna, and Nikitenko at nrpcult.ukma.edu.ua could not be opened due to sandbox egress tunnel 403 Forbidden).",
+          "settled": "corrected"
+        },
+        {
+          "words": "4af56c59",
+          "kind": "uncheckable",
+          "said": "«Літопис руський», переклад Леоніда Махновця, Київ, 1989: роки 1037–1067 ⟨http://litopys.org.ua/litop/lit08.htm⟩, 1068–1073 ⟨http://litopys.org.ua/litop/lit0…",
+          "why": "The two linked URLs (http://litopys.org.ua/litop/lit08.htm and http://litopys.org.ua/litop/lit09.htm) could not be opened due to sandbox egress blocking plain HTTP (403) and https://litopys.org.ua redirecting to HTTP, so the year spans 1037–1067 and 1068–1073 on those pages could not be verified.",
+          "settled": "kept: the checker could not open the site; opened since: the two pages carry these years"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 29,
+      "of": 1017,
+      "text": "8f6c97e4",
+      "faults": [
+        {
+          "words": "ff262bad",
+          "kind": "uncheckable",
+          "said": "Певного прижиттєвого портрета ми не знаємо.",
+          "why": "Для цього твердження в розділі unknown та в ev6 («До легенд і нерозв’язаних питань») джерело не названо. Перевірено джерела сторінки: IEU («Anna Yaroslavna»), Вортман/Котляр (ЕІУ), Луняк (Sources, Historiography, Biography/Birth, Queen, Name, Death), Ворд (2021), Богуславська (2019), Довідник 2022 — жодне з них не формулює твердження, що певного прижиттєвого портрета Анни не відомо (IEU називає софійську фреску її зображенням, Луняк у Birth.html лише обережно пише «Якщо вірити судженню, що на одній з фресок Софійського собору зображено саме Анну та що це зображення має портретну схожість...»; стаття Н. Нікітенко 2026 на nrpcult.ukma.edu.ua повернула 403 від проксі й не відкрилася, але вона стосується лише атрибуції софійської фрески).",
+          "settled": "kept: it says that something is not known; none of the works the checker could open names a certain portrait"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 7,
+      "of": 1017,
+      "text": "8f6c97e4",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 104,
+      "of": 1017,
+      "text": "8f6c97e4",
+      "faults": [
+        {
+          "words": "b78cef58",
+          "kind": "reference",
+          "said": "Epistolae, лист 26135 ⟨https://epistolae.ctl.columbia.edu/letter/26135.html⟩. «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone».",
+          "why": "Примітка стоїть під абзацом 1, у якому немає згадки ні про Анну, ні про її синів; речення про їхню згоду перенесено до абзацу 2 (де ця сама примітка повторена).",
+          "settled": "kept: the note is right and stands at its own paragraph too; here it stands once too often"
+        },
+        {
+          "words": "b577f73f",
+          "kind": "uncheckable",
+          "said": "Дітей Ярослава й Інгігерди, за її словами, тоді ще не було на світі.",
+          "why": "Файл PDF за адресою https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939 не вдалося відкрити: прямі HTTPS-запити (curl і Python) завершилися помилкою 403/таймаутом, в archive.org (CDX) знімків цієї адреси немає, а пошук через інструменти sources MCP не повернув результатів.",
+          "settled": "kept: the site of the article was closed to the checker; an earlier reading had compared these words"
+        },
+        {
+          "words": "14bc6a22",
+          "kind": "reference",
+          "said": "Нікітенко, с. 120 ⟨https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939⟩. «доведено, що справжнім ктитором собору є київський князь Володимир Ве…",
+          "why": "Примітки про Володимира Великого як ктитора собору та про належність портрета родині Володимира й Анни стоять під абзацом 10, де про Володимира й цей портрет не йдеться (відповідні твердження містяться в абзаці 11, де ці самі примітки повторено). Крім того, сам PDF за вказаним посиланням не відкрився (HTTPS 403/таймаут, немає копії в archive.org, немає в sources MCP).",
+          "settled": "kept: the note is right and stands at its own paragraph too; here it stands once too often. The site of the article was closed to the checker; an earlier reading had compared these words"
+        },
+        {
+          "words": "6cfdc60d",
+          "kind": "reference",
+          "said": "Луняк, «Передумови шлюбу» ⟨https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html⟩.",
+          "why": "Цитата дослівна, але стоїть під абзацом 14, у якому вік Генріха I (41 чи 43 роки) не згадується.",
+          "settled": "kept: the note is right and stands at its own paragraph too; here it stands once too often"
+        },
+        {
+          "words": "7c466249",
+          "kind": "stronger",
+          "said": "Херсонес стояв там, де тепер Севастополь (ЕІУ ⟨https://history.org.ua/?termin=khersones_tavrijskyj⟩).",
+          "why": "Стаття ЕІУ каже, що будівництво Севастополя розпочали «поблизу Х.Т.», а не що Херсонес стояв там, де тепер Севастополь.",
+          "settled": "kept: the ruins lie within the city of today"
+        },
+        {
+          "words": "2a6e6d85",
+          "kind": "reference",
+          "said": "Луняк, «Датування шлюбу» ⟨https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Wedding.html⟩.",
+          "why": "Цитата дослівна, але доводить дату весілля (14 травня 1049 р.) з абзацу 24, а не твердження абзацу 25 про те, що Луняк тримається рахунку грамоти Елінана 1059 р. і народження Філіппа у 1050 р. (це міститься в іншому фрагменті тієї самої сторінки).",
+          "settled": "kept: the note is right and stands at its own paragraph too; here it stands once too often"
+        },
+        {
+          "words": "85332e9a",
+          "kind": "reference",
+          "said": "Фліш, с. 19, прим. 4 ⟨https://archive.org/details/lergnedephilip00flic/page/19/mode/1up⟩.",
+          "why": "Цитата дослівна, але стоїть під абзацом 42, у якому йдеться лише про датування листа Жерве й другого весілля Анни; про смуток Філіппа й реакцію опікунів ідеться в абзацах 40 і 43 (де цю примітку вже наведено).",
+          "settled": "kept: the note is right and stands at its own paragraph too; here it stands once too often"
+        },
+        {
+          "words": "a3ef69e5",
+          "kind": "reference",
+          "said": "Epistolae, лист 1195 ⟨https://epistolae.ctl.columbia.edu/letter/1195.html⟩.",
+          "why": "Цитата дослівна, але стоїть під абзацом 56, де йдеться про перелік дарів церкві та молитви каноніків, тоді як слова «Ego autem Anna» розглядаються в абзаці 54 (де ця примітка вже стоїть).",
+          "settled": "kept: the note is right and stands at its own paragraph too; here it stands once too often"
+        },
+        {
+          "words": "7c3d2e6e",
+          "kind": "reference",
+          "said": "Пру, с. 191 ⟨https://archive.org/details/recueildesactedd00fran/page/191/mode/1up⟩.",
+          "why": "Посилання на Пру, с. 191 і цитата «S. Anne, matris Philippi regis» стоять під абзацом 60, де про грамоту 1075 р. та цей підпис не йдеться (це зміст абзацу 61, де ця примітка повторена; лише прикінцеве «† Луняк, документи» у f894f154 стосується наступної цитати абзацу 60).",
+          "settled": "kept: the note is right and stands at its own paragraph too; here it stands once too often"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 22,
+      "of": 1017,
+      "text": "8f6c97e4",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "9206d560 07627734 2f71d9f5 275d84cf d444e934",
+    "title": "4f928351",
+    "role": "bc89bcb0",
+    "period": "0c3388af",
+    "opening": "15d5bcd7 91bb4de2 83ea5a81 c2f60941",
+    "chapters 1": "9216705c a0b5e0ec e75e1574 cb446af2 35d344a5 3ee13630 d8207a1f c7d7cfb4 4d346cf5 60bbc567 f607783f f427d74a 852ef117 51cd24a5 28525b66 3f487787 5a1709c1 cc636e96 74d0d2e3 8ed6b899 c0737003 a683b34b 2429e8e5 fb9baeb8 66cee3e9 dd5f951c cece7053 0aa3f025 79758cf6 acd97a11 3c27f35e",
+    "chapters 2": "a4e10ba1 dcd309b2 9caa7f98 6fcd6762 1d29468b f414810d b59a349c 5a923259 649b43c6 ffc3e63c f8a1ae5b 6ffe3755 e554961a 86efc90d bdac7931 bcaa298c b5a0daca 6a364138 0e9f5b18 50474b26 6506ae67 862aec39 e767e6f8 88126254 824be600 77307172 8192469b 41b8993a b09f3d6d 3bc3d2ad 1047897c bbdab409 8edb99ab e35daf9a 959f4de7 da5c7a10 39c08de7 9aab326d f2168bff b1d36568 ac03323f 38be4abc 95c4e643 4ab1d0ce c282d7b4 1236e346 6be67fd8 be78c12d aeb7ae05 bac1a19c b643e3aa 44843481 03c0fc26 9cc4db74 87b17b03 352e10cc b1044e25 097b59f6 addf0bab ebb09458 6e6a9c8e 40c5e8a0 33ea8867 4ab2dacd 8194ed52 1daaac64 eaffc582",
+    "chapters 3": "d7283dd4 352e1cc8 801013e4 f34cf62b 08d85004 e659cb88 293cc35a 25b7bfb4 57e2fcda e55c9e74 8081d6e6 ad1f3e60 41170f48 7bfbac2a 4f5965f2 66d6e787 91a68c36 8c51abcd 13cdfd90 654b4823 5182df76 47e57542 ee84077c 4a23b246 91c4ef91 b270bfdd fcd466db a58685ab b9ac5298 9e0ef6fb 9ab8d6ac 777724fc ec147906 56d1feed 3232bca4 6af536d5 3e05bfea 6424626a effc707a 9acb2644 cab379a7 05668332 c8a9ba62 fdf03638 03775856 3f477940 424e7336 3c6b8ec6 f79d4044 bb4f214d 3e4e6ec1 90e66435 0f352b30 9fd6bab8 7e3ab3bd 6ab6c383 d7e5ab94 6e43d4e8 4a19d61c 5e8fe585 d6eb6c47 f09ca000 e870b901 89c78626 aa89978b bd2dfed8 4d16d6ba c2dbeaca a17f5d85",
+    "chapters 4": "ef4d869f ff81b122 0c43d786 094bf5ae 5b6271fe f5fa7ae6 3141fe5a ab36eee7 b6d05303 4a49e454 4fa6e1f4 51cfe89a 0a10554f e115df6a 7d89bbf4 f65c6be0 436e388d 2a60665d 5b92cbee 1486956e dc383d54 b22467f4 04264361 7919c32a 0cac5d9c 48c8f625 7a720f44 ba23bdb1 5e6cdd1e 37e58cd8 35b00bb3 9c0d24bf 97f15273 88f39185 1263116a 22bd9f0d efa2d259 3cce8dad ee3ae3b0 5cd9c444 2db48348 b57976f8 c6bc4bbc 30e28486 fda595a8 6aa1e0cb f1adb2fd a25d6c3c f1e5677c fef184e8 f8eb8f51 8b8a9d14 e18d3121 3930dd6b",
+    "chapters 5": "c44ee264 a7b89d48 8ca70e68 843d90ff abef963a 59e182f6 ce7311c6 e5054a90 8186baf2 fa175ff1 4a4ef17e dfdec93e 2cc2189c 1278e7d8 ac356226 24d2a45c e4d91a35 59fabcba 4d0d2d32 be530a87 59c56e44 cb486309 d4ecd1ce ccaeb04e aa52db43 370abaf8 5d91bccc 62d6daf3 ca8ddb44 d8c799f4 6158c66e bba7b5d1 f78875d1 8ecbe8a9 618c2c41 ec2ab4ba ee9cfce5 2babc9a5 c8f81c3e bbffc09f c369730d ba2f51c7 877a3f0a 4cba727f 5b75870b 64c365f6 ba5f8e5c 9e788128 4d0177e2 cc094fc1 8a7b21ef 1ba0f816 97c71807 e4b65dcd 1e724b04 1d38d301 b4c7d0b1 65906120 945dde2c 46fbe50c",
+    "chapters 6": "c7e4ddc5 b34011d9 d804d348 494e2e33 763876b7 8a175e02 81ed1916 5ff79b2c 938c2da1 14130912 0ebcafff ee82a216 caeef642 31639b43 aa4ea421 494e384e 19c3ce1c d28ecf9d cea7fa09 33716db5 7d9b8bc9 a68328b1 36497ec7 dee419a6 a2a0c4d6 9352d79b 5e57fbe9 dbf2dc85 5547b986 ef1fc173 a5a750d9 5880d73c 959e44ac 31c7d8b5 6db64d73 de2f854a e73849d5 38d0524a e6d7ca1a ebd46956",
+    "chapters 7": "1b257e9b 87c8b950 4e9405f9 ffa8c1a4 841ecd38 51f5c274 0d9a0d76 4577ea33 65e1e8f8 cfc8fa5b f9007c82 a9f728cc 023c5b5a 0dd762dd 40b822e3 7825c0f1 2c677f50 5a0c50b5 acdb7f01 e4a108ae b4b008b4 44fbeed9 78a77d8d 10e5f99e 76fbb45e 8a90df73 60a7a37d 5f4c52ec ae7f4006 ab5fb44e 5e3633ba 6d168756 a156ca61 1a88efe8 554a1879 20a6cddd da44aaf4 4bacf504 dafb8b91 81cca05b d270e67e 0fa4cd07 919649e4 deea9990 5d287de0 4fbd12b4 4399cb1a ac2fbc4a 810c3119 0b974de7 a99a185f 8fc8fc52",
+    "chapters 8": "e6296652 f67d64b9 812f1b78 edc118e2 a9f80cb6 d92ee670 8c51f6d7 eaa397bf 69f34f24 4797a311 3cf8257e edcd87f8 02b90cb4 3cfee75f 32592f91 20acfa37 6f29959b f7470b41 b7243bc2 00429ce8 903083bc 4ed3d32b 2422c724 0219e65e d95c8093 271051dc 224fed77 009508e5 e5ed6bad ecaa2a56 837db684 aca7f35e 0d669ef2 2aeb6ba7 eb754f1f 5000fdbd 4dc1c65b 6df901df 9b00c8b4 bafaef0e ad2ec6da afd73a09 b05e405e ebd20cbf cee1d94b 220123e7 a4f96ad6 076cd6fc 6ad9c250 5ee66324 67f72c5a c3a44ca3 58fa3c94 16f44bf4",
+    "chapters 9": "13e30861 114f1614 1fff55be b9afe07a 072472b4 fc2b0d2a 17d782b6 db1cd0f8 7b6b39ff 49ed291b 1536cbe8 011d2062 0d0ac709 ab16abcb e1ace223 c40855fd 7a6a9c26 053b1197 3fc81f2d f4713ced 33c1184d 1f0c626a 4f0c5363 60d1bee8 ad5c7619 6ef4a1b5 b0748f09 84a9561d 333eda15 1c37600b 27180e11 e04d127b 12804fa3 c5d15cbe c395f265 dc6ea9bc a32e0e32 2a8e7908 be181819 a800f3a8 342c4370 420b2e56 c7307511 2b49caae 27c4b9c0 d75b2295 6bd1592b de71cca0 dd10265e d572ea59",
+    "chapters 10": "0aeff75f b40e3238 c75bb942 d625d5ea 6b3e6c3e b20a5383 add46daf d0c6fe16 92f3ea87 d2c44116 0856dfca 052d0f86 c12ae639 f894f154 33d9ada3 69b92abe 49bdbe62 cff36846 b9ba45d1 7d814056 4986e28f 46484ad9 f815226c 27a5bb5d d9ef4433 d6e1e8b8 16195ad1 f88f1dc9 3a4b497b 1ff2e157 59698b1d 6d761c9d 5c9d7569 bcb9f106 fcdb1712 19ffaefd 5e0af8ea 15982b35 72cec0d1 41d681c6 5702c650 f738a128 cbb2c6ee 222180f3 62473985 ec0e72f4 11f771e5 bdb58dc3 fb827369 cc7ef3b7",
+    "chapters 11": "bf35c1fb 27b1783b cce76844 ec85667f 786c2e65 a58f8ee3 fd593960 42819677 12593e63 83424de4 54495ff0 18ea4241 371e6732 16eb1e9c 0b9a712a 76320f76 0e916c17 5d72c068 21df719f cf27070d c4d8920e cb954a68 53706ad9 d64b4e3e 0a20c269 d3cb91e2 8597bc74 2a7c4b8d 72975c56 d28c457e 9288f47e dbbaee8f c03e78bf 8e0be389 77b07cf1 599f32f0 ca16db9f 5f6f11d2 9ad28cdd b9e6505c fafd0f15 c216a5b9 b3cfda9e a775ef92 39bf3f00",
+    "maps": "b9085d0e 34185ea2",
+    "stops": "9c24de0b 007ddfd7 49fa29ba 1eadecdb cd6be4b4 d9d47032 7e17f210 74d59c9d 0ed90158 2738eda4 d54542ff 431e66a0",
+    "glossary": "bb5eb120 273b84b0 5687a083 079a2d9d 0559c0c0 ab129601 9859d19c b3b7438d 2bf1e92c 99568013 0f9fd685 536c540a f5ba5d8a daa69ddc 3e2b4489 3ea32bd5 1c521d6a c7c1572f d9b99cda 053382ad ef1919db ab1e8c88 f4a60b92 f2de9c18 7f9772cd 2497d9ac 61537349 9d1ca9a9 4fe2d413 06b4681d f235ffff 9cea9f1a 41362e2b 8b37d20c 92473a48 368cd25f 5fc24770 cadbe6bf ef110371 43dddcb5 0ebad028 d929e7a1 e8edb4db a480c3f9 b2a913d9 11d7190e 3b926453 ef433f4d ca84a6a6 fad076b9 4bcab5d9 c0c83ce7 b78ec266 012080af",
+    "years": "e23427d4 386134b1 b32bbbd8 da78aceb eab68000 18c5e901 24802799 f35816e9 e511b7b4 62070c8d 15649f1c 1063c476 5bed35bf be92c8bc 4724da54 de112796 8f4a1963 88f6547e b2618166 a1b7ff44 bcc07216 ef3f7667 6dc86dea 26eac97d 356d0b27 99a89412 9149f392 a4106fbd 1ab85f95 62730bc4 dab11bfc e23ba082 63bf4264 3134393b 220a5ee5 04d94844",
+    "family": "a190a73c 3577b26f 4dde2324 40763a5c 04d8d0cf b290f703 65efd7fd bd0af0ca deec0abf 28b9c370 ec3b2e52 2a3f72ce c11a5892 eefa999e 0390b8e2 04c18d4a 238bad59 3c057d04 f3907006 80f38a73 82896a61 76609f32 7ffb0036 97b49960 3978eff2",
+    "afterword": "0014ab33 f200ed24 ff9455ee b5b18697 19d633b2 1b0ad1d0 1607a3e1 ef9caa92 06c1e998 3173f921 3da02af6 c69890ab 04c336b3 b7b4584a ce929d44 1910b17e f60fddcb df913990 f133f0cc fb1843b1",
+    "world": "23df24e1 d8ebcfdb 192aa3de 12ccee33 c242a604 2b9878a3 84d5d32e d5f58704 c0d7af06 12aabf50 8e894411",
+    "witness": "eb33db58 15844930 903376f0 0e7a0a8a 4ec3b672 13b07dae 7313d6ea 9b5006e8 c3a31cca a2c66a52 60ee5622 3ace4457",
+    "unknown": "8127cb1e accb2f52 d72ccea9 0f16bec3 1a9960a5 2a1e8504 9a72a6ce 1fe449c4 7f1e77c5 fcf8bce9 7b585a25 ffa38faa 4870cc16 d807192d e64d1b5f e928878b a9ea4bfd 1488593f 7d750f0c 9ec27c87 df92ac2e 039ca77a",
+    "sourceIntro": "25e1b8fa 7a7a4300 00361c68 f9397187 8c3f7e03 f95d85e8",
+    "sources": "9b804516 8dbbc74f d6570f33 56ec9b27 e8dff3b7 671686f3 1741cef4 cae3b727 c9de9b16 da8eb42d 5af3a784 55ec6496 ef2a3e5e 33ad4adf 273d84a1 1df9d127 29f0ef7f 14d70c5b ceaa1f1b c615a7a7 9f2887b8 3a71eee4 78c7698f 3867ccd0 9ec059c9 591c60fb 3232bba6 dfb45c32 d8d880de 190ba4a4 f631b122 bda9fca8 cb963748 56067252 06ce94bd ee26beb3 a3ad7c17 b4544af9 f0dcff16 3c944c25 6a8decb0 b5749322 748cf826 fbc18b9a d5a3b8c5 1bca29b0 da110777 c386e149 cac34e12 e7ef7a74 59391f64 0d06f67a 93d045ef 933ecd25 811b92e1 a32b5450 1e80fe0b 2bdd2b64 a223def6 238a92a2 83fda7d3 210f72b0 96c07ac2 74a6967f 3faef2b5 71f93c4b bf5850cc 6ba98fbd f4f4b4f0 7361af40 148182e1 f59bf4cc e192c8cd d9232321 48693505 56d9fe60 7bebd9d1 e12852d7 577f034f ff22ba4d 9b43cdb7 b3baad54 64fcb4df 9bdfeac1 21d7e204 2390c4c0 247d8c0c 9ac93e08 93622b34 20558b44 73c199ec 06337c6d bf04c87e 2d9b131c 006ad380 3079eefe 27d72afe 5801f6f4 adaf1f78 5133e861 3803353d e4df8732 211f0680 c4a2a826 c8b8b7f6 9bde9a72 37a5aa78 cb32dce4 8f46b019 8a544a6e bdde58c8 5978c7f6 1afdcec9 63f419f2 3e0af68e 10185ba5 98c976f8 b1344243 985b0357 3c336edf",
+    "pictures": "f498caae e64f16f7 9003777a e68a35eb a34d0346 84de38a0 f913b3af 291ced05 28f9d0ff 84be9744 728ca9cc 599ee791 cf306901 6742ef2d 5c19491a 54a2d57e 7067cdf2 d15e844d b795127c d3f59ad5 8a372d9c c34b7d54 d0c3bdfc f7fd038c 2b1d5fe3 108fb784 60f4c1df 7f3bd431 b829b739 997b226a d7e3cb38 0b8ac530 5f57c8ef 6a51373e e135e79a 5c692468 8d17a415",
+    "visit": "00928414 38b4a81f ed27b6d4 6f9d5074 8c3e3c47 01393e68 328b60b8 72d92e9c f6158734 5a0e8116 27fae6e3 3d56737b 0ab6db5b 9443c432 0e55a2cf 80dd5981 1b39c215 65db4e57",
+    "reading": "e79a5797 008b2330 dc820d8c 44fd6b6e 29c8e5fe 25f78beb 1f8e0173 a97b0ac6 6de78e37",
+    "sentence": "abbbb9f5",
+    "attribution": "adaf23f4 7fa87ddc",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 7fc5c13c bed03757 a5050733 94464021 659301d9 07427505 2458073f 4acfd3f2 0312dc5d 6318cb35 6b05ad50 3fe0dd27 db0ab288 bf148a9b fd526692 3c502f3e 65684752 97e6e75a 5fc3eb17 4982a096 ffd84711 b28f7ae4 eba82e52 528a959b d2401368 3af9d726 7ecfe1cd d1068e5c 9af7ff17 cb894478 95656c04 cfe1f388 d433917a c619a4f5 90b7ec55 35db1558 b2d66d3e c7339914 91a1368c 5bf0555d f1b8a171 1f9c7304"
+  }
+}
