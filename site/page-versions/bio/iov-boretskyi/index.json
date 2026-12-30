@@ -3,9 +3,17 @@
   "page": "bio/iov-boretskyi",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "7f3298859c8e32bc0d95be1ab10006f1ef65ac2dcfef5ec0b9d0afdba63f5658"
+    "date": "2026-12-29",
+    "change": "Розрізнили дати памфлету та відповіді вельмож і виправили приклад написання слова «всі».",
+    "sha256": "cfb0c318a2ef019b54e8ef40bfbe3c67d13fd477f563de57d62734a48a741e5f"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "7f3298859c8e32bc0d95be1ab10006f1ef65ac2dcfef5ec0b9d0afdba63f5658",
+      "state": "former"
+    }
+  ]
 }

@@ -54,3 +54,55 @@ The cover is the bust in Vyhiv. There are eight more pictures: a portrait of the
 Three pictures of the pack are not used: the English map, the scheme of the battle, which shows the disputed flight as a fact, and the picture from Lutsk, which may show a namesake.
 
 No source gives the coordinates of Княжі Байраки. The pin stands on the place of the battle of Жовті Води and is marked as approximate.
+
+## 28 December 2026: made ready for the first full teacher reading
+
+Editor: Claude Opus 5.6. The page was public at 0.9. No fact changed.
+
+**Links.** Every address on the page opens.
+
+**«й» after й, я, ю, є, ї.** Правопис 2019, § 24, item 4, asks for «і» or «та» there. 10 places on the page changed, and the same places in `draft.md`: напився і вибовкав; Тетеря і Лісницький; уклонився і пішов; на коня і помчав; землю і носили; воєводою і сенатором; Полтавою і спустошив (years); хвалиться і скаржиться (disputes); народився і де саме (open questions); у бою і під час відступу (sources).
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «кіннота переправилася й затримала їх» | a quotation keeps its letters |
+| «переконання й певности» | a quotation keeps its letters |
+| «залучалися й укр. козаки» | a quotation keeps its letters |
+
+**Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life.
+
+## 29 December 2026: the first whole source comparison and the teacher reading
+
+The comparison of the whole page with its sources found no fault. The teacher reading asked for the changes below; the table with the passages stands at the end of `additions.md`.
+
+- **24:** Себастіан Маховський. УМІФ і ВЕСУМ мають «Себастіан», а не «Себастіян» (Правопис 2019, § 129). У цитатах лишилася форма видання.
+- **4:** Непритомного його полонив якийсь запорожець і продав татаринові. Було незрозуміло, хто продав.
+- **36:** Полковники гетьмана відмовили. «Його» можна було зрозуміти про іншу людину.
+- **85:** Виговський готував похід на Москву. «На неї» стояло далеко від слова «Москва».
+- **98, вправа 5:** Один із ватажків, Сулимка, потрапив у полон. 3 серпня, коли Виговського вже не було живого, він показав: той присягнув на Євангелії «як батько». Було незрозуміло, коли це сказано і хто присягнув.
+- **102, вправа 5:** на якісь хлопські байки. Описка видання. Сторінка виправляє її, а примітка каже, що надруковано.
+- **Рідні:** Бихівський полковник. Форма така, як у джерелі.
+- **Після розповіді:** Гатка — це настил із дерева чи хмизу для проїзду через болото. Слово не мало пояснення.
+- **Невідоме, «Куди поїхати», джерела:** Великий Скит, за Мициком, — це Манявський скит. Дві назви одного місця стояли без зв’язку.
+- **Джерела, лист із-під Конотопа:** За яким стилем цей день, у виданні не сказано. День стояв без цього застереження.
+- **Картки:** бра́тчик, мурза́, хло́пство, уря́д, хло́пський. П’ять слів не мали пояснення.
+- **Notes:** note 75 says that the chronicle names a wrong month («юля 28 дня»); note 97 has the same form of the name as the story; note 98 names the day and the place of the testimony; note 102 says what the edition prints.
+- **Plan:** `scenes.md` is now version 2 of the plan, dated 29 December 2026; rows 52 and 69 changed. The source pack has the same corrections in claims 96 and 128 and in scene 10.
+
+No paragraph was added or removed, so every paragraph number stands.
+
+## Source recheck of 29 December 2026
+
+Note 85 now covers both pages of Bulvinskyi. The word card for «братчик» explains membership without specifying the members’ estates or confession.
+
+## Reading of 29 December 2026
+
+Earlier entries describe the previous text. R numbers refer to required points and O numbers to optional points.
+
+- **R1 · Taken** (36 and 1653). The colonels dissuaded Khmelnytskyi. The old word order could make them his colonels refusing an order.
+- **O1 · Not taken** (98). The prisoner has just been named. The clause about Vyhovskyi’s death excludes him as the man testifying.
+- **O2 · Taken** (Манявський скит). The visit note must leave the burial site in doubt, as the source note and the alternative sites do.
+- **O3 · Not taken** (Earlier repairs). This was a confirmation of the earlier repairs. It requests no change.
+- **§23 · Taken** (Exercise 5). The comma marks a pause before уже.
