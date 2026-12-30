@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/anna-yaroslavna",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили назви церков і монастирів, імена й підписи та додали п’ять словникових карток.",
-    "sha256": "3a939e3ba4d808982f1380e9fb8f54ba49d9995e68e5bedf0a52222594a2a062"
+    "sha256": "3a939e3ba4d808982f1380e9fb8f54ba49d9995e68e5bedf0a52222594a2a062",
+    "proof": {
+      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+      "inputs_sha256": "3bcc0544fce39eb74c872e8a919320c5e5a081938fde5495b4bee66318cbe2c0"
+    }
   },
   "kept": [
     {
