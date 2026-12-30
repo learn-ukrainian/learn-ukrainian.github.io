@@ -67,6 +67,22 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 
 ## Rules for the text
 
+**Teach first, one sentence of scene.** Each new point is first met in a line that someone would really say; the page says who speaks to whom and what the learner will be able to do, and the rest of the background stays in the plan.
+
+1. Before a conversation, write at most two sentences: who speaks to whom and where, or why this form is used.
+2. Name people. Use "you" only with a stated role and task. No unnamed "partner", "friend" or "guest".
+3. Keep any other story sentence only if, without it, the learner couldn't understand a line, choose the form or do the next exercise.
+4. Props, weather, moods, and earlier or later events go out, unless a Ukrainian word on this page names them.
+5. Don't tell in English what a table, picture or line already shows.
+6. Lines first, with sound and English. Then at most three notes, one new thing each, two sentences at most.
+7. Two passes: the lines, then the whole. A third must ask for something new.
+8. One occasion per lesson. Add a second only when the form needs it.
+9. An instruction says what to do with what. If the page can't check it, write "Say it, then play it and compare."
+10. No previews of later lessons and no closing scenes.
+
+Keep family relations and answer keys, cut bridges, and allow a returning note only if it is shorter than the first.
+
+- **Lesson plans.** Name the opening chapter **Background (for the writer, not for the page)** instead of "Situation", add `**On the page:**` below it (one sentence, two at most: who, where, or why this form), and replace the occasion in the table of parts with **What the learner can say after this part**.
 - **The reader is a grown-up.** The text uses the normal term and explains it once in a plain sentence: a syllable is a
   *syllable*, with `склад` beside it, never a "beat". No nursery words, no pet names for letters, no cheering.
 - **Handwriting and italics are taught from Lesson 1, never optional.** Every A1 lesson that brings new letters teaches
@@ -92,8 +108,8 @@ seven teach letters or handwriting.
 | The lesson teaches | What to check |
 | --- | --- |
 | All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. Check the language and length against the unit. The word table schedules later practice. |
-| Grammar | Show one new point in a situation before explaining it. Have learners use it in sentences. Look for forms taught too early. |
-| Conversation | Read the [whole scene](../../docs/best-practices/dialogues.md). Keep the right form of address. Give the learner a turn. |
+| Grammar | Show one new point in an example before explaining it: a line with sound and English. Add one sentence on who speaks to whom only where the form depends on it. Have learners use it in sentences. Look for forms taught too early. |
+| Conversation | Read the [whole conversation](../../docs/best-practices/dialogues.md). Keep the right form of address. Give the learner a turn. |
 | A closed set | Include every member and practise each by ear and in writing, including those met earlier. |
 | Letters or handwriting | Check example words, handwriting, italics and the letters needed for each exercise. |
 | Review | Introduce no words or grammar. Bring back the unit's words and grammar. Finish with the task the unit promised. |
@@ -194,9 +210,9 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 | Step | Who |
 | --- | --- |
 | 1. Gather the sources for the unit in `sources/unit-NN.md`, using its two-digit number | course planner |
-| 2. Plan what the lesson teaches, what learners already know and what comes next | course planner |
+| 2. Plan what the lesson teaches, what learners already know and what comes next; check the plan against edit questions 1, 2, 3 and 6 before writing | course planner |
 | 3. Write the text and exercises and build the hidden page using the site's exercise types | Claude Opus |
-| 4. Edit the English and tone, propose any Ukrainian changes and record the edits in the lesson's `edit-notes.md` | Astra |
+| 4. Check the eight edit questions below first, then edit the English; propose any Ukrainian changes and record the edits in `edit-notes.md` | Astra |
 | 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
 | 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
 | 7. Read the finished page as a teacher, section by section, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
@@ -208,12 +224,23 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 | 13. Check the public page and record the result with `record-live` | Gemini Neon |
 | 14. Read the lesson after it goes public | the owner |
 
-For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order for each group of
-sections. Each order includes every exercise item, tiled phone pictures, the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
-be mistaken for a grammar term or mislead a beginner. In spoken exercises, check the learner’s turns
-against the title and picture. Does the learner actually say the new words, or only greet someone
-and thank them? Report doubts about the plan separately. Sound is checked
-in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
+For step 4 (edit), someone other than the writer checks the questions below first, then the English. **"Yes" is a fault and needs a quotation.** One reading, one repair, one look at the repair. **Send it back** for a yes to 1 or 6, or more than five quotations; otherwise make the few repairs directly.
+
+| # | View | Question |
+| --- | --- | --- |
+| 1 | Beginner | Does any section need more than two sentences before you know who speaks, what to do and what you will learn? |
+| 2 | Beginner | Is there a person without a name, or a "you" whose role isn't stated? |
+| 3 | Engagement | Is there a story sentence you can delete and still understand every line and do every exercise? |
+| 4 | Pedagogy | Does an English sentence tell what a table, line or picture already shows? |
+| 5 | Pedagogy | Does a conversation come a third time without asking for something new? |
+| 6 | Pedagogy | Do fewer than half the exercises practise the lesson's main point? (List them.) |
+| 7 | Immersion | Is there a Ukrainian word that is neither taught earlier nor translated beside it? |
+| 8 | Immersion | From lesson 17: is an instruction in English only, although its Ukrainian has been taught? |
+
+For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order per group of sections
+with every exercise item, tiled phone pictures, the plan, prior/next lessons and standing decisions.
+Keep to teaching and Ukrainian (tone belongs to step 4): flag misleading headings or explanations,
+check whether spoken turns use the new words, and report plan doubts separately. Sound is checked in step 6; only the tutor instructions' fingerprint goes in the repository.
 
 Before step 12, CI checks the teacher record and the sound receipt.
 If the owner needs to decide a question about lesson content, add an unchecked item to the lesson ticket to hold
@@ -255,11 +282,9 @@ Record the new teacher reading time with `--recorded-at`. A lesson on the
 pre-check list must leave that list when its sound changes. The live check for a previous publication
 stays on file until the new page is public. Check the new page then and record the result with `record-live`.
 
-**The final review** comes after all repairs. The reviewer goes through the built page like a learner, at 390 and 1440 px:
-reads all of it, does every exercise once right and once wrong, plays every sound and looks at every picture. A reviewer
-without a browser gets pictures of every part, the sound files with their words, and the results of the exercises from a
-browser run. The review answers four questions: what would a learner stumble over, what is wrong, what is dull or childish,
-and may the page go on. When something changes afterwards, the reviewer looks at that part again.
+**The final review** comes after all repairs. The reviewer checks that the finished page works at 390 and 1440 px
+(or from pictures, sound files and browser exercise results): reads all of it, tries every exercise right and wrong, plays every sound
+and checks every picture. Answer what is wrong and whether the page may go on; recheck any part changed afterwards.
 
 A person judges whether a lesson is good. The machine finds the mistakes that can be described.
 **When a reader finds such a mistake, it becomes a check in the same week**, with a planted fault in
@@ -859,11 +884,9 @@ For a speaking exercise, #14959 passes the lesson's `conversation` setting throu
 `DialogueBox`. The single-take check skips a talk when that rendered setting is `false`. The lines of the speaker
 “You” may be silent there, because the learner says them. Every other line still needs its recording.
 
-**The lines come first.** A learner meets each line of a conversation alone, with its own sound button, and only then the
-button for the whole. A lesson gets this order with `linesFirst: true` in its data: the button then stands below its table.
-When one recording spans several tables, put `conversation` on the last of them. The check (`scripts/a1_course/pieces.py`)
-compares the recording with the lines before the button once from left to right and names each line that is missing there or
-has no sound button of its own before the button. A `talk` exercise follows the same rule, also when its button plays line
-after line: its lines have their buttons before it, and its recording says nothing beyond them. Whether each line also has
-its English before the button is a question for the closing reading. When every lesson has the switch, it goes and this
-order stays.
+**The lines come first** (`linesFirst: true` in lesson data, placing the whole-conversation button below its table;
+when one recording spans several tables, put `conversation` on the last). Each line has its own sound button and English
+before the whole (rules 6–7 above). `scripts/a1_course/pieces.py` compares the recording with the lines before the button
+once left to right and names any missing line or missing sound button. A `talk` exercise follows the same rule, also when
+its button plays line after line, and its recording says nothing beyond its lines. Once every lesson sets the switch, the
+switch goes and this order stays.
