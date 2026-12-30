@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/roksolana",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили свідчення про страту Мустафи, звертання в листах і пояснення трьох слів.",
-    "sha256": "54f38a456ea11f72b0688d7f56dad086f7177dbc24a581b844d0078631b60e47"
+    "sha256": "54f38a456ea11f72b0688d7f56dad086f7177dbc24a581b844d0078631b60e47",
+    "proof": {
+      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+      "inputs_sha256": "2a9cd5efc74f2c286693eb89a32a7f82cf6f8d0f569d9fb9eb96e7950abf139f"
+    }
   },
   "kept": [
     {
