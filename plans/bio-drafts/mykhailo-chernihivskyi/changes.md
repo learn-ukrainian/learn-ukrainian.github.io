@@ -173,3 +173,7 @@ The teacher rereading hist20-teach2-mykhailo (29 December 2026, 14:24:44 to 14:2
 ```
 
 No decision has been made yet on this optional point or on the two optional points of hist20-teach3-mykhailo.
+
+## Reference of note 49, 30 December 2026
+
+Point 42bcb84c taken. Note 49 named only p. 85 of Zharkykh. His remark that the chronicler put a sentence in the style of Данило Заточник into Mykhailo’s speech stands on p. 84. Page 85 calls the chronicler «прихильний до Данила». The note now names and links both pages and says what each one carries. No sentence of the page changed.
