@@ -1,7 +1,6 @@
 # Ops API Reference (Monitor stream)
 
-Product name: **Ops API** (Operator API + UI). Stream / launcher key remains
-`monitor` (`./start-cursor-driver.sh --epic ops-api`). This file path keeps the
+Product name: **Ops API** (Operator API + UI). This file path keeps the
 historic `MONITOR-API` name during progressive rename (#7919 / #7968).
 
 Base URL: `http://localhost:8765`
@@ -11,7 +10,7 @@ and `http://localhost:8765/redoc` (ReDoc).
 
 **Definition authority for the public surface**: the route contract registry in `lu_machinery/api/route_contracts.py` (the full `route_contracts` + `page_contracts` registry with `purpose`, `source_of_truth`, `freshness`, `consumers`, `overlap`, `stale_risk`, `recommendation`, `mutates`, `replacement`, and `response_schema_version` for every endpoint family and every dashboard page). Since lu-machinery 0.1.31 (machinery #756) the registry is no longer served over HTTP; `GET /openapi.json` is the live machine-readable route list.
 
-This (plus the live `meta` objects returned by many endpoints) is the enforced, machine-readable definition of the declared API surface. The running code in `lu_machinery/api/**` (the installed lu-machinery release) and `scripts/project_api/**` is the ultimate behavioral authority. `docs/MONITOR-API.md` is the human narrative. Dashboards are consumers/visualizers that should (and increasingly do) derive from the contracts. See `lu_machinery/api/route_contracts.py` and `tests/test_monitor_route_contracts.py`. The 2026-06-07 Monitor API/UI Audit (#2794) is the origin of this registry.
+This (plus the live `meta` objects returned by many endpoints) is the enforced, machine-readable definition of the declared API surface. The running code in `lu_machinery/api/**` (the installed lu-machinery release) and `scripts/project_api/**` is the ultimate behavioral authority. `docs/MONITOR-API.md` is the human narrative. Dashboards are consumers/visualizers that should (and increasingly do) derive from the contracts. See `lu_machinery/api/route_contracts.py` and `tests/api/test_route_contracts.py`. The 2026-06-07 Monitor API/UI Audit (#2794) is the origin of this registry.
 
 ## Code layout: machinery and product halves (C-4687)
 
@@ -137,11 +136,6 @@ the long-lived Monitor daemon. Pass `?session=<uuid>` or header `X-Session-Id`
 
 - Session hit → `_telemetry.ctx` reflects that session's transcript;
   `caller_match: true`.
-- A fresh notebook observer heartbeat may supply the session-bound fallback
-  when the API host cannot read the notebook transcript: `_telemetry.source`
-  is `notebook-presence`, with `age_s` and the reported `ctx` (and optional
-  `window`). The fallback requires an exact matching session id and expires
-  after one heartbeat interval plus grace; it never selects another session.
 - No session param → `_telemetry.ctx` is `null`; `_telemetry.newest_transcript`
   is a compatibility diagnostic only and must never be treated as the caller's
   context state.
@@ -256,7 +250,7 @@ atomically; the following manifest is the record of those boundaries:
 
 | Emitter family | Current path-bearing fields | Known consumers | PR-B shape | Schema version |
 | --- | --- | --- | --- | --- |
-| `session_streams_router.py` | `repo_root`, `db_path` (removed) | `tests/test_session_streams_api.py` | `repo: {role, sha}`, `store: {reachable, schema_versions}` | `session-streams.v3 — DONE` |
+| `session_streams_router.py` | `repo_root`, `db_path` (removed) | `tests/api/test_session_streams_api.py` | `repo: {role, sha}`, `store: {reachable, schema_versions}` | `session-streams.v3 — DONE` |
 | `repository_authority.py`, `preparation_state.py`, `state_router.py` | checkout and authority roots (removed) | `tests/test_orient_api.py` and preparation/state clients | `primary_checkout: {role, head_sha, dirty_count}`, `cwd_role` | `authority.v2 — DONE` |
 | `worktrees_router.py` | worktree filesystem paths | worktree dashboards and guardrail consumers | opaque worktree id, branch, role | `worktrees.v2` |
 | `comms_router.py`, fleet facade collectors | broker/fleet database paths | comms and fleet dashboards | `store: {reachable, kind}` | `comms.v2` (done #7182 PR-B) |
@@ -653,22 +647,19 @@ errors.
 
 ### `GET /api/occupancy[?host_id=x][&fresh=true]`
 
-Opaque host occupancy for drivers. Reads one shared in-process host-load cache. The default payload always enumerates opaque hosts `host-teacher` and observer-only `mac-operator` (plus any additional mapped hosts). Ghost `host-job` is not a default glance row and is not queryable unless mapped via `MONITOR_OCCUPANCY_HOST_IDS`. When the map is empty, the Linux API process fills `host-teacher` in-process (local load + seats) instead of `unavailable/unreachable`. The Mac row stays visible when the observer store is empty or Monitor just restarted; with no live observer or load it is `status: "unavailable"` and is never rendered idle by omission. Live observer heartbeats still merge into that row. Host mappings are configured via `MONITOR_OCCUPANCY_HOST_IDS` (`canonical=opaque-id,...`). Unmapped remote hosts return `status: "unavailable"` with `idle_or_empty: false` — unreachable burn is unknown, not proven idle. Canonical aliases are never used as JSON keys.
+The default occupancy view includes `host-teacher` and `mac-operator`. Additional hosts come from `MONITOR_OCCUPANCY_HOST_IDS`. An unavailable host has `idle_or_empty: false`.
 
 The Hosts panel of the machinery orient page (served by machinery at `/machinery`) displays each host's observation status, source age
 at lookup, occupancy, and error. Null or missing source age displays as unknown.
 Unavailable observations display unknown age even when the API supplies a placeholder
 zero. Stale and unavailable observations display unknown occupancy.
 
-Occupants are `{kind, agent, task_id, epic}` with `kind` in `driver | worker | job | service | observer`. Each host entry includes `occupant_count`, `ai_seats` (active agent seats), `burn_state` in `active | idle | unknown`, `burn_sources` with exactly `atlas_job`, `driver`, `foundry`, `service`, and `observer` entries (each `state` is `active | clear | unknown` and `observation_age_s` is non-negative), and the compatibility boolean `idle_or_empty`, which is true only when `burn_state` is `idle`. An active source makes the host active; a source read failure is unknown and never permits idle. `burn_state` derives only from `burn_sources` — occupants are active evidence only when their owning source is marked active. Sources, in order:
+Occupants are `{kind, agent, task_id, epic}` with `kind` in `driver | worker | job | service`. Each host entry includes `occupant_count`, `ai_seats` (active agent seats), `burn_state` in `active | idle | unknown`, `burn_sources` with exactly `atlas_job`, `driver`, `foundry` and `service` entries (each `state` is `active | clear | unknown` and `observation_age_s` is non-negative), and the compatibility boolean `idle_or_empty`, which is true only when `burn_state` is `idle`. An active source makes the host active; a source read failure is unknown and never permits idle. `burn_state` derives only from `burn_sources` — occupants are active evidence only when their owning source is marked active. Sources, in order:
 
 - atlas-job registry rows in `running` / `queued` / `submitted` / `needs_finalize`
 - the cached load `job_unit` when a unit is active
 - local session-stream epic-driver leases (active, unexpired). Attached to `MONITOR_OCCUPANCY_DRIVER_HOST_ID` when that value is an enumerated opaque host, otherwise to the opaque id of `ATLAS_JOB_SELF_HOST` when that token is mapped. Remote tmux seats are not scraped.
 - optional occupancy markers (`MONITOR_OCCUPANCY_MARKERS` file or directory, else `.agent/occupancy/markers` on the live checkout). Foundry / evidence-compiler agents feed the `foundry` source; other marker services feed `service`. Both publish `{kind, agent, task_id, epic, host_id}` with an `expires_at`. `idle_or_empty` stays false while those occupants are active.
-- observer heartbeats (`POST /api/observer/presence`) feed the `observer` source (working/blocked = active; idle-only = clear).
-
-Observer heartbeats appear under their explicit opaque `host_id` (or legacy `cloud-observer`; no CPU/RAM metrics, no SSH identity). Legacy `cloud-observer` probe status/age come from the newest live heartbeat against `PRESENCE_FRESHNESS_SECONDS` (not a hardcoded fresh/0.0). Notebook session rows carry an `instance_id` and may carry `ctx_tokens`/`window_tokens`; GUI rows use `instance_id: "gui"` and remain idle. Unreachable probes return `"status": "unavailable"` and `"error": "unreachable"` with no SSH/error text and no load metrics. Unavailable hosts still report `idle_or_empty: false` (burn unknown). The load freshness and stale bounds are the existing `HOST_LOAD_FRESH_S` and `HOST_LOAD_MAX_STALE_S` constants in `scripts/project_api/atlas_jobs_router.py`; this route does not redeclare them.
 
 Top-level `attention` may include empty-host alarms when a mapped host stays `idle_or_empty` for at least **15 minutes** (`EMPTY_HOST_IDLE_THRESHOLD_S`):
 
@@ -746,18 +737,6 @@ curl -s http://localhost:8765/api/occupancy | python3 -m json.tool
 }
 ```
 
-### `POST /api/observer/presence`
-
-Loopback-only heartbeat for Grok Bot, QA Engineer, Cursor, Codex UI, and notebook Claude sessions. This is **not** a RAM lease, not evidence of a live fleet registry row, and it does not write fleet-comms. Allowed `agent` values: `grok-bot`, `qa-engineer`, `cursor`, `codex`, `claude`; Claude requires an explicit notebook host. `kind` must be `observer`. `status` is `working | blocked | idle`. `task_id` is an optional issue/PR token for GUI/session rows. Optional `epic`, `summary`, opaque `host_id`, `instance_id`, non-negative bounded `ctx_tokens`, and `window_tokens` are validated. The store key is `(host_id or cloud-observer, agent, instance_id or default)`, so notebook sessions do not clobber one another or legacy cloud rows. `summary` is ack-only on the loopback POST: occupancy never echoes free text (observers show sanitized status, task, and optional instance). `summary` rejects paths, addresses, SSH aliases, assignment-shaped secrets, and credential keywords. Extra fields such as `pid` or `reserved_ram_mb` are rejected.
-
-Rows live 15 minutes and drop when stale or when Monitor restarts. Occupancy partitions them by opaque host. The default glance always keeps the observer-only `mac-operator` row; live heartbeats merge into it, and a quiet store still leaves the empty/unavailable seat. A SessionStart marker heartbeat is the only source of `working` for notebook sessions; the Mac GUI sweep reports `idle` while a process exists. The SessionStart/SessionEnd hooks manage local markers under the observer runtime directory, and the sweeper removes dead-PID or older-than-24-hour ghosts.
-
-```bash
-curl -s -X POST http://127.0.0.1:8765/api/observer/presence \
-  -H 'Content-Type: application/json' \
-  -d '{"agent":"grok-bot","kind":"observer","task_id":"7061","status":"working","summary":"tunneled Monitor observer sweep"}'
-```
-
 ---
 
 ## State Endpoints — `/api/state/`
@@ -805,26 +784,6 @@ for literary texts, and `collection_stats` for table counts.
 - **Public Monitor (`127.0.0.1:8765`)**: Serves machinery pages, cold-start orient, fleet state and comms.
 - **Private Teacher (`127.0.0.1:8443` / `127.0.0.1:8788`)**: Hramatka lesson support, linguistics verification, and teacher dashboard services (`/api/hramatka/*`) run from `./services.sh` in the private repository and are **not** mounted on the public Monitor process.
 - **Health probes**: Public Monitor's health probe is `GET /api/health`. Kubernetes-style `/api/readyz` or `/readyz` probes are not mounted (return 404).
-
----
-
-## Watchdog Script
-
-Self-healing cleanup that runs alongside batch builds:
-
-```bash
-# Single pass: check health, clean zombies, log alerts
-.venv/bin/python scripts/watchdog.py
-
-# Loop mode: every 5 min (run alongside preseed builds)
-.venv/bin/python scripts/watchdog.py --loop
-
-# Dry run: show what would be cleaned
-.venv/bin/python scripts/watchdog.py --dry-run
-```
-
-Does NOT auto-restart tracks. Cleans stale messages + orphan PIDs, alerts on stalled/dead tracks.
-Log: `logs/watchdog.log`.
 
 ---
 
@@ -891,125 +850,6 @@ Registered runtime adapters with default model and supported modes.
   ]
 }
 ```
-
-### `GET /api/runtime/acpx?days=7`
-
-Read-only ACPX shadow posture and sanitized aggregate evidence. This endpoint
-never launches an ACPX participant, checks credentials, or returns prompts,
-results, paths, commands, session identifiers, or per-call metadata. A seat
-with no records reports `no_evidence`; that is not a provider-health claim.
-
-```json
-{
-  "generated_at": "2026-07-30T12:00:00Z",
-  "transport": {
-    "mode": "off",
-    "scope": "monitor_process",
-    "default_mode": "off",
-    "authority": "native_runtime",
-    "posture": "evidence_only",
-    "writable": false
-  },
-  "compatibility": {
-    "acpx": {
-      "contract": "json-one-shot-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "agy_cli": {
-      "contract": "text-plan-sandbox-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "grok_cli": {
-      "contract": "agent-stdio-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "hermes_cli": {
-      "contract": "text-oneshot-isolated-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    },
-    "opencode_cli": {
-      "contract": "native-acp-pure-v1",
-      "validation": "before_spawn",
-      "version_policy": "telemetry_only"
-    }
-  },
-  "comparison_evidence": {
-    "window_days": 7,
-    "state": "observed",
-    "attempts": 3,
-    "comparisons": 2,
-    "classification_parity": 2,
-    "classification_mismatch": 0,
-    "duplicates_suppressed": 1,
-    "busy_refusals": 0,
-    "native": {
-      "total": 2,
-      "ok": 2,
-      "error": 0,
-      "timeout": 0,
-      "rate_limited": 0,
-      "total_duration_s": 8.2,
-      "tokens_observed": 1,
-      "total_tokens": 125
-    },
-    "shadow": {
-      "total": 2,
-      "ok": 2,
-      "error": 0,
-      "timeout": 0,
-      "rate_limited": 0,
-      "total_duration_s": 11.4,
-      "tokens_observed": 1,
-      "total_tokens": 138
-    }
-  },
-  "seats": [
-    {
-      "name": "acpx-codex-shadow",
-      "target": "codex",
-      "model": "codex-acp-default",
-      "effort": null,
-      "read_only": true,
-      "stateless": true,
-      "evidence_state": "no_evidence",
-      "evidence": {
-        "window_days": 7,
-        "total": 0,
-        "ok": 0,
-        "error": 0,
-        "timeout": 0,
-        "rate_limited": 0,
-        "total_duration_s": 0.0
-      }
-    }
-  ],
-  "safety": {
-    "max_in_flight": 1,
-    "explicit_pilot_only": true,
-    "backlog": false,
-    "retries": false,
-    "sessions": false,
-    "chat": false,
-    "mutations": false,
-    "dispatch_authority": false,
-    "routing_authority": false,
-    "failover_authority": false,
-    "review_authority": false
-  }
-}
-```
-
-ACPX, Grok, AGY, OpenCode, and Hermes intentionally use command-surface
-compatibility rather than runtime semver pins. Immediately before each spawn,
-the adapter verifies the exact command and flags it invokes. Compatible CLI
-upgrades therefore work without adapter churn; an incompatible surface is
-refused before prompt delivery. Versions remain per-call telemetry only. The
-ACPX manifest range accepts versions from `0.13.0` onward, while the committed
-lockfile keeps installs reproducible until an intentional lock refresh.
 
 ### `GET /api/runtime/routing`
 
@@ -1910,7 +1750,7 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /api/state/reviewer-ghosts/{track}` | none | 404 Not Found | Removed in machinery#3334; the curriculum has no ghost-review file |
 | `/api/wiki/*` | `GET /api/orient?sections=wiki` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/dashboard/activity-config` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
-| `GET /api/dashboard/comms*` | `GET /api/comms/messages` | 404 Not Found | Removed in machinery#3334; the addresses only returned a retirement notice |
+| `GET /api/dashboard/comms*` | `GET /api/comms/inbox?agent={name}` | 404 Not Found | Removed in machinery#3334; the addresses only returned a retirement notice |
 | `GET /api/dashboard/pipeline` | `GET /api/orient?sections=pipeline` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/dashboard/track/{track_id}/summary` | `.venv/bin/python scripts/manifest_utils.py level <track>` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `/api/batch/checkpoints`, `/api/batch/dispatcher*`, `/api/batch/failures`, `/api/batch/usage` | `GET /api/delegate/active` (active dispatches) | 404 Not Found | Removed in machinery#3334; nothing reads them |
@@ -1937,9 +1777,6 @@ Use `gh run list --workflow deploy-pages.yml --limit 5` for recent deployments.
 ---
 
 ## Codex-Requested Follow-ups (#1313)
-
-After the P0-P3 work shipped, Codex asked for ten deterministic
-scoped views. Those still served follow below.
 
 ### Worktree registry — `GET /api/worktrees`
 
@@ -2030,30 +1867,6 @@ Worktree classification:
   `status: "running"`.
 - `disk_bytes` comes from portable `du -sk` output. If `du` cannot read
   a worktree, `disk_bytes` is `null` and the total ignores that entry.
-
-### Issues map — `GET /api/issues/map?limit=50`
-
-Open issues grouped by label category. Extracts `superseded-by: #N`
-and `merged-in: PR #N` references from issue bodies so queue
-management stops being manual. Categories:
-`infrastructure` / `pipeline` / `content` / `wiki` / `agent` /
-`priority:high` / `other`.
-
-### Runtime auth snapshot — `GET /api/runtime/auth`
-
-Per-agent auth mode. For Gemini: resolved `auto` / `subscription` /
-`api` mode + `auth_mode_raw_valid` (did `GEMINI_AUTH_MODE` hold one
-of the accepted values?) + `auth_mode_raw_length` (length only) +
-whether `GEMINI_API_KEY` / `GOOGLE_API_KEY` is set + whether
-`~/.gemini/oauth_creds.json` exists. For Claude / Codex: which env
-var would provide the key (if any).
-
-**Never echoes env-var values** — only presence booleans, source env
-name, and the resolved enum. A test pins this contract so a future
-change can't accidentally leak a value through the raw passthrough
-that used to exist here (the `auth_mode_raw` string from an earlier
-revision of this endpoint was removed per reviewer BLOCKER on
-#1312 pre-merge).
 
 ---
 
