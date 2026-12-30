@@ -133,7 +133,7 @@ Lengths of PodorozhiUA files were measured from the files. Lengths of the podcas
 | шарф |  | scarf | understand | СУМ-20 (copy) | ULIF (1 syl.) |
 | шо́рти |  | shorts | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** *виши́ва́нка*: both ULIF and СУМ-20 (copy) allow two stresses (*виши́ванка* and *вишива́нка*); the sentences above use *виши́ванка*. *О́дяг* (noun) has stress on the first syllable; *одя́г* is the past-tense verb form of *одягти*. *Пальто́* is neuter singular; ULIF (153032) and СУМ-20 (copy) give declined singular forms (*пальта́*, *пальту́*, *пальто́м*, *пальті́*, e.g. «в кишенях пальта»), though this lesson uses only the nominative and accusative singular *пальто́*.
+**Doubtful:** *виши́ва́нка*: both ULIF and СУМ-20 (copy) allow two stresses (*виши́ванка* and *вишива́нка*); the sentences above use *виши́ванка*. *О́дяг* (noun) has stress on the first syllable; *одя́г* is the past-tense verb form of *одягти*. *Пальто́* is neuter singular; ULIF (153032) gives the declined singular forms (*пальта́*, *пальту́*, *пальто́м*, *пальті́*) and СУМ-20 (copy) illustrates the genitive («в кишенях пальта»), though this lesson uses only the nominative and accusative singular *пальто́*.
 
 ### 4. What English speakers get wrong
 
@@ -455,7 +455,7 @@ Source: Закон України «Про забезпечення функці
 | батаре́йка |  | battery | understand | СУМ-20 (copy), under батарея | ULIF |
 | при́стрій |  | device | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** *ноутбу́к*: ULIF and the course word list put stress on the second syllable (*ноутбу́к*); the СУМ-20 mirror on slovnyk.me prints *но́утбук*. Follow ULIF (*ноутбу́к*). *Ліні́йка*: ULIF gives the same stress for *ліні́йка* (110650, «риска; планка; стрій в одну шеренгу») and *ліні́йка* (110651, «екіпаж», carriage/coach), alongside *лі́нійка* (110649, «від: лінія»). *Наву́шники*: СУМ-20 (copy) lists the masculine singular headword *наву́шник* and labels the listening-device sense «перев. мн.» (mostly plural), while ULIF (124023) and ВЕСУМ also attest singular *наву́шник*. *Потрі́бний* / *потрі́бен* are both in the same СУМ-20 entry; teach *потрі́бен* in predicates (*Мені потрі́бен…*). Note also *това́р* ("goods") is taught in lesson 99, so in lesson 97 use *канцеля́рські това́ри* only as a shop sign / recognition phrase, or say *канцеля́рський магази́н*.
+**Doubtful:** *ноутбу́к*: ULIF and the course word list put stress on the last syllable (*ноутбу́к*); the СУМ-20 mirror on slovnyk.me prints *но́утбук*. Follow ULIF (*ноутбу́к*). *Ліні́йка*: ULIF gives the same stress for *ліні́йка* (110650, «риска; планка; стрій в одну шеренгу») and *ліні́йка* (110651, «екіпаж», carriage/coach), alongside *лі́нійка* (110649, «від: лінія»). *Наву́шники*: СУМ-20 (copy) lists the masculine singular headword *наву́шник* and labels the listening-device sense «перев. мн.» (mostly plural), while ULIF (124023) and ВЕСУМ also attest singular *наву́шник*. *Потрі́бний* / *потрі́бен* are both in the same СУМ-20 entry; teach *потрі́бен* in predicates (*Мені потрі́бен…*). Note also *това́р* ("goods") is taught in lesson 99, so in lesson 97 use *канцеля́рські това́ри* only as a shop sign / recognition phrase, or say *канцеля́рський магази́н*.
 
 ### 4. What English speakers get wrong
 
@@ -693,8 +693,8 @@ I found no free A1 conversation specifically about exchanging clothes that are t
 
 ### 6. One fact of Ukrainian life
 
-Under Ukraine's Consumer Protection Law (**Закон України «Про захист прав споживачів»**), eligible unused non-food goods of proper quality (such as clothes or shoes that do not fit by size, style or colour) can normally be exchanged for an equivalent item at the original seller within **14 days**, excluding the day of purchase (unless the seller announces a longer period), provided the item has not been used, its appearance, consumer properties, seals (*пломби*) and tags (*ярлики*) are preserved, and the buyer has the receipt (*чек*) or other proof of purchase (including electronic proof). Official exclusions (Cabinet Resolution No. 172) list proper-quality non-food items that cannot be exchanged or returned, including perfume and cosmetics.
-Source: Берендєєв, Основи правознавства, class 9, 2026, p. 130 (section p. 132); State Service of Ukraine on Food Safety and Consumer Protection guidance (`dpss.gov.ua`).
+Under **Article 9** of Ukraine's Consumer Protection Law (**Закон України «Про захист прав споживачів»**, Law No. 1023-XII), eligible unused non-food goods of proper quality (such as clothes or shoes that do not fit by size, style or colour) can normally be exchanged for an equivalent item at the original seller within **14 days**, excluding the day of purchase (unless the seller announces a longer period), provided the item has not been used, its appearance, consumer properties, seals (*пломби*) and tags (*ярлики*) are preserved, and the buyer has a paper or electronic receipt, or a QR code identifying the transaction document. Official exclusions (Cabinet Resolution No. 172) list proper-quality non-food items that cannot be exchanged or returned, including perfume and cosmetics.
+Source: Закон України «Про захист прав споживачів» № 1023-XII, ст. 9; Берендєєв, Основи правознавства, class 9, 2026, p. 130 (section p. 132); State Service of Ukraine on Food Safety and Consumer Protection guidance (`dpss.gov.ua`).
 
 ## Lesson 100. Review: a day of shopping
 
@@ -722,7 +722,7 @@ Source: Берендєєв, Основи правознавства, class 9, 20
 | Си́ній ко́лір тобі́ ду́же ли́чить! | B | GRAC «тобі дуже личить» |
 | У суперма́ркеті ми купи́ли ми́ло, шампу́нь і зубну́ па́сту. | B | Standard, line 531; GRAC «зубна паста» |
 | На зубну́ щі́тку була́ вели́ка зни́жка. | B | GRAC «зубна щітка», «велика знижка» |
-| Си́нові потрі́бен бі́лий папі́р, но́жиці й клей. | B | Жаркова 1, part 1, p. 113; GRAC «білий папір» |
+| Си́нові потрі́бен бі́лий папі́р, но́жиці й клей. | B | Жаркова 1, part 1, p. 110 (section p. 113); GRAC «білий папір» |
 | Ми купи́ли три шту́ки: блокно́т, ліні́йку й си́ню те́ку. | B | GRAC «три штуки», «новий блокнот» |
 | Для Оле́ни ми ви́брали срі́бне нами́сто й буке́т кві́тів. | B | GRAC «вибрати подарунок», «срібне намисто», «букет квітів» |
 | Брат подарува́в ма́мі те́плий шарф і парфу́ми. | B | GRAC «подарувати мамі», «теплий шарф» |
@@ -791,7 +791,7 @@ Source: Біленко, Технології, class 6, 2023, p. 155 (section p. 
 ## Open questions
 
 1. **Вибирати (imperfective).** *Вибрати* (pf) stands in lesson 95, but *вибирати* (impf) is not in the course word list. Should *вибирати* be added (at least to understand) for present-tense shopping lines like «Я вибираю подарунок»?
-2. **Пасувати.** *Личити* (lesson 95) and *підходити* (lesson 99) are in the list, while *пасувати* (very common in Ukrainian for clothes suiting someone, used alongside *личити* in Біленко 9, p. 122) is not. Keep *личити* alone at A1, or add *пасувати* to understand?
+2. **Пасувати.** *Личити* (lesson 95) and *підходити* (lesson 99) are in the list, while *пасувати* (very common in Ukrainian for clothes suiting someone, used alongside *личити* in Біленко 9, p. 122, section p. 123) is not. Keep *личити* alone at A1, or add *пасувати* to understand?
 3. **Потрібно (adverb).** *Потрібний* stands in lesson 97, while the adverb *потрібно* is not in the course word list (PodorozhiUA 10.5 teaches *потрібно = треба* alongside *потрібний*). This pack uses *треба* (lesson 16) in questions like «Що тобі треба?». Should *потрібно* be added to lesson 97?
 4. **Туалетний папір across lessons 96 and 97.** *Туалетний* stands in lesson 96, while *папір* comes in lesson 97. In lesson 96 this pack pairs *туалетний* with *туалетне мило* and introduces *туалетний папір* in lesson 97. Is that split intended?
 5. **Канцелярські товари across lessons 97 and 99.** *Канцелярський* stands in lesson 97, while *товар* comes in lesson 99. In lesson 97 this pack uses *канцелярський магазин* so no later word enters early. Should *канцелярські товари* appear as a ready phrase in lesson 97?
