@@ -346,9 +346,17 @@ def _lost_words(text: str, said: str, sha256: str = "") -> bool:
 
 @pytest.mark.parametrize(
     ("text", "said"),
-    [("Як вас зва́ти?", "як васвати"), ("Як вас зва́ти?", "як вазвати"), ("Так, тут мак!", "так тотмак"), ("Це мій та́то.", "це мітато")],
+    [
+        ("Як вас зва́ти?", "як васвати"),
+        ("Як вас зва́ти?", "як вазвати"),
+        ("Так, тут мак!", "так тотмак"),
+        ("Це мій та́то.", "це мітато"),
+        # Tie boundary: edits(without, heard) == edits(whole, heard) == 1 (one swallowed letter in a two-letter word).
+        ("Це не кіт.", "це нкіт"),
+    ],
 )
 def test_words_said_in_one_breath_are_not_reported_as_missing(text: str, said: str) -> None:
+    """Defect class: run-together words or a single swallowed letter (including the edits(without) == whole tie) are falsely reported as missing."""
     assert not _lost_words(text, said)
 
 

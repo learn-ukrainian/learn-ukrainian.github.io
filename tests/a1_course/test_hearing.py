@@ -90,7 +90,7 @@ def job(line: dict[str, Any], lesson: str = "02") -> list[dict[str, Any]]:
     return [{"name": "lesson-02-guest", "lesson": lesson, "lines": [{"file": "guest", "text": "Це Окса́на?", **line}]}]
 
 
-def fault(proof: Any, wrong: str = "the stress is on the first syllable", file: str = FILE) -> dict[str, Any]:
+def fault(proof: Any, wrong: str | None = "the stress is on the first syllable", file: str = FILE) -> dict[str, Any]:
     return {"fault": {"file": file, "wrong": wrong, "proof": proof}}
 
 
@@ -106,6 +106,7 @@ def answered(*said: str) -> dict[str, Any]:
         fault(None),
         fault({"owner": "the owner said so"}),
         fault({"owner": COMMENT}, wrong=""),
+        fault({"owner": COMMENT}, wrong=None),
         fault({"owner": COMMENT}, file="guest.mp3"),
         fault({"owner": COMMENT}) | {"never_recorded": "new line"},
         fault(answered(WRONG, WRONG, WRONG, RIGHT)),
@@ -114,12 +115,22 @@ def answered(*said: str) -> dict[str, Any]:
         fault({"check": "scripts.a1_course.vowels", "says": "the stress sounds like “о́лена”"}),
         fault({"check": "scripts.a1_course.takes", "says": "line 1: the stress sounds like “о́лена”"}, wrong="other word"),
         fault({"check": "scripts.a1_course.takes", "says": ""}, wrong="a word is missing"),
+        fault({"check": "scripts.a1_course.takes", "says": None}, wrong="a word is missing"),
     ],
 )
 def test_a_line_without_a_proven_fault_is_refused(line: dict[str, Any]) -> None:
     faults, lessons = hearing.order_faults(job(line), *GOOD)
     assert len(faults) == 1 and "guest" in faults[0]
     assert not sum(lessons["02"].values())
+
+
+def test_lessons_after_99_have_recordings_too(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a proven fault in lesson 100 or later is refused, or its recording counts as new."""
+    assert hearing.proof_fault(fault({"owner": COMMENT}, file="audio/a1/lesson-114/guest.mp3")["fault"], *GOOD) is None
+    (tmp_path / "lesson-114").mkdir()
+    (tmp_path / "lesson-114/recordings.tsv").write_text("file\naudio/a1/lesson-114/guest.mp3\n", encoding="utf-8")
+    monkeypatch.setattr(hearing, "LESSONS", tmp_path)
+    assert hearing.on_file("114") == {"guest"}
 
 
 def test_proven_faults_pass_and_are_counted_for_each_lesson(monkeypatch: pytest.MonkeyPatch) -> None:

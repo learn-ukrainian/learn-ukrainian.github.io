@@ -156,11 +156,7 @@ Independent quality gate:
 
 Telemetry:
 
-Persist module-build telemetry via:
-
-```text
-POST /api/telemetry/module-builds
-```
+Record module-build telemetry in the PR body.
 
 Telemetry must include:
 

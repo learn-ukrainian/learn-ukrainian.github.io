@@ -56,9 +56,9 @@ Verified locally through 2026-07-15:
 - `lu_machinery/ai_agent_bridge/_ui_codex.py` already supports sending messages
   to an existing Codex UI thread with `codex exec resume`; it does not create
   a new app thread.
-- Monitor state for orchestration is available through `/api/orient` (including
-  its read-only `rollovers` identity-candidate projection),
-  `/api/delegate/active`, `/api/delegate/tasks`, and `/api/worktrees`.
+- Read orchestration state through `/api/orient`, `/api/delegate/active`,
+  `/api/delegate/tasks`, and `/api/worktrees`. Use the thread rollover registry
+  for rollover identity and reconciliation.
 
 ## Architecture
 
