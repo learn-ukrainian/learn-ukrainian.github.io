@@ -2345,11 +2345,11 @@ def orthoepy_rows(normalized_word: str) -> list[dict[str, Any]] | None:
     try:
         conn = _get_conn()
         if len(keys) == 1:
-            return [dict(row) for row in conn.execute(query, (keys[0],))]
+            return [slovnyk_me.clean_stored_entry_row(dict(row)) for row in conn.execute(query, (keys[0],))]
         seen: dict[int, dict[str, Any]] = {}
         for key in keys:
             for row in conn.execute(query, (key,)):
-                record = dict(row)
+                record = slovnyk_me.clean_stored_entry_row(dict(row))
                 seen[record["id"]] = record
         return [seen[row_id] for row_id in sorted(seen)]
     except (sqlite3.Error, OSError):
@@ -5180,7 +5180,7 @@ def unresolved_slovnyk_dicts(dictionaries: list[object] | tuple[object, ...]) ->
 
 
 def _normalize_slovnyk_row(row: dict, query: str) -> dict:
-    row = dict(row)
+    row = slovnyk_me.clean_stored_entry_row(row)
     row["is_modern"] = bool(row.get("is_modern"))
     row["is_dialect"] = bool(row.get("is_dialect"))
     row["is_russianism"] = bool(row.get("is_russianism"))
@@ -5532,12 +5532,20 @@ def _sum20_mirror_records(official, db_path: str | Path | None, key: str) -> lis
     if mirror is None:
         return []
     if mirror is official:
-        return mirror_records(official, key)
-    try:
-        return mirror_records(mirror, key, official)
-    finally:
-        if getattr(mirror, "generation_metadata", None) is None:
-            mirror.close()
+        records = mirror_records(official, key)
+    else:
+        try:
+            records = mirror_records(mirror, key, official)
+        finally:
+            if getattr(mirror, "generation_metadata", None) is None:
+                mirror.close()
+    for record in records:
+        if "article_text" in record:
+            record["article_text"] = slovnyk_me.clean_stored_entry_text(str(record.get("article_text") or ""))
+        for sense in record.get("senses") or ():
+            if isinstance(sense, dict) and "definition" in sense:
+                sense["definition"] = slovnyk_me.clean_stored_entry_text(str(sense.get("definition") or ""))
+    return records
 
 
 def _heritage_text(hit: dict) -> str:

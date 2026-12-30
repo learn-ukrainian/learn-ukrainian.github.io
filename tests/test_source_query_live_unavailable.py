@@ -104,7 +104,11 @@ CLOUDFLARE_CHALLENGE_HTML = (
 
 class TestSlovnykMeLookup:
     def test_found_returns_status_found(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        html = "<html><body><h1>хата</h1><p>оселя, житловий будинок</p></body></html>"
+        html = (
+            '<html><body><section id="dictionary-acticle"><article>'
+            "<h1>хата</h1><p>оселя, житловий будинок</p>"
+            "</article></section></body></html>"
+        )
         _patch_get(monkeypatch, DummyResponse(200, html))
         result = slovnyk_me_lookup("хата", "vts")
         assert result["status"] == "found"
@@ -117,7 +121,10 @@ class TestSlovnykMeLookup:
         assert result["status"] == "not_found"
 
     def test_real_empty_article_is_not_found(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        html = "<html><body><h1></h1><footer>nav</footer></body></html>"
+        html = (
+            '<html><body><section id="dictionary-acticle"><article>'
+            "<h1></h1></article></section><footer>nav</footer></body></html>"
+        )
         _patch_get(monkeypatch, DummyResponse(200, html))
         result = slovnyk_me_lookup("хата", "vts")
         assert result["status"] == "not_found"
