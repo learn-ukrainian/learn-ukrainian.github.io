@@ -118,3 +118,14 @@ The spelling of the patronymic follows § 32.11 and § 143 of the 2019 orthograp
 | 7 | Declined. The repeated verbs introduce distinct scholars. Both numbers in 48 already have their groups, and the exercise already presents stereotypes as a possibility. The Khortytsia note dates a past closure to June 2023 and asks travellers to check access. It makes no claim about present opening hours. |
 
 Yakovenko’s two passages are on printed p. 39 (PDF 41), Khlibovska’s speech on p. 34 (PDF 18). The links still reach those pages. The original Chernivtsi DOCX preserves both the title and Fylypchuk’s doubt about the identification of the commander. C108 now reflects that doubt. The five previously unreadable items have extracts for the next comparison.
+
+## Second source comparison of 0.9
+
+The whole reading raised no required or optional points. Four corrections follow from the source comparison.
+
+- Paragraph 62 and the afterword now give Makhnovets’s assessment of the campaign and the treaty in his terms (p. 42, note 6).
+- Paragraph 71 and its note no longer speculate about what the Pechenegs inferred. The embassy and refusal remain in paragraph 70 (Skylitzes in Cedrenus, vol. 2, p. 412). This supersedes the earlier wording of F2.
+- Notes 5, 31, 69, 77 and 80, the chronology references, bibliography and further reading follow the encyclopedia’s bibliographic titles. The title of this life and the wording of quotations stay intact.
+- The portrait exercise now cites printed p. 39 of Yakovenko’s 2006 edition, matching note 66 and the source list. The scan opens at PDF page 41.
+
+Voitovych’s article (2015, p. 41) reports disagreement over Nemohard. The author credit on «Куря» gives Plakhonin’s full name. Aristov’s preference and Fylypchuk’s doubt both stand. The two sources are cited together in note 69.
