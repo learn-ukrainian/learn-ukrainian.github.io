@@ -26,6 +26,7 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 from lu_machinery.common import github_client
 from lu_machinery.opsec.prepublish import publication_boundary, publication_cli
 from lu_machinery.publish.github import Asset, Request, request_run
+from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store, unavailable_store_path
 
 REGISTRY_ROOT = Path(__file__).resolve().parents[2] / "registry"
 
@@ -33,8 +34,6 @@ DEFAULT_PRACTICE_DIR = ROOT / "site" / "public" / "lexicon"
 DEFAULT_POINTER = ROOT / "site" / "src" / "data" / "lexicon-practice-deck.pointer.json"
 DEFAULT_GZIP = ROOT / "site" / "src" / "data" / "lexicon-practice-deck.json.gz"
 DEFAULT_ATLAS_DB = ROOT / "data" / "atlas.db"
-DEFAULT_VESUM_DB = ROOT / "data" / "vesum.db"
-DEFAULT_ULIF_DB = ROOT / "data" / "sources.db"
 DEFAULT_CLOZE_SOURCES = ROOT / "site" / "src" / "data" / "lexicon-practice-cloze-sources.json"
 DEFAULT_SENTENCE_INVENTORY = ROOT / "site" / "src" / "data" / "lexicon-sentence-inventory.json"
 DEFAULT_HERITAGE_PAIRS = REGISTRY_ROOT / "lexicon" / "heritage_pairs.yaml"
@@ -74,6 +73,14 @@ class PracticeDeckPublishError(RuntimeError):
     """Raised when the practice deck release asset cannot be built."""
 
 
+def _store_path(store: StoreId, explicit: Path | None) -> Path:
+    """The given path, else the store as every reader resolves it; a refused store is a missing path."""
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store(store, ROOT)
+    return unavailable_store_path(store) if isinstance(resolved, StoreRefusal) else resolved.path
+
+
 def _called_process_error_from_timeout(exc: subprocess.TimeoutExpired) -> subprocess.CalledProcessError:
     return subprocess.CalledProcessError(
         returncode=124,
@@ -106,7 +113,7 @@ def expected_deck_version(
     cloze_sources_path: Path | None = DEFAULT_CLOZE_SOURCES,
     sentence_inventory_path: Path | None = DEFAULT_SENTENCE_INVENTORY,
     curated_membership_path: Path | None = None,
-    ulif_db_path: Path | None = DEFAULT_ULIF_DB,
+    ulif_db_path: Path | None = None,
 ) -> str:
     if not atlas_db_path.exists():
         raise PracticeDeckPublishError(
@@ -151,7 +158,9 @@ def expected_deck_version(
             SCHEMA_VERSION,
             antonym_pairs=antonym_pairs,
             homonym_pairs=homonym_pairs,
-            synonym_evidence=ulif_synonym_evidence_payload(read_ulif_synonym_groups(ulif_db_path, synonym_verdicts)),
+            synonym_evidence=ulif_synonym_evidence_payload(
+                read_ulif_synonym_groups(_store_path("sources", ulif_db_path), synonym_verdicts)
+            ),
         )
     except Exception as exc:
         raise PracticeDeckPublishError(
@@ -467,7 +476,7 @@ def upload_practice_deck_assets(
 def run_linguistic_gate(
     practice_dir: Path = DEFAULT_PRACTICE_DIR,
     *,
-    vesum_db_path: Path = DEFAULT_VESUM_DB,
+    vesum_db_path: Path | None = None,
     cloze_sources_path: Path | None = DEFAULT_CLOZE_SOURCES,
     sentence_inventory_path: Path | None = DEFAULT_SENTENCE_INVENTORY,
 ) -> None:
@@ -475,6 +484,7 @@ def run_linguistic_gate(
 
     Runs before package construction / gzip / upload / pointer writes.
     """
+    vesum_db_path = _store_path("vesum", vesum_db_path)
     if not vesum_db_path.exists():
         raise PracticeDeckPublishError(
             f"VESUM database {vesum_db_path} is missing. "
@@ -568,7 +578,7 @@ def publish_practice_deck(
     gzip_path: Path = DEFAULT_GZIP,
     pointer_path: Path = DEFAULT_POINTER,
     atlas_db_path: Path = DEFAULT_ATLAS_DB,
-    vesum_db_path: Path = DEFAULT_VESUM_DB,
+    vesum_db_path: Path | None = None,
     heritage_pairs_path: Path | None = DEFAULT_HERITAGE_PAIRS,
     paronym_pairs_path: Path | None = DEFAULT_PARONYM_PAIRS,
     antonym_pairs_path: Path | None = DEFAULT_ANTONYM_PAIRS,
@@ -577,7 +587,7 @@ def publish_practice_deck(
     cloze_sources_path: Path | None = DEFAULT_CLOZE_SOURCES,
     sentence_inventory_path: Path | None = DEFAULT_SENTENCE_INVENTORY,
     curated_membership_path: Path | None = None,
-    ulif_db_path: Path | None = DEFAULT_ULIF_DB,
+    ulif_db_path: Path | None = None,
     release_tag: str = DEFAULT_RELEASE_TAG,
     repo: str = DEFAULT_REPO,
     dry_run: bool = False,
@@ -658,7 +668,7 @@ def main() -> int:
         "--atlas-db", type=Path, default=DEFAULT_ATLAS_DB, help="Public Atlas DB input (default: %(default)s)."
     )
     parser.add_argument(
-        "--vesum-db", type=Path, default=DEFAULT_VESUM_DB, help="VESUM DB for linguistic gate (default: %(default)s)."
+        "--vesum-db", type=Path, help="VESUM DB for linguistic gate (default: the resolved vesum store)."
     )
     parser.add_argument(
         "--cloze-sources",
@@ -712,8 +722,7 @@ def main() -> int:
     parser.add_argument(
         "--ulif-db",
         type=Path,
-        default=DEFAULT_ULIF_DB,
-        help="sources.db with the ULIF synonym groups the deck was built from (default: %(default)s).",
+        help="sources.db with the ULIF synonym groups the deck was built from (default: the resolved sources store).",
     )
     parser.add_argument("--dry-run", action="store_true", help="Build metadata without uploading/writing pointer")
     args = parser.parse_args()

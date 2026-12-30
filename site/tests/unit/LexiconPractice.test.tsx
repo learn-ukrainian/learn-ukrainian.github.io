@@ -1,4 +1,5 @@
 import { setPracticeMeaningModesForTesting } from '@site/src/lib/lexicon/srs';
+import * as srs from '@site/src/lib/lexicon/srs';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { State } from 'ts-fsrs';
 import { renderToString } from 'react-dom/server';
@@ -3650,6 +3651,55 @@ describe('LexiconPractice', () => {
     }
   });
 
+  test('late background lexemes cannot replace the linked word in the second focused Mixed exercise', async () => {
+    setPracticeMeaningModesForTesting(false);
+    // Seed a stress-first draw so the next exercise competes with another classify card.
+    vi.spyOn(Date, 'now').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(1 / 4294967296);
+    const target = stressDeck();
+    const classify = classifyDeck().classify![0];
+    const other = { lemmaId: 'other', lemma: 'other', cefr: 'A2' };
+    const lateLexemes = Promise.withResolvers<void>();
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const match = String(input).match(/practice-(\w+)\.(A1|A2)\.json$/);
+      if (!match) return notFoundResponse();
+      const [, kind, level] = match;
+      const linked = level === 'A1';
+      if (kind === 'index') {
+        const item = linked
+          ? { ...target.index[0], modes: ['stress', 'classify'] }
+          : { ...target.index[0], ...other, modes: ['classify'] };
+        return okJson({ level, deckVersion: 'focus', items: [item] });
+      }
+      if (kind === 'lexemes') {
+        if (!linked) await lateLexemes.promise;
+        return okJson({ level, deckVersion: 'focus', lexemes: linked ? target.lexemes : [other] });
+      }
+      if (kind === 'stress' && linked) return okJson({ stress: target.stress });
+      if (kind === 'classify') {
+        return okJson({ classify: [linked ? classify : { ...classify, ...other, classifyId: 'other-classify' }] });
+      }
+      return okJson({ [kind]: [] });
+    });
+
+    vi.stubGlobal('location', new URL('/practice/?lemmaId=kava', window.location.href));
+    try {
+      const user = userEvent.setup();
+      render(<LexiconPractice deckLevel="A1" />);
+      const stress = await screen.findByTestId('practice-stress');
+      await act(async () => lateLexemes.resolve());
+      await user.click(within(stress).getAllByRole('button').find(button => button.dataset.position === '1')!);
+      await user.click(screen.getByTestId('practice-advance-button'));
+      const second = await screen.findByTestId('practice-classify');
+      await user.click(within(second).getAllByRole('button')[0]);
+      expect(storedState().reviews.map(({ lemmaId, mode }) => [lemmaId, mode])).toEqual([
+        ['kava', 'stress'], ['kava', 'classify'],
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   test('focused deep link clears a transient deck-load error after its retry renders the exercise', async () => {
     const originalSearch = window.location.search;
     delete (window as any).location;
@@ -4690,6 +4740,63 @@ describe('LexiconPractice', () => {
   });
 
   // --- Progressive shard loading tests for #4693 ---
+
+  async function startMixedWithPendingDrill() {
+    const { fn, requested } = mockShardFetch({ A1: 1, A2: 1, B1: 1, B2: 1, C1: 1 });
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const response = await fn(input);
+      if (String(input).endsWith('practice-stress.B1.json')) {
+        await pending;
+        return okJson({ stress: stressDeck().stress });
+      }
+      return response;
+    });
+    const user = userEvent.setup();
+    const { container } = render(<LexiconPractice deckLevel="B1" />);
+    const mixed = container.querySelector<HTMLButtonElement>('[data-mode="mixed"]')!;
+    await user.click(mixed);
+    await waitFor(() => expect(requested).toContain('/lexicon/practice-stress.B1.json'));
+    return { requested, release, user, mixed };
+  }
+
+  test('Mixed prioritizes selected drills and keeps every background core selectable after settlement', async () => {
+    const select = vi.spyOn(srs, 'selectNextPracticeItem');
+    const { requested, release } = await startMixedWithPendingDrill();
+    expect(screen.queryByTestId('practice-session-progress')).not.toBeInTheDocument();
+    expect.soft(requested.filter(url => url.includes('practice-lexemes.'))).toEqual([
+      '/lexicon/practice-lexemes.B1.json',
+    ]);
+    await act(async () => release());
+    expect(await screen.findByTestId('practice-session-progress')).toBeInTheDocument();
+    await waitFor(() => expect(select.mock.lastCall?.[0].index).toHaveLength(5));
+    const settled = select.mock.lastCall![0];
+    for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+      const item = selectNextPracticeItem(settled, { poolFilter: candidate => candidate.lemma.cefr === level });
+      expect.soft(item?.lemma.lemmaId).toBe(`${level}-0`);
+    }
+  });
+
+  test('late Mixed drills cannot start an abandoned level after an idle switch', async () => {
+    const { user, release } = await startMixedWithPendingDrill();
+    await user.click(screen.getByRole('button', { name: 'A2' }));
+    await act(async () => release());
+    expect(screen.queryByTestId('practice-session-progress')).not.toBeInTheDocument();
+    expect(screen.getByTestId('practice-start-session')).toBeEnabled();
+  });
+
+  test('late Mixed drills cannot overwrite the session started after a level switch', async () => {
+    const select = vi.spyOn(srs, 'selectNextPracticeItem');
+    const { user, mixed, release } = await startMixedWithPendingDrill();
+    await user.click(screen.getByRole('button', { name: 'A2' }));
+    await user.click(mixed);
+    expect(await screen.findByTestId('practice-session-progress')).toBeInTheDocument();
+    expect(readPracticeSessionSnapshot('mixed')?.level).toBe('A2');
+    await act(async () => release());
+    await waitFor(() => expect(select.mock.lastCall?.[0].stress).toHaveLength(1));
+    expect(readPracticeSessionSnapshot('mixed')?.level).toBe('A2');
+  });
 
   test('session starts after selected-level shards only (first item renders before lower-level fetches resolve)', async () => {
     localStorage.setItem(LEARNER_LEVEL_STORAGE_KEY, 'B1');

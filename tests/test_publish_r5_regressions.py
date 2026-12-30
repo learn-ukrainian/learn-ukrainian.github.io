@@ -549,7 +549,7 @@ def test_workflow_closed_names_and_inputs(fields):
         pub.publish("workflow-run", repo="unit/public", runner=lambda *a, **k: pytest.fail("send"), **fields)
 
 
-@pytest.mark.parametrize("workflow", ["ci.yml", "deploy-pages.yml", "stale-branch-cleanup.yml"])
+@pytest.mark.parametrize("workflow", ["ci.yml", "stale-branch-cleanup.yml"])
 @pytest.mark.parametrize("inputs", [None, {}])
 @pytest.mark.parametrize("entrypoint", ["publisher", "cli"])
 def test_named_workflow_run_no_inputs(workflow, inputs, entrypoint, synthetic_opsec):
@@ -571,6 +571,21 @@ def test_named_workflow_run_no_inputs(workflow, inputs, entrypoint, synthetic_op
         )
         assert result.returncode == 0
     assert calls == [["gh", "workflow", "run", workflow, "--repo", "unit/public", "--ref=main"]]
+
+
+@pytest.mark.parametrize("inputs", [None, {}])
+def test_pages_dispatch_refuses_unproved_non_site_target_before_send(inputs, synthetic_opsec):
+    def sender(*args, **kwargs):
+        pytest.fail("send")
+
+    fields = {} if inputs is None else {"inputs": inputs}
+    with pytest.raises(gate.PublishBlocked):
+        pub.publish("workflow-run", repo="unit/public", workflow="deploy-pages.yml", ref="main", runner=sender, **fields)
+
+    args = ["workflow-run", "--repo", "unit/public", "--workflow", "deploy-pages.yml", "--ref", "main"]
+    if inputs is not None:
+        args += ["--inputs", json.dumps(inputs)]
+    assert pub.main(args, runner=sender) == 2
 
 
 @pytest.mark.parametrize("workflow", ["ci.yml", "deploy-pages.yml", "stale-branch-cleanup.yml"])

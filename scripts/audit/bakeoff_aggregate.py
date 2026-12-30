@@ -525,29 +525,6 @@ def cot_score(writer: WriterData) -> tuple[int | None, str]:
     return score, f"{sections_with_cot}/{sections_total} sections; {filled_total} fields"
 
 
-def verify_density_score(writer: WriterData) -> tuple[int | None, str]:
-    if not writer.telemetry_present:
-        return None, "telemetry absent"
-    summary = event_summary(writer)
-    calls = None
-    if summary and isinstance(summary.get("verify_words_calls"), int | float):
-        calls = int(summary["verify_words_calls"])
-    if calls is None:
-        calls = writer_tool_counts(writer).get("verify_words", 0)
-    density = calls_per_100(calls, writer.word_count)
-    if calls <= 0:
-        if writer_cites_tools_with_zero_calls(writer):
-            return 0, "0 calls; cites tool names"
-        return 0, "0 calls"
-    if density >= 0.25:
-        score = 3
-    elif density >= 0.10:
-        score = 2
-    else:
-        score = 1
-    return score, f"{density:.2f}/100w"
-
-
 def modern_ukrainian_score(writer: WriterData) -> tuple[int | None, str]:
     if writer.text is None:
         return None, "missing output"
@@ -623,7 +600,6 @@ def theatre_clean_score(writer: WriterData) -> tuple[int | None, str]:
 def writer_prompt_table(data: BakeoffData) -> tuple[str, dict[str, dict[str, int | None]]]:
     rows = {
         "CoT block usage (writer_cot_emit fields_filled)": cot_score,
-        "verify_words density (calls per 100 words)": verify_density_score,
         "Modern-Ukrainian compliance (no archaic forms in output)": modern_ukrainian_score,
         "Source-citation discipline (writer_tool_call success ratio)": source_discipline_score,
         "End-gate fired (writer_end_gate gate_present)": end_gate_score,
@@ -924,7 +900,6 @@ def winner_ranking_table(data: BakeoffData) -> str:
         data.writers,
         key=lambda writer: (
             writer_winner_verdict(data, writer, min_dims) == "eligible",
-            writer_tool_density(data, writer) * (min_dims[writer][1] if min_dims[writer] else 0),
             min_dims[writer][1] if min_dims[writer] else -1,
         ),
         reverse=True,
@@ -1008,7 +983,6 @@ def generated_findings(
     content_leader = max(
         eligible_writers,
         key=lambda writer: (
-            writer_tool_density(data, writer) * (min_dims[writer][1] if min_dims[writer] else 0),
             min_dims[writer][1] if min_dims[writer] else -1,
         ),
         default=None,
@@ -1026,8 +1000,7 @@ def generated_findings(
                 (
                     f"Candidate winner: {content_leader} passes min-dim gate "
                     f"({format_float(min_dims[content_leader][1] if min_dims[content_leader] else None)}) "
-                    f"and leads eligible writers by tool-call density x min_dim "
-                    f"({writer_tool_density(data, content_leader):.2f}/100w)."
+                    f"and has the highest minimum teaching score among eligible writers."
                     f"{adherence_detail}"
                 ),
                 "Use this writer as the default candidate unless manual review finds a blocking quality issue.",
@@ -1114,7 +1087,7 @@ def generated_findings(
         rows.append(
             [
                 "Every core tool was used by at least one writer.",
-                "Compare density rather than presence for the next bakeoff round.",
+                "Check whether the cited sources support the teaching claims.",
             ]
         )
 
@@ -1200,7 +1173,7 @@ def render_report(data: BakeoffData) -> str:
                 f"- Word target: {data.plan.word_target if data.plan.word_target else 'unknown'}",
             ]
         ),
-        "## Winner ranking by tool-call density\n\n" + winner_ranking_table(data),
+        "## Winner ranking by minimum teaching score\n\n" + winner_ranking_table(data),
     ]
     if data.reviewer_protocol_broken:
         report_parts.append(

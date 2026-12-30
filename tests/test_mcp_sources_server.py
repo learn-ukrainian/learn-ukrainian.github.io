@@ -19,6 +19,7 @@ import importlib.util
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 import threading
 from importlib.metadata import distribution
@@ -128,6 +129,61 @@ def server_module():
 def _run(coro):
     """Run an async coroutine synchronously."""
     return asyncio.run(coro)
+
+
+_START_PROBE = """
+import asyncio, importlib.util, os, sys
+
+opened = []
+sys.addaudithook(lambda event, args: opened.append(os.fsdecode(args[0]))
+                 if event in ("open", "sqlite3.connect") and not isinstance(args[0], int) else None)
+spec = importlib.util.spec_from_file_location("sources_server", sys.argv[1])
+server = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(server)
+asyncio.run(server.list_tools())
+language_data = ("pymorphy3_dicts_ru/data/", "pymorphy3_dicts_uk/data/", "stress.trie", ".db")
+print("AT_START", [path for path in opened if any(part in path for part in language_data)])
+from scripts.verification import check_ru_morph
+check_ru_morph._morph_uk
+print("ON_USE", any("pymorphy3_dicts_uk/data/" in path for path in opened))
+"""
+
+
+def test_server_start_loads_no_language_data(tmp_path):
+    """Defect: a table loaded whole at the start is private memory of every worker's server.
+
+    The two morphology dictionaries were 40 of the 124 MB of an idle copy
+    (agentic-machinery/machinery#3475).
+    """
+    probe = subprocess.run(
+        [sys.executable, "-c", _START_PROBE, str(SOURCES_SERVER_PATH)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+        env={**os.environ, "LU_MCP_SOURCES_LOG_DIR": str(tmp_path)},
+    )
+    assert probe.returncode == 0, probe.stderr
+    assert "AT_START []" in probe.stdout
+    assert "ON_USE True" in probe.stdout  # the probe does see a dictionary that is loaded
+
+
+def test_each_thread_reader_keeps_a_small_page_cache(tmp_path, monkeypatch):
+    """Defect: a large page cache per thread and database grows one server by hundreds of MB."""
+    from tests.mcp.sources_probe_fixture import build
+    from wiki import sources_db
+
+    path, _ = build(tmp_path)
+    monkeypatch.setattr(sources_db, "_thread_readers", threading.local())
+    reader = sources_db._thread_reader(path)
+    try:
+        cache_size = reader.execute("PRAGMA cache_size").fetchone()[0]
+        page_size = reader.execute("PRAGMA page_size").fetchone()[0]
+    finally:
+        reader.close()
+    # SQLite states KiB as a negative number and pages as a positive one.
+    cache_bytes = -cache_size * 1024 if cache_size < 0 else cache_size * page_size
+    assert cache_bytes <= 4 * 1024 * 1024
 
 
 def test_sources_metrics_endpoint_counts_tool_calls_and_errors(server_module, monkeypatch):
@@ -724,6 +780,8 @@ class TestQueryUlifRecordsHandler:
         assert tool.input_schema["required"] == ["word"]
         assert "pos" in tool.input_schema["properties"]
         assert "tags" in tool.input_schema["properties"]
+        assert "homonym" in tool.input_schema["properties"]
+        assert tool.input_schema["properties"]["homonym"]["type"] == "integer"
 
 
 # The live-site outage tests run as if no official edition were stored (#9610).
@@ -1229,6 +1287,58 @@ class TestVerifyStressHandler:
             assert not content[0].text.lstrip().startswith("{")
             assert outcome["disposition"] == "negative"
             assert outcome["success"] is False
+
+    def test_forwards_bound_homonym_and_rejects_invalid_homonym(self, server_module, tmp_path, monkeypatch):
+        """Defect: MCP verify_stress drops the optional homonym selector or accepts invalid homonym values."""
+        version_db = tmp_path / "vesum-fixture.db"
+        version_db.write_bytes(b"homonym-stress-version-fixture")
+        monkeypatch.setattr("scripts.rag.config.VESUM_DB_PATH", version_db)
+        ok_payload = {
+            "input": "дякую",
+            "lookup_key": "дякую",
+            "status": "ok",
+            "stress_source": "ulif",
+            "matches": [{"stressed_form": "дя́кую", "vowel_indices": [1]}],
+            "unresolvable_by_tags": False,
+            "source": {"dictionary": "ukrainian-word-stress (ULIF-derived)", "digest": "a" * 64},
+        }
+        with patch("scripts.verification.stress.verify_stress", return_value=ok_payload) as mock:
+            content, outcome = _run(
+                server_module.handle_verify_stress({"word": "дякую", "lemma": "дякувати", "homonym": 1})
+            )
+            mock.assert_called_once_with("дякую", None, None, "дякувати", homonym=1)
+            assert outcome["success"] is True
+            assert outcome["disposition"] == "supported"
+            assert "дя́кую" in content[0].text
+
+        # homonym without lemma still forwards cleanly and fails closed on invalid input.
+        bad_payload = {
+            "input": "дякую",
+            "lookup_key": "дякую",
+            "status": "invalid_input",
+            "error": "homonym must be a positive integer (>= 1)",
+            "stress_source": None,
+            "matches": [],
+            "unresolvable_by_tags": False,
+            "source": {"dictionary": "ukrainian-word-stress (ULIF-derived)"},
+        }
+        with patch("scripts.verification.stress.verify_stress", return_value=bad_payload) as mock:
+            content, outcome = _run(server_module.handle_verify_stress({"word": "дякую", "homonym": 0}))
+            mock.assert_called_once_with("дякую", None, None, None, homonym=0)
+            assert outcome["success"] is False
+            assert outcome["disposition"] == "invalid_input"
+
+    def test_verify_stresses_forwards_homonym_and_rejects_invalid(self, server_module):
+        """Defect: MCP verify_stresses silently drops homonym or accepts non-positive/boolean homonym."""
+        with patch("scripts.verification.stress.verify_stresses", return_value={"words": [], "source": {}}) as mock:
+            res = _run(server_module.handle_verify_stresses({"words": ["дякую"], "lemma": "дякувати", "homonym": 1}))
+            mock.assert_called_once_with(["дякую"], None, None, "дякувати", homonym=1)
+            assert json.loads(res[0].text) == {"words": [], "source": {}}
+
+        for bad in (0, -2, True, "1"):
+            res = _run(server_module.handle_verify_stresses({"words": ["дякую"], "homonym": bad}))
+            body = json.loads(res[0].text)
+            assert body["status"] == "error" and body["error_code"] == "invalid_input"
 
 
 @pytest.fixture

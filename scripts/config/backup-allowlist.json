@@ -194,9 +194,9 @@
     {
       "path": "batch_state/fleet-comms",
       "kind": "tree",
-      "required": true,
+      "required": false,
       "action": "keep",
-      "reason": "Fleet Comms is the durable message and job store."
+      "reason": "Legacy lesson checkout copy. Fleet Comms state is in the machinery state directory, which the scheduled off-site backup covers."
     },
     {
       "path": "batch_state/review-receipts",

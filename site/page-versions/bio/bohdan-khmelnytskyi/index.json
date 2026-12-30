@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/bohdan-khmelnytskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "3b50cd19370dddb3c053e2b8b024ce11a3c58d177c1c40e63866b2350b45cda7"
+  },
+  "kept": []
+}

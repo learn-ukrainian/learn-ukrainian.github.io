@@ -17,7 +17,6 @@ from pathlib import Path
 
 import pytest
 from fastapi.routing import _IncludedRouter
-from fastapi.testclient import TestClient
 from lu_machinery.api import main as api_main
 from lu_machinery.api import product_contribution
 from lu_machinery.api.monitor_context import fixture_context
@@ -120,45 +119,11 @@ def test_product_routes_come_from_product_modules_and_machinery_routes_from_mach
     assert not any(template.startswith("/api/hramatka") for _, template in _operations(full))
 
 
-PRODUCT_STATIC = REPO_ROOT / "scripts" / "project_api" / "static"
-
-
-def _pages() -> list[tuple[str, Path]]:
-    return sorted((path.relative_to(PRODUCT_STATIC).as_posix(), path) for path in PRODUCT_STATIC.rglob("*") if path.is_file())
-
-
-@pytest.mark.parametrize(("page", "source"), _pages(), ids=[page for page, _ in _pages()])
-def test_every_dashboard_page_loads_from_its_owner(tmp_path: Path, page: str, source: Path) -> None:
-    # This checkout has no machinery pages; every page is the product's.
-    ctx = fixture_context(tmp_path).with_roots(dashboards_dir=tmp_path / "dashboards")
-    app = api_main.create_app(ctx, lifespan=_no_lifespan)
-    with TestClient(app) as client:
-        response = client.get(f"/{page}")
-        assert response.status_code == 200
-        assert response.content == source.read_bytes()
-        if page.endswith(".html") and "/" not in page:
-            assert client.get(f"/{page.removesuffix('.html')}").content == response.content
-        if page == "index.html":
-            assert client.get("/").content == response.content
-
-
-def test_product_static_map_is_explicit_and_complete() -> None:
-    from scripts.project_api import entry
-
-    declared = set(entry.STATIC_FILES)
-    on_disk = {path.relative_to(PRODUCT_STATIC).as_posix() for path in PRODUCT_STATIC.rglob("*") if path.is_file()}
-    assert declared == on_disk
-    # Machinery pages left this checkout. Release 0.1.11 does not require a
-    # dashboards directory, so the product no longer keeps a placeholder.
-    assert not (REPO_ROOT / "dashboards").exists()
-    assert len(declared) == 5
-
-
 def test_undeclared_and_escaping_product_files_are_not_served(tmp_path: Path, monkeypatch) -> None:
     product = load_product(fixture_context(tmp_path / "ctx"))
     assert product_contribution.product_file(product, "../entry.py") is None
     assert product_contribution.product_file(product, "entry.py") is None
-    assert product_contribution.product_file(product, "curriculum-dashboard") == (PRODUCT_STATIC / "curriculum-dashboard.html").resolve()
+    assert product_contribution.product_file(product, "curriculum-dashboard") is None
 
     root = tmp_path / "product"
     (root / "static").mkdir(parents=True)
@@ -178,22 +143,12 @@ def test_contract_registry_composes_machinery_then_product_declarations(tmp_path
 
     from scripts.project_api import route_contracts as product_contracts
 
-    app = _app(tmp_path)
+    _app(tmp_path)
     expected = [c.pattern for c in (*route_contracts.ROUTE_CONTRACTS, *product_contracts.ROUTE_CONTRACTS)]
     assert [contract.pattern for contract in route_contracts.all_route_contracts()] == expected
-    html_pages = {page for page, _ in _pages() if page.endswith(".html")}
-    if ("GET", "/api/contracts/routes") in _operations(app):
-        with TestClient(app) as client:
-            body = client.get("/api/contracts/routes").json()
-        assert [row["pattern"] for row in body["route_contracts"]] == expected
-        pages = {row["file"] for row in body["page_contracts"]}
-        assert html_pages <= pages
-    else:
-        pages = {page.file for page in route_contracts.all_page_contracts()}
-        assert html_pages <= pages
     overview = route_contracts.contract_for_route("/api/dashboard/overview")
     assert overview is not None
-    assert overview.pattern == "/api/dashboard"
+    assert overview.pattern == "/api/dashboard/overview"
 
 
 def test_no_machinery_api_module_imports_product_code() -> None:

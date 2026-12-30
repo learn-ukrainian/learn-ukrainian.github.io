@@ -1,0 +1,36 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/sofia-walls",
+  "selected": {
+    "version": "1.1",
+    "date": "2026-12-28",
+    "change": "Замінили обкладинку на фотографію Софійського собору в Києві.",
+    "sha256": "dbc7d313ab6e3f06656f95b6695752ac38223f18d4231d38a0c4a6b6406c1d62",
+    "proof": {
+      "head": "15029a9f26775165f4f10b00b35c253521c70f26",
+      "sha256": "c7e68126da5e3139bca374547c5824232e2e6e083b472c2957040db537349165",
+      "inputs_sha256": "0a9cac6ca5b0c8ddfdea3b1f5bd4f2d851228efbb7c51b3920a12e63865c323f"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "64d4c375fc80d9f79952b569f1ea407837df978cde62d420db8072748ca37360",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "Пояснили, звідки в літописі взялося ім’я Анна й що означає курсив у перекладі.",
+      "sha256": "929221c4a3de8b056d9deca43781996ace54fe6a7ce380767ad4a364f441d986",
+      "proof": {
+        "head": "23ebe402b78b4f519ea58b30035be47a972e3179",
+        "sha256": "addc04cdd3ec4ea9871f3ac5b14127d3a0677eabe93d6505d26d484d8f827455",
+        "inputs_sha256": "062d55347a966aec252c92712eceb0c02d75fcea1b6e09b961427cd810060985"
+      },
+      "state": "former"
+    }
+  ]
+}

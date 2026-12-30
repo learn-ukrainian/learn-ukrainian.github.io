@@ -296,7 +296,7 @@
     },
     {
       "n": 44,
-      "years": "бл. 1621–після 1701",
+      "years": "1621 або бл. 1630–1701 або пізніше",
       "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Mnohohrishnyj_D",
       "checked": true
@@ -436,7 +436,7 @@
     },
     {
       "n": 64,
-      "years": "1833–1907",
+      "years": "1833 або 1834–1907",
       "stage": "new-books",
       "source": "https://history.org.ua/?termin=Vovchok_M",
       "checked": true
@@ -506,7 +506,7 @@
     },
     {
       "n": 75,
-      "years": "1855–1920",
+      "years": "1851 або 1855–1920",
       "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Kobrynska_N",
       "checked": true
@@ -753,7 +753,7 @@
       "n": 110,
       "years": "1886–1953",
       "stage": "rada",
-      "source": "https://www.history.org.ua/?termin=Radzymovska_Valentyna",
+      "source": "https://history.org.ua/?termin=Radzymovska_Valentyna",
       "checked": true
     },
     {
@@ -795,7 +795,7 @@
       "n": 116,
       "years": "1891–1937",
       "stage": "terror",
-      "source": "https://www.history.org.ua/?termin=Fylypovych_P",
+      "source": "https://history.org.ua/?termin=Fylypovych_P",
       "checked": true
     },
     {
@@ -921,7 +921,7 @@
       "n": 140,
       "years": "1906–1942",
       "stage": "second-war",
-      "source": "https://www.history.org.ua/?termin=Teliha_O",
+      "source": "https://history.org.ua/?termin=Teliha_O",
       "checked": true
     },
     {
@@ -1089,7 +1089,7 @@
       "n": 167,
       "years": "1941–2012",
       "stage": "sixties",
-      "source": "https://www.history.org.ua/?termin=Stupka_B",
+      "source": "https://history.org.ua/?termin=Stupka_B",
       "checked": true
     },
     {

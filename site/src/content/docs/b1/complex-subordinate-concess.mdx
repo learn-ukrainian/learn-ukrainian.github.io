@@ -21,7 +21,6 @@ import Cloze from '@site/src/components/Cloze';
 import Select from '@site/src/components/Select';
 import Translate from '@site/src/components/Translate';
 import MarkTheWords from '@site/src/components/MarkTheWords';
-import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
 import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
 import EssayResponse from '@site/src/components/EssayResponse';
@@ -289,9 +288,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### Познач допустові засоби
 
-<MarkTheWords client:only='react' isUkrainian={true}>
-  <MarkTheWordsActivity instruction="Познач усі допустові сполучники в тексті." text="Хоча наш час обмежений, ми встигнемо. Дарма що завдання складне, команда працює. Незважаючи на те що зв'язок нестабільний, ми надсилаємо дані. Попри те що ресурсів мало, рішення вже ухвалене." correctWords={JSON.parse(`["Хоча", "Дарма", "що", "Незважаючи", "на", "те", "що", "Попри", "те", "що"]`)} />
-</MarkTheWords>
+<MarkTheWords client:only='react' isUkrainian={true} instruction="Познач усі допустові сполучники в тексті." text="Хоча наш час обмежений, ми встигнемо. Дарма що завдання складне, команда працює. Незважаючи на те що зв'язок нестабільний, ми надсилаємо дані. Попри те що ресурсів мало, рішення вже ухвалене." answers={JSON.parse(`["Хоча", "Дарма", "що", "Незважаючи", "на", "те", "що", "Попри", "те", "що"]`)} />
 
 ### Коротке есе з допустом
 

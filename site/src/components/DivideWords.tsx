@@ -2,11 +2,18 @@ import React, { useState } from 'react';
 import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import { toGraphemes } from './graphemes';
+import { FeedbackSound, Spoken, withRecordings } from './Spoken';
+import SayWord, { type ItemSound } from './SayWord';
 
 /** Characters treated as a syllable break inside an `answer` string. */
 const SPLIT_MARKER = /^[-\s·]$/;
 
 interface DivideWordsItem {
+  /**
+   * @schemaDescription Recording to listen to before answering; it plays again after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription Ukrainian word shown to the learner.
    * @ukrainianText true
@@ -31,6 +38,11 @@ interface DivideWordsItem {
 
 interface DivideWordsProps {
   /**
+   * @schemaDescription UI language flag for Ukrainian labels and feedback.
+   * @ukrainianText false
+   */
+  isUkrainian?: boolean;
+  /**
    * @schemaDescription Instruction shown to the learner above the activity.
    * @ukrainianText true
    */
@@ -47,8 +59,8 @@ interface DivideWordsProps {
  * Learner taps between letters to insert hyphens, then checks.
  * Ukrainian textbook exercise pattern (МійКлас Grade 5).
  */
-export default function DivideWords({ instruction, items }: DivideWordsProps) {
-  const isUkrainian = useBakedActivityIsUkrainian(undefined, true);
+function DivideWords({ instruction, items, isUkrainian: bakedIsUkrainian }: DivideWordsProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   const headerLabel = isUkrainian ? 'Поділи на склади' : 'Divide into Syllables';
   const [currentIndex, setCurrentIndex] = useState(0);
   const [splits, setSplits] = useState<Set<number>>(new Set());
@@ -152,7 +164,7 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
 
       {instruction && (
         <div className={styles.instruction}>
-          <p>{instruction}</p>
+          <p><Spoken text={instruction} choices={items.map(({ word }) => word)} /></p>
         </div>
       )}
 
@@ -221,6 +233,8 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
         ))}
       </div>
 
+      {current.sound && <div style={{ textAlign: 'center', marginBottom: '1rem' }}><SayWord url={current.sound.url} label="the word" /></div>}
+
       {showResult && (
         <div style={{
           padding: '0.75rem 1rem',
@@ -235,11 +249,12 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
               : `❌ ${isUkrainian ? 'Правильно:' : 'Correct answer:'} ${current.answer}`}
           </p>
           {current.hint && (
-            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>{current.hint}</p>
+            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}><Spoken text={current.hint} /></p>
           )}
           {current.explanation && (
-            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>{current.explanation}</p>
+            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}><Spoken text={current.explanation} /></p>
           )}
+          <FeedbackSound sounds={current.sound} above={[current.explanation]} />
         </div>
       )}
 
@@ -260,3 +275,5 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
     </div>
   );
 }
+
+export default withRecordings(DivideWords);

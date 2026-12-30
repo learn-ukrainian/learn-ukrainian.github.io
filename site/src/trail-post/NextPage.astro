@@ -1,0 +1,183 @@
+---
+import type { Neighbours } from './next-page';
+import { TRAIL_POST_STRINGS as labels } from './strings';
+
+interface Props {
+  pages: Neighbours;
+  entrance: { href: string; name: string };
+  compact?: boolean;
+}
+
+const { pages: { previous, current, next }, entrance, compact } = Astro.props;
+const course = entrance.href === '/a1/';
+const life = entrance.href === '/bio/';
+const place = `${current.number} · ${current.title}`;
+const section = course ? labels.map.en : entrance.name;
+---
+{/* A life's transition is a heading and sometimes a passage, both before the sources. */}
+{life && !compact && next && <>
+  <h2 id="next">
+    <small>{next.number}</small>
+    <a class="onward" rel="next" href={next.href}>
+      {next.picture && <span class="portrait" aria-hidden="true" style={{ backgroundImage: `url(${next.picture})` }} />}
+      <span>{labels.next.uk} — {next.title}</span>
+    </a>
+  </h2>
+  <slot />
+</>}
+{/* Existing reading checks exclude lesson-next-prev on A1 and l-next on history pages. */}
+<nav
+  class:list={['neighbours', { compact, 'lesson-next-prev': course, 'l-next': entrance.href === '/hist/' }]}
+  aria-label={compact ? place : `${section} · ${place}`}
+>
+  {compact && <span class="place" aria-current="page">{course && 'A1 · '}{current.number}</span>}
+  {!compact && next && !life && (
+    <a class="onward" rel="next" href={next.href}>
+      {next.picture && <img src={next.picture} alt="" width="120" height="80" loading="lazy" />}
+      <slot name="picture" />
+      <span>
+        <span lang="uk">{labels.next.uk} · {next.number}</span>
+        {course && <small lang="en">{labels.next.en} · Lesson {next.number}</small>}
+        <strong>{next.title}</strong>
+      </span>
+      <span aria-hidden="true">→</span>
+    </a>
+  )}
+  {!compact && !next && course && (
+    <span class="writing">
+      <span lang="uk">Пишемо наступний урок.</span>
+      <small lang="en">We’re writing the next lesson.</small>
+    </span>
+  )}
+  {previous && (
+    <a rel="prev" href={previous.href}>
+      <span aria-hidden="true">←</span>
+      <span>
+        <span lang="uk">{labels.back.uk} · {previous.number}</span>
+        {course && <small lang="en">{labels.back.en} · Lesson {previous.number}</small>}
+        {!compact && <b>{previous.title}</b>}
+      </span>
+    </a>
+  )}
+  {compact && next && (
+    <a rel="next" href={next.href}>
+      <span>
+        <span lang="uk">{labels.next.uk} · {next.number}</span>
+        {course && <small lang="en">{labels.next.en} · Lesson {next.number}</small>}
+      </span>
+      <span aria-hidden="true">→</span>
+    </a>
+  )}
+  {!compact && (
+    <a class="entrance" href={entrance.href}>
+      <span>
+        <span lang="uk">{entrance.name}</span>
+        {course && <small lang="en">{labels.map.en}</small>}
+      </span>
+    </a>
+  )}
+</nav>
+
+<style>
+  .neighbours {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--tp-rule);
+    font: 600 1rem/1.35 var(--tp-sans);
+    overflow-wrap: anywhere;
+  }
+  .neighbours.compact {
+    grid-template-columns: 1fr auto 1fr;
+    margin: 0;
+    padding: 0.65rem 0;
+    border: 0;
+    font-size: 0.94rem;
+  }
+  .neighbours.l-next:not(.compact) {
+    margin-top: 0;
+    padding-top: 1.5rem;
+    border: 0;
+    font: 600 1rem/1.35 var(--tp-sans);
+  }
+  .neighbours .place { grid-column: 2; grid-row: 1; color: var(--lu-text-muted); }
+  .compact a[rel="prev"] { grid-column: 1; grid-row: 1; }
+  .compact a[rel="next"] { grid-column: 3; text-align: right; justify-self: end; }
+  .neighbours a, #next a.onward {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--lu-primary);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+    font-weight: 700;
+  }
+  .neighbours a:hover, #next a:hover { text-decoration: underline; }
+  .neighbours a span { color: inherit; font: inherit; }
+  .neighbours a:focus-visible, #next a:focus-visible {
+    outline: 3px solid var(--tp-focus);
+    outline-offset: 4px;
+  }
+  .neighbours small, .neighbours b {
+    display: block;
+    font: 400 0.875rem/1.4 var(--tp-sans);
+    color: var(--lu-text-muted);
+  }
+  .neighbours b { font-size: 1rem; }
+  .neighbours .entrance { grid-column: 2; text-align: right; }
+  .neighbours .onward, .writing {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
+    background: var(--lu-surface);
+    border: 1px solid var(--tp-rule);
+    border-radius: 0.75rem;
+  }
+  .neighbours .onward, #next a.onward { gap: clamp(0.7rem, 2vw, 1.4rem); }
+  .onward img { flex: none; width: min(24vw, 120px); height: auto; border-radius: 0.35rem; }
+  #next { position: relative; }
+  #next small {
+    position: absolute;
+    bottom: 0;
+    left: -0.4rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.35rem;
+    background: var(--lu-primary);
+    color: var(--lu-on-primary);
+    font: 700 1rem/1.2 var(--tp-sans);
+    letter-spacing: normal;
+    pointer-events: none;
+  }
+  #next .portrait {
+    flex: none;
+    width: min(22vw, 84px);
+    aspect-ratio: 4 / 5;
+    background-size: cover;
+    border-radius: 0.35rem;
+  }
+  .neighbours strong {
+    display: block;
+    margin-top: 0.3rem;
+    font: 700 clamp(1.35rem, 3vw, 2rem)/1.15 var(--tp-serif);
+    color: var(--lu-text);
+  }
+  .neighbours .onward > :last-child { margin-left: auto; font-size: 1.6rem; }
+  @media (max-width: 32rem) {
+    /* Long surnames need the whole line when the reader enlarges the text. */
+    #next a.onward { flex-direction: column; align-items: flex-start; }
+    #next small { bottom: auto; }
+    .neighbours { gap: 0.65rem; }
+    .neighbours.compact { font-size: 0.875rem; }
+    .neighbours .onward { padding: 0.75rem; }
+  }
+</style>

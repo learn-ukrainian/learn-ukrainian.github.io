@@ -530,8 +530,20 @@
     "scripts/generate_curriculum_stats.py": [
       "curriculum-generation"
     ],
+    "scripts/lint/sound_contrast.py": [
+      "harness",
+      "atlas-frontend",
+      "practice-frontend",
+      "curriculum-display"
+    ],
     "scripts/practice/euphony_stem_engine.py": [
       "shared-core"
+    ],
+    "scripts/review/page_versions.py": [
+      "harness",
+      "atlas-frontend",
+      "practice-frontend",
+      "curriculum-display"
     ],
     "scripts/review/teacher_read.py": [
       "harness",

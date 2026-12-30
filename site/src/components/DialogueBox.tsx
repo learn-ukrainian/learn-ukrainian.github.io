@@ -13,6 +13,7 @@ import {
   resolveFallbackEpisodeHref,
 } from './ClipPlayer';
 import directStyles from './Direct.module.css';
+import { WholeConversation, type ItemSound } from './SayWord';
 import { ukrainianLang } from './utils';
 
 interface DialogueExchange {
@@ -69,6 +70,11 @@ interface DialogueExchange {
 }
 
 interface DialogueBoxProps {
+  /**
+   * @schemaDescription One recording of the whole dialogue, or false to show only individual line buttons. If omitted, recorded lines can play in sequence.
+   * @ukrainianText true
+   */
+  conversation?: ItemSound | false;
   /**
    * @schemaDescription Exchanges value consumed by this component.
    * @ukrainianText true
@@ -129,6 +135,7 @@ function formatLineDetail(ex: DialogueExchange): string {
 }
 
 export default function DialogueBox({
+  conversation,
   exchanges,
   uk,
   en,
@@ -303,10 +310,10 @@ export default function DialogueBox({
   return (
     <div className={directStyles.dialogueContainer}>
       {!usesLegacyLine &&
-        (hasAnyAudio ? (
+        (conversation !== false && (conversation || hasAnyAudio) ? (
           <div className={directStyles.dialogueHeader}>
             <h3 className={directStyles.dialogueTitle}>{headerLabel}</h3>
-            <button
+            {conversation ? <WholeConversation {...conversation} /> : <button
               type="button"
               className={`${directStyles.dialoguePlayAllBtn} ${
                 isPlayingAll ? directStyles.dialoguePlayAllBtnActive : ''
@@ -317,7 +324,7 @@ export default function DialogueBox({
             >
               <PlaybackIcon playing={isPlayingAll} />
               <span>{isPlayingAll ? copy.stopDialogue : copy.playDialogue}</span>
-            </button>
+            </button>}
           </div>
         ) : (
           <h3 className={directStyles.dialogueTitle}>{headerLabel}</h3>
