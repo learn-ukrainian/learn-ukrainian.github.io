@@ -379,10 +379,11 @@ function parseRepairs(name, receipt) {
   return { ok: true, map: map.size ? map : null };
 }
 
+const pageOrigin = new WeakMap();
+
 function reverted(name, page, lines, raw, load = false) {
-  const [kind, slug, more] = typeof name === 'string' ? name.split('/') : [];
-  if (load && KINDS[kind] && /^[a-z0-9-]+$/.test(slug ?? '') && more === undefined)
-    raw = loadRepairs(name);
+  const origin = load && isObj(page) ? pageOrigin.get(page) : undefined;
+  if (origin && origin.name === name) raw = loadRepairs(name, origin.commit);
   const parsed = name ? parseRepairs(name, raw) : { ok: true, map: null };
   const copy = parsed.map ? readerText(page, parsed.map) : undefined;
   return { ...parsed, copy: copy?.length === lines.length ? copy : undefined };
@@ -518,12 +519,15 @@ const pageFile = (name) => {
     throw new Error(`Name a page like bio/ostafii-dashkevych or hist/orsha-1514, not ${name}`);
   return `${KINDS[kind].folder}/${slug}/${KINDS[kind].file}`;
 };
-export const loadPage = (name, commit) =>
-  JSON.parse(
+export const loadPage = (name, commit) => {
+  const page = JSON.parse(
     commit
       ? execFileSync('git', ['show', `${commit}:${pageFile(name)}`], { cwd: repo, maxBuffer: 1e8 })
       : readFileSync(join(repo, pageFile(name)), 'utf8'),
   );
+  if (isObj(page)) pageOrigin.set(page, { name, commit: commit || undefined });
+  return page;
+};
 const recordFile = (name) => join(RECORDS, name + '.json');
 export const loadRecord = (name) =>
   existsSync(recordFile(name)) ? JSON.parse(readFileSync(recordFile(name), 'utf8')) : undefined;

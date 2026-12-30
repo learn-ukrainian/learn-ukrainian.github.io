@@ -857,24 +857,152 @@ describe('link repairs', () => {
     ]);
     await withIsolatedScript(
       (root) => {
+        mkdirSync(join(root, 'site/src/data/bio/entries/x'), { recursive: true });
+        writeFileSync(join(root, 'site/src/data/bio/entries/x/entry.json'), JSON.stringify(repaired));
         mkdirSync(join(root, 'plans/link-repairs/bio'), { recursive: true });
         writeFileSync(join(root, 'plans/link-repairs/bio/x.json'), JSON.stringify(links));
       },
       (mod) => {
-        expect(mod.problems('bio/x', repaired, compared)).toEqual([]);
-        expect(mod.uncompared(repaired, compared)).toEqual([]);
-        expect(mod.order('bio/x', repaired, compared, 'RULES')).not.toMatch(/^- \[/m);
+        const loaded = mod.loadPage('bio/x');
+        expect(mod.problems('bio/x', loaded, compared)).toEqual([]);
+        expect(mod.uncompared(loaded, compared)).toEqual([]);
+        expect(mod.order('bio/x', loaded, compared, 'RULES')).not.toMatch(/^- \[/m);
         const refreshed = mod.addCheck(compared, {
-          page: repaired,
+          page: loaded,
           answers: [],
           checker: sol,
           wrote: [opus],
           date: '2026-12-25',
         });
-        expect(mod.problems('bio/x', repaired, refreshed)).toEqual([]);
-        expect(mod.uncompared(repaired, refreshed, undefined)).toHaveLength(1);
+        expect(mod.problems('bio/x', loaded, refreshed)).toEqual([]);
+        expect(mod.uncompared(loaded, refreshed, undefined)).toHaveLength(1);
       },
     );
+  });
+
+  // Defect class: historical-receipt-selection — automatic receipt loading uses the checkout receipt for a historical loadPage() result or an unknown-origin page.
+  it('uses the receipt from the commit loadPage read and gives no credit to unknown-origin pages', async () => {
+    const pageB = changed('https://example.org/a#1', 'https://example.org/b');
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/b' }] },
+    ]);
+    let olderSha = '';
+    let headSha = '';
+    await withIsolatedScript(
+      (root) => {
+        const git = (...args: string[]) =>
+          execFileSync(
+            'git',
+            ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', ...args],
+            { cwd: root, encoding: 'utf8' },
+          ).trim();
+        git('init', '-q');
+        mkdirSync(join(root, 'site/src/data/bio/entries/x'), { recursive: true });
+        mkdirSync(join(root, 'site/src/data/source-checks/bio'), { recursive: true });
+        mkdirSync(join(root, 'plans/link-repairs/bio'), { recursive: true });
+
+        // Commit 1: older page links to B without a receipt.
+        writeFileSync(join(root, 'site/src/data/bio/entries/x/entry.json'), JSON.stringify(pageB));
+        git('add', '.');
+        git('commit', '-m', 'older page with B');
+        olderSha = git('rev-parse', 'HEAD');
+
+        // Commit 2: later edition links to A and is compared.
+        writeFileSync(join(root, 'site/src/data/bio/entries/x/entry.json'), JSON.stringify(page));
+        writeFileSync(join(root, 'site/src/data/source-checks/bio/x.json'), JSON.stringify(compared));
+        git('add', '.');
+        git('commit', '-m', 'compared page with A');
+
+        // Commit 3 (checkout): repairs A to B with a receipt.
+        writeFileSync(join(root, 'site/src/data/bio/entries/x/entry.json'), JSON.stringify(pageB));
+        writeFileSync(join(root, 'plans/link-repairs/bio/x.json'), JSON.stringify(links));
+        git('add', '.');
+        git('commit', '-m', 'repair A to B with receipt');
+        headSha = git('rev-parse', 'HEAD');
+      },
+      (mod) => {
+        const record = mod.loadRecord('bio/x');
+        const older = mod.loadPage('bio/x', olderSha);
+        const checkout = mod.loadPage('bio/x');
+        const atHead = mod.loadPage('bio/x', headSha);
+        const checkoutReceipt = mod.loadRepairs('bio/x');
+
+        // Older page has no receipt in its commit; automatic loading must leave its sentence open.
+        expect(mod.uncompared(older, record)).toHaveLength(1);
+        expect(mod.problems('bio/x', older, record).join('\n')).toContain('1 sentence(s)');
+        expect(mod.order('bio/x', older, record, 'RULES')).toMatch(/^- \[\w+\]/m);
+        const refreshedOlder = mod.addCheck(record, {
+          page: older,
+          answers: [],
+          checker: sol,
+          wrote: [opus],
+          date: '2026-12-25',
+        });
+        expect(mod.uncompared(older, refreshedOlder)).toHaveLength(1);
+
+        // Checkout and head commit both have the receipt and clear.
+        expect(mod.uncompared(checkout, record)).toEqual([]);
+        expect(mod.problems('bio/x', checkout, record)).toEqual([]);
+        expect(mod.order('bio/x', checkout, record, 'RULES')).not.toMatch(/^- \[/m);
+        expect(mod.uncompared(atHead, record)).toEqual([]);
+
+        // An explicit caller-supplied receipt always wins.
+        expect(mod.uncompared(older, record, checkoutReceipt)).toEqual([]);
+        expect(mod.problems('bio/x', older, record, checkoutReceipt)).toEqual([]);
+        expect(mod.order('bio/x', older, record, 'RULES', [], checkoutReceipt)).not.toMatch(/^- \[/m);
+        expect(mod.uncompared(checkout, record, undefined)).toHaveLength(1);
+
+        // A page object of unknown origin gets no automatic credit.
+        const unknown = structuredClone(checkout);
+        expect(mod.uncompared(unknown, record)).toHaveLength(1);
+        expect(mod.problems('bio/x', unknown, record).join('\n')).toContain('1 sentence(s)');
+        expect(mod.order('bio/x', unknown, record, 'RULES')).toMatch(/^- \[\w+\]/m);
+        expect(mod.problems('bio/x', unknown, record, checkoutReceipt)).toEqual([]);
+      },
+    );
+  });
+
+  // Defect class: mixed-address-reversal — a sentence compared with both A and B stays open when A is repaired to B, without touching other sentences, and closes on addCheck.
+  it('keeps a mixed A+B -> B+B sentence open without touching other sentences and closes it on addCheck', () => {
+    const mixed = structuredClone(page) as any;
+    mixed.chapters[0].paragraphs[0].evidence =
+      '<strong>1. <a href="https://example.org/a#1">Лист короля, с. 190</a> (<a href="https://example.org/b">архів</a>).</strong>';
+    mixed.sources[1].body = [
+      '<p><strong>961.</strong> <a href="https://example.org/a#1">Лев Диякон</a>. Він писав про князя.</p>',
+    ];
+    const mixedAnswers = readerText(mixed).map(({ id }) => ({ ...ok, id }));
+    const mixedRecord = check(check(undefined, sol, { page: mixed, answers: mixedAnswers }), neon, {
+      page: mixed,
+      answers: mixedAnswers,
+    });
+    const repairedMixed = JSON.parse(
+      JSON.stringify(mixed).replaceAll('https://example.org/a#1', 'https://example.org/b'),
+    );
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/b' }] },
+    ]);
+
+    const open = uncompared(repairedMixed, mixedRecord, links);
+    expect(open).toHaveLength(1);
+    expect(open[0].text).toContain('Лист короля, с. 190');
+    const found = problems('bio/x', repairedMixed, mixedRecord, links);
+    expect(found).toHaveLength(1);
+    expect(found[0]).toContain('1 sentence(s)');
+    const askedText = order('bio/x', repairedMixed, mixedRecord, 'RULES', [], links);
+    const asked = [...askedText.matchAll(/^- \[([0-9a-f]+)\]/gm)].map(([, id]) => id);
+    expect(asked).toEqual([open[0].id]);
+
+    const closed = addCheck(mixedRecord, {
+      page: repairedMixed,
+      answers: [{ ...ok, id: asked[0] }],
+      checker: sol,
+      wrote: [opus],
+      date: '2026-12-25',
+      repairs: links,
+    });
+    expect(uncompared(repairedMixed, closed, links)).toEqual([]);
+    expect(problems('bio/x', repairedMixed, closed, links)).toEqual([]);
+    expect(order('bio/x', repairedMixed, closed, 'RULES', [], links)).not.toMatch(/^- \[/m);
   });
 
   // Defect class: receipt-utf8 — invalid UTF-8 bytes in a receipt file or git blob are silently decoded instead of rejected.
@@ -890,6 +1018,8 @@ describe('link repairs', () => {
     ]);
     await withIsolatedScript(
       (root) => {
+        mkdirSync(join(root, 'site/src/data/bio/entries/x'), { recursive: true });
+        writeFileSync(join(root, 'site/src/data/bio/entries/x/entry.json'), JSON.stringify(repaired));
         mkdirSync(join(root, 'plans/link-repairs/bio'), { recursive: true });
         writeFileSync(join(root, 'plans/link-repairs/bio/x.json'), badUtf8);
         execFileSync('git', ['init'], { cwd: root, stdio: 'ignore' });
@@ -905,7 +1035,8 @@ describe('link repairs', () => {
         const fromGit = mod.loadRepairs('bio/x', 'HEAD');
         expect(fromDisk).toBeInstanceOf(Error);
         expect(fromGit).toBeInstanceOf(Error);
-        const found = mod.problems('bio/x', repaired, compared);
+        const loaded = mod.loadPage('bio/x');
+        const found = mod.problems('bio/x', loaded, compared);
         expect(found.length).toBeGreaterThanOrEqual(2);
         expect(found[0]).toContain('unreadable');
         expect(found[0]).not.toContain('\n');
