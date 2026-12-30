@@ -110,7 +110,7 @@ Too strong · 82766f3b — Гордієнко ж кілька разів кли�
 
 Before — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 415–416.
 
-Wrong place or reference · 25cc8d97 — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 414–416.
+Wrong place or reference · 70aec3b5 — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 414–416.
 
 [K124](../kost-hordiyenko-sources/sources.md#k124), [K127](../kost-hordiyenko-sources/sources.md#k127)
 
@@ -474,3 +474,7 @@ These stay, because the opened source carries them:
 - 6969240f, da4110c4 · The first page of the list gives its title, the ministry, «28 лютого 2025 року № 376» and the amendment of «24 жовтня 2026 року № 2291».
 - f2f64733 · The Natural Earth page lists «Coastline» and «Rivers, Lake Centerlines».
 - 7e5d8d32, 4e180bb8 · The data of the two Hromadske Radio pages give «0:36:33» and «0:23:38».
+
+## Paragraph 31 · 0.9
+
+In row 209 (e44d8ae8 → 2e6f0946), «На допомогу Яковлєву прийшов» became «Царському війську допоміг». [Ohloblyn](../kost-hordiyenko-sources/sources.md#k126) credits Ґалаґан with helping the army take the Sich. He does not say that Ґалаґан arrived after the assault. Only the identifiers changed in rows 191, 210, 213 and 214.
