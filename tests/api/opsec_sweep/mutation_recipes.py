@@ -304,11 +304,6 @@ def _verify_tool_timing(env: MutationEnv, response: Any) -> None:
     assert _telemetry_rows(env, "tool_timings.db", "tool_timings") >= 1
 
 
-def _verify_module_build(env: MutationEnv, response: Any) -> None:
-    assert response.json()["run_id"] == "opsec-module-build"
-    assert _telemetry_rows(env, "module_builds.db", "module_build_participants") == 1
-
-
 RECIPES: dict[str, MutationRecipe] = {
     "POST /api/epics/v1/{stream_id}/claim": MutationRecipe(
         store="fixture epics session-stream DB (ctx.stores.epics_store)",
@@ -364,19 +359,10 @@ RECIPES: dict[str, MutationRecipe] = {
         loopback=True,
     ),
     "POST /api/telemetry/module-builds": MutationRecipe(
-        store="fixture data/telemetry/module_builds.db",
-        expected_statuses=(200,),
-        reason="ingests one module-build run with one participant",
-        body_factory=lambda: {
-            "run_id": "opsec-module-build",
-            "level": "a1",
-            "slug": "opsec-module",
-            "swarm_used": False,
-            "swarm_note": "opsec synthetic run",
-            "source": "opsec-sweep",
-            "participants": [{"role": "writer", "agent": "codex"}],
-        },
-        verify=_verify_module_build,
+        store="none",
+        expected_statuses=(404,),
+        reason="the retired ingest address refuses requests without opening any store",
+        body_factory=lambda: {"run_id": "opsec-retired-build"},
     ),
     "POST /api/telemetry/tool-timings": MutationRecipe(
         store="fixture data/telemetry/tool_timings.db",

@@ -111,7 +111,10 @@ function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds,
   useEffect(() => {
     if (!pendingFocusId) return;
     const el = containerRef.current?.querySelector<HTMLElement>(`[data-focus-id="${pendingFocusId}"]`);
-    el?.focus();
+    // A plain focus() puts an element from outside the screen in the middle of it, and the learner loses the exercise.
+    // 'nearest' does not move an element that is already on the screen.
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     setPendingFocusId(null);
   }, [pendingFocusId]);
 
@@ -452,29 +455,32 @@ function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds,
         </div>
       </div>
 
-      <div className={styles.buttonRow}>
-        {remaining.length === 0 && !showResult && (
-          <button className={styles.submitButton} onClick={handleCheck} data-focus-id="group-sort-check">
-            {checkBtnLabel}
-          </button>
-        )}
+      {/* Stays on the screen (styles/course.css): after a check the reasons can push its place far below. */}
+      <div data-activity="group-sort-result">
+        <div className={styles.buttonRow}>
+          {remaining.length === 0 && !showResult && (
+            <button className={styles.submitButton} onClick={handleCheck} data-focus-id="group-sort-check">
+              {checkBtnLabel}
+            </button>
+          )}
+          {showResult && (
+            <button className={styles.resetButton} onClick={handleReset} data-focus-id="group-sort-retry">
+              {retryBtnLabel}
+            </button>
+          )}
+        </div>
+
         {showResult && (
-          <button className={styles.resetButton} onClick={handleReset} data-focus-id="group-sort-retry">
-            {retryBtnLabel}
-          </button>
+          <div
+            className={`${styles.feedback} ${isAllCorrect() ? styles.feedbackCorrect : styles.feedbackIncorrect}`}
+            data-activity="group-sort-feedback"
+            data-correct={isAllCorrect() ? 'true' : 'false'}
+            {...(hasAnyWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
+          >
+            {isAllCorrect() ? successLabel : errorLabel}
+          </div>
         )}
       </div>
-
-      {showResult && (
-        <div
-          className={`${styles.feedback} ${isAllCorrect() ? styles.feedbackCorrect : styles.feedbackIncorrect}`}
-          data-activity="group-sort-feedback"
-          data-correct={isAllCorrect() ? 'true' : 'false'}
-          {...(hasAnyWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
-        >
-          {isAllCorrect() ? successLabel : errorLabel}
-        </div>
-      )}
     </div>
   );
 }

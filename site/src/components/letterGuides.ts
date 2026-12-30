@@ -423,7 +423,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second starts with a small hook on the left and runs to the right along the top line.',
     smallText: 'A single wave. The pen starts on the left, just below the middle line. It curves up to that line and over to the right, then slants down to the left until it reaches the writing line. There it curves to the right and up.',
     next: 'а',
-    joinText: 'The end of the wave runs up to the top of а.',
+    joinText: 'The end of the wave runs up to the top of а. The oval then goes back to the left.',
     mistakeText: 'Both turns in small г are rounded. Sharp corners make it look like an English z.',
   },
   З: {
@@ -444,7 +444,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'This is the capital И of lesson 3 with a small curved mark. The mark comes last.',
     smallText: 'It starts like и. The pen goes from the middle line down to the writing line, turns to the right and climbs back to the middle line. It comes down to the writing line again and turns out to the right. The curved mark above the letter comes last, from left to right.',
     next: 'о',
-    joinText: 'The turn to the right at the writing line runs up to the top of о. The curved mark still comes last.',
+    joinText: 'The turn to the right at the writing line runs up to the top of о. The oval then goes back to the left. The curved mark still comes last.',
     mistakeText: 'Without the mark, the letter is и.',
   },
   Я: {

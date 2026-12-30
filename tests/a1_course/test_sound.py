@@ -557,9 +557,9 @@ def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> Non
         assert len(sound.said_faults(page, {address: heard}, about)) == faults
 
 
-@pytest.mark.parametrize("name", ["Achird", "Umbriel"])
-def test_nazars_credited_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
-    """Defect class: the course rejects the two credited voices or silently clears и without the man's і."""
+@pytest.mark.parametrize("name", ["Achird", "Umbriel", "Achernar", "Laomedeia", "Autonoe", "Aoede"])
+def test_a_credited_new_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
+    """Defect class: the course rejects the two credited voices or silently clears и without the і of the new one."""
     address, text = "/conversation.mp3", "Ми. Ви."
     voice = f"computer-{name} and computer-Gacrux"
     body = f'<button data-say="{address}">{text}</button>'
@@ -570,6 +570,7 @@ def test_nazars_credited_voice_needs_a_listener_without_a_reference_for_i(tmp_pa
     assert sound._credited(page, GEMINI, voice)
     wrong, doubtful = sound.sound_verdicts(page, {address: heard}, about)
     assert not wrong and len(doubtful) == 1 and voice in doubtful[0][1]
+    assert f"to measure computer-{name}, " in doubtful[0][1] and sound.vowels.MEASURE in doubtful[0][1]
     assert sound.said_faults(page, {address: heard | {"listened": True, "listener": "Olena"}}, about) == []
 
 
@@ -578,6 +579,23 @@ def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> No
     start = f'<p>A computer-made voice from <a href="{sound.GEMINI}">Google Gemini</a>'
     assert sound._credited(read(tmp_path, f"{start}, Leda and Puck.</p>"), sound.GEMINI, voice)
     assert not sound._credited(read(tmp_path, f"{start}, Leda.</p>"), sound.GEMINI, voice)
+
+
+def test_only_the_proven_file_may_begin_with_its_first_sound(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a proof for one whole take lets another file, or a new cut of it, begin in the middle of a word."""
+    monkeypatch.setattr(sound, "WHOLE_STARTS", {"a" * 64: -22.4})
+    fact = {"seconds": 2.0, "wait": 0.0, "loudness": -19.0, "edge": -22.4, "sha256": "a" * 64}
+    assert sound.recording_faults(fact, -19.0) == []
+    for other in ({"sha256": "b" * 64}, {"edge": -12.0}):
+        assert sound.recording_faults(fact | other, -19.0) == ["is cut: it begins or ends in the middle of the sound"]
+
+
+def test_a_voice_made_for_the_course_is_credited_as_such(tmp_path: Path) -> None:
+    """Defect class: a voice without a name passes with no credit, or the page has to print its identifier."""
+    voice = "computer-Achird and computer-voice_h5mqoljvmpq9"
+    start = f'<p>The computer-made voices are from <a href="{sound.GEMINI}">Google Gemini</a>. Achird plays Nazar.'
+    assert not sound._credited(read(tmp_path, f"{start}</p>"), sound.GEMINI, voice)
+    assert sound._credited(read(tmp_path, f"{start} Olha has a voice made for this course.</p>"), sound.GEMINI, voice)
 
 
 def test_a_copy_cut_in_a_pause_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:

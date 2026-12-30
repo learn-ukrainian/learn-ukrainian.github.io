@@ -1870,9 +1870,21 @@ def test_list_limit_counts_matching_rows(tmp_path, kind):
         ["run", "list", "--json", "databaseId", "--limit", "1000"],
     ],
 )
-def test_page_cap_returns_typed_error(tmp_path, command):
+def test_page_cap_returns_typed_error(tmp_path, monkeypatch, command):
+    import time
+    from types import SimpleNamespace
+
     value = {"workflow_runs": []} if command[0] == "run" else []
     store, calls = client(tmp_path, [linked_response(value, "repos/o/r/list?page=2")] * 100, env={"GH_REPO": "o/r"})
+    fake_time = SimpleNamespace(
+        time=lambda: 1000 + len(calls) * 2,
+        monotonic=time.monotonic,
+        sleep=time.sleep,
+        gmtime=time.gmtime,
+        strftime=time.strftime,
+    )
+    monkeypatch.setattr(gh, "time", fake_time)
+    monkeypatch.setattr(gh.github_usage, "time", fake_time)
     result = gh.run(["gh", *command], client=store, text=True, capture_output=True)
     assert result.returncode == 1 and result.github_result.error == "github_pagination_limit"
     assert len(calls) == 100
@@ -2772,6 +2784,7 @@ print(json.dumps({"disk": client.cache_dir is not None, "shared_budget_observed"
 '''
     processes = [subprocess.Popen(
         [sys.executable, "-c", script, str(tmp_path), str(index)],
+        env={**os.environ, gh.github_usage.TASK_ENV: f"cache-reader-{index}"},
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
     ) for index in range(8)]
     try:
