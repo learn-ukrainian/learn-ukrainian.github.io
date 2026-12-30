@@ -283,7 +283,7 @@ pre-check list must leave that list when its sound changes. The live check for a
 stays on file until the new page is public. Check the new page then and record the result with `record-live`.
 
 **The final review** comes after all repairs. The reviewer checks that the finished page works at 390 and 1440 px
-(or from pictures, sound files and browser exercise results): tries every exercise right and wrong, plays every sound
+(or from pictures, sound files and browser exercise results): reads all of it, tries every exercise right and wrong, plays every sound
 and checks every picture. Answer what is wrong and whether the page may go on; recheck any part changed afterwards.
 
 A person judges whether a lesson is good. The machine finds the mistakes that can be described.
