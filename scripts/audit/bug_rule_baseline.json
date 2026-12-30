@@ -8437,13 +8437,6 @@
     },
     {
       "code": "PLW1510",
-      "line_fingerprint": "0bb8fafe2022eacf21fe2b83887b18a12e0d176180642715b5a25d288ab39d1d",
-      "occurrence": 0,
-      "path": "tests/test_publish_diagnostics.py",
-      "scope": "transport.run"
-    },
-    {
-      "code": "PLW1510",
       "line_fingerprint": "059f2acb007f29e3ffed58e0870e7c3a51d0ad9443931f0fb146da86fdbb3865",
       "occurrence": 0,
       "path": "tests/test_rag_convert_phase2.py",
