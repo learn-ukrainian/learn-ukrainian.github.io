@@ -16,14 +16,6 @@ SAMPLE_COUNT = 3
 HEALTH_ENDPOINT = "/api/health"
 
 DASHBOARD_LOADS = {
-    "index.html": [
-        "/api/dashboard/overview",
-    ],
-    "curriculum-dashboard.html": [
-        "/api/dashboard/overview",
-        "/api/dashboard/track/a1",
-        "/api/dashboard/module/a1/hello",
-    ],
     "delegate.html": [
         "/api/delegate/tasks?limit=100",
     ],
@@ -49,17 +41,12 @@ BUDGETS = {
     # Dashboard endpoints below can transitively touch filesystem scans, sqlite,
     # git, GH, RAG/textbook indexes, or cold in-memory caches. GH #1826 relaxes
     # these network/IO-bound smoke budgets to 1.5s while keeping health tight.
-    "/api/dashboard/module/a1/hello": 1.5,
-    "/api/dashboard/overview": 1.5,
-    "/api/dashboard/track/a1": 1.5,
     "/api/delegate/tasks?limit=100": 1.5,
     "/api/orient": 1.5,
-    "/api/sources/search_text?q=test&limit=5": 1.5,
     "/api/runtime/agents": 1.5,
     "/api/runtime/recent?limit=50": 1.5,
     "/api/runtime/usage?days=7": 1.5,
     "/api/state/routing-budget": 1.5,
-    "/api/state/summary": 1.5,
 }
 
 
@@ -98,10 +85,7 @@ def test_playground_primary_endpoints_keep_health_fast(monkeypatch, three_run_pe
             endpoint_timings.append((dashboard, endpoint, p95_elapsed))
 
             for response in responses:
-                if endpoint.startswith("/api/sources/"):
-                    assert response.status_code in {200, 404, 500, 503}, f"{dashboard} {endpoint}"
-                else:
-                    assert response.status_code < 500, f"{dashboard} {endpoint}"
+                assert response.status_code < 500, f"{dashboard} {endpoint}"
             # Absolute wall-clock budgets are advisory on CI (#5360): runner
             # load produced a 5.0s→0.9s spread that reds unrelated PRs.
             assert_under_budget(

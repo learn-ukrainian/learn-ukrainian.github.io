@@ -113,7 +113,6 @@ def load_route_snapshot(path: Path | None = None) -> FrozenDenominator:
 # silently bless a server error: an exercised 5xx needs a route-specific
 # record reason and explicit expected status.
 DOCUMENTED_EXERCISE_STATUSES = frozenset({200, 400, 401, 403, 404, 409, 410, 422, 500, 503})
-FIXTURE_EMPTY_ROUTE_KEYS = frozenset({"GET /api/sources/search_text"})
 
 
 @dataclass(frozen=True)
@@ -628,8 +627,6 @@ def _query_for(path_template: str) -> dict[str, Any]:
         return {"lean": "true", "sections": "health"}
     if path_template == "/api/knowledge/find":
         return {"q": "opsec synthetic", "limit": "1"}
-    if path_template == "/api/sources/search_text":
-        return {"q": "opsec synthetic", "limit": "1"}
     if path_template == "/api/comms/inbox":
         return {"agent": "codex", "limit": "1"}
     return {}
@@ -656,18 +653,6 @@ def _record_for(operation: Operation, openapi_by_key: Mapping[str, Any]) -> Exer
     explicit_5xx_reason = EXERCISED_READ_5XX_REASONS.get(operation.key)
     if explicit_5xx_reason is None:
         statuses = tuple(status for status in statuses if not 500 <= status < 600)
-
-    if operation.key in FIXTURE_EMPTY_ROUTE_KEYS:
-        return ExerciseRecord(
-            method=operation.method,
-            path_template=operation.path_template,
-            classification="read",
-            fixture="isolated",
-            path_values=path_values,
-            query=_query_for(operation.path_template),
-            reason="fixture-local corpus is absent, so the documented empty envelope is expected",
-            expected_statuses=(200,),
-        )
 
     if operation.method in MUTATION_METHODS:
         return _mutation_record(operation, path_values, statuses)
