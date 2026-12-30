@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/bohdan-khmelnytskyi",
   "selected": {
-    "version": "1.0",
+    "version": "draft of 1.1",
     "date": "2026-12-30",
-    "change": "Уточнили розповідь про визволення Богдана з полону, пояснення слова «осавул» і мовні джерела.",
-    "sha256": "1a88f67995bad043f84610ff14bf575574ea24e75924b7c6e69d56bb28b25819",
-    "proof": {
-      "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
-      "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
-      "inputs_sha256": "d75ad2820e813ad5100745ee8a5955a740ffccdde97f1ac1206e7c75504c519c"
-    }
+    "change": "Доповнили розповідь про облогу Замостя: гетьман вимагав викупу, погрожував штурмом, а місто обстрілювали з гармат.",
+    "sha256": "391d6e3dab4b859e21087d2a0f86f6f4cbe291185ff21d43083437b39b6f965e"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "3b50cd19370dddb3c053e2b8b024ce11a3c58d177c1c40e63866b2350b45cda7",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили розповідь про визволення Богдана з полону, пояснення слова «осавул» і мовні джерела.",
+      "sha256": "1a88f67995bad043f84610ff14bf575574ea24e75924b7c6e69d56bb28b25819",
+      "proof": {
+        "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
+        "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
+        "inputs_sha256": "d75ad2820e813ad5100745ee8a5955a740ffccdde97f1ac1206e7c75504c519c"
+      },
       "state": "former"
     }
   ]
