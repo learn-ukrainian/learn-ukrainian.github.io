@@ -441,3 +441,21 @@ I replaced the inaccessible PDF addresses with the same editions. Yakovenko, Chu
 The PDF leaves for Yakovenko are 418 in §20, 416 in §31 and 524 in §§50 and 61. Kozatski sichi opens at 148 in §54 and 128 in §57. Sorochyntsi opens at 8 in Chukhlib. The manuscript link in §43 opens at 95 and the printed edition at 265. The citation for Augustus III is in note 11.
 
 The page version tool preserved the previous 0.9 and renewed the selection dated 29 December. Its public change note reads «Уточнили зміст листів і перебіг переговорів, виправили посилання й доповнили словник.» The language receipt and the biography test digest follow the corrected text.
+
+## 30 December 2026 · corrections to 0.9
+
+The narrative still has 63 paragraphs. The author’s notes retain the 937 original lookup numbers for the K index. The current 957 rows include 20 extra rows in additions.md. Changes in a neighbouring sentence or citation can change its source-order identifier even when its words stay the same.
+
+The scope of a gap matters. The article by Stanislavskyi supplies a region and a college. The account of the council reports a decision. Ohloblyn describes the soldiers’ morale. Paragraphs 4, 21, 24 and 34 and the corresponding notes now name what those accounts leave out. Paragraph 59 retains the explicit gap recorded by Horobets on p. 127. The account of the fortresses, the request for help, the Prut truce and the two definitions now stay within the cited passages. The bibliography follows the actual starts and ends of the adjacent essays on pp. 109–131 and 132–148. The photograph and both credits describe the 2014 view.
+
+The shared family heading still awaits the series lead’s option for «Сучасники». The entry now uses «Місця цієї історії» in place of «Куди можна поїхати». The places section now warns against travel and cites the separate entries for Respublikanets, Kapulivka and Oleshky. The closing guillemet already touches «вольностей» in the text, Markdown and expanded browser view.
+
+### Optional reading points
+
+1. Declined. Both excerpts appear on the buttons before the questions. Opening the cards in Chromium also showed the two follow-up prompts.
+2. Taken. Paragraph 32 now explains «товариство» and «гріб» at first use. Both have other everyday senses.
+3. Taken for «урочище», «бубон» and «бранець». Each is needed to follow the scene. The existing card on «курфюрстові» already opens in the 1733 entry.
+4. Taken. «Із цих», «із церкви» and «походив із Полтавщини» follow § 25. The sweep also applied § 24 to the author’s prose, leaving titles, paired «і … і» and quotations intact.
+5. Taken. The reference to Chukhlib in paragraph 34 distinguishes his account from Krman’s own words.
+6. Taken in part. Stanislavskyi enters as a historian in paragraph 4. Horobets and Yakovenko already enter by full name with an attribution and a linked work. There is no ambiguity about who participated in the events in paragraphs 39 and 59.
+7. Taken. Readers can now find Chukhlib’s «Август III Саксонський» in the bibliography as well as note 11.

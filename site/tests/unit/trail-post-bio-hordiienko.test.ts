@@ -54,7 +54,7 @@ test('person 49 cannot drop out between Mazepa and Orlyk or lose either route in
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '5189969ca2a63d6c5d2d9495cc3aeeb4be972f1672acd09d7ba2b51a5e9eca16',
+    '333499898ab37e707759490f3b701acf8539af9873472b60df34b33523f05dc7',
   );
   const route = markdownPaths().find((item) => item.params.person === slug);
   expect(route?.props.story.person).toBe(49);
@@ -166,8 +166,8 @@ test('missing author, licence or incorrectly scaled WebP breaks an illustration 
   }
 });
 
-test('series pass preserves standardized headings, sourced evidence, clean Ukrainian prose, media recordings, post-story section order, bound word punctuation, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_wording_regression, bio_wikipedia_citation_leak, bio_media_recording_drift, bio_html_post_story_section_order_drift, bio_orphaned_punctuation_after_glossary_word)', async () => {
-  expect(story.visit[0]).toBe('<h3>Куди можна поїхати</h3>');
+test('series pass preserves a neutral place heading, sourced evidence, clean Ukrainian prose, media recordings, post-story section order, bound word punctuation, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_wording_regression, bio_wikipedia_citation_leak, bio_media_recording_drift, bio_html_post_story_section_order_drift, bio_orphaned_punctuation_after_glossary_word)', async () => {
+  expect(story.visit[0]).toBe('<h3>Місця цієї історії</h3>');
   const visitHtml = story.visit.join('\n');
   for (const noteId of ['#ref-note12', '#ref-note13', '#ref-note14', '#ref-note15']) {
     expect(visitHtml).toContain(`href="${noteId}"`);
@@ -197,7 +197,7 @@ test('series pass preserves standardized headings, sourced evidence, clean Ukrai
     doc.write(html);
     const visitHeading = doc.querySelector('#now ~ h3');
     expect(visitHeading?.tagName).toBe('H3');
-    expect(visitHeading?.textContent).toBe('Куди можна поїхати');
+    expect(visitHeading?.textContent).toBe('Місця цієї історії');
     const mediaHeading = doc.querySelector('#media');
     expect(mediaHeading?.tagName).toBe('H3');
     const recordings = [...doc.querySelectorAll('a.record')];
