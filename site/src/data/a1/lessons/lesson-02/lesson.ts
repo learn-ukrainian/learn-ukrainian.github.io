@@ -270,7 +270,7 @@ export const exercises = {
     ], said('kit')),
   ],
   city: [
-    inTheCity('Which place do you hear after **це** in the first line?', 'metro-word', [
+    inTheCity('Which place comes after **це** in the first line?', 'metro-word', [
       ['the metro', true, 'The first line names the metro.'], ['a museum', false, 'You heard the name of the underground railway.'], ['a theatre', false, 'The speaker names a way to travel round the city.'],
     ], true),
     inTheCity('What’s the woman’s name in the second line?', 'oksana', [
@@ -308,7 +308,7 @@ export const exercises = {
     ask('Which word do you hear?', [
       ['не', true, 'The vowel is е, so the first consonant is hard.'], ['ні', false, 'With і the first consonant would be soft. You heard the hard one.'],
     ], said('ne'), hear('ne', 'question 4')),
-    reply('You hold the door for a woman with heavy bags. She says **Дя́кую!** How would you reply?', [
+    reply('You hold the door for a woman with heavy bags. How would you reply to what she says?', [
       ['pryvit', 'Приві́т!', false, NOTE.hi], ['welcome-reply', 'Будь ла́ска!', true, 'Будь ла́ска! is “You’re welcome!”'],
       ['diakuiu', 'Дя́кую!', false, 'You’d be saying “thank you” back. They’ve just thanked you.'],
     ], hear('welcome-thanks', 'question 5')),
@@ -356,7 +356,7 @@ export const lesson: Lesson = {
       id: 'at-olenas',
       title: 'At Olena’s',
       blocks: [
-        { p: '**це** is “this”. Ukrainian needs no word for “is” here, and none for “a” or “the”. So **Це кіт** (“This is a cat”) and **Ма́ма тут** (“Mum is here”) are whole sentences.' },
+        { p: '**це** is “this”, “that” or “it”. Ukrainian needs no word for “is” here, and none for “a” or “the”. So **Це кіт** (“This is a cat”) and **Ма́ма тут** (“Mum is here”) are whole sentences.' },
         { p: '**тут** is “here” and **там** is “there”.' },
         { p: 'The line under the photograph uses **а** to move from Mum to Dad. In English, **а** is usually “and”, sometimes “but”. There’s a different word for “and” in “Mum and Dad”. You’ll meet it in lesson 4.' },
         { pictures: [{ src: view('photograph'), alt: 'A framed photograph of a woman in red and a man with a beard', caption: caption('olena-this-is-mum') }] },
@@ -395,7 +395,7 @@ export const lesson: Lesson = {
       title: 'Hard and soft',
       blocks: [
         { p: 'Many Ukrainian consonants come in two kinds, hard and soft. The words **не** (“not”) and **ні** (“no”) start with the same letter, but the **Н** in **не** is hard and the **Н** in **ні** is soft. For a soft consonant, the middle of your tongue rises towards the roof of your mouth, as it does at the start of “yes”. It does this while you say the consonant, so don’t add a separate “y” after it.' },
-        { p: 'The vowel after the consonant tells you which it is. **Н**, **Л**, **С** and **Ц** are hard before **е** and soft before **і**.' },
+        { p: 'Here, the vowel after the consonant tells you which it is. **Н**, **Л**, **С** and **Ц** are hard before **е** and soft before **і**.' },
         { table: [
           ['**Н**', '**не** not', '**ні** no'], ['**Л**', '**Оле́на** Olena', '**лі́то** summer'],
           ['**С**', '**село́** village', '**сік** juice'], ['**Ц**', '**це** this', '**ціна́** price'],
@@ -457,12 +457,13 @@ export const lesson: Lesson = {
       id: 'thank-you',
       title: 'Thank you',
       blocks: [
-        { p: 'Olena offers Nina juice with “{olena-juice}”, then hands her a glass. Nina replies {guest-thanks} “Thank you.” Olena says {olena-offer} This time it means “You’re welcome.”' },
+        { p: 'Olena offers Nina juice with {olena-juice} (“Juice?”), then hands her a glass. Nina replies {guest-thanks} (“Thank you.”) Olena says {olena-offer} This time it means “You’re welcome.”' },
         { p: 'It can also mean “please”. At a café, **Сік, будь ла́ска.** (“Juice, please”) is all you need to place an order.' },
         { p: 'You can learn both phrases by ear before you know all the letters.' },
         { list: cards('diakuiu', 'bud-laska', 'you-are-welcome') },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Listen and choose what you’d say in each situation.', questions: exercises.situations } },
+        { row: said('olena-hi', 'guest-hi', 'you-yes-please') },
         { exercise: { kind: 'talk', name: 'A glass of juice', instruction: 'Listen to Olena and say your three lines aloud.', title: 'At Olena’s table', exchanges: exercises.talk, conversation: glass.conversation } },
       ],
     },

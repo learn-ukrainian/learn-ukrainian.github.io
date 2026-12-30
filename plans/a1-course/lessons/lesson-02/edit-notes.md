@@ -233,4 +233,8 @@ The public lesson supplies the English introductions, explanations, headings and
 
 The listening exercises retain whole answers, playable choices and the questions that fit the new pictures and conversations. The credits describe the voices and the art in this edition. The Ukrainian in the recordings, its stress marks and all audio files are the same as in the previous edition 1.1 draft.
 
+The reading led to the three English glosses of це, a qualification of the hard and soft rule, shorter phone questions and the same parentheses around both English glosses in the juice introduction. Three separate clips before exercise 13 let learners hear both greetings and the acceptance before playing the whole exchange. The browser showed replay buttons for метро and банк after the relevant answers in exercise 10, so both credits apply.
+
+The boots stay in exercise 8 as part of the back-door scene. The handwriting cards keep the public order. The course outline and unit-source note about С belongs with the course plan. The lesson sound table names the feedback clips, which the page plays after the learner answers.
+
 Questions for the owner: none

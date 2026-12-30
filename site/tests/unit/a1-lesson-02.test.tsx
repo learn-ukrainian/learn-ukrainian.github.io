@@ -350,6 +350,18 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     expect(exercises.talk.filter(({ speaker }) => speaker === 'You')).toHaveLength(3); // “your three lines”
   });
 
+  test('every juice dialogue clip has its own player before the whole take', () => {
+    const thankYou = lesson.parts.find(({ id }) => id === 'thank-you')!.blocks;
+    const practice = thankYou.findIndex((block) => 'exercise' in block && block.exercise.kind === 'talk');
+    expect(practice).toBeGreaterThan(0);
+    const preceding = new Set(thankYou.slice(0, practice).flatMap((block) => {
+      if ('row' in block) return block.row.map(({ url }) => url);
+      if ('p' in block) return parseProse(block.p, lesson.sounds).flatMap((token) => token.type === 'sound' ? [token.sound.url] : []);
+      return [];
+    }));
+    for (const { audioUrl, text } of exercises.talk) expect(preceding.has(audioUrl), text).toBe(true);
+  });
+
   test('defect class: a beginner meets a third meaning of будь ласка', () => {
     expect(strings({ lesson, exercises, words, own }).filter((text) => /\bhere you (are|go)\b/i.test(text))).toEqual([]);
   });

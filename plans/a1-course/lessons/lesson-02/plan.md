@@ -15,7 +15,7 @@ Nina visits Olena for the first time. She hears Mum call from the next room. The
 
 | Part | What the learner gets | Exercises | Minutes |
 | --- | --- | --- | ---: |
-| 1 At Olena’s | the meanings of це, тут, там and а, the photograph caption, the voice from the next room and the house caption | 1 | 5 |
+| 1 At Olena’s | це as “this”, “that” or “it”, the meanings of тут, там and а, the photograph caption, the voice from the next room and the house caption | 1 | 5 |
 | 2 Six letters | Н І Е С Ц Л, each with print, handwriting, a word and a video; five whole words | 2 to 5 | 13 |
 | 3 Hard and soft | what a soft consonant is; Н, Л, С, Ц before е and before і, four pairs by ear | 6, 7 | 7 |
 | 4 Yes, no and not | ні and не, a question by voice; Dad’s guess, the jug, the three parcels, the back door | 8 to 10 | 10 |
@@ -51,7 +51,7 @@ Why each person asks:
 
 A picture that shows an answer stands after the line that says it. Two captions belong to pictures and to no conversation: «Це ма́ма, а це та́то.» under the photograph and «Ма́ма тут, а та́то там.» under the house. The second returns in part 5 with «Це Оле́на, а це Ні́на.» and «сік».
 
-Two more conversations keep their lines. Part 6 plays the offer of juice, the thank-you and the reply, and exercise 13 plays all six turns. The thank-you at the door follows exercise 16.
+Two more conversations keep their lines. Part 6 plays the offer of juice, the thank-you and the reply in the introduction. The two greetings and the acceptance have their own buttons before exercise 13, which plays all six turns. The thank-you at the door follows exercise 16.
 
 ### Models
 
@@ -113,6 +113,8 @@ Two kinds of recordings: Anna Ohoiko’s and the computer voices Leda, Autonoe, 
 | літо | Anna Ohoiko | `2016/07/2-lito.mp3` |
 | не, ні, а, мак, кіно, ціна, метро, Ніна, Олена, Оксана | Leda | takes of 28 December 2026 or later, files of this lesson; [`voices.tsv`](voices.tsv) gives the reason for each |
 | Exercise 10 | PodorozhiUA | <https://podorozhiua.com/wp-content/uploads/2018/08/1.3-4-audio.mp3>, 17 seconds |
+
+After the learner answers the questions about the two places in exercise 10, the feedback plays the single-word recordings of метро and банк.
 
 Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-content/uploads/`. All are linked from free pages of ukrainianlessons.com; nothing comes from a paid page.
 
