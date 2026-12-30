@@ -1,47 +1,86 @@
 {
   "page": "a1/lesson-04",
-  "fingerprint": "sha256-v2-b64:jnyRIBcsGnzHGnLpQC5vj-m5M1KC_0OSw5812H6IFcI",
+  "fingerprint": "sha256-v2-b64:2-AFR_zryfmfR3uQWoYZf36sWCBwP3CBOlBdWdar7Pc",
   "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
-  "plan_sha256": "b3cf4982a5192394ecfaa6ada53453fe39a7a1ffdd4010d31c6c81bbde951aa7",
+  "plan_sha256": "2ab96b39a375b833ffb012c6a3b933da41c2fb87fc44b4bf80fdb2a4e6ced902",
   "model": "gemini-4-neon",
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "recordings_checked": false,
-  "could_count": 10,
+  "could_count": 9,
   "about_plan": [
-    "Exercise 4 (A forest or an elk?) and Exercise 15 Q2 are assigned to practise hearing hard vs. soft consonants using ліс / лось and пан / кінь, but because those pairs also differ in their vowels (and пан / кінь in their initial consonant), a learner can choose the right picture without hearing the final consonant contrast; only Exercise 5 isolates final palatalisation.",
-    "The plan lists рис under both \"Back from earlier lessons\" and \"To recognise only\", even though рис is not in the \"Words already taught\" lists for lessons 1–3; the page handles this safely by glossing рис inline in Section 2 and listing it under \"To recognise\" in Section 9.",
-    "Exercise 4 (A forest or an elk?) is planned to practise hearing hard and soft consonants, but neither pair (ліс/лось, пан/кінь) is a minimal pair: learners can choose the picture from the vowel or initial consonant without needing to hear the final hard/soft contrast (Exercise 5 carries that listening test).",
-    "The Lesson 4 plan states that До́брий день! has been known by ear since Lesson 1, whereas the Lesson 1 unit-source section lists only Приві́т! and Як спра́ви? by ear; ensure the updated Lesson 1 introduces До́брий день! by ear so this backward reference holds."
+    "2. The soft sign — Exercise 4. A forest or an elk?: The plan assigns Exercise 4 to practise \"hearing hard and soft consonants\" with ліс / лось and пан / кінь. Because these are not minimal pairs (ліс vs лось already differs in the vowel і/о, and пан vs кінь differs across the whole onset), a beginner can pick every answer from the first half of the word without attending to the hard vs soft final consonant. Exercise 5 genuinely tests the final consonant; Exercise 4 tests whole-word recognition.",
+    "Recordings: Recordings were compared with their words by a sound run and cannot be heard here, so audio was not judged.",
+    "plan.md, Words: 'рис' is listed both under 'Back from earlier lessons' (despite not appearing in 'Words already taught' for lessons 1–3) and under 'To recognise only' for lesson 4; the lesson page handles it cleanly by glossing 'рис' in part 2 and listing it under 'To recognise' in part 9.",
+    "plan.md, Planned words vs. Words: 'Planned words for Lesson 4' lists 'друг — friend; друзі = friends (use, read)', whereas the 'Words' section assigns 'друзі' to 'To recognise only' (which the page follows in part 9).",
+    "plan.md, Language checks: ULIF is cited for the meanings of 'ліс', 'лось', 'пан', 'кінь', 'пліт', and 'холодно', but ULIF has no short sense glosses for those headwords; those meanings are attested in СУМ-20 (where 'raft' is sense 2 of 'пліт'). Recordings were not judged because they cannot be heard here and are checked separately."
   ],
-  "must": [],
-  "sound_sha256": "sha256-b64:LiiH96Gaeeoiz8s4vI-crf4MjA478L6GN91-nxoLPQc",
+  "must": [
+    {
+      "place": "4. By hand — Г г (Join)",
+      "issue": "The caption contradicts the handwriting diagram right above it: the picture of га shows a lower join where the tail of г meets the lower-left side of the oval of а near the writing line (as also shown in магазин), not running up to the top of а at the middle line. A beginner following the text will draw an upper join that conflicts with the model.",
+      "status": "repaired",
+      "proof": "The drawn stroke runs from the writing line up to the middle line and over it, and the oval begins there and goes back to the left, as after м, л and н. The caption named only the first half; it now adds the second.",
+      "added": "The end of the wave runs up to the top of а. The oval then goes back to the left.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0,
+      "added_before": [
+        0,
+        0
+      ]
+    },
+    {
+      "place": "4. By hand — Й й (Join)",
+      "issue": "The caption contradicts the handwriting diagram right above it: the picture of йо shows a lower join where the exit stroke of й meets the lower-left side of the oval of о just above the writing line, not running up to the top of о at the middle line. A beginner following the text will draw a stroke that conflicts with the model.",
+      "status": "repaired",
+      "proof": "The drawn stroke runs from the writing line up to the middle line and over it, and the oval begins there and goes back to the left, as after м, л and н. The caption named only the first half; it now adds the second.",
+      "added": "runs up to the top of о. The oval then goes back to the left. The curved mark still comes last.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0,
+      "added_before": [
+        0,
+        0
+      ]
+    }
+  ],
+  "sound_sha256": "sha256-b64:DMzta-NkJ8YjVW67z-SxOt4kTW4jKutNB-vpQRVOEVc",
   "sound_check_run": {
-    "run_id": "24d1fd8e908e4a01b5f4c380c344b446",
-    "runner": "lead4-y04"
+    "run_id": "eb2419700f234bd7a881df19b22a891f",
+    "runner": "lead10-kh1"
   },
-  "response": "{\"fingerprint\": \"sha256-v2-b64:jnyRIBcsGnzHGnLpQC5vj-m5M1KC_0OSw5812H6IFcI\", \"plan_sha256\": \"b3cf4982a5192394ecfaa6ada53453fe39a7a1ffdd4010d31c6c81bbde951aa7\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Section 3 (Voiced and voiceless): Highlighting the changing consonant in го́лод / хо́лод and плід / пліт (as Section 1 highlights the new letters) would make it immediately clear why хо́лод appears in the Voiceless column here (initial х) while Exercise 6 right below sorts хо́лод into Voiced (final д).\", \"Section 8 (Friends): In \\\"A male friend is a друг and a female friend is a по́друга. The plural is дру́зі, ‘friends’.\\\", phrasing the second sentence as \\\"Friends together are дру́зі, ‘friends’.\\\" would avoid suggesting that по́друга has no feminine plural of its own (по́други).\", \"Section 9 (To recognise): Glossing лі́тера as \\\"letter (of the alphabet)\\\" (matching the plan) avoids any out-of-context ambiguity with a posted letter. Also, while пліт = \\\"raft\\\" is attested (ULIF synonyms; СУМ-20 sense 2), its primary everyday sense in Ukrainian is a wattle fence (СУМ-20 sense 1).\", \"Exercise 8 (Letters and words by hand): The final copying box is labelled \\\"Word to copy — добрий день\\\", whereas добрий день is a two-word greeting (matching the instruction \\\"then copy the greeting\\\").\"], \"about_plan\": [\"Exercise 4 (A forest or an elk?) and Exercise 15 Q2 are assigned to practise hearing hard vs. soft consonants using ліс / лось and пан / кінь, but because those pairs also differ in their vowels (and пан / кінь in their initial consonant), a learner can choose the right picture without hearing the final consonant contrast; only Exercise 5 isolates final palatalisation.\", \"The plan lists рис under both \\\"Back from earlier lessons\\\" and \\\"To recognise only\\\", even though рис is not in the \\\"Words already taught\\\" lists for lessons 1–3; the page handles this safely by glossing рис inline in Section 2 and listing it under \\\"To recognise\\\" in Section 9.\"]}\n{\"fingerprint\": \"sha256-v2-b64:jnyRIBcsGnzHGnLpQC5vj-m5M1KC_0OSw5812H6IFcI\", \"plan_sha256\": \"b3cf4982a5192394ecfaa6ada53453fe39a7a1ffdd4010d31c6c81bbde951aa7\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Section 3 (Voiced and voiceless), Exercise 6, Exercise 7, and Section 9: пліт is glossed as 'raft', which is attested in СУМ-20 and ВТС (sense 2), while its primary everyday sense (sense 1 in both dictionaries) is 'wattle fence'. Since пліт is recognition-only for the д/т contrast, 'raft' is acceptable, though 'fence' or 'wattle fence' is the more usual meaning learners will meet.\", \"Section 4 (Exercise 8. Letters and words by hand): the copy-box label reads 'Word to copy — добрий день' (singular 'Word' for a two-word phrase, lowercase and without '!'), while the instruction says 'then copy the greeting' and the audio button below reads 'До́брий день!'. Using 'Phrase to copy' or matching the capitalised greeting would read more consistently.\", \"Section 8 (Names and friends): 'What’s your name? (to a stranger)' alongside '(to a friend of a friend or a child)' could specify '(to an adult stranger)', since тебе́ is used with a child even when they are a stranger.\", \"Section 8 (Friends): 'A male friend is a друг and a female friend is a по́друга. The plural is дру́зі, “friends”.' Placing 'The plural is дру́зі' directly after по́друга may suggest it is also the morphological plural of по́друга (по́други); wording it as 'The general plural is дру́зі, “friends”' avoids that inference.\", \"Section 9 (To recognise): glossing лі́тера as 'letter (of the alphabet)' rather than bare 'letter' helps learners reviewing the list out of context avoid confusing it with a posted letter (лист).\", \"Section 2 (The soft sign), Exercise 4, and Exercise 15: лось is glossed as 'elk' (standard British English for Alces alces, matching the illustration and the course's British spelling), though North American beginners may expect 'moose' for the animal shown.\"], \"about_plan\": [\"Exercise 4 (A forest or an elk?) is planned to practise hearing hard and soft consonants, but neither pair (ліс/лось, пан/кінь) is a minimal pair: learners can choose the picture from the vowel or initial consonant without needing to hear the final hard/soft contrast (Exercise 5 carries that listening test).\", \"The Lesson 4 plan states that До́брий день! has been known by ear since Lesson 1, whereas the Lesson 1 unit-source section lists only Приві́т! and Як спра́ви? by ear; ensure the updated Lesson 1 introduces До́брий день! by ear so this backward reference holds.\"]}",
-  "response_sha256": "44a8b77e421a4c7f310e38977ae2bdf09b6a36d9d51607dfd2d8421c249a0301",
+  "response": "{\"fingerprint\": \"sha256-v2-b64:3GJfQaucmE1RoYEZJdZurdlJnrZjM04eGU_uBdqkSZM\", \"plan_sha256\": \"2ab96b39a375b833ffb012c6a3b933da41c2fb87fc44b4bf80fdb2a4e6ced902\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"4. By hand — Г г (Join)\", \"issue\": \"The caption contradicts the handwriting diagram right above it: the picture of га shows a lower join where the tail of г meets the lower-left side of the oval of а near the writing line (as also shown in магазин), not running up to the top of а at the middle line. A beginner following the text will draw an upper join that conflicts with the model.\", \"quote\": \"Join. The end of the wave runs up to the top of а.\"}, {\"place\": \"4. By hand — Й й (Join)\", \"issue\": \"The caption contradicts the handwriting diagram right above it: the picture of йо shows a lower join where the exit stroke of й meets the lower-left side of the oval of о just above the writing line, not running up to the top of о at the middle line. A beginner following the text will draw a stroke that conflicts with the model.\", \"quote\": \"Join. The turn to the right at the writing line runs up to the top of о. The curved mark still comes last.\"}], \"could\": [{\"place\": \"4. By hand — Exercise 8. Letters and words by hand\", \"issue\": \"The prompt label says singular \\\"Word to copy\\\" for the two-word greeting \\\"добрий день\\\" (and unlike the audio pills directly beneath it, \\\"добрий\\\" has no stress mark here, though omitting stress on a handwriting copy target is sensible). Changing \\\"Word to copy\\\" to \\\"Greeting to copy\\\" or \\\"Phrase to copy\\\" would match the instruction \\\"then copy the greeting\\\".\", \"quote\": \"Word to copy — добрий день\"}, {\"place\": \"4. By hand — Ь ь (A usual mistake)\", \"issue\": \"The wrong example shows a straight unlooped tall stem (like Latin b), whereas in standard Ukrainian copybooks handwritten small в has an upper loop; naming English b or showing a narrow loop would make the warning clearer.\", \"quote\": \"A usual mistake. If the stem rises above the middle line, ь looks like a handwritten в.\"}, {\"place\": \"6. A friend on the street — Exercise 10. Phrases and meanings\", \"issue\": \"In the phone screenshot (page-4.png), the five Ukrainian phrases and five English meanings appear in the exact same 1–5 order; if the live widget does not shuffle on load, learners can match them by position instead of meaning.\", \"quote\": \"Tap each phrase to hear it, then tap its meaning.\"}, {\"place\": \"8. Names and friends — Friends\", \"issue\": \"Putting \\\"The plural is дру́зі, “friends”.\\\" immediately after both друг and по́друга could make a learner assume дру́зі is also the plural of по́друга (an all-female group is по́други, while дру́зі is the plural of друг and mixed groups). Clarifying \\\"friends (general or mixed)\\\" would prevent that minor inference.\", \"quote\": \"A male friend is a друг and a female friend is a по́друга. The plural is дру́зі, “friends”.\"}, {\"place\": \"9. Words from this lesson — To recognise\", \"issue\": \"Glossing лі́тера simply as \\\"letter\\\" (without \\\"(of the alphabet)\\\", as in the plan) leaves a slight risk of confusion with a postal letter (лист) when reviewed out of context; and пліт is glossed with СУМ-20 sense 2 (\\\"raft\\\") rather than the more common sense 1 (\\\"wattle fence\\\"), though \\\"raft\\\" is attested in СУМ-20.\", \"quote\": \"- лі́тера letter\"}], \"about_plan\": [{\"place\": \"2. The soft sign — Exercise 4. A forest or an elk?\", \"issue\": \"The plan assigns Exercise 4 to practise \\\"hearing hard and soft consonants\\\" with ліс / лось and пан / кінь. Because these are not minimal pairs (ліс vs лось already differs in the vowel і/о, and пан vs кінь differs across the whole onset), a beginner can pick every answer from the first half of the word without attending to the hard vs soft final consonant. Exercise 5 genuinely tests the final consonant; Exercise 4 tests whole-word recognition.\"}, {\"place\": \"Recordings\", \"issue\": \"Recordings were compared with their words by a sound run and cannot be heard here, so audio was not judged.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:2-AFR_zryfmfR3uQWoYZf36sWCBwP3CBOlBdWdar7Pc\", \"plan_sha256\": \"2ab96b39a375b833ffb012c6a3b933da41c2fb87fc44b4bf80fdb2a4e6ced902\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Part 4, Exercise 8\", \"issue\": \"The prompt says 'Word to copy' for a two-word greeting ('добрий день'), and shows it lowercase without a stress mark or exclamation mark right above the audio button 'До́брий день!'. A label such as 'Greeting to copy' or 'Phrase to copy' would fit the instruction 'then copy the greeting'.\", \"quote\": \"Word to copy — добрий день\"}, {\"place\": \"Part 8, Friends\", \"issue\": \"After introducing both 'друг' and 'по́друга', saying 'The plural is дру́зі' could be phrased more precisely (e.g. 'For friends in general, or a mixed group, the plural is дру́зі'), since 'по́друга' also has its own plural 'по́други' for female friends.\", \"quote\": \"A male friend is a друг and a female friend is a по́друга. The plural is дру́зі, “friends”.\"}, {\"place\": \"Part 9, To recognise\", \"issue\": \"Glossing 'лі́тера' as 'letter (of the alphabet)' rather than bare 'letter' would prevent a learner reviewing the list out of context from confusing it with a postal letter ('лист').\", \"quote\": \"лі́тера letter\"}, {\"place\": \"Part 3 and Part 9\", \"issue\": \"'raft' is attested as sense 2 of 'пліт' in СУМ-20, though sense 1 ('wattle fence') is the more common everyday Ukrainian sense; noting that or keeping 'raft' only as a recognition pair is fine as planned.\", \"quote\": \"пліт raft\"}], \"about_plan\": [{\"place\": \"plan.md, Words\", \"issue\": \"'рис' is listed both under 'Back from earlier lessons' (despite not appearing in 'Words already taught' for lessons 1–3) and under 'To recognise only' for lesson 4; the lesson page handles it cleanly by glossing 'рис' in part 2 and listing it under 'To recognise' in part 9.\"}, {\"place\": \"plan.md, Planned words vs. Words\", \"issue\": \"'Planned words for Lesson 4' lists 'друг — friend; друзі = friends (use, read)', whereas the 'Words' section assigns 'друзі' to 'To recognise only' (which the page follows in part 9).\"}, {\"place\": \"plan.md, Language checks\", \"issue\": \"ULIF is cited for the meanings of 'ліс', 'лось', 'пан', 'кінь', 'пліт', and 'холодно', but ULIF has no short sense glosses for those headwords; those meanings are attested in СУМ-20 (where 'raft' is sense 2 of 'пліт'). Recordings were not judged because they cannot be heard here and are checked separately.\"}]}\n",
+  "response_sha256": "07eadf5fa2e08e90d7195ba9b1f40a15a1c2decaa8b58519474e2f59c4ea8311",
   "verdicts": {
-    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14965#issuecomment-8154363016",
-    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14965#issuecomment-8156191909"
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14774#issuecomment-8194554004",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14774#issuecomment-8194732639"
   },
-  "must_count": 0,
+  "must_count": 2,
+  "before_fingerprint": "sha256-v2-b64:3GJfQaucmE1RoYEZJdZurdlJnrZjM04eGU_uBdqkSZM",
   "writer": "claude-opus-5-6",
   "editor": "gpt-6.3-astra",
   "reviewer": "gemini-4-neon",
-  "recorded_at": "2026-12-28T14:53:53Z",
+  "recorded_at": "2026-12-29T17:51:26Z",
   "step_timestamps": {
     "sources": "2026-12-23T22:18:09Z",
-    "plan": "2026-12-24T22:17:13Z",
-    "write": "2026-12-24T22:18:25Z",
-    "edit": "2026-12-24T22:27:13Z",
-    "auto_checks": "2026-12-28T15:26:57Z",
-    "sound": "2026-12-28T14:32:03Z",
-    "teacher_read": "2026-12-28T14:53:53Z",
-    "teacher_repairs": "2026-12-28T14:56:58Z",
-    "teacher_reread": "2026-12-28T15:18:08Z",
-    "ukrainian_check": "2026-12-28T14:59:37Z",
-    "final_read": "2026-12-28T16:03:56Z",
-    "publish": "2026-12-28T16:04:34Z"
-  }
+    "plan": "2026-12-29T17:10:52Z",
+    "write": "2026-12-29T17:10:53Z",
+    "edit": "2026-12-29T17:10:54Z",
+    "auto_checks": "2026-12-29T17:58:22Z",
+    "sound": "2026-12-29T17:21:54Z",
+    "teacher_read": "2026-12-29T17:36:06Z",
+    "teacher_repairs": "2026-12-29T17:39:50Z",
+    "teacher_reread": "2026-12-29T17:51:26Z",
+    "ukrainian_check": "2026-12-29T17:48:57Z",
+    "final_read": "2026-12-29T17:55:24Z",
+    "publish": "2026-12-29T17:58:24Z"
+  },
+  "task": [
+    "lead10-teach04b",
+    "lead10-teach04c"
+  ]
 }

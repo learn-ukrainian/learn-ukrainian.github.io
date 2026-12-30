@@ -5,7 +5,7 @@ The title is the one in `plans/a1-course/lessons.tsv`. “The alphabet and the v
 Page: `/a1/lesson-01/`, public since 25 December 2026. Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
 Design: Trail Post. The page is the template every A1 lesson uses, `site/src/trail-post/lesson/`; `site/src/trail-post/shell/design.md` says how to add a lesson.
 Text: `plans/a1-course/lessons/lesson-01-text/lesson.md` at 59c53cd132 (PR #14336), with the changes below.
-Afterwards the learner has met all 33 letters, hears the six vowels and the stress of a word, and can say hello and give a name.
+Afterwards the learner has met all 33 letters, hears the six vowels and the stress of a word, and can say hello, give a name and ask for one.
 
 ## Order
 
@@ -15,6 +15,35 @@ Afterwards the learner has met all 33 letters, hears the six vowels and the stre
 4. Hello, and your name; exercises 14 to 17
 5. Words; exercise 18
 6. A short check: exercise 19
+
+## Conversations
+
+The owner of the course chose the scene of exercise 16. No spoken line changes without the owner. Every line has its own sound and its English beside it before the whole is played (`linesFirst`).
+
+**The name pattern**, part 4. A stranger asks and the learner answers with their own name.
+
+| Who | Line |
+| --- | --- |
+| Stranger | Як вас зва́ти? |
+| You | Мене́ зва́ти … |
+
+**Two strangers**, exercise 16. The learner is Olena and sits at a table for two at a language class. Her partner has just arrived.
+
+| Who | Line |
+| --- | --- |
+| Ivan | До́брий день! |
+| You | До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти? |
+| Ivan | Мене́ зва́ти Іва́н. |
+| You | Ду́же приє́мно! |
+
+Іва́н and Оле́на are known by ear from part 3. The cards of the exercise show the Ukrainian line only. So a small table just before it has the four lines with the speaker, the English and a button, sorted by speaker: Ivan’s two, then the learner’s two. The order of the conversation is still for the learner to find.
+
+**You and Anna**, exercise 17. Anna Ohoiko’s three lines have a button each, and the learner says the other three aloud. No button plays the whole.
+
+| Scene | Model | What it supplies |
+| --- | --- | --- |
+| Two strangers | Ukrainian Lessons Podcast 1-03, *How to Introduce Yourself in Ukrainian*, `ext-ulp_youtube-301` | Two people exchange names, and the introduction gets its reply |
+| Two strangers | 5 Minute Ukrainian 1-21, *How to introduce yourself in Ukrainian*, `ext-ulp_youtube-110` | Someone gives their own name first and then asks |
 
 ## Pictures
 
@@ -46,12 +75,12 @@ These three are prints by GPT-6.3 Astra (OpenAI Codex, 14 December 2026) in `sit
 | 13 Type the word | TypeWords | spelling by ear on Ukrainian keys | 6 |
 | 14 Five phrases | MatchUp | what each phrase means | 5 |
 | 15 What do you say? | Quiz | the right phrase for a situation | 4 |
-| 16 Put the talk in order | Order | the course of a first meeting | 4 |
-| 17 Talk with Anna | DialogueBox | saying one's own lines | 5 |
+| 16 Two strangers | Order | greeting back, giving one’s name, asking for a name and answering it | 4 |
+| 17 You and Anna | DialogueBox | saying one's own three lines | 6 |
 | 18 Family, food, places | GroupSort | the meaning of twelve words | 12 |
 | 19 Five questions | Quiz | a look back at the whole lesson | 5 |
 
-Nineteen exercises, fourteen types, 107 items. All types are the site's own.
+Nineteen exercises, fourteen types, 108 items. All types are the site's own.
 Two small wrappers are not new types. `StressWords` runs `PracticeStress` through a list, because that component shows one word and waits for a parent.
 `MatchUpAloud` adds sound and English labels to `MatchUp`, which itself must keep the settings of the shared activity kit.
 No exercise asks which consonant makes which sound. Letters of later lessons are only recognised by shape, or stand inside a whole word that is heard.
@@ -108,26 +137,23 @@ All other forms and stress marks are those of the reviewed text.
 
 ## Sound
 
-71 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
+The page plays 78 files of `site/public/audio/a1/lesson-01/`: 44 by Anna Ohoiko and 34 computer takes of 28 December 2026 or later. Nobody else is heard. Each word, phrase and exercise item has one unbroken recording.
 
-| Voice | Recordings | Licence or source |
-| --- | ---: | --- |
-| Anna Ohoiko | 42 | free pages of ukrainianlessons.com |
-| Halia Raptova, Shtooka | 16 | CC BY 3.0 US |
-| Zhenia Muzyka, Shtooka | 7 | CC BY 3.0 US |
-| Svitlana Churak, Shtooka | 2 | CC BY 3.0 US |
-| Tohaomg, Lingua Libre | 3 (the vowels О and Е, Київ) | CC BY-SA 4.0 |
-| Andriana, Lingua Libre | 1 (the vowel И) | CC0 |
+| Voice | Recordings | Source |
+| --- | --- | --- |
+| Anna Ohoiko | 44 words and phrases | free pages of ukrainianlessons.com; the address of each page is in `lesson.ts`, of each file in [`voices.tsv`](voices.tsv) |
+| Leda, computer | 20 words and names, the six vowels, the learner’s lines | Google Gemini |
+| Puck, computer | the lines of the stranger and of Ivan | Google Gemini |
 
-Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
-`metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.775 s, with 0.03 s of fade-in) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
-кіт and кит are Anna Ohoiko’s `1.kit_.mp3` (0.080 to 0.630 s) and `63.kyt_.mp3` (0.150 to 0.710 s) from her page about animals. Halia Raptova’s і and и lie close together: her кит says кіт, and her дім was heard as дим. The vowels of nine pairs were measured on 25 December 2026, and Anna Ohoiko’s pair is the furthest apart (F1 293 and 392 Hz, F2 2475 and 2017 Hz). кит is not in `words.tsv`; here it stands with its meaning. сік and сир are Anna Ohoiko’s too, because Halia Raptova’s сир has the same narrow и.
-`anna-hello` has one speaker, Anna Ohoiko, and one join: «Добрий день! Мене звати Анна.» is one take, the opening of her podcast episode 1-03 (30.42 to 32.82 s), and after 0.35 s comes «Як вас звати?» from her phrase page. No free recording was found that has all three sentences together.
-Anna Ohoiko’s recordings come first, then Wikimedia Commons. No free recording of тема or Київ alone was found on her site. Київ is Tohaomg’s (0.28 to 0.86 s), because the end of the word was missing in Zhenia Muzyka’s.
-зебра is Anna Ohoiko’s `36.zebra_.mp3` (0.29 to 0.98 s), and the vowel е is Tohaomg’s `Е.wav` (0.205 to 0.72 s). `tut` was made again from Anna Ohoiko’s `33_tut.mp3`, whole and only louder, because the earlier file could not be matched with its original beyond doubt.
-`ya-tut` starts 0.48 s into Anna Ohoiko’s `Я-тут.wav`: before that a trace of «м» is heard.
-In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
+Her recordings come first. A word gets a computer take when she has none of it alone: абе́тка, ґу́дзик, журна́л, лимо́н, меню́, склад, теа́тр, те́ма, центр, вас, the names, Ки́їв and Украї́на.
+метро́, є́вро and Украї́на exist in her recordings only as a part of a longer phrase, so these three are computer takes too.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
+Each conversation is one take, and every line is cut from it. [`recordings.tsv`](recordings.tsv) names the model, the instruction and the raw take of each computer recording.
+кіт and кит, and сік, сир and суп, are told apart by ear, so one speaker says them all, Anna Ohoiko. кит is not in `words.tsv`; here it stands with its meaning.
+`anna-hello` is one take, the opening of her podcast episode 1-03.
+Her чай, ка́ва, молоко́ and суп are her whole files, only louder.
+
+**Files for other lessons.** The public editions of lessons 2, 3 and 5 to 10 still play 17 older files of this folder: `abetka`, `andrii`, `gudzyk`, `ivan`, `kava`, `kyiv`, `metro`, `moloko`, `oksana`, `olena`, `sup`, `teatr`, `vowel-a`, `vowel-i`, `vowel-u`, `yevro` and `zhurnal`. This page plays none of them. They keep their names, their rows in `voices.tsv` and their speakers in `forOtherLessons` in `lesson.ts`, and the takes of this page have names such as `ivan-leda`. An older file goes when the last of its lessons has another recording.
 
 ## Art
 
@@ -138,6 +164,6 @@ Consonants have no recording of their own: the free ones add a vowel, which woul
 
 ## Open
 
-- `receipt.json` holds the result of the sound check for each file, and the name of the person who listened where the check was in doubt.
+- `receipt.json` holds the result of the sound check for each file.
 - The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
 - The handwriting is drawn for this lesson. A teacher should look at the letters named under “Handwriting”.

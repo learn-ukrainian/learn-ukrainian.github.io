@@ -43,10 +43,25 @@ const sky = box(0, 0, 300, 180, '#95d5cb') + dot(240, 40, 26, gold)
   + line('M0 113 Q75 35 147 106 Q235 50 300 94 V180 H0Z', '#789747', 'none');
 const water = box(0, 118, 300, 62, '#236c94') + repeat(8, i =>
   at(i * 35, 136 + (i % 3) * 13, line('M0 0 Q12 6 27 0', 'none', paper)));
-const first = sky + at(46, 69, mother) + at(124, 69, father) + at(246, 94, child, .66)
-  + box(0, 142, 300, 38, '#ebcc94') + at(187, 120, cat, .84);
-const second = sky + at(45, 99, child, .66) + at(152, 74, mother) + at(238, 74, father)
-  + box(0, 148, 300, 32, '#f5cb91') + at(95, 125, cat, .84);
+const crown = (fill: string) => line('M-25 -20 L-28 -48 L-13 -35 L0 -54 L13 -35 L28 -48 L25 -20 Q0 -28 -25 -20Z', fill);
+const violet = '#8a6fa8';
+const blue = '#236c94';
+// At the party every child wears a paper crown. Mariia is the one in blue.
+const guests = [sitter('#ebcc94', ink, 'fringe') + crown(teal), sitter(violet, '#6d3423', 'bun') + crown(paper)];
+const mariia = sitter(blue, '#9d4c27', 'fringe') + crown(gold);
+const first = sky + at(44, 73, mother) + at(114, 73, father) + at(172, 101, guests[0], .52) + at(214, 101, guests[1], .52)
+  + at(262, 96, mariia, .62) + at(262, 126, cat, .56)
+  + line('M243 124 Q247 141 262 141 Q277 141 281 124', 'none', ink, 10) + line('M243 124 Q247 141 262 141 Q277 141 281 124', 'none', blue, 6)
+  + box(0, 142, 300, 38, '#ebcc94');
+// Mariia’s mum from behind: hair in place of the face, and one arm held out to the children.
+const back = line('M-18 42 Q-36 46 -48 58', 'none', ink, 15) + line('M-18 42 Q-36 46 -48 58', 'none', red, 11) + dot(-51, 61, 6, '#f7be84') + line('M-31 78 Q-33 26 0 25 Q33 26 31 78 Z', red)
+  + line('M-26 -5 Q-26 -35 0 -35 Q26 -35 26 -6 V6 Q24 33 0 33 Q-26 30 -26 -5Z', '#6d3423') + dot(0, -30, 15, '#5a2a1c')
+  + line('M-15 6 Q-10 22 0 25 M15 6 Q10 22 0 25', 'none', '#5a2a1c', 2);
+const flower = (x: number, y: number, fill: string) => line(`M${x} ${y} v14`, 'none', '#3f6b35', 2) + dot(x, y, 4.5, fill) + dot(x, y, 1.6, paper);
+const second = sky + line('M0 128 Q80 108 160 122 Q230 134 300 116 V180 H0Z', '#a9b85f', 'none')
+  + line('M66 128 Q84 140 101 127 M133 127 Q148 140 164 124 M190 130 L195 134', 'none', '#f7be84', 5)
+  + at(246, 74, back) + at(48, 103, mariia, .56, -8) + at(117, 101, guests[1], .56, 7) + at(177, 98, guests[0], .56, -6)
+  + box(0, 146, 300, 34, '#789747') + repeat(10, i => flower(14 + i * 30, 150 + (i % 3) * 6, [red, gold, violet][i % 3]));
 const motherCrop = sky + at(145, 78, mother, 1.35);
 const friends = sky + at(85, 84, sitter('#236c94', '#934923', 'fringe'), 1.25) + at(216, 84, sitter(teal, ink, 'bun'), 1.25);
 const shop = sky + box(14, 33, 272, 138, '#c96736') + box(23, 45, 254, 117, '#ffe4a0')
@@ -64,8 +79,8 @@ const small = sky + box(0, 132, 300, 48, '#dbad78') + at(95, 123, cat, .55)
 const portrait = sky + at(145, 108, cat, 1.85) + line('M117 129 L170 142 L171 124 L117 144Z', red);
 
 export const prints = {
-  family: picture(first, 'From left to right, a woman in red, a man in green, a ginger cat and a child in yellow.'),
-  other: picture(second, 'In the next photo the child sits on the left, then the cat, the woman in red and the man in green.'),
+  family: picture(first, 'From left to right, a woman in red, a man in green with a beard and three children in paper crowns. The child in blue on the far right is holding a ginger kitten.'),
+  other: picture(second, 'In a garden a woman in red, seen from behind, is leading three children in paper crowns by the hand. The child in blue is on the far left.'),
   mother: picture(motherCrop, 'The woman in red from the photograph'),
   friends: picture(friends, 'Two friends, one in blue and one in green'),
   cat: picture(portrait, 'A ginger cat with a red bow'),
@@ -74,8 +89,8 @@ export const prints = {
   city: picture(city, 'A view of Kyiv with golden domes and a bridge over the river'),
   sea: picture(sea, 'A single sailing boat on the open sea'),
 };
-export function pointed(x: number, y: number, alt: string) {
-  return picture(first + at(x, y, line('M-11 0 H11 L0 16Z', red, paper)), alt);
+export function pointed(x: number, y: number, alt: string, angle = 0) {
+  return picture(first + at(x, y, line('M-11 0 H11 L0 16Z', red, paper), 1, angle), alt);
 }
 
 const print = (body: string) => box(-9, -9, 318, 202, paper) + body;

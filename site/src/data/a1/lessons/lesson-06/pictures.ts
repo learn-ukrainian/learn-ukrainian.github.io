@@ -53,23 +53,46 @@ function portrait(woman: boolean) {
       '<path d="M-47 10Q-28 41 0 31Q32 37 47 7Q41 58 0 58Q-41 56 -47 10" fill="@line"/>'}`;
 }
 
+/** Mariia as a child: an apron far too big for her, and her hair tied up in a scarf. */
+const girl = `<path d="M-84 140Q-92 60 -28 50H28Q92 60 84 140" fill="@indigo"/>
+  <path fill="#f3b078" d="M-13 28V50Q0 64 13 50V28"/>
+  <path d="M-30 51Q-64 62 -70 90L-84 140H84L70 90Q64 62 30 51Q22 76 0 76T-30 51Z" fill="@milk"/>
+  <path d="M-52 78L-58 120M52 78L58 120M-24 88V122M0 92V122M24 88V122" fill="none" stroke-width="2" opacity=".5"/>
+  <ellipse rx="46" ry="50" cy="-10" fill="#f3b078"/>
+  <path d="M-47 -14Q-20 -26 -4 -47Q14 -26 47 -14L42 -42H-42Z" fill="@brown"/>
+  <path d="M-52 -18Q-58 -76 0 -80Q58 -76 52 -18Q30 -46 0 -48Q-30 -46 -52 -18Z" fill="@red"/>
+  <path d="M-8 -74Q-34 -106 -42 -86Q-44 -72 -8 -74M8 -74Q34 -106 42 -86Q44 -72 8 -74" fill="@red"/><circle cy="-76" r="9" fill="@red"/>
+  <g fill="@milk" stroke="none"><circle cx="-34" cy="-50" r="4"/><circle cx="-12" cy="-61" r="4"/><circle cx="12" cy="-61" r="4"/><circle cx="34" cy="-50" r="4"/></g>
+  <circle cx="-17" cy="-6" r="3.5"/><circle cx="17" cy="-6" r="3.5"/><path d="M0 0L-4 9H3" fill="none"/>
+  <path d="M-15 19Q0 34 15 19" fill="none" stroke="@roof" stroke-width="4"/>`;
+
 export const closeUp = draw('A phone screen filled with a patch of bright red and a few darker red streaks.',
   linen + `<rect x="64" y="65" width="472" height="210" rx="28" fill="@line"/>
   <svg x="98" y="78" width="418" height="184" viewBox="-90 -16 42 18" overflow="hidden">${soup}</svg>
   <circle cx="81" cy="170" r="5" fill="@sky"/>`);
 
-export const counter = draw('Mariia, in a white blouse and red necklace, serves the red soup at the school. The swirl of cream and dill is in the middle of the bowl.',
+export const counter = draw('An old photo. A little girl in an enormous white apron, her hair tied up in a red scarf, serves the red soup at the school. The swirl of cream and dill is in the middle of the bowl.',
   `<rect width="600" height="340" fill="@wall"/><path d="M25 16H575V228H25Z" fill="@sky"/>
   <circle cx="114" cy="95" r="42" fill="@glow"/>
   <path d="M25 180L108 131L187 180L305 108L415 163L489 128L575 179V228H25" fill="@hill"/>
   <path d="M197 16V228M409 16V228M25 80H575" stroke="@milk" stroke-width="10"/>
-  ${place(294, 108, portrait(true))}
+  ${place(294, 106, girl)}
   <rect y="231" width="600" height="110" fill="@deep"/>
   ${repeat(10, i => place(30+60*i, 310, flower, .75))}
   <path d="M207 204Q136 262 220 272L244 235M382 202Q461 259 375 272L349 235" fill="@milk"/>
   ${place(299, 227, bowl, 1.07)}
   <path d="M204 250q-15 34 39 35q15 -5 0 -14l-20 -9q-7 -32 -19 -12M392 250q15 34 -39 35q-15 -5 0 -14l20 -9q7 -32 19 -12" fill="#f3b078"/>
   ${place(506, 208, fruit, .7)}`);
+
+export const lunch = draw('A photo of the table by the café window. The bowl of red soup is in the middle. A striped awning hangs outside, and the corner of a blue phone with two lenses shows at the bottom right.',
+  `<rect width="600" height="340" fill="@wall"/><path d="M50 16H550V214H50Z" fill="@sky"/>
+  <path d="M50 190L150 150L250 186L380 140L550 192V214H50Z" fill="@hill"/>
+  ${repeat(10, i => place(50+50*i, 16, `<path d="M0 0H50V50Q25 78 0 50Z" fill="${i%2 ? '@milk' : '@red'}"/>`))}
+  <path d="M300 16V214M50 214H550" stroke="@deep" stroke-width="10"/>
+  <rect y="222" width="600" height="118" fill="@gold"/>
+  <path d="M130 262L300 232L470 262L300 330Z" fill="@milk"/><path d="M156 262L300 238L444 262L300 317Z" fill="none" stroke="@red"/>
+  ${place(300, 208, bowl, .98)}
+  ${place(548, 322, camera, 1, -8)}`);
 
 const slip = (body: string) => `<rect x="-90" y="-70" width="180" height="140" rx="4" fill="@milk"/>
   <rect x="-81" y="-61" width="162" height="114" fill="@sky" stroke="none"/>${body}`;

@@ -115,14 +115,16 @@ def test_a_line_without_its_own_button_is_caught(tmp_path: Path) -> None:
 
 def test_a_talk_comes_after_its_lines(tmp_path: Path) -> None:
     """Defect class: the button of a speaking exercise plays lines that the learner has not met, as one recording or line
-    after line. A single recorded line is no conversation, and the button does not play a silent line."""
+    after line. A single recorded line is no conversation, and the button does not play a silent line. A talk with
+    ``conversation: false`` has no button for the whole."""
     silent = [f"“{ASKS}” {SILENT}", f"“{SAYS}” {SILENT}"]
     one = play("whole", f"{ASKS} {SAYS}")
-    for more in ({"conversation": one}, {"conversation": False}, {}):
+    for more in ({"conversation": one}, {}):
         exercise = talk(ASKS, SAYS, "Дя́кую!", recorded=(ASKS, SAYS), **more)
         assert faults(tmp_path, exercise + table(ASKS, SAYS)) == silent
         assert faults(tmp_path, table(ASKS, SAYS) + exercise) == []
     assert faults(tmp_path, talk(ASKS, SAYS, recorded=(ASKS,))) == []
+    assert faults(tmp_path, talk(ASKS, SAYS, recorded=(ASKS, SAYS), conversation=False)) == []
 
 
 def test_the_recording_of_a_talk_says_only_its_lines(tmp_path: Path) -> None:
