@@ -296,7 +296,7 @@
 
 | № | Уточнення | Слова джерела |
 |---|---|---|
-| 16 | Кримський і енциклопедія по-різному датують потрапляння до гарему. | «ще перед тим; як він запанував на султанському престолі (1520)» [Кримський 1924, с. 186][s84]<br>«captured by Crimean Tatars in 1520» [ЕУ, Roksoliana][s16] |
+| 16 | Кримський і енциклопедія по-різному датують потрапляння до гарему. | «ще перед тим, як він запанував на султанському престолі (1520)» [Кримський 1924, с. 186][s84]<br>«captured by Crimean Tatars in 1520» [ЕУ, Roksoliana][s16] |
 | 19 | Венеційці називали її русинкою. | «Gli altri sono ancora nel serraglio, nati d’ un’altra madre di Russia» [Альбері, т. 1, с. 29][s20]<br>«di nazione russa, tanto amata da sua maestà» [Альбері, т. 1, с. 74–75][s22]<br>«dalla presente Sultana, ch’è di Russia» [Альбері, т. 1, с. 115][s21]<br>«родом русинка (українка)» [Кримський 1924, с. 184, прим. 2][s15] |
 | 24 | Подряпини згадані раніше в оповіді. У відповіді йдеться про зіпсоване обличчя. | «le graffiò tutta la faccia e la scapigliò» [Альбері, т. 1, с. 75][s22]<br>«essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli» [Альбері, т. 1, с. 75][s22] |
 | 26 | У звіті Лудовізі — Магнесія. У хронології — Маніса. | «DANIELLO DE’ LUDOVISI A DÌ 3 GIUGNO DEL 1534» [Альбері, т. 1, с. 1][s25]<br>«Tiene egli il sangiaccato di Magnesia appresso Scio, e con lui si ritrova la madre» [Альбері, т. 1, с. 29][s20]<br>«1534 Mahidevran leaves the harem, following her son Mustafa to Manisa» [Єрмоленко, ред. 2010, с. 275][s3] |
