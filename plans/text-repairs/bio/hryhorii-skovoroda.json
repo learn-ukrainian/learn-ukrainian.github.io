@@ -1,0 +1,55 @@
+{
+  "schema": "text-repairs.v1",
+  "page": "bio/hryhorii-skovoroda",
+  "repairs": [
+    {
+      "date": "2026-12-30",
+      "before_sha256": "75f5c01223ec60b3f2bc574c82b6f5b1cadac506e473e9cdb23875c0618c0823",
+      "after_sha256": "fc44d2750aef2897a300c8e9fff5690e8860c61ec8b4228a44987ae18e289f52",
+      "sentences": [
+        {
+          "old": "Життєпис написано зі слів учителя та власної пам’яті учня (абзац 9).",
+          "new": "Життєпис написано зі слів учителя та власної пам’яті учня (абзац 9). Назви в ньому пізніші, імперські: «Малою Росією» Лівобережну Україну називали в Російській імперії, а намісництва тут запровадили лише 1781 року, коли скасували полковий устрій. 1722 року Чорнухи належали до Гетьманщини (абзац 10).",
+          "point": "1 (СК2): Exercise «Хто це розповідає», the year of birth",
+          "authority": "Ковалинський, «Життя Григорія Сковороди», с. 1; Хлібовська та інші, «Історія України», 8 клас, 2025, § 44, с. 216",
+          "comparison": {
+            "task": "<comparison bio/hryhorii-skovoroda>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/hryhorii-skovoroda>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Квітень 1794 · Іванівка",
+          "new": "Весна 1794 · Іванівка",
+          "point": "2 (СК3): Map",
+          "authority": "Лист 79, «З Іванівки до Санкт-Петербурга, 2 квітня 1794 р.»: Повна академічна збірка творів, с. 1186–1187",
+          "comparison": {
+            "task": "<comparison bio/hryhorii-skovoroda>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/hryhorii-skovoroda>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Поруч із притчею стоїть інше речення Сковороди: «Щастя в серці, серце в любові» (абзац 68).",
+          "new": "Із цією притчею перегукується речення Сковороди з іншої книжки, «Вступні двері до християнської добронравності»: «Щастя в серці, серце в любові» (абзац 68).",
+          "point": "3 (СК4): A sentence under the parable",
+          "authority": "«Вступні двері до християнської добронравності», https://www.ukrlib.com.ua/books/printit.php?tid=3676",
+          "comparison": {
+            "task": "<comparison bio/hryhorii-skovoroda>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/hryhorii-skovoroda>",
+            "sha256": "<digest>"
+          }
+        }
+      ]
+    }
+  ]
+}

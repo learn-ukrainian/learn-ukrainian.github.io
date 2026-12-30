@@ -1,0 +1,143 @@
+{
+  "schema": "text-repairs.v1",
+  "page": "bio/viktoriia-amelina",
+  "repairs": [
+    {
+      "date": "2026-12-30",
+      "before_sha256": "f1b81e6870c90f1a0d81c82f2e77a25bd4d03a8cbfcf5718692226363ce74e0f",
+      "after_sha256": "729c3fd3fa0e2d458c8606f6d1fc4d4a08413d9e14e483eb0cc0d1948eb58d49",
+      "sentences": [
+        {
+          "old": "Г містить відповідні уривки з роману.",
+          "new": "Г містить відповідні уривки з роману. А — про наближення Революції Гідності й розстрілів на Майдані в романі.",
+          "point": "24 (АМ1): Notes 13 and 14–15",
+          "authority": "Розмова з Вікторією Амеліною, Український ПЕН, 28 травня 2020",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "В оповіді названо тему твору без окремого твердження про дослівний переклад латинської частини назви.",
+          "new": "Речення про вибір Кості наведено дослівно за А. В оповіді названо тему твору без окремого твердження про дослівний переклад латинської частини назви.",
+          "point": "24 (АМ1): Notes 13 and 14–15",
+          "authority": "Розмова з Вікторією Амеліною, Український ПЕН, 28 травня 2020: «І Костя обирає між власним комфортом, за який так боровся, та іншими, яких так старанно не бачить»",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Там само про наближення Революції Гідності й розстрілів на Майдані в романі.",
+          "new": "",
+          "point": "24 (АМ1): Notes 13 and 14–15",
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Речення про вибір Кості наведено дослівно.",
+          "new": "",
+          "point": "24 (АМ1): Notes 13 and 14–15",
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Книжку «Дивлячись на жінок, які дивляться на війну» Вікторія не встигла дописати; її впорядкували Алекс і кілька письменників, а 25 червня 2025 року книжці посмертно присудили премію імені Джорджа Орвелла (абзаци 109–112).",
+          "new": "Книжку «Дивлячись на жінок, які дивляться на війну» Вікторія не встигла дописати; її впорядкували Алекс і кілька письменників, а 25 червня 2025 року за цю книжку Вікторії посмертно присудили премію імені Джорджа Орвелла (абзаци 109–112).",
+          "point": "26 (АМ3): The Orwell prize",
+          "authority": "«Збруч», 28 червня 2025, https://zbruc.eu/node/121776: «посмертно нагороджена премією Джоржа Орвелла»",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Дати читання та подальшу долю Сенцова в оповіді не подано.",
+          "new": "Дати читання та подальшої долі Сенцова в оповіді не подано.",
+          "point": "28 (АМ5): «Що залишилося невідомим»",
+          "authority": "Judged point АМ5",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Про родину Станіслава Лема, «Високий Замок» і роки проживання в львівському будинку йдеться в Енциклопедії Сучасної України, нарисі «Локальної історії» та публікації «Посестер».",
+          "new": "Про родину Станіслава Лема, «Високий замок» і роки проживання у львівському будинку йдеться в Енциклопедії Сучасної України, нарисі «Локальної історії» та публікації «Посестер».",
+          "point": "30 (АМ7), 32 (АМ9): The title «Високий замок», four places",
+          "authority": "Український правопис, 2019, § 23, п. 1.5, с. 25–28: «Він жив у Львові»; judged point АМ7 (title of the book)",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Родина Лемів, квартира на вулиці Браєрівській, «Високий Замок», нацистська окупація 1941 року",
+          "new": "Родина Лемів, квартира на вулиці Браєрівській, «Високий замок», нацистська окупація 1941 року",
+          "point": "30 (АМ7): The title «Високий замок», four places",
+          "authority": "Judged point АМ7 (title of the book)",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Біографія, «Високий Замок», нацистська окупація Львова 1941–1944 років",
+          "new": "Біографія, «Високий замок», нацистська окупація Львова 1941–1944 років",
+          "point": "30 (АМ7): The title «Високий замок», four places",
+          "authority": "Judged point АМ7 (title of the book)",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "У та М — про «Високий Замок» і нацистську окупацію Львова 1941 року; Ц засвідчує проживання родини в будинку до 1941 року.",
+          "new": "У та М — про «Високий замок» і нацистську окупацію Львова 1941 року; Ц засвідчує проживання родини в будинку до 1941 року.",
+          "point": "30 (АМ7): The title «Високий замок», four places",
+          "authority": "Judged point АМ7 (title of the book)",
+          "comparison": {
+            "task": "<comparison bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/viktoriia-amelina>",
+            "sha256": "<digest>"
+          }
+        }
+      ]
+    }
+  ]
+}

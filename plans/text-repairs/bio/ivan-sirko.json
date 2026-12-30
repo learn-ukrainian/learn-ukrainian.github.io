@@ -1,0 +1,69 @@
+{
+  "schema": "text-repairs.v1",
+  "page": "bio/ivan-sirko",
+  "repairs": [
+    {
+      "date": "2026-12-30",
+      "before_sha256": "f2bae4410fcc6933a9135f91836f9e032ebd743fced6beaccd8e95ceb61937cf",
+      "after_sha256": "7f0af82a30ce3b00ea1864885c6df740a686545ae02f06e60186fa1be8720dcc",
+      "sentences": [
+        {
+          "old": "1648–1659 · Кальник",
+          "new": "1659 · Кальник",
+          "point": "11 (СІ1): Map, Кальник",
+          "authority": "Віктор Горобець, «Сірко Іван», Енциклопедія історії України; Юрій Мицик, «Отаман Іван Сірко»",
+          "comparison": {
+            "task": "<comparison bio/ivan-sirko>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/ivan-sirko>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Батько допоміг йому під Підгайцями, а він по смерті батька подбав про сина.",
+          "new": "Сірко допоміг йому під Підгайцями, а він по смерті Сірка подбав про його сина Романа.",
+          "point": "12 (СІ2): People, Ян Собеський",
+          "authority": "Юрій Мицик, «Отаман Іван Сірко»; Сергій Сегеда, «Народознавчі зошити», 2015, № 4, с. 786, примітка 1",
+          "comparison": {
+            "task": "<comparison bio/ivan-sirko>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/ivan-sirko>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Старшина, який очолював полк.",
+          "new": "Козацький командир, який очолював полк.",
+          "point": "14 (СІ7): Word list, полковник and старшина",
+          "authority": "Judged point СІ7",
+          "comparison": {
+            "task": "<comparison bio/ivan-sirko>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/ivan-sirko>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Самійлу Величкові було близько десяти років, коли помер Сірко.",
+          "new": "Самійлові Величку було близько десяти років, коли помер Сірко.",
+          "point": "15 (СІ8): The sentence on Самійло Величко",
+          "authority": "Український правопис, 2019, § 83, п. 1, примітка, с. 118: «потрібно спочатку використовувати закінчення -ові, -еві (-єві), а тоді — -у (-ю)»",
+          "comparison": {
+            "task": "<comparison bio/ivan-sirko>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/ivan-sirko>",
+            "sha256": "<digest>"
+          }
+        }
+      ]
+    }
+  ]
+}

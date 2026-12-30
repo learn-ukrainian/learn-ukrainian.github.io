@@ -1,0 +1,41 @@
+{
+  "schema": "text-repairs.v1",
+  "page": "bio/olena-stepaniv",
+  "repairs": [
+    {
+      "date": "2026-12-30",
+      "before_sha256": "f4b1700beb89bbeb44eec44d9abbceab715ded70f90f155a6ad5efc49675c86d",
+      "after_sha256": "d34a16fc08f3fdeb62e8b13bbec785fd11d1542970b1d57367229d97b1c2c173",
+      "sentences": [
+        {
+          "old": "Бої точилися до листопада.",
+          "new": "Бої точилися до 11 листопада, а подекуди й довше.",
+          "point": "17 (СТ2): World events, Budapest 1956",
+          "authority": "Щупак, «Всесвітня історія», 11 клас, 2024, с. 99: «точилися до 11 листопада 1956 р. (а в окремих місцях — до початку 1957 р.)»",
+          "comparison": {
+            "task": "<comparison bio/olena-stepaniv>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/olena-stepaniv>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Сварник пише про улюбленого старшого брата й його участь у багатьох спортивних товариствах.",
+          "new": "Сварник пише про улюбленого старшого брата і його участь у багатьох спортивних товариствах.",
+          "point": "19 (СТ4): A source note",
+          "authority": "Judged point СТ4 («і» before «його»)",
+          "comparison": {
+            "task": "<comparison bio/olena-stepaniv>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/olena-stepaniv>",
+            "sha256": "<digest>"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,9 +3,9 @@
   "page": "bio/viktoriia-amelina",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "f1b81e6870c90f1a0d81c82f2e77a25bd4d03a8cbfcf5718692226363ce74e0f"
+    "date": "2026-12-30",
+    "change": "Уточнили текст і примітки до джерел.",
+    "sha256": "729c3fd3fa0e2d458c8606f6d1fc4d4a08413d9e14e483eb0cc0d1948eb58d49"
   },
   "kept": []
 }

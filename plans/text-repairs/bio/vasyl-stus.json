@@ -1,0 +1,55 @@
+{
+  "schema": "text-repairs.v1",
+  "page": "bio/vasyl-stus",
+  "repairs": [
+    {
+      "date": "2026-12-30",
+      "before_sha256": "e4316f47cf80116843c8777d7adf4ec9e94ede477f8e4e9778de25fa95d4fe98",
+      "after_sha256": "d6f1e796655e78a0756012be6ad9220bc9510dbd54fe1856f3217d5904c951f8",
+      "sentences": [
+        {
+          "old": "Півтори години вони просиділи в кімнаті для побачень, аж поки їм не сказали, що Василь відмовився.",
+          "new": "Півтори години вони прочекали, аж поки їм не сказали, що Василь відмовився.",
+          "point": "20 (ВС1): The visit to the camp",
+          "authority": "Дмитро Стус у публікації «Читомо»: «ми просиділи в кімнаті заступника начальника табору півтори години»",
+          "comparison": {
+            "task": "<comparison bio/vasyl-stus>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/vasyl-stus>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Вирок: 7 р. позбавлення волі в таборах суворого режиму і 5 р. заслання,»",
+          "new": "Вирок: 7 р. позбавлення волі в таборах суворого режиму і 5 р. заслання»",
+          "point": "22 (ВС5): Quotations, 154 places",
+          "authority": "Український правопис, 2019, § 164, п. 1, примітка 1, с. 246: кому перед закритими лапками ніколи не ставимо",
+          "comparison": {
+            "task": "<comparison bio/vasyl-stus>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/vasyl-stus>",
+            "sha256": "<digest>"
+          }
+        },
+        {
+          "old": "Вона жила, та вчителька, близько.»",
+          "new": "Вона жила, та вчителька, близько».",
+          "point": "22 (ВС5): Quotations, 154 places",
+          "authority": "Український правопис, 2019, § 164, п. 1, примітка 1, с. 246: крапку перед закритими лапками ніколи не ставимо",
+          "comparison": {
+            "task": "<comparison bio/vasyl-stus>",
+            "sha256": "<digest>"
+          },
+          "reading": {
+            "task": "<reading bio/vasyl-stus>",
+            "sha256": "<digest>"
+          }
+        }
+      ]
+    }
+  ]
+}
