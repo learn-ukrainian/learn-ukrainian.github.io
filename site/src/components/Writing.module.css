@@ -79,6 +79,11 @@
 .keys > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.4rem; }
 .keys button { min-height: 52px; font-size: 1.5rem; }
 .keys > div:last-child button { font-size: 1rem; }
+@media (max-width: 389px) {
+  .keys, .keys > div { gap: 0.25rem; }
+  .keys > div { grid-auto-columns: minmax(0, 1fr); }
+  .keys button { min-width: 0; padding-inline: 0.2rem; }
+}
 .reply { min-height: 1.6em; margin: 0.5rem 0; font-weight: 600; }
 .right { color: var(--lu-state-correct-fg); }
 .wrong { color: var(--lu-state-wrong-fg); }

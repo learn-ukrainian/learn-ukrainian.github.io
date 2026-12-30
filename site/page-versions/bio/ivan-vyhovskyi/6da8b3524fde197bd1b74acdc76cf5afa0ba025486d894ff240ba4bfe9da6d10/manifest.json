@@ -1,0 +1,43 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/ivan-vyhovskyi",
+  "sha256": "6da8b3524fde197bd1b74acdc76cf5afa0ba025486d894ff240ba4bfe9da6d10",
+  "files": {
+    "plans/bio-drafts/ivan-vyhovskyi/additions.md": "4d52ccb1f9a539518b6ab923710559f264d958eb848c27129efa07c6c955f7bf",
+    "plans/bio-drafts/ivan-vyhovskyi/changes.md": "8b3ccf2c47389b46c68069868cd014badf6ecb44feb6d5325f74a8fdb08e6040",
+    "plans/bio-drafts/ivan-vyhovskyi/draft.md": "9bafea9800d51c9788ed7d576c28b0180c3cc92eb7a2d917a75e30e92c908fb1",
+    "plans/bio-drafts/ivan-vyhovskyi/fact-check.md": "2f63e2472721f0388613761dade12ea7b7f8cbe76516fe2a4749353e936c3d53",
+    "plans/bio-drafts/ivan-vyhovskyi/scenes.md": "42c3a87dfe64640f59a643c3d077fd16d418d27cf7561568a7981ea829dc02c0",
+    "plans/bio-drafts/ivan-vyhovskyi-sources/sources.md": "204204a2579a0fffb991914b10dbc3d73fcc5ffa2c9f6da6c8dc96336937b7d6",
+    "site/src/data/bio/entries/ivan-vyhovskyi/entry.json": "95b87f094f10f6f71b2952d91cd8f47318212e154f6fb0a62107f0aa910d1b1d",
+    "site/src/data/bio/entries/ivan-vyhovskyi/hadiach.webp": "93258c91a49b764aa283c0b67f356fec12f0e712f7f653b5f7271525ec089e75",
+    "site/src/data/bio/entries/ivan-vyhovskyi/hadiach@2x.webp": "088cdf11aa0ebfa07c8a9882f831b71992a65c842d39c67f47c9adfe20214c05",
+    "site/src/data/bio/entries/ivan-vyhovskyi/lyst-karach-beia.webp": "154b4a94d38014303330bfbfbead2dab9ffbe31abccf8c8a273584bbd91aaa6e",
+    "site/src/data/bio/entries/ivan-vyhovskyi/lyst-karach-beia@2x.webp": "5d9e038d79995c1f0b3af01cf8783e544153c1737beb7295de93af59cdc773fd",
+    "site/src/data/bio/entries/ivan-vyhovskyi/memorial.webp": "9123cd62ab3088140bc388f7c7cb081211cf987b7c21674ec12bd7390c349f14",
+    "site/src/data/bio/entries/ivan-vyhovskyi/memorial@2x.webp": "138e6a7626005293b4ed4a128239b4d015b798619510a87577f28947b02726b6",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pamiatnyk-shapovalivka.webp": "4146fbac11b8ef116af4066200d3990fcfd2802a61ee7a80f327510911b26ce0",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pamiatnyk-shapovalivka@2x.webp": "417c962628ded266e3b8ed0b2539c6c899180132794b1b7c7966e468e7b8eac5",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pamiatnyk-vyhiv.webp": "d23fd070af0fabd1268522ef763efff032f7ef48e0bc530411ba7500d9aec906",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pamiatnyk-vyhiv@2x.webp": "348b4dbe7d157788a7ccc9803e02bfb5b99abf9fd5cd53c9638a737cf9fc3945",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pechatka.webp": "5e3ce1c15451f5d2147dda6fedb04bf964cf753850bd827e00aebe8288fa61cb",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pechatka@2x.webp": "d61756b1b4fb56e5d62cb2711d611ccaed35fdc960bb1665ad82c73dc715713e",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pidpys.webp": "4a20172a6f2996ab10b9865921c48ece45352822281e7957fbe8bc448050cd0a",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pidpys@2x.webp": "ac809298dd325ab07e628791aa3076ab0eb4594ac22961d49fdf301de82df403",
+    "site/src/data/bio/entries/ivan-vyhovskyi/portret.webp": "df1a3c93e76808f6bfe4ecc33d6f89588bd27077884c5958022839694019a6b9",
+    "site/src/data/bio/entries/ivan-vyhovskyi/portret@2x.webp": "9a9c06d77db48cc49a3a9a0f177b007e35a5ad27efbdd611406b94deb5813606",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pryvilei.webp": "12f39cd6a949dec49c1c2fcf4dbde05c95b2be27cb5cbffa5448d508f6501f7c",
+    "site/src/data/bio/entries/ivan-vyhovskyi/pryvilei@2x.webp": "c7b7382ae5b92909cd8650c2094079f42fa38421cfe52d3b62fd7f6c51139979",
+    "site/src/data/language-checks/bio/ivan-vyhovskyi.json": "7eeb39c32c5c16897181b4fd35f3a974a3fb6d690f7dcfdb7005c703e7e72331",
+    "site/src/data/source-checks/bio/ivan-vyhovskyi.json": "fe7426e9a8ac2902d16c82a42c91d72564f554efed452f1712feb1aead6723ed"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "2f887d67276e577f5951aa97146a8eaf556caaf5308998f8a09fa4c00b76ee48",
+    "site/src/data/bio/timeline.json": "3a04e4946d4c1440fcff3ec18bb43348171b34fb73669979ac8e595c91d7ec5a",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:97Ef-W8aZugsFyqGNkGQlISClYucRmbsdp4Bjamt-ro"
+}
