@@ -50,7 +50,7 @@ In the word tables, “under …” names the entry that has the meaning, becaus
 
 “p.” is the printed page. “Section p.” is the page number of the scan in our corpus. It can differ from the printed one by two or three pages, so look it up in the book before you cite it.
 
-Lengths of PodorozhiUA files were measured from the files. Lengths of the podcasts come from their public feeds, and lengths of Commons files from the Wikimedia Commons API. I read texts and transcripts and did not listen to the recordings, so somebody must listen before a lesson uses one (especially Commons words with *и*, as `plans/a1-course/README.md` warns).
+Lengths of PodorozhiUA files were measured from the files. Lengths of the podcasts come from their public feeds, and lengths of Commons files from the Wikimedia Commons API (rounded to whole seconds). I read texts and transcripts and did not listen to the recordings, so somebody must listen before a lesson uses one (especially Commons words with *и*, as `plans/a1-course/README.md` warns).
 
 ## Lesson 94. Colours and clothes
 
@@ -108,7 +108,7 @@ Lengths of PodorozhiUA files were measured from the files. Lengths of the podcas
 — О, я вже ба́чу тебе́! І на тобі́ га́рний черво́ний шарф!  
 — Так, це я!  
 
-**Take care:** *На мені*, *на тобі*, *на ньому*, *на ній* are for recognition here as set phrases for what someone is wearing (personal pronouns in the locative are not drilled systematically at A1). *У неї є* repeats the possession pattern from unit 3. Keep *пальто* indeclinable in the singular (*сіре пальто*, *у сірому пальті* is not needed here).
+**Take care:** *На мені*, *на тобі*, *на ньому*, *на ній* are for recognition here as set phrases for what someone is wearing (personal pronouns in the locative are not drilled systematically at A1). *У неї є* repeats the possession pattern from unit 3. Limit *пальто́* here to the nominative and accusative singular (*сіре пальто*); other singular cases (*пальта́*, *пальті́*) are not needed at A1.
 
 ### 3. New words
 
@@ -133,7 +133,7 @@ Lengths of PodorozhiUA files were measured from the files. Lengths of the podcas
 | шарф |  | scarf | understand | СУМ-20 (copy) | ULIF (1 syl.) |
 | шо́рти |  | shorts | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** *виши́ва́нка*: both ULIF and СУМ-20 (copy) allow two stresses (*виши́ванка* and *вишива́нка*); the sentences above use *виши́ванка*. *О́дяг* (noun) has stress on the first syllable; *одя́г* is the past-tense verb form of *одягти*. *Пальто́* is neuter singular and rarely declines in everyday speech, though Ukrainian dictionaries do give declined forms (*пальта́*, *пальті́*).
+**Doubtful:** *виши́ва́нка*: both ULIF and СУМ-20 (copy) allow two stresses (*виши́ванка* and *вишива́нка*); the sentences above use *виши́ванка*. *О́дяг* (noun) has stress on the first syllable; *одя́г* is the past-tense verb form of *одягти*. *Пальто́* is neuter singular; ULIF (153032) and СУМ-20 (copy) give declined singular forms (*пальта́*, *пальту́*, *пальто́м*, *пальті́*, e.g. «в кишенях пальта»), though this lesson uses only the nominative and accusative singular *пальто́*.
 
 ### 4. What English speakers get wrong
 
@@ -158,7 +158,7 @@ Lengths of PodorozhiUA files were measured from the files. Lengths of the podcas
 
 ### 6. One fact of Ukrainian life
 
-Every year on the **third Thursday of May**, Ukrainians celebrate **День вишиванки** (Vyshyvanka Day) by wearing an embroidered shirt to work, school or university. Because it falls on the third Thursday of May, the calendar date changes each year.
+Every year on the **third Thursday of May**, Ukrainians celebrate **День вишиванки** (Vyshyvanka Day), honouring the embroidered shirt as one of the vivid symbols of Ukrainian culture. Because it falls on the third Thursday of May, the calendar date changes each year.
 Source: Рубля, Мистецтво, class 5, 2022, p. 204.
 
 ## Lesson 95. Which jacket?
@@ -230,7 +230,7 @@ Source: Рубля, Мистецтво, class 5, 2022, p. 204.
 | ро́змір |  | size | use | СУМ-20 (copy) | ULIF |
 | ви́брати |  | to choose | use | СУМ-20 (copy), under вибирати | ULIF |
 | кра́ще |  | better | use | СУМ-20 (copy) | ULIF |
-| примі́ряти |  | to try on | use | СУМ-20 (copy), under приміряти | ULIF |
+| примі́ряти |  | to try on | use | СУМ-20 (copy) | ULIF |
 | ли́чити |  | to suit (clothes) | use | СУМ-20 (copy) | ULIF |
 | череви́к | череви́ки | shoe; boot | use | СУМ-20 (copy), under черевики | ULIF |
 | кросі́вка | кросі́вки | trainer; sports shoe | use | СУМ-20 (copy), under кросівки | ULIF |
@@ -243,7 +243,7 @@ Source: Рубля, Мистецтво, class 5, 2022, p. 204.
 | шкіряни́й |  | leather | understand | СУМ-20 (copy) | ULIF |
 | чо́біт | чо́боти | high boot | understand | СУМ-20 (copy), under чоботи | ULIF |
 
-**Doubtful:** *примі́ряти* (perfective, stress on *і*) and *приміря́ти* (imperfective, stress on *я*) are spelled alike; here teach the perfective *примі́ряти* (*Можна примі́ряти?*). *Ро́змір* means "size"; ULIF and СУМ-20 (copy) also list an archaic homograph *розмі́р* ("miller's grain toll"). *Чо́біт* is nominative singular; *чобі́т* is genitive plural. *Ви́брати* is perfective; its imperfective partner *вибирати* is not in the course word list (see open questions).
+**Doubtful:** *примі́ряти* (perfective, stress on *і*) and *приміря́ти* (imperfective, stress on *я*) are spelled alike and appear together on the `приміряти` page in СУМ-20 (copy) (*ПРИМІ́РЯТИ див. приміря́ти*); here teach the perfective *примі́ряти* (*Можна примі́ряти?*). *Ро́змір* means "size"; ULIF and СУМ-20 (copy) also list an archaic homograph *розмі́р* ("miller's grain toll"). *Чо́біт* is nominative singular; *чобі́т* is genitive plural. *Ви́брати* is perfective; its imperfective partner *вибирати* is not in the course word list (see open questions).
 
 ### 4. What English speakers get wrong
 
@@ -266,7 +266,7 @@ Source: Рубля, Мистецтво, class 5, 2022, p. 204.
 
 ### 6. One fact of Ukrainian life
 
-In Ukrainian shops, clothing tags often show **two-digit Ukrainian/European sizes** such as **44, 46, 48** (women's) or **50, 52, 54** (men's) — based on half the chest measurement in centimetres — alongside international letter sizes (**S, M, L, XL**). Children's clothes are sized by height in centimetres (for example, 134 or 140).
+On Ukrainian clothing labels, a size group is determined from four body measurements — chest, waist, hips and height — and is often marked with **two-digit numbers** such as **44, 46, 48** (women's), **50, 52, 54** (men's) or ranges like **44–46**, **or** with letter sizes (**S, M, L, XL**). Children's clothes show **age and height** (for example, 134, 140 or 152).
 Source: Біленко, Технології, class 9, 2026, p. 134 (section p. 135).
 
 ## Lesson 96. Soap and toothpaste
@@ -275,13 +275,13 @@ Source: Біленко, Технології, class 9, 2026, p. 134 (section p. 
 
 ### 1. How teachers introduce it
 
-1. **Воронцова 6, § 11, pp. 63 and 67.** Introduces *особиста гігієна* and *засоби гігієни* through everyday habits (washing hands, brushing teeth), then asks pairs which oral-care products they use and how often.
-2. **Біленко 5, p. 159.** Explains the difference between a product label (*етикетка*) and a price tag (*цінник*) and lists what a price tag contains: producer or seller, item name, category and unit price.
-3. **Істер 4, part 2, p. 48 (section p. 49) and Листопад 3, part 1, p. 71.** Introduce price tags and discounts (*знижка*) through short tables of item, price, quantity and reduced price.
+1. **Воронцова 6, § 11, pp. 63 and 67.** Page 63 introduces the key terms *особиста гігієна* and *засоби гігієни* alongside everyday goals (washing hands, oral care); p. 67 asks pairs which oral-care products they use and which they do not (*Які засоби для догляду за зубами ви використовуєте, а які — ні?*).
+2. **Біленко 5, p. 159.** Explains the difference between a product label (*етикетка / ярлик*) and a price tag (*цінник*) and notes that a price tag usually (*зазвичай*) lists producer and seller, item name, category, end-of-use date and unit price.
+3. **Істер 4, part 2, p. 48 (section p. 49) and Листопад 3, part 1, p. 71.** Істер p. 48 sets a word problem on a laptop discount (*знижка*); Листопад p. 71 gives a price–quantity–cost table (*Товар / Ціна / Кількість / Вартість*) without a discount.
 4. **FMU 1-18 and 1-19.** Episode 18 pairs everyday shop signs and words (*відчинено*, *зачинено*, *ціна*, *знижка*, *акція*, *чек*) with one short sentence each; episode 19 follows with a checkout dialogue.
 5. **Standard, lines 364 and 531.** Names hygiene items (*мило*, *шампунь*, *зубна паста*) and expects the learner to copy names of everyday goods from price tags, adverts and shop signs (*цінник*, *реклама*, *вивіска*).
 
-**For our lesson:** start with four visual cards — a shop sign (*Засоби гігієни*), a price tag with a crossed-out price (*Акція! Знижка 20%*), an advert (*1 + 1 = безкоштовно*) and a shopping basket with soap, shampoo, toothpaste and a toothbrush. Then practise asking where things are and what they cost. *Picture idea:* a supermarket shelf with clear Ukrainian price tags and an «АКЦІЯ» sticker.
+**For our lesson:** start with four visual cards — a shop sign (*Засоби гігієни*), a price tag with a crossed-out price (*Акція! Знижка 20%*), an advert (*Два за ціною одного*, or *1 + 1 = 2 за ціною 1*) and a shopping basket with soap, shampoo, toothpaste and a toothbrush. Then practise asking where things are and what they cost. *Picture idea:* a supermarket shelf with clear Ukrainian price tags and an «АКЦІЯ» sticker.
 
 ### 2. Sentences and dialogues
 
@@ -296,7 +296,7 @@ Source: Біленко, Технології, class 9, 2026, p. 134 (section p. 
 | Де тут туале́тне ми́ло? | B | СУМ-20 (copy), under мило («туалетне мило») |
 | Скі́льки ко́штує цей шампу́нь? | B | GRAC «новий шампунь» |
 | На цей крем сього́дні вели́ка зни́жка! | B | GRAC «велика знижка» |
-| У суперма́ркеті сього́дні а́кція: два ми́ла за ціно́ю одного́! | B | СУМ-20 (copy), under акція |
+| У суперма́ркеті сього́дні а́кція: два ми́ла за ціно́ю одного́! | B | СУМ-20 (copy), under акція (sense 2); GRAC «два за ціною одного» |
 | Паке́т безкошто́вно чи ні? | B | GRAC «безкоштовно» |
 | Це безкошто́вно! | B | GRAC «безкоштовно» |
 | Я ба́чила цю рекла́му в метро́. | B | GRAC «велика знижка» |
@@ -334,7 +334,7 @@ Source: Біленко, Технології, class 9, 2026, p. 134 (section p. 
 | ми́ло |  | soap | use | СУМ-20 (copy) | ULIF |
 | шампу́нь |  | shampoo | use | СУМ-20 (copy) | ULIF |
 | зубни́й |  | tooth; dental | use | ВТС | ULIF |
-| па́ста |  | paste; зубна паста = toothpaste | use | СУМ-20 (copy) | ULIF |
+| па́ста |  | paste; зубна паста = toothpaste | use | СУМ-20 (copy) for “paste”; Standard (line 531) for “зубна паста” | ULIF |
 | щі́тка |  | brush | use | СУМ-20 (copy) | ULIF |
 | крем |  | cream (for skin, in cakes) | use | СУМ-20 (copy) | ULIF (1 syl.) |
 | зуб |  | tooth | use | ВТС | ULIF (1 syl.) |
@@ -342,13 +342,13 @@ Source: Біленко, Технології, class 9, 2026, p. 134 (section p. 
 | а́кція |  | special offer | use | СУМ-20 (copy) | ULIF |
 | безкошто́вно |  | free of charge | use | СУМ-20 (copy), under безкоштовний | ULIF |
 | рекла́ма |  | advertisement | use | ULIF | ULIF |
-| за́сіб |  | means; product (for cleaning, for care) | understand | ВТС; GRAC «засоби гігієни» | ULIF |
+| за́сіб |  | means; product (for cleaning, for care) | understand | ВТС for “means”; Standard (line 531) and GRAC «засоби гігієни» for “hygiene products” | ULIF |
 | гігіє́на |  | hygiene | understand | СУМ-20 (copy) | ULIF |
-| цінни́к |  | price tag | understand | СУМ-20 (copy) | ULIF |
+| цінни́к |  | price tag | understand | ВТС (sense 2) | ULIF |
 | ви́віска |  | shop sign | understand | СУМ-20 (copy) | ULIF |
 | туале́тний |  | toilet (adjective) | understand | СУМ-20 (copy), under туалет | ULIF |
 
-**Doubtful:** *за́сіб*: ВТС gives "means, instrument, agent" (as in *лікарський засіб*); the everyday phrase *засоби гігієни* ("hygiene products") is attested in the Standard (line 531) and GRAC. *Туале́тний*: СУМ-20 (copy) links it to senses 2–4 of *туалет* (grooming, dressing table, lavatory) and lists *туалетне мило* under *мило*. *Цінни́к* has stress on the last syllable (ULIF and СУМ-20 copy).
+**Doubtful:** *за́сіб*: ВТС gives "means, instrument, agent" (as in *лікарський засіб*); the everyday phrase *засоби гігієни* ("hygiene products") is attested in the Standard (line 531) and GRAC. *Туале́тний*: СУМ-20 (copy) links it to senses 2–4 of *туалет* (grooming, dressing table, lavatory) and lists *туалетне мило* under *мило*. *Цінни́к*: СУМ-20 (copy) defines it only as a price list/catalogue, whereas ВТС (sense 2) gives the shop price-tag sense («табличка, прикріплена до товару або розташована біля нього, з ціною на цей товар», also described in Біленко 5, p. 159); both ULIF (255830) and СУМ-20 (copy) place stress on the last syllable.
 
 ### 4. What English speakers get wrong
 
@@ -373,8 +373,8 @@ I found no free situational dialogue specifically about buying toiletries. The c
 
 ### 6. One fact of Ukrainian life
 
-Since **16 January 2021**, **Article 30** of the Law of Ukraine «Про забезпечення функціонування української мови як державної» (Law No. 2704-VIII) requires shops, supermarkets, online stores and service providers in Ukraine to serve customers and display price tags (*цінники*), labels, shop signs and adverts in Ukrainian by default. Service in another language happens only at the customer's request.
-Source: Закон України «Про забезпечення функціонування української мови як державної», ст. 30; Court of Ukraine / Language Ombudsman summaries (2021).
+Since **16 January 2021**, **Article 30** of the Law of Ukraine «Про забезпечення функціонування української мови як державної» (Law No. 2704-VIII) has required shops, supermarkets, online stores and service providers in Ukraine to serve customers and provide product and service information in Ukrainian by default; personal service in another language happens only at the customer's request and in a language acceptable to both parties. Separate articles of the same law govern public signs, notices and shop signs (*вивіски*, **Article 28**) and advertising (*реклама*, **Article 32**), which must also be in Ukrainian.
+Source: Закон України «Про забезпечення функціонування української мови як державної» № 2704-VIII, ст. 28, 30, 32; Language Ombudsman guidance (`mova-ombudsman.gov.ua`).
 
 ## Lesson 97. What do you need?
 
@@ -383,8 +383,8 @@ Source: Закон України «Про забезпечення функці
 ### 1. How teachers introduce it
 
 1. **PodorozhiUA 10.5.** Opens with everyday occasions (what people need to buy or pack), plays pictures with audio of *Мені потрібний…*, presents a compact two-column table of dative personal pronouns (*я → мені*, *ти → тобі*, *він → йому*, *вона → їй*, *ми → нам*, *ви → вам*, *вони → їм*) alongside *потрібен (= потрібний), потрібна, потрібне, потрібні*, and ends with a trip-planning speaking task.
-2. **Жаркова 1, part 1, pp. 69 and 113; part 2, p. 105 (section p. 105).** Introduces *Що потрібне…?* as an everyday question, and presents stationery items (*білий папір*, *ножиці*, *клей*) as a visual checklist before a craft task.
-3. **Большакова 2, part 2, p. 86 and Заболотний 8, p. 174.** Большакова uses riddles about stationery (*ручки*, *клей*, *лінійка*, *зошит*) to build word-connection sentences; Заболотний models clean grouping of *канцелярські товари* (*олівці, ручки, клей, ножиці*).
+2. **Жаркова 1, part 1, p. 67 (section p. 70) and p. 110 (section p. 113); part 2, p. 102 (section p. 105).** Uses *Що потрібне людям для життя?* on part 1, p. 67 (section p. 70) (after *Що потрібне рослинам / тваринам для життя?* on p. 66, section p. 69), and presents stationery items (*білий папір*, *ножиці*, *клей*) as visual checklists before craft tasks on part 1, p. 110 (section p. 113) and part 2, p. 102 (section p. 105).
+3. **Большакова 2, part 2, p. 86 and Заболотний 8, p. 170 (section p. 174).** Большакова uses riddles about stationery (*ручки*, *клей*, *лінійка*, *зошит*) to build word-connection sentences; Заболотний models clean grouping of *канцелярські товари* (*олівці, ручки, клей, ножиці*).
 4. **ULP 2-51.** Sets a conversation about electronics and everyday devices (*ноутбук*) to introduce dative pronouns with expressions of need and preference.
 
 **For our lesson:** a packed desk or shopping list with four items showing all four genders/numbers: *потрібен блокнот* (m), *потрібна сумка* (f), *потрібне мило* (n), *потрібні ножиці / окуляри / навушники* (pl). Keep the dative pronoun table beside it in two columns. *Picture idea:* a backpack open on a desk with sticky notes showing who needs each item (*Мені*, *Тобі*, *Йому*, *Їй*).
@@ -398,16 +398,16 @@ Source: Закон України «Про забезпечення функці
 | Тобі́ потрі́бен бі́лий папі́р? | B | GRAC «білий папір» |
 | Йому́ потрі́бен шкіряни́й гамане́ць. | B | GRAC «шкіряний гаманець» |
 | Їй потрі́бен нови́й ноутбу́к. | B | GRAC «новий ноутбук» |
-| Нам потрі́бні но́жиці й клей. | B | Жаркова 1, part 1, p. 113; GRAC «мені потрібні» |
+| Нам потрі́бні но́жиці й клей. | B | Жаркова 1, part 1, p. 110 (section p. 113); GRAC «мені потрібні» |
 | Вам потрі́бні нові́ окуля́ри? | B | GRAC «нові окуляри» |
 | Їм потрі́бні нові́ наву́шники. | B | GRAC «нові навушники» |
 | Мені́ потрі́бне ми́ло. | B | PodorozhiUA 10.5 (pattern) |
 | Що тобі́ тре́ба? | B | PodorozhiUA 10.5 («потрібно = треба»); GRAC «що тобі потрібно» |
 | Мені́ потрі́бна ліні́йка й оліве́ць. | B | Большакова 2, part 2, p. 86; GRAC «мені потрібна» |
 | Скі́льки штук вам тре́ба? — Три шту́ки, будь ла́ска. | B | GRAC «три штуки» |
-| У цьо́му канцеля́рському магази́ні є папі́р, блокно́ти й ру́чки. | B | Заболотний 8, p. 174; GRAC «канцелярські товари» |
+| У цьо́му канцеля́рському магази́ні є папі́р, блокно́ти й ру́чки. | B | Заболотний 8, p. 170 (section p. 174); GRAC «канцелярські товари» |
 | Оле́ні потрі́бна си́ня те́ка. | B | Standard, line 2190 (pattern «Олені потрібна…») |
-| Ді́тям потрі́бні фа́рби, папі́р і но́жиці. | B | Жаркова 1, part 2, p. 105; GRAC «мені потрібні» |
+| Ді́тям потрі́бні фа́рби, папі́р і но́жиці. | B | Жаркова 1, part 2, p. 102 (section p. 105) (craft-checklist pattern; «фарби» added by pack); GRAC «мені потрібні» |
 | Мені́ потрі́бні нові́ батаре́йки. | B | GRAC «нові батарейки» |
 | Це ду́же зру́чний при́стрій. | B | GRAC «новий ноутбук» |
 | Нам потрі́бен туале́тний папі́р. | B | GRAC «туалетний папір» |
@@ -420,7 +420,7 @@ Source: Закон України «Про забезпечення функці
 — Ось папі́р, а те́ки на тій поли́ці. Вам ще щось тре́ба?  
 — Так, ще потрі́бні но́жиці, ліні́йка й клей.  
 — Скі́льки штук кле́ю?  
-— Оди́н, будь ла́ска.  
+— Одна́, будь ла́ска.  
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
@@ -455,14 +455,14 @@ Source: Закон України «Про забезпечення функці
 | батаре́йка |  | battery | understand | СУМ-20 (copy), under батарея | ULIF |
 | при́стрій |  | device | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** *ноутбу́к*: ULIF and the course word list put stress on the second syllable (*ноутбу́к*); the СУМ-20 mirror on slovnyk.me prints *но́утбук*. Follow ULIF (*ноутбу́к*). *Ліні́йка*: ULIF lists *ліні́йка* ("ruler; line") and a separate homograph *лі́нійка* ("carriage/coach"). *Потрі́бний* / *потрі́бен* are both in the same СУМ-20 entry; teach *потрі́бен* in predicates (*Мені потрі́бен…*). Note also *това́р* ("goods") is taught in lesson 99, so in lesson 97 use *канцеля́рські това́ри* only as a shop sign / recognition phrase, or say *канцеля́рський магази́н*.
+**Doubtful:** *ноутбу́к*: ULIF and the course word list put stress on the second syllable (*ноутбу́к*); the СУМ-20 mirror on slovnyk.me prints *но́утбук*. Follow ULIF (*ноутбу́к*). *Ліні́йка*: ULIF gives the same stress for *ліні́йка* (110650, «риска; планка; стрій в одну шеренгу») and *ліні́йка* (110651, «екіпаж», carriage/coach), alongside *лі́нійка* (110649, «від: лінія»). *Наву́шники*: СУМ-20 (copy) lists the masculine singular headword *наву́шник* and labels the listening-device sense «перев. мн.» (mostly plural), while ULIF (124023) and ВЕСУМ also attest singular *наву́шник*. *Потрі́бний* / *потрі́бен* are both in the same СУМ-20 entry; teach *потрі́бен* in predicates (*Мені потрі́бен…*). Note also *това́р* ("goods") is taught in lesson 99, so in lesson 97 use *канцеля́рські това́ри* only as a shop sign / recognition phrase, or say *канцеля́рський магази́н*.
 
 ### 4. What English speakers get wrong
 
 - **Matching *потрібен* to the person instead of the thing.** Teacher: “Look at the thing you need, not at yourself. Even a man says *Мені потрібна нова сумка*, because *сумка* is feminine.”
 - **Using *я* instead of *мені*.** Teacher: “In Ukrainian the person who needs something is in the dative: *Мені потрібен…*, *Тобі потрібна…*, *Йому потрібні…*.”
-- **Treating *ножиці*, *окуляри*, *навушники* as singular.** Teacher: “These three words are always plural, so always use *потрібні*: *Мені потрібні окуляри*.”
-- **Confusing *потрібно* (with a verb) and *потрібен / потрібна* (with a noun).** Teacher: “Before a verb, use *потрібно* or *треба* (*Мені потрібно купити папір*); before a noun, match the noun (*Мені потрібен папір*).”
+- **Using singular agreement with *ножиці*, *окуляри*, *навушники*.** Teacher: “In this lesson these three items appear in the plural, so use *потрібні*: *Мені потрібні ножиці / окуляри / навушники*.” (Note for the writer: *ножиці* and *окуляри* are plural-only in this sense; *навушники* is mostly plural in СУМ-20, while ULIF and ВЕСУМ also attest singular *навушник*.)
+- **Confusing *треба* (with a verb) and *потрібен / потрібна* (with a noun).** Teacher: “Before a verb, use *треба* (*Мені треба купити папір*); before a noun, match the noun (*Мені потрібен папір*).”
 
 ### 5. Free recordings
 
@@ -479,8 +479,8 @@ Source: Закон України «Про забезпечення функці
 
 ### 6. One fact of Ukrainian life
 
-Ukrainian school notebooks (*зо́шити*) come in two standard rulings: **у кліти́нку** (squared/grid paper, used for mathematics) and **у ліні́йку** (lined paper, used for languages). In a Ukrainian stationery shop, a seller will often ask which kind you need when you ask for notebooks.
-Source: Большакова, Українська мова, class 2, 2019, part 2, p. 86; Істер, Математика, class 4, 2021, part 1, p. 55.
+Ukrainian school notebooks (*зо́шити*) come in two standard rulings: **у кліти́нку** (squared/grid paper) and **у ліні́йку** (lined paper).
+Source: Большакова, Українська мова, class 2, 2019, part 2, p. 86; Істер, Математика, class 4, 2021, part 1, pp. 54–55.
 
 ## Lesson 98. A present for Olena
 
@@ -561,13 +561,13 @@ Source: Большакова, Українська мова, class 2, 2019, part
 | ля́лька |  | doll | understand | СУМ-20 (copy) | ULIF |
 | нами́сто |  | necklace | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** ULIF gives this list one stress each. *Парфу́ми* is plural-only in Ukrainian (*ці парфуми*, *нові парфуми*). *Нами́сто* is neuter singular (*срібне намисто*). *Від* has both meanings in СУМ-20 (copy) — sense 9 ("from a person") and sense 12 ("protection against"), which returns in lesson 103 (*ліки від кашлю*).
+**Doubtful:** ULIF gives this list one stress each. СУМ-20 (copy) and ULIF (154566) list *парфу́ми* as a plural noun, while ULIF (154559) and ВЕСУМ also attest a separate masculine singular headword *парфу́м*; this lesson uses *парфу́ми* in the plural (*ці парфуми*, *нові парфуми*). *Нами́сто* is neuter singular (*срібне намисто*). *Від* has both meanings in СУМ-20 (copy) — sense 9 ("from a person") and sense 12 ("protection against", e.g. «від дощу», «від москітів»); the course returns to this sense in lesson 103 (*ліки від кашлю*).
 
 ### 4. What English speakers get wrong
 
 - **Using *для* where Ukrainian uses the dative.** Teacher: “Say *Це подарунок для Олени* (with *для* + genitive), but after *дарувати / подарувати*, drop *для* and use the dative: *Я подарував квіти Олені*.”
 - **Putting “to” before the recipient.** Teacher: “Ukrainian needs no small word for ‘to’: *подарувати мамі*, *подарувати братові*.”
-- **Treating *парфуми* as singular.** Teacher: “*Парфуми* is always plural: *хороші парфуми*, *дорогі парфуми*.”
+- **Treating *парфуми* as singular.** Teacher: “In this lesson, use *парфуми* in the plural: *хороші парфуми*, *дорогі парфуми*.”
 - **Using *з* instead of *від* for a gift's sender.** Teacher: “*З* is for places (*з Києва*); for a person who gave or sent something, use *від*: *подарунок від мами*.”
 
 ### 5. Free recordings
@@ -584,8 +584,8 @@ Source: Большакова, Українська мова, class 2, 2019, part
 
 ### 6. One fact of Ukrainian life
 
-When you give a bouquet of flowers (*буке́т кві́тів*) for a birthday or any happy occasion in Ukraine, it is customary to give an **odd number of flowers** (for example, 3, 5 or 7). Even numbers are reserved for funerals and mourning. Traditional Ukrainian necklaces (**кора́лі** — coral beads — and **дукачі́**) are also treasured traditional gifts and are worn again today alongside modern clothes.
-Source: Істер, Математика, class 4, 2021, part 1, p. 11 (odd number of flowers for a birthday bouquet); Біленко, Технології, class 8, 2025, p. 97 (section p. 99, *коралі* and *дукачі*).
+When you give a bouquet of flowers (*буке́т кві́тів*) for a birthday in Ukraine, it is customary to give an **odd number of flowers** (for example, 3, 5 or 7). Traditional Ukrainian ornaments include **кора́лі** (coral-bead necklaces) and **дукачі́** (coin- or medal-shaped pendants worn with necklaces), and there is renewed interest today in wearing traditional-style Ukrainian jewellery.
+Source: Істер, Математика, class 4, 2021, part 1, p. 11 (odd number of flowers for a birthday bouquet); Біленко, Технології, class 8, 2025, p. 97 (section p. 99, *коралі*, *дукачі* and renewed interest in national-style jewellery).
 
 ## Lesson 99. It's too small
 
@@ -594,12 +594,12 @@ Source: Істер, Математика, class 4, 2021, part 1, p. 11 (odd numb
 ### 1. How teachers introduce it
 
 1. **Авраменко 6, § 63–64, p. 124.** Opens with a three-line dialogue comparing three scents (*приємний → приємніший → найприємніший*), lets the learner spot how the word changes, and then sets out the rule (warning never to use *самий*).
-2. **Голуб 6, p. 131.** Groups the root-changing comparative adjectives together (*великий — більший*, *малий — менший*, *гарний — кращий*), and explicitly notes adjectives with the prefix *за-* (*завеликий*, *замалий*), which already express an excessive degree and cannot take a comparative ending.
-3. **Кравцова 4, part 1, section p. 72.** Guides the learner from short examples to stating the comparison rule, then asks them to form their own comparison sentences.
-4. **Берендєєв 9, p. 130 (section p. 132).** Teaches the conditions for exchanging an item that does not fit by size or colour, followed by a role-play between customer and shop assistant.
+2. **Голуб 6, p. 131.** Groups the root-changing comparative adjectives together (*великий — більший*, *малий — менший*, *гарний — кращий*), and explicitly notes that adjectives with the prefix *за-* — illustrating with *завеликий* (to which this pack adds *замалий*) — already express a degree of quality and cannot form comparatives.
+3. **Кравцова 4, part 1, section pp. 71–72.** Guides the learner from short examples to stating the comparison rule, then asks them to form their own comparison sentences.
+4. **Берендєєв 9, pp. 129–130 (section pp. 131–132).** Page 129 covers warranty periods and remedies for defective goods; p. 130 teaches the conditions for exchanging a proper-quality non-food item that does not fit by size or colour, followed by a role-play between customer and shop assistant about returning a defective phone.
 5. **PodorozhiUA 16.3 and ДФ 20.1–20.2.** PodorozhiUA 16.3 introduces comparative adjectives inside a shopping chapter; ДФ 20.2 isolates the irregular stems (*більший*, *менший*, *кращий*).
 
-**For our lesson:** three pictures of the same jacket — too small (*замала*), too big (*завелика*), just right (*якраз / підходить*). Put *Ця куртка замала. Мені потрібен більший розмір* beside *Ця куртка більша, ніж та*. End with a short exchange-at-the-desk dialogue (*Можна замінити?*). *Picture idea:* a customer in front of a fitting-room mirror pulling at short sleeves (*рукави*) next to a helpful shop consultant (*консультантка*).
+**For our lesson:** three pictures of the same jacket — too small (*замала*), too big (*завелика*), just right (*якраз / підходить*). Put *Ця куртка замала. Мені потрібен більший розмір* beside *Ця куртка більша, ніж та*. End with a short exchange-at-the-desk dialogue (*Можна обміняти?* or *Можна замінити цей товар?*). *Picture idea:* a customer in front of a fitting-room mirror pulling at short sleeves (*рукави*) next to a helpful shop consultant (*консультантка*).
 
 ### 2. Sentences and dialogues
 
@@ -614,7 +614,7 @@ Source: Істер, Математика, class 4, 2021, part 1, p. 11 (odd numb
 | Цей ро́змір мені́ не підхо́дить. | B | GRAC «не підходить» |
 | Ця су́кня вам ду́же підхо́дить! | B | СУМ-20 (copy), under підходити («ця блузка їй дуже підходить») |
 | Мо́жна заміни́ти цей това́р? | B | GRAC «замінити товар» |
-| Я хо́чу заміни́ти ку́ртку на бі́льший ро́змір. | B | GRAC «замінити товар», «більший розмір» |
+| Мо́жна обміня́ти ку́ртку? Мені́ потрі́бен бі́льший ро́змір. | B | Берендєєв 9, p. 130 (section p. 132); GRAC «обміняти товар», «більший розмір» |
 | Дя́кую за чудо́ву пора́ду! | A | Літвінова 6, p. 201 |
 | Ця су́мка бі́льша, ніж та. | B | GRAC «більший ніж» |
 | Мій блокно́т ме́нший, ніж твій. | B | GRAC «менший ніж» |
@@ -630,7 +630,7 @@ Source: Істер, Математика, class 4, 2021, part 1, p. 11 (odd numb
 
 — До́брий день! Я вчо́ра купи́в цю ку́ртку, але́ вона́ замала́.  
 — Покажі́ть, будь ла́ска, чек.  
-— Ось чек. Чи мо́жна заміни́ти ку́ртку на бі́льший ро́змір?  
+— Ось чек. Чи мо́жна обміня́ти ку́ртку? Мені́ потрі́бен бі́льший ро́змір.  
 — Так, звича́йно. У вас був сере́дній ро́змір — ось бі́льший. Примі́ряйте!  
 — О, цей ро́змір мені́ підхо́дить! І рукави́ до́брі!  
 — Чудо́во! Дя́кую за поку́пку!  
@@ -669,7 +669,7 @@ Source: Істер, Математика, class 4, 2021, part 1, p. 11 (odd numb
 | тісни́й |  | tight | understand | СУМ-20 (copy) | ULIF |
 | ді́рка |  | hole | understand | ВТС, under діра | ULIF |
 
-**Doubtful:** *консульта́нт*: СУМ-20 (copy) defines it generally as a specialist adviser; the everyday shop-assistant sense (*продавець-консультант* / *консультант у магазині*) rests on GRAC. *Ніж* ("than") is spelled the same as *ніж* ("knife", lesson 38); context distinguishes them. *Бі́льший* has only a pointer (`від: вели́кий`) in ULIF, so its full comparative definition is checked in СУМ-20 (copy).
+**Doubtful:** *консульта́нт*: СУМ-20 (copy) defines it generally as a specialist adviser; the everyday shop-assistant sense (*продавець-консультант* / *консультант у магазині*) rests on GRAC. *Ніж* ("than") is spelled the same as *ніж* ("knife", first taught in lesson 35 and returning at lesson 38); context distinguishes them. *Бі́льший* has only a pointer (`від: вели́кий`) in ULIF, so its full comparative definition is checked in СУМ-20 (copy).
 
 ### 4. What English speakers get wrong
 
@@ -693,8 +693,8 @@ I found no free A1 conversation specifically about exchanging clothes that are t
 
 ### 6. One fact of Ukrainian life
 
-Under Ukraine's Consumer Protection Law (**Закон України «Про захист прав споживачів»**), a shopper has the right to exchange an unused non-food item of proper quality (such as clothes or shoes that do not fit by size, style or colour) within **14 days**, not counting the day of purchase, as long as the item has not been worn, its tags (*ярлики*) are intact, and the buyer has the receipt (*чек*).
-Source: Берендєєв, Основи правознавства, class 9, 2026, p. 130 (section p. 132).
+Under Ukraine's Consumer Protection Law (**Закон України «Про захист прав споживачів»**), eligible unused non-food goods of proper quality (such as clothes or shoes that do not fit by size, style or colour) can normally be exchanged for an equivalent item at the original seller within **14 days**, excluding the day of purchase (unless the seller announces a longer period), provided the item has not been used, its appearance, consumer properties, seals (*пломби*) and tags (*ярлики*) are preserved, and the buyer has the receipt (*чек*) or other proof of purchase (including electronic proof). Official exclusions (Cabinet Resolution No. 172) list proper-quality non-food items that cannot be exchanged or returned, including perfume and cosmetics.
+Source: Берендєєв, Основи правознавства, class 9, 2026, p. 130 (section p. 132); State Service of Ukraine on Food Safety and Consumer Protection guidance (`dpss.gov.ua`).
 
 ## Lesson 100. Review: a day of shopping
 
@@ -703,7 +703,7 @@ Source: Берендєєв, Основи правознавства, class 9, 20
 ### 1. How teachers introduce it
 
 1. **Заболотний 5, p. 217 (section p. 220).** Opens with polite communication rules, distinguishes monologue from dialogue, and asks pairs to build and act out a 5–7 line dialogue on «У магазині» using polite phrases.
-2. **Заболотний 8, p. 107 (section p. 111).** Uses a short practical reading on planned vs impulse shopping during seasonal sales (*список покупок*, buying only what you really need) as a base for discussion and writing.
+2. **Заболотний 8, p. 107 (section p. 111).** Uses a short practical reading on unplanned vs planned shopping during seasonal sales («без чіткого переліку продуктів», buying only what you really need; this pack uses *список покупок* as its A1 phrase) as a base for discussion and writing.
 3. **PodorozhiUA 11.1.** Strings three short shop conversations into one trip to a Kyiv shopping centre — choosing clothes, stating sizes and buying something for a family member.
 4. **ULP 1-31, 1-32 and 2-52.** Combine choosing clothes and shoes with picking out a gift for someone else (*кому?*, *для кого?*).
 
@@ -726,8 +726,8 @@ Source: Берендєєв, Основи правознавства, class 9, 20
 | Ми купи́ли три шту́ки: блокно́т, ліні́йку й си́ню те́ку. | B | GRAC «три штуки», «новий блокнот» |
 | Для Оле́ни ми ви́брали срі́бне нами́сто й буке́т кві́тів. | B | GRAC «вибрати подарунок», «срібне намисто», «букет квітів» |
 | Брат подарува́в ма́мі те́плий шарф і парфу́ми. | B | GRAC «подарувати мамі», «теплий шарф» |
-| Ці кросі́вки зана́дто тісні́ — мо́жна заміни́ти на бі́льший ро́змір? | B | GRAC «тісні черевики», «замінити товар», «більший розмір» |
-| У ме́не є чек, бо на това́р є гара́нтія. | B | Берендєєв 9, p. 130; GRAC «гарантія на» |
+| Ці кросі́вки зана́дто тісні́. Мо́жна обміня́ти кросі́вки? Мені́ потрі́бен бі́льший ро́змір. | B | Берендєєв 9, p. 130 (section p. 132); GRAC «тісні черевики», «обміняти товар», «більший розмір» |
+| У ме́не є чек. На цей това́р є гара́нтія. | B | Берендєєв 9, pp. 129–130 (section pp. 131–132); GRAC «гарантія на» |
 | На мою́ ду́мку, це був чудо́вий день поку́пок! | B | GRAC «на мою думку» |
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
@@ -773,15 +773,15 @@ None. The review uses only words from lessons 1 to 99.
 
 ### 6. One fact of Ukrainian life
 
-Handmade wooden or ceramic gifts painted in **Петрикі́вський ро́зпис** (Petrykivka decorative painting, from the village of Petrykivka in Dnipropetrovsk Oblast) are among the best-known Ukrainian presents and souvenirs. In **2013**, Petrykivka decorative painting was inscribed on the **UNESCO Representative List of the Intangible Cultural Heritage of Humanity**.
-Source: Біленко, Технології, class 6, 2023, p. 155 (section p. 157); Масол, Мистецтво, class 7, 2024, p. 13.
+**Петрикі́вський ро́зпис** (Petrykivka decorative painting, which originated in the settlement of Petrykivka in Dnipropetrovsk Oblast) decorates everyday objects and gifts such as dishes, wooden toys, furniture and greeting cards. In **2013**, Petrykivka decorative painting was inscribed on the **UNESCO Representative List of the Intangible Cultural Heritage of Humanity**.
+Source: Біленко, Технології, class 6, 2023, p. 155 (section p. 157); Масол, Мистецтво, class 7, 2024, p. 11 (section p. 13) and p. 18 (section p. 20); UNESCO Decision `8.COM 8.29` (2013).
 
 ## How this pack was checked
 
-- **Forms:** every Ukrainian word form in the sentences, dialogues and word tables went through `verify_words` (ВЕСУМ) and passed. The only two non-VESUM strings anywhere in the file are the dictionary cross-reference headword *папка* (quoted after “under” from СУМ-20 for *тека*) and the hyphenated compound *продавець-консультант* in a note (both parts are in ВЕСУМ), plus author surnames and short names like *ДФ* and *ВТС*.
+- **Forms:** all 471 distinct Ukrainian word forms in the sentences, dialogues and word tables passed `verify_words` (ВЕСУМ, keeping proper nouns capitalized). Outside Sections 2–3, the only non-VESUM Cyrillic strings in the prose are the dictionary cross-reference headword *папка* (quoted after “under” from СУМ-20 for *тека*), the hyphenated compound *продавець-консультант* in a note (both parts are in ВЕСУМ), the two deliberate learner-error examples *великіший* and *маліший* in Lesson 99 Part 4, plus author surnames, dictionary abbreviations and single letters/endings (*ДФ*, *ВТС*, *ВЕСУМ*, *мн*, *перев*, *ст*, *-ові*, *и*, *ь*, *ю*).
 - **Words of the lessons:** all 102 words come from `plans/a1-course/words.tsv` for lessons 94–99 (lesson 100 introduces no new words). Every word and every `also` plural/feminine form was verified in ВЕСУМ and ULIF (`query_ulif_records`, `verify_stresses`).
-- **Meanings of the words:** every dictionary named in the word tables was opened directly. For 5 of the 102 words the meaning comes from ULIF `sense_gloss`, for 82 from the slovnyk.me copy of СУМ-20 (10 of them via cross-reference entries opened directly, named with “under …”), and for 15 from ВТС (2 via cross-reference entries named with “under …”). Three rows cite a second source for a modern or shopping-specific sense (*засіб*, *консультант*, *більший*).
-- **Stress in sentences and tables:** all 399 unique multi-syllable stressed forms in the sentences, dialogues and word tables were checked against `verify_stresses` and ULIF paradigms; zero multi-syllable words are missing a stress mark and zero single-syllable words carry one. Prepositional pronoun stress shifts (*у ме́не*, *для ме́не*, *для те́бе*, *від ко́го*, *у не́ї*, *на ньо́го*, *на ньо́му*, *у цьо́му* vs *на мені́*, *на тобі́*) were verified against ULIF and Строкаль 2021, p. 194.
+- **Meanings of the words:** every dictionary named in the word tables was opened directly. For 5 of the 102 words the meaning comes from ULIF `sense_gloss`, for 81 from the slovnyk.me copy of СУМ-20 (11 of them via cross-reference entries opened directly, named with “under …”), and for 16 from ВТС (2 via cross-reference entries named with “under …”). Four rows cite a second source for a course collocation or modern/comparative sense (*паста*, *засіб*, *консультант*, *більший*).
+- **Stress in sentences and tables:** all 400 unique multi-syllable stressed forms in the sentences, dialogues and word tables were checked against `verify_stresses` and ULIF paradigms; zero multi-syllable words are missing a stress mark and zero single-syllable words carry one. Of the 400 forms, 395 match a context-supported ULIF/oracle reading, 3 (*ме́не*, *те́бе*, *ко́го* in *у ме́не*, *для ме́не*, *для те́бе*, *від ко́го*) use the prepositional shift, and 2 (*ньо́го*, *ньо́му*) returned `pending` in `verify_stresses` because ULIF entry 43617 for *він* returns `empty_visible_article`. Строкаль 2021, p. 194 states the general prepositional pronoun stress-shift rule and illustrates *до ме́не*, *до те́бе*, *на се́бе*, *з ньо́го*, *у не́[ї]*, *бі́ля ко́го*, *від то́го*, *при цьо́му*, without printing every combination used here (such as *на ньо́го* or *на ньо́му*); the ULIF dictionary gap for *ньо́го* and *ньо́му* remains open (`<!-- VERIFY -->`).
 - **Sentences:** 134 single sentences (20, 20, 19, 19, 20, 20, 16 across lessons 94–100), 2 of them marked A and 132 marked B, plus 14 short dialogues (2 per lesson). The B sentences and dialogues were built for this pack from attested patterns and have not yet had an independent reader review.
 - **Order of the course:** every Ukrainian word in every sentence and dialogue of lessons 94–100 was checked by script against `plans/a1-course/words.tsv` (`lesson <= N`); zero out-of-order or unlisted words remain. Early case forms used as ready phrases are listed under “Take care”.
 - **Part 4** is the writer’s own teaching judgement, based on where the textbooks and courses slow down. It is not an empirical study of learners’ mistakes.
@@ -799,3 +799,4 @@ Source: Біленко, Технології, class 6, 2023, p. 155 (section p. 
 7. **Ready phrases with later cases.** Genitive plural (*букет квітів*, *для дорослих і дітей*, *у цих кросівок*), dative nouns (*Олені*, *дітям*, *Андрію* in lesson 97 before lesson 98), and *більшого розміру не було* (lesson 100): keep as ready phrases or simplify all of them to singular A1 forms?
 8. **Missing recordings.** Lessons 96 (toiletries shelf) and 99 (exchanging clothes that do not fit) have no free A1 situational dialogues. The course needs its own recordings there.
 9. **Podcast links.** ULP and FMU have no open licence. Linking to whole public episodes as Anna Ohoiko's follows the owner requirements, as in unit 8.
+10. **Open — pronoun stress in ULIF (*ньо́го*, *ньо́му*).** ULIF entry 43617 for *він* returns `empty_visible_article` and `verify_stresses` returns `pending` for *ньо́го* and *ньо́му*, while Строкаль 2021, p. 194 illustrates *з ньо́го* and the general prepositional shift rule but not *на ньо́го* or *на ньо́му*, so dictionary attestation of *на ньо́го* and *на ньо́му* remains open. <!-- VERIFY -->
