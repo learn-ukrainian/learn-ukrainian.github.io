@@ -4330,6 +4330,42 @@
       "text": "5eac594b",
       "ids": "d4dda823 bc5e742b e41f8599 4838ce29 62f20c1d d9b6ab07 f65e969b 0caca8a6 f4d98e1a",
       "faults": []
+    },
+    {
+      "page": "bio/ivan-vyhovskyi",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 1212,
+      "text": "5eac594b",
+      "ids": "96b9d57f b1f9ac95 2401a8c7 2b2a5f53 af496610",
+      "faults": [
+        {
+          "words": "4418df0b",
+          "kind": "uncheckable",
+          "said": "Полковники відрадили гетьмана.",
+          "why": "Named source Мицик, с. 21 (https://web.archive.org/web/2014id_/http://shron1.chtyvo.org.ua/Mytsyk_Yurii/Hetman_Ivan_Vyhovskyi.pdf#page=12) is not attached as a SOURCE in the input file (only secondary excerpts appear in '# Source passages', which notes HTTP 429) and was not found in MCP sources (search_sources, search_literary).",
+          "settled": "kept: hist20-rc3-14992 answered ok for 62f20c1d in the note to this paragraph (Мицик, «Гетьман Іван Виговський», с. 21) — «Від цього наміру гетьмана відмовили полковники та «все ратные люди». Гетьманський гнів був, як завжди, недовгим». hist20-rc2-14992 also answered ok for b1f9ac95 itself from https://uahistory.co/article1/bfa5i.php."
+        },
+        {
+          "words": "5c0581b1",
+          "kind": "uncheckable",
+          "said": "Руда на Стрийщині.",
+          "why": "States the location of Ruda ('на Стрийщині'); the cited source https://zbruc.eu/node/119764 (and Mytsyk in the page source list) is not attached as a SOURCE in the input file (only a secondary excerpt appears in '# Source passages') and was not found in MCP sources (search_sources).",
+          "settled": "kept: Збруч, https://zbruc.eu/node/119764 — «На Стрийщині розпочали пошуки праху гетьмана Івана Виговського… У селі Руда Гніздичівської громади провели перше виїзне засідання»."
+        },
+        {
+          "words": "d74dd6ea",
+          "kind": "uncheckable",
+          "said": "Зізнання Сулимки записали 3 серпня 1664 року, уже після страти Виговського.",
+          "why": "Named source Герасимчук, с. 211 (Smert_Ivana_Vyhovskoho.pdf) is not attached as a SOURCE in the input file (only a secondary excerpt appears in '# Source passages') and was not found in MCP sources (search_sources, search_literary).",
+          "settled": "kept: Герасимчук, с. 211, прим. 2, https://file.lib.in.ua/pdf/herasymchuk-vasyl-smert-ivana-vyhovskoho.pdf#page=7 — «Confessatos Dmitra Sulimki … Anno 1664 Augusti d. 3.»"
+        }
+      ]
     }
   ],
   "sentences": {

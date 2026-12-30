@@ -1405,6 +1405,28 @@
       "text": "630b0a9a",
       "ids": "3fc07de3",
       "faults": []
+    },
+    {
+      "page": "bio/iov-boretskyi",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 72,
+      "of": 1001,
+      "text": "630b0a9a",
+      "ids": "70cd366e 7ce726f4 45747609 f3fa8c63 ecf063f2 2d2c403d bfd183bb f2fac8b9 2c57ab76 da69a6d1 ac054206 6811097f c173c053 fa53054c e17371c3 dcc7ca7f 3f2a21ca 666b754d 1d66dc83 2f6e1f95 3fc07de3 d923c2b3 c3a56b84 3daf87eb 50930a15 ddb1679c ea8527db a389e38e 9d697dca 219a620d 968fdfcc 475049d8 ba2d1539 c15ce958 87f5f0f5 432ce0f9 957c6823 a98a126d 3acd89d3 764098e8 c2117e19 8eda2c63 7893d4cf c5fe0498 c807bcc1 1294dc4d 41c846f2 a121c72b 4ac27a57 3eaae1a5 6a88c051 897c797f 073a51d6 61824049 a1311583 05739b6f 88a3dcb4 62639a3f b60b6672 1a97ec1d bc7c7a18 455a2a67 4fd67829 0bdabf1b e39ba79a 2993dc55 68d501be 735fbd3e 643566e2 cac79217 0d0d3d4d db8a9b57",
+      "faults": [
+        {
+          "words": "bb6bf04b",
+          "kind": "uncheckable",
+          "said": "Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 349 ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=EL…",
+          "why": "The attached PDF of Yakovenko (book/0017259.pdf, 3rd ed., 2006) stops at page 60 (of 587), so PDF page 351 (printed p. 349) could not be opened. Although the 2006 TOC lists 'Переяславська угода 1654 року' on p. 348 (with +2 PDF offset confirmed at PDF p. 31 = printed p. 29) and the 2nd edition in MCP sources (b9b76e31_c0714, p. 351) contains the Boretskyi passage one page after that heading, PDF page 351 of 0017259.pdf itself could not be opened to confirm exact pagination.",
+          "settled": "kept: hist20-rc2-14992 answered ok for 1a97ec1d. Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», вид. 3-тє, Київ, 2006 (sources: wave13-yakovenko-narys-istoriyi-ukrayiny-2006, b9b76e31_c0000, b9b76e31_c0714 — стор. PDF 351 = с. 349 книжки) — «Наталя Яковенко / Нарис історії середньовічної та ранньомодерної України; Цьому, зокрема, особливо сприяло те, що виразних промосковських симпатій дотримувався таємно висвячений 1620 р. на Київську митрополію Йов Борецький»."
+        }
+      ]
     }
   ],
   "sentences": {

@@ -1156,6 +1156,49 @@
       "text": "cb5af204",
       "ids": "fe7f83c8 075a5cff 143c5334 efc08e83 128b9a16",
       "faults": []
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 52,
+      "of": 992,
+      "text": "cb5af204",
+      "ids": "e9351557 f0e41748 458c3c89 0443af84 fa677bb2 d0fbe437 d4f2ce77 774a0dec 5878d4f1 5024c478 9faa8eb9 9a117573 b3e1c1ae 901f320e 56b39539 38856a09 1659b90d 274b5bba 1e61c3ee 229f109c 09e63275 bbb49543 7a82a24a 95208955 79b642d2 59d97f72 c52bd790 1e980c61 91643b2f 4b345158 0db1cac8 5f7df486 b8f3969d 750ba9dd 026c6020 c0ec680b 1b77fa74 7bf0bb0b 46a347e5 13d4ef07 897c797f a740db11 8b09f30e d2595d3a 140d1b7d 6740b3e4 9312fc58 8858a735 ae435867 26660005 4aac3c6a e48c7c59",
+      "faults": [
+        {
+          "words": "4c809827",
+          "kind": "uncheckable",
+          "said": "Наприкінці грудня, уже хворий, Могила склав у монастирі заповіт.",
+          "why": "Mr_Sydor_A.pdf PDF p. 103 (printed p. 104) confirms Mohyla was ill when making his will ('будучи хворістю навіщений від Господа Бога... учиняю... останній Заповіт'), and PDF p. 57 states 'За декілька днів до смерті', but the colophon giving the place ('у монастирі') and exact date in late December is on printed p. 110 (PDF p. 109), which is missing from the attached Mr_Sydor_A.pdf extract (only PDF pages 57-61 and 102-108 are present) and was not found in MCP sources.",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
+        },
+        {
+          "words": "7420e29c",
+          "kind": "uncheckable",
+          "said": "Заповіт Петра Могили, український переклад ⟨https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=103⟩, с. 104, 110; Шевченко, “The Many Worlds …",
+          "why": "Mr_Sydor_A.pdf#page=103 (printed p. 104) and Ševčenko #page=194 (printed p. 175) are present and verified, but printed p. 110 (PDF p. 109) of Mr_Sydor_A.pdf is missing from the attached file (only PDF pages 57-61 and 102-108 are included) and was not found in MCP sources, so the reference to p. 110 could not be opened.",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
+        },
+        {
+          "words": "dfe139ee",
+          "kind": "uncheckable",
+          "said": "Датовано 22 грудня 1646 року за старим календарем, 1 січня 1647-го за новим.",
+          "why": "The dating colophon of Petro Mohyla's will ('22 грудня 1646 ... 1 січня 1647') sits on printed p. 110 (PDF p. 109) of Mr_Sydor_A.pdf, which is missing from the attached PDF extract (only PDF pages 57-61 and 102-108 are included) and was not found in MCP sources (search_sources, search_literary).",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
+        },
+        {
+          "words": "05f30d9a",
+          "kind": "uncheckable",
+          "said": "22 грудня 1646 · Печерський монастир",
+          "why": "The will's date and place ('22 грудня 1646 · Печерський монастир') sit on printed p. 110 (PDF p. 109) of Mr_Sydor_A.pdf, which is missing from the attached PDF extract (only PDF pages 57-61 and 102-108 are present) and was not found in MCP sources.",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
+        }
+      ]
     }
   ],
   "sentences": {
