@@ -3,9 +3,17 @@
   "page": "bio/lev-danylovych",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "57aff275b4f4aae3d8b98ca13c4dc9e41c6d7e9323316b0c9ba40e3a908509d8"
+    "date": "2026-12-29",
+    "change": "Уточнили, коли могли переписати Євангеліє для князя Лева.",
+    "sha256": "8fba5f970271967692bbb169fcc65e59449a533e998757ce89ac463dbb26620a"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "57aff275b4f4aae3d8b98ca13c4dc9e41c6d7e9323316b0c9ba40e3a908509d8",
+      "state": "former"
+    }
+  ]
 }
