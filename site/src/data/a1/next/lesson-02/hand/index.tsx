@@ -10,7 +10,7 @@ const lineHeight = 108;
 
 // Keep even a full sentence legible on a phone. Break only at a space,
 // where the pen would be in the air anyway.
-function page(text: string) {
+function page(text: string, single = text.length === 1) {
   const words = text.trim().split(/\s+/);
   const rows: Model[] = [];
   let line = words[0];
@@ -25,7 +25,6 @@ function page(text: string) {
   }
   rows.push(layout(line));
   const width = Math.max(...rows.map(row => row.width));
-  const single = text.length === 1;
   const left = single ? (width - 115) / 2 - 12 : -12;
   const height = 131 + (rows.length - 1) * lineHeight;
   const viewBox = [left, -33, single ? 115 : width, height].join(' ');
@@ -75,7 +74,7 @@ function Still({ text }: { text: string }) {
   let offset = 0;
   return <div className={styles.still}>
     {text.trim().split(/\s+/).map((word, i) => {
-      const sheet = page(word);
+      const sheet = page(word, text.length === 1);
       const model = sheet.rows[0];
       const first = offset;
       offset += model.strokes.length;

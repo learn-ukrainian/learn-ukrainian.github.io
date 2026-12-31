@@ -110,6 +110,14 @@ describe('lesson 2 copybook', () => {
     }
   });
 
+  it('keeps one-character words and ellipses at the same guide scale as their neighbours', () => {
+    render(<Handwriting text="ліс і …" />);
+    const [, word, single, dots] = screen.getAllByRole('img');
+    const scale = (svg: Element) => Number(svg.getAttribute('width')) / Number(svg.getAttribute('viewBox')!.split(' ')[2]);
+    expect(scale(single)).toBeCloseTo(scale(word));
+    expect(scale(dots)).toBeCloseTo(scale(word));
+  });
+
   it('uses the same ink on the reference cards, numbered still and replay, with details on request', () => {
     for (const upper of 'НІЕСЦЛ') {
       const view = render(<LetterCard upper={upper} name="Name" sound="Sound" hint="Hint" video={null} />);
