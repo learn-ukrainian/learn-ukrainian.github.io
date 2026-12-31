@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/roksolana",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили підрахунки бранців, датування переїзду гарему й версії страти Мустафи та скоротили згадки про Роксолану й портрети.",
-    "sha256": "2df745091dcab570395a8c8cedeee9472b1349451f6b117d6d669e32a2bbb0b5"
+    "sha256": "2df745091dcab570395a8c8cedeee9472b1349451f6b117d6d669e32a2bbb0b5",
+    "proof": {
+      "head": "7976ed7f020a8e38229f968f7cd1e752ee6e9d03",
+      "sha256": "f427e55e5487b3b82b3f39b42b922966604366af84f13207d0cfea94e118e30f",
+      "inputs_sha256": "708b98a6801086d3cb5d3d20d387035e20b5e52d2546a671eb160ed78a1e0487"
+    }
   },
   "kept": [
     {

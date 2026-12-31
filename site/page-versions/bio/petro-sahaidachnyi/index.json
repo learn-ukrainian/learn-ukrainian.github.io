@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/petro-sahaidachnyi",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Вилучили назву дня тижня з розповіді про напад козаків на Лівни 8 липня.",
-    "sha256": "c9217a60ac29d96f5b24e85607fdbb9f99a2bb2fbad2562279c4f01ef8084a77"
+    "sha256": "c9217a60ac29d96f5b24e85607fdbb9f99a2bb2fbad2562279c4f01ef8084a77",
+    "proof": {
+      "head": "7976ed7f020a8e38229f968f7cd1e752ee6e9d03",
+      "sha256": "52822a2fa8fd6dd6cc46b78138e26b81f2f3d08406ddac5974a941f9f6b504e0",
+      "inputs_sha256": "236918be598a7c422a0f67b581ce3ceaef53abce5bd059d1b7ce69ce192ade9e"
+    }
   },
   "kept": [
     {

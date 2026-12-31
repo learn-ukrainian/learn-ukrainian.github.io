@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/ivan-bohun",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили примітки й непевні відомості про полонених, втрати, арешт, перебування Богуна на Дінці, присягу, повстання і розстріл.",
-    "sha256": "fda9b4ac08a43db227faf79a3fbcb5cb277b04833319d9925306dd79e82189ba"
+    "sha256": "fda9b4ac08a43db227faf79a3fbcb5cb277b04833319d9925306dd79e82189ba",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "a18a770f5dd3c15f9573a6043d4652bbb951a3edabbc91d92e767015c5ce93f9",
+      "inputs_sha256": "c094f8882e0c62fded3714813bccc18f6d754d57e8d64700168ec351f4f4d637"
+    }
   },
   "kept": [
     {

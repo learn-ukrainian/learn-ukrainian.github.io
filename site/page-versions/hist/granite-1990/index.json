@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/granite-1990",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили спогад Донія, вимоги й дії влади, поставили питання про квиток Гончара, оновили заголовки, джерела й словничок.",
-    "sha256": "a67b6372e5741d9fb5f57e8d7378dff3f9a45a9cbcf1323f2108746a01ef5a0a"
+    "sha256": "a67b6372e5741d9fb5f57e8d7378dff3f9a45a9cbcf1323f2108746a01ef5a0a",
+    "proof": {
+      "head": "7976ed7f020a8e38229f968f7cd1e752ee6e9d03",
+      "sha256": "815db0715b85549a0f17246e0d82afda09f8022e032f91784773954faa036b2a",
+      "inputs_sha256": "79216e2f53aee70264c18c04cbd2895649bcb5942c09db96fee8c171400bbb85"
+    }
   },
   "kept": [
     {

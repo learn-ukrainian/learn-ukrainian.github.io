@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/lev-danylovych",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Перефразували заувагу Грушевського про пізній переказ щодо постригу князя Лева й брак підтверджень.",
-    "sha256": "2e813b6ee73987a01753f06ab1b50961480bdcb7506bc07cef906675d2f2a7ee"
+    "sha256": "2e813b6ee73987a01753f06ab1b50961480bdcb7506bc07cef906675d2f2a7ee",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "2775df2355915442e9183f7ba4b3d1e0679c268f66b3127751b994c31666f3e4",
+      "inputs_sha256": "62f25572d4955973f3d2886c139587ded808f869a59c4e009a65279c9655032e"
+    }
   },
   "kept": [
     {

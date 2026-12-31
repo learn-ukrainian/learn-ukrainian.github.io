@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/anna-yaroslavna",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили джерела, імена й дані про дітей Ярослава, можливе походження Емми, дати грамоти й непевний зв’язок пам’яток з Анною.",
-    "sha256": "e9e5bbdf178da5c7ae7c9b854c7c3b0fb814c366f5c5e539258b9ef4073ab399"
+    "sha256": "e9e5bbdf178da5c7ae7c9b854c7c3b0fb814c366f5c5e539258b9ef4073ab399",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "a18a770f5dd3c15f9573a6043d4652bbb951a3edabbc91d92e767015c5ce93f9",
+      "inputs_sha256": "9ad1794c2db2bd3abb3a64c00071019f86c079b0b61a563e1e44992ded0dc339"
+    }
   },
   "kept": [
     {
