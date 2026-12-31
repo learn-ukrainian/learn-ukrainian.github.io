@@ -223,7 +223,7 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 | 1. Gather the sources for the unit in `sources/unit-NN.md`, using its two-digit number | course planner |
 | 2. Plan what the lesson teaches, what learners already know and what comes next | course planner |
 | 3. Write the text and exercises and build the hidden page using the site's exercise types | Claude Opus |
-| 4. Cut and simplify the English without adding an English sentence. Propose Ukrainian changes and record the edits in `edit-notes.md`. For the closing packet, add a line in the form `English edit word counts: 120 before, 90 after.` Send the lesson back if the English word count rises. | Astra |
+| 4. If an English explanation is wrong or sounds awkward, replace it with a better one so the learner never goes without an explanation. Propose Ukrainian changes and record the edits in `edit-notes.md`. | Astra |
 | 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
 | 6. Follow [Computer voices](#computer-voices) and check the sound. A model given only a transcript cannot count as a listener. | sound worker |
 | 7. Read the finished page as a teacher, section by section, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
