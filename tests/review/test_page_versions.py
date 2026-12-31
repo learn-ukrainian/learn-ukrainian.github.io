@@ -1,6 +1,8 @@
 """Publication checks for the three route families that display a version."""
 
+import copy
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -2883,3 +2885,194 @@ def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
             page_proof._parse_built_html(f"<main>[Photo]({a1_http})</main>"),
             [],
         )
+
+
+LIFE = "bio/story"
+OLD_SENTENCE, NEW_SENTENCE = "Вона полишила замок.", "Вона залишила замок."
+
+
+def _receipt_entry(before: str, after: str, day: str = "2026-12-28", **more: object) -> dict:
+    """One entry of a text repair, in the form that the publisher reads."""
+    run = {"task": "compare-story", "sha256": "e" * 64}
+    sentence = {
+        "old": OLD_SENTENCE,
+        "new": NEW_SENTENCE,
+        "point": {"place": "chapters 1", "issue": "Не те слово.", "quote": "полишила"},
+        "authority": "Правопис 2019, § 1",
+        "comparison": run,
+        "reading": run,
+    }
+    return {"date": day, "before_sha256": before, "after_sha256": after, "sentences": [sentence | more]}
+
+
+def repair_old_life(root: Path, fault: str | None = None, *, link_first: bool = False) -> str:
+    """Commit an old public life, then repair one sentence with its receipt, with one fault. Return the base."""
+    _write(root / "plans/workflow/life.json", (versions.ROOT / "plans/workflow/life.json").read_text())
+    for shared in ("trail-post/shell/TrailPostShell.astro", "trail-post/shell/StoryReader.astro"):
+        _write(root / "site/src" / shared, "{}")
+    for shared in ("series", "people", "timeline"):
+        _write(root / f"site/src/data/bio/{shared}.json", "{}")
+    language = _write(root / f"site/src/data/language-checks/{LIFE}.json", '{"sha256": "old"}')
+    folder = root / "site/src/data/bio/entries/story"
+    picture = _write(folder / "zamok.webp", "picture")
+    text = f"Князь їхав до міста. {OLD_SENTENCE} Він мовчав."
+
+    def write_page(text: str) -> str:
+        story = {"published": True, "title": "Князь", "chapters": [{"title": "Замок", "paragraphs": [{"n": 1, "text": [text]}]}]}
+        _write(folder / "entry.json", json.dumps(story, ensure_ascii=False))
+        waiting = {} if fault == "not_waiting" else {LIFE: versions.teacher.extract_page_content(LIFE, root=root).fingerprint}
+        _write(versions.teacher.waiting_path(root), json.dumps(waiting))
+        return versions.fingerprint(root, LIFE)
+
+    before = write_page(text)
+    index = _record(root, LIFE)
+    if link_first:
+        link = {"old": "https://example.org/a", "new": "https://example.org/b", "reason": "The address is dead."}
+        entry = {"date": "2026-12-25", "before_sha256": "a" * 64, "after_sha256": before, "links": [link]}
+        receipt = {"schema": "link-repairs.v1", "page": LIFE, "repairs": [entry]}
+        _write(root / f"plans/link-repairs/{LIFE}.json", json.dumps(receipt))
+    base = _commit(root, "An old public life", "2026-12-26")
+
+    text = text.replace(OLD_SENTENCE, NEW_SENTENCE)
+    if fault == "unlisted_sentence":
+        text = text.replace("Він мовчав.", "Він говорив.")
+    if fault == "other_file":
+        picture.write_text("another picture", encoding="utf-8")
+    if fault == "language_record":
+        language.write_text('{"sha256": "new"}', encoding="utf-8")
+    after = write_page(text)
+    data = json.loads(index.read_text(encoding="utf-8"))
+    data["selected"] |= {"date": "2026-12-28", "change": "Виправили слово.", "sha256": after}
+    if fault == "history":
+        data["kept"] = [data["selected"] | {"state": "waiting", "sha256": "d" * 64}]
+    index.write_text(json.dumps(data), encoding="utf-8")
+    entries = [_receipt_entry(before, after, "2026-12-27" if fault == "other_date" else "2026-12-28")]
+    if fault == "other_digest":
+        entries[0]["before_sha256"] = "c" * 64
+    if fault == "two_entries":
+        entries = [_receipt_entry(before, "c" * 64), _receipt_entry("c" * 64, after)]
+    page = "bio/other" if fault == "other_page" else LIFE
+    if fault != "no_receipt":
+        _write(root / f"plans/text-repairs/{LIFE}.json", json.dumps({"schema": "text-repairs.v1", "page": page, "repairs": entries}))
+    return base
+
+
+def test_text_repair_keeps_the_version_of_an_old_life(tmp_path: Path) -> None:
+    """Defect class: a proven repair of one sentence needs a new edition, now or after it has landed."""
+    base = repair_old_life(tmp_path)
+    assert versions.check(tmp_path, base) == ([], 1)
+    _commit(tmp_path, "Repair one sentence", "2026-12-28")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+
+@pytest.mark.parametrize(
+    ("fault", "reason"),
+    [
+        ("no_receipt", "previous edition missing"),
+        ("unlisted_sentence", "«Він мовчав.» changed on the page and the receipt does not list it"),
+        ("other_page", "wrong text repair schema or page"),
+        ("two_entries", "exactly one entry"),
+        ("other_digest", "does not lead from the page on the base"),
+        ("other_date", "takes the date of its entry"),
+        ("history", "keeps the version and its history"),
+        ("not_waiting", "only for a life in before-check.json"),
+        ("other_file", "changes no picture"),
+        ("language_record", "changes no picture, link receipt or other proof"),
+    ],
+)
+def test_text_repair_refuses_everything_its_receipt_does_not_cover(tmp_path: Path, fault: str, reason: str) -> None:
+    """Defect class: a page keeps its version although more changed than the sentences of its own newest entry."""
+    errors, _ = versions.check(tmp_path, repair_old_life(tmp_path, fault))
+    assert len(errors) == 1 and reason in errors[0], errors
+
+
+def test_text_repair_receipt_cannot_change_after_it_landed(tmp_path: Path) -> None:
+    """Defect class: the record of a landed repair is rewritten or removed without a repair."""
+    repair_old_life(tmp_path)
+    base = _commit(tmp_path, "Repair one sentence", "2026-12-28")
+    receipt = tmp_path / f"plans/text-repairs/{LIFE}.json"
+    receipt.write_text(receipt.read_text(encoding="utf-8").replace("compare-story", "compare-other"), encoding="utf-8")
+    assert "text repair receipt changed" in versions.check(tmp_path, base)[0][0]
+    receipt.unlink()
+    assert "text repair receipt changed" in versions.check(tmp_path, base)[0][0]
+
+
+def test_link_repair_receipt_stays_valid_after_a_text_repair(tmp_path: Path) -> None:
+    """Defect class: a page whose link was repaired first can never have a sentence repaired."""
+    base = repair_old_life(tmp_path, link_first=True)
+    assert versions.check(tmp_path, base) == ([], 1)
+
+
+_JUDGE = """
+import { addCheck, problems, readerText } from './site/scripts/source-check.mjs';
+import { readFileSync } from 'node:fs';
+const compared = (page) => ['gpt-6-2-sol', 'gemini-4-neon'].reduce((record, checker) => addCheck(record, {
+  page, checker, wrote: ['claude-opus-5-6'], date: '2026-12-24',
+  answers: readerText(page).map(({ id }) => ({ id, verdict: 'ok', source: 'x', words: 'x' })),
+}), { page: 'bio/story' });
+console.log(JSON.stringify(JSON.parse(readFileSync(0, 'utf8')).map(([before, after, receipt]) =>
+  problems('bio/story', after, compared(before), [undefined, receipt]).length === 0)));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not available")
+def test_the_source_check_reads_a_text_receipt_as_the_publisher_does() -> None:
+    """Defect class: the JavaScript check has its own rules for receipts and sentences, and they drift from the publisher's."""
+    from lu_machinery.ops import page_proof, page_state
+
+    old, new = "Він приїхав.", "Він прибув."
+    good = {"schema": "text-repairs.v1", "page": LIFE, "repairs": [_receipt_entry("a" * 64, "b" * 64, old=old, new=new)]}
+    cases = []
+
+    def add(name: str, story: dict, receipt: dict = good) -> None:
+        after = json.loads(json.dumps(story).replace(json.dumps(old)[1:-1], json.dumps(new)[1:-1]))
+        cases.append((name, story, after, receipt))
+
+    for word in sorted(page_proof._ABBREVIATIONS | {"замок", "1528", "р"}):
+        add(f"after «{word}.»", {"witness": [f"<p>Літопис, {word}. {old}</p>"]})
+    for field in sorted(page_proof._REPAIRED_FIELDS | {"opening", "person", "media"}):
+        add(f"field {field}", {field: f"<p>{old}</p>" if field == "sentence" else [{"note": f"<p>{old}</p>"}]})
+    for field in ("title", "number", "heading", "alt", "file", "text"):
+        add(f"field {field} of a chapter", {"witness": [{field: old, "note": "Хан чекав."}]})
+    for tag in sorted(page_proof._INLINE_TAGS - {"#hidden"} | {"p", "li", "td", "th", "h2", "h3", "h4", "summary", "blockquote"}):
+        add(f"<{tag}>", {"witness": [f"<div>Хан чекав. <{tag}>{old}</{tag}></div>"]})
+        add(f"<{tag}> before it", {"witness": [f"<div><{tag}>Хан чекав, </{tag}>{old}</div>"]})
+
+    add("a line of a verse", {"witness": [f"<p><span>Хан чекав.</span><span>{old}</span></p>"]})
+    add("the bold name of a link", {"witness": [f'<li><a href="#x"><b>Хан чекав</b><span>{old}</span></a></li>']})
+
+    def without(path: tuple[str | int, ...]) -> dict:
+        receipt = copy.deepcopy(good)
+        node = receipt
+        for key in path[:-1]:
+            node = node[key]
+        del node[path[-1]]
+        return receipt
+
+    entry, sentence = good["repairs"][0], good["repairs"][0]["sentences"][0]
+    story = {"witness": [f"<p>{old}</p>"]}
+    paths = [(key,) for key in good] + [("repairs", 0, key) for key in entry]
+    paths += [("repairs", 0, "sentences", 0, key) for key in sentence]
+    paths += [("repairs", 0, "sentences", 0, run, key) for run in ("comparison", "reading") for key in ("task", "sha256")]
+    paths += [("repairs", 0, "sentences", 0, "point", key) for key in ("place", "issue", "quote")]
+    for path in paths:
+        add(f"receipt without {path}", story, without(path))
+
+    def publishes(before: dict, after: dict, receipt: dict) -> bool:
+        try:
+            entries = page_proof.parse_text_repairs(LIFE, json.dumps(receipt).encode())
+            pairs = {item["old"]: item["new"] for item in entries[-1]["sentences"]}
+            page_proof._verify_story_text(json.dumps(before).encode(), json.dumps(after).encode(), pairs)
+        except page_state.Invalid:
+            return False
+        return True
+
+    done = subprocess.run(
+        ["node", "--input-type=module", "-e", _JUDGE],
+        input=json.dumps([case[1:] for case in cases]), cwd=versions.ROOT, capture_output=True, text=True, timeout=60, check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    here = dict(zip((case[0] for case in cases), json.loads(done.stdout), strict=True))
+    there = {name: publishes(*case) for name, *case in cases}
+    assert set(there.values()) == {True, False}
+    assert here == there

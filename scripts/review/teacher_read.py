@@ -5042,15 +5042,22 @@ def check_all(
                         f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
                     )
                 moved = [page for page in sorted(set(waiting) & set(base_waiting)) if waiting[page] != base_waiting[page]]
-                beyond_repair = _beyond_repair(moved, root=root, base_ref=base_ref) if moved else None
+                exercises = [page for page in moved if not page.startswith("bio/")]
+                beyond_repair = _beyond_repair(exercises, root=root, base_ref=base_ref) if exercises else None
                 for page in moved:
-                    refusal = beyond_repair or _repair_refusal(
-                        page,
-                        base_waiting[page],
-                        root=root,
-                        base_ref=base_ref,
-                        dist=None if no_dist else dist or root / "site/dist",
-                    )
+                    if page.startswith("bio/"):
+                        from scripts.review.page_versions import text_repair_refusal
+
+                        # The loop over the pages below compares the new fingerprint with the page itself.
+                        refusal = text_repair_refusal(root, page, base_ref)
+                    else:
+                        refusal = beyond_repair or _repair_refusal(
+                            page,
+                            base_waiting[page],
+                            root=root,
+                            base_ref=base_ref,
+                            dist=None if no_dist else dist or root / "site/dist",
+                        )
                     if refusal is not None:
                         faults.append(
                             f"before-check.json: cannot change baseline fingerprint of {page} ({refusal}); "

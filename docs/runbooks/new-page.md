@@ -232,6 +232,12 @@ appends a receipt entry listing `date`, `before_sha256`, `after_sha256` and `lin
 without changing earlier entries. The comparison record in `site/src/data/source-checks/<page>.json` stays untouched when the receipt's net address pairs are one to one and no address is both old and new; merged links (two old addresses to one new), splits, swaps and circles get no credit from the source check and need a new comparison. A sentence that was compared with both the old and the new address also needs a new comparison when only the old one is repaired, because the receipt does not say which place changed. One exception: an address written with `&amp;` in the HTML text of a life or
 history lesson needs a new version of the page until the publisher supports it.
 
+**Repairing judged mistakes in an old life** (one in `before-check.json`) keeps its version number and its old records. Change
+only the listed sentences, append one entry to `plans/text-repairs/bio/<slug>.json` (its form: `publish-lesson-site.md` of the
+machinery repository), give `site/page-versions/bio/<slug>/index.json` the new digest and the date of the entry, and
+`before-check.json` the output of `teacher_read fingerprint bio/<slug>`. Then run `story_checks bio/<slug> --receipts`: it writes
+a second record under `site/src/data/language-checks/text-repairs/`. Commit all five files in one pull request.
+
 Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
 The reader sees the scenes, course outline and unit sources when present. The packet includes the A1 plan
 up to `Changes to the text` and the SHA-256 digests of the whole plan and `fact-check.md`. This binds the

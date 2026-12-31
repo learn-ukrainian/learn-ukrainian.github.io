@@ -11,12 +11,22 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 from scripts.lexicon.source_heteronyms import LookupUnavailable, Sources
+from scripts.review.page_versions import is_text_repaired
 from scripts.story_checks.check import ACCEPT, Fault, ask_dictionaries, doubts, page_faults
 from scripts.story_checks.page import ROOT, page_names, read_page
 
 RECEIPTS = "site/src/data/language-checks"
+
+
+def _receipt(path: Path) -> dict[str, Any] | None:
+    try:
+        receipt: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        return receipt
+    except FileNotFoundError, ValueError:  # ValueError: the last run was stopped while it wrote
+        return None
 
 
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
@@ -52,10 +62,15 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     faults: list[Fault] = []
     for page in pages:
         path = root / RECEIPTS / f"{page.name}.json"
+        receipt = _receipt(path)
         try:
-            receipt = json.loads(path.read_text(encoding="utf-8"))
-        except FileNotFoundError, ValueError:  # ValueError: the last run was stopped while it wrote
-            receipt = None
+            if receipt and receipt["sha256"] != page.digest() and is_text_repaired(root, page.name):
+                # A text repair leaves the first receipt as it is. The answers for the new text stand beside it.
+                path = root / RECEIPTS / "text-repairs" / f"{page.name}.json"
+                receipt = _receipt(path)
+        except ValueError as error:
+            faults.append(Fault(page, "text repair receipt", str(error)))
+            continue
         if args.receipts and (not receipt or receipt["sha256"] != page.digest()):
             try:
                 receipt = ask_dictionaries(page, ask)
