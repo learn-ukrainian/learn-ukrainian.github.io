@@ -1,0 +1,230 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "Що писа́ти?",
+     "en": "What should I write?",
+     "line": "Що писа́ти?",
+     "picture": "The blank card at the photo club"
+    },
+    {
+     "uk": "Ім’я́ і мі́сто.",
+     "en": "Name and city.",
+     "line": "Ім’я́ і мі́сто.",
+     "picture": "The two spaces on the practice sheet"
+    },
+    {
+     "uk": "Хто це?",
+     "en": "Who’s this?",
+     "line": "Хто це?",
+     "picture": "The photo of a friend"
+    },
+    {
+     "uk": "Моє́ мі́сто — …",
+     "en": "My city is …",
+     "line": "Моє́ мі́сто — Ки́їв.",
+     "picture": "The photo of Kyiv"
+    },
+    {
+     "uk": "Ки́їв — столи́ця.",
+     "en": "Kyiv is the capital.",
+     "line": "Ки́їв — столи́ця.",
+     "picture": "The star on the map of Ukraine"
+    },
+    {
+     "uk": "Це мій кіт.",
+     "en": "This is my cat.",
+     "line": "Це мій кіт.",
+     "picture": "The cat in the photo"
+    },
+    {
+     "uk": "Це моє́ фо́то.",
+     "en": "This is my photo.",
+     "line": "Це моє́ фо́то.",
+     "picture": ""
+    },
+    {
+     "uk": "Де мій телефо́н?",
+     "en": "Where’s my phone?",
+     "line": "Де мій телефо́н?",
+     "picture": ""
+    },
+    {
+     "uk": "Га́рний кіт!",
+     "en": "What a lovely cat!",
+     "line": "Га́рний кіт!",
+     "picture": "The little cat"
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "писа́ти",
+     "en": "to write",
+     "line": "Писа́ти.",
+     "picture": "The pen and blank card"
+    },
+    {
+     "uk": "мі́сто",
+     "en": "city or town",
+     "line": "Мі́сто.",
+     "picture": "The city panorama"
+    },
+    {
+     "uk": "мій",
+     "en": "my",
+     "line": "Мій друг.",
+     "picture": ""
+    },
+    {
+     "uk": "моє́",
+     "en": "my",
+     "line": "Моє́ мі́сто.",
+     "picture": ""
+    },
+    {
+     "uk": "моє́ мі́сто",
+     "en": "my city",
+     "line": "Моє́ мі́сто.",
+     "picture": "The city panorama"
+    },
+    {
+     "uk": "мій кіт",
+     "en": "my cat",
+     "line": "Мій кіт.",
+     "picture": "The cat in the photo"
+    },
+    {
+     "uk": "моє́ ім’я́",
+     "en": "my name",
+     "line": "Моє́ ім’я́.",
+     "picture": ""
+    },
+    {
+     "uk": "столи́ця",
+     "en": "capital city",
+     "line": "Столи́ця.",
+     "picture": "The star on the map of Ukraine"
+    },
+    {
+     "uk": "мо́ре",
+     "en": "sea",
+     "line": "Мо́ре.",
+     "picture": "The shore with waves"
+    },
+    {
+     "uk": "вели́кий",
+     "en": "big",
+     "line": "Вели́кий.",
+     "picture": "The big cat"
+    },
+    {
+     "uk": "мале́нький",
+     "en": "small, little",
+     "line": "Мале́нький.",
+     "picture": "The little cat"
+    },
+    {
+     "uk": "га́рний",
+     "en": "nice, good-looking or beautiful",
+     "line": "Га́рний кіт!",
+     "picture": "The little cat"
+    },
+    {
+     "uk": "вели́ке мі́сто",
+     "en": "a big city",
+     "line": "Вели́ке мі́сто.",
+     "picture": "Kyiv from above"
+    },
+    {
+     "uk": "мале́ньке мі́сто",
+     "en": "a small town",
+     "line": "Мале́ньке мі́сто.",
+     "picture": "The town seen from a hill"
+    },
+    {
+     "uk": "га́рне мі́сто",
+     "en": "a beautiful city",
+     "line": "Га́рне мі́сто.",
+     "picture": "The photo of Odesa"
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "вели́ка лі́тера",
+     "en": "capital letter",
+     "line": "Вели́ка лі́тера.",
+     "picture": "The capital letters on the alphabet poster"
+    },
+    {
+     "uk": "мала́ лі́тера",
+     "en": "lowercase letter",
+     "line": "Мала́ лі́тера.",
+     "picture": "The lowercase letters on the alphabet poster"
+    },
+    {
+     "uk": "сло́во",
+     "en": "word",
+     "line": "Сло́во.",
+     "picture": ""
+    },
+    {
+     "uk": "ре́чення",
+     "en": "sentence",
+     "line": "Ре́чення.",
+     "picture": ""
+    },
+    {
+     "uk": "текст",
+     "en": "text",
+     "line": "Текст.",
+     "picture": "The handwritten exhibition card"
+    },
+    {
+     "uk": "на́голос",
+     "en": "word stress",
+     "line": "",
+     "picture": ""
+    },
+    {
+     "uk": "перено́с",
+     "en": "splitting a word across two lines",
+     "line": "",
+     "picture": "The narrow card with a hyphen"
+    },
+    {
+     "uk": "склад",
+     "en": "syllable",
+     "line": "",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "Instructions I understand",
+   "items": [
+    {
+     "uk": "Пиші́ть з па́м’яті.",
+     "en": "Write from memory.",
+     "line": "",
+     "picture": "The blank lines for your name and city"
+    },
+    {
+     "uk": "Переві́рте.",
+     "en": "Check.",
+     "line": "",
+     "picture": ""
+    }
+   ]
+  }
+ ]
+}

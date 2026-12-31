@@ -1,10 +1,16 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import '@testing-library/jest-dom/vitest';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import FillIn from '@site/src/components/FillIn';
 import { layoutHandwriting } from '@site/src/components/letterStrokes';
 import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-08/lesson';
 import { parseProse, type LessonExercise } from '@site/src/trail-post/lesson/lesson';
+import { Breaks, JoinClub, Labels, MatchCards, MatchPhotos, MissingWord, ReadJoins, Signs, Sizes, Stress } from '@site/src/data/a1/lessons/lesson-08/Exercises';
+import { WordList } from '@site/src/data/a1/lessons/lesson-08/WordList';
+import words from '@site/src/data/a1/lessons/lesson-08/words.json';
+import { paths, vocabulary } from '@site/src/data/a1/lessons/lesson-08/sounds';
+import { Speech } from '@site/src/trail-post/lesson/Speech';
 
 afterEach(cleanup);
 
@@ -151,4 +157,105 @@ test('the learner, Andrii or Mariia cannot change voice, speak a silent line or 
     ['yak-pysaty-misto', 'os-tak'],
     ['second-who', 'second-mama', 'second-where', 'second-me'],
   ]);
+});
+
+// The offline lesson is exercised alongside the current published edition.
+test('all 44 photo-club questions reject a distractor and accept the author’s key on retry', () => {
+  const keys = [
+    [1, 0, 0, 1, 0, 0], [0, 1, 1, 0, 0, 1], [1, 0, 1, 0], [1, 1, 1, 1, 0, 0],
+    [1, 1, 0, 1], [0, 1, 0, 1, 0], [0, 0, 0], [1, 0, 0, 1, 0, 1], [3, 2, 1, 0],
+  ].flat();
+  render(<Speech files={{}} words={vocabulary}>
+    <Labels /><MissingWord /><Sizes /><Stress /><ReadJoins /><Breaks /><Signs /><MatchCards files={{}} /><MatchPhotos />
+  </Speech>);
+  const questions = screen.getAllByRole('group');
+  expect(questions).toHaveLength(keys.length);
+  questions.forEach((question, i) => {
+    const buttons = within(question).getAllByRole('button', { pressed: false }).filter(el => !el.hasAttribute('aria-label'));
+    fireEvent.click(buttons[(keys[i] + 1) % buttons.length]);
+    expect(within(question).getByRole('status')).toHaveTextContent('Try again');
+    fireEvent.click(buttons[keys[i]]);
+    expect(within(question).getByRole('status')).toHaveTextContent('Correct');
+  });
+});
+
+test('the stress prompt conceals the accent and meaning until a vowel is chosen', () => {
+  render(<Speech files={paths} words={vocabulary}><Stress /></Speech>);
+  const question = screen.getAllByRole('group')[2];
+  expect(question.textContent).not.toContain('\u0301');
+  expect(question.textContent).not.toContain('big');
+  const choices = within(question).getAllByRole('button', { name: 'и' });
+  fireEvent.click(choices[1]);
+  expect(within(question).getByRole('status')).toHaveTextContent('Try again');
+  expect(question.textContent).toContain('вели́кий');
+  expect(question.textContent).toContain('big');
+  fireEvent.click(choices[0]);
+  expect(within(question).getByRole('status')).toHaveTextContent('Correct');
+});
+
+function controlPlayback() {
+  let finish: () => void;
+  vi.stubGlobal('Audio', class {
+    play() {
+      finish = () => this.onended();
+      return Promise.resolve();
+    }
+    onended!: () => void;
+    pause() {}
+  });
+  return () => act(() => finish());
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+test('the exhibition transcripts wait for six choices and both complete readings', () => {
+  const end = controlPlayback();
+  render(<Speech files={paths} words={vocabulary}><MatchCards files={paths} /></Speech>);
+  const buttons = screen.getAllByRole('button', { name: '1' });
+  for (const button of buttons) {
+    expect(screen.queryByRole('button', { name: /Play card/ })).toBeNull();
+    fireEvent.click(button);
+  }
+  const listen = screen.getAllByRole('button', { name: /Play card/ });
+  expect(listen).toHaveLength(2);
+  for (const button of listen) {
+    fireEvent.click(button);
+    expect(screen.queryByRole('button', { name: 'Show the printed cards' })).toBeNull();
+    end();
+  }
+  fireEvent.click(screen.getByRole('button', { name: 'Show the printed cards' }));
+  expect(screen.getByText('· Mariia', { exact: false })).toBeVisible();
+  expect(screen.getByText('· Roman', { exact: false })).toBeVisible();
+});
+
+test('Roman waits for the learner after each take and the model waits for all four replies', () => {
+  const end = controlPlayback();
+  render(<Speech files={paths} words={vocabulary}><JoinClub files={paths}>Model</JoinClub></Speech>);
+  const lines = ['Приві́т!', 'Мене́ зва́ти Рома́н. А як тебе́ зва́ти?', 'Ду́же приє́мно!', 'Ім’я́ і мі́сто.'];
+  lines.forEach((line, i) => {
+    expect(screen.queryByText('Show a sample answer')).toBeNull();
+    expect(screen.getAllByRole('button', { name: /^Play / })).toHaveLength(1);
+    const next = screen.getByRole('button', { name: i === 3 ? 'Finish conversation' : 'Next turn' });
+    fireEvent.click(screen.getByRole('button', { name: 'Play ' + line }));
+    expect(next).toBeDisabled();
+    end();
+    expect(next).toBeEnabled();
+    fireEvent.click(next);
+  });
+  fireEvent.click(screen.getByText('Show a sample answer'));
+  expect(screen.getByText('Model')).toBeVisible();
+});
+
+test('each word-list entry keeps its meaning and only entries with readings offer playback', () => {
+  render(<Speech files={paths} words={vocabulary}><WordList /></Speech>);
+  const entries = words.groups.flatMap(group => group.items);
+  const items = screen.getAllByRole('listitem');
+  expect(items).toHaveLength(entries.length);
+  items.forEach((li, index) => {
+    const entry = entries[index];
+    expect(li.textContent).toContain(entry.en);
+    const button = within(li).queryByRole('button');
+    if (entry.line) expect(button).toBeEnabled();
+    else expect(button).toBeNull();
+  });
 });
