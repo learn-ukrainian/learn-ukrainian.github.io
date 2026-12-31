@@ -29,7 +29,9 @@ def release_root(tmp_path, monkeypatch):
             shutil.copyfile(source, target)
     entrypoint = Path("scripts/rag/build_vesum_shadow.py")
     (tmp_path / entrypoint).parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / entrypoint, tmp_path / entrypoint)
+    (tmp_path / entrypoint).write_text("The live entry point has changed.\n")
+    archived = Path("archive/evidence/ua-eval-v0.1.1/build_vesum_shadow.py.txt")
+    shutil.copyfile(ROOT / archived, tmp_path / archived)
     for logical in FROZEN_SOURCES:
         target = tmp_path / logical
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -81,7 +83,7 @@ def test_snapshot_provenance_matches_existing_release_pins():
 
 
 def test_scoring_build_executes_the_frozen_parser(release_root):
-    """Use a miniature hash-pinned asset; live parser bytes are invalid Python."""
+    """A changed live parser and entry point must not prevent frozen scoring."""
     asset = release_root / "miniature.txt.bz2"
     asset.write_bytes(bz2.compress("спікери noun:slang\n  Спікери noun:slang\n".encode()))
     lock_path = frozen_source_path(release_root, v010.VESUM_LOCK)
@@ -104,6 +106,19 @@ def test_scoring_build_executes_the_frozen_parser(release_root):
     assert speaker["evidence"]["exact_form_evidence"][0]["style_markers"] == ["slang"]
     parser = scoring._frozen_vesum_parser(lock)
     assert Path(parser.__file__) == frozen_source_path(release_root, v010.VESUM_PARSER)
+
+
+@pytest.mark.parametrize("mode", ["missing", "tamper"])
+def test_scoring_rejects_bad_archived_entrypoint_even_when_live_bytes_match(release_root, mode):
+    lock = json.loads(frozen_source_path(release_root, v010.VESUM_LOCK).read_text())
+    archived = release_root / "archive/evidence/ua-eval-v0.1.1/build_vesum_shadow.py.txt"
+    shutil.copyfile(archived, release_root / lock["pipeline"]["operator_entrypoint"]["path"])
+    if mode == "missing":
+        archived.unlink()
+    else:
+        archived.write_bytes(archived.read_bytes() + b"\n")
+    with pytest.raises(scoring.DispositionError, match="pipeline identity"):
+        scoring._frozen_vesum_parser(lock)
 
 
 def test_frozen_parser_refuses_unpinned_bytes(release_root):

@@ -1,6 +1,10 @@
 # VESUM marker-preserving re-ingest — design v2 (issue #5092)
 
-> Status: PANEL-CLEARED design (2026-07-14). Advisor draft v1 → 3-seat cross-family panel
+> For current rebuilds use [the source-build guide](source-build.md). It supersedes
+> the release pin and download instructions in R2 and R3. The schema, block-local
+> markers, fixture selection and compatibility policy below still apply.
+>
+> Historical status: PANEL-CLEARED design (2026-07-14). Advisor draft v1 → 3-seat cross-family panel
 > (REVISE ×2; one reply lost to #5091) → orchestrator adjudication (binding deltas D1-D6) →
 > advisor revision v2 incorporating all deltas normatively. Release pin live-verified:
 > dict_uk v6.8.0 @ bcb5ccd9585a79dbbbb7c8c5e241adcd8a64f824 (gh api, 2026-07-14).
@@ -154,5 +158,3 @@ The grammar-lexical gate consumes `inspect_words`, never raw `forms` presence or
 - Compatibility-view visibility is not policy approval. In particular, legacy visibility of `arch`, `coll`, `slang`, and dialect preserves consumers but does not permit the grammar-lexical gate to bypass inspection.
 
 - Continue lexical-use and contextual checks after form acceptance. A clean VESUM analysis proves morphological possibility, not correct meaning or usage in the learner’s sentence.
-
-No files changed. Verification: all four design artifacts and binding D1–D6 spec were read; final status remained `## main...origin/main [behind 4]`.

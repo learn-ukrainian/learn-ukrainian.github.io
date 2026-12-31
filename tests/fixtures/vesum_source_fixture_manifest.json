@@ -1,0 +1,195 @@
+{
+  "fixtures": [
+    {
+      "class": "clean",
+      "compatibility_visible": true,
+      "entry_id": 97399,
+      "lemma": "'дин",
+      "markers": [],
+      "pos": "numr",
+      "source_comment": null,
+      "source_location": "1534340-1534371",
+      "tags": "numr:m:v_naz:short",
+      "word_form": "'дин"
+    },
+    {
+      "class": "alt",
+      "compatibility_visible": true,
+      "entry_id": 115598,
+      "lemma": "Євґєній",
+      "markers": [
+        {
+          "marker": "alt",
+          "marker_class": "orthographic_variant",
+          "origin": "tag"
+        }
+      ],
+      "pos": "noun",
+      "source_comment": null,
+      "source_location": "1818402-1818411",
+      "tags": "noun:anim:m:v_naz:prop:fname:alt",
+      "word_form": "Євґєній"
+    },
+    {
+      "class": "arch",
+      "compatibility_visible": true,
+      "entry_id": 155414,
+      "lemma": "Ізрайлів",
+      "markers": [
+        {
+          "marker": "arch",
+          "marker_class": "archaic",
+          "origin": "tag"
+        }
+      ],
+      "pos": "adj",
+      "source_comment": null,
+      "source_location": "2394687-2394718",
+      "tags": "adj:f:v_kly:arch",
+      "word_form": "Ізрайлева"
+    },
+    {
+      "class": "bad",
+      "compatibility_visible": false,
+      "entry_id": 116205,
+      "lemma": "Єгіпет",
+      "markers": [
+        {
+          "marker": "bad",
+          "marker_class": "invalid",
+          "origin": "tag"
+        }
+      ],
+      "pos": "noun",
+      "source_comment": null,
+      "source_location": "1827492-1827501",
+      "tags": "noun:inanim:m:v_naz:prop:geo:bad:err",
+      "word_form": "Єгіпет"
+    },
+    {
+      "class": "obsc",
+      "compatibility_visible": false,
+      "entry_id": 14268,
+      "lemma": "ахуй",
+      "markers": [
+        {
+          "marker": "obsc",
+          "marker_class": "obscene",
+          "origin": "tag"
+        }
+      ],
+      "pos": "noun",
+      "source_comment": null,
+      "source_location": "241408-241419",
+      "tags": "noun:inanim:m:v_naz:obsc",
+      "word_form": "ахуй"
+    },
+    {
+      "class": "slang",
+      "compatibility_visible": true,
+      "entry_id": 88731,
+      "lemma": "ДАІвець",
+      "markers": [
+        {
+          "marker": "slang",
+          "marker_class": "slang",
+          "origin": "tag"
+        }
+      ],
+      "pos": "noun",
+      "source_comment": null,
+      "source_location": "1392752-1392769",
+      "tags": "noun:anim:m:v_naz:slang",
+      "word_form": "ДАІвець"
+    },
+    {
+      "class": "subst",
+      "compatibility_visible": false,
+      "entry_id": 154243,
+      "lemma": "Іваньо",
+      "markers": [
+        {
+          "marker": "subst",
+          "marker_class": "nonstandard",
+          "origin": "tag"
+        }
+      ],
+      "pos": "noun",
+      "source_comment": null,
+      "source_location": "2377766-2377778",
+      "tags": "noun:anim:m:v_dav:prop:lname:subst",
+      "word_form": "Іваньові"
+    },
+    {
+      "class": "vulg",
+      "compatibility_visible": true,
+      "entry_id": 23368,
+      "lemma": "бздіти",
+      "markers": [
+        {
+          "marker": "vulg",
+          "marker_class": "vulgar",
+          "origin": "tag"
+        }
+      ],
+      "pos": "verb",
+      "source_comment": "rv_oru",
+      "source_location": "393572-393595",
+      "tags": "verb:imperf:pres:s:1:vulg",
+      "word_form": "бзджу"
+    },
+    {
+      "class": "dialect",
+      "compatibility_visible": true,
+      "entry_id": 173581,
+      "lemma": "кокні",
+      "markers": [
+        {
+          "marker": "dialect",
+          "marker_class": "dialect",
+          "origin": "comment"
+        }
+      ],
+      "pos": "noun",
+      "source_comment": "діалект",
+      "source_location": "2684678-2684684",
+      "tags": "noun:inanim:m:v_dav:nv",
+      "word_form": "кокні"
+    }
+  ],
+  "generated_by": {
+    "importer_version": "v2",
+    "marker_policy_version": "v1",
+    "module": "scripts/rag/vesum_reingest.py"
+  },
+  "known_absent_classes": [
+    {
+      "asset_census": {
+        "comment_encoding": "No reusable analysis-level colloquial marker exists. The asset contains lexical/comment strings such as 'розм.', but they describe particular meanings rather than a tag that can be structurally applied to analyses.",
+        "tag_token_count": 0
+      },
+      "marker": "coll",
+      "marker_class": "colloquial",
+      "status": "known-absent"
+    }
+  ],
+  "marker_counts": {
+    "alt": 60112,
+    "arch": 153593,
+    "bad": 283988,
+    "dialect": 7,
+    "obsc": 9666,
+    "slang": 57746,
+    "subst": 52283,
+    "vulg": 5277
+  },
+  "schema_version": "vesum-source-fixtures-v1",
+  "selection": "lowest binary SQLite sort key per required marker class; never hand-picked",
+  "source": {
+    "license": "CC BY-NC-SA 4.0",
+    "name": "VESUM dict_uk source expansion",
+    "sha256": "5049241fb239da97f973deb9928cd3833a5b78d5032a866e4867ce852b2a3da8",
+    "url": "https://github.com/brown-uk/dict_uk/tree/d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c",
+    "version": "git-d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c"
+  }
+}

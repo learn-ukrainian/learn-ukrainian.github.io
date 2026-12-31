@@ -290,13 +290,15 @@ sources:
   appears_note: 26,743 public payloads carry the VESUM label (atlas.db public-route payloads of the 2026-09-11 manifest,
     published as the atlas-manifest release asset; counted 2026-09-28).
   stored_in:
-  - data/vesum.db (forms_all, form_markers, vesum_build_metadata) from dict_corp_vis.txt.bz2 v6.8.0 (scripts/config/vesum_source.lock.json)
+  - data/vesum.db (forms_all, form_markers, vesum_build_metadata). The candidate is built from dict_uk source
+    with scripts/config/vesum_source.lock.json. The frozen evaluation release retains its own v6.8.0 lock.
   provenance:
     urls:
+    - https://github.com/brown-uk/dict_uk/tree/d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c
     - https://github.com/brown-uk/dict_uk/releases/download/v6.8.0/dict_corp_vis.txt.bz2
-    retrieved: null
-    retrieved_evidence: Retrieval date not recorded; scripts/config/vesum_source.lock.json pins release v6.8.0 (upstream
-      commit bcb5ccd9585a79dbbbb7c8c5e241adcd8a64f824, sha256 e3380378…) instead.
+    retrieved: '2026-12-31'
+    retrieved_evidence: The source lock pins the commit, toolchain and compressed expansion. The v6.8.0 release
+      asset (sha256 e3380378…) is the historical comparison input.
   terms:
     found: true
     licence:

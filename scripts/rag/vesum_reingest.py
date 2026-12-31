@@ -1,6 +1,6 @@
 """Reproducibly build a marker-preserving VESUM shadow database.
 
-The locked ``dict_corp_vis.txt.bz2`` release asset is a sequence of paradigm
+The locked ``dict_corp_vis.txt.bz2`` expansion is a sequence of paradigm
 blocks: every unindented analysis opens a block and its indented analyses are
 forms of that lemma.  Inline comments on the block header apply to that
 paradigm.  This module deliberately keeps the source block identity instead of
@@ -13,6 +13,7 @@ import bz2
 import hashlib
 import json
 import os
+import re
 import shutil
 import sqlite3
 import tempfile
@@ -127,6 +128,33 @@ def load_lock(lock_path: Path = DEFAULT_LOCK_PATH) -> dict[str, object]:
     for key in ("url", "sha256", "size_bytes", "version"):
         if key not in asset:
             raise VesumReingestError(f"VESUM source lock release_asset misses {key!r}")
+    if lock.get("schema_version") == "vesum-source-lock-v2" or asset.get("kind") == "source-build":
+        commit = asset.get("upstream_commit")
+        build = lock.get("build")
+        if (
+            lock.get("schema_version") != "vesum-source-lock-v2"
+            or asset.get("kind") != "source-build"
+            or not isinstance(commit, str)
+            or not re.fullmatch("[0-9a-f]{40}", commit)
+            or asset["version"] != f"git-{commit}"
+            or asset["url"] != f"https://github.com/brown-uk/dict_uk/tree/{commit}"
+        ):
+            raise VesumReingestError("Invalid VESUM source-build identity")
+        if not isinstance(build, dict) or not all(build.get(key) for key in ("gradle", "jdk", "groovy", "bzip2")):
+            raise VesumReingestError("Missing VESUM build toolchain")
+        artifacts = build.get("artifacts")
+        if not isinstance(artifacts, list) or not all(
+            isinstance(item, dict)
+            and isinstance(item.get("path"), str)
+            and isinstance(item.get("sha256"), str)
+            and re.fullmatch("[0-9a-f]{64}", item["sha256"])
+            for item in artifacts
+        ):
+            raise VesumReingestError("Invalid VESUM toolchain checksums")
+        paths = {item["path"] for item in artifacts}
+        required = {"jdk.tar.gz", "gradle.zip", f"tools/jars/groovy-{build['groovy']}.jar"}
+        if len(paths) != len(artifacts) or not required.issubset(paths):
+            raise VesumReingestError("Incomplete or duplicate VESUM toolchain checksums")
     return lock
 
 
@@ -138,7 +166,7 @@ def _release_asset(lock: dict[str, object]) -> dict[str, object]:
 
 
 def verify_release_asset(asset_path: Path, lock: dict[str, object]) -> None:
-    """Fail closed unless a local asset exactly matches the pinned release bytes."""
+    """Fail closed unless a local asset exactly matches the pinned compressed bytes."""
     asset = _release_asset(lock)
     if not asset_path.is_file():
         raise VesumReingestError(f"VESUM release asset does not exist: {asset_path}")
@@ -193,6 +221,8 @@ def fetch_release_asset(lock: dict[str, object], cache_dir: Path) -> Path:
     malformed lock cannot turn this operator tool into an arbitrary fetcher.
     """
     asset = _release_asset(lock)
+    if asset.get("kind") == "source-build":
+        raise VesumReingestError("Source builds require --asset dict_corp_vis.txt.bz2 (docs/projects/vesum/source-build.md)")
     url = asset["url"]
     version = asset["version"]
     if not isinstance(url, str) or not isinstance(version, str):
@@ -478,7 +508,7 @@ def _marker_counts(connection: sqlite3.Connection) -> dict[str, int]:
 
 
 def build_shadow_database(asset_path: Path, output_path: Path) -> BuildSummary:
-    """Build a new marker-preserving database from a verified release asset.
+    """Build a new marker-preserving database from a verified expansion.
 
     This low-level function does not fetch or validate a lock so hermetic tests
     can feed it synthetic block samples.  Operator-facing callers must use
@@ -667,15 +697,16 @@ def generate_fixture_manifest(
     finally:
         connection.close()
 
+    built = release_asset.get("kind") == "source-build"
     manifest = {
-        "schema_version": "vesum-v6.8.0-fixtures-v1",
+        "schema_version": "vesum-source-fixtures-v1" if built else "vesum-v6.8.0-fixtures-v1",
         "generated_by": {
             "module": "scripts/rag/vesum_reingest.py",
             "importer_version": IMPORTER_VERSION,
             "marker_policy_version": MARKER_POLICY_VERSION,
         },
         "source": {
-            "name": "VESUM dict_uk visible dictionary release asset",
+            "name": "VESUM dict_uk source expansion" if built else "VESUM dict_uk visible dictionary release asset",
             "version": release_asset["version"],
             "url": release_asset["url"],
             "sha256": release_asset["sha256"],
@@ -725,7 +756,7 @@ def build_from_lock(
     asset_path: Path | None = None,
     cache_dir: Path | None = None,
 ) -> BuildSummary:
-    """Fetch/verify a locked release and build a fully validated shadow database."""
+    """Verify a locked expansion and build a fully validated shadow database."""
     lock = load_lock(lock_path)
     verify_pipeline_identity(lock)
     if asset_path is None:
