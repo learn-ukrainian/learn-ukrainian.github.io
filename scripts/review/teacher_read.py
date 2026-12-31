@@ -1356,14 +1356,17 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 if not met:
                     raise ValueError(f"words.tsv has no prior words for {page}")
                 words_met = sum(len(found) for found in met.values())
+                kind = row["kind"]
                 step = immersion_step(num, words_met, course_dir)
+                step_label = f"{step.lessons}, review" if kind == "review" else step.lessons
                 questions = "\n".join(f"  {n}. {question}" for n, question in enumerate(CLOSING_QUESTIONS, 1))
                 immersion = (
                     "- For title words, directions and grammar words, first teach and practise with English. "
                     "Then use them with English beside them. Finally, use them alone.\n"
-                    f"- Immersion step {step.lessons} ({words_met:,} words met before; {step.share} Ukrainian words). "
+                    f"- Immersion step {step_label} ({words_met:,} words met before; lowest limit {step.limit(kind)}% Ukrainian words, no upper limit). "
                     f"{step.guidance}\n"
-                    "- The share follows from what the learner has been taught. Record a reason for a share outside the range.\n"
+                    "- Explanations of new grammar stay in English through lesson 114; no A1 lesson is wholly in Ukrainian. "
+                    "Record a reason when the share falls below the lowest limit.\n"
                     "- Closing reader: each yes stops release. Mark the line.\n"
                     f"{questions}\n"
                 )
