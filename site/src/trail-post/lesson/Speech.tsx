@@ -39,6 +39,8 @@ interface Player {
 interface Playback {
   turn?: string;
   cues?: { start?: number; line: Pick<Clip, 'id'> }[];
+  /** A second whole scene. Its cues start at zero in its own file. */
+  followedBy?: { take: Clip; lines: Exchange[] };
   onEnd?: () => void;
 }
 
@@ -93,15 +95,17 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
   const video = (button: string) => {
     if (claim(button)) setPlaying({ button });
   };
-  const play: Player['play'] = (button, urls, { turn, cues, onEnd }) => {
+  const play: Player['play'] = (button, urls, { turn, cues, followedBy, onEnd }) => {
     if (!claim(button)) return;
     let index = 0;
     const take = new Audio(urls[0]);
     audio.current = take;
     let highlighted: string | undefined;
+    let between = false;
     const update = () => {
-      if (audio.current !== take) return;
-      const active = cues?.findLast(line => line.start !== undefined && line.start <= take.currentTime);
+      if (audio.current !== take || between) return;
+      const scene = index === 1 && followedBy ? followedBy.lines : cues;
+      const active = scene?.findLast(line => line.start !== undefined && line.start <= take.currentTime);
       const current = active ? turn + active.line.id : turn;
       if (current === undefined || highlighted !== current) {
         highlighted = current;
@@ -129,6 +133,7 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
     take.onended = () => {
       if (audio.current !== take) return;
       if (++index === urls.length) return finish(false);
+      between = true;
       setPlaying({ button, turn });
       // Reuse the element the learner started, including on mobile. A new play
       // or unmount drops ownership, so an old gap cannot restart playback.
@@ -136,8 +141,9 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
         if (audio.current !== take) return;
         highlighted = undefined;
         take.src = urls[index];
+        between = false;
         start();
-      }, 300);
+      }, followedBy ? 500 : 300);
     };
     start();
   };
@@ -177,12 +183,15 @@ interface PlayProps extends Playback {
 export function Play({ clip, children, stopContent, label, onPress, hidden, current, expanded, today, styleName = '', ...options }: PlayProps) {
   const { files, sources, playing, play, error } = useSound();
   const id = useId();
-  const urls = clip.drill?.map(part => files[part.id]) ?? [files[clip.id]];
+  const next = options.followedBy?.take;
+  const urls = (next ? [clip, next] : clip.drill ?? [clip]).map(part => files[part.id]);
   const available = urls.length > 0 && urls.every(Boolean);
   const active = playing?.button === id;
   return <button type="button" className={`sound ${styleName}`} aria-pressed={active} aria-current={current} disabled={!available && !onPress}
     aria-expanded={expanded} data-today={today}
     data-say={available && !hidden ? sources?.[clip.id] : undefined} data-whole={options.cues ? true : undefined}
+    data-say-next={available && !hidden && next ? sources?.[next.id] : undefined}
+    data-next-turn={next && options.cues ? options.cues.length + 1 : undefined}
     aria-label={label} onClick={() => { onPress?.(); if (available) play(id, urls, options); }}>
     {active && stopContent ? stopContent : children ?? <span aria-hidden="true">{active ? '■' : '▶'}</span>}
     {error === id && <small role="alert">Couldn’t play. Try again.</small>}
@@ -344,17 +353,19 @@ export function Turn({ exchange, hidden, first, help = 'first', pause, reply, co
 interface ConversationProps {
   take: Clip;
   lines: Exchange[];
+  followedBy?: Playback['followedBy'];
   introduce?: Speaker[];
   pause?: boolean;
   show?: number[];
   split?: { index: number; first: Clip; second: Clip };
 }
 
-export function Conversation({ take, lines, introduce = [], show = [], pause, split }: ConversationProps) {
+export function Conversation({ take, lines: first, followedBy, introduce = [], show = [], pause, split }: ConversationProps) {
   const scope = useId();
   const { completed } = useSound();
+  const lines = followedBy ? [...first, ...followedBy.lines] : first;
   return <div className="dialogue">
-    <Play clip={take} cues={lines} turn={scope} styleName="action conversation" stopContent="■ Stop the conversation">▶ Play the conversation</Play>
+    <Play clip={take} cues={first} followedBy={followedBy} turn={scope} styleName="action conversation" stopContent="■ Stop the conversation">▶ Play the conversation</Play>
     {lines.map((item, i) => <Turn key={item.line.id} exchange={item} scope={scope} pause={pause && completed === scope && i === lines.length - 1}
       help={show.includes(i) ? 'first' : 'repeat'} continuation={lines[i - 1]?.speaker === item.speaker}
       first={introduce.includes(item.speaker) && lines.find(other => other.speaker === item.speaker) === item}>

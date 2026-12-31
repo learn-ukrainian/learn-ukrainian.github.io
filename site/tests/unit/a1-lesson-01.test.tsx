@@ -1266,6 +1266,44 @@ describe('Spoken lesson 1', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Correct');
   });
 
+  test('a second conversation waits half a second and follows the second recording’s own clock', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<Speech files={paths} sources={paths} words={vocabulary}>
+        <Conversation {...mates} followedBy={meeting} />
+      </Speech>);
+      const active = () => container.querySelector('[data-speaking=true]');
+      const play = screen.getByText(/Play the conversation/);
+      fireEvent.click(play);
+      expect(active()).toHaveTextContent(mates.lines[0].speaker.label.uk);
+      act(() => takes[0].onended?.());
+      expect(active()).toBeNull();
+      act(() => vi.advanceTimersByTime(499));
+      expect(takes[0].url).toBe(paths[mates.take.id]);
+      act(() => vi.advanceTimersByTime(1));
+      expect(takes[0].url).toBe(paths[meeting.take.id]);
+      expect(active()).toHaveTextContent(meeting.lines[0].speaker.label.uk);
+      act(() => { takes[0].currentTime = meeting.lines[1].start; takes[0].ontimeupdate?.(); });
+      expect(active()).toHaveTextContent(meeting.lines[1].speaker.label.uk);
+      act(() => takes[0].onended?.());
+      expect(active()).toBeNull();
+      expect(play).toHaveAttribute('aria-pressed', 'false');
+      fireEvent.click(play);
+      act(() => takes[1].onended?.());
+      fireEvent.click(screen.getByText(/Stop the conversation/));
+      act(() => vi.runOnlyPendingTimers());
+      expect(takes[1].url).toBe(paths[mates.take.id]);
+      expect(active()).toBeNull();
+    } finally { vi.useRealTimers(); }
+  });
+
+  test('the paired conversation cannot start when its second recording is missing', () => {
+    render(<Speech files={{ ...paths, [meeting.take.id]: '' }} words={vocabulary}>
+      <Conversation {...mates} followedBy={meeting} />
+    </Speech>);
+    expect(screen.getByText(/Play the conversation/)).toBeDisabled();
+  });
+
   test('whole-take playback follows the current speaker and ignores a replaced clip ending', () => {
     const timed = mates.lines.map((line, i) => ({ ...line, start: i * 1.5 }));
     const { container } = render(<Speech files={paths} words={vocabulary}>
