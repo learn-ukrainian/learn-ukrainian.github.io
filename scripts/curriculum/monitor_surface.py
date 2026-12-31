@@ -125,9 +125,21 @@ def verify_hramatka_words(
     words: list[str], *, pos_filter: str | None = None, db_path: Path
 ) -> dict[str, list[dict]]:
     """Attest forms using the product dictionary implementation."""
+    from functools import partial
+
+    from learn_ukrainian_v4_runtime.sources_handlers import lookup_forms
+
     from scripts.verification import vesum
 
-    return vesum.verify_words(words, pos_filter=pos_filter, db_path=db_path)
+    matches: dict[str, list[dict]]
+    matches, _, used = lookup_forms(
+        words,
+        partial(vesum.verify_words, pos_filter=pos_filter, db_path=db_path),
+        partial(vesum.find_bad_forms, pos_filter=pos_filter, db_path=db_path),
+    )
+    for word, form in used.items():
+        matches[word] = [{**row, "lowercase_form": form} for row in matches[word]]
+    return matches
 
 
 def vesum_form_count(db_path: Path) -> int:
