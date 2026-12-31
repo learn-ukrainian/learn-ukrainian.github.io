@@ -1,56 +1,24 @@
 {
   "page": "hist/kyiv-1240",
-  "fingerprint": "sha256-v2-b64:tSgOliXETxIwlnfp7L48ZCPh-fltW2-9BNEnrGiScCc",
-  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "fingerprint": "sha256-v2-b64:9puknfryOCMMePG7iUHwJe3Rl_01VXTGqPN-CvjYihQ",
   "plan_sha256": "ccb3733f1cdd5499a6730b1bbdba0170b17f4c8aeccea69336ee8354c6e9fe7e",
-  "model": "gemini-4-neon",
-  "date": "2026-12-26",
-  "recordings_checked": false,
-  "could_count": 7,
-  "about_plan": [],
-  "must": [
-    {
-      "place": "Лядські ворота → Шолом міняє господаря",
-      "issue": "Saying only that Horelyk determined the helmet «походить із часів монгольських завоювань» names only the time period, not whose armor it is—a Rus’ warrior defending Kyiv in 1240 also lived in the era of the Mongol conquests. Without stating that Horelyk attributed the helmet to a Mongol/steppe warrior rather than a Rus’ one, the contrast with «воїн Русі» and the punchline «Змінилася людина, яку ми уявляємо під ним» do not logically follow, leaving a learner confused about who the new owner is or misled into thinking «воїн Русі» did not belong to that period.",
-      "status": "repaired",
-      "proof": "The archaeological conservation centre in the helmet note dates it to the Mongol conquests and does not identify its wearer. The heading and conclusion now ask who wore it and state that the answer is unknown.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Карта (третя карта) та примітка 44",
-      "issue": "The third map draws a prominent dashed outline of modern Ukraine’s borders (including Crimea and the Black Sea steppe coast) and places the label «РУСЬ» inside it without any legend or note stating that the dashed line is the modern border of Ukraine. Because note 44 explicitly calls only the streets and the Dnipro modern («Вулиці й Дніпро на картах сучасні») and describes the country lines simply as «Обриси країв», a learner will conclude that the dashed line shows the 1240 borders of Rus’, which is historically false (Crimea and the southern steppe were not part of Rus’ in 1240, while Rus’ lands such as Berestia lay outside modern Ukraine).",
-      "status": "repaired",
-      "proof": "The teacher paired the third map and note 44 with a slash. In the first reading the separate map labels appear on page.txt line 142 and the note on line 154. Note 44 now explicitly identifies the dashed outline as the modern border of Ukraine, with Natural Earth credited.",
-      "excerpt_counts": [
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          1
-        ]
-      ]
-    }
-  ],
-  "response": "{\"fingerprint\": \"sha256-v2-b64:Z1QEC0UjvI6PhxEqIpFTTfQiFgwj-JlQ8SgPIjrZgyU\", \"plan_sha256\": \"ccb3733f1cdd5499a6730b1bbdba0170b17f4c8aeccea69336ee8354c6e9fe7e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Лядські ворота → Шолом міняє господаря\", \"issue\": \"Saying only that Horelyk determined the helmet «походить із часів монгольських завоювань» names only the time period, not whose armor it is—a Rus’ warrior defending Kyiv in 1240 also lived in the era of the Mongol conquests. Without stating that Horelyk attributed the helmet to a Mongol/steppe warrior rather than a Rus’ one, the contrast with «воїн Русі» and the punchline «Змінилася людина, яку ми уявляємо під ним» do not logically follow, leaving a learner confused about who the new owner is or misled into thinking «воїн Русі» did not belong to that period.\", \"quote\": \"Довго вважали, що його носив воїн Русі. Потім дослідник Михайло Горелик визначив, що шолом походить із часів монгольських завоювань. Річ та сама. Змінилася людина, яку ми уявляємо під ним.\"}, {\"place\": \"Карта (третя карта) та примітка 44\", \"issue\": \"The third map draws a prominent dashed outline of modern Ukraine’s borders (including Crimea and the Black Sea steppe coast) and places the label «РУСЬ» inside it without any legend or note stating that the dashed line is the modern border of Ukraine. Because note 44 explicitly calls only the streets and the Dnipro modern («Вулиці й Дніпро на картах сучасні») and describes the country lines simply as «Обриси країв», a learner will conclude that the dashed line shows the 1240 borders of Rus’, which is historically false (Crimea and the southern steppe were not part of Rus’ in 1240, while Rus’ lands such as Berestia lay outside modern Ukraine).\", \"quote\": \"Написи на карті: ПОЛЬЩА, РУСЬ, СІЛЕЗІЯ, Київ, Переяслав, Крем’янець, Синеводсько, Володимир, Галич, Чернігів, 2, Угорщина, 4, Колодяжин, 8, Середа, 9, Полиця, 10 / Вулиці й Дніпро на картах сучасні: © автори OpenStreetMap. Обриси країв — Natural Earth.\"}], \"could\": [{\"place\": \"Місто за рікою\", \"issue\": \"In the chronicle quote «Побачивши город, він здивувався красі його і величі його», «город» appears without a gloss or link until «град»/«город» is explained three sections later; a learner who knows modern «горо́д» (vegetable garden) or avoids Russian «город» may momentarily stumble. Linking it to «град» or noting «го́род — місто» in note 4 would prevent confusion.\", \"quote\": \"«Побачивши город, він здивувався красі його і величі його», — пише літописець.\"}, {\"place\": \"Скрип возів, примітка 7\", \"issue\": \"Minor euphony preference (Правопис 2019, § 23.1.5): «у квадратних дужках» reads more smoothly before the «кв-» cluster than «в квадратних дужках».\", \"quote\": \"Слово в квадратних дужках додав перекладач.\"}, {\"place\": \"Одна ніч → Михайлик і Золоті ворота\", \"issue\": \"In ««Подайте, — каже, — того Михайлика, то я одступлю»», the speaker of «каже» is omitted right after «Він» (Mykhailyk) and «вона» (the arrow), creating a brief garden path; naming «ворог» clarifies the switch immediately. Glossing «Царгород» as Constantinople (which appears as «Константинополя» later under Carpine) would also help learners connect the two names.\", \"quote\": \"Він пускає стрілу з башти, і вона влучає ворогові просто в миску з обідом. «Подайте, — каже, — того Михайлика, то я одступлю».\"}, {\"place\": \"Сходи вниз (підпис до монети)\", \"issue\": \"«венеціанський grosso» leaves the Italian denomination in Latin script without explaining it or giving a Ukrainian equivalent (e.g., срібний грош / гросо); a learner knows it is a coin from the first clause, but gets no guidance on its meaning or Ukrainian reading.\", \"quote\": \"Така сама за типом монета, тільки ціла: венеціанський grosso дожа Енріко Дандоло, Венеція, 1192–1205 роки.\"}, {\"place\": \"Карта (перша й третя карти)\", \"issue\": \"On the third map, paired entries («2 Переяслав і Чернігів», «8 Колодяжин і Крем’янець», «10 Синеводсько й річка Полиця») put a numbered pin on only one of the two places; for item 10, «Синеводсько» lies far southeast of pin 10 beside «Галич» with no number or connector. On the first map, «Місто Володимира» sits outside its rampart ring to the upper left rather than inside it.\", \"quote\": \"10 Синеводсько й річка Полиця У Синеводську Данило побачив утікачів, а на річці знайшов родину.\"}, {\"place\": \"Слова\", \"issue\": \"ULIF attests dual stress for «рукі́в’я» / «руків’я́» (only the first variant is shown, which is valid, though noting the second helps B2/C1 learners); «обло́га» is defined with a clause («військо оточує місто й нікого не випускає») rather than a noun phrase and mentions only keeping people from leaving, not blocking entry and supplies.\", \"quote\": \"обло́га — військо оточує місто й нікого не випускає.\"}, {\"place\": \"Зображення у мобільних знімках (page-1.png–page-3.png)\", \"issue\": \"Six mid-page illustrations (Baghdad miniature, Westerveld’s Golden Gate, the «Схованка в розрізі» diagram, the Venetian coin, the 1488 Thuróczy woodcut, and St. Michael’s Church at Vydubychi) rendered blank in the screenshots—almost certainly a lazy-loading artifact of the capture, as Güyük’s seal is blank at the bottom of page-3.png and visible at the top of page-4.png—so those six images could not be visually verified here.\", \"quote\": \"Схованка в розрізі. Глибини справжні, а місця речей показано приблизно. Простежте згори вниз: завал, ніші, меч і шолом, обгоріле перекриття, заступи, хід.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:tSgOliXETxIwlnfp7L48ZCPh-fltW2-9BNEnrGiScCc\", \"plan_sha256\": \"ccb3733f1cdd5499a6730b1bbdba0170b17f4c8aeccea69336ee8354c6e9fe7e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Лядські ворота\", \"issue\": \"Stray space before the closing guillemet; remove the space after «дебрі» if it comes from the page source/markup.\", \"quote\": \"«бо тут підступили були дебрі »\"}, {\"place\": \"Чий це був шолом?\", \"issue\": \"The shift from «воїна Русі» (who wore it) to «походить із часів монгольських завоювань» (time period) leaves the contrast slightly implicit, since a 1240 Rus' defender also belongs to that period; naming what Gorelik revised (e.g. the helmet's type or dating, within what the source supports) would sharpen the bridge to «А хто його носив? Цього ми не знаємо.»\", \"quote\": \"Довго вважали, що це шолом воїна Русі. Потім дослідник Михайло Горелик визначив, що шолом походить із часів монгольських завоювань.\"}]}",
-  "response_sha256": "c519b7e9556009873e77cc14f4ca0bcfc75dc3ca5a6e95a15f033fb2876c315b",
-  "must_count": 2,
-  "before_fingerprint": "sha256-v2-b64:Z1QEC0UjvI6PhxEqIpFTTfQiFgwj-JlQ8SgPIjrZgyU",
-  "recorded_at": "2026-12-26T23:49:56Z",
-  "step_timestamps": {
-    "teacher_read": "2026-12-26T23:49:56Z",
-    "teacher_reread": "2026-12-27T00:49:09Z",
-    "final_read": "2026-12-27T03:23:38Z"
-  },
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
   "writer": "gpt-6.3-astra",
   "editor": "claude-opus-5-6",
-  "reviewer": "gemini-4-neon",
-  "verdicts": {
-    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14757#issuecomment-8110759607"
+  "model": "gemini-4-neon",
+  "date": "2026-12-31",
+  "recordings_checked": false,
+  "could_count": 0,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:9puknfryOCMMePG7iUHwJe3Rl_01VXTGqPN-CvjYihQ\", \"plan_sha256\": \"ccb3733f1cdd5499a6730b1bbdba0170b17f4c8aeccea69336ee8354c6e9fe7e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "d233108b6493f0ea52f8f7ab9c004685ee19c2ef3c5a2dd3fba5fa74b8c548fb",
+  "must_count": 0,
+  "recorded_at": "2026-12-31T17:57:05Z",
+  "task": [
+    "hist27-rd7h-kyiv-1240"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T17:16:56Z"
   }
 }

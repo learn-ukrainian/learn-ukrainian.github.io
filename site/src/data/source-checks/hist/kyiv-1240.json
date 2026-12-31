@@ -274,6 +274,20 @@
       "text": "a8d1295e",
       "ids": "e2982955 8f5144fa 078058ac e332f30a 6e060e75 c35c6926 11225103 8478d3d4 e9cf387b a91d95b9",
       "faults": []
+    },
+    {
+      "page": "hist/kyiv-1240",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 559,
+      "text": "b17fd2b4",
+      "ids": "079b1031",
+      "faults": []
     }
   ],
   "sentences": {
@@ -294,7 +308,7 @@
     "sections 9": "b924cd5a eb0d7e6c ab884e69 1ddf0032 ce578ed4 59b8a5a5 93b6af9a 9f6278fc dcaef577 da998b84 04d46764 00149378 a036e7f5 606cbd75 4cdb2ea7 a63186d8 041d4b26 0ad338e6 398624ac d21c41a9 3eadac85 989e1cc7 e9cf387b a91d95b9 2dd91eae 1e4222fb",
     "sections 10": "dd947afd e0d9f489 daed95b4 7dbab132 5fccfe67 ee2881c9 65ef90a3 25c2688a 91efedb4 2480fb2f 4eb21f21 2127d71b 367b9caa c434c605 59529d0e b53b4a51 37fd49ba 6bddc45e 417e6e8a 93688665 f551d4aa e54164f3 b98fdc6b 5a999a50 8a12dc69 35841d0e d3ea6975 475bc510 3888b9e7 8bba1a07 c583c4c1",
     "sections 11": "897e2f51 21870f91 ea53ea28 5dd64959 c51d5c87 fc70a77e 3dcbe4e8 ecebd318 403c250d 35ca8351 094f7814 00adbba5 daa32059 cdab8db3 a9a5248b 2e872b07 5831dd59 73238b74 f4d00fd7 aec2226d 832601ee c2623b4c 16070fb4 347626c3",
-    "sections 12": "2ec3f398 62348ab4 3e3e3946 1f85e63e 492fc4a8 49a50cca 8b2ab985 30a2e46f d09b1a7a ae4b4811 18c9b113 20a91e31 89ccf22d d8b07472 70062118",
+    "sections 12": "079b1031 62348ab4 3e3e3946 1f85e63e 492fc4a8 49a50cca 8b2ab985 30a2e46f d09b1a7a ae4b4811 18c9b113 20a91e31 89ccf22d d8b07472 70062118",
     "sections 13": "ff4ac967 9f95eeb9 e5c42bd8 dbea4a07 65d51e54 b8c5e9d2 e70c6818 9cd1ba6a 0211a64e 9f8b2c38 582ffbda 32759ca1 3fe352fd a3459d0a c6906a23 d59da86f d0ffde49 b88d2601 a4afbf40 7a786d91 dedf60e5 e9717707 1f3ba2fe 03db1a72 691a2fc2 166a7d6f 68d82c9c 7a1f032d 2dde6db3 9398c2ca 8ea6b5ca aa025391 f271ad19",
     "sections 14": "a2b8a3a8 f65e4061 abc839c0 d58c7a10 994ad787 e46023dc ddcd993b 57638749 c777cee2 0dbac39e 34bcd72f 2aece433 14e6f6b9 938908a2 c85268c2",
     "sections 15": "ab1906d3 e84b08b3 400cefc7 e2fa55e6 609abcf2 c7cf9b6f 95912d07 ccceab1a 628ad29c a7700324",

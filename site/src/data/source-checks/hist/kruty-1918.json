@@ -606,6 +606,20 @@
       "text": "30d26852",
       "ids": "079f0fbc 12a526f9 7f6ba8a3 c462b9dd 29728060 ef5d2ca7 860571ba 089df7b8 14756d08 6db61ac3 dea44128 8a901193 fd47253b e4b487e1 07c472fb f809e417 05c50290 80436122 3d6bc24b a4e21ee2 aae0d9fc 003f4272 f80c55c3 f8e55b8b 3f0dbdc3 3e1d3bd8 89415255 97d15bbd e35adaca 504736cf cec00b2c 90c3d293 34f4f675 5cd67fe5",
       "faults": []
+    },
+    {
+      "page": "hist/kruty-1918",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 654,
+      "text": "29a321be",
+      "ids": "25971e57",
+      "faults": []
     }
   ],
   "sentences": {
@@ -630,7 +644,7 @@
     "sections 13": "ab29e8d0 8b5451aa fe15161d 1bda0bf5 2516362b c98797ef 550d7d5a fa9ff848 3561c2cb 74f2f73d c82f744e 0e65665f 0310b42b 2a2d3b09 fe2d6f4e d4073016 b99b16c2 addcda12 9252f2cc 6313b6bb fb059626",
     "sections 14": "108f516b 88277143 d90f56b1 f2ad1610 b3916fd2 8b224229 19ce964e 79d24c30 047ca950 762d0a5c cf56d2f4 1fdfbfe7 d5311fb1 5039030a 8bb2edaa 54b436b6 d7bb474f 9d35f437 90e64750 bef1a3da",
     "sections 15": "44f1fa06 546c565d 416d381a 76373a0c acadd3b3 4d62e221 571989f3 9500db22 9cba9b9e 2a46fe56 29058b37 28f483d6 6fcfeaa2 f2cd852b 22d11574 fb22a4b5 be3a0ada 9b5520f8 67a4c6ac ee3324fe",
-    "sections 16": "0a8f110a a8843856 0084ecfd d7d72238 cae056ed 4519f88e 15364e50",
+    "sections 16": "25971e57 a8843856 0084ecfd d7d72238 cae056ed 4519f88e 15364e50",
     "sections 17": "f779019b 73e1c606 0a1cc515 d53ed9c3 5ac9b3df 996230cd 927d22a4 865100f7 af6416f2 5f4043a8 4ebb4962 4213d195",
     "sections 18": "09ab0340 d2ea8906 ab667029 c5421d1a a05bab30 ccac4302 a4460f04 4e8e1d37 55707fe1 e544cba6 dc5d5ae8 570fc047 77914331 bb10d25c a5bbfb16 6d5001bc 605db3db feb8f7fa 9d84b9a7 fd73cb0f c6f2c1dc 7b8e89cd 1dae6e49 e72c6cef 3b4f0f56 56b8518b cac4f62b 8289ad52 8761cccf 7eed8573 b479046e bfe6bf49 b1513bbb 0aeb7fc6 ac61a040 95d4d13c c17b529c a22091b8 dc4d8afb 942250fb 35c375b4",
     "sections 19": "6bc752a0 766cbce8 56c954b6 6f67e826 2082713a a3538d56 46fc543c 1f0c932b 2819c84c 0425cc82 bc1dbd36 8c7606d1 08e4a972 15cb3ad7 2bd8e456 d6a73f83 cf2fedae 2df228c4 df2f5e6f 25aa1eca 317dcdb2 a8ebe934 bbe5152e e3ec454c de8084d1",

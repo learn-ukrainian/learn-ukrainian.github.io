@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "hist/kyiv-1240",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-27",
-    "change": "Уточнили, що розповідає літопис про облогу Києва і що знайшли під Десятинною церквою.",
-    "sha256": "39df62f3a9e5bcaf99dcc4d591d4db36f7ba89fb2602c6c040f76e9c21ccdc0b",
-    "proof": {
-      "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
-      "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
-      "inputs_sha256": "9a79fc8bfb283dbfa719ddec45ff2aebb41402d9b0a24ddb94ce775753c3153f"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Перейменували розділ про питання, які досі лишаються без відповіді.",
+    "sha256": "0f7a699bb0e550a1e013ce3f9bc9903d38e73f1c32b6386ca89d566fdad7eb51"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "fef959c5b670cd49d121f4e9e39895bf986c9b1acad39181dfab13ddece8fcd0",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "Уточнили, що розповідає літопис про облогу Києва і що знайшли під Десятинною церквою.",
+      "sha256": "39df62f3a9e5bcaf99dcc4d591d4db36f7ba89fb2602c6c040f76e9c21ccdc0b",
+      "proof": {
+        "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
+        "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
+        "inputs_sha256": "9a79fc8bfb283dbfa719ddec45ff2aebb41402d9b0a24ddb94ce775753c3153f"
+      },
       "state": "former"
     }
   ]
