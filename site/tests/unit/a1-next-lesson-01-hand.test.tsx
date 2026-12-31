@@ -29,12 +29,25 @@ describe('lesson 1 pen paths', () => {
     for (const pair of ['ма', 'та', 'то', 'ка', 'Ма', 'Ка', 'Та', 'ао']) {
       const { strokes } = layout(pair);
       expect(strokes, pair).toHaveLength(layout(pair[0]).strokes.length + 1);
-      const touch = landings(strokes.at(-2)!.d).at(-1)!;
+      // The roof is written last but never leads into the next letter.
+      const touch = landings(strokes.at(pair[0] === 'Т' ? -3 : -2)!.d).at(-1)!;
       const oval = landings(strokes.at(-1)!.d);
       expect(oval, pair).toContainEqual(touch);
       expect(oval[0][0]).toBeGreaterThan(touch[0]);
       expect(oval[0][1]).toBeLessThan(touch[1]);
       expect(oval.slice(1)).toContainEqual(oval[0]);
+    }
+  });
+
+  it('joins capital Т from the third leg without drawing a slash from its roof', () => {
+    const [, , leg, roof] = layout('Т').strokes;
+    for (const pair of ['Та', 'То', 'Ту', 'Тм', 'Тк', 'Тт']) {
+      const { strokes } = layout(pair);
+      expect(landings(strokes[3].d), pair).toEqual(landings(roof.d));
+      const joined = landings(strokes[2].d);
+      const tail = landings(leg.d);
+      expect(joined.slice(0, tail.length), pair).toEqual(tail);
+      expect(joined.length, pair).toBeGreaterThan(tail.length);
     }
   });
 
