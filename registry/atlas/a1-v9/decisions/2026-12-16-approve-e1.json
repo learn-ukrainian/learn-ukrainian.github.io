@@ -28,6 +28,19 @@
       },
       "examples": [
         {
+          "text": "Учора йшов увечері дощ.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 43738,
+            "span": [
+              0,
+              23
+            ],
+            "chunk_sha256": "bb68987a31b18574abb882d9891c372c586e27c1c7572a213e2fd1a1f0285a8c"
+          },
+          "value_sha256": "0bc93b48c488a9bc431e5bfb51cb20ec1a9f9278a8f549c1a7c09889f0d56202"
+        },
+        {
           "text": "Увечері я сьогодні вільний, – передав він їй одного разу.",
           "passage": {
             "table": "literary_texts",
@@ -52,19 +65,6 @@
             "chunk_sha256": "e742227205e5dcc9be285192e60b305ca53668fdc3bf51bf1b308779c2bc950f"
           },
           "value_sha256": "0100c86e1aeb055a57fd969a78c6c35744a1a7e784ecf7423519d60b1514fd51"
-        },
-        {
-          "text": "Учора йшов увечері дощ.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 43738,
-            "span": [
-              0,
-              23
-            ],
-            "chunk_sha256": "bb68987a31b18574abb882d9891c372c586e27c1c7572a213e2fd1a1f0285a8c"
-          },
-          "value_sha256": "0bc93b48c488a9bc431e5bfb51cb20ec1a9f9278a8f549c1a7c09889f0d56202"
         }
       ],
       "pos": "adv"
@@ -586,19 +586,6 @@
       },
       "examples": [
         {
-          "text": "Тоді вставай, вмивайся і одягайся.",
-          "passage": {
-            "table": "textbooks",
-            "id": 98615,
-            "span": [
-              537,
-              571
-            ],
-            "chunk_sha256": "0d6447f332696135f50ab5ca33455592a97c67e32f9e228201dd997fd4c959e6"
-          },
-          "value_sha256": "2a43c371a08587a239e5bb76c1f3461fcb7a1b8c3b263adc600bd38c03def11a"
-        },
-        {
           "text": "Ти ще навіть не вмивався!",
           "passage": {
             "table": "textbooks",
@@ -610,6 +597,19 @@
             "chunk_sha256": "c052c3e703ec304e52cfba431daefa9da76149665299921a1411cea9adbb1f2f"
           },
           "value_sha256": "ab2c4be056aa8a7b08ba81d9b8b2607a2af3b6ff265e76c4bd4faff9fbcc72b1"
+        },
+        {
+          "text": "Тоді вставай, вмивайся і одягайся.",
+          "passage": {
+            "table": "textbooks",
+            "id": 98615,
+            "span": [
+              537,
+              571
+            ],
+            "chunk_sha256": "0d6447f332696135f50ab5ca33455592a97c67e32f9e228201dd997fd4c959e6"
+          },
+          "value_sha256": "2a43c371a08587a239e5bb76c1f3461fcb7a1b8c3b263adc600bd38c03def11a"
         }
       ],
       "pos": "verb"
@@ -1243,19 +1243,6 @@
       },
       "examples": [
         {
-          "text": "Ні стола, ні стільця не було.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 4766,
-            "span": [
-              1760,
-              1789
-            ],
-            "chunk_sha256": "ea7cbce2acea85e8bab97b58a23defcd9fe7054110e459311cb9652b90a9df07"
-          },
-          "value_sha256": "146bcdbe63bfa7605a87910aa0265e9e5bc7573ee516eb41ae1e777d439b6918"
-        },
-        {
           "text": "Гора книжок лежала на столі.",
           "passage": {
             "table": "literary_texts",
@@ -1267,6 +1254,19 @@
             "chunk_sha256": "5c150661e324d662dd6064cf3d9ec95bdb419832af5256e9edbe5b2dd8a73e79"
           },
           "value_sha256": "0d90face0a7f67d00a4c6c9dfe7b57211478bd8da6d126bd75aa3ed158d72702"
+        },
+        {
+          "text": "Ні стола, ні стільця не було.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 4766,
+            "span": [
+              1760,
+              1789
+            ],
+            "chunk_sha256": "ea7cbce2acea85e8bab97b58a23defcd9fe7054110e459311cb9652b90a9df07"
+          },
+          "value_sha256": "146bcdbe63bfa7605a87910aa0265e9e5bc7573ee516eb41ae1e777d439b6918"
         },
         {
           "text": "Був на столі завжди хліб.",

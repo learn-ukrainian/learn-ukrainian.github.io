@@ -357,19 +357,6 @@
       },
       "examples": [
         {
-          "text": "Там стояла шафа з книжками.",
-          "passage": {
-            "table": "textbooks",
-            "id": 99208,
-            "span": [
-              66,
-              93
-            ],
-            "chunk_sha256": "df922ab9f1501bf7d2d757fe419fb4034f7d9837350d9498ec7d31279571036a"
-          },
-          "value_sha256": "125c986b4bab6137b2d123b536b80cae394fa42fcd0b8d5b84353762b61d290c"
-        },
-        {
           "text": "Люди читають книжки по-різному.",
           "passage": {
             "table": "textbooks",
@@ -381,6 +368,19 @@
             "chunk_sha256": "9699cdbcdd05b3d9af8ad742a059d21a15715a9240d322f82e54f665be88a105"
           },
           "value_sha256": "22a2a6da2bc96f8a3e170ad9ddc815dfdbc106bd6b8dc68362b1ab1ed6c21467"
+        },
+        {
+          "text": "Там стояла шафа з книжками.",
+          "passage": {
+            "table": "textbooks",
+            "id": 99208,
+            "span": [
+              66,
+              93
+            ],
+            "chunk_sha256": "df922ab9f1501bf7d2d757fe419fb4034f7d9837350d9498ec7d31279571036a"
+          },
+          "value_sha256": "125c986b4bab6137b2d123b536b80cae394fa42fcd0b8d5b84353762b61d290c"
         }
       ],
       "pos": "noun"
@@ -607,19 +607,6 @@
       },
       "examples": [
         {
-          "text": "У коробці 8 синіх і 2 червоних олівці.",
-          "passage": {
-            "table": "textbooks",
-            "id": 73783,
-            "span": [
-              659,
-              697
-            ],
-            "chunk_sha256": "ca145b813469cfb653083db6d54602ade114b07fd46b8b55b5d81d032c742c53"
-          },
-          "value_sha256": "5ef38b9af3bde5b8abd7bf1008fb45c4a321573aeed8ed2474c87fdf5bf4dd2d"
-        },
-        {
           "text": "У коробці 12 синіх ручок і кілька червоних.",
           "passage": {
             "table": "textbooks",
@@ -631,6 +618,19 @@
             "chunk_sha256": "9044533b9956ba4f55449a3e9cb11f038e45d367137b33987e0aad2a7860abce"
           },
           "value_sha256": "7b74d0e7669161c3966e2e73b8ada4539ebeecf5160467fecbc49cb273f95a34"
+        },
+        {
+          "text": "У коробці 8 синіх і 2 червоних олівці.",
+          "passage": {
+            "table": "textbooks",
+            "id": 73783,
+            "span": [
+              659,
+              697
+            ],
+            "chunk_sha256": "ca145b813469cfb653083db6d54602ade114b07fd46b8b55b5d81d032c742c53"
+          },
+          "value_sha256": "5ef38b9af3bde5b8abd7bf1008fb45c4a321573aeed8ed2474c87fdf5bf4dd2d"
         }
       ],
       "pos": "adj"
@@ -765,19 +765,6 @@
       },
       "examples": [
         {
-          "text": "Так не має бути.",
-          "passage": {
-            "table": "textbooks",
-            "id": 97704,
-            "span": [
-              282,
-              298
-            ],
-            "chunk_sha256": "b6b2689c4898955d5f00cca7767c05d7de1d7394fb67fa27a16af5168212e5c8"
-          },
-          "value_sha256": "59ae5e1813631e0f1264a835eceee30c53396438df61781c17a662cd9aa313f5"
-        },
-        {
           "text": "Там нікого не було.",
           "passage": {
             "table": "textbooks",
@@ -789,6 +776,19 @@
             "chunk_sha256": "f4b4ffff00b2138f065eff5ca84b4e423f1b715424ff55ed4f8ea4b7bf2dd19c"
           },
           "value_sha256": "931df34ca4eded7747dc0580cd028570198a33315102325c1199cc2f4caab92b"
+        },
+        {
+          "text": "Так не має бути.",
+          "passage": {
+            "table": "textbooks",
+            "id": 97704,
+            "span": [
+              282,
+              298
+            ],
+            "chunk_sha256": "b6b2689c4898955d5f00cca7767c05d7de1d7394fb67fa27a16af5168212e5c8"
+          },
+          "value_sha256": "59ae5e1813631e0f1264a835eceee30c53396438df61781c17a662cd9aa313f5"
         },
         {
           "text": "На це вони права не мають.",

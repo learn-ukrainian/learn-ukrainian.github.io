@@ -311,19 +311,6 @@
       },
       "examples": [
         {
-          "text": "Споча́тку я купува́ла проду́кти в суперма́ркеті.",
-          "passage": {
-            "table": "textbooks",
-            "id": 52463,
-            "span": [
-              485,
-              533
-            ],
-            "chunk_sha256": "3ff79950e2e2646cf745b5dfa01170c9e987c052e6377c7d92e3097033ac8e0a"
-          },
-          "value_sha256": "a7d2660be23d23b4125c4602ae2bbc77651e4fbb35128027dee81173d2327042"
-        },
-        {
           "text": "Купувати в інтернеті легко.",
           "passage": {
             "table": "textbooks",
@@ -335,6 +322,19 @@
             "chunk_sha256": "925194e191cb6e2910c37613d4b7464e87a50a735be0646b84b501d82f95d9e3"
           },
           "value_sha256": "5c068f7203a759347cd2a4c292903d9aeb1b3cdff41f797faf95a419ed900911"
+        },
+        {
+          "text": "Споча́тку я купува́ла проду́кти в суперма́ркеті.",
+          "passage": {
+            "table": "textbooks",
+            "id": 52463,
+            "span": [
+              485,
+              533
+            ],
+            "chunk_sha256": "3ff79950e2e2646cf745b5dfa01170c9e987c052e6377c7d92e3097033ac8e0a"
+          },
+          "value_sha256": "a7d2660be23d23b4125c4602ae2bbc77651e4fbb35128027dee81173d2327042"
         },
         {
           "text": "Ви будете купувати чи ні?",

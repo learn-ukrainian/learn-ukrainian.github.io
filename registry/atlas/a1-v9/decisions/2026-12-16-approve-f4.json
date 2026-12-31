@@ -719,19 +719,6 @@
       },
       "examples": [
         {
-          "text": "Ви бачите букви в книжці?",
-          "passage": {
-            "table": "literary_texts",
-            "id": 7453,
-            "span": [
-              1782,
-              1807
-            ],
-            "chunk_sha256": "115fba9450512a86103c9428d45f7bfc918d80898720b9911a438a7c1767aa41"
-          },
-          "value_sha256": "178b4cf020f90a8101c331157c1c75adc7ed5b92b7e7828ae553a8c63cfd7c98"
-        },
-        {
           "text": "Яка це буква?",
           "passage": {
             "table": "literary_texts",
@@ -743,6 +730,19 @@
             "chunk_sha256": "aaef846966954d9b329e3b67d8f0a0fc4c282a35eb3748f90fbb640f4779801e"
           },
           "value_sha256": "cafb960604acf473b05786dd7f044d068f089f35a033606dd7cd811d30c1cd14"
+        },
+        {
+          "text": "Ви бачите букви в книжці?",
+          "passage": {
+            "table": "literary_texts",
+            "id": 7453,
+            "span": [
+              1782,
+              1807
+            ],
+            "chunk_sha256": "115fba9450512a86103c9428d45f7bfc918d80898720b9911a438a7c1767aa41"
+          },
+          "value_sha256": "178b4cf020f90a8101c331157c1c75adc7ed5b92b7e7828ae553a8c63cfd7c98"
         }
       ],
       "pos": "noun"
@@ -1173,19 +1173,6 @@
       },
       "examples": [
         {
-          "text": "Це захоплива й тепла історія.",
-          "passage": {
-            "table": "textbooks",
-            "id": 93059,
-            "span": [
-              1652,
-              1681
-            ],
-            "chunk_sha256": "3bc32a3b7981addb142fd46193e4ea7aac75f89dda62524ede5722af0ab80b5e"
-          },
-          "value_sha256": "81d23495cb1c195d976b35c352e336508e9ac8b8462632856fce6f452f70de5f"
-        },
-        {
           "text": "Дуже дякую вам за історії.",
           "passage": {
             "table": "textbooks",
@@ -1197,6 +1184,19 @@
             "chunk_sha256": "f8d5ea1c17fce07374c0effe0159b4b48bc6f60a02682ca3627ef0680b70ea8f"
           },
           "value_sha256": "247075897320e61d02985235a7185c9172d6d69a660133bd576bb4d77bb2acc7"
+        },
+        {
+          "text": "Це захоплива й тепла історія.",
+          "passage": {
+            "table": "textbooks",
+            "id": 93059,
+            "span": [
+              1652,
+              1681
+            ],
+            "chunk_sha256": "3bc32a3b7981addb142fd46193e4ea7aac75f89dda62524ede5722af0ab80b5e"
+          },
+          "value_sha256": "81d23495cb1c195d976b35c352e336508e9ac8b8462632856fce6f452f70de5f"
         }
       ],
       "pos": "noun"

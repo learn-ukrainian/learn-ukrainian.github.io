@@ -653,6 +653,19 @@
       },
       "examples": [
         {
+          "text": "Скоро будуть стіни й стеля.",
+          "passage": {
+            "table": "textbooks",
+            "id": 81658,
+            "span": [
+              464,
+              491
+            ],
+            "chunk_sha256": "47ef11dc114b5ab4f8f2ebc045c4fcf5bc115667e6fe2b5917463fb54991510d"
+          },
+          "value_sha256": "e4213f92f0f95b76d4b6ee3aec822a3f35eb445628dc3085ac19a6c9325bf3df"
+        },
+        {
           "text": "На стіні висів великий розклад руху автобусів.",
           "passage": {
             "table": "textbooks",
@@ -677,19 +690,6 @@
             "chunk_sha256": "14d5720ca22bcaa1b736c7253cd3bef07895c4a8036fe568d9d10357bb51a450"
           },
           "value_sha256": "ffdaff5d66ae12063cff113241f5d4fa600530d1cedc1f378aa2731159fabedc"
-        },
-        {
-          "text": "Скоро будуть стіни й стеля.",
-          "passage": {
-            "table": "textbooks",
-            "id": 81658,
-            "span": [
-              464,
-              491
-            ],
-            "chunk_sha256": "47ef11dc114b5ab4f8f2ebc045c4fcf5bc115667e6fe2b5917463fb54991510d"
-          },
-          "value_sha256": "e4213f92f0f95b76d4b6ee3aec822a3f35eb445628dc3085ac19a6c9325bf3df"
         }
       ],
       "pos": "noun"

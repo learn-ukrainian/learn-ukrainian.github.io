@@ -554,19 +554,6 @@
       },
       "examples": [
         {
-          "text": "Лежав якийсь чоловік.",
-          "passage": {
-            "table": "textbooks",
-            "id": 102325,
-            "span": [
-              0,
-              21
-            ],
-            "chunk_sha256": "fb0321472b4f2403e319ccea559de7be9f21dbf044367d0fed1478afe949a64a"
-          },
-          "value_sha256": "9dcf3f5fe6c73b6fa42b57b06a9a8582c9cb99dad0145c100211e33b50e515c8"
-        },
-        {
           "text": "Коні лежали в траві.",
           "passage": {
             "table": "textbooks",
@@ -578,6 +565,19 @@
             "chunk_sha256": "5299d9414d72532f4f1d4a9e3a8f0490cf1a88dd9f26d7e659c9c84e4f82b3c7"
           },
           "value_sha256": "9f54a4aa30f634453cab566298440376f2269259dda9f4670477180f13f812c1"
+        },
+        {
+          "text": "Лежав якийсь чоловік.",
+          "passage": {
+            "table": "textbooks",
+            "id": 102325,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "fb0321472b4f2403e319ccea559de7be9f21dbf044367d0fed1478afe949a64a"
+          },
+          "value_sha256": "9dcf3f5fe6c73b6fa42b57b06a9a8582c9cb99dad0145c100211e33b50e515c8"
         }
       ],
       "pos": "verb"

@@ -219,19 +219,6 @@
       },
       "examples": [
         {
-          "text": "Щодня хлопця відвідувала лікарка.",
-          "passage": {
-            "table": "textbooks",
-            "id": 98587,
-            "span": [
-              66,
-              99
-            ],
-            "chunk_sha256": "7c1413b669022cf0c6de68d68da405e1971a15cb3382cb5b58bbd1a1567db7bd"
-          },
-          "value_sha256": "3296098bb449d4d4f70c89c8beb287db5dc86177311f05c266ea33d598229794"
-        },
-        {
           "text": "Він щодня грає у футбол.",
           "passage": {
             "table": "textbooks",
@@ -243,6 +230,19 @@
             "chunk_sha256": "eb998ab9c176ec615ef203793bcce00f85985f9278731025942154aa2eb37629"
           },
           "value_sha256": "5c42a0dc55663a640b1b613afcb3c12a0d98ce2bd58da7cfe15ccb314f763630"
+        },
+        {
+          "text": "Щодня хлопця відвідувала лікарка.",
+          "passage": {
+            "table": "textbooks",
+            "id": 98587,
+            "span": [
+              66,
+              99
+            ],
+            "chunk_sha256": "7c1413b669022cf0c6de68d68da405e1971a15cb3382cb5b58bbd1a1567db7bd"
+          },
+          "value_sha256": "3296098bb449d4d4f70c89c8beb287db5dc86177311f05c266ea33d598229794"
         },
         {
           "text": "Щодня після сніданку я малюю.",
@@ -311,19 +311,6 @@
       },
       "examples": [
         {
-          "text": "Товариші весело вітали її з успіхом",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 26755,
-            "span": [
-              1061,
-              1096
-            ],
-            "chunk_sha256": "c84d2543aa7b354aa39e8d921faa6c276fac2943f7f8052f47f7f55b51ea7d7c"
-          },
-          "value_sha256": "01bfacbcaf4ade4d4441553387f613bcaed8e11f536daab77d0f299084735e97"
-        },
-        {
           "text": "Я вітаю тебе зі святом.",
           "passage": {
             "table": "textbooks",
@@ -335,6 +322,19 @@
             "chunk_sha256": "8ec56c9a36da1868ac78c772e400e35f01fa0e3de95b36966a453c3f3c3428fa"
           },
           "value_sha256": "82771d9155fe2a1508d45e04ce24e5467c70b770f62ba9bb367d9c86393a2122"
+        },
+        {
+          "text": "Товариші весело вітали її з успіхом",
+          "passage": {
+            "table": "sum20_mirror_articles",
+            "id": 26755,
+            "span": [
+              1061,
+              1096
+            ],
+            "chunk_sha256": "c84d2543aa7b354aa39e8d921faa6c276fac2943f7f8052f47f7f55b51ea7d7c"
+          },
+          "value_sha256": "01bfacbcaf4ade4d4441553387f613bcaed8e11f536daab77d0f299084735e97"
         }
       ],
       "pos": "verb"

@@ -94,19 +94,6 @@
       },
       "examples": [
         {
-          "text": "У книжковій шафі стоїть 35 книжок.",
-          "passage": {
-            "table": "textbooks",
-            "id": 81310,
-            "span": [
-              156,
-              190
-            ],
-            "chunk_sha256": "a995067ed0d025b95e2632288902eb201d058555809d55d0964f50f7c7ea3543"
-          },
-          "value_sha256": "b241808eeb133a67e570d3b032e4684bad50a3d948fb5fafd553e0ef76655553"
-        },
-        {
           "text": "Ви продаєте шафу?",
           "passage": {
             "table": "literary_texts",
@@ -118,6 +105,19 @@
             "chunk_sha256": "83f80d14a9aa04c9c44ae41ed5ceae8afdeb091dd12f3e5c50ea4174e263e984"
           },
           "value_sha256": "e07df72f0e5bbae3ad6087027a9c840eb8ee37ebd1ae6e17c2060b7323e17a77"
+        },
+        {
+          "text": "У книжковій шафі стоїть 35 книжок.",
+          "passage": {
+            "table": "textbooks",
+            "id": 81310,
+            "span": [
+              156,
+              190
+            ],
+            "chunk_sha256": "a995067ed0d025b95e2632288902eb201d058555809d55d0964f50f7c7ea3543"
+          },
+          "value_sha256": "b241808eeb133a67e570d3b032e4684bad50a3d948fb5fafd553e0ef76655553"
         }
       ],
       "pos": "noun"
@@ -331,19 +331,6 @@
       },
       "examples": [
         {
-          "text": "Він же нічого злого не робить.",
-          "passage": {
-            "table": "textbooks",
-            "id": 84682,
-            "span": [
-              768,
-              798
-            ],
-            "chunk_sha256": "5ee10441c469d1c1d77d2c5b614a96354bdce5898148cd9e25e608cb7b1e6dda"
-          },
-          "value_sha256": "97f98ba0ea74fa42aa408d1504c7439c3b1a60acd9845cdd87cb7c9f965adbf5"
-        },
-        {
           "text": "Як же ти зайшов до нас?",
           "passage": {
             "table": "textbooks",
@@ -355,6 +342,19 @@
             "chunk_sha256": "209d25c3316c40211b5dfc765394682a7a38a035ea25390033f8772c72dc2f78"
           },
           "value_sha256": "2119873c38976f6026cb69b0b521ba8cbff90797189da5d2b04c541e7b58466b"
+        },
+        {
+          "text": "Він же нічого злого не робить.",
+          "passage": {
+            "table": "textbooks",
+            "id": 84682,
+            "span": [
+              768,
+              798
+            ],
+            "chunk_sha256": "5ee10441c469d1c1d77d2c5b614a96354bdce5898148cd9e25e608cb7b1e6dda"
+          },
+          "value_sha256": "97f98ba0ea74fa42aa408d1504c7439c3b1a60acd9845cdd87cb7c9f965adbf5"
         }
       ],
       "pos": "part"

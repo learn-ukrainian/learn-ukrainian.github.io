@@ -528,19 +528,6 @@
       },
       "examples": [
         {
-          "text": "Вона́ ї́де туди́ в четве́р.",
-          "passage": {
-            "table": "textbooks",
-            "id": 115192,
-            "span": [
-              645,
-              672
-            ],
-            "chunk_sha256": "15011512f8a4b11846b82016d0f08c28455fef67e71b5fe47914a185ce9e83db"
-          },
-          "value_sha256": "b438b6f64e1e60a3bceb383ee8ae57a52d47b30245542b20011c5e7ba1a87648"
-        },
-        {
           "text": "Я знаю, що в неї в цей четвер весілля.",
           "passage": {
             "table": "literary_texts",
@@ -552,6 +539,19 @@
             "chunk_sha256": "718c6bea08d2c12e01f527ec3249c279110cb7acc76dec30418f8b803398df4a"
           },
           "value_sha256": "c6304ea6c537157b3743eb9e84fbec39089b603d8f29704841c024abb998e965"
+        },
+        {
+          "text": "Вона́ ї́де туди́ в четве́р.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115192,
+            "span": [
+              645,
+              672
+            ],
+            "chunk_sha256": "15011512f8a4b11846b82016d0f08c28455fef67e71b5fe47914a185ce9e83db"
+          },
+          "value_sha256": "b438b6f64e1e60a3bceb383ee8ae57a52d47b30245542b20011c5e7ba1a87648"
         }
       ],
       "pos": "noun"
@@ -1264,19 +1264,6 @@
       },
       "examples": [
         {
-          "text": "Надворі дощ, — каже мати.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80263,
-            "span": [
-              495,
-              520
-            ],
-            "chunk_sha256": "71f908d5982b0c939f251ccddabbd5f3f6dded71887bb8686b42bdd4e10c6065"
-          },
-          "value_sha256": "4f164e2f7fd1d9ce13df7154bd4e54494dc6ee2d9ce3d025219ddf4a509454ac"
-        },
-        {
           "text": "Минулої суботи, до речі, був дощ.",
           "passage": {
             "table": "textbooks",
@@ -1288,6 +1275,19 @@
             "chunk_sha256": "15b33e323a4bd4c061a0c11d9f2fc69c53a2c747f7cfe7994def02d29f4223e2"
           },
           "value_sha256": "5bc44e3956108bf6eed1689a63cb1c2392c1dad747fb1f1c8f45404dd505bd10"
+        },
+        {
+          "text": "Надворі дощ, — каже мати.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80263,
+            "span": [
+              495,
+              520
+            ],
+            "chunk_sha256": "71f908d5982b0c939f251ccddabbd5f3f6dded71887bb8686b42bdd4e10c6065"
+          },
+          "value_sha256": "4f164e2f7fd1d9ce13df7154bd4e54494dc6ee2d9ce3d025219ddf4a509454ac"
         },
         {
           "text": "Дощу не чути за вікном.",
@@ -1494,19 +1494,6 @@
       },
       "examples": [
         {
-          "text": "Поруч біг ще один кінь.",
-          "passage": {
-            "table": "textbooks",
-            "id": 93142,
-            "span": [
-              988,
-              1011
-            ],
-            "chunk_sha256": "92635d0690903866382350d587ed967d5a8ad13ec81a802732c59cbb4bc7dab6"
-          },
-          "value_sha256": "ffb164f2581e65e89da89e872440691789051fbd9abd0ed1ec6d3fbaf08bdd75"
-        },
-        {
           "text": "Дорослих поруч немає.",
           "passage": {
             "table": "textbooks",
@@ -1518,6 +1505,19 @@
             "chunk_sha256": "12f44fd30827778ca87d798103923445c883c21d18349ba4baf3984d92fcc786"
           },
           "value_sha256": "64b9811cc45797b301f93305d5264c76863ab9f9832a92e08724d960d40551da"
+        },
+        {
+          "text": "Поруч біг ще один кінь.",
+          "passage": {
+            "table": "textbooks",
+            "id": 93142,
+            "span": [
+              988,
+              1011
+            ],
+            "chunk_sha256": "92635d0690903866382350d587ed967d5a8ad13ec81a802732c59cbb4bc7dab6"
+          },
+          "value_sha256": "ffb164f2581e65e89da89e872440691789051fbd9abd0ed1ec6d3fbaf08bdd75"
         },
         {
           "text": "Він сів поруч, коло столу.",

@@ -351,19 +351,6 @@
       },
       "examples": [
         {
-          "text": "Так, усе зрозуміло, — сказала пані Ядвіга.",
-          "passage": {
-            "table": "textbooks",
-            "id": 89822,
-            "span": [
-              637,
-              679
-            ],
-            "chunk_sha256": "aeab6afd3aaaacb3e65d20ce9686520539778a755534da964d50a6ab83a67863"
-          },
-          "value_sha256": "20bdf2cf6be8c86663bf7a2eed58a0b3bd652a32dd8a27de7fc8701b645770aa"
-        },
-        {
           "text": "О, тепер усе зрозуміло!",
           "passage": {
             "table": "textbooks",
@@ -375,6 +362,19 @@
             "chunk_sha256": "1e09c789da35928325d2f320108411c213044c7222dd4391f1b2c989935f9e0a"
           },
           "value_sha256": "3430adf981981abd11e6fef2af109e783820514643b046e276fd27325bde069b"
+        },
+        {
+          "text": "Так, усе зрозуміло, — сказала пані Ядвіга.",
+          "passage": {
+            "table": "textbooks",
+            "id": 89822,
+            "span": [
+              637,
+              679
+            ],
+            "chunk_sha256": "aeab6afd3aaaacb3e65d20ce9686520539778a755534da964d50a6ab83a67863"
+          },
+          "value_sha256": "20bdf2cf6be8c86663bf7a2eed58a0b3bd652a32dd8a27de7fc8701b645770aa"
         }
       ],
       "pos": "adv"

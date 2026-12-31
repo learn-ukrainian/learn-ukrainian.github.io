@@ -28,19 +28,6 @@
       },
       "examples": [
         {
-          "text": "Дорога пані, у мене гість!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 139,
-            "span": [
-              954,
-              980
-            ],
-            "chunk_sha256": "f994a099144d50398da69936de09fc92cbafb37ba7d3e0d3f68ac9118cc2967e"
-          },
-          "value_sha256": "6687a5a40db4ba595dd2ddb93b8d391cdb0a6dd034c37dc1341a9364077f8932"
-        },
-        {
           "text": "Це Сергій, мій гість.",
           "passage": {
             "table": "textbooks",
@@ -52,6 +39,19 @@
             "chunk_sha256": "d035bb1968d66336ecd034f4409524ac9f91ddd6e1149532e088aef78c1b9e2d"
           },
           "value_sha256": "0322e4cc45ae251a684a3244f750e1bf52c1fa1ffa4bc962739896eae8d69082"
+        },
+        {
+          "text": "Дорога пані, у мене гість!",
+          "passage": {
+            "table": "literary_texts",
+            "id": 139,
+            "span": [
+              954,
+              980
+            ],
+            "chunk_sha256": "f994a099144d50398da69936de09fc92cbafb37ba7d3e0d3f68ac9118cc2967e"
+          },
+          "value_sha256": "6687a5a40db4ba595dd2ddb93b8d391cdb0a6dd034c37dc1341a9364077f8932"
         }
       ],
       "pos": "noun"
@@ -495,19 +495,6 @@
       },
       "examples": [
         {
-          "text": "Дівчина не має подруг і друзів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 99271,
-            "span": [
-              960,
-              991
-            ],
-            "chunk_sha256": "9527697b61adb25c206202840362d9274ef774f188cd782ad08247fcde7b7b65"
-          },
-          "value_sha256": "83628a0dc490a40a186a84f829c3cd8498829e290e3f2bebac55afcb2015d628"
-        },
-        {
           "text": "Це моя\nподруга Зося.",
           "passage": {
             "table": "textbooks",
@@ -519,6 +506,19 @@
             "chunk_sha256": "9481457539841718349e787b38377b1faced0ccf3b5c9aa57c79dc2881730d93"
           },
           "value_sha256": "02b441411ab745772130753cdc4cc6fe6c402b333a3bd948620b809cc6b2583e"
+        },
+        {
+          "text": "Дівчина не має подруг і друзів.",
+          "passage": {
+            "table": "textbooks",
+            "id": 99271,
+            "span": [
+              960,
+              991
+            ],
+            "chunk_sha256": "9527697b61adb25c206202840362d9274ef774f188cd782ad08247fcde7b7b65"
+          },
+          "value_sha256": "83628a0dc490a40a186a84f829c3cd8498829e290e3f2bebac55afcb2015d628"
         },
         {
           "text": "Він ди́виться на годи́нник і чека́є на по́другу.",
@@ -646,19 +646,6 @@
       },
       "examples": [
         {
-          "text": "Два на сім бу́де чотирна́дцять.",
-          "passage": {
-            "table": "textbooks",
-            "id": 56676,
-            "span": [
-              29,
-              60
-            ],
-            "chunk_sha256": "7b9da1dedd7ad5e1ef4956f1cc5ba723ae77037ca14c5594017afbd22f606036"
-          },
-          "value_sha256": "8a99a4c163979d8abfa8d9d34f9532774cd101a0a9219a97b5bddeb4f19871ed"
-        },
-        {
           "text": "За́раз деся́та чотирна́дцять.",
           "passage": {
             "table": "textbooks",
@@ -670,6 +657,19 @@
             "chunk_sha256": "96de5464ae338231e9cc172d78246f380b4340cc01701595a2f51bd62b11164c"
           },
           "value_sha256": "7551591d1763727de493cce48fb4ab2b7c340c55150d6d3f6c46ad68c38b4fbf"
+        },
+        {
+          "text": "Два на сім бу́де чотирна́дцять.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56676,
+            "span": [
+              29,
+              60
+            ],
+            "chunk_sha256": "7b9da1dedd7ad5e1ef4956f1cc5ba723ae77037ca14c5594017afbd22f606036"
+          },
+          "value_sha256": "8a99a4c163979d8abfa8d9d34f9532774cd101a0a9219a97b5bddeb4f19871ed"
         }
       ],
       "pos": "numr"

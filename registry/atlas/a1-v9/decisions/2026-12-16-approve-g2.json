@@ -580,19 +580,6 @@
       },
       "examples": [
         {
-          "text": "Яка́ там пого́да?",
-          "passage": {
-            "table": "textbooks",
-            "id": 51553,
-            "span": [
-              1168,
-              1185
-            ],
-            "chunk_sha256": "9d54fd6f6f82f3921914e978f606e39add4fdf4a3f1d0a0384988e0cd4b3818f"
-          },
-          "value_sha256": "20579e037925e18568ba7466da407c13a8e776c58040fa39deee13b6a13b1e88"
-        },
-        {
           "text": "Сього́дні пога́на пого́да: ві́тряно та хма́рно.",
           "passage": {
             "table": "textbooks",
@@ -604,6 +591,19 @@
             "chunk_sha256": "ee9fb06cdeed8c8d32a98ec71045a28c9a7ec1af9286c906d5a0fcd1335f6253"
           },
           "value_sha256": "4b8ba02a81acece581efeb45da0db04832b6fed4fc80abf19f1b2792f4e00e54"
+        },
+        {
+          "text": "Яка́ там пого́да?",
+          "passage": {
+            "table": "textbooks",
+            "id": 51553,
+            "span": [
+              1168,
+              1185
+            ],
+            "chunk_sha256": "9d54fd6f6f82f3921914e978f606e39add4fdf4a3f1d0a0384988e0cd4b3818f"
+          },
+          "value_sha256": "20579e037925e18568ba7466da407c13a8e776c58040fa39deee13b6a13b1e88"
         }
       ],
       "pos": "noun"

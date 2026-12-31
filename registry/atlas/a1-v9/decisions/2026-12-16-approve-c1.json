@@ -849,19 +849,6 @@
       },
       "examples": [
         {
-          "text": "Минула зима, минула весна.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 8808,
-            "span": [
-              277,
-              303
-            ],
-            "chunk_sha256": "146c2822797dab08e662cf326ea0c6fd95d9bb02fe12b1560e1dc8129ff6ad48"
-          },
-          "value_sha256": "cb4f229f0a29ce2c34512608a73856f1e4f09dd9e31de8dd8ef62e98b6c55830"
-        },
-        {
           "text": "За́раз в Украї́ні весна́, тра́вень.",
           "passage": {
             "table": "textbooks",
@@ -873,6 +860,19 @@
             "chunk_sha256": "64c50069b3c379df84815d52c11a03fe3bc3cb65daec17cc1decfbf550ffad81"
           },
           "value_sha256": "2338570239c2a2407c87e50245961341e7738926c8b1eece447bf33e2fea401c"
+        },
+        {
+          "text": "Минула зима, минула весна.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 8808,
+            "span": [
+              277,
+              303
+            ],
+            "chunk_sha256": "146c2822797dab08e662cf326ea0c6fd95d9bb02fe12b1560e1dc8129ff6ad48"
+          },
+          "value_sha256": "cb4f229f0a29ce2c34512608a73856f1e4f09dd9e31de8dd8ef62e98b6c55830"
         },
         {
           "text": "Оце яка весна тепла!",

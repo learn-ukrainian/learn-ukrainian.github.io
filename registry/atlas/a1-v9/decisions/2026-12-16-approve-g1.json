@@ -74,19 +74,6 @@
       },
       "examples": [
         {
-          "text": "Добрий день, чим можу допомогти?",
-          "passage": {
-            "table": "textbooks",
-            "id": 100765,
-            "span": [
-              78,
-              110
-            ],
-            "chunk_sha256": "d1d5f06f31d1615d9e1fbe97c520b8a593a2dbf5826a71e12c10f1034a236f81"
-          },
-          "value_sha256": "e6cc18f7565f1b3c48b7e5a9262405b751bb1053b267ea5370e5adf5c335b402"
-        },
-        {
           "text": "Бажа́ю тобі́ га́рного дня!",
           "passage": {
             "table": "textbooks",
@@ -98,6 +85,19 @@
             "chunk_sha256": "c323e6fe49130a7de37e4109db25b2b41817b5ff47e711ddf536d1ed8b729f6d"
           },
           "value_sha256": "e230b1f7ecaaf3d66f2338180310e321aed7d32f4948f5b782ef5b58cf5328cf"
+        },
+        {
+          "text": "Добрий день, чим можу допомогти?",
+          "passage": {
+            "table": "textbooks",
+            "id": 100765,
+            "span": [
+              78,
+              110
+            ],
+            "chunk_sha256": "d1d5f06f31d1615d9e1fbe97c520b8a593a2dbf5826a71e12c10f1034a236f81"
+          },
+          "value_sha256": "e6cc18f7565f1b3c48b7e5a9262405b751bb1053b267ea5370e5adf5c335b402"
         }
       ],
       "pos": "noun"

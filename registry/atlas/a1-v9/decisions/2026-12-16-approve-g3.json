@@ -531,19 +531,6 @@
       },
       "examples": [
         {
-          "text": "Як же ти прокинешся о другій?",
-          "passage": {
-            "table": "textbooks",
-            "id": 87224,
-            "span": [
-              865,
-              894
-            ],
-            "chunk_sha256": "93924d3b5b94194f0de9c7deea72448d94c006e25e2fb370c4c9c2621c1e626f"
-          },
-          "value_sha256": "20e7c3a35c49a248d718d194b592f7d0c833d284baf830c6ce1fba19f96cba72"
-        },
-        {
           "text": "Добре, що я прокинувся.",
           "passage": {
             "table": "literary_texts",
@@ -555,6 +542,19 @@
             "chunk_sha256": "52cdc8b69ed62ccbcb84aab3ff55aa4fc3883ac0b2dd60fbfd523a4bf3d170ba"
           },
           "value_sha256": "905467229a90746cd46ae7e11aa21c468b25e5dd9b46b7b6994fcea82ce49675"
+        },
+        {
+          "text": "Як же ти прокинешся о другій?",
+          "passage": {
+            "table": "textbooks",
+            "id": 87224,
+            "span": [
+              865,
+              894
+            ],
+            "chunk_sha256": "93924d3b5b94194f0de9c7deea72448d94c006e25e2fb370c4c9c2621c1e626f"
+          },
+          "value_sha256": "20e7c3a35c49a248d718d194b592f7d0c833d284baf830c6ce1fba19f96cba72"
         }
       ],
       "pos": "verb"

@@ -28,6 +28,19 @@
       },
       "examples": [
         {
+          "text": "У мене є рудий кіт.",
+          "passage": {
+            "table": "textbooks",
+            "id": 89648,
+            "span": [
+              137,
+              156
+            ],
+            "chunk_sha256": "88f64cdd54df9a30242d77046c43773019903c09a336ea05c4a5ffd76802c5e1"
+          },
+          "value_sha256": "b96591a99e244e255ce51d01d7383252283a968e76f4af487009b47a79ea0c01"
+        },
+        {
           "text": "Кажуть, сьогодні Міжнародний день котів.",
           "passage": {
             "table": "textbooks",
@@ -52,19 +65,6 @@
             "chunk_sha256": "681e6c6b526c3e902b5f852f0fae4e0523b341768f38689f64ee83958a5cec83"
           },
           "value_sha256": "ce244db9f89deffa3e7de6d9e40d6a5f5ea594107beeab8b0395a6d1ba34b5a1"
-        },
-        {
-          "text": "У мене є рудий кіт.",
-          "passage": {
-            "table": "textbooks",
-            "id": 89648,
-            "span": [
-              137,
-              156
-            ],
-            "chunk_sha256": "88f64cdd54df9a30242d77046c43773019903c09a336ea05c4a5ffd76802c5e1"
-          },
-          "value_sha256": "b96591a99e244e255ce51d01d7383252283a968e76f4af487009b47a79ea0c01"
         }
       ],
       "pos": "noun"

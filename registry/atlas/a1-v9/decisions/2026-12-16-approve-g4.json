@@ -82,19 +82,6 @@
       },
       "examples": [
         {
-          "text": "Я часто буваю не в настрої.",
-          "passage": {
-            "table": "textbooks",
-            "id": 90363,
-            "span": [
-              908,
-              935
-            ],
-            "chunk_sha256": "2cb26592d238bc4a8293e739eace180440087210b37c1c30b1e0aab0c8eb4669"
-          },
-          "value_sha256": "6025b0403f0c2dd2c9bd530946f90a1523fc80066bccc9fde7a9eaffcf5cb39a"
-        },
-        {
           "text": "Тато працює на станції й часто приїздить додому.",
           "passage": {
             "table": "literary_texts",
@@ -106,6 +93,19 @@
             "chunk_sha256": "237db06b862ecd15e2b8b9e46c5f2508799fc229fef95a3217638e428ac180ec"
           },
           "value_sha256": "12dc515bbe477965b997e30fd46b6a36d717c2e8dd7d8ae2e8bc29bb66177210"
+        },
+        {
+          "text": "Я часто буваю не в настрої.",
+          "passage": {
+            "table": "textbooks",
+            "id": 90363,
+            "span": [
+              908,
+              935
+            ],
+            "chunk_sha256": "2cb26592d238bc4a8293e739eace180440087210b37c1c30b1e0aab0c8eb4669"
+          },
+          "value_sha256": "6025b0403f0c2dd2c9bd530946f90a1523fc80066bccc9fde7a9eaffcf5cb39a"
         },
         {
           "text": "Люди його бачили часто.",
