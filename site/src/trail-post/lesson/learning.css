@@ -277,3 +277,18 @@
 }
 .learning .vowel-video { grid-column: 1 / -1; text-align: center; }
 .learning .vowel-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
+.learning #words h3 { font-size: 1.03rem; color: var(--accent); margin: .55rem 0 0; padding: 0; }
+.learning #words ul { padding: 0; margin: .15rem 0; gap: 0 1.25rem; list-style: none; }
+.learning #words li { display: flex; align-items: center; border-bottom: 1px solid var(--rule); }
+.learning #words a { display: grid; align-items: center; min-height: 44px; font-size: .82rem; white-space: nowrap; padding-left: .4rem; }
+.learning .review-word {
+  flex: 1; display: flex; align-items: center; gap: .55rem; text-align: left;
+  min-height: 44px; padding: .18rem 0; font-size: 1.14rem; font-weight: 650; line-height: 1.28;
+}
+.learning .review-word [lang] { flex-shrink: 0; max-width: 62%; text-decoration: underline dotted var(--gold) 2px; text-underline-offset: .23em; }
+.learning .review-word:is(:hover,[aria-pressed=true]) { color: var(--brick); background: var(--pale); }
+.learning .review-word small { line-height: 1.25; }
+.learning .thumbnail { flex: 0 0 2.85rem; text-align: center; font-size: 1.45rem; }
+.learning .thumbnail .picture { border-radius: .35rem; }
+.learning .thumbnail .tile { max-width: 2.5rem; margin: auto; }

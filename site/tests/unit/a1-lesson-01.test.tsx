@@ -22,6 +22,8 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
+import { WordList } from '@site/src/data/a1/lessons/lesson-01/WordList';
+import wordList from '@site/src/data/a1/lessons/lesson-01/words-1.json';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 import { Conversation, Line, Speaking, Speech, Timed, Turn } from '@site/src/trail-post/lesson/Speech';
@@ -751,6 +753,29 @@ describe('Spoken lesson 1', () => {
     vi.stubGlobal('Audio', Take);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  test('the word list shows meanings immediately and plays the assigned line, including questions and words in context', () => {
+    render(<Speech files={paths} words={vocabulary}><WordList /></Speech>);
+    const recordings = [
+      'pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'marta-back', 'duzhe-pryiemno',
+      'mama', 'tato', 'tut', 'tak', 'mama-tut', 'mama-tut-q', 'tak-mama-tut',
+      'tato-tam', 'mak', 'kakao', 'tomat', 'pomidor', 'kava-anna', 'family-3', 'read-3',
+      'yak', 'vas', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtoriuite', 'chytaite', 'pyshit',
+    ];
+    const entries = wordList.groups.flatMap(group => group.items);
+    const buttons = screen.getAllByRole('button');
+    expect(buttons).toHaveLength(entries.length);
+    buttons.forEach((button, i) => {
+      const entry = entries[i];
+      expect(button).toBeVisible();
+      expect(button).toHaveTextContent(entry.uk);
+      expect(button).toHaveTextContent(entry.en);
+      fireEvent.click(button);
+    });
+    expect(takes.map(take => take.url)).toEqual(recordings.map(id => paths[id]));
+    expect(screen.getAllByRole('link').map(link => decodeURIComponent(link.getAttribute('href')!)))
+      .toContain('https://learn-ukrainian.github.io/lexicon/мама/');
+  });
 
   test('a name question plays its whole phrase and each word separately without losing meaning', () => {
     render(<Speech files={paths} words={vocabulary}><Line clip={lines.askName} help="repeat" /></Speech>);

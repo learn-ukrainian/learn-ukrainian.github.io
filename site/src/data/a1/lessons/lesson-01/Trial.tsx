@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Progress } from '../../../../trail-post/lesson/Progress';
+import { WordList } from './WordList';
 import { directions, Badge, Conversation, Line, Play, Speaking, Speech, Turn, type AudioFiles, type Clip, type Exchange } from '../../../../trail-post/lesson/Speech';
 import { Attempt, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
 import { Alphabet, Card, Joined, Trace, Writing } from '../../../../trail-post/lesson/LetterPractice';
@@ -456,7 +457,7 @@ function YourTurn() {
 const parts = {
   hello: 'Say hello', greet: 'Choose a greeting', names: 'Ask a name', alphabet: 'The alphabet',
   mom: 'Mom', dad: 'Dad', here: 'Here and yes', build: 'Read handwriting', stress: 'Word stress',
-  where: 'Here and there', write: 'Read and write', speak: 'Your turn',
+  where: 'Here and there', write: 'Read and write', speak: 'Your turn', words: 'My words',
 };
 export default function Trial({ files, sources }: { files: AudioFiles; sources?: AudioFiles }) {
   const [night, setNight] = useState(false);
@@ -465,7 +466,7 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
       <main data-a1-lesson="1">
       <Progress lesson={1} parts={parts} night={night} toggle={() => setNight(!night)} />
       <article>
-        <Greetings /><Names /><Parents /><LastLetters /><Stress /><Location /><Review /><YourTurn />
+        <Greetings /><Names /><Parents /><LastLetters /><Stress /><Location /><Review /><YourTurn /><WordList />
         <footer>
           <a href="#hello">↑ Back to the start</a>
           <details>
