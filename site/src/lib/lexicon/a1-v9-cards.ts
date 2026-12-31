@@ -1,6 +1,6 @@
 /**
  * Loader and fail-closed source validator for rebuilt A1 v9 word cards
- * served at `/lexicon/a1/<slug>/`.
+ * served at `/lexicon/a1/<slug>/`, one page for each spelling (identity.md §0).
  */
 
 import rawSiteCards from '../../data/a1-v9-word-cards.json';
@@ -157,7 +157,27 @@ export interface A1V9SiteCardsDoc {
   decisions_dir: string;
   decision_files: string[];
   cards: A1V9SiteCard[];
+  linked_forms?: A1V9LinkedForm[];
 }
+
+/** An inflected form that shares its spelling with another entry. It is an alias, never a card. */
+export interface A1V9LinkedForm {
+  card_id: string;
+  slug: string;
+  word: string;
+  target_card_id: string;
+}
+
+/** Everything that is written the same way: one page, one section for each card. */
+export interface A1V9SpellingPage {
+  slug: string;
+  cards: A1V9SiteCard[];
+  linkedForms: Array<{ word: string; target: A1V9SiteCard }>;
+}
+
+export const a1V9EntryAnchor = (card: A1V9SiteCard) => `entry-${card.card_id}`;
+export const a1V9EntryPath = (card: A1V9SiteCard) =>
+  `${A1_V9_ROUTE_PREFIX}${card.slug}/#${a1V9EntryAnchor(card)}`;
 
 function assertCondition(condition: unknown, reason: string): asserts condition {
   if (!condition) {
@@ -345,19 +365,42 @@ export function loadA1V9SiteCards(rawDoc: unknown = rawSiteCards): A1V9SiteCard[
   assertCondition(doc.schema === A1_V9_SITE_CARDS_SCHEMA, 'site_cards_schema_mismatch');
   assertCondition(Array.isArray(doc.cards) && doc.cards.length > 0, 'site_cards_empty');
 
-  const seenSlugs = new Set<string>();
-  const cards = doc.cards.map((raw) => {
+  const seenIds = new Set<string>();
+  return doc.cards.map((raw) => {
     const card = validateA1V9SiteCard(raw);
-    assertCondition(!seenSlugs.has(card.slug), `duplicate_site_slug:${card.slug}`);
-    seenSlugs.add(card.slug);
+    assertCondition(!seenIds.has(card.card_id), `duplicate_card_id:${card.card_id}`);
+    seenIds.add(card.card_id);
     return card;
   });
-  return cards;
+}
+
+/** One page for each spelling, in the same order whatever the order of the document. */
+export function a1V9SpellingPages(rawDoc: unknown = rawSiteCards): A1V9SpellingPage[] {
+  const cards = loadA1V9SiteCards(rawDoc);
+  const byId = new Map(cards.map((card) => [card.card_id, card]));
+  const pages = new Map<string, A1V9SpellingPage>();
+  const pageFor = (slug: string) => {
+    const page = pages.get(slug) ?? { slug, cards: [], linkedForms: [] };
+    pages.set(slug, page);
+    return page;
+  };
+  const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+  for (const card of cards) pageFor(card.slug).cards.push(card);
+  for (const form of (rawDoc as A1V9SiteCardsDoc).linked_forms ?? []) {
+    const target = byId.get(form?.target_card_id);
+    assertCondition(isNonEmptyString(form?.slug) && isNonEmptyString(form?.word), 'linked_form_malformed');
+    assertCondition(target, `linked_form_target_missing:${form.card_id}`);
+    assertCondition(!byId.has(form.card_id), `linked_form_is_a_card:${form.card_id}`);
+    pageFor(form.slug).linkedForms.push({ word: form.word, target });
+  }
+  for (const page of pages.values()) {
+    page.cards.sort((a, b) => (a.lesson ?? Infinity) - (b.lesson ?? Infinity) || byText(a.card_id, b.card_id));
+    page.linkedForms.sort((a, b) => byText(a.target.card_id, b.target.card_id));
+  }
+  return [...pages.values()].sort((a, b) => byText(a.slug, b.slug));
 }
 
 export function a1V9StaticPaths(rawDoc: unknown = rawSiteCards) {
-  return loadA1V9SiteCards(rawDoc).map((card) => ({
-    params: { slug: card.slug },
-    props: { card },
-  }));
+  return a1V9SpellingPages(rawDoc).map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }

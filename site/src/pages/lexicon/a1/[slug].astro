@@ -1,6 +1,7 @@
 ---
 /**
- * Rebuilt A1 v9 word card page (`/lexicon/a1/<slug>/`).
+ * Rebuilt A1 v9 word card page (`/lexicon/a1/<slug>/`): one page for each spelling,
+ * one `#entry-<card_id>` section for each card (docs/atlas/word-cards/identity.md §0).
  *
  * Renders solely from `site/src/data/a1-v9-word-cards.json`, which is
  * rebuilt from committed decision records and verified against the in-process
@@ -9,8 +10,11 @@
 import CourseLayout from '../../../layouts/CourseLayout.astro';
 import {
   A1_V9_ROUTE_PREFIX,
+  a1V9EntryAnchor,
+  a1V9EntryPath,
   a1V9StaticPaths,
   type A1V9SiteCard,
+  type A1V9SpellingPage,
   type A1V9TableCell,
 } from '../../../lib/lexicon/a1-v9-cards';
 
@@ -19,33 +23,47 @@ export function getStaticPaths() {
 }
 
 interface Props {
-  card: A1V9SiteCard;
+  page: A1V9SpellingPage;
 }
 
-const { card } = Astro.props;
-const pagePath = `${A1_V9_ROUTE_PREFIX}${card.slug}/`;
-const coreTables = card.forms.tables.filter((table) => table.group === 'core');
-const advancedTables = card.forms.tables.filter((table) => table.group === 'advanced');
-const grammarParts = [
-  card.grammar.pos_label,
-  card.grammar.aspect_label,
-  ...card.grammar.conjugation,
-  card.grammar.gender_label,
-  card.cefr,
-].filter((part): part is string => Boolean(part && part.trim()));
+const { page } = Astro.props;
+const pagePath = `${A1_V9_ROUTE_PREFIX}${page.slug}/`;
+const single = page.cards.length === 1 && page.linkedForms.length === 0;
+const cefr = (page.cards[0] ?? page.linkedForms[0]!.target).cefr;
 
-const pageTitle = `${card.display_headword} — картка слова ${card.cefr}`;
-const pageDescription = `${card.display_headword}: ${card.meaning.definition} (${card.meaning.source.label})`;
-const stressSourceText =
-  card.stress.source_label === 'УМІФ'
-    ? 'УМІФ (Словники України, УМІФ НАН України)'
-    : card.stress.source_label;
-const hasSynthesizedForms = card.forms.tables.some((table) =>
-  table.rows.some((row) => row.cells.some((cell) => cell.state === 'synthesized')),
-);
-const formsSourceText = hasSynthesizedForms
-  ? 'ВЕСУМ (Великий електронний словник української мови); складені й аналітичні форми — за Українським правописом (2019)'
-  : 'ВЕСУМ (Великий електронний словник української мови)';
+const pageTitle = `${single ? page.cards[0]!.display_headword : page.slug} — картка слова ${cefr}`;
+const pageDescription = [
+  ...page.cards.map((card) => `${card.display_headword}: ${card.meaning.definition} (${card.meaning.source.label})`),
+  ...page.linkedForms.map(({ word, target }) => `${word} — форма слова «${target.display_headword}»`),
+].join('; ');
+
+// With several entries the spelling is the page heading, so every card heading moves one level down.
+const [CardHeading, SectionHeading, TableHeading] = single ? ['h1', 'h2', 'h3'] : ['h2', 'h3', 'h4'];
+
+function grammarParts(card: A1V9SiteCard): string[] {
+  return [
+    card.grammar.pos_label,
+    card.grammar.aspect_label,
+    ...card.grammar.conjugation,
+    card.grammar.gender_label,
+  ].filter((part): part is string => Boolean(part && part.trim()));
+}
+
+const views = page.cards.map((card) => ({
+  card,
+  headingId: (name: string) => `card-${name}-heading${single ? '' : `-${card.card_id}`}`,
+  coreTables: card.forms.tables.filter((table) => table.group === 'core'),
+  advancedTables: card.forms.tables.filter((table) => table.group === 'advanced'),
+  stressSourceText:
+    card.stress.source_label === 'УМІФ'
+      ? 'УМІФ (Словники України, УМІФ НАН України)'
+      : card.stress.source_label,
+  formsSourceText: card.forms.tables.some((table) =>
+    table.rows.some((row) => row.cells.some((cell) => cell.state === 'synthesized')),
+  )
+    ? 'ВЕСУМ (Великий електронний словник української мови); складені й аналітичні форми — за Українським правописом (2019)'
+    : 'ВЕСУМ (Великий електронний словник української мови)',
+}));
 
 function formatCell(cell: A1V9TableCell): string {
   if (cell.state === 'absent') return '—';
@@ -67,29 +85,47 @@ function formatCell(cell: A1V9TableCell): string {
   wide
   showHero={false}
 >
+  <div class="a1-word-page" lang="uk" data-a1-spelling={page.slug}>
+    <nav class="a1-word-card__crumb" aria-label="Навігація Лексикону">
+      <a href="/lexicon/">Атлас слів</a>
+      <span aria-hidden="true">/</span>
+      <span>{cefr}</span>
+    </nav>
+
+    {!single && (
+      <>
+        <h1 class="a1-word-card__headword">{page.slug}</h1>
+        <ul class="a1-word-page__entries">
+          {page.cards.map((card) => (
+            <li>
+              <a href={`#${a1V9EntryAnchor(card)}`}>{card.display_headword}</a> · {grammarParts(card).join(' · ')}
+            </li>
+          ))}
+          {page.linkedForms.map(({ word, target }) => (
+            <li>{word} — форма слова «<a href={a1V9EntryPath(target)}>{target.display_headword}</a>»</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+  {views.map(({ card, headingId, coreTables, advancedTables, stressSourceText, formsSourceText }) => (
   <article
     class="a1-word-card"
-    lang="uk"
+    id={a1V9EntryAnchor(card)}
     data-a1-word-card={card.card_id}
     data-headword={card.headword}
     data-cefr={card.cefr}
   >
-    <nav class="a1-word-card__crumb" aria-label="Навігація Лексикону">
-      <a href="/lexicon/">Атлас слів</a>
-      <span aria-hidden="true">/</span>
-      <span>{card.cefr}</span>
-    </nav>
-
     <header class="a1-word-card__header">
-      <h1 class="a1-word-card__headword">{card.display_headword}</h1>
+      <CardHeading class="a1-word-card__headword">{card.display_headword}</CardHeading>
       <p class="a1-word-card__meta" data-grammar-meta>
-        {grammarParts.join(' · ')}
+        {[...grammarParts(card), card.cefr].join(' · ')}
         {card.lesson !== null && ` · Урок ${card.lesson}`}
       </p>
     </header>
 
-    <section class="a1-word-card__section" aria-labelledby="card-meaning-heading" data-meaning-section>
-      <h2 id="card-meaning-heading">Значення</h2>
+    <section class="a1-word-card__section" aria-labelledby={headingId('meaning')} data-meaning-section>
+      <SectionHeading id={headingId('meaning')}>Значення</SectionHeading>
       {card.meaning.government && (
         <p class="a1-word-card__government" data-meaning-government>
           <strong>Керування:</strong> {card.meaning.government}
@@ -121,8 +157,8 @@ function formatCell(cell: A1V9TableCell): string {
       )}
     </section>
 
-    <section class="a1-word-card__section" aria-labelledby="card-examples-heading" data-examples-section>
-      <h2 id="card-examples-heading">Приклад уживання</h2>
+    <section class="a1-word-card__section" aria-labelledby={headingId('examples')} data-examples-section>
+      <SectionHeading id={headingId('examples')}>Приклад уживання</SectionHeading>
       {card.examples.map((example) => (
         <figure class="a1-word-card__example" data-example-sense={example.sense_id}>
           <blockquote>«{example.text}»</blockquote>
@@ -134,12 +170,12 @@ function formatCell(cell: A1V9TableCell): string {
     </section>
 
     {coreTables.length > 0 && (
-      <section class="a1-word-card__section" aria-labelledby="card-forms-heading" data-forms-section>
-        <h2 id="card-forms-heading">Форми слова</h2>
+      <section class="a1-word-card__section" aria-labelledby={headingId('forms')} data-forms-section>
+        <SectionHeading id={headingId('forms')}>Форми слова</SectionHeading>
         <div class="a1-word-card__tables">
           {coreTables.map((table) => (
             <div class="a1-word-card__table-block" data-paradigm-table={table.key}>
-              <h3>{table.title}</h3>
+              <TableHeading>{table.title}</TableHeading>
               <div class="a1-word-card__table-wrap" tabindex="0">
                 <table>
                   <thead>
@@ -174,7 +210,7 @@ function formatCell(cell: A1V9TableCell): string {
             <div class="a1-word-card__tables">
               {advancedTables.map((table) => (
                 <div class="a1-word-card__table-block" data-paradigm-table={table.key}>
-                  <h3>{table.title}</h3>
+                  <TableHeading>{table.title}</TableHeading>
                   <div class="a1-word-card__table-wrap" tabindex="0">
                     <table>
                       <thead>
@@ -207,8 +243,8 @@ function formatCell(cell: A1V9TableCell): string {
       </section>
     )}
 
-    <section class="a1-word-card__section a1-word-card__provenance" aria-labelledby="card-sources-heading" data-sources-section>
-      <h2 id="card-sources-heading">Джерела картки</h2>
+    <section class="a1-word-card__section a1-word-card__provenance" aria-labelledby={headingId('sources')} data-sources-section>
+      <SectionHeading id={headingId('sources')}>Джерела картки</SectionHeading>
       <dl class="a1-word-card__source-list">
         <div>
           <dt>Тлумачення</dt>
@@ -229,14 +265,31 @@ function formatCell(cell: A1V9TableCell): string {
       </dl>
     </section>
   </article>
+  ))}
+  </div>
 </CourseLayout>
 
 <style>
-  .a1-word-card {
+  .a1-word-page {
     max-width: 52rem;
     margin: 0 auto;
     padding: 2rem 1.25rem 4rem;
     font-family: 'Noto Sans', system-ui, sans-serif;
+  }
+
+  .a1-word-page__entries {
+    margin: 0 0 2rem;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+  }
+
+  /* Keep the heading of a linked entry clear of the sticky site header. */
+  .a1-word-card {
+    scroll-margin-top: 5rem;
+  }
+
+  .a1-word-card + .a1-word-card {
+    margin-top: 3rem;
   }
 
   .a1-word-card__crumb {
@@ -270,7 +323,7 @@ function formatCell(cell: A1V9TableCell): string {
     margin-bottom: 2rem;
   }
 
-  .a1-word-card__section h2 {
+  .a1-word-card__section > :is(h2, h3) {
     font-size: 1.25rem;
     margin: 0 0 0.75rem;
   }
@@ -321,7 +374,7 @@ function formatCell(cell: A1V9TableCell): string {
     gap: 1.25rem;
   }
 
-  .a1-word-card__table-block h3 {
+  .a1-word-card__table-block > :is(h3, h4) {
     font-size: 1.05rem;
     margin: 0 0 0.45rem;
   }
