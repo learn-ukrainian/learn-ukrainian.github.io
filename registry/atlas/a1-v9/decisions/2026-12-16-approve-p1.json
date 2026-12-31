@@ -1,0 +1,61 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "e6eaff7c4972dcacebef927f608c1cd72aa905f76734ed804789caeb492244be",
+  "review_sha256": "13ff494593e928f5a1ca14ca2abef14040f0e12dbcf09525a41ff60b018c2ea0",
+  "carry_over": {
+    "from": "2026-12-16-approve-p1.json",
+    "from_sha256": "793a1a8d226596d4c50fd048acf620948fa1abe18de025868c68ffc1c0a23443",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {
+    "wc_m1c9b97e30xw": {
+      "word": "книга",
+      "entry": 168631,
+      "sense_id": "s1",
+      "definition_sha256": "cb6942d2692f86878619ed48f63553d092182eb5d2289f5f3097bd5600bdca0e",
+      "meaning_form_link_sha256": "aa406a5a01e0fbdec793967dc4253bd72a0983718df498c909a97d542897b4cc",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-p1"
+      },
+      "examples": [
+        {
+          "text": "Ця кни́га ду́же товста́.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56582,
+            "span": [
+              32,
+              56
+            ],
+            "chunk_sha256": "7ab35536d16aec19c00c036a1a98a7c7138677dd1d57d08f803076ab4ee68848"
+          },
+          "value_sha256": "ea67f4dca57fcc84ab0149052d56f1e5f79fca86d5f73004910c47b13fdd004e"
+        },
+        {
+          "text": "Книги – дорожчі за золото!",
+          "passage": {
+            "table": "sum20_mirror_articles",
+            "id": 42045,
+            "span": [
+              366,
+              392
+            ],
+            "chunk_sha256": "99e6119a33b69505913de6cc2e23627596ef418864822c21e6c3faf5b6e3fbfe"
+          },
+          "value_sha256": "5606dcdbf1b44cd56e82cdde4236af15da9e12ee80663015e28d3320be931fd8"
+        }
+      ],
+      "pos": "noun"
+    }
+  },
+  "bindings": {}
+}

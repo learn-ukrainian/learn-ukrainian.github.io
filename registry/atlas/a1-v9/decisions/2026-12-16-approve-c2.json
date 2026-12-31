@@ -1,0 +1,219 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "fb1bc587a27ffb9d4b7784b8517e47b31d847146b97187c8bbc727e9e07abae9",
+  "review_sha256": "5433242614251dcc52f3433bc36ca7c637db49393f0e04ef73e9ceba0d57c28e",
+  "carry_over": {
+    "from": "2026-12-16-approve-c2.json",
+    "from_sha256": "7da64342ec3d0f041c964271fb6f5e921d53cebf0fd73d9e03afa20436cc73b6",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {
+    "wc_02jam7k0br5x": {
+      "word": "герб",
+      "entry": 75545,
+      "sense_id": "s1",
+      "definition_sha256": "d0cca9e1a3dcd71b16384fa74994e456bc37dde349b721da4310c4ceccd85af2",
+      "meaning_form_link_sha256": "4be0c392d7fc630ac2bff5832b0eff6aa2d77dc9aa75d282619fd2a42742e239",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-c2"
+      },
+      "examples": [
+        {
+          "text": "У мене,\nдо речі, є кілька футболок з гербом.",
+          "passage": {
+            "table": "textbooks",
+            "id": 53061,
+            "span": [
+              67,
+              111
+            ],
+            "chunk_sha256": "b6700d9dc2cc2fc38ba92a03a409eac5ae5e97ede2fc360deb3b0fb4b10869dd"
+          },
+          "value_sha256": "ec1809906d37c9051ab8ca9b2b35b117c27fbf43efe5f50d5f371c39551a327d"
+        },
+        {
+          "text": "Як на мене, Герб України, тризуб, дуже\nгарний.",
+          "passage": {
+            "table": "textbooks",
+            "id": 53061,
+            "span": [
+              112,
+              158
+            ],
+            "chunk_sha256": "b6700d9dc2cc2fc38ba92a03a409eac5ae5e97ede2fc360deb3b0fb4b10869dd"
+          },
+          "value_sha256": "94ef7e020edf717c8948d8b6a0ccc915801502ca4b7ab23f90022c1935b8b30f"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_824c2ynfy75y": {
+      "word": "паспорт",
+      "entry": 262974,
+      "sense_id": "s1",
+      "definition_sha256": "99109647666449f1a04a27406fba55a04de1e3c5c5f477da15b4998fb34dbb3d",
+      "meaning_form_link_sha256": "c2932fe6e483e3544faaf880802c7de7e3d6be26619a043e6d7b1fa6519d3d7f",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-c2"
+      },
+      "examples": [
+        {
+          "text": "Па́спорт я ма́ю.",
+          "passage": {
+            "table": "textbooks",
+            "id": 52294,
+            "span": [
+              990,
+              1006
+            ],
+            "chunk_sha256": "8531b6b9f7eb11882f021646f994ec3c9a1457e1729905394ea054aab617975b"
+          },
+          "value_sha256": "1e7a4907803166348b2f193f5fdca9ddbf99214531d910f6a2d3c2ac8ce7fabf"
+        },
+        {
+          "text": "Один паспорт я дав Гаррі.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 45936,
+            "span": [
+              1693,
+              1718
+            ],
+            "chunk_sha256": "e3d91876ae8768fa193009344f644021a0b9df3d631dc585de48e8dc01af159b"
+          },
+          "value_sha256": "863059b86f864a6baec2e5aa466de8cff261d724119d91445f177881637fbabe"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_d7h0hpjer9vn": {
+      "word": "готовий",
+      "entry": 82422,
+      "sense_id": "s1",
+      "definition_sha256": "fa70f4f41c9b1f7381ef654d57811bac631b51e1f9152d50788b7b86ef59c240",
+      "meaning_form_link_sha256": "678da07240b94d076b20251bca5cc559a15754538e0c5d1e33a4ac6351bc9569",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-c2"
+      },
+      "examples": [
+        {
+          "text": "Ми ще не готові.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 18790,
+            "span": [
+              1881,
+              1897
+            ],
+            "chunk_sha256": "ec008cddc117ada68ae5bcbec6fa9326de47b12ddee07d39714b408451d6b794"
+          },
+          "value_sha256": "7bdf759400d420e77cb59a283e7e8b61ae9b696f5e7e5741ef2776be66bbc3fb"
+        },
+        {
+          "text": "Думаю, ви вже готові.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115433,
+            "span": [
+              1782,
+              1803
+            ],
+            "chunk_sha256": "551c8a280dd0c8532fede0471bfa595d620c5b2c68d039dfc81a15df7baed466"
+          },
+          "value_sha256": "0fe668276bd5c6ad6a1ff01f8edabcdc107b7ee3f0217f04df20b807c472ed6a"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_ds23p8yhb0mk": {
+      "word": "пюре",
+      "entry": 328423,
+      "sense_id": "s1",
+      "definition_sha256": "cba01cf9ce246f1e481dc64733cdaaebbd8fab12e18878c2448953fe9a06cd14",
+      "meaning_form_link_sha256": "14d4bd9b0929e3c4b7b4b7730c0338379417607ee32ae2ad3ab41f46ddd44033",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-c2"
+      },
+      "examples": [
+        {
+          "text": "Мама з картоплі зробила картопляне\nпюре.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80311,
+            "span": [
+              213,
+              253
+            ],
+            "chunk_sha256": "1d704a334780eb0b3a9062e4b9cbcb0407d914ad389f3315916fe83cadb95a5e"
+          },
+          "value_sha256": "e23c21479006943089305033718bbfeaf83848a8b814ac3b9a1cfa6579b18438"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_nymmen8y09sc": {
+      "word": "дизайнер",
+      "entry": 95481,
+      "sense_id": "s1",
+      "definition_sha256": "6f97ae13758402bfd0504436682947b0fd4b115e1473f98b3005eadf4d84aec2",
+      "meaning_form_link_sha256": "4c3987ded5c51ecf764e329c8050466bc25a5267158bcc437bbb7eff356a26d9",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-c2"
+      },
+      "examples": [
+        {
+          "text": "Розумієш, я, мабуть, буду\nдизайнером.",
+          "passage": {
+            "table": "textbooks",
+            "id": 92967,
+            "span": [
+              251,
+              288
+            ],
+            "chunk_sha256": "6543abfbac39d0e276b694295731a2a32e1b819be397dfecc92b60a78bdc4aba"
+          },
+          "value_sha256": "891187bfebdf602a92413984d4ba4caf4fce501605679d126dcab0d707e42f79"
+        }
+      ],
+      "pos": "noun"
+    }
+  },
+  "bindings": {}
+}
