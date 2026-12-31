@@ -315,3 +315,15 @@ def test_a_numbered_set_can_continue_across_layout_wrappers(tmp_path: Path) -> N
 def test_an_attached_prompt_or_caption_needs_its_displayed_example(tmp_path: Path, good: str, bad: str) -> None:
     assert not text.text_faults(lesson(tmp_path, good), 1)
     assert text.text_faults(lesson(tmp_path, bad), 1)
+
+
+def test_a_divided_word_is_heard_only_when_its_button_has_the_right_take(tmp_path: Path) -> None:
+    def check(divided: str) -> list:
+        page = lesson(tmp_path, f'<p><button class="sound word" data-say="/a.mp3">{divided}</button>'
+                      '<button class="sound word" data-say="/a.mp3">Ма́ма</button></p>')
+        page.transcripts["/a.mp3"] = "Ма́ма"
+        return [f for f in sound.sound_faults(page, tmp_path, {}, {}, [])
+                if "has no recording" in f.reason or "one recording for different words" in f.reason]
+
+    assert not check("Ма́-ма")
+    assert check("Ма́-та")

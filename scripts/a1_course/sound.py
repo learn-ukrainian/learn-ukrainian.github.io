@@ -867,6 +867,12 @@ def sound_faults(
             found += [("word table", f"“{form}” is new in this lesson, and no recording says it") for form in missing_forms]
     same: dict[str, str] = {}
     said = {plain(word) for text in on_page.values() for word in words(text)}
+    if page.native:
+        # A divided spelling is covered only by its own button playing that complete word.
+        for button in page.soup.select("main button.word[data-say]"):
+            label = _label(button)
+            if "-" in label and _said(label.replace("-", "")) == _said(on_page[str(button["data-say"])]):
+                said.update(map(plain, words(label)))
     missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
     found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
     middle = median_loudness(facts.values())
