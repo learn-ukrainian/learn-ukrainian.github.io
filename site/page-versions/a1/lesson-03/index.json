@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-03",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First public version of this lesson.",
-    "sha256": "7bc966fee47df69e5f637f875159d16096868c3d529632ea00146692c7416dac"
+    "version": "draft of 1.1",
+    "date": "2026-12-30",
+    "change": "Nina meets Vira at the door, you meet her at the table, and every line has its own sound before the whole is played.",
+    "sha256": "d1f98bce911f486ca6238ba7a71fd3ef1a4edd98695bdf88f708f5b89de864a1"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First public version of this lesson.",
+      "sha256": "7bc966fee47df69e5f637f875159d16096868c3d529632ea00146692c7416dac",
+      "state": "former"
+    }
+  ]
 }

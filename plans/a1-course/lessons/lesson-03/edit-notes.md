@@ -125,4 +125,58 @@ Gemini 4 Neon read the page as a teacher in four parts, GPT-6.2 Sol checked the 
 
 Four matters of taste from the teacher: вона́ in exercise 2 and “Click” in exercise 7 were noted before. Two are for the next edition: compare the wrong в with a handwritten l, and look again at молоко́ among “Words you can now read”, because it has none of the six new letters.
 
+## Edition 1.1: whole lines and one voice for each person
+
+Every conversation is heard in whole lines: Olena is Leda, Nina is Zephyr, Vira is Sulafat, and the learner’s lines are Puck’s. `plan.md` keeps the plan of the first edition, so its part about sound describes 1.0.
+
+| Before | After | Why |
+| --- | --- | --- |
+| Exercise 14: Vira asks your name and says nothing to the answer, and you speak twice in a row | Vira answers **Ду́же приє́мно!**, then a direction: “You show Vira the group photo.” | Each line answers what was just said or shown. The phrase is known from lesson 1. The list “By ear” has it, because ж and є come in lesson 5. |
+| At the door Nina says her name and the scene stops | Vira answers **Ду́же приє́мно!** here too, and the text says that the reply is from lesson 1 | Nobody asks a name and ignores the answer. |
+| Three computer-made voices in the credits | Four, with Sulafat | Vira has her own voice. |
+
 Questions for the owner: none
+
+### Whole conversations and playback
+
+| Before | After |
+| --- | --- |
+| Olena has one row with «Ні, це не Дмитро́.» and «Це Іва́н.» | Each line has its own row and recording. Olena points to Ivan between them. |
+| Olena’s message shows both sentences in one row | «Приві́т!» and «Ти де?» each have a row and keep their original whole recordings. |
+| The two name exercises offer «Мене́ зва́ти» | They offer «Мене́ зва́ти …», with the name left open. |
+| The tables play each turn separately, and the learner’s dialogue plays its lines in sequence | The photo, tail, selfie, knock, names and learner dialogues each have a button that plays the whole conversation. |
+| The quizzes play just the correct reply after a choice | Exercises 10, 13 and 16 play the whole exchange in the feedback. The prompt and reply also have their own clips from the same take. |
+| Nina is Zephyr and Vira shares the same clips between her scene and the learner’s dialogue | Nina is Gacrux. Vira stays Sulafat and uses the clips from each scene’s own take. Olena and the friend are Leda, and the learner is Puck. |
+| Some printed phrases and quiz choices have no button | The page finds the whole recordings for its printed text. The standalone «а» is explained in the voice table and is heard in the questions that use it. |
+| «метро́» reuses an extract and «не» reuses a local cut | «метро́» uses the whole word for lesson 1, and «не» uses Halia Raptova’s whole word from lesson 2. |
+
+## Edition 1.1, the approved scenes and new sounds
+
+This section wins over the ones above. The owner of the course chose the scene at the door and the talk with Vira. `plan.md` has them with their models.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Vira at the door | «Хто там?» «Це Ві́ра!», then Olena opens and Vira asks «Як тебе́ зва́ти?» without a greeting. | Nina opens the door herself. «Приві́т!» «Приві́т! Як тебе́ зва́ти?» «Мене́ зва́ти Ні́на.» «Ду́же приє́мно!» | The scene as approved. Two people greet each other before they ask for names. |
+| Before the scene | The questions were explained between and after the lines. | Хто там?, Як тебе́ зва́ти?, Мене́ зва́ти … and Ду́же приє́мно! stand before it with their meanings. | First the pieces, then the whole. |
+| ти | Explained after the knock | Straight after the message «Ти де?» | There the learner needs it. |
+| Exercise 14 | Nine lines. The learner asked «А де Дмитро́?» and heard «Він там.» | Seven lines. Vira gives her own name first. The learner asks about one face and guesses the next: «А це Дмитро́?» «Так, це він.» | The scene as approved. |
+| Before exercise 14 | — | A small table with «Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти?» and «Так, це він.» | The learner meets each line alone before the whole conversation is played. A sentence below explains він for “him”. |
+| One, two, three | оди́н, два and три were explained after the photo. | They stand before the countdown. | The learner heard два before its meaning. |
+| Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, three other people and computer voices | Anna Ohoiko and the computer voices Gacrux, Leda, Puck and Sulafat | ка́ва, молоко́, суп and the question Як тебе́ зва́ти? are Anna Ohoiko’s now. |
+| Credits | Nina, Olena, the friend, Vira and three other people | The same four computer voices, and Anna Ohoiko | They name exactly who is heard. |
+
+29 December 2026: the owner of the course heard the talk with Vira (exercise 14) and accepted its recordings. What the owner has heard and accepted is not judged again by a listening model. The five doubts of the sound check on this scene are settled by rows in `scripts/a1_course/vowels.py` and the course README, each bound to the full checksum of its file. A row never covers another recording. settled: the scene stays with these recordings.
+
+## Edition 1.1, new voices for Olena and Vira
+
+30 December 2026. This section wins over the ones above wherever they name a voice or a recording of Olena, Nina with Olena, or Vira. No Ukrainian word and no other sentence of the page changes.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Olena in all her scenes, her message «Приві́т!» «Ти де?» | Leda | Autonoe | Beside Gacrux, who reads Nina, Leda sounded like the same woman. |
+| Vira at the door and at the table | Sulafat | Achernar | One voice in both of her scenes, and clearly another one than Nina’s. |
+| Nina and the learner in these scenes | Gacrux and Puck | The same voices, new recordings | Every line is cut from one take of its whole conversation. |
+| Credits | Four computer voices: Gacrux, Leda, Puck and Sulafat | Five: Gacrux reads Nina, Autonoe Olena, Achernar Vira. Leda reads the friend in the exercises and the single words and names. Puck reads the learner’s lines. | They name exactly who is heard. |
+
+The recordings of 28 and 29 December of these scenes are no longer in the lesson, and the rows of settled sound doubts that were bound to them went out with them. settled: the new recordings are judged on their own.

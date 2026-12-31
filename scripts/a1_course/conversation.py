@@ -423,9 +423,10 @@ def _take_faults(talks: list[tuple[str, list[Turn]]], about: About, register: Ab
             yield "take", place, "the computer lines come from different takes, so use one take of the whole conversation"
 
 
-def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]], about: About) -> Found:
+def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]], about: About, register: About) -> Found:
     """A button quoting a complete turn must play one of the files used for that turn, including in an exercise. A
-    person may also say a phrase that only computer voices say in the conversations."""
+    person may also say a phrase that only computer voices say in the conversations. Two conversations may share a
+    line: a computer line cut from the take of its own conversation is no second recording of the other one."""
 
     def source(address: str) -> str:
         return about.get(Path(address).stem, {}).get("source", "")
@@ -442,6 +443,9 @@ def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]], about: About
             continue
         files = lines.get((_ukrainian(label), "?" in label))
         if not files or address in files:
+            continue
+        way = register.get(address.removeprefix("/"), {}).get("way")
+        if source(address) in COMPUTER_SOURCES and way == "conversation":
             continue
         person = source(address) and source(address) not in COMPUTER_SOURCES
         if not person or any(source(file) not in COMPUTER_SOURCES for file in files):
@@ -481,7 +485,7 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
         *_pitch_faults(talks, about, dist),
         *_phrase_rows(page, everywhere),
         *_take_faults([*playback, *ordered_takes, *printed, *nameless], about, register or {}),
-        *_repeat_faults(page, everywhere, about),
+        *_repeat_faults(page, everywhere, about, register or {}),
     ]
 
 

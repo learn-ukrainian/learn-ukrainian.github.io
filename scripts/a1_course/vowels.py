@@ -128,11 +128,8 @@ MISHEARD = {
     "932050249fb77af1c4757f601c3e8301311185de497f526aad4b992b7ff04a46": ("ки́їв", "киї́в"),
     "b50ea2f11e96f7de36b33ecef7aac739da82a5351192c4ac55aa70eb09472725": ("дя́кую", "дяку́ю"),
     "4e291fc231747d596924a63d363d1eef8e01dca02960e23324ea536e7e507d83": ("дя́кую", "дяку́ю"),
-    "27857d50e82218d0e728dc6e8ee51fd84aa72bec2c92eacdf717918d08a07922": ("дмитро́", "дми́тро"),
     "487005f96465f79c4bdc71915d799b0c0d0777b5d659466f54d7e504f89c8a0d": ("дмитро́", "дми́тро"),
-    "b9c346e17ce3e77daeb8f7adae39039e66bc0a1fa9866ffeea8464e30e703ec2": ("дмитро́", "дми́тро"),
     "043219986a67472611b3bb450fee15add8f21152e78b3b311158839b4beba341": ("дмитро́", "дми́тро"),
-    "3784ec150ca3628ab280508bf24aadf899b8df6b1a651c2d1a2955a78f194a43": ("павло́", "па́вло"),
     "a5b6b8e777e0061d89ebc32147221552d13846b69e488f560f374012b2e65caa": ("дя́кую", "дяку́ю"),
     "b5db7bdde879ac03110e119e23c530e7c4255e4c4eda7b863d7014135cb836fd": ("дя́кую", "дяку́ю"),
     "7a6d04e2dbc9c86d81aa7ad848938d2c272993c6e73b2fc7854e977eaf19fa6c": ("дя́кувати", "дякува́ти"),
@@ -267,26 +264,18 @@ MISHEARD_SOUND = {
         "привіт як справи привіт добре а ти як добре а де віра вона там де банк дякую",
         "привід як справи привіт добре а ти як добре а де віра вона там де банк дякую",
     ),
-    "f2c93b7377028deef58922e1cdff8462f0da7c2ccd4a21f779b274b303eaad90": ("це павло", "це павла"),
-    "3dd60f89d68470dfce4c01f083ac818f7186a1164ce9b3bc5ac23b5ab480e87d": ("дуже приємно", "дуже приємна"),
     "2e724f0c78030194e76dd5263cbc55d5becb4bdc5f23b1ffa037faca8c7f32e2": ("де ви живете", "де ви живети"),
     "6444732d03b3a74d58412f65a3d6b4c84621736118256f6627044b5b431a2fe8": ("кафе відчинено", "кафе відчинена"),
     "0506d2e78fb9696f0dea587c87b6607e984b2dd4e488ce871172d83eb0c9cbb2": (
         "хто це це моя мама а це це мій тато а де ти ось я а це мій кіт",
         "хто це це моя мама а це це мій тато а де ти ось я а це мій кід",
     ),
-    "a0505b980cb5c76e724e90edc46d7fbf7986e90f2bba598f382011a309ec1799": ("привіт", "привід"),
-    "145cc0d2383adda1b1f5e758175a309ac3306cee5f0194594809ddae0977e492": (
-        "хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно",
-        "хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно",
-    ),
     "928cb4f63fe4aad6e438bc1d5a6fe90d2e475fe2c7a761b814d0177859c8ad62": ("це борщ", "це боршть"),
     "7788cbe4986a55d9253ba0346517f49c97fb55af8b00f5e7ecd0d0f1bc7b1bd0": ("дуже приємно", "дуже приємна"),
 }
-# The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
+# The same for files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
 # stands in the README table “Recordings the sure letter model mishears”.
 MISHEARD_SURE = {
-    "a190e16d81bf44ef3d1b0848f9dbc18da155e735ba0a9a1034348e0f696bdb77": ("дуже приємно", "дуже приємна"),
     "1a1c1f7f5bb2f308c82c5aaf8bcc5fc280442c83c66a77a063603a9d9f0d909e": ("дуже приємно", "дуже приємна"),
 }
 # A person accepted the whole take. Only the missing і reference is settled, by file and words.
@@ -361,7 +350,6 @@ MISHEARD_VOWEL = {
         "привіт як тебе звати мене звати андрій дуже приємно мене звати ніна",
         2,
     ),
-    ("0164ebe4cfcb4ea75cc45863b4c3a3b4d7aaaa759b53f6dbe4e0f40dc681a4b3", "мене звати ніна", 9),
     (
         "0506d2e78fb9696f0dea587c87b6607e984b2dd4e488ce871172d83eb0c9cbb2",
         "хто це це моя мама а це це мій тато а де ти ось я а це мій кіт",
@@ -371,11 +359,6 @@ MISHEARD_VOWEL = {
         "db9750a31f29130d4e523cd7105534c8a9bbf2d1034d04ac9ad40d185ce67de3",
         "добрий день добрий день мене звати олена як вас звати мене звати іван дуже приємно",
         63,
-    ),
-    (
-        "145cc0d2383adda1b1f5e758175a309ac3306cee5f0194594809ddae0977e492",
-        "хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно",
-        53,
     ),
 }
 # Recordings that clearly say their word although no resonance of a vowel can be measured: SHA-256 of the file and all
@@ -392,10 +375,7 @@ WHOLE_ENDS = {
     "6fa268c23ee0cc29ccaa0ef63f73885a016068fe5b4b47c8039fc6190da3540a": ("я живу в", 20),
     "9127cbd7df522c74d0cb7d7f1c3b240cbe1827d89ecd3df1f4fedb66620c6dee": ("живу", 30),
     "95512a3f2b3c345f04eadfa5acd37cfe870bb08fec55699421ebf3b209f7a1b5": ("у", 40),
-    "36a2938cb57ba854408b131489fd9c4242c18f565c045618a029c92d1dea0840": ("а де віра вона там", 40),
     "f8ed20b26730351212a9af1a819e974711cd9945d8672aee3612b2210464490a": ("до побачення", 40),
-    "145cc0d2383adda1b1f5e758175a309ac3306cee5f0194594809ddae0977e492": ("хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно", 40),
-    "cc4a4eb473be1c2c6f0dcf657988cce3ce7d0ce0d93147e03ee42e3e8cbe8e58": ("так це він", 40),
     "1ba763bfb58c8c01f6193e0488fe7130ec60f1e968390ddb7ed8da0f1956decb": ("дякую", 30),
     "d595e6540ca3bf2862c5128ddc1acbaf449eecbceb06ba7c37239c35e95584d6": ("добрий день це вхід добрий день ні це вихід вхід там ще зачинено дякую будь ласка дякую", 30),
     "8f192523b146b7537d60e0dfd64c60e0fd531666bc4fd14c230d3cc1c8df1384": ("це кафе", 40),

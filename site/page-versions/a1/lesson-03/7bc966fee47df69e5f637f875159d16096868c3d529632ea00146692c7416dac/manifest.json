@@ -1,0 +1,41 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "a1/lesson-03",
+  "sha256": "7bc966fee47df69e5f637f875159d16096868c3d529632ea00146692c7416dac",
+  "files": {
+    "plans/a1-course/lessons/lesson-03/edit-notes.md": "c664a5d24f6539959a56e86ab80c0602c4affe87f9882379ae1f5496e8de7759",
+    "plans/a1-course/lessons/lesson-03/plan.md": "bbad5fa35c996ae104c19db3dffc43dd07202563170214e5c11119bfe1e2473a",
+    "plans/a1-course/lessons/lesson-03/receipt.json": "3a28b3cd23c8d73777d91b9e5a16394d2e112b83f55aa4f2bca9083f15b0bfa6",
+    "plans/teacher-reads/a1/lesson-03.json": "7a8df6601d533be807ebfcd8f4e82ae5cd98f411c7aaa6369f5d21047a3d20e4",
+    "plans/teacher-reads/live-checks/a1/lesson-03.json": "af14b4e954da7c67397db750b84b4cecb57241cecc3a0389a494017af3a2829b",
+    "site/public/audio/a1/lesson-03/dmytro.mp3": "37cea73689d034b92895c1331c9483229ea88c552218ee88508402bc61ab8ae5",
+    "site/public/audio/a1/lesson-03/dva.mp3": "220024068f92996a882f62f6ae0aeb11900c6162cecc74cec817f48d313be9a7",
+    "site/public/audio/a1/lesson-03/kateryna.mp3": "6e6b665bc4d7d4a41a0f504fe1eb94f9280bf41f13d76c9de9e4d30394e2a62e",
+    "site/public/audio/a1/lesson-03/khto-tse.mp3": "fa7d945be9a1a1184a57a6bc67e9122225525ac622b06f3693118ce8efad87d9",
+    "site/public/audio/a1/lesson-03/ne.mp3": "7b3a6aa1a3db45b83ce6abc708ba6674fc7a486153e643c30775b2258e63f30d",
+    "site/public/audio/a1/lesson-03/ni-tse-ne-vin.mp3": "5263113da969ee06914f2b93f0c16c40b822aafc86183b1f984f9eb19485b7b2",
+    "site/public/audio/a1/lesson-03/nina.mp3": "aa17663ffe1f5db3bffd279b528889a102c2f77c31fd1635e5c3d91b9a7b3a53",
+    "site/public/audio/a1/lesson-03/odyn.mp3": "ba76d345b22415af965edb52b252beb54bdc2b2ffc421cc818e592b29feb6a6e",
+    "site/public/audio/a1/lesson-03/pavlo.mp3": "2d0d26964194fd8823897bbd37022132e35fc30e36dcc132a5c8e42994323fdf",
+    "site/public/audio/a1/lesson-03/slovo.mp3": "91d8440d463d6065ca89346bee8baacc82e86da16969a91588a057e843f648ac",
+    "site/public/audio/a1/lesson-03/tam.mp3": "27fbd371049e8eee16cbdbbe663ad203c485e55eac9e6dc4fea4efbc68f13303",
+    "site/public/audio/a1/lesson-03/try-dva-odyn.mp3": "fb765b487c6d94c7ef251f62b92995b1f17e0e245723c9f2e6975f806a78404f",
+    "site/public/audio/a1/lesson-03/tse-kit.mp3": "5fec854e2449baae55ad4dbdf170b5149612585c4d1a9b3b613c067091e893ee",
+    "site/public/audio/a1/lesson-03/tse.mp3": "922b005af37cc3bc0210492009353b5cced94d9846fbf5dff7407ba8d7db7788",
+    "site/public/audio/a1/lesson-03/ty.mp3": "b182e66b8d566c596b8373ef2c2a0fcd5cbc60ab2d54ed76cc8c8ba1e106a982",
+    "site/public/audio/a1/lesson-03/vin-tam.mp3": "60f26ab8b8c9ed317ebc5132bf53c03e86b8d559144d0ee23b30d6725f16e8e8",
+    "site/public/audio/a1/lesson-03/vin.mp3": "0eb8d0992c7df921eb8954e068c0fc8208bf1929c996ea34f76a5c31857620ef",
+    "site/public/audio/a1/lesson-03/vira.mp3": "bbd5741359c82f13683b362005fce3012e1975d723a27ae01e78f0dd52575e63",
+    "site/public/audio/a1/lesson-03/yak-tebe-zvaty.mp3": "677a6b1406c9933174bb27109a3ca4d7821d9732531ed7c30030799ac7a96074",
+    "site/src/data/a1/lessons/lesson-03/lesson.ts": "41566b36310d09c89769a50df95fc4e3fd9f8ca92b6ddabd860a4e09d3e70179",
+    "site/src/data/a1/lessons/lesson-03/pictures.ts": "15a79c38534ee97099681e53b5965a4f457979037d415bab6eef240aea45e5cf",
+    "site/src/data/a1/lessons/lesson-03/scenes.ts": "2d7f4a61c2b6f598f6a3b183fa8f55cb4ae3ba24ac152eb1a00517b599d97876"
+  },
+  "shared": {
+    "plans/a1-course/sources/unit-01.md": "dcb5e0c8091c0947871fb8b44f29a6b9c2a78182c1a31d719007c05aa532632a",
+    "plans/workflow/a1.json": "9491812fab85faf64a822e16111a7bc68edc68411f7f5c00b1b1a26b9424914e",
+    "site/src/trail-post/frame/TrailPostA1Frame.astro": "f3ccd6313fde4260db866f67bbfdf92ba4774d75a379ea38c10f797f794c9c26",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": null
+}

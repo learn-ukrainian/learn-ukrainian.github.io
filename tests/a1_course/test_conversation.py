@@ -121,6 +121,26 @@ def test_a_person_may_say_a_phrase_that_only_a_computer_says_in_the_talk(
     assert ("repeat" in [rule for rule, _, _ in faults]) is repeats
 
 
+def repeats(tmp_path: Path, way: str) -> list[str]:
+    """The rules broken by an exercise that says a line of the talk in a second computer recording made this way."""
+    about = {"a": said(ASKS, source=GEMINI), "b": said(SAYS, PUCK, source=GEMINI), "c": said(ASKS, source=GEMINI)}
+    page = built(tmp_path, box(("Olena", "a", ASKS), ("You", "b", SAYS)) + button("c", ASKS))
+    ways = {"a": ("conversation", "a"), "b": ("conversation", "a"), "c": (way, "c")}
+    register = {play(name, "")["url"][1:]: {"way": how, "raw_sha256": raw * 64} for name, (how, raw) in ways.items()}
+    return [rule for rule, _, _ in conversation.all_faults(page, about, tmp_path, register)]
+
+
+def test_two_conversations_may_share_a_line(tmp_path: Path) -> None:
+    """Defect class: an exchange of an exercise with a take of its own is refused because the story has the same words."""
+    assert repeats(tmp_path, "conversation") == []
+
+
+@pytest.mark.parametrize("way", ["phrase", "list"])
+def test_a_lone_second_recording_of_a_line_is_caught(way: str, tmp_path: Path) -> None:
+    """Defect class: a line of the conversation sounds different on a button that has a separate recording."""
+    assert repeats(tmp_path, way) == ["repeat"]
+
+
 def playback_table(name: str, *rows: str) -> str:
     sound = play(name, f"{ASKS} {SAYS}")
     whole = f'<button data-whole data-say="{sound["url"]}">Play the conversation</button>'
