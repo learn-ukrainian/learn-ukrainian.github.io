@@ -8208,3 +8208,35 @@ def test_warning_does_not_launder_checker_only_alternatives_through_a_second_sou
     assert [a["ref"] for a in merged["attestations"] if a["source"] == "standard_alternative"] == ["захід"]
     assert merged["calque_warning"]["standard_alternatives"] == ["захід"]
     assert not _merge_slovnyk_warning(status, None)["is_russianism"]
+
+
+def test_offline_inherited_synonyms_are_scoped_before_preservation(monkeypatch):
+    entry = {
+        "lemma": "будівля", "url_slug": "будівля", "pos": "noun",
+        "sections": {"synonyms": {"source": "renamed", "items": ["будова", "unverified"]}},
+    }
+    _run_enrich_entry(monkeypatch, entry, offline=True, cache={})
+    _drive_enrich_entry(entry)
+    section = entry["sections"]["synonyms"]
+    assert section["items"] == ["будова"]
+    assert section["synsets"][0]["gloss"]["text"]
+    assert entry["gate_provenance"]["synonyms"] == "rejected"
+
+
+def test_cached_synsets_cannot_revive_unverified_items(hub_cache):
+    entry = {
+        "lemma": "свіжий", "url_slug": "свіжий", "pos": "adj",
+        "sections": {"synonyms": {"source": "renamed", "items": ["unverified"]}},
+    }
+    enrich_manifest_module.apply_cached_synsets({"entries": [entry]})
+    assert "synonyms" not in entry.get("sections", {})
+
+
+def test_offline_reviewed_synonyms_do_not_transfer_across_readings(monkeypatch):
+    entry = {
+        "lemma": "будівля", "url_slug": "будівля", "pos": "verb",
+        "sections": {"synonyms": {"source": "renamed", "items": ["будова"]}},
+    }
+    _run_enrich_entry(monkeypatch, entry, offline=True, cache={})
+    _drive_enrich_entry(entry)
+    assert "synonyms" not in entry.get("sections", {})

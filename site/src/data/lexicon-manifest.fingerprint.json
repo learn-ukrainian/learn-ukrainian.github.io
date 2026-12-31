@@ -27,7 +27,7 @@
       },
       {
         "path": "scripts/lexicon/article_evidence.py",
-        "sha256": "45a266bd8d315026951e393afdecd15c155d188f4b4dc5089b1f14c6575d2556"
+        "sha256": "f41d59419a7fa45c546d8f0cf1eb8e360c643823a763912180b8a799b23eddc8"
       },
       {
         "path": "scripts/lexicon/assess_kaikki_fillability.py",
@@ -135,7 +135,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
-        "sha256": "fe9a3a85f5c4d3884fa7bb23fb41b418c8c91c9ea6e91944e7a0d6a769b166ff"
+        "sha256": "b54471c99bdd16b5c592b5516d906381e4e1985130c3ae59a36cabda6f1a3621"
       },
       {
         "path": "scripts/lexicon/esum_garbled.py",
@@ -395,7 +395,7 @@
       },
       {
         "path": "scripts/lexicon/verify_synonym_pairs.py",
-        "sha256": "fa8ba23f910fe92a110552e0355c9faa64598f9eafa0e56583fa0f20cf8185de"
+        "sha256": "21cdbb8030d75c70368bd29bcd33ae4363ad6d77140d085b10cdb73efac81798"
       },
       {
         "path": "scripts/lexicon/vesum_form_key.py",

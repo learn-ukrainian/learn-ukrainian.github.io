@@ -149,7 +149,7 @@ def _row_tokens(raw_html: str) -> list[tuple[str, str]]:
     return tokens
 
 
-def parse_group_members(raw_html: str) -> list[UlifMember]:
+def parse_group_members(raw_html: str, *, for_display: bool = False) -> list[UlifMember]:
     """Members of the synonym row with cluster, labels, own note and ``Док.`` flag.
 
     Parsing stops at the first token that cannot belong to the row (the
@@ -159,12 +159,21 @@ def parse_group_members(raw_html: str) -> list[UlifMember]:
     members: list[dict[str, Any]] = []
     current: list[dict[str, Any]] = []
     cluster, perfective, closed, previous = 0, False, False, ""
+    in_variant = False
     for kind, value in _row_tokens(raw_html):
         if closed:
             if kind != "perfective":
                 break
             closed, perfective, current = False, True, []
         elif kind == "term":
+            if for_display:
+                # A label inside [VARIANT label] belongs only to that
+                # spelling. Labels after ] apply to the entire series.
+                # Practice keeps its conservative exclusion for either.
+                in_variant = "[" in value and "]" not in value
+                if value.strip() == "]":
+                    previous = "term"
+                    continue
             if not _LETTER.search(value):
                 continue
             member = {"lemma": plain(value), "cluster": cluster, "labels": [], "note": None, "perfective": perfective}
@@ -178,7 +187,7 @@ def parse_group_members(raw_html: str) -> list[UlifMember]:
             continued = previous == "label" and len(label) <= 40 and label.endswith((".", ",", ";"))
             if not current or (previous != "term" and not continued):
                 break
-            for member in current:
+            for member in (current[-1:] if in_variant else current):
                 member["labels"].append(label.rstrip(" ,;"))
             if label.endswith(";"):
                 # ЗАНЕПА́ДОК заст.; ПІДУПА́Д …: the cluster separator sits inside the italic.
@@ -221,7 +230,7 @@ def payload_from_row_html(raw_html: str) -> dict[str, Any]:
     return {"raw_html": raw_html, "terms": terms, "text": re.sub(r"\s+", " ", _ANY_TAG.sub(" ", html)).strip()}
 
 
-def group_from_payload(payload: dict[str, Any]) -> UlifSynonymGroup | None:
+def group_from_payload(payload: dict[str, Any], *, for_display: bool = False) -> UlifSynonymGroup | None:
     """One group from a ``payload_json`` object; ``None`` when its row cannot be read safely."""
     terms = tuple(
         plain(term.get("text") if isinstance(term, dict) else str(term)) for term in payload.get("terms") or []
@@ -230,7 +239,7 @@ def group_from_payload(payload: dict[str, Any]) -> UlifSynonymGroup | None:
     text = str(payload.get("text") or "")
     if not terms or not text:
         return None
-    members = parse_group_members(str(payload.get("raw_html") or ""))
+    members = parse_group_members(str(payload.get("raw_html") or ""), for_display=for_display)
     dominant_cluster = [member.lemma for member in members if member.cluster == 0 and not member.perfective]
     # The structured row must agree with the dictionary's own term list; otherwise
     # keep the group for distractor exclusion only.
