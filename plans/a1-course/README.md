@@ -6,6 +6,7 @@ It is a draft until the independent Ukrainian review approves it. The findings o
 | File | What it holds |
 | --- | --- |
 | [`words-by-lesson.md`](words-by-lesson.md) | The readable page. Written from the tables; do not edit it. |
+| [Pronunciation hints](letter-hints.md) | Letter names, English hints, common mistakes and recorded examples for all 33 letters, дз and дж. |
 | `words.tsv` | One row a word: where it is new, where it returns, meaning, stress, level, sources, doubts. |
 | `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review, and what it teaches. |
 | `standard-exceptions.tsv` | Words of the State Standard's lists that are not in the course, each with the reason. |
