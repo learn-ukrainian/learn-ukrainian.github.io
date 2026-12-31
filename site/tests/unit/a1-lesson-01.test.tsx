@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import Anagram from '@site/src/components/Anagram';
 import CountSyllables from '@site/src/components/CountSyllables';
@@ -24,6 +24,10 @@ import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
+import { Conversation, Line, Speaking, Speech } from '@site/src/trail-post/lesson/Speech';
+import { BuildWord, Question, SetWithKey } from '@site/src/trail-post/lesson/Practice';
+import { Alphabet, Joined } from '@site/src/trail-post/lesson/LetterPractice';
+import { learner, letters, lines, martaAsk, mates, meeting, oleh, paths, vocabulary, words, yours } from '@site/src/data/a1/lessons/lesson-01/sounds';
 
 const play = vi.hoisted(() => vi.fn((clip: { url: string }) => ({ ok: Boolean(clip.url), token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
@@ -706,5 +710,106 @@ describe('A1 lesson page: one template for every lesson', () => {
     fireEvent.click(document.body);
     expect(button).toHaveAttribute('aria-expanded', 'false');
     vi.restoreAllMocks();
+  });
+});
+
+describe('Spoken lesson 1', () => {
+  class Take {
+    constructor(public url: string) { takes.push(this); }
+    currentTime = 0;
+    onplaying?: () => void;
+    ontimeupdate?: () => void;
+    onended?: () => void;
+    pause = vi.fn();
+    play = async () => { this.onplaying?.(); };
+  }
+  let takes: Take[];
+  beforeEach(() => {
+    takes = [];
+    vi.stubGlobal('Audio', Take);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  test('a name question plays its whole phrase and each word separately without losing meaning', () => {
+    render(<Speech files={paths} words={vocabulary}><Line clip={lines.askName} help="repeat" /></Speech>);
+    expect(screen.queryByText(lines.askName.en)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Play Як вас зва́ти?' }));
+    expect(screen.getByText(lines.askName.en)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'вас' }));
+    expect(screen.getByText('you')).toBeVisible();
+    expect(takes.map(take => take.url)).toEqual([paths['yak-vas-zvaty'], paths.vas]);
+    expect(takes[0].pause).toHaveBeenCalledOnce();
+  });
+
+  test('hearing the prompt or a reply cannot reveal transcripts or commit an answer', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Question number={1} heard={martaAsk} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={1} reply={oleh} />
+    </Speech>);
+    for (const button of screen.getAllByRole('button', { name: /^(Play the prompt|Reply [12])$/ })) fireEvent.click(button);
+    expect(takes.map(take => take.url)).toEqual([paths['marta-ask'], paths['meet-2'], paths['meet-4']]);
+    expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}|What's your name|My name is/u);
+    fireEvent.click(screen.getByRole('button', { name: 'Choose reply 1' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(screen.getByText(lines.askName.en)).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('Мене́ зва́ти Оле́г.');
+    fireEvent.click(screen.getByRole('button', { name: 'Choose Мене́ зва́ти Оле́г.' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+  });
+
+  test('whole-take playback follows the current speaker and ignores a replaced clip ending', () => {
+    const timed = mates.lines.map((line, i) => ({ ...line, start: i * 1.5 }));
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Conversation take={mates.take} lines={timed} />
+      <Speaking prompts={[yours.lines[0]]} gaps={['…']} learner={learner} />
+    </Speech>);
+    fireEvent.click(screen.getByText(/Play the conversation/));
+    expect(takes.map(take => take.url)).toEqual([paths[mates.take.id]]);
+    const active = () => container.querySelectorAll('[data-speaking=true]');
+    expect(active()).toHaveLength(1);
+    expect(active()[0]).toHaveTextContent(mates.lines[0].speaker.label.uk);
+    act(() => { takes[0].currentTime = 1.6; takes[0].ontimeupdate?.(); });
+    expect(active()[0]).toHaveTextContent(oleh.label.uk);
+    fireEvent.click(screen.getByRole('button', { name: 'Play the prompt' }));
+    act(() => takes[0].onended?.());
+    expect(active()).toHaveLength(1);
+    expect(container.querySelector('[data-ready=true]')).toBeNull();
+    act(() => takes[1].onended?.());
+    expect(active()).toHaveLength(0);
+    expect(container.querySelector('[data-ready=true]')).toHaveTextContent(learner.label.uk);
+  });
+
+  test('a repeated letter can only be used as often as it was supplied, and the set waits for both attempts', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <SetWithKey count={2} model={<Line clip={lines.built} />}>
+        <BuildWord number={1} prompt="Mom" tiles="амма" answer={words.mom} />
+        <Question number={2} options={[lines.momHere, lines.dadHere]} answer={1} />
+      </SetWithKey>
+    </Speech>);
+    const slots = screen.getAllByRole('group');
+    const tiles = within(slots[0]).getAllByRole('button', { name: /^[ам]$/u });
+    expect(container.querySelector('.listen')).toBeNull();
+    fireEvent.click(tiles[0]);
+    expect(tiles[0]).toBeDisabled();
+    expect(tiles[3]).toBeEnabled();
+    for (const tile of tiles.slice(1)) fireEvent.click(tile);
+    expect(slots[0]).toHaveTextContent('Try again');
+    fireEvent.click(screen.getByText('Reset'));
+    for (const index of [1, 0, 2, 3]) fireEvent.click(tiles[index]);
+    expect(slots[0]).toHaveTextContent('Correct');
+    expect(screen.queryByText(lines.built.en)).toBeNull();
+    fireEvent.click(within(slots[1]).getByText(lines.dadHere.uk));
+    expect(screen.getByText(lines.built.en)).toBeVisible();
+  });
+
+  test('the optional soft-sign card plays a word containing the softened consonant and the handwritten prompt hides its spelling', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Alphabet letters={letters} /><Joined text={words.mom.uk} quiz />
+    </Speech>);
+    expect(container.innerHTML).not.toContain(words.mom.uk);
+    fireEvent.click(screen.getByText('Ь ь'));
+    fireEvent.click(screen.getByRole('button', { name: 'день' }));
+    expect(takes.map(take => take.url)).toEqual([paths.den]);
+    expect(screen.getByText('day')).toBeVisible();
+    expect(screen.getByRole('link')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=cJlal8XKBxo');
   });
 });

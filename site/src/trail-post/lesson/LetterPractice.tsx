@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import HandwritingGuide from '../../components/HandwritingGuide';
+import Handwriting from '../../components/Handwriting';
+import { letterGuides } from '../../components/letterGuides';
+import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting, letterImage, strokeStart } from '../../components/letterStrokes';
+import { Line, type Clip } from './Speech';
+
+export interface Letter {
+  upper: string;
+  lower: string;
+  word: Clip;
+  video: string;
+  sound?: Clip;
+  today: boolean;
+}
+
+export function Card({ letter }: { letter: Letter }) {
+  const { upper, lower, word, video, sound } = letter;
+  const print = upper + ' ' + lower;
+  return <div className="card">
+    <div className="forms">
+      <div><small>Print</small><b lang="uk">{print}</b></div>
+      <div><small>Handwriting</small><img alt={`Joined handwriting for ${print}`} src={letterImage(upper === 'Ь' ? lower : print)} /></div>
+    </div>
+    <div className="row">
+      {sound && <Line clip={sound} />}
+      <Line clip={word} mark={lower} />
+    </div>
+    <a target="_blank" rel="noreferrer" href={`https://www.youtube.com/watch?v=${video}`}>▷ Anna Ohoiko · <span lang="uk">{print}</span> ↗</a>
+  </div>;
+}
+
+export function Alphabet({ letters }: { letters: Letter[] }) {
+  const [picked, choose] = useState<Letter>();
+  return <>
+    <div className="alphabet" aria-label="Explore the alphabet">
+      {letters.map(letter => <button key={letter.upper} type="button" lang="uk"
+        data-today={letter.today} aria-expanded={picked === letter} onClick={() => choose(picked === letter ? undefined : letter)}>
+        {letter.upper} {letter.lower}
+      </button>)}
+    </div>
+    {picked && <Card letter={picked} />}
+  </>;
+}
+
+/** Reuse the course's single guide and practice anchors only in the open set. */
+export function Writing({ upper, pair, words }: { upper: string; pair: string; words: string[] }) {
+  const [open, setOpen] = useState(false);
+  const [trying, setTrying] = useState(false);
+  const [guide] = letterGuides(upper);
+  const before = pair[1] === guide.small ? pair[0] : undefined;
+  const letters = [{ ...guide, before, next: before ? undefined : pair[1],
+    joinText: pair, mistakeText: 'Compare the two shapes.' }];
+  return <div className="pen">
+    <details name="pen" onToggle={e => setOpen(e.currentTarget.open)}>
+      <summary>Watch the pen strokes and joins</summary>
+      {open && <HandwritingGuide letters={letters} words={words} />}
+    </details>
+    <div className="trace">
+      {[upper, guide.small].map((item, index) => <div key={item}>
+        <p lang="uk">{item}　{item}</p>
+        <Handwriting lines={[item]} guided={open && !index} copy={trying ? item : undefined} />
+      </div>)}
+    </div>
+    <button className="try" type="button" aria-expanded={trying} onClick={() => setTrying(!trying)}>
+      {trying ? 'Hide practice' : 'Try it'}
+    </button>
+  </div>;
+}
+
+/** Reuse the full tracing pad for the selected join instead of stacking all the canvases. */
+export function Trace({ lines }: { lines: string[] }) {
+  const [picked, choose] = useState<string>();
+  return <div className="joins">
+    <div className="row">{lines.map(line => <button key={line} type="button" aria-expanded={picked === line}
+      onClick={() => choose(picked === line ? undefined : line)}>Watch <span lang="uk">{line}</span></button>)}</div>
+    {picked && <Handwriting key={picked} lines={[picked]} />}
+  </div>;
+}
+
+/** Commas occupy a space in the course stroke layout. Draw the punctuation separately. */
+export function Joined({ text, quiz, peaks }: { text: string; quiz?: boolean; peaks?: boolean }) {
+  const bare = text.replaceAll('\u0301', '').replaceAll(',', ' ');
+  const { strokes, width } = layoutHandwriting(bare);
+  const joins = new Set<number>();
+  for (let i = 1; i < bare.length; i++) {
+    if (!/[ .]/.test(bare[i - 1] + bare[i])) joins.add(layoutHandwriting(bare.slice(0, i)).strokes.length);
+  }
+  const comma = text.indexOf(',');
+  const stress = text.indexOf('\u0301');
+  return <figure className="joined">
+    {!quiz && <figcaption lang="uk">{text}</figcaption>}
+    <svg viewBox={`0 0 ${width} ${HANDWRITING_HEIGHT}`} role="img" aria-label={quiz ? 'Handwritten word' : `Joins in ${text}`}>
+      <path d={`M0 36H${width}M0 60H${width}`} stroke="#9bc3e6" />
+      <g transform={HANDWRITING_SLANT} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {strokes.map(({ d, x }, i) => <g key={i} transform={`translate(${x} 0)`}>
+          <path d={d} stroke="#12305c" strokeWidth="2.8" />
+          {!quiz && joins.has(i) && <circle cx={strokeStart(d)[0]} cy={strokeStart(d)[1]} r="5" stroke="#be4022" strokeWidth="1.6" />}
+        </g>)}
+        {comma > 0 && <path d={`M${layoutHandwriting(bare.slice(0, comma)).width + 3} 57q1 6 -4 9`} stroke="#12305c" strokeWidth="3" />}
+        {quiz && stress > 0 && <path d={`M${layoutHandwriting(bare.slice(0, stress - 1)).width + 7} 29l6 -9`} stroke="#a12f1c" strokeWidth="2.5" />}
+        {peaks && <path transform={`translate(${strokes[0].x} 0)`} stroke="#c04324" strokeWidth="3.6"
+          d={text === 'м' ? 'M15 43L18 36V43M31 43L34 36V43' : 'M14 42Q22 29 26 43M30 42Q39 29 42 43'} />}
+      </g>
+    </svg>
+  </figure>;
+}
