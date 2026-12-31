@@ -349,7 +349,6 @@
 .learning [data-speaking=true] .narrator { background: #175c50; }
 .learning .speaking .badge .sound { min-height: 2rem; }
 .learning .speaking .pause[data-ready=true] .mic { outline: 2px solid var(--brick); }
-.learning .phone .pause[data-ready=false] .mic { visibility: hidden; }
 .learning .alphabet button.sound { background: var(--surface); border: 1px solid var(--rule); }
 .learning .letter-cards .card .row > div { text-align: center; }
 .learning .letter-cards .card .row > div > small { font-size: .75rem; }

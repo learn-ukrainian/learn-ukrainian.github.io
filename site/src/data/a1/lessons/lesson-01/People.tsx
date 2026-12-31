@@ -106,18 +106,17 @@ export function Indoors({ shop = false, solo = false }: { shop?: boolean; solo?:
 }
 
 export function Cinema() {
-  return <View alt="Marta meets a friend outside the cinema in the evening.">
+  return <View alt="Marta waits for you at the cinema in the evening.">
     <path d="M0 0H640V290H0Z" fill="#19264c" />
     <path d="M0 230L640 214V290H0Z" fill="#5c5770" />
-    <path d="M56 19A38 38 0 1 0 97 71Q38 70 56 19" fill="#ffe2a0" />
-    <path d="M381 62H600V249H381Z" fill="#9e3734" />
-    <path d="M405 110H576V244H405Z" fill="#4a3041" stroke="#f8a149" strokeWidth="9" />
-    <path d="M490 112V244" stroke="#f8a149" strokeWidth="7" />
-    <path d="M358 23H623V97H358Z" fill="#fab94e" />
-    {Array.from({ length: 10 }, (_, i) => <circle key={i} cx={369 + 27 * i} cy="84" r="6" fill="#fffadc" />)}
-    <path d="M442 34h65v37h-65ZM512 50l27-15v35Z" fill="#513348" />
-    <At who="Marta" x={144} pose="wave" />
-    <At who="Friend" x={309} flip pose="wave" />
+    <path d="M100 28A46 46 0 1 0 151 92Q77 90 100 28" fill="#ffe2a0" />
+    <path d="M279 62H600V249H279Z" fill="#9e3734" />
+    <path d="M306 110H560V244H306Z" fill="#4a3041" stroke="#f8a149" strokeWidth="9" />
+    <path d="M435 112V244" stroke="#f8a149" strokeWidth="7" />
+    <path d="M253 23H623V97H253Z" fill="#fab94e" />
+    {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={267 + 26 * i} cy="84" r="6" fill="#fffadc" />)}
+    <path d="M385 34h65v37h-65ZM455 50l27-15v35Z" fill="#513348" />
+    <At who="Marta" x={226} pose="wave" />
   </View>;
 }
 
@@ -156,6 +155,7 @@ export function Garden({ far = 'Dad', hug = false, poppy, siblings, tree, son, p
       <rect x="121" y="72" width="18" height="47" rx="6" fill={ink} />
       <path d="M151 95H296" stroke={ink} strokeWidth="5" strokeDasharray="9 13" />
       <At who="Son" x={350} flip /><At who="Mom" x={455} flip /><At who="Dad" x={547} flip />
+      <text x="335" y="39" fontSize="36">🎙️</text>
     </> : son ? <>
       <At who={far} x={438} y={134} scale={.49} flip /><At who={close} x={96} />
       <At who="Son" x={198} pose={poppy === 'near' ? 'point' : poppy === 'far' ? 'across' : 'stand'} />

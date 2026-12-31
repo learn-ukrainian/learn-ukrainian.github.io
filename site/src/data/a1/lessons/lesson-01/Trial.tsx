@@ -59,7 +59,7 @@ export function Greetings() {
       <h2>{inline(w.hi)} · {inline(w.hello)}</h2>
       <Command action="listen" />
       <Command action="repeat" />
-      <p>Listen to how the two people greet each other. Repeat the greeting in the pause after each conversation.</p>
+      <p>Listen for the greeting in each conversation and repeat it in the pause that follows.</p>
       <Repeat />
       <ol className="scenes">
         <li><Friends men /><Conversation {...mates} introduce={[mates.lines[0].speaker, oleh]} pause /></li>
@@ -69,15 +69,15 @@ export function Greetings() {
       <p>{inline(w.hello)} — a polite daytime greeting, especially with strangers.</p>
       <p>You can return either greeting with the same words.</p>
       <h3><Badge person={learner} />: {inline(w.hi)} / {inline(w.hello)}</h3>
-      <p>Listen to both greetings. Which one fits each picture? Say it aloud.</p>
+      <p>Listen to both greetings. Choose one for each situation and say it aloud.</p>
       <SetWithKey count={2} model={<ol>
         <li><Line clip={w.hello} /><div>A polite greeting for a stranger.</div></li>
         <li><Line clip={w.hi} /><div>Fine with a friend in the evening, too.</div></li>
       </ol>}>
         <div className="cards">
-          <div><Pharmacy /><Question number={1} prompt="It's noon at the pharmacy. The pharmacist and the customer don't know each other."
+          <div><Pharmacy /><Question number={1} prompt="It's noon. A pharmacist you've never met greets you."
             options={[w.hi, w.hello]} answer={1} byEar answerInKey /></div>
-          <div><Cinema /><Question number={2} prompt="Two friends meet outside the cinema in the evening."
+          <div><Cinema /><Question number={2} prompt="It's evening. Your friend Marta is waiting for you outside the cinema."
             options={[w.hello, w.hi]} answer={1} byEar answerInKey /></div>
         </div>
         <Reader clips={[w.hi, w.hello]} />
@@ -144,7 +144,8 @@ function Names() {
     <Question number={3} heard={martaName} options={[olehPleased, yours.lines[2].line]} answer={0}
       reply={oleh} explanation="   She's just introduced herself." optionLabel={l.variant} />
     <h3><Badge person={learner} /> — Your turn</h3>
-    <ol><li>Ask Oleh “What's your name?” in Ukrainian.</li><li>After he answers, say “Nice to meet you!” and give your own name.</li></ol>
+    <p>You're meeting Oleh for the first time.</p>
+    <ol><li>Ask his name.</li><li>After he answers, say “Nice to meet you!” and give your own name.</li></ol>
     <Speaking learnerFirst firstGap="…?" prompts={[introduce.lines[1]]} gaps={['… …']} learner={learner}
       firstExample={introduce.lines[0].line} examples={[introduce.lines[2].line]} />
     <Attempt><Conversation {...introduce} show={[0, 1, 2]} /></Attempt>
@@ -381,14 +382,14 @@ function Location() {
         <Question key={line.id} number={i + 1} heard={reading(line)} options={['.', '?']} answer={[1, 0, 0, 1][i]} example={line} compare={i % 2 ? l.momTone : l.dadTone} />)}
     </SetWithKey>
     <h3><Cue action="listen" heading /> · <Badge person={learner} /></h3>
-    <p>Both parents are standing beside the son in the picture. Answer each question aloud in a full sentence.</p>
-    <div className="beside phone">
+    <p>You're the brother in the picture. Both parents are beside you. Answer your sister's questions aloud in full sentences.</p>
+    <div className="beside">
       <Garden phone />
       <Speaking prompts={[phone.lines[0], phone.lines[2]]} gaps={['…', '…']} learner={learner}
         examples={[phone.lines[1].line, phone.lines[3].line]} />
     </div>
     <Attempt><Conversation {...phone} show={[0, 1, 2, 3]} /></Attempt>
-    <p>{inline(w.yes, 'Так!')} works too.</p>
+    <p>In conversation, {inline(w.yes, 'Так!')} (“Yes!”) is enough. For this exercise, use a full sentence.</p>
   </section>;
 }
 
@@ -435,7 +436,7 @@ function Review() {
 function YourTurn() {
   return <section id="speak">
     <h2><Badge person={learner} /> · <Badge person={oleh} /></h2>
-    <p>Answer Oleh in the pauses. Try all three replies from memory, then listen to the sample and practise any reply you found difficult.</p>
+    <p>You're meeting Oleh for the first time. This time he starts the conversation. Try all three replies from memory, then listen to the sample and practise any reply you found difficult.</p>
     <ol><li>Return Oleh's greeting.</li><li>Give your name <b>and ask his</b>.</li><li>Say you're pleased to meet him.</li></ol>
     <div className="beside">
       <Indoors solo />
@@ -450,7 +451,7 @@ function YourTurn() {
       <p>The second reply has two parts. Did you give your name and ask for Oleh's?</p>
     </Attempt>
     <h3><Cue action="listen" heading /> · <Badge person={learner} /></h3>
-    <p>How do friends answer Marta's greeting? Say the reply in the pause.</p>
+    <p>Your friend Marta says hello. Reply in the pause.</p>
     <Speaking prompts={[wave.lines[0]]} gaps={['…']} learner={learner} examples={[wave.lines[1].line]} />
     <Attempt>
       <Conversation {...wave} show={[0, 1]} />
