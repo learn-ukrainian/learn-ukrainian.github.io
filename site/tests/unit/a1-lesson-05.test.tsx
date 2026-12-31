@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import Trial from "../../src/data/a1/lessons/lesson-05/Trial";
+import { paths } from "../../src/data/a1/lessons/lesson-05/sounds";
+import { describe, expect, it, afterEach } from 'vitest';
 import { letterImage } from '../../src/components/letterStrokes';
 import { numberExercises, parseProse } from '../../src/trail-post/lesson/lesson';
 import { lesson, recordings } from '../../src/data/a1/lessons/lesson-05/lesson';
@@ -121,5 +124,85 @@ describe('At the magazine table', () => {
     expect(spoken.slice(-3)).toEqual([
       ['Editor', 'Дя́кую!'], ['Mariia', 'Ду́же дя́кую!'], ['Editor', 'Будь ла́ска. До поба́чення!'],
     ]);
+  });
+});
+
+describe('The photo club', () => {
+  afterEach(cleanup);
+
+  function lessonPage() {
+    return render(<Trial files={paths} sources={paths} />).container;
+  }
+
+  it('conceals the tram conversation until an answer, then gives the requested name and both voices', () => {
+    const section = lessonPage().querySelector('#names')!;
+    const question = section.querySelector('fieldset')!;
+    const buttons = question.querySelectorAll('button.choice');
+    expect(section.textContent).not.toContain('Мене́ зва́ти Рома́н.');
+    expect(question.textContent).not.toContain('Roman');
+    fireEvent.click(buttons[0]);
+    expect(question.querySelector('[role=status]')?.textContent).toContain('Try again');
+    expect(question.querySelector('[role=status]')?.textContent).toContain('Рома́н');
+    expect(section.querySelectorAll('.dialogue .turn')).toHaveLength(5);
+    expect(section.querySelector('.dialogue .turn .face')?.getAttribute('data-say')).toMatch(/tram-1\.mp3$/);
+    fireEvent.click(buttons[1]);
+    expect(question.querySelector('[role=status]')?.textContent).toContain('Correct');
+  });
+
+  it('keeps Olena’s introduction before the repeated name and the farewell in a separate take', () => {
+    const exercise = lessonPage().querySelector('#ch .order')!;
+    const choices = exercise.querySelectorAll('.choice');
+    const choose = (indices: number[]) => indices.forEach(n => fireEvent.click(choices[n - 1]));
+    choose([3,6,1,5,2]);
+    expect(exercise.querySelector('.dialogue')).toBeNull();
+    choose([4]);
+    expect(exercise.querySelector('[role=status]')?.textContent).toContain('Try again');
+    fireEvent.click([...exercise.querySelectorAll('button')].find(button => button.textContent === 'Reset')!);
+    choose([3,5,1,6,2,4]);
+    expect(exercise.querySelector('[role=status]')?.textContent).toContain('Correct');
+    expect(exercise.querySelectorAll('.dialogue .turn')).toHaveLength(5);
+    expect(exercise.querySelector('[data-say$="andrii-bye.mp3"]')).toBeTruthy();
+  });
+
+  it('marks the correct occurrence of a repeated vowel and keeps the stress hidden until selection', () => {
+    const tasks = lessonPage().querySelectorAll('#stress fieldset');
+    for (const [index, correct, wrong] of [[0,2,3], [2,0,1]]) {
+      const exercise = tasks[index];
+      const vowels = exercise.querySelectorAll('.choice');
+      expect(exercise.textContent).not.toContain('\u0301');
+      expect(vowels[correct].textContent).toBe(vowels[wrong].textContent);
+      fireEvent.click(vowels[wrong]);
+      expect(exercise.querySelector('[role=status]')?.textContent).toContain('Try again');
+      expect(exercise.textContent).toContain('\u0301');
+      fireEvent.click(vowels[correct]);
+      expect(exercise.querySelector('[role=status]')?.textContent).toContain('Correct');
+    }
+  });
+
+  it('reveals just the attempted dictation line and keeps the next handwritten answer secret', () => {
+    const tasks = lessonPage().querySelectorAll('#notebook .dictation > div');
+    const answer = tasks[2].querySelector('button[aria-expanded]')!;
+    expect(tasks[2].textContent).not.toContain('чолові́к');
+    fireEvent.click(answer);
+    expect(tasks[2].querySelector('.joined svg')).toBeTruthy();
+    expect(tasks[2].textContent).toContain('чолові́к');
+    expect(tasks[3].querySelector('.joined')).toBeNull();
+    expect(tasks[3].textContent).not.toContain('Украї́на');
+  });
+
+  it('offers all five host prompts without exposing the learner’s model answers', () => {
+    const section = lessonPage().querySelector('#meeting .introduction')!;
+    const prompts = [...section.querySelectorAll('button[aria-label="Play the prompt"]')];
+    expect(prompts).toHaveLength(5);
+    expect(prompts.every(button => !button.hasAttribute('data-say'))).toBe(true);
+    expect(section.textContent).not.toContain('Я живу́');
+  });
+
+  it('offers the place phrase for в and leaves й readable without a dead play control', () => {
+    const entries = [...lessonPage().querySelectorAll('#words li')];
+    const find = (uk: string) => entries.find(item => item.querySelector('[lang=uk]')?.textContent === uk)!;
+    expect(find('в').querySelector('button')?.getAttribute('data-say')).toMatch(/in-odesa\.mp3$/);
+    expect(find('й').querySelector('button')).toBeNull();
+    expect(find('й').textContent).toContain('and');
   });
 });

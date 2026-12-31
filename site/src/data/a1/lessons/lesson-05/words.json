@@ -1,0 +1,427 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "До́брий день!",
+     "en": "Hello! (polite, during the day)",
+     "line": "До́брий день! Як вас зва́ти?",
+     "picture": "The host greeting the new club member"
+    },
+    {
+     "uk": "Як вас зва́ти?",
+     "en": "What's your name?",
+     "line": "До́брий день! Як вас зва́ти?",
+     "picture": ""
+    },
+    {
+     "uk": "Мене́ зва́ти …",
+     "en": "My name is …",
+     "line": "Мене́ зва́ти Рома́н.",
+     "picture": "Roman showing his name card"
+    },
+    {
+     "uk": "Повторі́ть, будь ла́ска!",
+     "en": "Please say that again.",
+     "line": "Повторі́ть, будь ла́ска!",
+     "picture": "The passing tram during the club meeting"
+    },
+    {
+     "uk": "Дя́кую!",
+     "en": "Thank you!",
+     "line": "Дя́кую!",
+     "picture": "The person receiving bread"
+    },
+    {
+     "uk": "Повторі́ть!",
+     "en": "Say that again!",
+     "line": "Повторі́ть!",
+     "picture": ""
+    },
+    {
+     "uk": "Будь ла́ска!",
+     "en": "You’re welcome!",
+     "line": "Будь ла́ска!",
+     "picture": "Roman replying to Marta’s thanks"
+    },
+    {
+     "uk": "До поба́чення!",
+     "en": "Goodbye!",
+     "line": "До поба́чення!",
+     "picture": "The club members waving goodbye"
+    },
+    {
+     "uk": "Приві́т!",
+     "en": "Hi! (with friends)",
+     "line": "Приві́т!",
+     "picture": "The two friends meeting outside the shop"
+    },
+    {
+     "uk": "Як спра́ви?",
+     "en": "How are things? / How are you?",
+     "line": "Як спра́ви?",
+     "picture": ""
+    },
+    {
+     "uk": "До́бре!",
+     "en": "Fine! / Good!",
+     "line": "До́бре! Де хліб?",
+     "picture": ""
+    },
+    {
+     "uk": "Де хліб?",
+     "en": "Where’s the bread?",
+     "line": "До́бре! Де хліб?",
+     "picture": "The two friends by the shop shelves"
+    },
+    {
+     "uk": "Хліб тут.",
+     "en": "The bread is here.",
+     "line": "Хліб тут.",
+     "picture": "The bread beside Oleh"
+    },
+    {
+     "uk": "А де сік?",
+     "en": "And where’s the juice?",
+     "line": "А де сік?",
+     "picture": ""
+    },
+    {
+     "uk": "Сік там.",
+     "en": "The juice is over there.",
+     "line": "Сік там.",
+     "picture": "The juice on the far shelf"
+    },
+    {
+     "uk": "Де шко́ла?",
+     "en": "Where’s the school?",
+     "line": "Де шко́ла?",
+     "picture": "The village photograph"
+    },
+    {
+     "uk": "Шко́ла тут.",
+     "en": "The school is here.",
+     "line": "Шко́ла тут.",
+     "picture": "The pointer beside the school"
+    },
+    {
+     "uk": "А як вас зва́ти?",
+     "en": "And what's your name?",
+     "line": "А як вас зва́ти?",
+     "picture": ""
+    },
+    {
+     "uk": "Ду́же приє́мно!",
+     "en": "Nice to meet you!",
+     "line": "Ду́же приє́мно!",
+     "picture": "Marta and Olena meeting for the first time"
+    },
+    {
+     "uk": "Ду́же до́бре!",
+     "en": "Very good!",
+     "line": "Ду́же до́бре!",
+     "picture": ""
+    },
+    {
+     "uk": "Ду́же дя́кую!",
+     "en": "Thank you very much!",
+     "line": "Ду́же дя́кую!",
+     "picture": "The woman returning the lost bag"
+    },
+    {
+     "uk": "Я живу́ в Ки́єві.",
+     "en": "I live in Kyiv.",
+     "line": "Я живу́ в Ки́єві.",
+     "picture": "The map with a pin in Kyiv"
+    },
+    {
+     "uk": "Я живу́ в Оде́сі.",
+     "en": "I live in Odesa.",
+     "line": "Я живу́ в Оде́сі.",
+     "picture": "The map with a pin in Odesa"
+    },
+    {
+     "uk": "Дя́кую! Я живу́ в Ки́єві.",
+     "en": "Thank you! I live in Kyiv.",
+     "line": "Дя́кую! Я живу́ в Ки́єві.",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "повтори́ти",
+     "en": "to repeat",
+     "line": "повтори́ти",
+     "picture": "The speaker repeating a name"
+    },
+    {
+     "uk": "чолові́к",
+     "en": "man",
+     "line": "чолові́к",
+     "picture": "The man by the school"
+    },
+    {
+     "uk": "Це чолові́к.",
+     "en": "This is a man.",
+     "line": "Це чолові́к.",
+     "picture": "The man by the school"
+    },
+    {
+     "uk": "друг",
+     "en": "a male friend",
+     "line": "Це я, а це Оле́г. Оле́г — друг.",
+     "picture": "Oleh in the photo album"
+    },
+    {
+     "uk": "дру́зі",
+     "en": "friends",
+     "line": "Оле́г — друг. Рома́н і Оле́г — дру́зі.",
+     "picture": "Roman and Oleh together"
+    },
+    {
+     "uk": "хліб",
+     "en": "bread",
+     "line": "Хліб тут.",
+     "picture": "The bread on the shop shelf"
+    },
+    {
+     "uk": "тут",
+     "en": "here",
+     "line": "Хліб тут.",
+     "picture": "Oleh pointing nearby"
+    },
+    {
+     "uk": "сік",
+     "en": "juice",
+     "line": "Сік там.",
+     "picture": "The juice on the far shelf"
+    },
+    {
+     "uk": "там",
+     "en": "there",
+     "line": "Сік там.",
+     "picture": "The far shelf"
+    },
+    {
+     "uk": "Украї́на",
+     "en": "Ukraine",
+     "line": "Украї́на",
+     "picture": "Ukraine highlighted on the map of Europe"
+    },
+    {
+     "uk": "шко́ла",
+     "en": "school",
+     "line": "шко́ла",
+     "picture": "The school with pupils by the entrance"
+    },
+    {
+     "uk": "Це шко́ла.",
+     "en": "This is a school.",
+     "line": "Це шко́ла.",
+     "picture": "The school photograph"
+    },
+    {
+     "uk": "магази́н",
+     "en": "shop, store. Not a magazine!",
+     "line": "Магази́н там.",
+     "picture": "The shop with a display window"
+    },
+    {
+     "uk": "жі́нка",
+     "en": "woman",
+     "line": "жі́нка",
+     "picture": "The woman by the school"
+    },
+    {
+     "uk": "Це жі́нка.",
+     "en": "This is a woman.",
+     "line": "Це жі́нка.",
+     "picture": "The woman by the school"
+    },
+    {
+     "uk": "ду́же",
+     "en": "very, very much",
+     "line": "Ду́же до́бре!",
+     "picture": ""
+    },
+    {
+     "uk": "жи́ти",
+     "en": "to live",
+     "line": "жи́ти",
+     "picture": "The pin showing where someone lives"
+    },
+    {
+     "uk": "живу́",
+     "en": "I live",
+     "line": "живу́",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "меню́",
+     "en": "menu",
+     "line": "меню́.",
+     "picture": "The open restaurant menu"
+    },
+    {
+     "uk": "приє́мно",
+     "en": "pleasant, nice",
+     "line": "приє́мно.",
+     "picture": ""
+    },
+    {
+     "uk": "си́нє",
+     "en": "blue",
+     "line": "си́нє.",
+     "picture": "The blue colour sample"
+    },
+    {
+     "uk": "ї́жа",
+     "en": "food",
+     "line": "Ї́жа. Журна́л.",
+     "picture": "The plate of food"
+    },
+    {
+     "uk": "село́",
+     "en": "village",
+     "line": "село́. Це село́.",
+     "picture": "The village with houses and gardens"
+    },
+    {
+     "uk": "жар",
+     "en": "glowing embers",
+     "line": "жар",
+     "picture": "The glowing embers in the fireplace"
+    },
+    {
+     "uk": "шар",
+     "en": "a layer",
+     "line": "шар",
+     "picture": "The layer of snow on the roof"
+    },
+    {
+     "uk": "журна́л",
+     "en": "magazine",
+     "line": "Це журна́л.",
+     "picture": "The open photo club magazine"
+    },
+    {
+     "uk": "Хліб — це ї́жа.",
+     "en": "Bread is food.",
+     "line": "Хліб — це ї́жа.",
+     "picture": "The bread in the food photograph"
+    },
+    {
+     "uk": "Будь ла́ска!",
+     "en": "Here you are! (when handing something over)",
+     "line": "Будь ла́ска!",
+     "picture": "The woman handing back the lost bag"
+    },
+    {
+     "uk": "Ки́їв чи Оде́са?",
+     "en": "Kyiv or Odesa?",
+     "line": "Ду́же приє́мно! Ки́їв чи Оде́са?",
+     "picture": "The map with both cities marked"
+    }
+   ]
+  },
+  {
+   "title": "Words in our conversation",
+   "items": [
+    {
+     "uk": "будь ла́ска",
+     "en": "please (in a request)",
+     "line": "Повторі́ть, будь ла́ска!",
+     "picture": ""
+    },
+    {
+     "uk": "де",
+     "en": "where",
+     "line": "Де шко́ла?",
+     "picture": ""
+    },
+    {
+     "uk": "чи",
+     "en": "or",
+     "line": "Ду́же приє́мно! Ки́їв чи Оде́са?",
+     "picture": "The two city pins"
+    },
+    {
+     "uk": "і",
+     "en": "and",
+     "line": "Жі́нка і чолові́к.",
+     "picture": "The woman and man by the school"
+    },
+    {
+     "uk": "й",
+     "en": "and",
+     "line": "",
+     "picture": "The food and the magazine"
+    },
+    {
+     "uk": "я",
+     "en": "I",
+     "line": "Я живу́ в Ки́єві.",
+     "picture": ""
+    },
+    {
+     "uk": "в",
+     "en": "in",
+     "line": "В Оде́сі.",
+     "picture": ""
+    },
+    {
+     "uk": "в Ки́єві",
+     "en": "in Kyiv",
+     "line": "живу́ в Ки́єві",
+     "picture": "The pin in Kyiv"
+    },
+    {
+     "uk": "в Оде́сі",
+     "en": "in Odesa",
+     "line": "В Оде́сі.",
+     "picture": "The pin in Odesa"
+    }
+   ]
+  },
+  {
+   "title": "Instructions I understand",
+   "items": [
+    {
+     "uk": "Слу́хайте.",
+     "en": "Listen.",
+     "line": "Слу́хайте.",
+     "picture": "🎧"
+    },
+    {
+     "uk": "Повто́рюйте.",
+     "en": "Repeat.",
+     "line": "Повто́рюйте.",
+     "picture": "🔁"
+    },
+    {
+     "uk": "Чита́йте.",
+     "en": "Read.",
+     "line": "Чита́йте.",
+     "picture": "📖"
+    },
+    {
+     "uk": "Пиші́ть.",
+     "en": "Write.",
+     "line": "Пиші́ть.",
+     "picture": "✍️"
+    }
+   ]
+  }
+ ]
+}

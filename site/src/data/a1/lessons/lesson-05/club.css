@@ -1,0 +1,122 @@
+.club .club-Roman [fill="#176756"] { fill: #245d94; }
+.club .club-Roman [stroke="#176756"] { stroke: #245d94; }
+.club .club-Oleh [fill="#362325"], .club .club-Olena [fill="#43252b"] { fill: #dfa245; }
+.club .club-Andrii circle[r="10"][stroke] { display: none; }
+.club .club-Yulia [fill="#713021"] { fill: #49304c; }
+.club .club-Woman [fill="#12675c"] { fill: #892d4c; }
+.club .club-Woman [stroke="#12675c"] { stroke: #892d4c; }
+.club .club-Woman [fill="#6c3324"] { fill: #342632; }
+.club .photos, .club .city-pairs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; gap: .55rem; }
+.club .photos { max-width: 39rem; margin-inline: auto; }
+.club .photos > figure { position: relative; }
+.club .photos figure > b { position: absolute; left: .15rem; top: .15rem; background: var(--surface); width: 1.65rem; border-radius: 50%; }
+.club .photos .word { font-size: 1.1rem; }
+.club .photos .picture { border-radius: .65rem; }
+.club .example { max-width: 17rem; margin-inline: auto; }
+.club .example:has(.photos) { max-width: 100%; }
+.club .letter-cards .card { container-type: inline-size; }
+.club .letter-cards .card .row { flex-direction: column; }
+.club .read p { display: flex; gap: .5rem; align-items: center; }
+.club .read small { min-width: max-content; }
+.club .read { font-size: 1.22rem; }
+.club table { margin-block: .5rem; border-collapse: collapse; }
+.club :is(td,th) { text-align: left; padding: .25rem .4rem; border-bottom: 1px solid var(--rule); }
+.club td .word { font-size: 1.11rem; }
+.club .joined { min-width: 0; }
+.club .joined svg { width: auto; }
+.club .order > button { display: block; margin-block: .2rem; }
+.club :is(.order,.stress) .choice { font-size: 1.2rem; }
+.club .order output { letter-spacing: normal; font-size: 1rem; }
+.club .atlas { display: block; position: relative; container-type: inline-size; }
+.club .atlas .portrait { position: absolute; inset: .35rem auto auto .35rem; width: 28cqw; height: 28cqw; }
+.club .pin { position: absolute; width: 10cqw; height: 10cqw; border: 2.8cqw solid #ad2719; background: white;
+  border-radius: 50% 50% 0; transform: translate(-50%, -100%) rotate(45deg); box-shadow: 0 0 0 .65cqw white; }
+.club .capital { left: 47%; top: 25.5%; }
+.club .port { left: 48%; top: 70%; }
+.club .map-turn .prompt, .club .school-pointer { display: none; }
+.club .map-turn:has(.speak-pause:last-child :is([data-speaking=true],[data-ready=true])) .prompt,
+.club .pointed .school-pointer, .club .village:has(.turn:nth-of-type(2)[data-speaking=true]) .school-pointer { display: block; }
+.club .map-talk:has(.turn:nth-of-type(4)[data-speaking=true]) .capital { box-shadow: 0 0 0 2cqw #fff; }
+.club .village figure { overflow: hidden; border-radius: 1rem; }
+.club .village:has(.turn:nth-of-type(2)[data-speaking=true]) figure .picture { transform: scale(1.38); transform-origin: 50% 32%; }
+.club .album { padding: .45rem; background: var(--pale); border: 1px solid var(--rule); border-radius: .85rem; }
+.club .album .photos { grid-auto-flow: row; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+.club .album .photos:has(:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.club .album .photos > figure { margin-block: .1rem; }
+.club .builder > .picture { float: left; width: 24%; margin-right: .4rem; }
+.club .builder .row { clear: both; padding-top: .3rem; }
+.club .covers[data-focus="0"] figure:first-child .adult, .club .covers[data-focus="1"] figure:last-child .adult,
+.club .covers[data-focus="2"] .building { filter: drop-shadow(0 0 4px white) drop-shadow(0 0 7px #ffe017); }
+.club button[aria-current="true"], .club .covers + p + .row button[aria-pressed=true] { outline: 3px solid var(--brick); }
+.club .stress > span { font-size: 1.24rem; font-weight: bold; }
+.club .stress .choice { min-width: 1.7rem; padding-inline: .16rem; }
+.club .stress .choice[data-result=wrong] { border: 2px dashed var(--brick); }
+.club .stress .choice[data-result=right] { border: 2px solid var(--accent); background: var(--pale); }
+.club .caption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: .6rem; }
+.club .caption .joined svg { height: 3.2rem; }
+.club .dictation > div { background: var(--surface); border-radius: .8rem; padding: .4rem; }
+.club .dictation .attempt { margin-block: .2rem; }
+.club #words .thumbnail .atlas { width: 100%; }
+@media (max-width: 810px) {
+  .club .city-pairs { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+  .club .city-pairs .word { font-size: 1rem; }
+  .club .city-pairs .choice { padding-inline: .15rem; }
+  .club .city-pairs .options { gap: .12rem; }
+  .club .city-pairs .option { padding: .1rem; max-width: 100%; }
+  .club :is(.map-talk,.map-turn,.village) > :first-child { max-width: 17rem; margin-inline: auto; }
+}
+@media (max-width: 520px) {
+  .club .reader { gap: .1rem; }
+  .club .reader .turn { padding-block: .15rem; }
+  .club .ear, .club .symbols { gap: .26rem; }
+  .club .ear .question, .club .symbols .question { margin: 0; }
+  .club .symbols .prompt { float: left; padding: .6rem .5rem 0 0; }
+  .club .symbols .choice { min-width: 37px; padding: .1rem; }
+  .club .read p { font-size: 1.08rem; }
+  .club .read .portrait { width: 2rem; height: 2rem; }
+  .club .read small { font-size: .79rem; }
+  .club .photos { gap: .32rem; }
+  .club .joined figcaption { font-size: 1.15rem; }
+  .club .joined svg { height: 3.5rem; }
+  .club .caption .joined { margin-block: .15rem; }
+  .club .caption .joined svg { height: 2.5rem; }
+  .club .cards .question { margin-block: .15rem; }
+}
+.club .exercise > summary { width: 100%; }
+.club .exercise[open] { padding-bottom: .6rem; }
+.club .exercise[open] > summary { margin-bottom: .5rem; }
+.club .ear .question:not(:has(.feedback)) legend { float: left; padding: .6rem .4rem .3rem .1rem; }
+.club .ear .question:not(:has(.feedback)) .options { justify-content: space-evenly; }
+.club .ear .question:not(:has(.feedback)) .option { padding: 0; }
+.club .dictation .attempt { display: contents; }
+.club .dictation .attempt > button { grid-column: 2; grid-row: 1; justify-self: end; padding-inline: .5rem; }
+.club .dictation > div { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+.club .dictation > div > :not(.row), .club .dictation .model { grid-column: 1/-1; }
+.club .dictation .row { margin-block: 0; }
+.club .dictation .face { font-size: 0; gap: 0; }
+.club .dictation .row .turn { padding: 0; }
+@media (max-width: 520px) {
+  .club h1 { font-size: 1.65rem; }
+  .club main :is(p,h1,h2,h3,.cards,.reader,.row,.attempt,.question,details,figure) { margin-block: .32rem; }
+  .club main h3 { padding-top: .33rem; }
+  .club .reader { display: flex; flex-wrap: wrap; column-gap: .85rem; }
+  .club .reader .turn { gap: .45rem; }
+  .club .reader .turn .word { font-size: 1.17rem; }
+  .club .reader .portrait { width: 2.2rem; height: 2.2rem; }
+  .club .reader .face .triangle { left: 1.25rem; }
+  .club .reader .face { min-width: 38px; }
+  .club .reader .turn .pause { font-size: .73rem; margin-top: 0; }
+  .club .letter-cards .example:not(:has(.photos)) { max-width: 11rem; }
+  .club .letter-cards .card { padding-block: .35rem; }
+  .club .letter-cards .card .row { gap: .1rem; }
+  .club .letter-cards .card a { min-height: 2rem; }
+  .club .beside > .picture { max-width: 16rem; margin: .4rem auto; }
+}
+.club .people-labels .word { font-size: 1.07rem; }
+.club .people-labels .line:last-child { order: 2; }
+.club .people-labels .line:nth-child(2) { order: 3; }
+.club .city-photo { position: relative; }
+.club .city-photo .portrait { position: absolute; bottom: .25rem; left: .25rem; }
+.club .accents button { background: transparent; padding: 0; border: 0; font-size: 1.13rem; }
+.club .accents button[aria-pressed=true] { color: var(--brick); }
+.club .dictation > div { row-gap: .3rem; }
