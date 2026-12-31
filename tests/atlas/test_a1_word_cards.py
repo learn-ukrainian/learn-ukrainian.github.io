@@ -851,7 +851,11 @@ def example_search():
                  "locator": "fixture-definition"}
 
         def run(entry=30, pos="verb", definition="One sense.", level="A1", text=sentence,
-                lemma="сумувати", form="сумувати", function_word=False, *, literary=False):
+                lemma="сумувати", form="сумувати", function_word=False, *, literary=False,
+                extra_forms=(), markers=(), token_readings=()):
+            conn.execute("SAVEPOINT candidate")
+            conn.executemany("INSERT INTO forms_all VALUES (?,?,?,?,?,?,?)", extra_forms)
+            conn.executemany("INSERT INTO form_markers VALUES (?,?)", markers)
             conn.execute("UPDATE textbooks SET text=?", ("" if literary else text,))
             reading_register = register
             if literary:
@@ -873,7 +877,12 @@ def example_search():
                 levels["у"] = [{"word": "у, в", "pos": "прийменник", "guideword": "", "level": "A1"}]
             senses = examples.bound_senses([{**sense, "value": definition}], VTS, inputs)
             gap = examples.ExampleGap(lemma, entry, pos, frozenset({form}), senses)
+            if token_readings:
+                locator = f"textbooks:fixture:fixture-chunk:1 [text:0:{len(text)}]"
+                gap.reading_choices[locator] = {"expected_text": text, "token_readings": token_readings}
             examples.search_corpora([gap], inputs, reading_register, books, levels)
+            conn.execute("ROLLBACK TO candidate")
+            conn.execute("RELEASE candidate")
             return gap
 
         yield run
@@ -906,6 +915,46 @@ def test_example_refuses_a_different_vesum_entry_or_part_of_speech(example_searc
         gap = example_search(entry=entry, pos=pos)
         assert gap.values == []
         assert ("textbooks", "example target entry or part of speech unresolved") in gap.attempts
+
+
+@pytest.mark.parametrize("reviewed", [False, True])
+def test_mixed_readings_keep_clean_examples_without_borrowing_marked_evidence(example_search, reviewed):
+    # Synthetic alternatives to the fixture's target and its only finite verb.
+    target = (10, 30, "сумувати", "сумувати", "verb", "verb:imperf:inf", "сумувати")
+    other = (11, 21, "будемо", "other", "noun", "noun", "будемо")
+    choice = ({"token_index": 2, "surface": "сумувати", "vesum_entry_id": 30,
+               "lemma": "сумувати", "pos": "verb"},) if reviewed else ()
+
+    def search(*forms, markers, **kwargs):
+        return example_search(extra_forms=forms, markers=markers, token_readings=choice, **kwargs).values
+
+    original = example_search().values
+    assert len(original) == 1
+    assert search(target, markers=[(10, "bad")]) == original
+    assert search(other, markers=[(11, "arch")]) == original
+    assert not search(target, markers=[(10, "bad"), (3, "arch")])
+    assert not search(other, markers=[(11, "arch"), (2, "bad")])
+    wrong_case = (10, 30, target[2].title(), *target[3:])
+    assert not search(wrong_case, markers=[(3, "bad")])
+    # The only finite verb is marked. A clean nonfinite alternative cannot replace it.
+    nonfinite = (11, 20, "будемо", "бути", "verb", "verb:imperf:inf", "будемо")
+    assert not search(nonfinite, markers=[(2, "bad")])
+    assert not search(other, markers=[(11, "arch")], level="B1")
+    assert not search(target, markers=[(10, "bad")], definition="First. || Second.")
+
+
+def test_mixed_readings_do_not_resolve_an_ambiguous_or_mismatched_target(example_search):
+    target = (10, 30, "сумувати", "сумувати", "verb", "verb:imperf:inf", "сумувати")
+    mixed = {"extra_forms": [target], "markers": [(10, "archaic")]}
+    assert len(example_search(**mixed).values) == 1
+    for mismatch in ({"entry": 31}, {"pos": "noun"}, {"lemma": "other"}):
+        assert not example_search(**mixed, **mismatch).values
+    competing = (11, 31, "сумувати", "сумувати", "verb", "verb:imperf:inf", "сумувати")
+    for markers in ([(10, "bad")], [(10, "bad"), (11, "arch")]):
+        assert not example_search(extra_forms=[target, competing], markers=markers).values
+    # A reviewed choice of a marked entry cannot borrow a clean homonym's evidence.
+    choice = {"token_index": 2, "surface": "сумувати", "vesum_entry_id": 31, "lemma": "сумувати", "pos": "verb"}
+    assert not example_search(extra_forms=[competing], markers=[(11, "bad")], entry=31, token_readings=[choice]).values
 
 
 def test_example_corpus_candidate_for_a_multisense_entry_stays_held(example_search):
