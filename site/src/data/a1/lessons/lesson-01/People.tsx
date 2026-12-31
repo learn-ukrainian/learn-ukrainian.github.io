@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { NarratorSign } from '../../../../trail-post/lesson/Speech';
 
 // The colours and stitched diamonds follow the course street illustration.
 const looks = {
@@ -56,16 +57,14 @@ export function Figure({ person, pose = 'stand' }: { person: Person; pose?: Pose
     {pose === 'wave' && <path d="M54 55L50 40M59 55L60 37M64 55L70 41" stroke={skin} strokeWidth="5" />}
     {pose === 'point' && <path d="M64 134l15 13" stroke={skin} strokeWidth="8" />}
     {pose === 'across' && <path d="M82 94h19" stroke={skin} strokeWidth="8" />}
-    {pose === 'nod' && <path d="M45 17Q59 33 49 51L42 41M49 51L60 47" fill="none" stroke={ink} strokeWidth="4" />}
+    {pose === 'nod' && <path d="M50 4Q81 39 55 77L51 53M55 77L79 71" fill="none" stroke="#812715" strokeWidth="9" strokeLinecap="round" />}
   </g>;
 }
 
 export function Portrait({ person }: { person: Person | 'Narrator' }) {
+  if (person === 'Narrator') return <NarratorSign />;
   return <svg className="portrait" viewBox="-48 -2 96 96" aria-hidden="true">
-    {person === 'Narrator' ? <g stroke="#fff2cd" strokeWidth="6" strokeLinecap="round" fill="none">
-      <rect x="-12" y="12" width="24" height="43" rx="12" fill="#ffe19c" />
-      <path d="M-25 42a25 25 0 0 0 50 0M0 68v12M-12 80h24" />
-    </g> : <Figure person={person} />}
+    <Figure person={person} />
   </svg>;
 }
 
@@ -160,7 +159,9 @@ export function Garden({ far = 'Dad', hug = false, poppy, siblings, tree, son, p
     </> : son ? <>
       <At who={far} x={438} y={134} scale={.49} flip /><At who={close} x={96} />
       <At who="Son" x={198} pose={poppy === 'near' ? 'point' : poppy === 'far' ? 'across' : 'stand'} />
-      <path d="M224 68l24 -9v28l-24 -9ZM257 57q17 16 0 32" stroke={ink} strokeWidth="5" fill="#ffda82" />
+      <path d="M225 77L243 49Q243 19 274 19H319Q348 19 348 44Q348 68 319 68H258Z"
+        fill="#fffdf4" stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+      {[275, 295, 315].map(x => <circle key={x} cx={x} cy="44" r="5" fill={ink} />)}
       {poppy && <g transform={poppy === 'near' ? 'translate(295 252) scale(.6)' : 'translate(526 170) scale(.36)'}><Poppy /></g>}
     </> : poppy ? <>
       <At who="Daughter" x={155} pose={poppy === 'near' ? 'point' : 'across'} />
@@ -205,5 +206,6 @@ export function Tile({ subject }: { subject: 'Mom' | 'Dad' | 'Yes' | 'Here' | 'P
         <path d="M-65 99H47M-64 123H46" stroke="#b53b22" strokeWidth="6" />
         <path d="M-58 111H44" stroke="#b53b22" strokeWidth="9" strokeDasharray="10 8" />
       </> : <At who={subject === 'Mom' || subject === 'Dad' ? subject : 'Daughter'} x={-10} y={186} scale={.77} pose={subject === 'Yes' ? 'nod' : subject === 'Here' ? 'point' : 'stand'} />}
+    {subject === 'Here' && <ellipse cx="65" cy="151" rx="23" ry="9" fill="#f3c147" stroke="#812715" strokeWidth="5" />}
   </svg>;
 }

@@ -1,4 +1,4 @@
-import { createContext, Fragment, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 export interface Clip {
   id: string;
@@ -31,6 +31,7 @@ interface Player {
   playing?: Playing;
   error?: string;
   video: (button: string) => void;
+  stop: () => void;
   play: (button: string, urls: string[], options: Playback) => void;
   words: Map<string, Clip>;
 }
@@ -42,12 +43,23 @@ interface Playback {
 }
 
 const Sound = createContext<Player | null>(null);
+export const useStop = () => useContext(Sound)?.stop;
 const useSound = () => {
   const value = useContext(Sound);
   if (!value) throw new Error('Speech needs a lesson player');
   return value;
 };
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{Script=Cyrillic}]/gu, '');
+
+/** Pausing alone leaves the browser's media player attached to the old source. */
+function release(audio: { current: HTMLAudioElement | null }) {
+  const take = audio.current;
+  if (!take) return;
+  audio.current = null;
+  take.pause();
+  take.removeAttribute('src');
+  take.load();
+}
 
 /** Embedded recordings work from file: URLs. A new play always retires the preceding take. */
 export function Speech({ files, sources, words, children }: { files: AudioFiles; sources?: AudioFiles; words: Clip[]; children: ReactNode }) {
@@ -56,16 +68,26 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
   const [playing, setPlaying] = useState<Playing>();
   const [error, setError] = useState<string>();
   const vocabulary = useMemo(() => new Map(words.map(w => [plain(w.uk), w])), [words]);
-  useEffect(() => () => {
-    audio.current?.pause();
-    audio.current = null;
+  useEffect(() => {
+    const stop = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      release(audio);
+      setPlaying(undefined);
+    };
+    window.addEventListener('keydown', stop);
+    return () => {
+      window.removeEventListener('keydown', stop);
+      release(audio);
+    };
   }, []);
-  const claim = (button: string) => {
-    audio.current?.pause();
-    audio.current = null;
+  const stop = () => {
+    release(audio);
     setError(undefined);
     setCompleted(undefined);
     setPlaying(undefined);
+  };
+  const claim = (button: string) => {
+    stop();
     return playing?.button !== button;
   };
   const video = (button: string) => {
@@ -119,7 +141,7 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
     };
     start();
   };
-  return <Sound value={{ files, sources, completed, playing, error, play, video, words: vocabulary }}>{children}</Sound>;
+  return <Sound value={{ files, sources, completed, playing, error, play, video, stop, words: vocabulary }}>{children}</Sound>;
 }
 
 // Opt-in only. A plain card never contacts the video host until its link is followed.
@@ -142,23 +164,27 @@ export function VowelVideo({ videoId, start, end }: { videoId: string; start: nu
 interface PlayProps extends Playback {
   clip: Clip;
   children?: ReactNode;
+  stopContent?: ReactNode;
   label?: string;
   styleName?: string;
   current?: boolean;
+  expanded?: boolean;
+  today?: boolean;
   hidden?: boolean;
   onPress?: () => void;
 }
 
-export function Play({ clip, children, label, onPress, hidden, current, styleName = '', ...options }: PlayProps) {
+export function Play({ clip, children, stopContent, label, onPress, hidden, current, expanded, today, styleName = '', ...options }: PlayProps) {
   const { files, sources, playing, play, error } = useSound();
   const id = useId();
   const urls = clip.drill?.map(part => files[part.id]) ?? [files[clip.id]];
   const available = urls.length > 0 && urls.every(Boolean);
   const active = playing?.button === id;
   return <button type="button" className={`sound ${styleName}`} aria-pressed={active} aria-current={current} disabled={!available && !onPress}
+    aria-expanded={expanded} data-today={today}
     data-say={available && !hidden ? sources?.[clip.id] : undefined} data-whole={options.cues ? true : undefined}
     aria-label={label} onClick={() => { onPress?.(); if (available) play(id, urls, options); }}>
-    {children ?? <span aria-hidden="true">{active ? '■' : '▶'}</span>}
+    {active && stopContent ? stopContent : children ?? <span aria-hidden="true">{active ? '■' : '▶'}</span>}
     {error === id && <small role="alert">Couldn’t play. Try again.</small>}
   </button>;
 }
@@ -189,20 +215,52 @@ function Meaning({ text }: { text: string }) {
   })}{nameHint && ` (${nameHint})`}</small>;
 }
 
+/** Inline meanings sit next to the word without moving the next line or control. */
+function Gloss({ children, dismiss }: { children: ReactNode; dismiss: (s: string) => void }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const box = ref.current!;
+    const place = () => {
+      const rect = box.parentElement!.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left, window.innerWidth - box.offsetWidth - 12));
+      box.style.left = `${left - rect.left}px`;
+      box.style.bottom = rect.top - box.offsetHeight > 70 ? '100%' : 'auto';
+      box.style.top = rect.top - box.offsetHeight > 70 ? 'auto' : '100%';
+    };
+    const close = (e: Event) => { if (!box.parentElement?.contains(e.target as Node)) dismiss(''); };
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') dismiss(''); };
+    place();
+    window.addEventListener('resize', place);
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('focusin', close);
+    document.addEventListener('keydown', escape);
+    return () => {
+      window.removeEventListener('resize', place);
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('focusin', close);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [dismiss]);
+  return <span className="gloss" ref={ref}>{children}</span>;
+}
+
 export function Line({ clip, text = clip.uk, mark, turn, help = 'first', focus, portrait = false }:
   { clip: Clip; text?: string; mark?: string; turn?: string; help?: Help; focus?: string; portrait?: boolean }) {
   const { words, playing } = useSound();
   const [hint, show] = useState('');
+  const [whole, heard] = useState(false);
   const parts = text.split(/\s+/);
   const single = parts.length === 1;
-  const meaning = help === 'test' ? '' : hint || (help === 'first' ? clip.en : '');
-  if (help === 'known' && !single && !hint) {
-    return <Play clip={clip} styleName="word fixed" turn={turn} onPress={() => show(clip.en)}><span lang="uk">{text}</span></Play>;
+  const meaning = help === 'test' ? '' : hint || (help === 'first' || whole ? clip.en : '');
+  if (help === 'known' && !single) {
+    return <span className="line"><Play clip={clip} styleName="word fixed" turn={turn} onPress={() => show(clip.en)}>
+      <span lang="uk">{text}</span>
+    </Play>{hint && <Gloss dismiss={show}><Line clip={clip} text={text} portrait /></Gloss>}</span>;
   }
   return <span className="line">
     <span className="phrase">
-      {(!portrait && (help !== 'known' || (!single && hint))) &&
-        <Play clip={clip} turn={turn} styleName="listen" label={`Play ${text}`} onPress={() => show(clip.en)} />}
+      {!portrait && help !== 'known' &&
+        <Play clip={clip} turn={turn} styleName="listen" label={`Play ${text}`} onPress={() => { heard(true); show(clip.en); }} />}
       {parts.map((part, i) => {
         if (!plain(part)) return <span key={i}>{part}</span>;
         const word = single ? clip : clip.drill?.[i] ?? clip.readings?.[plain(part)] ?? words.get(plain(part));
@@ -218,16 +276,25 @@ export function Line({ clip, text = clip.uk, mark, turn, help = 'first', focus, 
         </Fragment>;
       })}
     </span>
-    {meaning && <Meaning text={meaning} />}
+    {hint && !single && hint !== clip.en && (help === 'first' || whole) && <Meaning text={clip.en} />}
+    {meaning && (help === 'known' ? <Gloss dismiss={show}><Meaning text={meaning} /></Gloss> : <Meaning text={meaning} />)}
   </span>;
 }
 
 export function Badge({ person, first = false }: { person: Speaker; first?: boolean }) {
   const [shown, show] = useState(false);
-  return <Play clip={person.label} styleName="badge" onPress={() => show(true)}>
-    {person.portrait}
-    <span><b lang="uk">{person.label.uk}</b>{(first || shown) && <small>{person.label.en}</small>}</span>
-  </Play>;
+  const label = <span><b lang="uk">{person.label.uk}</b>{(first || shown) && <small>{person.label.en}</small>}</span>;
+  if (person.label.en === 'You') return <span className="badge">
+    {person.portrait}<Play clip={person.label} onPress={() => show(true)}>{label}</Play>
+  </span>;
+  return <Play clip={person.label} styleName="badge" onPress={() => show(true)}>{person.portrait}{label}</Play>;
+}
+
+export function NarratorSign() {
+  return <svg className="portrait narrator" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M12 25H21L33 14V50L21 39H12Z" fill="#fff2cd" />
+    <path d="M39 24Q47 32 39 40M45 17Q60 32 45 47" fill="none" stroke="#ffe19c" strokeWidth="4" strokeLinecap="round" />
+  </svg>;
 }
 
 interface TurnProps {
@@ -259,7 +326,7 @@ export function Turn({ exchange, hidden, first, help = 'first', pause, reply, co
   return <div className="turn" data-speaking={playing?.turn === turn}>
     <Play clip={line} turn={turn} onEnd={onEnd} label={narrator && hidden ? 'Narrator. ' + voice : voice} styleName="face"
       hidden={hidden} onPress={hidden ? onPress : () => { onPress?.(); replay(n => n + 1); }}>
-      {speaker.portrait}<span aria-hidden="true" className="triangle">▶</span>
+      {narrator ? <NarratorSign /> : speaker.portrait}<span aria-hidden="true" className="triangle">▶</span>
       {hidden && <span>{listenLabel ?? 'Listen'}</span>}
     </Play>
     {!hidden && <div>
@@ -285,9 +352,10 @@ interface ConversationProps {
 
 export function Conversation({ take, lines, introduce = [], show = [], pause, split }: ConversationProps) {
   const scope = useId();
+  const { completed } = useSound();
   return <div className="dialogue">
-    <Play clip={take} cues={lines} turn={scope} styleName="action">▶ Play the conversation</Play>
-    {lines.map((item, i) => <Turn key={item.line.id} exchange={item} scope={scope} pause={pause && i === lines.length - 1}
+    <Play clip={take} cues={lines} turn={scope} styleName="action conversation" stopContent="■ Stop the conversation">▶ Play the conversation</Play>
+    {lines.map((item, i) => <Turn key={item.line.id} exchange={item} scope={scope} pause={pause && completed === scope && i === lines.length - 1}
       help={show.includes(i) ? 'first' : 'repeat'} continuation={lines[i - 1]?.speaker === item.speaker}
       first={introduce.includes(item.speaker) && lines.find(other => other.speaker === item.speaker) === item}>
       {split?.index === i ? <span>
@@ -299,18 +367,22 @@ export function Conversation({ take, lines, introduce = [], show = [], pause, sp
 }
 
 /** The learner advances at their own pace, so a long answer cannot be cut off. */
-export function Speaking({ prompts, learner, gaps, learnerFirst = false, firstGap = '…' }: {
+export function Speaking({ prompts, learner, gaps, learnerFirst = false, firstGap = '…', examples, firstExample }: {
   prompts: Exchange[]; learner: Speaker; gaps: string[]; learnerFirst?: boolean; firstGap?: string;
+  examples?: Clip[]; firstExample?: Clip;
 }) {
   const { completed, playing } = useSound();
   const scope = useId();
   const [first, setFirst] = useState(learnerFirst);
-  return <div>
-    {learnerFirst && <div className="pause" data-ready={first && !playing}><Badge person={learner} /> {firstGap}</div>}
+  const sample = (clip: Clip | undefined, index: number) => clip &&
+    <Play clip={clip} hidden styleName="example" label={`Play sample answer ${index}`} stopContent="■ Stop">▶ Example</Play>;
+  return <div className="speaking">
+    {learnerFirst && <div className="pause" data-ready={first && !playing}><Badge person={learner} first /> {firstGap} {sample(firstExample, 1)}</div>}
     {gaps.map((gap, i) => <div key={i} className="speak-pause">
+      {prompts.length > 1 && <b>{i + 1}.</b>}
       {prompts[i] && <Turn exchange={prompts[i]} scope={scope + i} hidden onPress={() => setFirst(false)} />}
       <div className="pause" data-ready={completed === scope + i + prompts[i]?.line.id}>
-        <Badge person={learner} /> {gap}
+        <Badge person={learner} /> {gap} {sample(examples?.[i], i + (learnerFirst ? 2 : 1))}
       </div>
     </div>)}
   </div>;

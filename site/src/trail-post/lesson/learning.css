@@ -62,7 +62,7 @@
 .learning figure > .tile { max-width: 12rem; }
 .learning .pictures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .learning .sound { border: 0; background: transparent; padding: 0; vertical-align: middle; }
-.learning .line { display: inline-flex; flex-direction: column; vertical-align: middle; max-width: 100%; }
+.learning .line { position: relative; display: inline-flex; flex-direction: column; vertical-align: middle; max-width: 100%; }
 .learning .phrase { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 .28em; }
 .learning .word, .learning .choice, .learning .read, .learning .build, .learning .tiles button, .learning output {
   font-size: 1.5rem; font-weight: 650; line-height: 1.5;
@@ -108,7 +108,7 @@
 .learning .alphabet { display: grid; grid-template-columns: repeat(8, 1fr); gap: .45rem; }
 .learning .alphabet button { font-size: 1.15rem; white-space: nowrap; padding-inline: .15rem; }
 .learning .alphabet [data-today=true] { color: var(--brick); font-weight: 800; border: 2px solid; }
-.learning .alphabet [aria-expanded=true] { background: var(--pale); }
+
 .learning .forms, .learning .compare { display: flex; justify-content: center; align-items: center; gap: 2rem; }
 .learning .forms > div { text-align: center; }
 .learning .forms b { display: block; font-size: 3.25rem; line-height: 1.55; }
@@ -292,3 +292,76 @@
 .learning .thumbnail { flex: 0 0 2.85rem; text-align: center; font-size: 1.45rem; }
 .learning .thumbnail .picture { border-radius: .35rem; }
 .learning .thumbnail .tile { max-width: 2.5rem; margin: auto; }
+
+/* Playback sits beside each prompt. Only the outlined choice submits an answer. */
+.learning .action.conversation { min-width: 13.75rem; }
+.learning .conversation[aria-pressed=false]:hover { background-color: var(--accent); }
+.learning .face[aria-pressed=true] .triangle { font-size: 0; }
+.learning .face[aria-pressed=true] .triangle::after { content: '■'; font-size: .72rem; }
+.learning .option:has(.line,.face) { flex: 1 1 100%; justify-content: space-between; }
+.learning .option:has(.line,.face) .choice { order: 2; font-size: .93rem; padding-inline: .5rem; white-space: nowrap; }
+.learning .question .options:has(.face) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.learning .question .option:has(.face) { flex-direction: column; padding: 0; gap: .1rem; }
+.learning .option:has(.face) .choice { width: 100%; }
+.learning .question:has(.options .face) > .turn { padding-top: 1rem; }
+.learning .feedback .retry { font-size: .94rem; font-weight: 650; color: var(--accent); }
+.learning .feedback { margin-top: .5rem; padding-top: .35rem; }
+.learning .beats { justify-content: center; gap: .12rem; font-size: 1.65rem; font-weight: 650; align-items: center; }
+.learning .beats .choice { font: inherit; line-height: 1; background: var(--pale); padding: 0; min-width: 44px; }
+.learning .beats [data-result=right] { outline: 2px solid var(--accent); }
+.learning .beats [data-result=wrong] { outline: 2px dashed var(--brick); }
+.learning .speaking .speak-pause { gap: .35rem; border-bottom: 1px solid var(--rule); }
+.learning .speaking .pause { display: flex; align-items: center; gap: .3rem; }
+.learning .speaking .badge { gap: .2rem; }
+.learning .speaking .example { color: var(--accent); font-weight: 600; min-width: 5rem; font-size: .85rem; }
+.learning .speaking .example[aria-pressed=true] { color: var(--brick); }
+.learning .speaking .face { font-size: .9rem; gap: .35rem; }
+.learning .speaking .pause[data-ready=true] { background: var(--pale); border-radius: 2rem; }
+.learning .aloud .listen { min-width: 2.25rem; min-height: 2.25rem; font-size: .8rem; padding: .25rem; }
+.learning .picture-questions > div { border: 2px solid var(--rule); padding: .5rem; border-radius: 1rem; background: var(--surface); }
+.learning .picture-questions .question { border: 0; padding: .15rem 0; margin: 0; }
+.learning .picture-questions .options { justify-content: space-around; }
+.learning .picture-questions .option:not(:has(.line)) .choice { font-size: 1.18rem; }
+.learning .write-here { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-block: .4rem; }
+.learning .write-here .attempt { display: contents; }
+.learning .write-here > div:last-child, .learning .write-here .model { width: 100%; }
+.learning .write-here .model { order: 1; }
+.learning .copy-pairs { padding: 0; display: flex; gap: .4rem; margin-block: .4rem; list-style: none; }
+.learning .copy-pairs li { flex: 1; }
+.learning .copy-pairs button { width: 100%; height: 100%; text-align: left; font-weight: 650; }
+.learning .copy-pairs button span { display: block; font-size: .88rem; color: var(--accent); }
+.learning .copy-pairs [aria-pressed=true] { background: var(--pale); outline: 2px solid var(--accent); }
+.learning footer a[target]::after { content: ' ↗'; }
+.learning article > .speak-pause .face { align-self: start; margin-top: .55rem; }
+.learning .alphabet [aria-expanded=true] { outline: 2px solid var(--accent); background: var(--pale); color: var(--accent); }
+
+.learning .gloss {
+  position: absolute; z-index: 4; width: max-content; max-width: min(18rem, 90vw);
+  border-radius: .55rem; background: var(--surface); padding: .35rem .65rem;
+  border: 1px solid var(--rule); box-shadow: 0 .25rem .75rem #28150924;
+}
+.learning .gloss .word { font-size: 1rem; }
+.learning .cue { color: var(--accent); font-weight: 650; }
+.learning div.cue { display: flex; width: fit-content; }
+.learning .narrator { background: #18594d; }
+.learning [data-speaking=true] .narrator { background: #175c50; }
+.learning .speaking .badge .sound { min-height: 2rem; }
+.learning .speaking .pause[data-ready=true] .mic { outline: 2px solid var(--brick); }
+.learning .alphabet button.sound { background: var(--surface); border: 1px solid var(--rule); }
+.learning .letter-cards .card .row > div { text-align: center; }
+.learning .letter-cards .card .row > div > small { font-size: .75rem; }
+.learning .letter-cards .card .row { align-items: flex-start; }
+.learning [data-handwriting] svg[aria-label*="to trace"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M5 15l4 4' stroke='%2314594e' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: top .25rem right .25rem; background-size: 1.05rem; background-repeat: no-repeat;
+}
+.learning .self-check { text-align: center; margin-top: .5rem; }
+.learning .self-check b { color: var(--brick); }
+.learning .self-check b + b { color: var(--muted); }
+.learning .beats .choice::after { content: attr(data-index); font-size: .84em; }
+.learning .vowels { justify-content: space-evenly; }
+.learning .vowels .option { flex-direction: column; }
+.learning .vowels .listen { min-width: 2.45rem; min-height: 2.45rem; padding: 0; font-size: .85rem; }
+.learning .vowel-practice summary { background: var(--surface); color: var(--accent); border: 1px solid var(--rule); }
+.learning .complete { border-left: .3rem solid var(--accent); padding-left: .65rem; }
+.learning .complete::before { content: '✓ '; font-weight: 800; color: var(--accent); }

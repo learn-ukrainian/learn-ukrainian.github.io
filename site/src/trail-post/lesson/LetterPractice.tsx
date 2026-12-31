@@ -1,10 +1,33 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import HandwritingGuide from '../../components/HandwritingGuide';
-import Handwriting from '../../components/Handwriting';
+import Handwriting, { BlankPad } from '../../components/Handwriting';
 import { letterGuides } from '../../components/letterGuides';
 import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, joinsLetters, layoutHandwriting, letterImage, stressStrokes, strokeStart } from '../../components/letterStrokes';
-import { Line, VowelVideo, type Clip } from './Speech';
-export { BlankPad } from '../../components/Handwriting';
+import { Line, Play, VowelVideo, type Clip } from './Speech';
+export { BlankPad };
+
+export function WriteHere({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return <div className="write-here">
+    <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>✎ {open ? 'Hide pad' : 'Write'}</button>
+    {children}
+    <div hidden={!open}><BlankPad /></div>
+  </div>;
+}
+
+export function CopyPairs({ pairs }: { pairs: ReactNode[] }) {
+  const [picked, pick] = useState<number>();
+  return <>
+    <ol className="copy-pairs" lang="uk">
+      {pairs.map((pair, i) => <li key={i}>
+        <button type="button" aria-pressed={picked === i} onClick={() => pick(i)}>
+          <span aria-hidden="true">{i + 1}. ✎</span>{pair}
+        </button>
+      </li>)}
+    </ol>
+    {pairs.map((_, i) => <div key={i} hidden={picked !== i}><BlankPad /><BlankPad /></div>)}
+  </>;
+}
 
 export interface Letter {
   upper: string;
@@ -25,19 +48,22 @@ export function Card({ letter, hideMeaning = false }: { letter: Letter; hideMean
       <div><small>Handwriting</small><img alt={`Joined handwriting for ${print}`} src={letterImage(upper === 'Ь' ? lower : print)} /></div>
     </div>
     <div className="row">
-      {sound && !letter.segment && <Line clip={sound} />}
-      <Line clip={word} mark={lower} help={hideMeaning ? 'repeat' : 'first'} />
+      {sound && !letter.segment && <div><small>Sound</small><Line clip={sound} /></div>}
+      <div><small>Word</small><Line clip={word} mark={lower} help={hideMeaning ? 'repeat' : 'first'} /></div>
     </div>
     {letter.segment && <VowelVideo videoId={video} {...letter.segment} />}
-    <a target="_blank" rel="noreferrer" href={`https://www.youtube.com/watch?v=${video}`}>▷ Anna Ohoiko · <span lang="uk">{print}</span> ↗</a>
+    <a target="_blank" rel="noreferrer" href={`https://www.youtube.com/watch?v=${video}`}>Video · Anna Ohoiko · <span lang="uk">{print}</span> ↗</a>
   </div>;
 }
 
-export function Alphabet({ letters }: { letters: Letter[] }) {
+export function Alphabet({ letters, playOnOpen = false }: { letters: Letter[]; playOnOpen?: boolean }) {
   const [picked, choose] = useState<Letter>();
   return <>
     <div className="alphabet" aria-label="Explore the alphabet">
-      {letters.map(letter => <button key={letter.upper} type="button" lang="uk"
+      {letters.map(letter => playOnOpen ? <Play key={letter.upper} clip={letter.sound ?? letter.word}
+        today={letter.today} expanded={picked === letter} onPress={() => choose(letter)}>
+        <span lang="uk">{letter.upper} {letter.lower}</span>
+      </Play> : <button key={letter.upper} type="button" lang="uk"
         data-today={letter.today} aria-expanded={picked === letter} onClick={() => choose(picked === letter ? undefined : letter)}>
         {letter.upper} {letter.lower}
       </button>)}
@@ -68,6 +94,7 @@ export function Writing({ upper, pair, words }: { upper: string; pair: string; w
     <button className="try" type="button" aria-expanded={trying} onClick={() => setTrying(!trying)}>
       {trying ? 'Hide practice' : 'Try it'}
     </button>
+    {trying && <small className="self-check">Self-check · <b>Your ink</b> · <b>Model</b></small>}
   </div>;
 }
 

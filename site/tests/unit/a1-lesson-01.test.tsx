@@ -746,6 +746,8 @@ describe('Spoken lesson 1', () => {
     ontimeupdate?: () => void;
     onended?: () => void;
     pause = vi.fn();
+    removeAttribute = vi.fn();
+    load = vi.fn();
     play = async () => { this.onplaying?.(); };
   }
   let takes: Take[];
@@ -754,6 +756,94 @@ describe('Spoken lesson 1', () => {
     vi.stubGlobal('Audio', Take);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  test('a word gloss keeps the meaning of the whole line available', () => {
+    render(<Speech files={paths} words={vocabulary}><Line clip={lines.pleased} help="repeat" /></Speech>);
+    fireEvent.click(screen.getByRole('button', { name: 'Play ' + lines.pleased.uk }));
+    fireEvent.click(screen.getByRole('button', { name: 'приє́мно!' }));
+    expect(screen.getByText(words.nice.en)).toBeVisible();
+    expect(screen.getByText(lines.pleased.en)).toBeVisible();
+  });
+
+  test('a complete exchange hands over to the learner only after the last voice', () => {
+    render(<Speech files={paths} words={vocabulary}><Conversation {...mates} pause /></Speech>);
+    expect(screen.queryByText('Your turn')).toBeNull();
+    fireEvent.click(screen.getByText(/Play the conversation/));
+    expect(screen.queryByText('Your turn')).toBeNull();
+    act(() => takes[0].onended?.());
+    expect(screen.getByText('Your turn')).toBeVisible();
+  });
+
+  test('vowel previews play without choosing and the revealed isolated answer replays separately', () => {
+    render(<Speech files={paths} words={vocabulary}>
+      <Question number={1} heard={reading(words.u)} options={['а', 'о', 'у']} answer={2}
+        previews={[words.a, words.o, words.u]} example={words.here} />
+    </Speech>);
+    fireEvent.click(screen.getByRole('button', { name: 'Preview ' + words.o.uk }));
+    expect(takes[0].url).toBe(paths['anna-o']);
+    expect(screen.queryByRole('status')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: words.a.uk }));
+    const answer = within(screen.getByRole('status'));
+    fireEvent.click(answer.getByRole('button', { name: words.u.uk }));
+    expect(takes.at(-1)!.url).toBe(paths['anna-u']);
+    fireEvent.click(answer.getByRole('button', { name: words.here.uk }));
+    expect(takes.at(-1)!.url).toBe(paths.tut);
+  });
+
+  test('a learner can stop the whole conversation, clear its portrait and start again', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}><Conversation {...mates} /></Speech>);
+    fireEvent.click(screen.getByText(/Play the conversation/));
+    fireEvent.click(screen.getByRole('button', { name: /Stop/ }));
+    expect(takes[0].pause).toHaveBeenCalledOnce();
+    expect(takes[0].removeAttribute).toHaveBeenCalledWith('src');
+    expect(takes[0].load).toHaveBeenCalledOnce();
+    expect(container.querySelector('[data-speaking=true]')).toBeNull();
+    fireEvent.click(screen.getByText(/Play the conversation/));
+    expect(takes.map(take => take.url)).toEqual([paths[mates.take.id], paths[mates.take.id]]);
+  });
+
+  test('choosing a spoken reply and retrying restores the hidden question and withdraws the group answer', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <SetWithKey count={1} model={<Line clip={lines.matched} />}>
+        <Question number={1} heard={martaAsk} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={1} reply={oleh} />
+      </SetWithKey>
+    </Speech>);
+    fireEvent.click(screen.getByRole('button', { name: 'Reply 1' }));
+    expect(screen.queryByRole('status')).toBeNull();
+    const choose = screen.getByRole('button', { name: 'Choose reply 1' });
+    expect(choose).toHaveTextContent('Choose');
+    fireEvent.click(choose);
+    expect(screen.getByText(lines.matched.en)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}/u);
+    fireEvent.click(screen.getByRole('button', { name: 'Choose reply 2' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+  });
+
+  test('a learner can hear just the missing side of each exchange without revealing the script', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Speaking prompts={[yours.lines[0], yours.lines[2]]} learner={learner} gaps={['…', '…']}
+        examples={[yours.lines[1].line, yours.lines[3].line]} />
+    </Speech>);
+    fireEvent.click(screen.getByRole('button', { name: 'Play sample answer 2' }));
+    expect(takes[0].url).toBe(paths[yours.lines[3].line.id]);
+    expect(container.textContent).not.toContain(yours.lines[3].line.uk);
+  });
+
+  test('tapping a vowel in the unmarked word selects that occurrence of the vowel', () => {
+    const prompt = words.mom.uk.replaceAll('\u0301', '');
+    render(<Speech files={paths} words={vocabulary}>
+      <Question number={1} prompt={prompt} solution={words.mom} pattern="● ○" heard={reading(words.mom)}
+        options={['а₁', 'а₂']} answer={0} />
+    </Speech>);
+    const vowels = screen.getAllByRole('button', { name: /^а[₁₂]$/u });
+    expect(vowels[0].parentElement).toHaveTextContent(prompt);
+    fireEvent.click(vowels[1]);
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    fireEvent.click(vowels[0]);
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+  });
 
   test('capital highlighting distinguishes a capital from the same letter later in the word', () => {
     const { container } = render(<Joined text={lines.momHere.uk} highlightCapitals />);
