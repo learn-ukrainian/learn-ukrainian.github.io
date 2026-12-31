@@ -70,18 +70,20 @@ export const lines = {
   poppyThere: clip('mak-tam', 'Мак там.', 'The poppy is there.'),
   askName: clip('yak-vas-zvaty', 'Як вас зва́ти?', "What's your name?"),
   myName: clip('mene-zvaty', 'Мене́ зва́ти …', 'My name is …'),
-  nameOleh: clip('', 'Мене́ зва́ти Оле́г.', 'My name is Оле́г.'),
+  nameOleh: clip('name-oleh', 'Мене́ зва́ти Оле́г.', 'My name is Оле́г.'),
   blendMom: clip('ma-ma-mama', 'ма　ма　ма́ма', 'mom'),
   blendDad: clip('ta-to-tato', 'та　то　та́то', 'dad'),
   oDad: clip('o-tato', 'о　та́то', 'dad'),
   uHere: clip('u-tut', 'у　тут', 'here'),
   aYes: { ...clip('a-tak', 'а　так', 'yes'), readings: { [words.a.uk]: words.a } },
   matched: clip('match-list', 'Та́то. Тут. Ма́ма. Так.', 'Dad. Here. Mom. Yes.'),
-  built: clip('build-list', 'Ма́ма. Та́то. Тут. Так.', 'Mom. Dad. Here. Yes.'),
-  momPlaces: clip('mom-places', 'Ма́ма тут. Ма́ма там.', 'Mom is here. Mom is there.'),
-  dadPlaces: clip('dad-places', 'Та́то там. Та́то тут.', 'Dad is there. Dad is here.'),
-  poppyPlaces: clip('poppy-places', 'Мак там. Мак тут.', 'The poppy is there. The poppy is here.'),
-  reversePoppies: clip('poppy-reverse', 'Мак тут. Мак там.', 'The poppy is here. The poppy is there.'),
+  reverseFood: clip('kakao-tomat', 'Кака́о. Тома́т.', 'Cocoa. Tomato.'),
+  momPoppy: clip('mom-poppy', 'Ма́ма тут. Мак тут.', 'Mom is here. The poppy is here.'),
+  dadPoppy: clip('dad-poppy', 'Та́то тут. Мак там.', 'Dad is here. The poppy is there.'),
+  dadTone: clip('dad-intonation', 'Та́то там.　Та́то там?', 'Dad is there. Is Dad there?'),
+  momTone: clip('mom-intonation', 'Ма́ма тут.　Ма́ма тут?', 'Mom is here. Is Mom here?'),
+  variant: clip('variant', 'Варіант', 'Option'),
+  nameMarta: clip('name-marta', 'Мене́ зва́ти Ма́рта.', 'My name is Ма́рта.'),
   check: clip('check-name', 'Мене́ зва́ти … А як вас зва́ти?', "My name is … And what's yours?"),
   pleased: clip('duzhe-pryiemno', 'Ду́же приє́мно!', 'Nice to meet you!'),
   back: clip('marta-back', 'А як вас зва́ти?', "And what's your name?"),
@@ -92,6 +94,8 @@ export const reading = (line: Clip): Exchange => exchange(narrator, line);
 export const olehPleased = { ...lines.pleased, id: 'oleh-pleased' };
 export const martaAsk = exchange(marta, { ...lines.askName, id: 'marta-ask' });
 export const martaName = exchange(marta, clip('marta-name', 'Мене́ зва́ти Ма́рта.', 'My name is Ма́рта.'));
+export const ownNames = [exchange(learner, { ...lines.nameMarta, id: 'you-name-marta' }),
+  exchange(learner, { ...lines.nameOleh, id: 'you-name-oleh' })];
 const askBack = clip('', 'Мене́ зва́ти Ма́рта. А як вас зва́ти?', "My name is Marta. And what's your name?");
 
 function conversation(name: string, turns: [Speaker, Clip][], starts: number[] = []) {
@@ -101,27 +105,30 @@ function conversation(name: string, turns: [Speaker, Clip][], starts: number[] =
   }));
   return { take, lines };
 }
-export const wave = conversation('wave', [[marta, words.hi], [learner, words.hi]]);
-export const mates = conversation('mates', [[friend, words.hi], [oleh, words.hi]]);
+export const wave = conversation('wave', [[marta, words.hi], [learner, words.hi]], [0, 1.25]);
+export const mates = conversation('mates', [[friend, words.hi], [oleh, words.hi]], [0, 1.38]);
 export const introduce = conversation('introduce', [
   [learner, lines.askName], [oleh, lines.nameOleh],
   [learner, clip('', 'Ду́же приє́мно! Мене́ зва́ти Ма́рта.', 'Nice to meet you! My name is Ма́рта.')],
-]);
-export const shop = conversation('bookshop', [[visitor, words.hello], [bookseller, words.hello]]);
+], [0, 1.47, 3.45]);
+export const shop = conversation('bookshop', [[visitor, words.hello], [bookseller, words.hello]], [0, 1.3]);
 export const family = conversation('family', [
   [daughter, lines.askMom], [son, lines.yesMom], [daughter, clip('', 'А та́то?', 'What about Dad?')], [son, lines.dadThere],
-]);
+], [0, 0.95, 2.52, 3.5]);
 export const meeting = conversation('meet', [
   [marta, words.hello], [oleh, words.hello], [marta, askBack], [oleh, lines.nameOleh], [marta, lines.pleased],
-]);
+], [0, 1.2, 2.35, 5.21, 6.81]);
 export const read = conversation('read', [
   [daughter, clip('', 'Та́то тут?', 'Is Dad here?')], [son, clip('', 'Так, та́то тут.', 'Yes, Dad is here.')],
   [daughter, clip('', 'А ма́ма?', 'What about Mom?')], [son, lines.momThere],
+], [0, 1.25, 2.77, 3.69]);
+export const phone = conversation('phone', [
+  [daughter, read.lines[0].line], [learner, read.lines[1].line], [daughter, lines.askMom], [learner, lines.yesMom],
 ]);
 export const yours = conversation('your-turn', [
   [oleh, words.hello], [learner, words.hello], [oleh, lines.askName],
   [learner, { ...askBack, en: "My name is Ма́рта. And what's yours?" }], [oleh, lines.nameOleh], [learner, lines.pleased],
-]);
+], [0, 1.69, 3.39, 5.26, 8.67, 10.83]);
 
 const examples: Record<string, Clip> = {
   А: words.mom, М: words.mom, Т: words.dad, О: words.dad, У: words.here, К: words.yes,
@@ -157,11 +164,11 @@ const explore: Record<string, Clip> = {
 export const letters: Letter[] = alphabetRows.map(([upper, lower, , video]) => ({
   upper, lower, video, today: upper in examples, word: examples[upper] ?? explore[upper], sound: sounds[upper],
 }));
-const conversations = [wave, mates, shop, family, meeting, read, yours, introduce];
+const conversations = [wave, mates, shop, family, meeting, read, yours, introduce, phone];
 const people = [marta, oleh, narrator, friend, bookseller, visitor, daughter, son];
 export const vocabulary = [...Object.values(words), ...Object.values(explore), ...people.map(p => p.label)];
 const all = [...vocabulary, ...Object.values(commands), ...Object.values(lines), olehPleased, martaAsk.line, martaName.line,
-  ...conversations.flatMap(group => [group.take, ...group.lines.map(item => item.line)])];
+  ...ownNames.map(item => item.line), ...conversations.flatMap(group => [group.take, ...group.lines.map(item => item.line)])];
 const otherLessons: Record<string, string> = { mak: '02', tam: '03', yak: '04', dobryi: '04', druh: '04', duzhe: '05', mene: '08', zvaty: '08', a: '08', vy: '10' };
 export const paths = Object.fromEntries(all.filter(clip => clip.id).map(({ id }) => [id, `/audio/a1/lesson-${otherLessons[id] ?? '01'}/${id}.mp3`]));
 

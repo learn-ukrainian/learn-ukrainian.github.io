@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 const looks = {
   Marta: ['#bf4027', '#713021', 'long'],
   Oleh: ['#176756', '#362325', 'short'],
+  Pharmacist: ['#fbf5dc', '#4b4c4a', 'glasses'],
   Friend: ['#245d94', '#853d21', 'cap'],
   Bookseller: ['#7a3d66', '#312328', 'bun'],
   Visitor: ['#be571c', '#512821', 'glasses'],
@@ -13,14 +14,14 @@ const looks = {
   Dad: ['#814058', '#50403b', 'beard'],
 } as const;
 export type Person = keyof typeof looks;
-type Pose = 'wave' | 'point' | 'hug' | 'nod' | 'stand';
+type Pose = 'wave' | 'point' | 'across' | 'hug' | 'nod' | 'stand';
 const ink = '#39272a', skin = '#f6bc89', gold = '#ffbe49';
 
-function Figure({ person, pose = 'stand' }: { person: Person; pose?: Pose }) {
+export function Figure({ person, pose = 'stand' }: { person: Person; pose?: Pose }) {
   const [coat, hair, style] = looks[person];
   const glasses = style === 'glasses' || person === 'Bookseller';
-  const arm = { wave: 'M26 94Q49 95 59 55', point: 'M25 92L64 134', hug: 'M25 94L91 97', nod: 'M25 92L37 139', stand: 'M25 92L37 139' }[pose];
-  const [x,y] = { wave: [59,55], point: [64,134], hug: [91,97], nod: [37,139], stand: [37,139] }[pose];
+  const arm = { wave: 'M26 94Q49 95 59 55', point: 'M25 92L64 134', across: 'M25 92L82 94', hug: 'M25 94L91 97', nod: 'M25 92L37 139', stand: 'M25 92L37 139' }[pose];
+  const [x,y] = { wave: [59,55], point: [64,134], across: [82,94], hug: [91,97], nod: [37,139], stand: [37,139] }[pose];
   return <g strokeLinejoin="round" strokeLinecap="round">
     <path d="M-15 148L-19 215M15 148L18 215" stroke="#213e4c" strokeWidth="19" />
     <path d="M-29 225q0 -22 31 -7v7Zm37 0q0 -22 32 -7v7Z" fill={ink} />
@@ -54,6 +55,7 @@ function Figure({ person, pose = 'stand' }: { person: Person; pose?: Pose }) {
     <circle cx={x} cy={y} r="9" fill={skin} />
     {pose === 'wave' && <path d="M54 55L50 40M59 55L60 37M64 55L70 41" stroke={skin} strokeWidth="5" />}
     {pose === 'point' && <path d="M64 134l15 13" stroke={skin} strokeWidth="8" />}
+    {pose === 'across' && <path d="M82 94h19" stroke={skin} strokeWidth="8" />}
     {pose === 'nod' && <path d="M45 17Q59 33 49 51L42 41M49 51L60 47" fill="none" stroke={ink} strokeWidth="4" />}
   </g>;
 }
@@ -67,7 +69,7 @@ export function Portrait({ person }: { person: Person | 'Narrator' }) {
   </svg>;
 }
 
-function At({ who, x, y = 266, scale = 1, flip, pose }: { who: Person; x: number; y?: number; scale?: number; flip?: boolean; pose?: Pose }) {
+export function At({ who, x, y = 266, scale = 1, flip, pose }: { who: Person; x: number; y?: number; scale?: number; flip?: boolean; pose?: Pose }) {
   return <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale}) translate(0 -225)`}><Figure person={who} pose={pose} /></g>;
 }
 
@@ -76,13 +78,14 @@ function View({ alt, children, street = false }: { alt: string; children: ReactN
 }
 
 export function Friends({ men = false }: { men?: boolean }) {
-  return <View street alt="Two friends spot each other in the street and wave.">
-    <At who={men ? "Friend" : "Marta"} x={224} pose="wave" /><At who={men ? "Oleh" : "Friend"} x={412} flip pose="wave" />
+  return <View street alt={men ? "Two friends wave in the street." : "Marta smiles and waves to you."}>
+    <At who={men ? "Friend" : "Marta"} x={men ? 224 : 320} pose="wave" />
+    {men && <At who="Oleh" x={412} flip pose="wave" />}
   </View>;
 }
 
-export function Indoors({ shop = false }: { shop?: boolean }) {
-  return <View alt={shop ? 'A visitor greets a bookseller behind the counter.' : 'Marta and Oleh meet for the first time in class.'}>
+export function Indoors({ shop = false, solo = false }: { shop?: boolean; solo?: boolean }) {
+  return <View alt={solo ? 'Oleh sits with a blank name card.' : shop ? 'A visitor greets a bookseller behind the counter.' : 'Marta and Oleh meet for the first time in class.'}>
     <path fill="var(--art-wall)" d="M0 0H640V290H0Z" />
     <path fill="var(--art-ground)" d="M0 229H640V290H0Z" />
     <path fill="var(--art-window)" stroke="#783521" strokeWidth="12" d="M40 232V44Q128 -4 218 44V232Z" />
@@ -94,20 +97,52 @@ export function Indoors({ shop = false }: { shop?: boolean }) {
         <path d="M3 9h11M3 15h11" stroke="#ffd588" strokeWidth="3" />
       </g>)}
     </g>) : <rect x="290" y="28" width="302" height="143" fill="#275f54" stroke="#884727" strokeWidth="9" />}
-    <At who={shop ? 'Visitor' : 'Marta'} x={203} pose="wave" />
-    <At who={shop ? 'Bookseller' : 'Oleh'} x={449} flip />
+    {!solo && <At who={shop ? 'Visitor' : 'Marta'} x={203} pose="wave" />}
+    <At who={shop ? 'Bookseller' : 'Oleh'} x={solo ? 320 : 449} flip />
     {shop ? <path d="M343 187H640V265H343Z" fill="#b4572b" stroke="#743922" strokeWidth="10" /> :
       <g><path d="M48 174H598V290H48Z" fill="#ad5928" stroke="#743922" strokeWidth="10" />
-        {[148,394].map(x => <rect key={x} x={x} y="187" width="106" height="56" fill="#fff3cf" />)}
+        {(solo ? [239] : [122,368]).map(x => <rect key={x} x={x} y="187" width="162" height="65" fill="#fff3cf" />)}
       </g>}
   </View>;
 }
 
-export function Garden({ far = 'Dad', hug = false, poppy, siblings, tree }: {
-  far?: 'Mom' | 'Dad'; hug?: boolean; poppy?: 'near' | 'far'; siblings?: boolean; tree?: boolean;
+export function Cinema() {
+  return <View alt="Marta waits for you at the cinema in the evening.">
+    <path d="M0 0H640V290H0Z" fill="#19264c" />
+    <path d="M0 230L640 214V290H0Z" fill="#5c5770" />
+    <path d="M100 28A46 46 0 1 0 151 92Q77 90 100 28" fill="#ffe2a0" />
+    <path d="M279 62H600V249H279Z" fill="#9e3734" />
+    <path d="M306 110H560V244H306Z" fill="#4a3041" stroke="#f8a149" strokeWidth="9" />
+    <path d="M435 112V244" stroke="#f8a149" strokeWidth="7" />
+    <path d="M253 23H623V97H253Z" fill="#fab94e" />
+    {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={267 + 26 * i} cy="84" r="6" fill="#fffadc" />)}
+    <path d="M385 34h65v37h-65ZM455 50l27-15v35Z" fill="#513348" />
+    <At who="Marta" x={226} pose="wave" />
+  </View>;
+}
+
+export function Pharmacy() {
+  return <View alt="At noon a pharmacist greets a visitor.">
+    <path d="M0 0H640V290H0Z" fill="var(--art-wall)" />
+    <path d="M52 62H144M98 16V108" stroke="#097849" strokeWidth="34" />
+    <circle cx="554" cy="68" r="48" stroke={ink} strokeWidth="6" fill="#fffadc" />
+    <path d="M554 69V30" stroke={ink} strokeWidth="7" />
+    <text x="554" y="95" fontSize="22" textAnchor="middle" fill={ink}>12:00</text>
+    <At who="Visitor" x={204} />
+    <At who="Pharmacist" x={404} flip pose="wave" />
+    <path d="M315 186H640V290H315Z" fill="#256858" />
+    {[464,506,552].map(x => <g key={x} transform={`translate(${x} 137)`}>
+      <rect width="31" height="48" fill="#fff3cf" /><rect width="31" height="12" y="14" fill="#da562e" />
+    </g>)}
+  </View>;
+}
+
+export function Garden({ far = 'Dad', hug = false, poppy, siblings, tree, son, phone }: {
+  far?: 'Mom' | 'Dad'; hug?: boolean; poppy?: 'near' | 'far'; siblings?: boolean; tree?: boolean; son?: boolean; phone?: boolean;
 }) {
   const close = far === 'Dad' ? 'Mom' : 'Dad';
-  return <View alt={poppy ? `The daughter points to a poppy ${poppy === 'near' ? 'at her feet' : 'across the path'}.` :
+  return <View alt={phone ? 'The daughter calls her brother, who is beside both parents.' :
+    son ? `${close} stands beside the son. ${far} is farther away.` : poppy ? `The daughter points to a poppy ${poppy === 'near' ? 'at her feet' : 'across the path'}.` :
     hug ? 'A daughter hugs her mom.' : `${close} stands beside the daughter. ${far} is farther away, by the tree.`}>
     <path d="M0 136Q111 42 310 116Q483 40 640 92V290H0Z" fill="var(--art-hill)" />
     <path d="M0 186Q209 148 368 182T640 164V290H0Z" fill="#74913f" />
@@ -115,8 +150,20 @@ export function Garden({ far = 'Dad', hug = false, poppy, siblings, tree }: {
     <path d="M560 131V45" stroke="#763c2a" strokeWidth="17" />
     <path d="M560 102C405 71 540 -55 580 11Q689 87 560 102Z" fill="#19594a" />
     <path d="M521 44L547 73M604 46L578 73" fill="none" stroke="#84a149" strokeWidth="6" />
-    {poppy ? <>
-      <At who="Daughter" x={155} pose="point" />
+    {phone ? <>
+      <At who="Daughter" x={98} />
+      <path d="M131 115Q136 162 150 175" stroke="#375895" strokeWidth="20" />
+      <rect x="121" y="72" width="18" height="47" rx="6" fill={ink} />
+      <path d="M151 95H296" stroke={ink} strokeWidth="5" strokeDasharray="9 13" />
+      <At who="Son" x={350} flip /><At who="Mom" x={455} flip /><At who="Dad" x={547} flip />
+      <text x="335" y="39" fontSize="36">🎙️</text>
+    </> : son ? <>
+      <At who={far} x={438} y={134} scale={.49} flip /><At who={close} x={96} />
+      <At who="Son" x={198} pose={poppy === 'near' ? 'point' : poppy === 'far' ? 'across' : 'stand'} />
+      <path d="M224 68l24 -9v28l-24 -9ZM257 57q17 16 0 32" stroke={ink} strokeWidth="5" fill="#ffda82" />
+      {poppy && <g transform={poppy === 'near' ? 'translate(295 252) scale(.6)' : 'translate(526 170) scale(.36)'}><Poppy /></g>}
+    </> : poppy ? <>
+      <At who="Daughter" x={155} pose={poppy === 'near' ? 'point' : 'across'} />
       <g transform={poppy === 'near' ? 'translate(255 249) scale(.6)' : 'translate(526 170) scale(.36)'}><Poppy /></g>
     </> : <>
       {!hug && <At who={far} x={485} y={134} scale={.49} flip />}

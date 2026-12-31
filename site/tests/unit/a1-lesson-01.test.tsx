@@ -24,7 +24,7 @@ import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
-import { Conversation, Line, Speaking, Speech } from '@site/src/trail-post/lesson/Speech';
+import { Conversation, Line, Speaking, Speech, Timed } from '@site/src/trail-post/lesson/Speech';
 import { BuildWord, Question, SetWithKey } from '@site/src/trail-post/lesson/Practice';
 import { Alphabet, Joined } from '@site/src/trail-post/lesson/LetterPractice';
 import { learner, letters, lines, martaAsk, mates, meeting, oleh, paths, vocabulary, words, yours } from '@site/src/data/a1/lessons/lesson-01/sounds';
@@ -157,7 +157,12 @@ describe('A1 lesson 1: what the learner reads', () => {
     const kept = Object.keys(forOtherLessons).map((key) => `${key}.mp3`);
     const own = [...used].map((url) => url.split('/').pop()!);
     expect(own.filter((file) => kept.includes(file))).toEqual([]);
-    expect([...own, ...kept].sort()).toEqual(files);
+    // Keep the published edition's sound set intact. Each additional file must have
+    // both a trial reference and a record in the lesson's register.
+    const register = readFileSync(resolve(__dirname, '../../../plans/a1-course/lessons/lesson-01/recordings.tsv'), 'utf8');
+    const trial = Object.values(paths).filter(url => url.startsWith('/audio/a1/lesson-01/') &&
+      !own.includes(url.split('/').pop()!) && !kept.includes(url.split('/').pop()!) && register.includes(url.slice(1) + '\t'));
+    expect([...own, ...kept, ...trial.map(url => url.split('/').pop()!)].sort()).toEqual(files);
     // The learner hears only Anna Ohoiko and the two computer voices. Other people read in the files kept for other lessons.
     const heard = Object.entries(recordings).filter(([key]) => !(key in forOtherLessons));
     expect([...new Set(heard.flatMap(([, { voice }]) => voice.split(' and ')))].sort()).toEqual(['anna', 'computer-Leda', 'computer-Puck']);
@@ -778,9 +783,35 @@ describe('Spoken lesson 1', () => {
     expect(container.querySelector('[data-ready=true]')).toHaveTextContent(learner.label.uk);
   });
 
+  test('the microphone passes to the learner only after the current speaker has finished', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Speaking prompts={[yours.lines[0], yours.lines[2]]} learner={learner} gaps={['…', '…']} learnerFirst />
+    </Speech>);
+    const lit = () => container.querySelectorAll('[data-ready=true]');
+    const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
+    expect(lit()).toHaveLength(1);
+    for (const prompt of prompts) {
+      fireEvent.click(prompt);
+      expect(lit()).toHaveLength(0);
+      act(() => takes.at(-1)!.onended?.());
+      expect(lit()).toHaveLength(1);
+      expect(prompt.closest('.speak-pause')).toContainElement(lit()[0]);
+    }
+  });
+
+  test('the course checker can identify visible recordings without exposing the hidden reply paths', () => {
+    const { container } = render(<Speech files={paths} sources={paths} words={vocabulary}>
+      <Question number={1} heard={martaAsk} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={1} reply={oleh} />
+    </Speech>);
+    expect(container.querySelector('[data-say]')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Choose reply 2' }));
+    expect(screen.getByRole('button', { name: 'Play Як вас зва́ти?' })).toHaveAttribute('data-say', paths['marta-ask']);
+    expect(screen.getByRole('button', { name: 'вас' })).toHaveAttribute('data-say', paths.vas);
+  });
+
   test('a repeated letter can only be used as often as it was supplied, and the set waits for both attempts', () => {
     const { container } = render(<Speech files={paths} words={vocabulary}>
-      <SetWithKey count={2} model={<Line clip={lines.built} />}>
+      <SetWithKey count={2} model={<Line clip={lines.matched} />}>
         <BuildWord number={1} prompt="Mom" tiles="амма" answer={words.mom} />
         <Question number={2} options={[lines.momHere, lines.dadHere]} answer={1} />
       </SetWithKey>
@@ -796,9 +827,38 @@ describe('Spoken lesson 1', () => {
     fireEvent.click(screen.getByText('Reset'));
     for (const index of [1, 0, 2, 3]) fireEvent.click(tiles[index]);
     expect(slots[0]).toHaveTextContent('Correct');
-    expect(screen.queryByText(lines.built.en)).toBeNull();
+    expect(screen.queryByText(lines.matched.en)).toBeNull();
     fireEvent.click(within(slots[1]).getByText(lines.dadHere.uk));
-    expect(screen.getByText(lines.built.en)).toBeVisible();
+    expect(screen.getByText(lines.matched.en)).toBeVisible();
+  });
+
+  test('building a word from letters keeps the punctuation of the spoken answer out of the tiles', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <BuildWord number={1} prompt="Yes" tiles="кта" answer={{ ...words.yes, uk: 'Так!' }} />
+    </Speech>);
+    const tiles = screen.getAllByRole('button', { name: /^[так]$/u });
+    for (const index of [1, 2, 0]) fireEvent.click(tiles[index]);
+    expect(container.querySelector('.feedback')).toHaveTextContent('Correct');
+    fireEvent.click(screen.getByRole('button', { name: 'Так!' }));
+    expect(takes[0].url).toBe(paths.tak);
+  });
+
+  test('a timed reading highlights only its current part and conceals the handwritten prompt', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Timed clip={lines.parents} parts={[
+        { start: 0, content: <Joined quiz text={words.mom.uk} /> },
+        { start: 1, content: <Joined quiz text={words.dad.uk} /> },
+      ]} />
+    </Speech>);
+    expect(container.innerHTML).not.toMatch(/ма́ма|та́то/iu);
+    fireEvent.click(screen.getByRole('button'));
+    const parts = screen.getAllByRole('img');
+    expect(container.querySelector('[aria-current=true]')).toContainElement(parts[0]);
+    act(() => { takes[0].currentTime = 1.01; takes[0].ontimeupdate?.(); });
+    expect(container.querySelector('[aria-current=true]')).toContainElement(parts[1]);
+    act(() => takes[0].onended?.());
+    expect(container.querySelector('[aria-current=true]')).toBeNull();
+    expect(takes.map(take => take.url)).toEqual([paths[lines.parents.id]]);
   });
 
   test('the optional soft-sign card plays a word containing the softened consonant and the handwritten prompt hides its spelling', () => {

@@ -21,6 +21,7 @@ interface QuestionProps {
   /** A reading question must not give away its words before the first attempt. */
   byEar?: boolean;
   reply?: Speaker;
+  optionLabel?: Clip;
   handwritten?: ReactNode;
   solution?: Clip;
   explanation?: string;
@@ -30,19 +31,20 @@ interface QuestionProps {
 }
 
 export function Question({ number, prompt, heard, options, answer, byEar, reply, handwritten, solution,
-  explanation, focus, pattern, example }: QuestionProps) {
+  explanation, focus, pattern, example, optionLabel }: QuestionProps) {
   const [picked, choose] = useState<number>();
   const attempted = useContext(Attempts);
   const scope = useId();
   const done = picked !== undefined;
   const correct = options[answer];
   return <fieldset className={handwritten ? "question match" : "question"}>
-    <legend>{number}. {prompt}</legend>
+    <legend>{number}.</legend>
+    {prompt && <b className="prompt">{prompt}</b>}
     {heard && <Turn exchange={heard} hidden={!done} />}
     {handwritten}
     <div className="options">
       {options.map((option, i) => {
-        const supported = typeof option !== 'string' && (byEar || done || reply);
+        const supported = typeof option !== 'string' && (byEar || done || !!reply);
         const text = typeof option === 'string' ? option : option.uk;
         const name = reply && !done ? `reply ${i + 1}` : text;
         return <div key={i} className="option" data-result={done && i === answer ? 'right' : i === picked ? 'wrong' : ''}>
@@ -58,8 +60,9 @@ export function Question({ number, prompt, heard, options, answer, byEar, reply,
     </div>
     {done && <div className="feedback" role="status">
       <strong>{answer === picked ? '✓ Correct' : 'Try again'}</strong>
-      <div>Answer {typeof correct === 'string' ?
-        <>{solution && <><Line clip={solution} /> {pattern} — </>}{correct}{example && <> — <Line clip={example} /></>}</> :
+      <div>{optionLabel ? <><Line clip={optionLabel} help="known" /> {answer + 1}.</> : 'Answer'} {typeof correct === 'string' ?
+        <>{solution && <><Line clip={solution} help="repeat" mark={pattern ? 'stress' : undefined} /> {pattern} — </>}
+          {correct}{solution && <> — {solution.en}</>}{example && <> — <Line clip={example} /></>}</> :
         reply ? <Turn exchange={{ speaker: reply, line: correct }} /> : <Line clip={correct} focus={focus} />}</div>
       {explanation && <p>{explanation}</p>}
     </div>}
@@ -71,7 +74,7 @@ export function BuildWord({ number, prompt, tiles, answer }: { number: number; p
   const attempted = useContext(Attempts);
   const attempt = used.map(i => tiles[i]).join('');
   const done = used.length === tiles.length;
-  const target = answer.uk.replaceAll('\u0301', '');
+  const target = answer.uk.replace(/[\u0301.!?,]/gu, '');
   return <fieldset className="question builder">
     <legend>{number}.</legend>
     {prompt}
@@ -87,7 +90,7 @@ export function BuildWord({ number, prompt, tiles, answer }: { number: number; p
       <button type="button" disabled={!used.length} onClick={() => setUsed([])}>Reset</button>
     </div>
     {done && <div className="feedback" role="status">
-      <strong>{attempt === target ? '✓ Correct' : 'Try again'}</strong>
+      <strong>{attempt.toLowerCase() === target.toLowerCase() ? '✓ Correct' : 'Try again'}</strong>
       <div><span lang="uk">{[...target].join(' + ')} → </span><Line clip={answer} /></div>
     </div>}
   </fieldset>;

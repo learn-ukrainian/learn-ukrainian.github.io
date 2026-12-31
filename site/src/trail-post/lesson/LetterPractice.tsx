@@ -79,26 +79,53 @@ export function Trace({ lines }: { lines: string[] }) {
 }
 
 /** Commas occupy a space in the course stroke layout. Draw the punctuation separately. */
-export function Joined({ text, quiz, peaks }: { text: string; quiz?: boolean; peaks?: boolean }) {
+export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbered, tails }: {
+  text: string; quiz?: boolean; peaks?: boolean; stress?: boolean; highlight?: string; numbered?: boolean; tails?: boolean;
+}) {
   const bare = text.replaceAll('\u0301', '').replaceAll(',', ' ');
   const { strokes, width } = layoutHandwriting(bare);
   const joins = new Set<number>();
-  for (let i = 1; i < bare.length; i++) {
-    if (!/[ .]/.test(bare[i - 1] + bare[i])) joins.add(layoutHandwriting(bare.slice(0, i)).strokes.length);
+  const emphasized = new Set<number>();
+  const accents: number[] = [];
+  const commas: number[] = [];
+  const endings: number[] = [];
+  // A lead into an oval can add a separate stroke. Count the drawn prefix for each letter.
+  let start = 0;
+  let index = 0;
+  for (const char of text) {
+    if (char === '\u0301') continue;
+    const prefix = layoutHandwriting(bare.slice(0, index + 1));
+    const end = prefix.strokes.length;
+    if (index && !/[ .]/.test(bare[index - 1] + bare[index])) joins.add(start);
+    if (char === ',') commas.push(prefix.width - 19);
+    if (tails && char === 'а') endings.push(strokes[end - 1].x);
+    if (highlight.toLowerCase().includes(char.toLowerCase())) {
+      for (let i = start; i < end; i++) emphasized.add(i);
+    }
+    start = end;
+    index++;
   }
-  const comma = text.indexOf(',');
-  const stress = text.indexOf('\u0301');
+  if (stress) {
+    for (const match of text.matchAll(/.\u0301/gu)) {
+      const prefix = text.slice(0, match.index).replaceAll('\u0301', '').replaceAll(',', ' ');
+      accents.push(layoutHandwriting(prefix).width + 7);
+    }
+  }
   return <figure className="joined">
     {!quiz && <figcaption lang="uk">{text}</figcaption>}
     <svg viewBox={`0 0 ${width} ${HANDWRITING_HEIGHT}`} role="img" aria-label={quiz ? 'Handwritten word' : `Joins in ${text}`}>
       <path d={`M0 36H${width}M0 60H${width}`} stroke="#9bc3e6" />
       <g transform={HANDWRITING_SLANT} fill="none" strokeLinecap="round" strokeLinejoin="round">
         {strokes.map(({ d, x }, i) => <g key={i} transform={`translate(${x} 0)`}>
-          <path d={d} stroke="#12305c" strokeWidth="2.8" />
+          <path d={d} stroke={emphasized.has(i) ? '#b03822' : '#12305c'} strokeWidth="2.8" />
           {!quiz && joins.has(i) && <circle cx={strokeStart(d)[0]} cy={strokeStart(d)[1]} r="5" stroke="#be4022" strokeWidth="1.6" />}
         </g>)}
-        {comma > 0 && <path d={`M${layoutHandwriting(bare.slice(0, comma)).width + 3} 57q1 6 -4 9`} stroke="#12305c" strokeWidth="3" />}
-        {quiz && stress > 0 && <path d={`M${layoutHandwriting(bare.slice(0, stress - 1)).width + 7} 29l6 -9`} stroke="#a12f1c" strokeWidth="2.5" />}
+        {commas.map(x => <path key={x} d={`M${x} 57q1 6 -4 9`} stroke="#12305c" strokeWidth="3" />)}
+        {accents.map(x => <path key={x} d={`M${x} 29l6 -9`} stroke="#a12f1c" strokeWidth="2.5" />)}
+        {endings.map(x => <path key={x} d="M26 36V53C26 58 28 60 31 60C34 60 36 57 38 53"
+          transform={`translate(${x} 0)`} stroke="#b03822" strokeWidth="3.3" />)}
+        {numbered && strokes.slice(0, 3).map(({ d, x }, i) => <text key={i} x={x + strokeStart(d)[0] - 3}
+          y="76" fontSize="12" fontWeight="bold" fill="#b03822">{i + 1}</text>)}
         {peaks && <path transform={`translate(${strokes[0].x} 0)`} stroke="#c04324" strokeWidth="3.6"
           d={text === 'м' ? 'M15 43L18 36V43M31 43L34 36V43' : 'M14 42Q22 29 26 43M30 42Q39 29 42 43'} />}
       </g>

@@ -24,6 +24,8 @@ export type AudioFiles = Record<string, string>;
 type Playing = { button: string; turn?: string };
 interface Player {
   files: AudioFiles;
+  sources?: AudioFiles;
+  completed?: string;
   playing?: Playing;
   error?: string;
   play: (button: string, url: string, options: Playback) => void;
@@ -32,7 +34,7 @@ interface Player {
 
 interface Playback {
   turn?: string;
-  cues?: Exchange[];
+  cues?: { start?: number; line: Pick<Clip, 'id'> }[];
   onEnd?: () => void;
 }
 
@@ -45,8 +47,9 @@ const useSound = () => {
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{Script=Cyrillic}]/gu, '');
 
 /** Embedded recordings work from file: URLs. A new play always retires the preceding take. */
-export function Speech({ files, words, children }: { files: AudioFiles; words: Clip[]; children: ReactNode }) {
+export function Speech({ files, sources, words, children }: { files: AudioFiles; sources?: AudioFiles; words: Clip[]; children: ReactNode }) {
   const audio = useRef<HTMLAudioElement | null>(null);
+  const [completed, setCompleted] = useState<string>();
   const [playing, setPlaying] = useState<Playing>();
   const [error, setError] = useState<string>();
   const vocabulary = useMemo(() => new Map(words.map(w => [plain(w.uk), w])), [words]);
@@ -58,30 +61,42 @@ export function Speech({ files, words, children }: { files: AudioFiles; words: C
     audio.current?.pause();
     audio.current = null;
     setError(undefined);
+    setCompleted(undefined);
     setPlaying(undefined);
     if (playing?.button === button) return;
     const take = new Audio(url);
     audio.current = take;
+    let highlighted: string | undefined;
     const update = () => {
       if (audio.current !== take) return;
       const active = cues?.findLast(line => line.start !== undefined && line.start <= take.currentTime);
       const current = active ? turn + active.line.id : turn;
-      setPlaying(prev => prev?.button === button && prev.turn === current ? prev : { button, turn: current });
+      if (current === undefined || highlighted !== current) {
+        highlighted = current;
+        setPlaying({ button, turn: current });
+      }
     };
     const finish = (failed: boolean) => {
       if (audio.current !== take) return;
       audio.current = null;
       setPlaying(undefined);
       if (failed) setError(button);
-      else onEnd?.();
+      else { setCompleted(turn); onEnd?.(); }
     };
-    take.onplaying = update;
+    // timeupdate alone can skip a short syllable. Sample the media clock only
+    // while this take owns the player, and re-render only at a change of part.
+    const follow = () => {
+      if (audio.current !== take) return;
+      update();
+      if (cues && !take.paused) requestAnimationFrame(follow);
+    };
+    take.onplaying = follow;
     if (cues) take.ontimeupdate = update;
     take.onended = () => finish(false);
     take.onerror = () => finish(true);
     void take.play().catch(() => finish(true));
   };
-  return <Sound value={{ files, playing, error, play, words: vocabulary }}>{children}</Sound>;
+  return <Sound value={{ files, sources, completed, playing, error, play, words: vocabulary }}>{children}</Sound>;
 }
 
 interface PlayProps extends Playback {
@@ -89,19 +104,35 @@ interface PlayProps extends Playback {
   children?: ReactNode;
   label?: string;
   styleName?: string;
+  hidden?: boolean;
   onPress?: () => void;
 }
 
-export function Play({ clip, children, label, onPress, styleName = '', ...options }: PlayProps) {
-  const { files, playing, play, error } = useSound();
+export function Play({ clip, children, label, onPress, hidden, styleName = '', ...options }: PlayProps) {
+  const { files, sources, playing, play, error } = useSound();
   const id = useId();
   const url = files[clip.id];
   const active = playing?.button === id;
   return <button type="button" className={`sound ${styleName}`} aria-pressed={active} disabled={!url && !onPress}
+    data-say={url && !hidden ? sources?.[clip.id] : undefined} data-whole={options.cues ? true : undefined}
     aria-label={label} onClick={() => { onPress?.(); if (url) play(id, url, options); }}>
     {children ?? <span aria-hidden="true">{active ? '■' : '▶'}</span>}
     {error === id && <small role="alert">Couldn’t play. Try again.</small>}
   </button>;
+}
+
+/** Mark the active syllable, word or number without adding a transcript of the recording. */
+export function Timed({ clip, parts, label = 'Play the recording' }: {
+  clip: Clip; parts: { start: number; content: ReactNode }[]; label?: string;
+}) {
+  const scope = useId();
+  const { playing } = useSound();
+  const cues = parts.map(({ start }, i) => ({ start, line: { id: String(i) } }));
+  return <div className="row timed">
+    <Play clip={clip} cues={cues} turn={scope} styleName="listen" label={label} />
+    {parts.map(({ content }, i) =>
+      <div key={i} aria-current={playing?.turn === scope + i}>{content}</div>)}
+  </div>;
 }
 
 /** First presentation, later encounter, familiar expression, or an unanswered listening option. */
@@ -128,7 +159,7 @@ export function Line({ clip, text = clip.uk, mark, turn, help = 'first', focus, 
   }
   return <span className="line">
     <span className="phrase">
-      {(!portrait && help !== 'known') &&
+      {(!portrait && (help !== 'known' || (!single && hint))) &&
         <Play clip={clip} turn={turn} styleName="listen" label={`Play ${text}`} onPress={() => show(clip.en)} />}
       {parts.map((part, i) => {
         if (!plain(part)) return <span key={i}>{part}</span>;
@@ -138,7 +169,7 @@ export function Line({ clip, text = clip.uk, mark, turn, help = 'first', focus, 
         return <Fragment key={i}>{i > 0 && ' '}
           <Play clip={word} label={part} turn={single ? turn : undefined} styleName={highlighted ? 'word focus' : 'word'} onPress={() => show(word.en)}>
             <span lang="uk">{mark ? part.split(/(?=\p{Script=Cyrillic})/u).map((bit, j) =>
-              mark.includes(plain(bit)) ? <mark key={j}>{bit}</mark> : bit) : part}</span>
+              (mark === 'stress' ? bit.includes('\u0301') : mark.includes(plain(bit))) ? <mark key={j}>{bit}</mark> : bit) : part}</span>
           </Play>
         </Fragment>;
       })}
@@ -160,8 +191,10 @@ interface TurnProps {
   first?: boolean;
   help?: Help;
   pause?: boolean;
+  reply?: ReactNode;
   continuation?: boolean;
   listenLabel?: string;
+  onPress?: () => void;
   focus?: string;
   scope?: string;
   hidden?: boolean;
@@ -169,17 +202,17 @@ interface TurnProps {
   children?: ReactNode;
 }
 
-export function Turn({ exchange, hidden, first, help = 'first', pause, continuation, listenLabel, focus, scope, onEnd, children }: TurnProps) {
-  const [translated, translate] = useState(false);
+export function Turn({ exchange, hidden, first, help = 'first', pause, reply, continuation, listenLabel, onPress, focus, scope, onEnd, children }: TurnProps) {
+  const [plays, replay] = useState(0);
   const [named, name] = useState(false);
-  const { playing } = useSound();
+  const { playing, completed } = useSound();
   const { speaker, line } = exchange;
   const id = useId();
   const turn = scope ? scope + line.id : id;
   const voice = hidden ? listenLabel ?? 'Play the prompt' : `Play ${line.uk}`;
   return <div className="turn" data-speaking={playing?.turn === turn}>
     <Play clip={line} turn={turn} onEnd={onEnd} label={voice} styleName="face"
-      onPress={hidden ? undefined : () => translate(true)}>
+      hidden={hidden} onPress={hidden ? onPress : () => { onPress?.(); replay(n => n + 1); }}>
       {speaker.portrait}<span aria-hidden="true" className="triangle">▶</span>
       {hidden && <span>{listenLabel ?? 'Listen'}</span>}
     </Play>
@@ -187,8 +220,9 @@ export function Turn({ exchange, hidden, first, help = 'first', pause, continuat
       {!continuation && <Play clip={speaker.label} styleName="who" onPress={() => name(true)}>
         <span lang="uk">{speaker.label.uk}</span>{(first || named) && ' · ' + speaker.label.en}
       </Play>}
-      {children ?? <Line clip={line} turn={turn} help={translated ? 'first' : help} portrait focus={focus} />}
+      {children ?? <Line key={plays} clip={line} turn={turn} help={plays ? 'first' : help} portrait focus={focus} />}
       {pause && <small className="pause">Your turn</small>}
+      {reply && <div className="pause" data-ready={completed === turn}>{reply}</div>}
     </div>}
   </div>;
 }
@@ -197,15 +231,16 @@ interface ConversationProps {
   take: Clip;
   lines: Exchange[];
   introduce?: Speaker[];
+  pause?: boolean;
   show?: number[];
   split?: { index: number; first: Clip; second: Clip };
 }
 
-export function Conversation({ take, lines, introduce = [], show = [], split }: ConversationProps) {
+export function Conversation({ take, lines, introduce = [], show = [], pause, split }: ConversationProps) {
   const scope = useId();
   return <div className="dialogue">
     <Play clip={take} cues={lines} turn={scope} styleName="action">▶ Play the conversation</Play>
-    {lines.map((item, i) => <Turn key={item.line.id} exchange={item} scope={scope}
+    {lines.map((item, i) => <Turn key={item.line.id} exchange={item} scope={scope} pause={pause && i === lines.length - 1}
       help={show.includes(i) ? 'first' : 'repeat'} continuation={lines[i - 1]?.speaker === item.speaker}
       first={introduce.includes(item.speaker) && lines.find(other => other.speaker === item.speaker) === item}>
       {split?.index === i ? <span>
@@ -217,12 +252,21 @@ export function Conversation({ take, lines, introduce = [], show = [], split }: 
 }
 
 /** The learner advances at their own pace, so a long answer cannot be cut off. */
-export function Speaking({ prompts, learner, gaps }: { prompts: Exchange[]; learner: Speaker; gaps: string[] }) {
-  const [active, setActive] = useState(prompts.length ? -1 : 0);
-  return <div>{gaps.map((gap, i) => <div key={i} className="speak-pause">
-    {prompts[i] && <Turn exchange={prompts[i]} hidden onEnd={() => setActive(i)} />}
-    <div className="pause" data-ready={active === i}><Badge person={learner} /> {gap}</div>
-  </div>)}</div>;
+export function Speaking({ prompts, learner, gaps, learnerFirst = false, firstGap = '…' }: {
+  prompts: Exchange[]; learner: Speaker; gaps: string[]; learnerFirst?: boolean; firstGap?: string;
+}) {
+  const { completed, playing } = useSound();
+  const scope = useId();
+  const [first, setFirst] = useState(learnerFirst);
+  return <div>
+    {learnerFirst && <div className="pause" data-ready={first && !playing}><Badge person={learner} /> {firstGap}</div>}
+    {gaps.map((gap, i) => <div key={i} className="speak-pause">
+      {prompts[i] && <Turn exchange={prompts[i]} scope={scope + i} hidden onPress={() => setFirst(false)} />}
+      <div className="pause" data-ready={completed === scope + i + prompts[i]?.line.id}>
+        <Badge person={learner} /> {gap}
+      </div>
+    </div>)}
+  </div>;
 }
 
 const icons = { listen: '🎧', repeat: '🔁', read: '📖', write: '✍️' };

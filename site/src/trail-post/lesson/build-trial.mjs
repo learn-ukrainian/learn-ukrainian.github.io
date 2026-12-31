@@ -31,7 +31,7 @@ await build({
   stdin: entry(`
     import { renderToString } from 'react-dom/server';
     export { paths, readings } from './sounds';
-    export const render = files => renderToString(<Trial files={files} />);
+    export const render = (files, sources) => renderToString(<Trial files={files} sources={sources} />);
   `),
 });
 const { render, paths, readings } = (await import(pathToFileURL(server))).default;
@@ -54,13 +54,16 @@ for (const [id, url] of Object.entries(paths)) {
   copyFileSync(src, file);
 }
 const alternatives = Object.entries(readings).filter(([id, other]) => !audio[id] && audio[other]);
+const sources = { ...paths };
+for (const [id, other] of alternatives) sources[id] = paths[other];
 const { outputFiles } = await build({
   ...settings, write: false, outfile: resolve(dist, 'trial.js'),
   stdin: entry(`
     import { hydrateRoot } from 'react-dom/client';
     const files = ${JSON.stringify(audio)};
     for (const [id, other] of ${JSON.stringify(alternatives)}) files[id] = files[other];
-    hydrateRoot(document.getElementById('lesson'), <Trial files={files} />);
+    const sources = ${JSON.stringify(sources)};
+    hydrateRoot(document.getElementById('lesson'), <Trial files={files} sources={sources} />);
   `),
 });
 const content = suffix => outputFiles.find(file => file.path.endsWith(suffix)).text;
@@ -70,7 +73,7 @@ const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Ukrainian · A1 · Lesson ${Number(number)}</title>
 <style>body{margin:0}${content('.css')}</style></head>
-<body><div id="lesson">${render(files)}</div><script>${content('.js').replaceAll(/<\/script/gi, '<\\/script')}</script></body></html>`;
+<body><div id="lesson">${render(files, sources)}</div><script>${content('.js').replaceAll(/<\/script/gi, '<\\/script')}</script></body></html>`;
 writeFileSync(resolve(page, 'index.html'), html);
 writeFileSync(resolve(dist, 'index.html'), `<a href="./a1/${name}/">Lesson ${Number(number)}</a>`);
 writeFileSync(resolve(dist, 'missing.txt'), missing.join('\n') + '\n');
