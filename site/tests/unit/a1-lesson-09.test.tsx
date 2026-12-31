@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import Quiz from '@site/src/components/Quiz';
 import Trial from '@site/src/data/a1/lessons/lesson-09/Trial';
 import { paths, recordings as meetupRecordings } from '@site/src/data/a1/lessons/lesson-09/sounds';
@@ -114,7 +114,7 @@ test('an answer that is a line of a scene cannot play only a part, or play it in
   expect(exercises.slips[3].sounds[0].text).toBe('мої́ дру́зі');
 });
 
-test('the meetup accepts each keyed choice after a wrong attempt and holds back the matched photos until all three attempts', () => {
+test('the meetup accepts each keyed choice after a wrong attempt and holds back the matched photos until all three answers are settled', () => {
   const { container } = render(<Trial files={paths} />);
   const answers = [
     'Фо́то Б.', 'Оде́са.', 'Рома́н.', 'В', 'А', 'Г', 'Б',
@@ -135,9 +135,12 @@ test('the meetup accepts each keyed choice after a wrong attempt and holds back 
     if (i < 3) expect(caption()).toBeNull();
     fireEvent.click(choices()[(key + 1) % choices().length]);
     expect(within(question).getByRole('status')).toHaveTextContent('Try again');
-    if (i === 2) expect(caption()).toBeEnabled();
+    if (i === 2) expect(caption()).toBeNull();
     fireEvent.click(choices()[key]);
     expect(within(question).getByRole('status')).toHaveTextContent('Correct');
+    if (i === 2) expect(caption()).toBeEnabled();
+    fireEvent.click(choices()[(key + 1) % choices().length]);
+    expect(choices()[key]).toHaveAttribute('aria-pressed', 'true');
   });
 });
 
@@ -150,9 +153,12 @@ test('each stress caption hides its accent until a vowel is tried and accepts th
     expect(within(quiz).queryByRole('status')).toBeNull();
     fireEvent.click(quiz.querySelector('mark button')!);
     expect(within(quiz).getByRole('status')).toHaveTextContent('Try again');
-    expect(within(quiz).getByRole('status')).toHaveTextContent(key);
+    expect(within(quiz).getByRole('status')).not.toHaveTextContent(key);
     fireEvent.click(within(quiz).getByRole('button', { name: key.split(' — ')[1].slice(0, -1) }));
     expect(within(quiz).getByRole('status')).toHaveTextContent('Correct');
+    fireEvent.click(quiz.querySelector('mark button')!);
+    expect(within(quiz).getByRole('status')).toHaveTextContent('Correct');
+    expect(within(quiz).getByRole('status')).toHaveTextContent(key);
     if (index < keys.length - 1) fireEvent.click(within(quiz).getByRole('button', { name: /Next/ }));
   });
 });
@@ -192,4 +198,60 @@ test('the word list plays each assigned line, leaves silent entries alone and ke
       expect(clip?.uk).toBe(words[i].line);
     }
   });
+});
+
+test('covering the signs leaves the desk questions and dictation accessible', () => {
+  const { container } = render(<Trial files={paths} />);
+  const directions = within(container.querySelector<HTMLElement>('#directions')!);
+  const [cover] = directions.getAllByRole('button', { name: 'Hide words' });
+  fireEvent.click(cover);
+  expect(directions.queryByRole('table')).toBeNull();
+  expect(directions.getAllByRole('group')).toHaveLength(6);
+  expect(directions.getAllByRole('button', { name: 'Narrator. Play the prompt' })).toHaveLength(4);
+  fireEvent.click(directions.getByRole('button', { name: 'Show words' }));
+  expect(directions.getByRole('table')).toBeVisible();
+});
+
+test('isolated readings use human recordings without changing the voices in the scene', () => {
+  const { container } = render(<Trial files={paths} sources={paths} />);
+  const audio = (selector: string) => container.querySelector(selector)?.getAttribute('data-say');
+  expect(audio('#welcome h2 button')).toBe('/audio/a1/lesson-01/dobryi-den.mp3');
+  expect(audio('#welcome .dialogue .face')).toBe('/audio/a1/lesson-09/welcome-1.mp3');
+  expect(audio('#welcome .cue [aria-label="Повторі́ть."]')).toBe('/audio/a1/lesson-01/povtorit.mp3');
+  expect(audio('#words li button')).toBe('/audio/a1/lesson-01/dobryi-den.mp3');
+  expect(audio('#words li:nth-child(6) button')).toBe('/audio/a1/lesson-02/diakuiu.mp3');
+});
+
+test('one play introduces the friend in two takes, with a half-second pause after Roman replies', () => {
+  const started: string[] = [];
+  let ended: (() => void) | undefined;
+  class Take {
+    constructor(public src: string) {}
+    onended?: () => void;
+    play = async () => { started.push(this.src); ended = this.onended; };
+    pause() {}
+    removeAttribute() {}
+    load() {}
+  }
+  vi.stubGlobal('Audio', Take);
+  vi.useFakeTimers();
+  try {
+    const { container } = render(<Trial files={paths} sources={paths} />);
+    const scene = container.querySelectorAll<HTMLElement>('#friends .dialogue')[0];
+    const play = within(scene).getByRole('button', { name: /Play the conversation/ });
+    expect(scene.querySelectorAll('.turn')).toHaveLength(8);
+    fireEvent.click(play);
+    const first = '/audio/a1/lesson-09/conversation-lesson-09-friend-a.mp3';
+    const second = '/audio/a1/lesson-09/conversation-lesson-09-friend-b.mp3';
+    expect(started).toEqual([first]);
+    act(() => { ended?.(); vi.advanceTimersByTime(499); });
+    expect(started).toEqual([first]);
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(started).toEqual([first, second]);
+    act(() => { ended?.(); });
+    expect(play).toHaveAttribute('aria-pressed', 'false');
+  } finally {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  }
 });

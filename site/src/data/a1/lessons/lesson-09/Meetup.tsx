@@ -126,18 +126,14 @@ export function Visitor() {
 }
 
 export function Phone() {
-  return <Frame alt="Roman, in a yellow cap, has a phone to his ear. Your hand waves across the crowded gallery.">
+  return <Frame alt="Roman, in a yellow cap, has a phone to his ear. Emma waves across the crowded gallery.">
     <Room />
     <At who="Friend" x={358} y={228} scale={.9} />
     <rect x="376" y="48" width="22" height="51" rx="6" fill="#19273b" transform="rotate(-13 387 74)" />
     <path d="M385 109L410 124L394 87" stroke="#245d94" strokeWidth="18" fill="none" />
     <circle cx="393" cy="85" r="10" fill={skin} />
     <At who="Visitor" x={203} y={309} scale={1.02} flip /><At who="Mom" x={536} y={342} scale={1.26} flip />
-    <g transform="rotate(-13 77 219)" stroke={skin}>
-      <path d="M87 310V190" strokeWidth="46" /><path d="M57 203L46 129M78 198L74 109M98 191L105 119M112 201L130 147" strokeWidth="17" />
-      <ellipse cx="87" cy="207" rx="40" ry="43" fill={skin} />
-    </g>
-    <path d="M22 124Q8 154 18 174M128 85Q151 91 164 117" stroke={ink} fill="none" strokeWidth="6" />
+    <At who="Daughter" x={79} y={329} scale={1.28} pose="wave" />
   </Frame>;
 }
 
@@ -158,19 +154,26 @@ function PhonePicture({ x, subject }: { x: number; subject: 'friends' | 'Mom' | 
 }
 
 export function Friends({ pointing = false }: { pointing?: boolean }) {
-  return <Frame alt={pointing ? 'Marta points at the man in green in the photo.' : 'Roman shows a photo of two friends. The man in green comes over to join him.'} width={pointing ? 425 : 640}>
+  return <Frame alt={pointing ? 'Marta points at the man in green in the photo.' : 'Roman shows Emma a photo. The man in green comes over to join them.'} width={pointing ? 425 : 640}>
     <Room />
-    {!pointing && <><At who="Friend" x={82} pose="across" /><PhonePicture x={225} subject="friends" />
-      <path d="M341 0V290" stroke={milk} strokeWidth="9" /><At who="Friend" x={403} /><At who="Oleh" x={564} flip pose="wave" /></>}
+    {!pointing && <>
+      <At who="Friend" x={53} y={243} scale={.79} pose="across" />
+      <At who="Daughter" x={279} y={241} scale={.79} flip />
+      <g transform="translate(165 47) scale(.71)"><PhonePicture x={0} subject="friends" /></g>
+      <path d="M336 0V290" stroke={milk} strokeWidth="9" />
+      <At who="Friend" x={388} y={242} scale={.78} />
+      <At who="Daughter" x={467} y={259} scale={.85} />
+      <At who="Oleh" x={579} y={244} scale={.83} flip pose="wave" />
+    </>}
     {pointing && <><PhonePicture x={122} subject="friends" /><At who="Marta" x={309} flip pose="across" />
       <path d="M224 135L175 135" stroke={skin} strokeWidth="14" /></>}
   </Frame>;
 }
 
 export function Family() {
-  return <Frame alt="Marta shows three photos on her phone to you and Oleh, one after another." height={415}>
-    <Room /><At who="Daughter" x={154} y={230} scale={.94} /><At who="Marta" x={315} y={218} scale={.9} pose="point" />
-    <At who="Oleh" x={489} y={230} scale={.94} flip />
+  return <Frame alt="Marta shows three photos on her phone to Emma, one after another." height={415}>
+    <Room /><At who="Daughter" x={233} y={230} scale={.94} /><At who="Marta" x={403} y={218} scale={.9} flip pose="across" />
+    <rect x="300" y="92" width="38" height="62" rx="6" fill={ink} /><rect x="305" y="97" width="28" height="49" fill="#a2d4c8" />
     <rect y="158" width="640" height="257" fill="var(--art-ground)" />
     <g transform="translate(34 148) scale(.93)">
       <PhonePicture x={102} subject="Mom" /><PhonePicture x={308} subject="Dad" /><PhonePicture x={514} subject="cat" />
@@ -180,8 +183,8 @@ export function Family() {
 
 export function Camera({ scene }: { scene: 'before' | 'hidden' | 'after' }) {
   const before = scene === 'before';
-  return <Frame alt={scene === 'hidden' ? 'The display panel blocks your view of the family.' :
-    before ? 'Mom is near you and Dad is by the distant window.' : 'Dad is by the camera and Mom is by the window.'}>
+  return <Frame alt={scene === 'hidden' ? 'Emma moves behind the camera. The screen hides the parents.' :
+    before ? 'Mom is near Emma and Dad is by the distant window.' : 'Dad is by the camera and Mom is by the window.'}>
     <Room bare />
     <rect x="443" y="16" width="175" height="157" fill="var(--art-window)" stroke="#783521" strokeWidth="10" />
     <path d="M531 19V170M447 79H612" stroke="#783521" strokeWidth="7" />
@@ -195,6 +198,7 @@ export function Camera({ scene }: { scene: 'before' | 'hidden' | 'after' }) {
     </>}
     <rect x={scene === 'hidden' ? 97 : 213} y="13" width={scene === 'hidden' ? 362 : 62} height="240" fill="#935035" stroke="#653524" strokeWidth="6" />
     {scene === 'hidden' && <Print subject="poppy" x={136} y={38} scale={.64} />}
+    {!before && <At who="Daughter" x={scene === 'hidden' ? 322 : 248} y={270} scale={.94} pose="point" />}
     <At who="Marta" x={scene === 'hidden' ? 526 : 385} y={260} scale={.91} flip pose={before ? 'point' : 'wave'} />
     <g transform={`translate(${before ? 309 : scene === 'hidden' ? 330 : 206} ${before ? 141 : 178})`}>
       <path d="M0 17L-41 135M0 17L42 135M0 16V134" stroke="#263846" strokeWidth="8" />

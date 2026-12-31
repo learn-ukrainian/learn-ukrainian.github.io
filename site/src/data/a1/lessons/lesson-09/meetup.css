@@ -56,3 +56,12 @@
   .meetup .question .option { padding: .1rem; }
   .meetup .question .choice { font-size: 1.12rem; }
 }
+
+.meetup .plan { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; align-items: center; }
+.meetup .plan .picture { width: 100%; margin: 0; }
+.meetup .dictation > div:first-child { max-width: 32rem; margin-inline: auto; }
+@media (max-width: 540px) {
+  .meetup .plan { grid-template-columns: 1fr; justify-items: center; }
+  .meetup .plan .picture:first-child { max-height: 23vh; }
+  .meetup .plan .picture:last-child { max-height: 14vh; }
+}

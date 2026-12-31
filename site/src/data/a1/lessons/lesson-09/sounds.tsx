@@ -12,6 +12,7 @@ type Recording = [speaker: Role, text: string, meaning: string, existingFile?: s
 // The full takes and their individual turns have different playback controls.
 // A repeated turn still has its own position in the take.
 const clips = {
+  'name-intro': ['Narrator', 'Мене́ зва́ти', 'My name is …', '/audio/a1/lesson-01/mene-zvaty.mp3'],
   'welcome-1': ['Marta', 'До́брий день!', 'Hello! (polite, during the day)'],
   'welcome-2': ['Olena', 'До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?', 'Hello! My name is Olena. What’s your name?'],
   'welcome-3': ['Marta', 'Мене́ зва́ти Ма́рта.', 'My name is Marta.'],
@@ -51,9 +52,9 @@ const clips = {
   'friends-2': ['Emma', 'Це Оле́г. Рома́н і Оле́г — дру́зі.', 'This is Oleh. Roman and Oleh are friends.'],
   'family-1': ['Emma', 'Хто це?', 'Who’s this?'],
   'family-2': ['Marta', 'Це ма́ма.', 'This is Mom.'],
-  'family-3': ['Oleh', 'А це?', 'And this?'],
+  'family-3': ['Emma', 'А це?', 'And this?'],
   'family-4': ['Marta', 'Це та́то.', 'This is Dad.'],
-  'family-5': ['Oleh', 'А це?', 'And this?'],
+  'family-5': ['Emma', 'А це?', 'And this?'],
   'family-6': ['Marta', 'Це мій кіт.', 'This is my cat.'],
   'family-7': ['Emma', 'Га́рний кіт!', 'What a lovely cat!'],
   'parents-1': ['Marta', 'Та́то тут?', 'Is Dad here?'],
@@ -226,7 +227,7 @@ const clips = {
   'read-79': ['Narrator', 'А ти?', 'And you?'],
   'read-80': ['Narrator', 'Слу́хайте.', 'Listen.', '/audio/a1/lesson-01/slukhaite.mp3'],
   'read-81': ['Narrator', 'Чита́йте.', 'Read.', '/audio/a1/lesson-01/chytaite.mp3'],
-  'read-82': ['Narrator', 'Повто́рюйте.', 'Repeat.', '/audio/a1/lesson-01/povtoriuite.mp3'],
+  'read-82': ['Narrator', 'Повторі́ть.', 'Repeat.', '/audio/a1/lesson-01/povtorit.mp3'],
   'read-83': ['Narrator', 'Відповіда́йте.', 'Answer.'],
   'read-84': ['Narrator', 'Переві́рте.', 'Check.'],
   'read-85': ['Narrator', 'Пиші́ть.', 'Write.', '/audio/a1/lesson-01/pyshit.mp3'],
@@ -249,7 +250,7 @@ const clips = {
   'word-250': ['Narrator', 'до́брий', 'good', '/audio/a1/lesson-04/dobryi.mp3'],
   'word-251': ['Narrator', 'день', 'day', '/audio/a1/lesson-01/den.mp3'],
   'word-252': ['Narrator', 'як', 'how', '/audio/a1/lesson-04/yak.mp3'],
-  'word-253': ['Narrator', 'вас', 'you (polite or plural)', '/audio/a1/lesson-01/vas-natural.mp3'],
+  'word-253': ['Narrator', 'вас', 'you (polite or plural)', '/audio/a1/lesson-01/vas.mp3'],
   'word-254': ['Narrator', 'зва́ти', 'to call, to name', '/audio/a1/lesson-08/zvaty.mp3'],
   'word-255': ['Narrator', 'Е́мма', 'Emma'],
   'word-256': ['Narrator', 'Оле́на', 'Olena', '/audio/a1/lesson-01/olena.mp3'],
@@ -349,7 +350,7 @@ export const learner: Speaker = {
 export const commands = { listen: say('read-80'), read: say('read-81'), repeat: say('read-82'), write: say('read-85') };
 
 export function turn(id: Id): Exchange {
-  return { line: say(id), speaker: people[clips[id][0]] };
+  return { line: clips[id][0] === 'Narrator' ? reading(id) : say(id), speaker: people[clips[id][0]] };
 }
 
 function conversation(name: string, ids: Id[], starts: number[] = []) {
@@ -367,7 +368,8 @@ export const talks = {
   card: conversation('card', ['card-1', 'card-2', 'card-3', 'card-4', 'card-5', 'card-6', 'card-7', 'card-8', 'card-9']),
   visitor: conversation('visitor', ['visitor-1', 'visitor-2', 'visitor-3', 'visitor-4']),
   phone: conversation('phone', ['phone-1', 'phone-2', 'phone-3', 'phone-4']),
-  friend: conversation('friend', ['friend-1', 'friend-2', 'friend-3', 'friend-4', 'friend-5', 'friend-6', 'friend-7', 'friend-8']),
+  friendA: conversation('friend-a', ['friend-1', 'friend-2']),
+  friendB: conversation('friend-b', ['friend-3', 'friend-4', 'friend-5', 'friend-6', 'friend-7', 'friend-8']),
   friends: conversation('friends', ['friends-1', 'friends-2']),
   family: conversation('family', ['family-1', 'family-2', 'family-3', 'family-4', 'family-5', 'family-6', 'family-7']),
   parents: conversation('parents', ['parents-1', 'parents-2', 'parents-3', 'parents-4', 'parents-5', 'parents-6', 'parents-7', 'parents-8']),
@@ -381,10 +383,35 @@ export const talks = {
 };
 
 const ids = Object.keys(clips) as Id[];
-export const recordings = ids.map(id => say(id));
+// A printed phrase can have a human reading even when the same words
+// belong to a character in a dialogue. Keep every cut for its own turn.
+const human: Partial<Record<Id, string>> = {
+  'welcome-1': '/audio/a1/lesson-01/dobryi-den.mp3',
+  'welcome-4': '/audio/a1/lesson-01/duzhe-pryiemno.mp3',
+  'line-55': '/audio/a1/lesson-09/repeat.mp3',
+  'welcome-9': '/audio/a1/lesson-02/diakuiu.mp3',
+  'more-1': '/audio/a1/lesson-09/shche.mp3',
+  'welcome-10': '/audio/a1/lesson-05/welcome.mp3',
+  'card-8': '/audio/a1/lesson-05/thanks.mp3',
+  'phone-4': '/audio/a1/lesson-01/ya-tut.mp3',
+  'friend-3': '/audio/a1/lesson-01/pryvit.mp3',
+  'cafe-1': '/audio/a1/lesson-07/shcho-tse.mp3',
+  'desk-16': '/audio/a1/lesson-04/do-pobachennia.mp3',
+  'line-523': '/audio/a1/lesson-03/yak-tebe-zvaty.mp3',
+};
+
+export function reading(id: Id, text?: string): Clip {
+  const clip = say(id, text);
+  return human[id] ? { ...clip, id: 'human-' + id } : clip;
+}
+
+export const recordings = [
+  ...(Object.keys(human) as Id[]).map(id => reading(id)),
+  ...ids.map(id => say(id)),
+];
 // Fixed expressions play together, including when a learner touches just one word.
 export const vocabulary = [
-  ...recordings.filter(clip => !clip.uk.includes(' ') && clips[clip.id as Id][0] === 'Narrator' && !clip.uk.endsWith('?')),
+  ...ids.map(id => say(id)).filter(clip => !clip.uk.includes(' ') && clips[clip.id as Id][0] === 'Narrator' && !clip.uk.endsWith('?')),
   say('read-111', 'будь'),
   say('read-111', 'ла́ска'),
   say('desk-17', 'До'),
@@ -398,6 +425,7 @@ export const vocabulary = [
 ];
 const local = (id: string) => '/audio/a1/lesson-09/' + id + '.mp3';
 export const paths: Record<string, string> = Object.fromEntries([
+  ...Object.entries(human).map(([id, url]) => ['human-' + id, url]),
   ...ids.map(id => [id, clips[id][3] ?? local(id)]),
   ...Object.values(talks).map(({ take }) => [take.id, local(take.id)]),
 ]);

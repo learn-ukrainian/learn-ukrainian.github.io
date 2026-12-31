@@ -61,7 +61,7 @@ export function Reminder({ complete = false }: { complete?: boolean }) {
 
 export function Dictation({ ids }: { ids: Id[] }) {
   return <div className="dictation">
-    <div className="two">{ids.map(id => <div key={id}>
+    <div>{ids.map(id => <div key={id}>
       <Turn exchange={turn(id)} hidden /><BlankPad />
     </div>)}</div>
     <Attempt answers>
@@ -84,7 +84,9 @@ const captions = [
 // Keep the surrounding stress marks. Only the vowel being tested loses its accent.
 export function Stress() {
   const [index, select] = useState(0);
-  const [picks, choose] = useState<Record<number, number>>({});
+  const [picks, choose] = useState<Record<number, number[]>>({});
+  const attempts = picks[index] ?? [];
+  const picked = attempts.at(-1);
   const [subject, id, answer] = captions[index];
   const exchange = turn(id);
   const sentence = exchange.line.uk;
@@ -92,19 +94,28 @@ export function Stress() {
   const word = plain(sentence.slice(start, start + answer.length));
   const vowels = [...word.matchAll(/[аеєиіїоуюя]/giu)].map(m => m.index);
   const correct = answer.indexOf('\u0301') - 1;
-  const done = picks[index] !== undefined;
+  const locked = picked === correct;
+  const done = locked || attempts.length === 2;
+  const pick = (i: number) => {
+    if (!locked) choose({ ...picks, [index]: [...attempts.slice(0, 1), i] });
+  };
   return <fieldset className="question stress">
     <legend>{index + 1} / {captions.length}</legend>
-    <div className="beside">
+    <div className="beside reference">
       <figure><Photo subject={subject} /></figure>
       <div>
         <Turn hidden exchange={exchange} />
         <p lang="uk">{sentence.slice(0, start)}<mark>{[...word].map((letter, i) => vowels.includes(i) ?
-          <button type="button" className="choice" key={i} aria-pressed={picks[index] === i}
+          <button type="button" className="choice" key={i} aria-pressed={picked === i} aria-disabled={locked}
             aria-label={`${letter}, ${vowels.indexOf(i) + 1}`}
-            onClick={() => choose({ ...picks, [index]: i })}>{letter}</button> : letter)}</mark>{sentence.slice(start + answer.length)}</p>
+            onClick={() => pick(i)}>{letter}</button> : letter)}</mark>{sentence.slice(start + answer.length)}</p>
+        {attempts.length === 1 && !locked && <div className="feedback" role="status">
+          <strong>Try again</strong>{' '}
+          <button type="button" onClick={() => pick(attempts[0])}>Show the answer</button>
+        </div>}
         {done && <div className="feedback" role="status">
-          <strong>{picks[index] === correct ? '✓ Correct' : 'Try again'}</strong>
+          <strong>{locked ? '✓ Correct' : 'Try again'}</strong>{' '}
+          <button type="button" className="retry" onClick={() => choose({ ...picks, [index]: [] })}>↻ Retry</button>
           <p lang="uk">{answer} — {word[correct]}, {vowels.indexOf(correct) + 1}.</p>
           <Line clip={exchange.line} />
         </div>}
