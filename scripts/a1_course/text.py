@@ -53,17 +53,30 @@ def _described(line: Line) -> str:
     return f"“{line.text[:90]}”"
 
 
-def _line_faults(line: Line, legacy_english: bool, title: str) -> Iterator[str]:
-    if found := PRODUCTION_NOTE.search(line.text):
+def _line_faults(line: Line, legacy_english: bool, title: str, native: bool = False) -> Iterator[str]:
+    prose = line.text
+    if native:
+        # A learner's time estimate and preview controls are not editorial notes.
+        prose = re.sub(r"\bAllow (?:about )?\d+(?:[–-]\d+)? minutes\b", "", prose)
+        if line.key == "listen-control" and re.fullmatch(r"Preview [А-Яа-яІіЇїЄєҐґ]", prose):
+            prose = ""
+        if line.activity:
+            prose = re.sub(r"\b((?:Tap|Choose|Select) [^.]+ for a )preview\b", r"\1", prose)
+        # Asking about intonation, spatial distance and a gloss in context describe no sound.
+        prose = re.sub(r"\bsound like a (?:question|statement|exclamation)\b|\bclose to the (?=camera\b)", "", prose)
+        if line.key == "word-gloss":
+            prose = re.sub(r", as in (?=“)", ", ", prose)
+    if found := PRODUCTION_NOTE.search(prose):
         yield f"a note about the making of the lesson, “{found[0]}”: {_described(line)}"
-    if found := SOUND_DESCRIPTION.search(line.text):
+    if found := SOUND_DESCRIPTION.search(prose):
         yield f"describes how something sounds, “{found[0]}”: {_described(line)}"
     if found := BEAT.search(line.text):
         yield f"calls a syllable a beat, “{found[0]}”: {_described(line)}"
-    may_order = line.in_exercise or line.text == title  # the outline has titles such as “Don't wait!”
-    if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(line.text)):
+    may_order = line.in_exercise or line.text == title or line.activity
+    orders = re.sub(r"^Remember (?:the|those|this|that) [^.!?]+\?", "?", line.text) if native else line.text
+    if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(orders)):
         yield f"gives an order outside an exercise: “{found[1][:90]}”"
-    is_direction = line.kind in ("heading", "label") or line.key in DIRECTIONS
+    is_direction = line.kind == "heading" or (line.kind == "label" and line.key != "spoken-sample") or line.key in DIRECTIONS
     only_ukrainian = CYRILLIC.search(line.text) and not re.search("[A-Za-z]", line.text)
     if legacy_english and is_direction and only_ukrainian:
         yield f"a direction or heading only in Ukrainian: {_described(line)}"
@@ -79,7 +92,7 @@ def text_faults(page: Page, unit: int) -> list[Fault]:
     faults = [
         Fault(page.lesson, line.place, reason)
         for line in page.lines
-        for reason in _line_faults(line, legacy_english, page.title)
+        for reason in _line_faults(line, legacy_english, page.title, page.native)
     ]
     # “Sorry, I don't understand” is the title of lesson 16; the shared scan takes it for the apology of a model.
     english = [page.title, *page.meanings.values(), *(line.text for line in page.lines if line.key == "translationEn")]

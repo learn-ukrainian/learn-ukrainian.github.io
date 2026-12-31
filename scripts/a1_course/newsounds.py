@@ -146,6 +146,75 @@ def _credited_commons(source: str, voice: str, row: dict[str, str]) -> bool:
     )
 
 
+def _cast_sources(folder: Path) -> dict[str, recordings.Row]:
+    """New takes have a cast entry before they have a lesson.ts export. Require one unambiguous source."""
+    try:
+        rows = sound.voice_rows(folder / "voices.tsv")
+        register = recordings.read_register(folder / recordings.REGISTER)
+    except (OSError, ValueError, csv.Error):
+        return {}  # checked_register and check report the unreadable file
+    counts = Counter((row.get("file") or "").strip() for row in rows)
+    found = {}
+    for row in rows:
+        name, voice, text, source = ((row.get(k) or "").strip() for k in ("file", "speaker", "text", "original"))
+        if not name or counts[name] != 1 or not voice or not text:
+            continue
+        take = register.get(f"audio/a1/{folder.name}/{name}.mp3", {})
+        reason = (row.get("reason") or source).strip().lower()
+        if (reason in {"none exists", "wrong stress", "unclear vowel"} and sound.google_voices(voice)
+                and take.get("model", "").startswith("gemini-") and _voice(take.get("voice", "")) == _voice(voice)):
+            source = sound.GEMINI
+        if ((source == sound.GEMINI and sound.google_voices(voice))
+                or (source.startswith(sound.ANNA) and voice == "Anna Ohoiko")
+                or _credited_commons(source, voice, row)):
+            found[name] = {"source": source, "voice": voice, "uk": text}
+    return found
+
+
+def practice_sources(
+    page: Page, local: dict[str, recordings.Row], data: Path, site: Path, lessons: Path
+) -> dict[str, recordings.Row]:
+    """Resolve the files in the rendered practice, not identically named files in the older lesson."""
+    files = recordings.played(page)
+    page.transcripts.clear()
+    stems = Counter(Path(addr).stem for addr in files)
+    own = f"lesson-{page.lesson:02d}"
+    owners: dict[str, dict[str, recordings.Row]] = {}
+    found = {}
+    for address in sorted(files):
+        match = recordings.AUDIO_FILE.fullmatch(address.removeprefix("/"))
+        name = Path(address).stem
+        if not match or stems[name] != 1:
+            continue  # unknown or ambiguous credit fails the source check
+        folder = match[1]
+        if folder not in owners:
+            path = data / folder / "lesson.ts"
+            declared = local if folder == own else sound.sources(page, path, site) if path.is_file() else {}
+            owners[folder] = {**_cast_sources(lessons / folder), **declared}
+        if item := owners[folder].get(name):
+            found[name] = item
+            if item.get("uk"):
+                page.transcripts[address] = item["uk"]
+    return found
+
+
+def practice_reasons(page: Page, about: dict[str, recordings.Row], voices: Path) -> set[str]:
+    """Only the cast belonging to this file can explain why a human take was unavailable."""
+    by_owner: dict[str, dict[str, recordings.Row]] = {}
+    for address in recordings.played(page):
+        match = recordings.AUDIO_FILE.fullmatch(address.removeprefix("/"))
+        name = Path(address).stem
+        if match and name in about:
+            by_owner.setdefault(match[1], {})[name] = about[name]
+    allowed = set()
+    for folder, items in by_owner.items():
+        try:
+            allowed.update(sound.word_reasons(voices.parent.parent / folder / "voices.tsv", items))
+        except (OSError, ValueError, csv.Error):
+            continue  # check reports unreadable casts, and no reason is accepted
+    return allowed
+
+
 def _sequences(page: Page) -> list[Fault]:
     """DialogueBox plays its exchanges in order when it has no whole recording, also in a role-play. Only a talk with
     ``conversation: false`` shows no button for all of it."""

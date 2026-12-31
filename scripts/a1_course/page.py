@@ -41,6 +41,7 @@ class Line:
     kind: str
     in_exercise: bool
     key: str = ""
+    activity: bool = False
 
 
 @dataclass
@@ -77,6 +78,8 @@ class Page:
     )  # what the lesson presents as new, outside the exercises: word -> English
     root: Path | None = None
     edition: str | None = None
+    native: bool = False  # React practice rendered directly, without Astro islands
+    transcripts: dict[str, str] = field(default_factory=dict)
 
 
 def plain(text: str) -> str:
@@ -119,6 +122,90 @@ def _own_text(block: Tag) -> str:
     return _clean("".join(texts))
 
 
+def _practice_blocks(main: Tag) -> set[int]:
+    """Controls, and the instructions immediately introducing the task. Do not waive a whole section."""
+    blocks: set[int] = set()
+    task = (
+        "fieldset.question, button.sound, button.action, .alphabet button, .pen, .joined, .joins, "
+        ".write-here, .read, .reader, .copy-pairs, .trace, .speak-pause, .attempt, .dictation, .dictated, "
+        ".blank-card, .paper-card.blank, .gallery, .picture, .neighbours li, .marks, .prints, .spelling, "
+        "svg[aria-label][role=img], .photos"
+    )
+    for tag in main.find_all([*HEADINGS, "p", "ol", "summary", "li", "td", "th", "section", "div"]):
+        # A section can contain a cue directly. Its nested paragraphs still get their own checks.
+        if tag.name in ("section", "div"):
+            if (
+                tag.select_one(":scope > .cue, :scope > button.action, :scope > fieldset.question")
+                or (tag.css.match(".cue") and tag.select_one("button.sound"))
+                or tag.css.match(".sign-line > .picture + div")
+            ):
+                blocks.add(id(tag))
+            continue
+        following = tag.find_next_sibling()
+        previous = tag.find_previous_sibling()
+        # Bridge at most two prompt steps, and only to a practice widget, never to an inline illustration.
+        widget = (
+            "fieldset.question, .pen, .attempt, .trace, .alphabet, .blank-card, .dictation, .dialogue, "
+            ".speak-pause, button.sound.action"
+        )
+        target = task
+        for _ in range(2):
+            if not following or following.name not in ("p", "ol", "ul"):
+                break
+            if following.css.match(target) or following.select_one(target):
+                break
+            following = following.find_next_sibling()
+            target = widget
+        context = tag.find_parent(class_="beside") or tag.find_parent("header")
+        if (
+            tag.select_one(task)
+            or tag.css.match(".cards > li:has([lang=uk])")
+            or (context and context.select_one(".picture, .turn, .blank-card"))
+            or (following and following.name not in (*HEADINGS, "section", "article")
+                and (following.css.match(target) or following.select_one(target)))
+            or (previous and previous.css.match(".cue, .joins, .reader, .attempt, .dictation, .gallery, .read, .matches"))
+            or (previous and previous.css.match(".beside, div.cards, p") and previous.select_one("button.sound.word"))
+            or tag.find_parent(class_=["turn", "speaking", "attempt", "pen", "joins", "reader", "trace",
+                                      "exercise", "practice", "pen-lesson"])
+            or (tag.name in ("th", "td") and tag.parent and tag.parent.select_one("button.sound"))
+            or (tag.css.match("tr:first-child > td:empty + td") and tag.parent
+                and (example := tag.parent.find_next_sibling("tr")) and CYRILLIC.search(example.get_text())
+                and not re.search(r"[.!?]", tag.get_text()))
+        ):
+            blocks.add(id(tag))
+            if tag.name == "ol":
+                blocks.update(id(item) for item in tag.find_all("li", recursive=False))
+    for control in main.select("nav, button"):
+        block = control if control.name == "nav" else control.find_parent(BLOCKS)
+        # Only a row of controls, not prose that happens to contain one.
+        if (block and block.name in ("nav", "div", "figure", "li", "summary", "article", "section")
+                and not any(t.strip() for t in block.find_all(string=True, recursive=False))):
+            blocks.add(id(block))
+    return blocks
+
+
+def spoken_line(tag: Tag) -> str:
+    """The displayed exchange, excluding speaker, hints and translation."""
+    return _clean((tag.select_one(".phrase") or tag).get_text())
+
+
+def _control_label(tag: Tag, label: str) -> str:
+    """Only the sample itself can stand in for a playback or vowel-position label."""
+    if tag.name != "button":
+        return ""
+    if tag.css.match(".sound.listen"):
+        return "listen-control"
+    printed = _clean(tag.get_text())
+    if (
+        (tag.css.match(".sound.word") and label == printed)
+        or (tag.css.match(".choice[data-index]") and label == printed + str(tag["data-index"]))
+        or (tag.css.match("fieldset.stress .choice") and re.fullmatch(rf"{re.escape(printed)} · [1-9]\d*", label))
+        or (tag.css.match("[lang=uk] mark .choice") and re.fullmatch(rf"{re.escape(printed)}, [1-9]\d*", label))
+    ):
+        return "spoken-sample"
+    return ""
+
+
 def read_page(path: Path, lesson: int, *, root: Path | None = None, edition: str | None = None) -> Page:
     soup = BeautifulSoup(path.read_text(encoding="utf-8"), "lxml")
     page = Page(lesson, path, soup, root=root, edition=edition)
@@ -127,6 +214,12 @@ def read_page(path: Path, lesson: int, *, root: Path | None = None, edition: str
         return page
     for hidden in main.select("script, style, template, span[aria-hidden=true]"):
         hidden.decompose()
+    page.native = main.css.match(".learning > main[data-a1-lesson]")
+    practice = _practice_blocks(main) if page.native else set()
+    if page.native:
+        for field_tag in main.select("small, option"):
+            field_tag.insert_before(" ")
+            field_tag.insert_after(" ")
     for button in main.find_all("button"):  # a word button and its English stand side by side without a space
         button.insert_before(" ")
         button.insert_after(" ")
@@ -156,11 +249,15 @@ def read_page(path: Path, lesson: int, *, root: Path | None = None, edition: str
             exercise = None
         if exercise and tag.name == "button" and tag.get("data-say"):
             exercise.recordings.add(str(tag["data-say"]))
-        inside = exercise is not None
+        inside = exercise is not None or (page.native and tag.find_parent("fieldset") is not None)
         in_passage = passage is not None and (tag is passage or any(parent is passage for parent in tag.parents))
+        if in_passage and page.native and page.passage is not None and not inside and tag.css.match(".turn .line"):
+            # Count the displayed exchange once, excluding the speaker, button labels and translation.
+            page.passage.append(spoken_line(tag))
         for name in LABELS:
             if label := _clean(str(tag.get(name) or "")):
-                page.lines.append(Line(label, place, "label", inside))
+                key = _control_label(tag, label) if page.native and name == "aria-label" else ""
+                page.lines.append(Line(label, place, "label", inside, key))
         if tag.name == "astro-island":
             data = {key: _decode(value) for key, value in json.loads(str(tag["props"])).items()}
             part = Component(json.loads(str(tag["opts"]))["name"], data, tag, place)
@@ -174,6 +271,8 @@ def read_page(path: Path, lesson: int, *, root: Path | None = None, edition: str
             ]
         elif tag.name in BLOCKS and (text := _own_text(tag)):
             key = "instruction" if "task" in (tag.get("class") or ()) else ""
+            if page.native and tag.select_one(":scope > button.review-word > small"):
+                key = "word-gloss"
             if (
                 tag.name in HEADINGS[1:]
                 and not inside
@@ -181,8 +280,12 @@ def read_page(path: Path, lesson: int, *, root: Path | None = None, edition: str
                 and (tag.name == "h2" or not tag.find_parent(id="words"))
             ):
                 key = "lesson-heading"
-            page.lines.append(Line(text, place, "heading" if tag.name in HEADINGS else "text", inside, key))
-            if in_passage and page.passage is not None and not inside and tag.name not in HEADINGS:
+            kind = "heading" if tag.name in HEADINGS else "text"
+            page.lines.append(Line(text, place, kind, inside, key, id(tag) in practice))
+            if (
+                in_passage and page.passage is not None and not inside and tag.name not in HEADINGS
+                and not (page.native and tag.css.match(".turn, .turn *"))
+            ):
                 page.passage.append(text)
             if exercise and tag.name not in HEADINGS:
                 exercise.text.append(text)

@@ -418,6 +418,40 @@ def _guide_faults(page: Page) -> Iterator[Fault]:
         before = part.name
 
 
+def _native_questions(page: Page) -> Iterator[Fault]:
+    """Check what is presented before an attempt. Native sets number their own questions."""
+    expected = 1
+    for i, question in enumerate(page.soup.select("main fieldset.question"), 1):
+        place = f"question {i}"
+        previous = question.find_previous_sibling()
+        legend = question.find("legend")
+        number = re.match(r"^(\d+)(?:\.|/)", legend.get_text(strip=True)) if legend else None
+        # A new layout can start a set or carry on the same one in another column.
+        if number and number[1] == "1" and not (previous and previous.css.match("fieldset.question")):
+            expected = 1
+        if legend and (not number or int(number[1]) != expected):
+            yield Fault(page.lesson, place, f"expected number {expected} in this set")
+        expected = int(number[1]) + 1 if number else 1
+        if question.select_one('.feedback, [data-result="right"], [data-result="wrong"], [aria-pressed="true"]'):
+            yield Fault(page.lesson, place, "shows feedback before an attempt")
+        if question.css.match(".builder"):
+            tiles = question.select(".tiles button:not([disabled]), .contact-list button[lang=uk]:not([disabled])")
+            if not question.find("output") or len(tiles) < 2 or any(not t.get_text(strip=True) for t in tiles):
+                yield Fault(page.lesson, place, "needs letter tiles and a place to build the word")
+            continue
+        choices = question.select("button.choice:not([disabled]), .stress-word button:not([disabled])")
+        labels = []
+        for option in choices:
+            picture = option.select_one('[role="img"][aria-label], img[alt]')
+            alt = (picture.get("aria-label") or picture.get("alt")) if picture else ""
+            labels.append(str(option.get("aria-label") or option.get_text(strip=True) or alt or ""))
+        positions = all(c.css.match(".stress-word button, .stress span[lang=uk] button") for c in choices)
+        if len(choices) < 2 or not all(labels):
+            yield Fault(page.lesson, place, "needs at least two labelled choices")
+        elif not positions and len(set(labels)) != len(labels):
+            yield Fault(page.lesson, place, "has indistinguishable choices")
+
+
 def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False) -> list[Fault]:
     """Check each exercise and count each one using a sentence row once, however many lines it has."""
 
@@ -462,7 +496,9 @@ def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quie
         faults.append(Fault(page.lesson, "exercises", reason))
     if (numbers := [exercise.number for exercise in page.exercises]) != list(range(1, len(numbers) + 1)):
         faults.append(Fault(page.lesson, "exercises", f"must be numbered 1 to {len(numbers)} in order, not {numbers}"))
-    if not numbers:
+    if page.native:
+        faults.extend(_native_questions(page))
+    if not numbers and not (page.native and page.soup.select_one("main fieldset.question")):
         faults.append(Fault(page.lesson, "exercises", "the page has none"))
     inside = {id(part) for exercise in page.exercises for part in exercise.parts}
     faults += [
