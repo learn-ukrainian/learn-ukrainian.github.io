@@ -190,15 +190,24 @@ function Poppy() {
   </>;
 }
 
-export function Tile({ subject }: { subject: 'Mom' | 'Dad' | 'Yes' | 'Here' | 'Poppy' | 'Tomato' | 'Cocoa' }) {
+export function Tile({ subject }: { subject: 'Mom' | 'Dad' | 'Yes' | 'Here' | 'Poppy' | 'Eye' | 'Cocoa' }) {
+  if (subject === 'Eye') return <svg className="picture tile" viewBox="-115 0 230 195" role="img" lang="uk" aria-label="Людське око.">
+    <path d="M-115 0H115V195H-115Z" fill={skin} />
+    <path d="M-105 49Q-39 -8 75 29Q88 34 80 46Q75 52 63 47Q-18 17 -105 49Z" fill="#72392a" />
+    <path d="M-88 110Q-15 24 87 108Q5 184 -88 110Z" fill="#fffdf3" stroke={ink} strokeWidth="5" />
+    <circle cy="103" r="37" fill="#21887f" stroke={ink} strokeWidth="5" />
+    <path d="M-29 111Q0 136 29 111Q1 158 -29 111Z" fill="#75cfb6" />
+    <circle cy="102" r="21" fill={ink} />
+    <circle cx="-10" cy="90" r="9" fill="#fffdf3" />
+    <circle cx="10" cy="110" r="4" fill="#fffdf3" />
+    <path d="M-88 110Q-15 24 87 108M-66 89L-81 73M-45 77L-54 57M-22 70L-26 52"
+      stroke={ink} strokeWidth="8" fill="none" strokeLinecap="round" />
+    <path d="M-51 152Q-16 171 19 161" stroke="#ca7753" fill="none" strokeWidth="6" strokeLinecap="round" />
+  </svg>;
   return <svg className="picture tile" viewBox="-115 0 230 195" role="img" aria-label={subject}>
     <path d="M-115 127Q-5 104 115 131V200H-115Z" fill="var(--art-ground)" />
     {subject === 'Poppy' ? <g transform="translate(0 154)"><Poppy /></g> :
-      subject === 'Tomato' ? <>
-        <path d="M0 62C-112 14 -91 182 0 168C91 182 112 14 0 62Z" fill="#dc4225" stroke="#8e3323" strokeWidth="5" />
-        <path d="M0 63L-40 42L-16 66L-42 76L-5 73L4 94L13 69L48 75L21 60L37 45L5 56L13 24L-1 25Z" fill="#19594a" />
-        <ellipse cx="-49" cy="91" rx="10" ry="15" fill="#fa9760" />
-      </> : subject === 'Cocoa' ? <>
+      subject === 'Cocoa' ? <>
         <path d="M43 69Q120 66 61 128H42" fill="none" stroke={ink} strokeWidth="19" />
         <path d="M-73 66H54L44 149Q-7 179 -63 149Z" fill="#fff3d4" stroke={ink} strokeWidth="5" />
         <ellipse cx="-9" cy="66" rx="64" ry="11" fill="#733d2c" stroke={ink} strokeWidth="5" />

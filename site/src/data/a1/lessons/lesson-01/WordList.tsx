@@ -18,8 +18,7 @@ const pictures = {
   'Dad by the tree in the distance': <Garden />,
   'The red poppy': <Tile subject="Poppy" />,
   'The cup of cocoa': <Tile subject="Cocoa" />,
-  'The red tomato': <Tile subject="Tomato" />,
-  'The same red tomato': <Tile subject="Tomato" />,
+  'Людське око.': <Tile subject="Eye" />,
   'The coffee cup on the café sign': '☕',
 };
 

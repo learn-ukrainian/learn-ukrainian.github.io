@@ -123,7 +123,6 @@ meet-4	Мене́ зва́ти Оле́г.	computer-Puck	https://ai.google.dev/g
 meet-5	Ду́же приє́мно!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 oleh	Оле́г	computer-Leda	none exists	—	—	—
 oleh-pleased	Ду́же приє́мно!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-pomidor	помідо́р	Anna Ohoiko	https://www.ukrainianlessons.com/vocabulary-fruits-and-vegetables/	—	—	https://www.ukrainianlessons.com/terms-and-conditions/
 povtoriuite	Повто́рюйте.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 pryiemno	приє́мно	computer-Leda	none exists	—	—	—
 read-1	Та́то тут?	computer-Autonoe	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -137,7 +136,6 @@ tato-tam	Та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/
 tato-tam-q	Та́то там?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 tato-tut	Та́то тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 to	то	computer-Leda	none exists	—	—	—
-tomat	тома́т	computer-Leda	wrong stress	—	—	—
 vidviduvach	Відві́дувач	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-%D0%B2%D1%96%D0%B4%D0%B2%D1%96%D0%B4%D1%83%D0%B2%D0%B0%D1%87.ogg	—	—	https://creativecommons.org/licenses/by/3.0/us/
 your-turn-1	До́брий день!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 your-turn-2	До́брий день!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -161,7 +159,6 @@ wave-1	Приві́т!	computer-Achernar	https://ai.google.dev/gemini-api/docs/s
 wave-2	Приві́т!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 you-name-marta	Мене́ зва́ти Ма́рта.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 conversation-lesson-01-phone	Та́то тут? Так, та́то тут. Ма́ма тут? Так, ма́ма тут.	computer-Autonoe and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-kakao-tomat	Кака́о. Тома́т.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 mak-tam	Мак там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 mama-tato	Ма́ма. Та́то.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 match-list	Та́то. Тут. Ма́ма. Так.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -173,7 +170,6 @@ prodavchynia	Продавчи́ня	computer-Leda	none exists	—	—	—
 ta-to-tato	та　то　та́то	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 tak-tut	Так. Тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 tato-tut-mama-tam	Та́то тут. Ма́ма там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-tomat-kakao	Тома́т. Кака́о.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 tut-tak	Тут. Так.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 you-name-oleh	Мене́ зва́ти Оле́г.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 dad-intonation	Та́то там.　Та́то там?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -185,3 +181,6 @@ anna-a	а	Anna Ohoiko	https://www.ukrainianlessons.com/episode5/	—	—	—
 anna-o	о	Anna Ohoiko	https://www.ukrainianlessons.com/episode67/	—	—	—
 anna-u	у	Anna Ohoiko	https://www.ukrainianlessons.com/episode22/	—	—	—
 vas-natural	вас	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
+oko	о́ко	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-%D0%BE%D0%BA%D0%BE.ogg	—	—	https://creativecommons.org/licenses/by/3.0/us/
+oko-kakao	О́ко. Кака́о.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
+kakao-oko	Кака́о. О́ко.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—

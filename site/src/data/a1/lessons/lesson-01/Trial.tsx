@@ -302,34 +302,32 @@ function LastLetters() {
   </>;
 }
 
-function Stress() {
-  const pattern = [w.mom, w.dad, w.tomato, w.cocoa];
+export function Stress() {
+  const pattern = [w.mom, w.dad, w.eye, w.cocoa];
   return <section id="stress">
     <h2><Cue action="listen" heading />: {inline(w.mom)} · {inline(w.hi)}</h2>
     <Reader clips={[l.parents, w.hi]} />
     {[w.mom, w.dad, w.hi].map((word, i) => <div key={word.id} className="beat">{inline(word)} <span>{i === 2 ? '○ ●' : '● ○'}</span></div>)}
     <p>The strongest beat isn't always the first one.</p>
     <p>Now try two more words. You already know every letter in them.</p>
-    <div className="row food"><Tile subject="Tomato" /><Tile subject="Cocoa" /></div>
+    <div className="row food"><Tile subject="Eye" /><Tile subject="Cocoa" /></div>
     <h3><Cue action="listen" heading /></h3>
-    <p>Listen for the strongest beat. Choose its vowel. <b lang="uk">а₁</b> = first <b lang="uk">а</b>, <b lang="uk">а₂</b> = second <b lang="uk">а</b>.</p>
+    <p>Choose the vowel on the strongest beat. <b lang="uk">о₁</b> = first <b lang="uk">о</b>, <b lang="uk">о₂</b> = second <b lang="uk">о</b>. Same for <b lang="uk">а</b>.</p>
     <SetWithKey count={4} model={<>
       <div className="tiles pictures">
-        {(['Mom', 'Dad', 'Tomato', 'Cocoa'] as const).map((name, i) =>
+        {(['Mom', 'Dad', 'Eye', 'Cocoa'] as const).map((name, i) =>
           <figure key={name}><Tile subject={name} /><figcaption><Line clip={pattern[i]} mark="stress" help="known" /></figcaption></figure>)}
       </div>
-      <Reader model clips={[l.parents, l.food]} />
-      <p>{inline(w.mom)}　● ○　　{inline(w.tomato)}　○ ●</p>
+      <Reader model clips={[l.parents, l.eyeCocoa]} />
+      <p>{inline(w.mom)}　● ○　　{inline(w.eye)}　● ○</p>
       <p>{inline(w.dad)}　● ○　　{inline(w.cocoa)}　○ ● ○</p>
       <p>In {inline(w.cocoa)}, the last two vowels belong to separate beats.</p>
       <Cue action="read" />
-      <div className="read" lang="uk"><p>тома́т　кака́о</p><p>кака́о　тома́т</p></div>
-      <Attempt label="🎧 Show a sample answer"><Reader model clips={[l.food, l.reverseFood]} /></Attempt>
-      <p>Did you hear two beats in {inline(w.tomato)} and three in {inline(w.cocoa)}?</p>
-      <p>You can already read {inline(w.tomato)}. People usually say {inline(w.secondTomato)}. Just listen.</p>
-      <Turn exchange={reading(w.secondTomato)} />
+      <div className="read" lang="uk"><p>о́ко　кака́о</p><p>кака́о　о́ко</p></div>
+      <Attempt label="🎧 Show a sample answer"><Reader model clips={[l.eyeCocoa, l.cocoaEye]} /></Attempt>
+      <p>Did you hear two beats in {inline(w.eye)} and three in {inline(w.cocoa)}?</p>
     </>}>
-      <Question number={1} prompt="томат" solution={w.tomato} pattern="○ ●" heard={reading({ ...w.tomato, uk: 'Тома́т.' })} options={['о', 'а']} answer={1} />
+      <Question number={1} prompt="око" solution={w.eye} pattern="● ○" heard={reading({ ...w.eye, uk: 'О́ко.' })} options={['о₁', 'о₂']} answer={0} />
       <Question number={2} prompt="мама" solution={w.mom} pattern="● ○" heard={reading({ ...w.mom, uk: 'Ма́ма.' })} options={['а₁', 'а₂']} answer={0} />
       <Question number={3} prompt="какао" solution={w.cocoa} pattern="○ ● ○" heard={reading({ ...w.cocoa, uk: 'Кака́о.' })} options={['а₁', 'а₂', 'о']} answer={1} />
       <Question number={4} prompt="тато" solution={w.dad} pattern="● ○" heard={reading({ ...w.dad, uk: 'Та́то.' })} options={['а', 'о']} answer={0} />
@@ -482,9 +480,6 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
           <details>
             <summary>Recordings and videos</summary>
             <p>Letter videos and recordings by <a target="_blank" rel="noreferrer" href="https://www.ukrainianlessons.com/">Anna Ohoiko</a>.</p>
-            <p>The everyday word for tomato comes from
-              <a target="_blank" rel="noreferrer" href="https://www.ukrainianlessons.com/vocabulary-fruits-and-vegetables/"> Fruits and Vegetables</a> by Anna Ohoiko,
-              © Ukrainian Lessons. <a target="_blank" rel="noreferrer" href="https://www.ukrainianlessons.com/terms-and-conditions/">Terms of use</a></p>
             <p>Isolated vowels by Anna Ohoiko, Ukrainian Lessons Podcast</p>
             <ul>
               <li>{inline(w.a)} · <a target="_blank" rel="noreferrer" href="https://www.ukrainianlessons.com/episode5/">Episode 5</a> (246.425–246.920 s)</li>
@@ -496,10 +491,11 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
               <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-ґудзик.ogg"> button</a>,
               <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg"> magazine</a>,
               <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-варіант.ogg"> option</a>,
-              <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-відвідувач.ogg"> visitor</a> and
-              <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-мак.ogg"> poppy</a>.
+              <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-відвідувач.ogg"> visitor</a>,
+              <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-мак.ogg"> poppy</a> and
+              <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-око.ogg"> eye</a>. We trimmed the quiet around “eye” and adjusted its volume.
               Zhenia Muzyka and Nicolas Vion recorded <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Uk-Іван.ogg">Ivan</a>.
-              All six recordings are available on Wikimedia Commons under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
+              All seven recordings are available on Wikimedia Commons under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
             <p>Tohaomg recorded <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav">Kyiv</a> and
               <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Марта.wav"> Marta</a> for Lingua Libre.
               Converted to MP3 from Wikimedia Commons under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>

@@ -19,7 +19,7 @@
         },
         {
           "uk": "Як вас зва́ти?",
-          "en": "What's your name?",
+          "en": "What’s your name? (polite)",
           "line": "Як вас зва́ти?",
           "picture": "",
           "card": "як-вас-звати"
@@ -120,18 +120,11 @@
           "card": "какао"
         },
         {
-          "uk": "тома́т",
-          "en": "tomato (reading practice)",
-          "line": "Тома́т.",
-          "picture": "The red tomato",
-          "card": "томат"
-        },
-        {
-          "uk": "помідо́р",
-          "en": "tomato (everyday word)",
-          "line": "помідо́р",
-          "picture": "The same red tomato",
-          "card": "помідор"
+          "uk": "о́ко",
+          "en": "eye",
+          "line": "О́ко. Кака́о.",
+          "picture": "Людське око.",
+          "card": "око"
         },
         {
           "uk": "ка́ва",

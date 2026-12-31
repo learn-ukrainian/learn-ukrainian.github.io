@@ -22,7 +22,7 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
-import { Greetings } from '@site/src/data/a1/lessons/lesson-01/Trial';
+import { Greetings, Stress } from '@site/src/data/a1/lessons/lesson-01/Trial';
 import { WordList } from '@site/src/data/a1/lessons/lesson-01/WordList';
 import { MyWords } from '@site/src/trail-post/lesson/MyWords';
 import wordList from '@site/src/data/a1/lessons/lesson-01/words-1.json';
@@ -758,6 +758,25 @@ describe('Spoken lesson 1', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  test('the eye prompt and its answer replay the single word and distinguish the two identical vowels', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}><Stress /></Speech>);
+    const first = within(container.querySelector('fieldset')!);
+    const one = first.getByRole('button', { name: 'о₁' });
+    const two = first.getByRole('button', { name: 'о₂' });
+    expect(first.queryByText('eye')).toBeNull();
+    fireEvent.click(first.getByRole('button', { name: /Play the prompt/ }));
+    expect(takes.at(-1)!.url).toBe('/audio/a1/lesson-01/oko.mp3');
+    fireEvent.click(two);
+    const answer = within(first.getByRole('status'));
+    expect(answer.getByText('Try again')).toBeVisible();
+    expect(answer.getByText(/о₁/)).toHaveTextContent('eye');
+    fireEvent.click(answer.getByRole('button', { name: 'о́ко' }));
+    expect(takes).toHaveLength(2);
+    expect(takes[1].url).toBe(takes[0].url);
+    fireEvent.click(one);
+    expect(first.getByRole('status')).toHaveTextContent('Correct');
+  });
+
   test('the greeting key follows both situations and replays the answers in order after both attempts', () => {
     const { container } = render(<Speech files={paths} words={vocabulary}><Greetings /></Speech>);
     const questions = container.querySelectorAll('fieldset');
@@ -968,7 +987,7 @@ describe('Spoken lesson 1', () => {
     const recordings = [
       'pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'marta-back', 'duzhe-pryiemno',
       'mama', 'tato', 'tut', 'tak', 'mama-tut', 'mama-tut-q', 'tak-mama-tut',
-      'tato-tam', 'mak', 'kakao', 'tomat', 'pomidor', 'kava-anna', 'family-3', 'read-3',
+      'tato-tam', 'mak', 'kakao', 'oko-kakao', 'kava-anna', 'family-3', 'read-3',
       'yak', 'vas-natural', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtoriuite', 'chytaite', 'pyshit',
     ];
     const entries = wordList.groups.flatMap(group => group.items);
