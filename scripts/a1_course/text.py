@@ -1,5 +1,8 @@
-"""What the text of an A1 lesson must not hold: production notes, descriptions of sounds, orders outside an exercise,
-and a syllable called a beat."""
+"""Check A1 prose for production notes, misnamed syllables and other text faults.
+
+Authors may describe sounds and address the learner. Three consecutive orders outside an exercise
+prompt a warning without failing the lesson.
+"""
 
 from __future__ import annotations
 
@@ -20,19 +23,11 @@ PRODUCTION_NOTE = re.compile(
     r"|\bPR #?\d|#\d{3,}|\bcto-|\ba1l\d",
     re.I,
 )
-SOUND_DESCRIPTION = re.compile(
-    r"sounds? like the (?![А-ЯІЇЄҐ]\b|\s)|sounds? like (?:an? |English|in )|pronounced (?:like|as)|as in (?:the )?English"
-    r"|\bas in “|close to the|\b(?:rolled|vibration|loch|hiss|breathy|softer than)\b"
-    # A throat is also a word of the lesson about health, so it counts only beside a sound.
-    r"|\b(?:sounds?|letters?|vowels?|air|round|voice)\b[^.!?]*\b(?:throat|lips|tongue|teeth)\b"
-    r"|\b(?:throat|lips|tongue|teeth)\b[^.!?]*\b(?:sounds?|letters?|vowels?|air|round|voice)\b",
-    re.I,
-)
 ORDER = re.compile(
-    r"(?:^|[.!?:—] )(?:(?:Now|Then|First|Next|Please|And|So),? )?"
-    r"((?:[Ll]isten|[Ww]atch|[Rr]ead|[Ll]ook|[Tt]ap|[Cc]lick|[Pp]ress|[Pp]lay|[Cc]hoose|[Rr]epeat|[Ss]ay|[Tt]ry|[Nn]otice"
+    r"(?:(?:Now|Then|First|Next|Please|And|So),? )?"
+    r"(?:[Ll]isten|[Ww]atch|[Rr]ead|[Ll]ook|[Tt]ap|[Cc]lick|[Pp]ress|[Pp]lay|[Cc]hoose|[Rr]epeat|[Ss]ay|[Tt]ry|[Nn]otice"
     r"|[Rr]emember|[Cc]ompare|[Ff]ind|[Ww]rite|[Tt]race|[Ll]earn(?! Ukrainian\b)|[Tt]ake|[Oo]pen|[Gg]o|[Pp]oint|[Cc]opy|[Tt]ype|[Ii]magine"
-    r"|[Tt]hink|[Cc]over|[Cc]ount|[Mm]atch|[Pp]ick|[Uu]se|[Pp]ut|[Mm]ake|[Dd]o|[Dd]on[’']t|[Ll]et[’']s)\b(?! you\b)[^.!?]*)"
+    r"|[Tt]hink|[Cc]over|[Cc]ount|[Mm]atch|[Pp]ick|[Uu]se|[Pp]ut|[Mm]ake|[Dd]o|[Dd]on[’']t|[Ll]et[’']s)\b(?! you\b)"
 )
 # A syllable is a syllable, also for a beginner. The beat of a song or a heart is another matter, so only a beat that is
 # counted, compared or placed in a word is meant.
@@ -53,7 +48,7 @@ def _described(line: Line) -> str:
     return f"“{line.text[:90]}”"
 
 
-def _line_faults(line: Line, legacy_english: bool, title: str, native: bool = False) -> Iterator[str]:
+def _line_faults(line: Line, legacy_english: bool, native: bool = False) -> Iterator[str]:
     prose = line.text
     if native:
         # A learner's time estimate and preview controls are not editorial notes.
@@ -62,24 +57,34 @@ def _line_faults(line: Line, legacy_english: bool, title: str, native: bool = Fa
             prose = ""
         if line.activity:
             prose = re.sub(r"\b((?:Tap|Choose|Select) [^.]+ for a )preview\b", r"\1", prose)
-        # Asking about intonation, spatial distance and a gloss in context describe no sound.
-        prose = re.sub(r"\bsound like a (?:question|statement|exclamation)\b|\bclose to the (?=camera\b)", "", prose)
-        if line.key == "word-gloss":
-            prose = re.sub(r", as in (?=“)", ", ", prose)
     if found := PRODUCTION_NOTE.search(prose):
         yield f"a note about the making of the lesson, “{found[0]}”: {_described(line)}"
-    if found := SOUND_DESCRIPTION.search(prose):
-        yield f"describes how something sounds, “{found[0]}”: {_described(line)}"
     if found := BEAT.search(line.text):
         yield f"calls a syllable a beat, “{found[0]}”: {_described(line)}"
-    may_order = line.in_exercise or line.text == title or line.activity
-    orders = re.sub(r"^Remember (?:the|those|this|that) [^.!?]+\?", "?", line.text) if native else line.text
-    if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(orders)):
-        yield f"gives an order outside an exercise: “{found[1][:90]}”"
     is_direction = line.kind == "heading" or (line.kind == "label" and line.key != "spoken-sample") or line.key in DIRECTIONS
     only_ukrainian = CYRILLIC.search(line.text) and not re.search("[A-Za-z]", line.text)
     if legacy_english and is_direction and only_ukrainian:
         yield f"a direction or heading only in Ukrainian: {_described(line)}"
+
+
+def _warn_about_orders(page: Page) -> None:
+    consecutive = 0
+    for line in page.lines:
+        if line.in_exercise or line.activity or line.text == page.title:
+            consecutive = 0
+            continue
+        if line.kind not in ("text", "heading"):
+            continue
+        for sentence in re.findall(r'[^.!?]+(?:[.!?]+[”’»"]*)?', line.text):
+            sentence = sentence.strip()
+            recall = page.native and re.fullmatch(r"Remember (?:the|those|this|that) .+\?", sentence)
+            if recall or not ORDER.match(sentence):
+                consecutive = 0
+                continue
+            consecutive += 1
+            if consecutive == 3:
+                print(f"lesson {page.lesson}: {line.place}: warning: three orders in a row outside an exercise "
+                      f"ending with “{sentence[:90]}”")
 
 
 def _surface(text: str) -> list[dict[str, Any]]:
@@ -89,10 +94,11 @@ def _surface(text: str) -> list[dict[str, Any]]:
 
 def text_faults(page: Page, unit: int) -> list[Fault]:
     legacy_english = uses_legacy_immersion(page.lesson, root=page.root, edition=page.edition) and unit <= ENGLISH_UNTIL_UNIT
+    _warn_about_orders(page)
     faults = [
         Fault(page.lesson, line.place, reason)
         for line in page.lines
-        for reason in _line_faults(line, legacy_english, page.title, page.native)
+        for reason in _line_faults(line, legacy_english, page.native)
     ]
     # “Sorry, I don't understand” is the title of lesson 16; the shared scan takes it for the apology of a model.
     english = [page.title, *page.meanings.values(), *(line.text for line in page.lines if line.key == "translationEn")]

@@ -11,7 +11,7 @@
 
 ## Why this matters
 
-User direction 2026-05-25, foreigner himself: *"i as a foreigner prefer the ukranian approach."* Typical foreigner-targeted Ukrainian-as-second-language textbooks Anglicize ("Б sounds like 'b' in English", transliteration tables, English-frame-first dialogues). ULP does the **opposite**: Ukrainian-first, English as a scaffold that recedes. The user wants A1 modules to match Ohoiko's approach, NOT foreigner-textbook conventions. The decision card already encoded the *architecture* (`compute_immersion_band`, `{LEARNER_STATE}`). This doc encodes the *presentation practices*.
+User direction 2026-05-25, foreigner himself: *"i as a foreigner prefer the ukranian approach."* Keep Ukrainian at the centre of the course. English support recedes as the learner progresses. Give each letter its name, a recording and a short hint. An approximate English comparison or a plain description of how to make the sound can help the learner hear it. The decision card already encoded the *architecture* (`compute_immersion_band`, `{LEARNER_STATE}`). This doc encodes the *presentation practices*.
 
 ## Attribution and voice for curriculum upgrades (#7994)
 
@@ -164,7 +164,7 @@ For A1 modules (sequence ≤ 55) and early-A2 modules (sequence ≤ 90), the wri
 6. TRANSLATE → WORKBOOK — EN→UK translation prompts go in Tab 3 workbook activities, never in Tab 1 prose.
 7. NAMED PERSONA — Tab 1 prose voiced from a Ukrainian teacher persona or named characters; cultural anchors are real Ukrainian places/foods/activities.
 
-VIOLATIONS at A1: "Б sounds like 'b' in English" / transliteration tables / EN-first dialogue glossing / single-column EN narration with vocab dump / pseudo-pedagogical "the student must learn" framing.
+Avoid transliterating whole phrases or tables into Latin letters, glossing dialogues in English first, narrating the course through English with vocabulary lists, or telling the reader what "the student must learn".
 ```
 
 ## What this changes about content-review
@@ -177,7 +177,7 @@ For A1 modules, evaluator checks all 7 Ohoiko practices with explicit pass/fail 
 
 Add `Check #11 — ULP fidelity (A1 only)`:
 - All UK multi-syllable terms in MDX have stress marks (grep `[а-я]{4,}` outside IPA blocks for missing marks).
-- No "X sounds like Y in English" / transliteration table patterns.
+- Each letter has a name, a recording and a hint. An approximate English comparison or a description of how to make the sound is welcome. Do not transliterate whole phrases or tables into Latin letters.
 - Tab 1 dialogues are pure Ukrainian (no inline EN per turn).
 - No EN-first translation prompts in Tab 1.
 

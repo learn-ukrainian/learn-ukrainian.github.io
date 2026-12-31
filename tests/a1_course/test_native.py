@@ -55,22 +55,22 @@ def test_native_questions_require_real_unanswered_choices(tmp_path: Path) -> Non
     assert faults('<p>Choose.</p>')
 
 
+def is_activity(page: Page, prompt: str) -> bool:
+    return next(line.activity for line in page.lines if line.text == prompt)
+
+
 def test_a_prompt_belongs_to_the_activity_it_introduces_only(tmp_path: Path) -> None:
     prompt = '<p>Choose a letter.</p>'
-    assert not text.text_faults(lesson(tmp_path, prompt + QUESTION), 1)
-    assert text.text_faults(lesson(tmp_path, QUESTION + '<section>' + prompt + '</section>'), 1)
+    assert is_activity(lesson(tmp_path, prompt + QUESTION), "Choose a letter.")
+    assert not is_activity(lesson(tmp_path, QUESTION + '<section>' + prompt + '</section>'), "Choose a letter.")
 
 
 @pytest.mark.parametrize(("good", "bad"), [
     ('<button class="sound listen" aria-label="Preview а"></button>', '<p>Preview of this draft</p>'),
     ('<p>Tap any letter for a preview.</p><div class="alphabet"><button>А а</button></div>', '<p>Preview only</p>'),
     ('<p>Allow about 40–45 minutes.</p>', '<p>Editing time 45 minutes.</p>'),
-    ('<p>Did your line sound like a question?</p>', '<p>It sounds like a bell.</p>'),
-    ('<p>It is close to the camera.</p>', '<p>It sounds close to the English vowel.</p>'),
-    ('<button class="sound review-word"><span lang="uk">спра́ви</span><small>things, as in “How are things?”</small></button>',
-     '<p>It is pronounced as in “hello”.</p>'),
 ])
-def test_control_labels_and_context_leave_real_production_notes_and_sound_hints_visible(
+def test_control_labels_and_context_leave_real_production_notes_visible(
     tmp_path: Path, good: str, bad: str
 ) -> None:
     assert not text.text_faults(lesson(tmp_path, good), 1)
@@ -201,8 +201,8 @@ def test_a_borrowed_word_needs_the_reason_from_its_own_cast(tmp_path: Path) -> N
 
 def test_an_inline_task_does_not_hide_unrelated_orders_or_a_production_note(tmp_path: Path) -> None:
     listen = '<button class="sound listen" data-say="/a.mp3">Play</button>'
-    assert not text.text_faults(lesson(tmp_path, f'<p>Tap the sound. {listen}</p>'), 1)
-    assert text.text_faults(lesson(tmp_path, '<div class="cue"><p>Choose your answer.</p></div>'), 1)
+    assert lesson(tmp_path, f'<p>Tap the sound. {listen}</p>').lines[0].activity
+    assert not lesson(tmp_path, '<div class="cue"><p>Choose your answer.</p></div>').lines[0].activity
     assert text.text_faults(lesson(tmp_path, '<p>Tap TODO for a preview.</p>' + QUESTION), 1)
 
 
@@ -242,15 +242,15 @@ def test_words_sharing_a_phrase_take_must_spell_the_phrase_in_order(tmp_path: Pa
 def test_a_translation_is_not_an_order_but_nearby_prose_still_counts(tmp_path: Path) -> None:
     gloss = ('<ul class="cards"><li><button class="sound review-word"><span lang="uk">Слу́хайте.</span>'
              '<small>Listen.</small></button></li></ul>')
-    assert not text.text_faults(lesson(tmp_path, gloss), 1)
-    assert text.text_faults(lesson(tmp_path, gloss + '<p>Listen.</p>'), 1)
+    translation, prose = lesson(tmp_path, gloss + '<p>Listen.</p>').lines
+    assert translation.activity and not prose.activity
 
 
 def test_an_attempt_can_follow_a_list_of_steps_but_not_across_a_heading(tmp_path: Path) -> None:
     steps = '<ol><li>Say hello.</li><li>Say goodbye.</li></ol>'
     attempt = '<div class="attempt"><button class="action">Show model</button></div>'
-    assert not text.text_faults(lesson(tmp_path, steps + attempt), 1)
-    assert text.text_faults(lesson(tmp_path, steps + '<h2>Next</h2>' + attempt), 1)
+    assert all(line.activity for line in lesson(tmp_path, steps + attempt).lines[:2])
+    assert not lesson(tmp_path, steps + '<h2>Next</h2>' + attempt).lines[0].activity
 
 
 def test_a_review_gloss_is_not_part_of_the_recording(tmp_path: Path) -> None:
@@ -275,14 +275,14 @@ def test_a_numbered_vowel_button_must_label_the_vowel_it_prints(tmp_path: Path) 
 def test_a_writing_prompt_introduces_the_actual_card(tmp_path: Path) -> None:
     prompt = '<p>Write your name.</p>'
     card = '<div class="blank-card"><span>Name</span></div>'
-    assert not text.text_faults(lesson(tmp_path, prompt + card), 1)
-    assert text.text_faults(lesson(tmp_path, prompt + '<h3>Next</h3>' + card), 1)
+    assert lesson(tmp_path, prompt + card).lines[0].activity
+    assert not lesson(tmp_path, prompt + '<h3>Next</h3>' + card).lines[0].activity
 
 
 def test_a_question_heading_can_introduce_a_prompt_and_choices(tmp_path: Path) -> None:
     heading = '<h3>Choose a vowel</h3><p>Which vowel is stressed?</p>'
-    assert not text.text_faults(lesson(tmp_path, heading + QUESTION), 1)
-    assert text.text_faults(lesson(tmp_path, heading + '<h3>Next</h3>' + QUESTION), 1)
+    assert is_activity(lesson(tmp_path, heading + QUESTION), "Choose a vowel")
+    assert not is_activity(lesson(tmp_path, heading + '<h3>Next</h3>' + QUESTION), "Choose a vowel")
 
 
 def test_sibling_questions_need_consecutive_numbers_in_each_set(tmp_path: Path) -> None:
@@ -313,8 +313,8 @@ def test_a_numbered_set_can_continue_across_layout_wrappers(tmp_path: Path) -> N
      '<table><tr><td></td><td>Listen for a bell.</td></tr></table>'),
 ])
 def test_an_attached_prompt_or_caption_needs_its_displayed_example(tmp_path: Path, good: str, bad: str) -> None:
-    assert not text.text_faults(lesson(tmp_path, good), 1)
-    assert text.text_faults(lesson(tmp_path, bad), 1)
+    assert lesson(tmp_path, good).lines[0].activity
+    assert not lesson(tmp_path, bad).lines[0].activity
 
 
 def test_a_divided_word_is_heard_only_when_its_button_has_the_right_take(tmp_path: Path) -> None:
@@ -375,23 +375,37 @@ def test_dialogue_uses_the_whole_line_and_checks_the_same_speaker_across_continu
 
 def test_a_later_illustration_cannot_turn_unrelated_prose_into_an_exercise(tmp_path: Path) -> None:
     prefix = '<p>Choose your answer.</p><p>Here is a short prompt.</p>'
-    assert not text.text_faults(lesson(tmp_path, prefix + QUESTION), 1)
-    assert text.text_faults(lesson(tmp_path, prefix + '<p>A story.</p><p>More prose.</p><svg class="picture"></svg>'), 1)
+    assert is_activity(lesson(tmp_path, prefix + QUESTION), "Choose your answer.")
+    story = prefix + '<p>A story.</p><p>More prose.</p><svg class="picture"></svg>'
+    assert not is_activity(lesson(tmp_path, story), "Choose your answer.")
 
 
 def test_a_role_play_can_follow_its_steps_but_an_unrelated_picture_cannot(tmp_path: Path) -> None:
     intro = '<p>Try the conversation.</p><p>First listen.</p><ol><li>Say hello.</li></ol>'
     role = '<div class="speaking"><div class="speak-pause"><button class="sound face"></button></div></div>'
-    assert not text.text_faults(lesson(tmp_path, intro + role), 1)
-    assert text.text_faults(lesson(tmp_path, intro + '<svg class="picture"></svg>'), 1)
+    assert all(line.activity for line in lesson(tmp_path, intro + role).lines[:3])
+    assert not lesson(tmp_path, intro + '<svg class="picture"></svg>').lines[0].activity
 
 
 def test_a_dictation_prompt_can_introduce_a_play_all_control(tmp_path: Path) -> None:
     intro = '<p>Write every line.</p><p>You will hear each twice.</p>'
-    assert not text.text_faults(lesson(tmp_path, intro + '<button class="sound action">Play all</button>'), 1)
-    assert text.text_faults(lesson(tmp_path, intro + '<button class="sound word">Ма́ма</button>'), 1)
+
+    play_all = lesson(tmp_path, intro + '<button class="sound action">Play all</button>')
+    word = lesson(tmp_path, intro + '<button class="sound word">Ма́ма</button>')
+    assert is_activity(play_all, "Write every line.")
+    assert not is_activity(word, "Write every line.")
 
 
-def test_a_recall_question_is_not_a_command_to_memorise(tmp_path: Path) -> None:
-    assert not text.text_faults(lesson(tmp_path, '<p>Remember the pairs?</p>'), 1)
-    assert text.text_faults(lesson(tmp_path, '<p>Remember the pairs? Write every word.</p>'), 1)
+def test_practice_directions_do_not_trigger_a_prose_warning(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    prompt = '<p>Listen. Choose a letter. Tap it.</p>'
+    assert not text.text_faults(lesson(tmp_path, prompt + QUESTION), 1)
+    assert not capsys.readouterr().out
+    assert not text.text_faults(lesson(tmp_path, prompt), 1)
+    assert "warning" in capsys.readouterr().out
+
+
+def test_a_recall_question_is_not_a_command_to_memorise(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert not text.text_faults(lesson(tmp_path, '<p>Remember the pairs? Write every word. Read them aloud.</p>'), 1)
+    assert not capsys.readouterr().out
+    assert not text.text_faults(lesson(tmp_path, '<p>Remember the pairs. Write every word. Read them aloud.</p>'), 1)
+    assert "warning" in capsys.readouterr().out

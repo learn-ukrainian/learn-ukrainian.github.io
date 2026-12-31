@@ -11,6 +11,20 @@ from tests.a1_course.test_check import island
 from tests.a1_course.test_teaching import page_at
 
 
+@pytest.mark.parametrize("body", [
+    "<p>It sounds like the oo in pool.</p>",
+    "<p>Your tongue rises to make this sound.</p>",
+    "<p>Notice the difference. Listen again.</p>",
+    "<p>Listen. Repeat. The vowel is short. Try again.</p>",
+    "<p>Listen. Repeat.</p><h3>Exercise 1. Practice</h3><p>Read. Say it. Repeat.</p><section><p>Compare.</p></section>",
+])
+def test_sound_descriptions_and_short_or_interrupted_directions_pass_quietly(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], body: str
+) -> None:
+    assert not text_faults(page_at(tmp_path, 1, body), 1)
+    assert not capsys.readouterr().out
+
+
 def _write_edition(
     root: Path, lesson: int, version: str = "1.0", *, page: str | None = None, raw: str | None = None
 ) -> Path:
