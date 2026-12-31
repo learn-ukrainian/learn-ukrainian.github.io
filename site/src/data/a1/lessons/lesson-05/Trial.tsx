@@ -1,8 +1,8 @@
 import { WordList } from './WordList';
 import { useState } from 'react';
-import { Progress } from '../../../../trail-post/lesson/Progress';
+import { Opening, Part, Progress, Subheading } from '../../../../trail-post/lesson/Progress';
 import { Badge, Conversation, Line, Play, Speaking, Speech, Timed, Turn, type AudioFiles, type Clip } from '../../../../trail-post/lesson/Speech';
-import { Attempt, BuildWord, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
+import { Attempt, BuildWord, CoverWords, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
 import { BlankPad, Joined, Trace } from '../../../../trail-post/lesson/LetterPractice';
 import { Call, Figurehead, MapCard, Passing, Photo, Store, type Subject } from './ClubArt';
 import {
@@ -19,63 +19,57 @@ import './club.css';
 
 function Names() {
   return <>
-    <header>
-      <div>
-        <h1>5. {say(c.request)}</h1>
-        <p>Six new letters will bring you to <b>30 out of 33</b>. You’ll write expressions you already know by ear, ask someone to repeat something and tell people where you live.</p>
-        <p>Have a pen, lined paper and headphones ready. Allow about <b>55–60 minutes</b>, including the videos. There’s a good stopping point after <b>Ї ї</b> if you’d prefer two shorter sessions.</p>
-        <p>🎙️ marks your turn to speak.</p>
-      </div>
-      <Call pair={['Marta','Roman']} tram />
-    </header>
-    <section id="names">
-      <h2>1. {say(c.ask)}</h2>
-      <p>The host and the new club member are meeting for the first time. They speak politely. A passing tram makes it hard to hear.</p>
+    <Opening id="start" title={say(c.request)} picture={<Call pair={['Marta','Roman']} tram />}>
+      <p>{say(c.request)} — Please say that again.</p>
+      <p>It’s a polite way to ask someone to repeat a name you didn’t catch.</p>
+    </Opening>
+    <Part id="names" title={<>{say(c.ask)}</>}>
+      <p>Marta asks a new club member his name. A tram goes by just as he answers.</p>
       <Cue action="listen" />
-      <p>Which name does the host need to hear again?</p>
+      <p>Which name does Marta ask him to repeat?</p>
       <Timed clip={tram.take} label="Play the conversation" parts={tram.lines.map(({ speaker, start }) =>
         ({ start: start ?? 0, content: speaker.portrait }))} />
       <SetWithKey count={1} model={<>
         <Conversation {...tram} introduce={[marta, roman]} show={[2]} />
-        <p>{say(c.request)} — Please say that again.</p>
-        <p>You know the last line by ear. You’ll learn to read it shortly.</p>
+        <p>The second time, Roman says just his name. Marta thanks him with {say(c.thanks,'Дя́кую!')}</p>
       </>}>
         <Question number={1} options={[c.oleh, c.roman, c.andrii]} answer={1} byEar />
       </SetWithKey>
-      <h3>{say(c.repeat)}</h3>
+      <Subheading>{say(c.repeat)}</Subheading>
       <Reader clips={[c.repeat, c.request]} />
       <p>{say(c.repeat)} — Say that again!</p>
-      <p>Use this request with someone you address politely or with several people. Adding {say(c.please)} makes the request more courteous.</p>
+      <p>Use {say(c.repeat,'Повторі́ть!')} when speaking politely to one person or when speaking to several people.</p>
+      <p>In a request, {say(c.please,'будь ла́ска')} means <em>please</em>. In reply to a thank-you, it means <em>you’re welcome</em>.</p>
       <Table rows={[
         [<>{say(c.thanks)} — {say(c.welcome)}</>, 'Thank you! — You’re welcome!'],
         [say(c.request), 'Please say that again.'],
       ]} />
       <p>{say(c.toRepeat)} — to repeat.</p>
-      <p>Stress the third syllable in both. Listen for <b>и → і</b>.</p>
+      <p>Both {say(c.toRepeat,'повтори́ти')} and {say(c.repeat,'Повторі́ть!')} have the stress on the third syllable. Listen for the change from <b>и</b> to <b>і</b>.</p>
       <Repeat />
       <Reader pause clips={[c.toRepeat, c.repeat, c.request]} />
-      <h3>🎙️ Your turn</h3>
+      <Subheading>🎙️ Your turn</Subheading>
       <p>You’re at another club meeting. You miss the speaker’s name.</p>
-      <ol><li>Greet him and ask him to repeat it.</li><li>Thank him when you hear it again.</li></ol>
+      <p>🎙️ marks your turn to speak. Give one reply in each pause.</p>
+      <ol><li>Greet him and ask him to repeat his name.</li><li>Thank him when he says it again.</li></ol>
       <Speaking prompts={[again.lines[0],again.lines[2]]} learner={learner} gaps={['…','…']} />
       <Attempt>
         <Conversation {...again} introduce={[andrii, learner]} show={[0,1,2,3]} />
         <p>Did you ask to hear the name again before thanking him?</p>
       </Attempt>
-    </section>
+    </Part>
   </>;
 }
 
 function Thanks() {
-  return <section id="yu">
-    <h2>2. {say(c.yu, 'Ю ю')} · {say(c.thanks)}</h2>
+  return <Part id="yu" title={<>{say(c.yu, 'Ю ю')} · {say(c.thanks)}</>}>
     <LetterCard upper="Ю" word={c.thanks} sound={c.yu}><Passing /></LetterCard>
     <div className="beside">
       <Call pair={['Marta','Roman']} card={c.roman.uk} />
       <Conversation {...card} />
     </div>
-    <p>Now you can read both lines.</p>
-    <h3>{say(c.yulia,'Ю́ля')} · {say(c.thanks,'Дя́кую')} · {say(c.menu,'меню́')}</h3>
+    <p>Look at the last two letters of {say(c.thanks,'Дя́кую!')} The <b>ю</b> comes after <b>у</b>, so you hear <b>й + у</b>.</p>
+    <Subheading>{say(c.yulia,'Ю́ля')} · {say(c.thanks,'Дя́кую')} · {say(c.menu,'меню́')}</Subheading>
     <div className="photos">
       <figure><Photo item="yulia" />{say(c.yulia,'Ю́ля')} (Yulia)</figure>
       <figure><Passing /></figure>
@@ -84,15 +78,17 @@ function Thanks() {
     <Cue action="listen" />
     <Reader clips={[c.yulia, c.thanks, c.menu]} />
     <p>{say(c.menu,'меню́')} — menu.</p>
+    <CoverWords cover="Hide words" uncover="Show words">
     <Table heads={['','What you hear']} rows={[
       [<Line clip={c.yulia} text="Ю́ля" mark="ю" help="known" />, 'й + у at the beginning'],
       [<Line clip={c.thanks} text="Дя́кую" mark="ю" help="known" />, 'й + у after a vowel'],
       [<Line clip={c.menu} text="меню́" mark="ю" help="known" />, 'a soft н followed by у'],
     ]} />
     <p>In {say(c.menu,'меню́')}, there’s no separate й sound between н and у.</p>
+    </CoverWords>
     <Cue action="repeat" />
     <Reader pause clips={[c.yulia,c.menu,c.thanks,c.welcome]} />
-    <h3>{say(c.drill)} / {say(c.repeat)}</h3>
+    <Subheading>{say(c.drill)} / {say(c.repeat)}</Subheading>
     <Reader clips={[c.drill, c.repeat, c.request]} />
     <p>You can now read the familiar instruction <Cue action="repeat" /></p>
     <p>Notice the order in {say(c.drill,'Повто́р-ю-й-те')}: the written <b>й</b> comes <em>after</em> ю.</p>
@@ -100,9 +96,11 @@ function Thanks() {
       [<Cue action="repeat" />, 'The instruction during pronunciation practice.'],
       [say(c.repeat), 'Your request when you missed something.'],
     ]} />
-    <h3>Print and pen</h3>
+    <Subheading>Print and pen</Subheading>
+    <div className="reference">
     <div className="compare">{['о','ю','і'].map((text,i) => <div key={i}>{i+1}.<Joined quiz text={text} /></div>)}</div>
     <Question number={1} prompt="Which handwritten letter is ю?" options={['①','②','③']} answer={1} explanation="ю. Look for a stem joined to an oval." />
+    </div>
     <details className="exercise">
       <summary>✍️ Ю ю</summary>
       <ol><li>Draw the slanting stem.</li><li>Add a short bridge halfway up.</li><li>Draw the oval on the right, touching the bridge.</li></ol>
@@ -114,32 +112,31 @@ function Thanks() {
     </details>
     <details className="exercise">
       <summary>Which expression fits?</summary>
-      <p>Choose your reply. Say it aloud before checking.</p>
+      <p>Choose the expression that fits each situation. Say it aloud before checking.</p>
       <div className="cards">
         <SetWithKey count={4} model={<Reader clips={[c.request,c.thanks,c.welcome,c.drill]} />}>
           <Question number={1} prompt="You didn’t catch a stranger’s name." options={[c.thanks,c.request,c.welcome]} answer={1} />
           <Question number={2} prompt="Someone passes you the bread." options={[c.thanks,c.hello,c.drill]} answer={0} />
           <Question number={3} prompt="Someone thanks you." options={[c.repeat,c.ask,c.welcome]} answer={2} />
-          <Question number={4} prompt="You hear an instruction during pronunciation practice. Which one asks you to repeat after the recording?" options={[c.welcome,c.drill,c.thanks]} answer={1} />
+          <Question number={4} prompt="Which instruction asks you to repeat after the recording?" options={[c.welcome,c.drill,c.thanks]} answer={1} />
         </SetWithKey>
       </div>
     </details>
-  </section>;
+  </Part>;
 }
 
 function Friends() {
-  return <section id="ch">
-    <h2>3. Ч ч · {say(c.goodbye)}</h2>
+  return <Part id="ch" title={<>Ч ч · {say(c.goodbye)}</>}>
     <LetterCard upper="Ч" word={c.man}><Photo item="man" /></LetterCard>
     <Repeat />
     <Reader pause clips={[c.man,c.isMan,c.read,c.goodbye]} />
-    <p>Listen for the same firm consonant in {say(c.man)} and {say(c.goodbye,'поба́чення')}.</p>
-    <p>You can now read <Cue action="read" /></p>
-    <h3>{say(c.friendsTitle)}</h3>
+    <p>Listen for the same firm consonant in {say(c.man)} and <b>поба́чення</b>.</p>
+    <p><Cue action="read" /> means <em>Read.</em> It begins with the same <b>ч</b> sound as {say(c.man,'чолові́к')}.</p>
+    <Subheading>{say(c.friendsTitle)}</Subheading>
     <div className="photos"><Photo item="outside" /><Store /></div>
     <Reader clips={[c.twoMen,c.friendship]} />
     <p>In {say(c.isFriend)}, the dash separates the name from what we say about him. There’s no word for <em>is</em> here.</p>
-    <h3><Cue action="read" /></h3>
+    <Subheading><Cue action="read" /></Subheading>
     <p>Read the friends’ conversation aloud. Then listen to check.</p>
     <ReadFirst lines={store.lines} introduce={oleh} />
     <Attempt><Conversation {...store} introduce={[oleh]} show={[0,1,2,3,4,5,6]} /></Attempt>
@@ -149,7 +146,7 @@ function Friends() {
       <div><p>{say(c.cashier)} — female cashier.</p>
         <Conversation {...checkout} introduce={[cashier]} /></div>
     </div>
-    <p>Notice the space after {say(c.goodbye,'До')} and the two <b>н</b> letters in {say(c.goodbye,'поба́чення')}.</p>
+    <p>Notice the space after <b>До</b> and the two <b>н</b> letters in <b>поба́чення</b>.</p>
     <details className="exercise">
       <summary>✍️ Ч ч</summary>
       <p>Start with a short downstroke. Curve right <b>above</b> the baseline, rise, then make the full downstroke and turn right.</p>
@@ -160,22 +157,21 @@ function Friends() {
     </details>
     <details className="exercise">
       <summary>Put the conversation in order</summary>
-      <div className="beside">
+      <div className="reference">
         <Call pair={['Andrii','Olena']} />
         <div><Cue action="read" /><p>Arrange all six lines, greeting first. Olena repeats just her name.</p></div>
-      </div>
       <Sequence lines={[c.request,c.thanks,order.lines[0].line,c.goodbye,order.lines[1].line,order.lines[3].line]}>
         <Conversation {...order} introduce={[olena]} show={[0,1,2,3,4]} />
         <div className="beside"><Call pair={['Andrii','Olena']} wave /><Turn exchange={single.andriiBye} /></div>
         <p>The first time, she introduces herself. The second time, she repeats just her name.</p>
       </Sequence>
+    </div>
     </details>
-  </section>;
+  </Part>;
 }
 
 function Yeva() {
-  return <section id="ye">
-    <h2>4. {say(c.ye, 'Є є')} · {say(c.yeva,'Є́ва')}</h2>
+  return <Part id="ye" title={<>{say(c.ye, 'Є є')} · {say(c.yeva,'Є́ва')}</>}>
     <LetterCard upper="Є" word={printed(c.yeva)} sound={c.ye}>
       <div className="photos">
         <figure><Photo item="yeva" />{say(c.yeva,'Є́ва')} (Yeva)</figure>
@@ -185,7 +181,7 @@ function Yeva() {
     <Cue action="listen" />
     <Reader clips={[printed(c.e,"Е."),printed(c.ye,"Є."),c.meetYeva,c.nice,c.blue]} />
     <p>{say(c.nice,'приє́мно')} — pleasant, nice.<br />{say(c.blue,'си́нє')} — blue.</p>
-    <p>The pattern is like {say(c.yu,'ю')}.</p>
+    <p>Like <b>ю</b>, <b>є</b> can represent two sounds or soften the consonant before it.</p>
     <Table heads={['','What you hear']} rows={[
       [<Line clip={c.yeva} text="Є́ва" mark="є" help="known" />, 'й + е at the beginning'],
       [<Line clip={c.nice} text="приє́мно" mark="є" help="known" />, 'й + е after a vowel'],
@@ -194,7 +190,7 @@ function Yeva() {
     <p>Compare {say(c.e)} and {say(c.ye,'є')}. Listen for the brief й sound at the beginning of {say(c.yeva,'Є́ва')}.</p>
     <Cue action="repeat" />
     <Reader pause clips={[c.yeva,c.nice,c.blue]} />
-    <p>You don’t need to memorize the colour word. Listen to its ending.</p>
+    <p>Compare the endings of {say(c.menu,'меню́')} and {say(c.blue,'си́нє')}. Both have a soft <b>н</b>, followed by <b>у</b> in the first word and <b>е</b> in the second.</p>
     <details className="exercise">
       <summary>✍️ Є є</summary>
       <p>Curve left and down, make the short middle stroke, then round the lower part and exit to the right.</p>
@@ -203,7 +199,7 @@ function Yeva() {
       <Pen upper="Є" joins={['Єв','иє','єм']} words={['Є́ва','приє́мно']} compare="с є  с є" />
       <Reader clips={[c.yePractice]} />
     </details>
-  </section>;
+  </Part>;
 }
 
 function Maps() {
@@ -212,8 +208,7 @@ function Maps() {
     [printed(c.nice),'є','е',1], [printed(c.blue),'є','е',0,'е, with a soft н before it'],
     [printed(c.ukraine),'ї','і',1],
   ];
-  return <section id="yi">
-    <h2>5. {say(c.yi,'Ї ї')} · {say(c.ukraine,'Украї́на')}</h2>
+  return <Part id="yi" title={<>{say(c.yi,'Ї ї')} · {say(c.ukraine,'Украї́на')}</>}>
     <LetterCard upper="Ї" word={printed(c.ukraine)} sound={c.yi}>
       <div className="photos">
         <figure><MapCard city="europe" />{say(c.ukraine,'Украї́на')}</figure>
@@ -226,17 +221,17 @@ function Maps() {
     <p><b>Ї always represents two sounds: й + і.</b> Together they form just one syllable.</p>
     <p>{say(c.ukraine,'Украї́на')} has four syllables. {say(c.kyiv,'Ки́їв')} has two.</p>
     <Reader pause clips={[c.ukraineParts,c.kyivParts]} />
-    <h3>Ї at the beginning</h3>
+    <Subheading>Ї at the beginning</Subheading>
     <div className="beside">
       <figure className="example"><Photo item="food" /></figure>
       <div>
         <Cue action="listen" />
         <div className="row">{[c.showFood,c.breadFood].map((clip,i) =>
           <Play key={clip.id} clip={clip} hidden styleName="listen" label={'Listen ' + (i+1)} />)}</div>
-        <p>Listen to the beginning of the word for <em>food</em>. You’ll learn its remaining unfamiliar letter later today.</p>
+        <p>The word for <em>food</em> begins with <b>й + і</b>. Listen for the same two sounds in {say(c.ukraine,'Украї́на')}.</p>
         <div className="row">{[c.foodCountry,c.countryFood].map((clip,i) =>
           <Play key={clip.id} clip={clip} hidden styleName="listen" label={'Listen to pair ' + (i+1)} />)}</div>
-        <p>The same <b>й + і</b> comes at the beginning of one word and after a vowel in the other.</p>
+        <p>In {say(c.ukraine,'Украї́на')}, you hear <b>й + і</b> just after <b>а</b>.</p>
       </div>
     </div>
     <details className="exercise">
@@ -247,13 +242,13 @@ function Maps() {
       <Pen upper="Ї" joins={['аї','їна','иїв','аїн']} words={['Украї́на','Ки́їв']} />
       <p>The dots belong to the letter. The accent is just a reading aid.</p>
     </details>
-    <h3>{say(c.where)} {say(c.kyiv,'Ки́їв?')}</h3>
+    <Subheading>{say(c.where)} {say(c.kyiv,'Ки́їв?')}</Subheading>
     <div className="beside map-talk">
       <MapCard host="Yeva" city="kyiv" />
       <div><Cue action="listen" /><Conversation {...point} introduce={[yeva]} /></div>
     </div>
-    <h3>🎙️ Your turn</h3>
-    <p>Answer the host’s questions. Point to the city as you speak.</p>
+    <Subheading>🎙️ Your turn</Subheading>
+    <p>Answer Marta’s questions in the pauses. Point to Kyiv as you give your second answer.</p>
     <div className="beside map-turn">
       <MapCard city="prompt" />
       <Speaking prompts={[yourMap.lines[0],yourMap.lines[2]]} learner={learner} gaps={['…','…']} />
@@ -262,7 +257,7 @@ function Maps() {
       <Conversation {...yourMap} show={[0,1,2,3]} />
       <p>Did you stress <b>ї</b> in {say(c.ukraine,'Украї́на')} and <b>и</b> in {say(c.kyiv,'Ки́їв')}?</p>
     </Attempt>
-    <h3>{say(c.yu)}, {say(c.ye)} {say(c.or)} {say(c.yi)}?</h3>
+    <Subheading>{say(c.yu)}, {say(c.ye)} {say(c.or)} {say(c.yi)}?</Subheading>
     <p>{say(c.or)} — or.</p>
     <Cue action="listen" />
     <p>Choose the letter you hear in each word.</p>
@@ -281,8 +276,8 @@ function Maps() {
       </div>
     </details>
     <p>After a consonant, <b>ю</b> and <b>є</b> can mark its softness. <b>Ї</b> always keeps both sounds.</p>
-    <div className="note"><p><b>28 out of 33 letters!</b></p> <p>This is a good place to rest your writing hand. Two letters remain in today’s lesson.</p></div>
-  </section>;
+    <div className="note"><b>28 out of 33 letters!</b></div>
+  </Part>;
 }
 
 function Photos({ items, numbered = false }: { items: Subject[]; numbered?: boolean }) {
@@ -293,15 +288,14 @@ function Photos({ items, numbered = false }: { items: Subject[]; numbered?: bool
 
 function School() {
   const commands = [c.write, c.drill, c.listen, c.read];
-  return <section id="sh">
-    <h2>6. Ш ш · {say(c.school)}</h2>
+  return <Part id="sh" title={<>Ш ш · {say(c.school)}</>}>
     <LetterCard upper="Ш" word={c.school}><Photo item="school" /></LetterCard>
     <div className="photos">{(['school','shop','village'] as const).map(item =>
       <figure key={item}><Photo item={item} />{say(c[item])}</figure>)}</div>
     <Cue action="listen" />
     <Reader clips={[c.showSchool,c.showShop,c.showVillage]} />
-    <p>Remember {say(c.village)}? It means <em>village</em>.</p>
-    <h3>{say(c.whereSchool)}</h3>
+    <p>{say(c.village)} — village.</p>
+    <Subheading>{say(c.whereSchool)}</Subheading>
     <div className="beside village">
       <figure><Photo item="village" /></figure>
       <Conversation {...panorama} />
@@ -309,7 +303,7 @@ function School() {
     <Cue action="repeat" />
     <Reader pause clips={[c.school,c.whereSchool,c.schoolHere,c.write]} />
     <p>In {say(c.school)}, go straight from <b>ш</b> to <b>к</b> without adding a vowel.</p>
-    <p>You can now read <Cue action="write" /></p>
+    <p><Cue action="write" /> means <em>Write.</em> Here <b>ш</b> comes between two vowels.</p>
     <details className="exercise">
       <summary>✍️ Ш ш</summary>
       <p>Make three evenly spaced downstrokes. Turn at the bottom of each one. Rise to the top again between strokes.</p>
@@ -328,13 +322,12 @@ function School() {
         </SetWithKey>
       </div>
     </details>
-  </section>;
+  </Part>;
 }
 
 function Magazine() {
   const [focus, setFocus] = useState(0);
-  return <section id="zh">
-    <h2>7. Ж ж · {say(c.woman)}</h2>
+  return <Part id="zh" title={<>Ж ж · {say(c.woman)}</>}>
     <LetterCard upper="Ж" word={c.woman}><Photo item="woman" /></LetterCard>
     <figure className="example">
       <Photo item="pair" />
@@ -342,7 +335,7 @@ function Magazine() {
     </figure>
     <Repeat />
     <Reader pause clips={[c.woman,c.man,c.twoPeople,c.couple]} />
-    <h3>Ж {say(c.or)} Ш?</h3>
+    <Subheading>Ж {say(c.or)} Ш?</Subheading>
     <p>Remember the pairs <b>Б — П</b>, <b>З — С</b>, <b>Г — Х</b>, <b>Д — Т</b>?</p>
     <p>Here’s another pair: <b>Ж — Ш</b>. The first is voiced; the second is voiceless.</p>
     <p>Two extra words will help you hear the difference. You don’t need to memorize them.</p>
@@ -354,7 +347,7 @@ function Magazine() {
     <Reader clips={[c.embersLayer,c.layerEmbers,c.womanSchool,c.schoolWoman]} />
     <Cue action="repeat" />
     <Reader pause clips={[c.embersLayer,c.layerEmbers,c.contrast]} />
-    <h3>Ж, Ш {say(c.or)} Ч?</h3>
+    <Subheading>Ж, Ш {say(c.or)} Ч?</Subheading>
     <Cue action="listen" />
     <p>Choose the first letter of each word.</p>
     <HearLetter clips={[c.layer,c.man,c.embers,c.woman,c.school,c.read]} letters="ЖШЧ" answers={[1,2,0,0,1,2]} />
@@ -368,16 +361,16 @@ function Magazine() {
       <Pen upper="Ж" joins={['жі','жи','уж','же','їж','уже']} words={['жі́нка']} />
       <Reader clips={[printed(c.woman,'жі́нка.')]} />
     </details>
-    <h3>{say(c.foodTitle)}</h3>
+    <Subheading>{say(c.foodTitle)}</Subheading>
     <div className="photos">
       <figure><Photo item="cover" />↑ {say(c.food)}</figure>
       <figure><Photo item="magazine" />↑ {say(c.magazine)}</figure>
     </div>
-    <p>The club is choosing a cover photograph for its magazine. Here {say(c.conjunction)} means <em>and</em>.</p>
+    <p>In {say(c.foodTitle,'Ї́жа й журна́л')}, the word {say(c.conjunction,'й')} means <em>and</em>.</p>
     <Cue action="listen" />
     <Reader clips={[c.foodCaption,c.magazineCaption,c.breadFood]} />
     <p>{say(c.food)} — food.<br />{say(c.magazine)} — magazine.</p>
-    <p>Now you can read the word you heard earlier.</p>
+    <p>Look at the first two letters of {say(c.food,'ї́жа')}. The <b>ї</b> gives you <b>й + і</b>, followed by <b>ж</b>.</p>
     <Reader clips={[c.foodCountry,c.countryFood]} />
     <Table rows={[
       [<Line clip={c.food} mark="ї" help="known" />, 'й + і at the beginning'],
@@ -386,9 +379,10 @@ function Magazine() {
     ]} />
     <details className="exercise">
       <summary>The magazine needs captions</summary>
+      <div className="reference">
       <div className="album"><Photos numbered items={['magazine','village','woman','plate','man','school']} /></div>
       <Cue action="read" />
-      <p>Choose captions for the first two photographs and the food photograph. Then put the letters in order for the other three.</p>
+      <p>Choose a caption for photographs 1, 2 and 4. For photographs 3, 5 and 6, put the letters in order to make a word.</p>
       <div className="cards">
         <SetWithKey count={6} model={<>
           <div className="note">
@@ -405,30 +399,32 @@ function Magazine() {
           <BuildWord number={6} prompt={<Photo item="school" />} tiles="акшло" answer={c.school} />
         </SetWithKey>
       </div>
+      </div>
       <p>{say(c.food)} means food in general. {say(c.bread)} is one particular food: bread.</p>
     </details>
-    <h3>🎙️ The cover photograph</h3>
+    <Subheading>🎙️ The cover photograph</Subheading>
+    <div className="reference">
     <div className="covers" data-focus={focus}><Photos items={['her','him']} /></div>
-    <p>Name each person, then identify the building in a sentence beginning with {say(c.this)}.</p>
+    <p>Begin each of your three sentences with {say(c.this,'Це')}. Say who’s in the first photograph, who’s in the second and what the building is.</p>
     <div className="row">{[0,1,2].map(i => <button type="button" key={i} aria-pressed={i===focus}
       onClick={() => setFocus(i)}>{i+1}. 🎙️ …</button>)}</div>
+    </div>
     <Attempt>
       {[single.coverWoman,single.coverMan,single.coverSchool].map(item =>
         <Turn key={item.line.id} exchange={item} />)}
       <p>Check the first consonants: <b>ж</b>, <b>ч</b>, <b>ш</b>.</p>
     </Attempt>
-  </section>;
+  </Part>;
 }
 
 function Polite() {
-  return <section id="pleased">
-    <h2>8. {say(c.pleased)}</h2>
-    <p>All the letters in this familiar expression are yours now.</p>
+  return <Part id="pleased" title={<>{say(c.pleased)}</>}>
+    <p>Marta and Olena are meeting for the first time. Both use {say(c.pleased,'Ду́же приє́мно!')} after they introduce themselves.</p>
     <div className="beside">
       <Call pair={['Marta','Olena']} />
       <div>
         <Cue action="read" />
-        <p>Try the conversation before playing the recording.</p>
+        <p>Read their conversation aloud. Then listen and compare your pronunciation with theirs.</p>
         <ReadFirst lines={welcome.lines} />
       </div>
     </div>
@@ -436,25 +432,27 @@ function Polite() {
       <Conversation {...welcome} show={[0,1,2,3]} />
       <p>Check the stress: {say(c.pleased)}</p>
     </Attempt>
-    <h3>{say(c.very,'Ду́же')}</h3>
+    <Subheading>{say(c.very,'Ду́же')}</Subheading>
     <p>{say(c.pleased)} — Very nice to meet you!</p>
-    <p>{say(c.very)} means <em>very</em> or <em>very much</em>. For now, use it before {say(c.fine,'до́бре')}, {say(c.thanks,'дя́кую')} or {say(c.nice,'приє́мно')}.</p>
+    <p>{say(c.very,'ду́же')} means <em>very</em> or <em>very much</em>. Listen to how it changes the meaning of {say(c.fine,'до́бре')} and {say(c.thanks,'дя́кую')}.</p>
     <Cue action="listen" />
+    <CoverWords cover="Hide words" uncover="Show words">
     <Reader clips={[c.goodPair,c.thanksPair,c.pleased]} />
     <Table rows={[[say(c.fine),'Good!'],[say(c.veryGood),'Very good!'],[say(c.thanks),'Thank you!'],[say(c.manyThanks),'Thank you very much!']]} />
     <Cue action="repeat" />
     <Reader pause clips={[c.veryGood,c.manyThanks,c.pleased]} />
-    <h3>🎙️ Your turn</h3>
-    <p>Use {say(c.very)} in three different replies. Start each situation separately.</p>
+    </CoverWords>
+    <Subheading>🎙️ Your turn</Subheading>
+    <p>Give a different reply to each recording. Begin all three replies with {say(c.very,'ду́же')}.</p>
     <p><b>1.</b> A friend asks how you are. You’re doing very well.</p>
     <Speaking prompts={[well.lines[0]]} gaps={['…']} learner={learner} />
-    <p><b>2.</b> A stranger returns your missing bag. Thank her warmly.</p>
+    <p><b>2.</b> A stranger hands you the bag you lost. Thank her warmly.</p>
     <div className="beside">
       <figure className="example"><Passing bag /></figure>
       <div><Speaking prompts={[bag.lines[0]]} gaps={['…']} learner={learner} />
-        <p>Here {say(bag.lines[0].line)} accompanies the gesture of handing something over: <em>Here you are!</em></p></div>
+        <p>When someone hands you something, {say(bag.lines[0].line)} can mean <em>Here you are!</em></p></div>
     </div>
-    <p><b>3.</b> You meet a new member of the club.</p>
+    <p><b>3.</b> You meet Olena, a new member of the club. Tell her it’s very nice to meet her.</p>
     <Speaking prompts={[join.lines[0]]} gaps={['…']} learner={learner} />
     <Attempt>
       {[well,bag,join].map(({ take,lines },i) => <div key={take.id} className="row">
@@ -463,56 +461,57 @@ function Polite() {
       </div>)}
       <p>Did you stress the first vowel of {say(c.very)} and use a different expression each time?</p>
     </Attempt>
-    <h3><Cue action="write" /></h3>
+    <Subheading><Cue action="write" /></Subheading>
     <Trace lines={['уже','иєм',c.manyThanks.uk]} />
     <div className="row"><Script text={c.manyThanks.uk} highlight="уже" /><Script text={c.pleased.uk} highlight="иєм" /></div>
     <BlankPad />
-  </section>;
+  </Part>;
 }
 
 const inOdesa = printed(c.inOdesa,'в Оде́сі');
 function Cities() {
   const kyiv = printed(c.kyiv);
-  return <section id="cities">
-    <h2>9. {say(c.liveKyiv)}</h2>
+  return <Part id="cities" title={<>{say(c.liveKyiv)}</>}>
     <div className="photos">
       <figure><MapCard host="Roman" city="kyiv" />{say(kyiv)}</figure>
       <figure><MapCard host="Olena" city="odesa" />{say(c.odesa)}</figure>
     </div>
-    <p>The club members are putting pins on the map for the cities where they live.</p>
+    <p>Listen for the city names as Roman and Olena say where they live.</p>
     <Cue action="listen" />
-    <div id="main-text"><Conversation {...pins} show={[0,1]} /></div>
+    <div id="main-text"><Conversation {...pins} show={[0,1]} />
     <p>{say(c.liveKyiv)} — I live in Kyiv.<br />{say(c.liveOdesa)} — I live in Odesa.</p>
+    </div>
     <Reader clips={[c.live,c.living,c.liveKyiv]} />
     <Table rows={[[say(c.live),'to live'],[say(c.iLive),'I live'],[say(c.preposition),'in'],
       [say(c.inKyiv),'in Kyiv'],[say(inOdesa),'in Odesa']]} />
-    <p>The stress moves: {say(c.live)} → {say(c.living)}.</p>
-    <p>The city name changes too. Learn the whole place expression for now.</p>
+    <p>The stress moves from the first syllable in {say(c.live,'жи́ти')} to the last in {say(c.living,'живу́')}.</p>
+    <p>The city name also changes after {say(c.preposition,'в')}. Learn {say(c.inKyiv,'в Ки́єві')} and {say(c.inOdesa,'в Оде́сі')} as whole phrases.</p>
+    <CoverWords cover="Hide words" uncover="Show words">
     <Table heads={['On the map','What you say']} rows={[
       [say(kyiv), say(c.liveKyiv)], [say(c.odesa),say(c.liveOdesa)],
     ]} />
-    <p>Look closely: {say(kyiv)} → {say(c.kyievi)}.</p>
-    <p>The <b>ї</b> changes to <b>є</b>, and <b>і</b> appears at the end. The stress stays on <b>и</b>.</p>
-    <p>For now, practise with these two cities. You’ll learn how to use your own city’s name later in the course.</p>
-    <h3><Cue action="listen" /> <Cue action="repeat" /></h3>
+    </CoverWords>
+    <p>In {say(kyiv)} → {say(c.kyievi)}, the <b>ї</b> changes to <b>є</b>, and <b>і</b> appears at the end. The stress stays on <b>и</b>.</p>
+    <p>In {say(c.odesa)} → {say(c.odesi)}, the final <b>а</b> changes to <b>і</b>. The stress stays on <b>е</b>.</p>
+    <Subheading><Cue action="listen" /> <Cue action="repeat" /></Subheading>
     <p>Write {say(c.preposition)} as a separate word. In {say(c.livingKyiv)}, listen for a very short sound close to {say(c.u)}. It doesn’t add a syllable.</p>
     <Reader pause clips={[c.live,c.living,c.livingKyiv,c.liveKyiv,c.inOdesa,c.liveOdesa]} />
-    <h3>{say(kyiv)} {say(c.or)} {say(c.kyievi,'Ки́єві?')}</h3>
+    <Subheading>{say(kyiv)} {say(c.or)} {say(c.kyievi,'Ки́єві?')}</Subheading>
     <Cue action="read" />
     <p>Choose the city form that completes each sentence.</p>
     <SetWithKey count={4} model={<>
-      <div className="cards">{[c.isKyiv,c.liveKyiv,c.liveOdesa,c.isOdesa].map((line,i) =>
+      <div className="cards">{[c.isKyiv,c.liveKyiv,c.isOdesa,c.liveOdesa].map((line,i) =>
         <div key={line.id}>{i+1}. <Line clip={line} /></div>)}</div>
       <Conversation {...cities} show={[0,1]} />
     </>}>
       <div className="city-pairs">
-        <div><div className="city-photo"><Photo item="kyiv" /><Figurehead role="Roman" /></div><Question number={1} prompt="Це …" options={[kyiv,c.kyievi]} answer={0} /></div>
-        <div><MapCard city="kyiv" host="Roman" /><Question number={2} prompt="Я живу́ в …" options={[c.kyievi,kyiv]} answer={0} /></div>
-        <div><MapCard city="odesa" host="Olena" /><Question number={3} prompt="Я живу́ в …" options={[c.odesa,c.odesi]} answer={1} /></div>
-        <div><div className="city-photo"><Photo item="odesa" /><Figurehead role="Olena" /></div><Question number={4} prompt="Це …" options={[c.odesi,c.odesa]} answer={1} /></div>
+        <div className="reference"><div className="city-photo"><Photo item="kyiv" /><Figurehead role="Roman" /></div><Question number={1} prompt="Це …" options={[kyiv,c.kyievi]} answer={0} /></div>
+        <div className="reference"><MapCard city="kyiv" host="Roman" /><Question number={2} prompt="Я живу́ в …" options={[c.kyievi,kyiv]} answer={0} /></div>
+        <div className="reference"><div className="city-photo"><Photo item="odesa" /><Figurehead role="Olena" /></div><Question number={3} prompt="Це …" options={[c.odesi,c.odesa]} answer={1} /></div>
+        <div className="reference"><MapCard city="odesa" host="Olena" /><Question number={4} prompt="Я живу́ в …" options={[c.odesa,c.odesi]} answer={1} /></div>
       </div>
     </SetWithKey>
-    <h3>✍️ {say(kyiv)} → {say(c.inKyiv)}</h3>
+    <Subheading>✍️ {say(kyiv)} → {say(c.inKyiv)}</Subheading>
     <Cue action="write" />
     <div className="row"><Script text="жи́ти" /><Script text="живу́" /></div>
     <div className="row"><Script text="Ки́їв" highlight="ї" /><Script text="в Ки́єві" highlight="є" /></div>
@@ -531,7 +530,7 @@ function Cities() {
           <Question key={exchange.line.id} number={i+1} heard={exchange} options={[c.inKyiv,inOdesa]} answer={i ? 0 : 1} />)}
       </SetWithKey>
     </details>
-    <h3>🎙️ Your pin on the map</h3>
+    <Subheading>🎙️ Your pin on the map</Subheading>
     <div className="beside">
       <figure className="example"><MapCard city="kyiv" host="Marta" />{say(kyiv)}</figure>
       <div>
@@ -544,43 +543,44 @@ function Cities() {
         </Attempt>
       </div>
     </div>
-  </section>;
+  </Part>;
 }
 
 function Stress() {
-  return <section id="stress">
-    <h2>10. Find the stress</h2>
+  return <Part id="stress" title={<>Find the stress</>}>
     <Cue action="listen" />
     <p>Select the stressed vowel. Then say each word or expression with the recording.</p>
     <Stresses />
-    <h3>Listen to the pairs</h3>
+    <Subheading>Listen to the pairs</Subheading>
     <Repeat />
     <Reader pause clips={[c.repeatPair,c.livePair]} />
     <p>The stress moves only in the second pair.</p>
     <details className="exercise">
       <summary>Words from the photographs</summary>
+      <div className="reference">
       <div className="album"><Photos items={['woman','man','school']} /><Photos items={['food','cover']} /></div>
       <Cue action="read" />
-      <p>Read the captions aloud. Tap the stressed syllable as you read.</p>
+      <p>Read each line aloud. Tap the stressed syllable as you read.</p>
       <div className="read" lang="uk">
         <AccentCaption text="жі́нка　чолові́к　шко́ла" />
         <AccentCaption text="ї́жа　журна́л" />
         <AccentCaption text="Дя́кую!　Ду́же дя́кую!" />
+      </div>
       </div>
       <Attempt>
         <Reader clips={[c.peopleSchool,c.foodMagazine,c.thanksPair]} help="first" />
         <p>Listen especially for the last syllable in {say(c.man)} and {say(c.magazine)}.</p>
       </Attempt>
     </details>
-  </section>;
+  </Part>;
 }
 
 function Album() {
   const captions = [single.albumCity, single.albumFriend, single.albumSchool];
-  return <section id="album">
-    <h2>11. A handwritten photo album</h2>
+  return <Part id="album" title={<>A handwritten photo album</>}>
     <Cue action="read" />
     <p>Read the handwritten captions. Choose the answers before playing the audio.</p>
+    <div className="reference">
     <div className="album">
       {(['kyiv','friends','buildings'] as const).map((item,i) => <div className="caption" key={item}>
         <Photo item={item} />
@@ -591,8 +591,10 @@ function Album() {
       <div>{captions.map((item,i) => <Turn key={item.line.id} exchange={item} pause={i<2} />)}</div>
       <p>Compare {say(c.school)} and {say(c.shop)} in print and handwriting. Did you recognize the handwritten <b>ш</b>?</p>
     </AlbumQuestions>
+    </div>
     <details className="exercise">
       <summary>One more page</summary>
+      <div className="reference">
       <Photos items={['bread','magazine','plate']} numbered />
       <Script text={single.albumMagazine.line.uk} quiz />
       <Script text={single.albumBread.line.uk} quiz />
@@ -603,13 +605,13 @@ function Album() {
           <Question number={2} options={['①','②','③']} answer={0} example={single.albumBread.line} />
         </SetWithKey>
       </div>
+      </div>
     </details>
-  </section>;
+  </Part>;
 }
 
 function Notebook() {
-  return <section id="notebook">
-    <h2>12. From sound to handwriting</h2>
+  return <Part id="notebook" title={<>From sound to handwriting</>}>
     <div className="row"><Cue action="listen" /><Cue action="write" /></div>
     <p>Write each line by hand without looking back. Play it again if you need to. You can leave out the stress marks.</p>
     <Dictation />
@@ -617,32 +619,37 @@ function Notebook() {
     <p>Did you leave spaces on both sides of <b>в</b>?</p>
     <details className="exercise">
       <summary>Two useful words for your notebook</summary>
+      <div className="reference">
       <div className="photos">
         <figure><MapCard city="kyiv" /><em>to live</em></figure>
         <figure><Call pair={['Marta','Roman']} tram /><em>to repeat</em></figure>
       </div>
-      <p>🎙️ Say the Ukrainian word for each card. Then give the expression you would actually use.</p>
-      <ol><li><em>To live</em> → Tell someone you live in Kyiv.</li><li><em>To repeat</em> → Ask someone to repeat what they said.</li></ol>
+      <p>🎙️ Give the Ukrainian verb for each card. Then use it in a reply of your own.</p>
+      <ol><li><em>To live</em> → Tell someone you live in Kyiv.</li><li><em>To repeat</em> → Ask someone politely to repeat what they said.</li></ol>
+      </div>
+      <CoverWords cover="Hide words" uncover="Show words">
       <Attempt>
         <Turn exchange={single.notebookLive} />
         <Turn exchange={single.notebookRepeat} />
         <p>Check that you changed {say(c.live)} to {say(c.living)} and {say(c.toRepeat)} to {say(c.repeat)}</p>
       </Attempt>
+      </CoverWords>
     </details>
     <details className="exercise">
       <summary>Now from memory</summary>
       <Cue action="write" />
-      <p>Close the examples above. Write two short messages without listening to a recording.</p>
+      <p>Write two short messages from memory, without looking back or playing the recording.</p>
       <ol><li>Thank someone.</li><li>Say goodbye.</li></ol>
+      <BlankPad />
       <BlankPad />
       <Attempt>
         <div className="row">1. <Script text={c.thanks.uk} quiz /> / <Script text={c.manyThanks.uk} quiz /></div>
         <div className="row">2. <Script text={c.goodbye.uk} quiz /></div>
         <Reader clips={[c.thanksPair,c.goodbye]} help="first" />
-        <p>Check the bridge in <b>ю</b>, the space after {say(c.goodbye,'До')} and both <b>н</b> letters in <b>поба́чення</b>.</p>
+        <p>Check the bridge in <b>ю</b>, the space after <b>До</b> and both <b>н</b> letters in <b>поба́чення</b>.</p>
       </Attempt>
     </details>
-  </section>;
+  </Part>;
 }
 
 // The learner chooses when the last answer is finished. Cue the change of scene at that gesture.
@@ -663,18 +670,17 @@ function endScene(event: React.ToggleEvent<HTMLDetailsElement>) {
 function Meeting() {
   const [city, choose] = useState<Clip>();
   const final = [c.thanks,c.pleased,c.liveKyiv,c.goodbye];
-  return <section id="meeting">
-    <h2>13. Your first club meeting</h2>
+  return <Part id="meeting" title={<>Your first club meeting</>}>
     <div className="beside">
       <Call pair={['Marta','Roman']} tram />
       <div>
         <p>You’re a new member. For this conversation, imagine you live in Kyiv.</p>
         <Cue action="listen" />
-        <p>Speak whenever 🎙️ appears.</p>
+        <p>🎙️ Speak in each pause.</p>
       </div>
     </div>
     <ol><li>You miss the host’s name. Greet her and ask her to repeat it.</li><li>Thank her.</li><li>Introduce yourself. Say you’re pleased to meet her.</li><li>Tell the group where you live.</li><li>Respond to her thanks.</li><li>Say goodbye at the end of the meeting.</li></ol>
-    <h3>The introduction</h3>
+    <Subheading>The introduction</Subheading>
     <div className="beside introduction">
       <Speaking prompts={meeting.lines.filter(turn => turn.speaker === marta)} learner={learner} gaps={['…','…','…','…','…']} />
       <figure className="example"><MapCard city="both" host="Marta" /><mark>{say(c.kyiv,'Ки́їв')}</mark></figure>
@@ -687,12 +693,12 @@ function Meeting() {
         <Conversation {...meeting} show={meeting.lines.map((_,i) => i)} />
         <Call pair={['Marta','Roman']} wave />
         <Conversation {...farewell} show={[0,1]} />
-        <p>You can also say {say(c.name)} or {say(c.manyThanks)}</p>
+        <p>For thanks, try {say(c.manyThanks,'Ду́же дя́кую!')} To introduce yourself, try {say(c.name,'Мене́ зва́ти …')}</p>
         <p>Could you ask for a repetition, thank the host and give your name and city without reading your lines?</p>
       </Attempt>
     </details>
-    <h3>One last try</h3>
-    <p>Choose a city and give a short introduction from memory. You can use your own name.</p>
+    <Subheading>One last try</Subheading>
+    <p>Choose a city card and imagine you live there. Introduce yourself to the group from memory. Greet everyone, give your name and say where you live. You can use your own name.</p>
     <div className="row">{[c.inKyiv,inOdesa].map(line => <Play key={line.id} clip={line} styleName="choice"
       current={city === line} onPress={() => choose(line)}><span lang="uk">{line.uk}</span></Play>)}</div>
     <div className="pause" data-ready={!!city}><Badge person={learner} /> …</div>
@@ -701,7 +707,7 @@ function Meeting() {
       <Turn exchange={single.lastOdesa} />
       <p>Check that you said {say(c.living)} rather than {say(c.live)} and included {say(c.preposition)} before the city.</p>
     </Attempt>
-    <h3>30 out of 33 letters!</h3>
+    <Subheading>30 out of 33 letters!</Subheading>
     <div className="read" lang="uk">Ю ю　Є є　Ї ї　Ч ч　Ш ш　Ж ж</div>
     <Cue action="read" />
     <p>Read these four lines aloud before playing the recording.</p>
@@ -709,11 +715,11 @@ function Meeting() {
     <Attempt><Reader clips={final} help="first" /></Attempt>
     <p>Could you read all four lines without help?</p>
     <p>Only three letters of the Ukrainian alphabet remain.</p>
-  </section>;
+  </Part>;
 }
 
 const parts = {
-  names: 'Ask to repeat', yu: 'Ю', ch: 'Ч', ye: 'Є', yi: 'Ї', sh: 'Ш', zh: 'Ж',
+  start: 'Please say that again.', names: 'Ask to repeat', yu: 'Ю', ch: 'Ч', ye: 'Є', yi: 'Ї', sh: 'Ш', zh: 'Ж',
   pleased: 'Meeting people', cities: 'Where you live', stress: 'Find the stress', album: 'Photo album',
   notebook: 'Handwriting', meeting: 'Club meeting', words: 'My words',
 };
@@ -722,8 +728,8 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
   return <div data-trail-post="" data-theme={night ? 'dark' : 'light'} className="learning club">
     <Speech files={files} sources={sources} words={vocabulary}>
       <main data-a1-lesson="5">
-        <Progress lesson={5} parts={parts} night={night} toggle={() => setNight(!night)} />
-        <article id="start">
+        <Progress lesson={5} parts={parts} night={night} toggle={() => setNight(!night)}>
+        <article>
           <Names /><Thanks /><Friends /><Yeva /><Maps /><School /><Magazine />
           <Polite /><Cities /><Stress /><Album /><Notebook /><Meeting />
           <WordList />
@@ -747,6 +753,7 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
             </details>
           </footer>
         </article>
+        </Progress>
       </main>
     </Speech>
   </div>;
