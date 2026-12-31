@@ -104,10 +104,48 @@ def _label(button: Tag) -> str:
     return next((text for text in (label, name) if words(text)), label if _said(label) else name)
 
 
+def _buttons(page: Page) -> Iterator[tuple[Tag, str, str]]:
+    """Keep the text of the recording separate from a gloss or a word reviewed in context."""
+    buttons = page.soup.select("main button[data-say]")
+    if not page.native:
+        for button in buttons:
+            yield button, str(button["data-say"]), _label(button)
+        return
+    uses = []
+    lines = dict(page.transcripts)
+    for button in buttons:
+        address = str(button["data-say"])
+        label = _label(button)
+        if button.css.match(".review-word") and (samples := button.select(":scope > [lang=uk]")):
+            label = " ".join(sample.get_text(strip=True) for sample in samples)
+        pair = label.split()
+        if (len(pair) == 2 and len(pair[0]) == 1 and pair[0].isupper() and pair[0].lower() == pair[1]
+                and button.css.match(".pairs button, .alphabet button, h2 .sound.word")):
+            label = pair[1]
+        if button.css.match(".face, .listen") and _sentence(label):
+            lines.setdefault(address, label)
+        uses.append((button, address, label))
+    for button, address, label in uses:
+        line = lines.get(address, "")
+        # A word-list entry can replay the sentence containing it. Match whole words, not substrings.
+        if line and _said(label):
+            if (
+                (button.css.match(".review-word") and f" {_said(label)} " in f" {_said(line)} ")
+                or (button.css.match(".word") and "-" in label and _said(label.replace("-", "")) == _said(line))
+            ):
+                label = line
+            elif button.css.match(".phrase > .word") and _sentence(line) and button.parent:
+                # Adjacent word buttons can share a phrase take. Check the full text in display order.
+                group = button.parent.find_all("button", attrs={"data-say": address}, recursive=False)
+                if _said(" ".join(_label(b) for b in group)) == _said(line):
+                    label = line
+        yield button, address, label
+
+
 def _labels(page: Page) -> Iterator[tuple[str, str]]:
     """Every use of a recording, before labels differing only in punctuation or stress are combined."""
-    for button in page.soup.select("main button[data-say]"):
-        yield str(button["data-say"]), _label(button)
+    for _, address, label in _buttons(page):
+        yield address, label
     for part in page.components:
         yield from _played(part.props)
 
@@ -228,8 +266,8 @@ def _lone_words(page: Page) -> set[str]:
     said, by_cell = {text for text, _ in turns}, {id(cell): {text} for text, cell in turns if cell}
     # Each use with the turns that it may repeat: a button in a table only the turn of its own cell.
     uses = [
-        (str(button["data-say"]), _label(button), by_cell.get(id(button.find_parent("td")), set()))
-        for button in page.soup.select("main button[data-say]")
+        (address, label, by_cell.get(id(button.find_parent("td")), set()))
+        for button, address, label in _buttons(page)
     ]
     uses += [(*use, said if part.name in ANSWERS else set()) for part in page.components for use in _played(part.props)]
     return {
@@ -699,7 +737,10 @@ def _credited(page: Page, source: str, voice: str) -> bool:
         if credit:
             paragraph = " ".join(credit.get_text().split())
             named = (names - MADE_VOICES).issubset(re.findall(r"\w+", paragraph))
-            if "computer-made voice" in paragraph and named and (not names & MADE_VOICES or MADE in paragraph):
+            computer = "computer-made voice" in paragraph or (
+                page.native and re.search(r"\bcomputer voices?\b", paragraph, re.I)
+            )
+            if computer and named and (not names & MADE_VOICES or MADE in paragraph):
                 return True
     return False
 

@@ -37,7 +37,9 @@ def phrases(page: Page) -> list[tuple[str, str]]:
     syllables is the whole word, so it needs a dictionary form, a stress and a recording like any other."""
     found: dict[str, str] = {}
     for line in page.lines:
-        for piece in FOREIGN.split(GAP.sub(" ", DIVIDED.sub(_join_syllables, line.text))):
+        # A heading lists independent examples separated by spaced dots. Within a word the dot still joins syllables.
+        text = line.text.replace(" · ", " | ") if page.native and line.kind == "heading" else line.text
+        for piece in FOREIGN.split(GAP.sub(" ", DIVIDED.sub(_join_syllables, text))):
             if CYRILLIC.search(piece):
                 found.setdefault(piece.strip(), line.place)
     return list(found.items())

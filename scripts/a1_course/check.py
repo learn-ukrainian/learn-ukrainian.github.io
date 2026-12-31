@@ -290,6 +290,8 @@ def check_lesson(
     lesson_data = data / f"lesson-{number:02d}/lesson.ts"
     missing: list[dict] = []
     about = sources(page, lesson_data, SITE, missing)
+    if page.native:
+        about = newsounds.practice_sources(page, about, data, SITE, receipts)
     register, register_faults = checked_register(page, about, dist, receipts)
     recording_faults = newsounds.check(
         page, about, register, dist, path, receipt.get("sound", {}), bulk_root=bulk_root, data=data, site=SITE
@@ -421,7 +423,10 @@ def check_lesson(
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings, quiet),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table, _met_before(number, course, dist, data)),
-        *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent, reasons=word_reasons(voices, about)),
+        *sound_faults(
+            page, dist, receipt.get("sound", {}), about, table, silent,
+            reasons=newsounds.practice_reasons(page, about, voices) if page.native else word_reasons(voices, about),
+        ),
         *aloud_faults(missing, number, silent),
         *lesson_faults(page, about, allow_known=known_edition(page)),
         *register_faults,
