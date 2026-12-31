@@ -118,6 +118,128 @@
           }
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "before_sha256": "7d7bbf7e2dd8fbb1869fd908b7205abccded6ff2449a2acc34ba5b547df71117",
+      "after_sha256": "e78c2dcd15d834dc3a7c8dacd0f04939436c0d5659dfd1df037f0a1de80eba52",
+      "sentences": [
+        {
+          "old": "Політичних мотивів цієї першої відмови не домислено.",
+          "new": "",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Твердження про навмисне нищення російськими солдатами Франкової бібліотеки не використано.",
+          "new": "",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Ярослав Грицак на с. 180 прямо називає адресатом Павлика й пояснює, що Франко ще нічого не знав про покладене на нього доручення.",
+          "new": "А Михайло Павлик твердив, що лист був до нього самого. Так вважає й історик Ярослав Грицак.",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "authority": "Олександра Салій, «Слово і Час», 2022, № 4, с. 34: «власти й доси не знають, що лист був до мене» / https://uamoderna.com/images/biblioteka/Hrytsak_Prorok.pdf p. 180",
+          "comparison": {
+            "task": "hist26-cmp2-franko",
+            "sha256": "fd87c1602a5dc8196e504a2a3e9e248c22b94be4f7d06e099a810d687236e136"
+          },
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Михайло Лозинський пише про згадку Франкового імені у вилученому листі.",
+          "new": "",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Салій наводить слова Павлика про адресата.",
+          "new": "Сам лист утрачено. Зберігся лише його друкований виклад польською.",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "authority": "Олександра Салій, «Слово і Час», 2022, № 4, с. 34 https://il-journal.com/index.php/journal/article/download/1068/933#page=7",
+          "comparison": {
+            "task": "hist26-cmp2-franko",
+            "sha256": "fd87c1602a5dc8196e504a2a3e9e248c22b94be4f7d06e099a810d687236e136"
+          },
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "За Салій, с. 34, «оригінал утрачено, збереглося лише друковане резюме польською мовою».",
+          "new": "",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Доручення подано за цим викладом у Салій, а версію слідства — за Грицаком, с. 186.",
+          "new": "",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Відомості про керівництво Драгоманова секцією Інтернаціоналу та про агітаційне завдання Франка подано як версію слідства.",
+          "new": "Слідство вважало, що Драгоманов доручив Франкові агітацію на Закарпатті.",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "authority": "https://uamoderna.com/images/biblioteka/Hrytsak_Prorok.pdf pp. 185–186",
+          "comparison": {
+            "task": "hist26-cmp-franko",
+            "sha256": "5ae4ea80125374d45056ad3473177a0430743909c2608f4cd3581bc5ccdf78fa"
+          },
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Участь Франка в таємному товаристві не вважається доведеною.",
+          "new": "Сам Франко заперечував, що належав до таємного товариства.",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "authority": "https://uamoderna.com/images/biblioteka/Hrytsak_Prorok.pdf pp. 185–186",
+          "comparison": {
+            "task": "hist26-cmp-franko",
+            "sha256": "5ae4ea80125374d45056ad3473177a0430743909c2608f4cd3581bc5ccdf78fa"
+          },
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        },
+        {
+          "old": "Розрізнено обвинувачення, правила поширення книжок і політичні переконання.",
+          "new": "Його участь у ньому не вважають доведеною.",
+          "point": "9 (ФР2): «Що залишилося невідомим»",
+          "authority": "https://uamoderna.com/images/biblioteka/Hrytsak_Prorok.pdf pp. 185–186",
+          "comparison": {
+            "task": "hist26-cmp-franko",
+            "sha256": "5ae4ea80125374d45056ad3473177a0430743909c2608f4cd3581bc5ccdf78fa"
+          },
+          "reading": {
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
+          }
+        }
+      ]
     }
   ]
 }
