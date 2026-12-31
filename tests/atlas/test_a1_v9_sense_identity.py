@@ -211,6 +211,8 @@ def test_decision_without_proof_or_on_another_meaning_is_refused() -> None:
         {"state": "split", "merged_into": ws(2)},
         {"state": "redirected", "split_into": [ws(2)]},
         {"state": "redirected", "merged_into": ws(9)},
+        {"state": "redirected", "merged_into": ws(1)},
+        {"state": "split", "split_into": [ws(1), ws(2)]},
         {"readings": "text"},
     ],
 )

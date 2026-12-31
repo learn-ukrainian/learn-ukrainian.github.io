@@ -65,7 +65,8 @@ def check(registry: dict[str, Any]) -> None:
             lineage |= {"retired": lineage["active"], "redirected": bool(whole) and not parts}
             readings = isinstance(row["readings"], list) and row["readings"]
             require(SENSE_ID.fullmatch(row["sense_id"]) and readings, f"sense_row_malformed:{card_id}")
-            require(lineage[row["state"]] and {*parts, whole or row["sense_id"]} <= own, f"sense_lineage:{card_id}")
+            others = own - {row["sense_id"]}
+            require(lineage[row["state"]] and {*parts, *filter(None, [whole])} <= others, f"sense_lineage:{card_id}")
 
 
 def meanings(record: dict[str, Any]) -> list[dict[str, Any]]:
