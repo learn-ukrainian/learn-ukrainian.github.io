@@ -11,10 +11,10 @@ function frame(model: Model, text: string) {
   return `${(model.width - width) / 2 - 12} -33 ${width} 131`;
 }
 
-function Lines({ left = -80 }: { left?: number }) {
+function Lines({ left = -80, right }: { left?: number; right: number }) {
   return <>
-    <path d={`M${left} 0H800 M${left} 36H800`} className={styles.rules} />
-    <path d={`M${left} 60H800`} className={styles.base} />
+    <path d={`M${left} 0H${right} M${left} 36H${right}`} className={styles.rules} />
+    <path d={`M${left} 60H${right}`} className={styles.base} />
   </>;
 }
 
@@ -43,7 +43,7 @@ export function HandSample({ text }: { text: string }) {
   const model = layout(text);
   return <svg className={styles.paper} role="img" aria-label={`Handwriting for ${text}`}
     viewBox={`-12 -7 ${model.width} 104`} width={model.width * 1.8}>
-    <Lines />
+    <Lines right={Math.max(115, model.width)} />
     <Ink model={model} />
   </svg>;
 }
@@ -53,7 +53,7 @@ export function WritingLines() {
   return <svg role="img" aria-label="Top, middle and base lines with мама leaning to the right"
     className={styles.paper} viewBox="-12 -18 326 95" width="600">
     <g transform="translate(95 0)">
-      <Lines left={-12} />
+      <Lines left={-12} right={219} />
       <Ink model={model} />
       {[-5, 178].map(x => <g key={x} className={styles.lean}>
         <path d={`M${x} 60L${lean(x,0)} 0l-7 6m7 -6l-0.5 9`} />
@@ -68,14 +68,14 @@ export function WritingLines() {
 function Still({ text }: { text: string }) {
   let offset = 0;
   return <div className={styles.still}>
-    {text.split(/\s+/).map((word, i) => {
+    {text.trim().split(/\s+/).map((word, i) => {
       const model = layout(word);
       const first = offset;
       offset += model.strokes.length;
       return <svg key={i} role="img" className={styles.paper} width={model.width * 1.95}
         aria-label={`Stroke order for ${word}, ${model.strokes.length} pen starts`}
         viewBox={frame(model, text)}>
-        <Lines />
+        <Lines right={Math.max(115, model.width)} />
         <Ink model={model} />
         <Order model={model} offset={first} />
       </svg>;
@@ -153,7 +153,7 @@ function Player({ text }: { text: string }) {
   return <div className={styles.player}>
     <svg role="img" aria-label={`Watch the pen write ${text}`} className={styles.paper}
       width={model.width * 1.95} viewBox={frame(model, text)}>
-      <Lines />
+      <Lines right={Math.max(115, model.width)} />
       <g opacity={speed ? 0.16 : 1}><Ink model={model} /></g>
       <g ref={ink} display={speed ? undefined : 'none'}><Ink model={model} /></g>
       <g ref={pen} className={styles.pen} visibility={speed ? 'visible' : 'hidden'}>
@@ -191,7 +191,7 @@ function OtherPair({ upper }: { upper: string }) {
   const width = capital.width + small.width - 10;
   return <svg className={styles.paper} role="img" aria-label={`Handwriting for ${upper} ${upper.toLowerCase()}`}
     viewBox={`0 -10 ${width} 108`} width={width * 1.8}>
-    <Lines />
+    <Lines right={width} />
     <g className={styles.ink} transform={HANDWRITING_SLANT}>
       <g transform={`translate(0 60) scale(1 ${60 / 52}) translate(0 -60)`}>
         {capital.strokes.map(({ d, x }, i) => <path key={i} d={d} transform={`translate(${x} 0)`} />)}

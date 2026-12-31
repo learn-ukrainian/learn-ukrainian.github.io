@@ -115,6 +115,7 @@ export function layout(text: string) {
   const arrows: Arrow[] = [];
   let x = 0;
   let previous = '';
+  let connectingStroke: (typeof strokes)[number] | undefined;
   let right = 0;
   for (const char of text.replaceAll('\u0301', '')) {
     if (char === ' ') {
@@ -138,24 +139,28 @@ export function layout(text: string) {
     const high = hasTail && /[тук]/.test(char);
     const low = hasTail && char === 'м';
     const foot = previous === 'о' && char === 'м';
-    const last = strokes.at(-1);
     if (hasTail && /[ао]/.test(char)) {
-      last!.d += draw([[2,51,4,49,7,48]]);
+      connectingStroke!.d += draw([[2,51,4,49,7,48]]);
     } else if (high) {
-      last!.d += draw([[4,47,7,40,10,36]]);
+      connectingStroke!.d += draw([[4,47,7,40,10,36]]);
       arrows.push([...point(2,50), -45]);
     }
     letter.parts.forEach(({ start, steps, number }, i) => {
       if (i === 0 && (high || low)) {
         // The hook starts exactly at the tail tip.
-        last!.d += draw(steps);
-      } else if (foot && i === 0) {
+        connectingStroke!.d += draw(steps);
+        return;
+      }
+      if (foot && i === 0) {
         const base = point(-12,60);
         strokes.push({ start: base, number: point(-6,74), d: 'M' + base + draw([[0,53], ...steps]) });
       } else {
         const at = point(...start);
         strokes.push({ start: at, number: point(...number), d: 'M' + at + draw(steps) });
       }
+      // Т reaches the next letter with leg three. Its roof comes after the
+      // tail extension and must never carry a joining line across the page.
+      if (char !== 'Т' || i !== 3) connectingStroke = strokes.at(-1);
     });
     for (const [ax, ay, angle] of letter.arrows) arrows.push([...point(ax, ay), angle]);
     x += letter.width;
