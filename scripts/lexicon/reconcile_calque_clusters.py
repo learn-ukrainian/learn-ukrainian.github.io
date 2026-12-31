@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic Decolonization & Calque Cluster Reconciliation Engine (#7914).
 
-Systematically extracts, validates, and cross-wires decolonization alternatives
-and mutual synonyms across the Word Atlas with ZERO LLM usage.
+Rank curated corrections without inferring synonyms from replacement lists.
 
 Sources:
 - registry/lt_replacements.json (LanguageTool / curated replacement map)
@@ -441,7 +440,11 @@ class CalqueReconciliationEngine:
             if lemma.lower() in lexicalised_safe:
                 continue
 
-            sources_dict = raw_replacements.get(lemma.lower(), {})
+            # Checker hints are candidates for review only. Even alongside a
+            # curated correction they cannot expand the scope of its advice.
+            sources_dict = {
+                k: v for k, v in raw_replacements.get(lemma.lower(), {}).items() if k != "lt_replacements"
+            }
             if not sources_dict:
                 continue
 
@@ -516,96 +519,21 @@ class CalqueReconciliationEngine:
                 )
             payload["calque_warning"] = calque_warning
 
-            # Wire mutual synonyms:
-            # 1. On the error lemma (e.g. пилосос):
-            # Connect to authentic alternatives that are present in Atlas
-            in_atlas_alts = [c.term for c in candidates if c.term in atlas_lemmas]
-
-            # Filter out any alternative that is itself flagged as a Russianism or calque in Atlas
-            clean_atlas_alts: list[str] = []
-            for alt in in_atlas_alts:
-                alt_check_row = cursor.execute(
-                    """
-                    SELECT ap.payload_json
-                    FROM articles a
-                    JOIN article_payloads ap ON a.slug = ap.slug
-                    WHERE a.lemma = ?
-                """,
-                    (alt,),
-                ).fetchone()
-                if alt_check_row:
-                    try:
-                        p_data = json.loads(alt_check_row[0])
-                        if p_data.get("is_russianism") or p_data.get("calque_warning", {}).get("is_calque"):
-                            continue
-                    except Exception:
-                        pass
-                clean_atlas_alts.append(alt)
-
-            sections = payload.get("sections", {})
+            # A correction is directional and may apply to just one use.
+            # It proves neither equivalence with the head nor a peer relation.
+            clean_atlas_alts = [c.term for c in candidates if c.term in atlas_lemmas]
+            sections = payload.get("sections")
             if not isinstance(sections, dict):
-                sections = {}
-            synonyms_sec = sections.get("synonyms", {})
+                sections = payload["sections"] = {}
+            synonyms_sec = sections.get("synonyms")
             if not isinstance(synonyms_sec, dict):
                 synonyms_sec = {}
-
             existing_syns = synonyms_sec.get("items", [])
-            # Prune known WordNet invalid synsets (e.g. 'вакуум' from 'пилосос')
-            filtered_syns = [s for s in existing_syns if s != "вакуум" and s != lemma]
-            merged_syns = sorted(set(filtered_syns) | set(clean_atlas_alts))
+            merged_syns = [s for s in existing_syns if s != "вакуум" and s != lemma]
             if merged_syns:
                 synonyms_sec["items"] = merged_syns
-                synonyms_sec["source"] = "curated standard alternatives"
-                sections["synonyms"] = synonyms_sec
             else:
                 sections.pop("synonyms", None)
-            payload["sections"] = sections
-
-            # 2. On each authentic alternative present in Atlas (e.g. порохотяг, пилосмок, пилотяг):
-            # Wire mutual synonyms between authentic peers (excluding the Russianism lemma!)
-            for alt_lemma in clean_atlas_alts:
-                peer_alts = [a for a in clean_atlas_alts if a != alt_lemma]
-                if not peer_alts:
-                    continue
-                alt_row = cursor.execute(
-                    """
-                    SELECT a.slug, ap.payload_json
-                    FROM articles a
-                    JOIN article_payloads ap ON a.slug = ap.slug
-                    WHERE a.lemma = ?
-                """,
-                    (alt_lemma,),
-                ).fetchone()
-                if not alt_row:
-                    continue
-                alt_slug = alt_row[0]
-                alt_payload = json.loads(alt_row[1])
-                alt_sections = alt_payload.setdefault("sections", {})
-                alt_syn_sec = alt_sections.setdefault("synonyms", {})
-                alt_cur_syns = alt_syn_sec.get("items", [])
-                alt_filtered = [s for s in alt_cur_syns if s != "вакуум" and s != alt_lemma and s != lemma]
-                alt_merged = sorted(set(alt_filtered) | set(peer_alts))
-                if alt_merged != alt_cur_syns:
-                    alt_syn_sec["items"] = alt_merged
-                    alt_syn_sec["source"] = "curated authentic synonyms"
-                    alt_payload["enrichment_version"] = CURRENT_ENRICHMENT_VERSION
-                    alt_payload["updated_at"] = datetime.datetime.now(datetime.UTC).isoformat()
-                    if not dry_run:
-                        cursor.execute(
-                            "UPDATE article_payloads SET payload_json = ? WHERE slug = ?",
-                            (json.dumps(alt_payload, ensure_ascii=False), alt_slug),
-                        )
-                        cursor.execute(
-                            "INSERT OR REPLACE INTO enrichment (slug, section, payload_json, source, filled_at) VALUES (?, 'synonyms', ?, 'curated authentic synonyms', ?)",
-                            (alt_slug, json.dumps(alt_syn_sec, ensure_ascii=False), alt_payload["updated_at"]),
-                        )
-                    if alt_slug in manifest_by_slug:
-                        alt_m_entry = manifest_by_slug[alt_slug]
-                        alt_m_entry["enrichment_version"] = CURRENT_ENRICHMENT_VERSION
-                        alt_m_entry["updated_at"] = alt_payload["updated_at"]
-                        alt_m_sec = alt_m_entry.setdefault("sections", {})
-                        alt_m_sec["synonyms"] = alt_syn_sec
-                    results["peer_synonyms_updated"] += 1
 
             # Queue authentic alternatives not in Atlas for inflow
             for cand in candidates:
@@ -698,8 +626,8 @@ class CalqueReconciliationEngine:
                 )
                 if merged_syns:
                     cursor.execute(
-                        "INSERT OR REPLACE INTO enrichment (slug, section, payload_json, source, filled_at) VALUES (?, 'synonyms', ?, 'curated standard alternatives', ?)",
-                        (slug, json.dumps(synonyms_sec, ensure_ascii=False), payload["updated_at"]),
+                        "INSERT OR REPLACE INTO enrichment (slug, section, payload_json, source, filled_at) VALUES (?, 'synonyms', ?, ?, ?)",
+                        (slug, json.dumps(synonyms_sec, ensure_ascii=False), synonyms_sec.get("source"), payload["updated_at"]),
                     )
                 else:
                     cursor.execute(
@@ -768,7 +696,7 @@ def main() -> None:
             print(f"Lemma: {lemma} (slug: {info['slug']})")
             print(f"  Standard alternatives: {info['standard_alternatives']}")
             print(f"  In Atlas alternatives: {info['in_atlas_alternatives']}")
-            print(f"  Mutual synonyms: {info['synonyms']}")
+            print(f"  Existing synonyms: {info['synonyms']}")
 
     if results["inflow_queue"]:
         print("\n--- SAMPLE ADMISSION INFLOW QUEUE (Top 10) ---")

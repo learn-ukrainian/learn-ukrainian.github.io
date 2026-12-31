@@ -41,11 +41,10 @@ describe("borrowed quotation attribution (#11340)", () => {
     const terms = Array.from(doc.querySelectorAll(".en-term"));
     expect(terms.map((el) => el.querySelector("q")?.textContent)).toEqual(publicInput.translation?.en);
     for (const term of terms) {
-      // Legacy unknown credits must not inherit the English term's language.
-      expect(term.querySelector(".atlas-muted")?.closest("[lang]")?.getAttribute("lang")).toBe("uk");
+      expect(term.querySelector(".atlas-muted")).toBeNull();
       expect(term.closest("[lang]")?.getAttribute("lang")).toBe("en");
       expect(term.querySelector("q")?.closest("[lang]")?.getAttribute("lang")).toBe("en");
-      expect(term.textContent).toContain("Джерело: невідоме · Книга невідома");
+      expect(term.textContent).not.toContain("Джерело:");
       expect(term.textContent).not.toContain("Anna Ohoiko");
       expect(term.querySelector("cite")).toBeNull();
     }
@@ -110,10 +109,11 @@ test("unknown Ohoiko book stays explicit while other sources keep their original
   expect(doc.querySelector(".en-term q")).toBeNull();
 });
 
-test("missing example metadata is quoted with explicit unknown provenance", () => {
+test("an example with no credit remains quoted without an empty source line", () => {
   const doc = render({ examples: [{ uk: "unchanged", en: "unchanged", source: "" }] });
-  expect(doc.querySelector(".example-item blockquote")).not.toBeNull();
-  expect(doc.querySelector(".example-item")?.textContent).toContain("Джерело: невідоме · Книга невідома");
+  expect(doc.querySelector(".example-item blockquote .example-uk")?.textContent).toBe("unchanged");
+  expect(doc.querySelector(".example-item > p")).toBeNull();
+  expect(doc.querySelector(".example-item")?.textContent).not.toContain("Джерело:");
 });
 
 test("a supported source link and each book credit survive when one term appears in both books", () => {
@@ -153,7 +153,7 @@ test("heteronym panels credit their own quotations and never inherit the parent'
     expect(Array.from(panel.querySelectorAll(".en-term q")).map((term) => term.textContent)).toEqual(terms[index]);
     for (const inherited of publicInput.translation!.en) expect(panel.textContent).not.toContain(inherited);
     expect(panel.querySelector(".en-side cite")).toBeNull();
-    expect(panel.querySelector(".en-side")?.textContent).toContain("Джерело: невідоме · Книга невідома");
+    expect(panel.querySelector(".en-side")?.textContent).not.toContain("Джерело:");
   }
   expect(panels[0].textContent).not.toContain("second quoted text");
   expect(panels[1].textContent).not.toContain("first quoted text");
@@ -178,4 +178,15 @@ test("non-Ohoiko section source links remain visible and safe beside quoted exam
   }
   expect(doc.querySelector(".example-item blockquote .example-uk")?.textContent).toBe(publicInput.examples?.[0].uk);
   expect(doc.querySelector(".example-item cite")?.textContent).toBe("1000 Most Useful Ukrainian Words");
+});
+
+test("blank section credits do not print empty labels or discard quotations and locators", () => {
+  const doc = render({
+    translation: { en: ["bus"], source: "" },
+    literary_attestation: { source: "", text: "Слово в тексті.", chunk_id: "entry-3" },
+  });
+  expect(doc.querySelector(".en-term q")?.textContent).toBe("bus");
+  expect(doc.querySelector(".source-box blockquote")?.textContent).toBe("Слово в тексті.");
+  expect(doc.querySelector(".source-cite")?.textContent).toContain("entry-3");
+  expect(doc.body.textContent).not.toContain("Джерело:");
 });

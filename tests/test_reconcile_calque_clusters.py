@@ -136,7 +136,7 @@ def mock_dbs(tmp_path: Path) -> dict[str, Path]:
 
     # 4. Mock heritage_pairs.yaml
     heritage_path = tmp_path / "heritage_pairs.yaml"
-    heritage_data = {"pairs": [{"error": "буран", "correct": "заметіль"}]}
+    heritage_data = {"pairs": [{"error": "буран", "correct": ["заметіль", "хуртовина", "завірюха"]}]}
     heritage_path.write_text(yaml.dump(heritage_data), encoding="utf-8")
 
     overlay_path = tmp_path / "heritage_overlay.yaml"
@@ -200,24 +200,19 @@ def test_reconciliation_dry_run_vs_apply(mock_dbs: dict[str, Path], monkeypatch:
     assert "завірюха" in buran_p["calque_warning"]["standard_alternatives"]
     # Check invalid WordNet synset 'вакуум' was pruned
     assert "вакуум" not in buran_p["sections"]["synonyms"]["items"]
-    # Check authentic in-atlas alternatives added to synonyms
-    assert "заметіль" in buran_p["sections"]["synonyms"]["items"]
-    assert "хуртовина" in buran_p["sections"]["synonyms"]["items"]
+    # Correction lists do not establish synonymy, even between real words.
+    assert buran_p["sections"]["synonyms"] == {"items": ["буря"], "source": "wordnet"}
+    assert apply_results["peer_synonyms_updated"] == 0
 
     # Check peer authentic entries: 'заметіль' and 'хуртовина'
     zamitil_row = conn.execute("SELECT payload_json FROM article_payloads WHERE slug = 'заметіль'").fetchone()
     zamitil_p = json.loads(zamitil_row[0])
-    assert zamitil_p["enrichment_version"] == CURRENT_ENRICHMENT_VERSION
-    # 'заметіль' should have 'хуртовина' as peer synonym
-    assert "хуртовина" in zamitil_p["sections"]["synonyms"]["items"]
-    # 'заметіль' must NOT have 'буран' (the Russianism) in synonyms!
-    assert "буран" not in zamitil_p["sections"]["synonyms"]["items"]
-
+    assert "enrichment_version" not in zamitil_p
+    assert zamitil_p["sections"]["synonyms"]["items"] == ["віхола"]
     khurt_row = conn.execute("SELECT payload_json FROM article_payloads WHERE slug = 'хуртовина'").fetchone()
     khurt_p = json.loads(khurt_row[0])
-    assert khurt_p["enrichment_version"] == CURRENT_ENRICHMENT_VERSION
-    assert "заметіль" in khurt_p["sections"]["synonyms"]["items"]
-    assert "буран" not in khurt_p["sections"]["synonyms"]["items"]
+    assert "enrichment_version" not in khurt_p
+    assert khurt_p["sections"]["synonyms"]["items"] == ["хурделиця"]
 
     # Check DB sync on articles and enrichment tables
     art_row = conn.execute("SELECT heritage_classification, updated_at FROM articles WHERE slug = 'буран'").fetchone()
@@ -234,10 +229,8 @@ def test_reconciliation_dry_run_vs_apply(mock_dbs: dict[str, Path], monkeypatch:
     assert enr_syn is not None
 
     enr_peer = conn.execute("SELECT payload_json FROM enrichment WHERE slug = 'заметіль' AND section = 'synonyms'").fetchone()
-    assert enr_peer is not None
-    peer_data = json.loads(enr_peer[0])
-    assert "хуртовина" in peer_data["items"]
-    assert "буран" not in peer_data["items"]
+    assert enr_peer is None
+    assert json.loads(enr_syn[0]) == buran_p["sections"]["synonyms"]
 
     # Check inflow queue: 'завірюха' was queued because it's not in Atlas
     inflow = apply_results["inflow_queue"]
@@ -418,7 +411,7 @@ def test_lexicalised_safe_and_polysemes_skipped(mock_dbs: dict[str, Path], monke
 
 
 def test_severity_classification_curated_vs_pure_lt(mock_dbs: dict[str, Path], monkeypatch: pytest.MonkeyPatch) -> None:
-    """Verify curated calques get red severity while pure LT replacements get orange."""
+    """A checker hint alone never changes an article or its classification."""
 
     def mock_verify_lemma(lemma: str, db_path: Any = None) -> list[dict[str, Any]]:
         return [{"lemma": lemma, "pos": "noun", "tags": "inanim:f:v_naz"}]
@@ -490,16 +483,13 @@ def test_severity_classification_curated_vs_pure_lt(mock_dbs: dict[str, Path], m
 
     conn = sqlite3.connect(mock_dbs["atlas_db"])
 
-    # 'антипаста' (pure LT): orange severity, is_russianism = False, warning_severity = calque_yellow
     row_lt = conn.execute("SELECT payload_json FROM article_payloads WHERE slug = 'антипаста'").fetchone()
     p_lt = json.loads(row_lt[0])
-    assert p_lt["is_russianism"] is False
-    assert p_lt["calque_warning"]["severity"] == "orange"
-    assert p_lt["heritage_status"]["warning_severity"] == "calque_yellow"
-    assert "Нерекомендоване або ненормативне слововживання" in p_lt["calque_warning"]["warning_text"]
-
+    assert "is_russianism" not in p_lt
+    assert "calque_warning" not in p_lt
+    assert "heritage_status" not in p_lt
     row_art_lt = conn.execute("SELECT heritage_classification FROM articles WHERE slug = 'антипаста'").fetchone()
-    assert row_art_lt[0] == "calque"
+    assert row_art_lt[0] is None
 
     # 'бажаючий' (curated calque): red severity, is_russianism = True, warning_severity = russianism_red
     row_her = conn.execute("SELECT payload_json FROM article_payloads WHERE slug = 'бажаючий'").fetchone()
@@ -728,12 +718,8 @@ def test_manifest_sync_in_place(mock_dbs: dict[str, Path], tmp_path: Path, monke
     assert buran_entry["heritage_status"]["warning_severity"] == "russianism_red"
     assert "заметіль" in buran_entry["calque_warning"]["standard_alternatives"]
     assert "вакуум" not in buran_entry["sections"]["synonyms"]["items"]
-    assert "заметіль" in buran_entry["sections"]["synonyms"]["items"]
-
-    zamitil_entry = updated_data["entries"][1]
-    assert zamitil_entry["enrichment_version"] == CURRENT_ENRICHMENT_VERSION
-    assert "хуртовина" in zamitil_entry["sections"]["synonyms"]["items"]
-    assert "буран" not in zamitil_entry["sections"]["synonyms"]["items"]
+    assert buran_entry["sections"]["synonyms"]["items"] == ["буря"]
+    assert updated_data["entries"][1] == manifest_content["entries"][1]
 
     # Verify DB sync alongside manifest sync
     conn = sqlite3.connect(mock_dbs["atlas_db"])
@@ -764,7 +750,9 @@ def test_manifest_fingerprint_not_certified_on_noop_or_partial_run(
     conn.close()
 
     lt_data = json.loads(mock_dbs["lt_path"].read_text(encoding="utf-8"))
-    lt_data["вихр"] = {"suggestions": ["вихор"]}
+    # Both targets must be curated. A checker hint alone no longer qualifies.
+    mock_dbs["heritage_overlay"].write_text(yaml.dump({"pairs": [{"error": "вихр", "correct": "вихор"}]}))
+    lt_data["вихр"] = {"suggestions": ["вихор", "заметіль"]}
     mock_dbs["lt_path"].write_text(json.dumps(lt_data), encoding="utf-8")
 
     manifest_file = tmp_path / "lexicon-manifest.json"
@@ -816,6 +804,7 @@ def test_manifest_fingerprint_not_certified_on_noop_or_partial_run(
     # 4. Full run (single_lemma=None, limit=None, force=True) with reconciled entries -> now certifies fresh fingerprint
     res_full = engine.run_reconciliation(dry_run=False, force=True)
     assert res_full["reconciled_entries"] >= 2
+    assert res_full["entries"]["вихр"]["standard_alternatives"] == ["вихор"]
     data_after_full = json.loads(manifest_file.read_text(encoding="utf-8"))
     assert data_after_full["manifest_fingerprint"]["schema_version"] == 1
     assert data_after_full["manifest_fingerprint"]["fingerprint"] != "old-stale-digest-12345"

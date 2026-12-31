@@ -8168,3 +8168,43 @@ def test_stage_a_withholds_unlemmatized_literary_attestation_and_goroh_translati
         assert "form_notes" in target.get("sections", {})
         assert "wikisource_url" not in target.get("wiki_reference", {})
         assert target["wiki_reference"]["wiktionary_url"].startswith("https://uk.wiktionary.org/")
+
+
+@pytest.mark.parametrize("source", ["ulif", "mirror"])
+def test_synonym_group_does_not_admit_a_compare_pointer_as_a_member(monkeypatch, source):
+    """ULIF 191639 has an adjective paragraph ending in Пор. промисловість."""
+    _patch_vesum_analyses(monkeypatch, {
+        "промисловість": "noun", "індустрія": "noun", "промисловий": "adj", "індустріальний": "adj",
+    })
+    lemma = "промисловість"
+    if source == "ulif":
+        conn = _conn()
+        conn.executescript("""
+            CREATE TABLE ulif_dictua_entries (id INTEGER, canonical_headword, normalized_query, status);
+            CREATE TABLE ulif_dictua_sections (entry_id INTEGER, kind, source_order INTEGER, payload_json);
+            INSERT INTO ulif_dictua_entries VALUES (191639, 'промисло́вість', 'промисловість', 'ok');
+        """)
+        for i, terms in enumerate([["ПРОМИСЛО́ВИЙ", "ІНДУСТРІА́ЛЬНИЙ", "промисло́вість"],
+                                   ["ПРОМИСЛО́ВІСТЬ", "ІНДУСТРІЯ"]]):
+            conn.execute("INSERT INTO ulif_dictua_sections VALUES (191639, 'synonyms', ?, ?)",
+                         (i, json.dumps({"terms": [{"text": t} for t in terms]})))
+        result = enrich_manifest_module._synonyms_ulif(conn, lemma)
+    else:
+        result = enrich_manifest_module._synonyms_slovnyk_sense_groups(lemma, {"lookups": {"synonyms": {
+            "dictionary_slug": "synonyms", "word": lemma,
+            "text": "ПРОМИСЛО́ВИЙ, ІНДУСТРІА́ЛЬНИЙ. Пор. промисло́вість. ПРОМИСЛО́ВІСТЬ, ІНДУСТРІЯ.",
+        }}})
+    assert result["items"] == ["індустрія"]
+    assert [[m["lemma"] for m in g["members"]] for g in result["synsets"]] == [["індустрія"]]
+
+
+def test_warning_does_not_launder_checker_only_alternatives_through_a_second_source():
+    status = {
+        "classification": "russianism", "is_russianism": True,
+        "attestations": [{"source": "lt_replacements"}, {"source": "standard_alternative", "ref": "інше"}],
+    }
+    warning = {"alternatives": ["захід"], "evidence": [{"source": "dictionary"}]}
+    merged = _merge_slovnyk_warning(status, warning)
+    assert [a["ref"] for a in merged["attestations"] if a["source"] == "standard_alternative"] == ["захід"]
+    assert merged["calque_warning"]["standard_alternatives"] == ["захід"]
+    assert not _merge_slovnyk_warning(status, None)["is_russianism"]

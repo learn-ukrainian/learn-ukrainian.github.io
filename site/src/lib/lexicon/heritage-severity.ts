@@ -201,12 +201,6 @@ const ESUM_HEADWORD_SLOT_RE =
 const ESUM_REF_RE = /^[^:]*:(?<volume>\d+):(?<page>\d+)$/u;
 const ACUTE_RE = /[́̀]/gu;
 
-function citationList(value: unknown): string[] {
-  if (typeof value === "string") return value.trim() ? [value] : [];
-  if (Array.isArray(value)) return value.map((item) => String(item ?? "")).filter((item) => item.trim());
-  return [];
-}
-
 function normalizeWord(text: string): string {
   return String(text ?? "")
     .normalize("NFC")
@@ -386,15 +380,6 @@ function treasuredLabel(
   return usageLabel(null, "unresolved", [], null, modern ? `${modern[0]}_headword_unlabelled` : "no_headword_bound_label");
 }
 
-function curatedReferences(status: HeritageStatus | null): string[] {
-  const record = status ? curatedScopeRecord(status) : null;
-  if (!record) return [];
-  return unique([
-    ...citationList((record as { source?: unknown }).source),
-    ...citationList((record as { citations?: unknown }).citations),
-  ]);
-}
-
 function curatedScopeRecord(status: HeritageStatus) {
   for (const record of [status.curated_calque, status.calque_warning]) {
     if (record && String(record.kind ?? "").trim()) return record;
@@ -563,12 +548,9 @@ function greenTitle(label: UsageLabel): string {
 }
 
 function greenBody(status: HeritageStatus, label: UsageLabel): string {
-  const shadow = status.russian_shadow
-    ? " Російська морфологічна тінь сама по собі не є підставою для попередження."
-    : "";
   if (label.scope === "lemma" && label.code && REGISTER_TITLES[label.code]) {
     const excerpt = label.evidence ? `: ${label.evidence.trim()}` : "";
-    return `Позначка стоїть у заголовку словникової статті про це слово${excerpt}.${authorityClause(label.authority)}${shadow}`;
+    return `Позначка стоїть у заголовку словникової статті про це слово${excerpt}.${authorityClause(label.authority)}`;
   }
   const roles = unique(
     (status.attestations ?? [])
@@ -576,7 +558,7 @@ function greenBody(status: HeritageStatus, label: UsageLabel): string {
       .filter((role): role is string => Boolean(role)),
   );
   const where = roles.length > 0 ? ` Засвідчення: ${roles.join("; ")}.` : "";
-  return `Форму зафіксовано в джерелах.${where} Фіксація не визначає походження слова чи його нормативність.${shadow}`;
+  return `Форму зафіксовано в джерелах.${where} Фіксація не визначає походження слова чи його нормативність.`;
 }
 
 function authorityClause(authority: string[]): string {
@@ -589,24 +571,15 @@ function scopedCalqueTitle(scope: UsageLabelScope): string {
   return "Калькове застереження";
 }
 
-const NO_BOUND_AUTHORITY = " Перевіреного витягу з нормативного джерела запис не містить.";
-
-function referencesClause(references: string[]): string {
-  return references.length > 0 ? ` Посилання запису Атласу, не звірені з джерелом: ${references.join(", ")}.` : "";
-}
-
-function scopedCalqueBody(label: UsageLabel, alternatives: string[], references: string[]): string {
+function scopedCalqueBody(label: UsageLabel, alternatives: string[]): string {
   if (label.scope === "sense" || label.scope === "phrase") {
     const where =
       label.scope === "sense"
         ? `окремого значення${label.evidence ? ` («${label.evidence}»)` : ""}`
         : `сполучення${label.evidence ? ` («${label.evidence}»)` : ""}`;
-    const who = label.authority.length > 0 ? "джерело радить" : "Атлас пропонує (без звірки з джерелом)";
     const context = alternatives.some((item) => item.endsWith(")")) ? "Залежно від контексту" : "У цьому вжитку";
-    const use = alternatives.length > 0 ? ` ${context} ${who}: ${alternatives.join(", ")}.` : "";
-    const authority =
-      label.authority.length > 0 ? authorityClause(label.authority) : `${NO_BOUND_AUTHORITY}${referencesClause(references)}`;
-    return `Застереження стосується ${where}, а не слова загалом.${use}${authority}`;
+    const use = alternatives.length > 0 ? ` ${context} джерело радить: ${alternatives.join(", ")}.` : "";
+    return `Застереження стосується ${where}, а не слова загалом.${use}${authorityClause(label.authority)}`;
   }
   const use = alternatives.length > 0 ? `Рекомендовані відповідники: ${alternatives.join(", ")}.` : "Перевіряйте відповідники в джерелах.";
   return `${use}${authorityClause(label.authority)}`;
@@ -675,9 +648,7 @@ export function resolveHeritageBoxes(
     (label.code === "rus" || label.code === "calq");
   const severity = avoid ? "russianism_red" : scopedSeverity(status, label);
   const boxes: HeritageBoxes = { usageLabel: label };
-  const alternatives = sourceProof?.corrections.length
-    ? sourceProof.corrections
-    : standardAlternatives(status, entry.gloss ?? null);
+  const alternatives = label.authority.length ? sourceProof?.corrections ?? [] : [];
 
   if (severity === "russianism_red") {
     const authority = [...label.authority, ...(avoid ? ["Атлас: перелік суржику, якого слід уникати"] : [])];
@@ -700,15 +671,15 @@ export function resolveHeritageBoxes(
       dataSeverity: "yellow",
       scope: label.scope,
       title: scopedCalqueTitle(label.scope),
-      body: scopedCalqueBody(label, alternatives, curatedReferences(status)),
+      body: scopedCalqueBody(label, alternatives),
       alternatives,
-      detail: atlasNoteDetail(
+      detail: label.authority.length ? atlasNoteDetail(
         status?.curated_calque?.noteUk ??
           status?.["§6_note"]?.noteUk ??
           status?.calque_warning?.noteUk ??
           status?.calque_warning?.detail ??
           status?.calque_warning?.note,
-      ),
+      ) : undefined,
     };
   } else if (severity === "treasured") {
     boxes.green = {
