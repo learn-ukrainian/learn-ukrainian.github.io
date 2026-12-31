@@ -24,6 +24,8 @@ import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
 import Trial, { Greetings, Stress } from '@site/src/data/a1/lessons/lesson-01/Trial';
 import { WordList } from '@site/src/data/a1/lessons/lesson-01/WordList';
+import { LessonEnd } from '@site/src/trail-post/lesson/Progress';
+import { units } from '@site/src/trail-post/a1/course';
 import { MyWords } from '@site/src/trail-post/lesson/MyWords';
 import wordList from '@site/src/data/a1/lessons/lesson-01/words-1.json';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
@@ -927,12 +929,35 @@ describe('Spoken lesson 1', () => {
     expect(screen.getByRole('button', { name: words.here.uk })).toBeVisible();
   });
 
+  test('borrowed Commons recordings identify the same speaker and file as the source lesson and credit the licence', () => {
+    const rows = readFileSync(resolve(__dirname, '../../../plans/a1-course/lessons/lesson-01/voices.tsv'), 'utf8');
+    const [header, ...cast] = rows.trimEnd().split('\n').map(line => line.split('\t'));
+    for (const [id, { voice, source }] of Object.entries(forOtherLessons)) {
+      if (!source.startsWith('https://commons.wikimedia.org/')) continue;
+      const row = cast.find(([file]) => file === id)!;
+      expect(row[header.indexOf('speaker')], id).toBe(voice);
+      expect(decodeURI(row[header.indexOf('original')]), id).toBe(source);
+      const lingualibre = source.endsWith('.wav');
+      expect(row[header.indexOf('licence')], id).toBe('https://creativecommons.org/licenses/' + (lingualibre ? 'by-sa/4.0/' : 'by/3.0/us/'));
+      const speakers: Record<string, string> = { zhenia: 'Zhenia Muzyka', halia: 'Halia Raptova', tohaomg: 'Tohaomg' };
+      expect(row[header.indexOf('credit')], id).toContain(speakers[voice]);
+    }
+  });
+
+  test('the next lesson link uses the course title for the requested number', () => {
+    const tenth = units.flatMap(unit => unit.lessons).find(item => item.number === 10)!;
+    render(<LessonEnd message="End of lesson 9." nextLesson={10} />);
+    const link = screen.getByRole('link');
+    expect(link).toHaveAccessibleName('Lesson 10 — ' + tenth.title + ' →');
+    expect(link).toHaveAttribute('href', 'https://learn-ukrainian.github.io/a1/lesson-10/');
+  });
+
   test('the lesson finishes with a labelled credits panel and a link to the next course page', () => {
     const { container } = render(<Trial files={paths} />);
     const footer = within(container.querySelector('footer')!);
     expect(footer.getByText(/Credits/)).toBeVisible();
     expect(footer.getByText('End of lesson 1.')).toBeVisible();
-    const next = footer.getByRole('link', { name: 'Lesson 2 — This is… →' });
+    const next = footer.getByRole('link', { name: 'Lesson 2 — ' + units[0].lessons[1].title + ' →' });
     expect(next).toHaveAttribute('href', 'https://learn-ukrainian.github.io/a1/lesson-02/');
   });
 
@@ -1179,12 +1204,23 @@ describe('Spoken lesson 1', () => {
     expect(takes.map(take => take.url)).toEqual(Array(10).fill('/audio/a1/lesson-01/povtorit.mp3'));
   });
 
+  test('the opening and word list play the existing syllable term with its meaning', () => {
+    render(<Speech files={paths} words={vocabulary}><Greetings /><WordList /></Speech>);
+    const word = recordings.sklad;
+    const prompt = screen.getByRole('button', { name: word.uk });
+    fireEvent.click(prompt);
+    expect(prompt.closest('p')).toHaveTextContent(word.en);
+    const review = screen.getByRole('button', { name: word.uk + ' ' + word.en });
+    fireEvent.click(review);
+    expect(takes.map(take => take.url)).toEqual(Array(2).fill(data.say('sklad').url));
+  });
+
   test('the word list shows meanings immediately and plays the assigned line, including questions and words in context', () => {
     render(<Speech files={paths} words={vocabulary}><WordList /></Speech>);
     const recordings = [
       'pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'marta-back', 'duzhe-pryiemno',
       'mama', 'tato', 'tut', 'tak', 'mama-tut', 'mama-tut-q', 'tak-mama-tut',
-      'tato-tam', 'mak', 'kakao', 'oko-kakao', 'kava-anna', 'family-3', 'read-3',
+      'sklad', 'tato-tam', 'mak', 'kakao', 'oko-kakao', 'kava-anna', 'family-3', 'read-3',
       'yak', 'vas-natural', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtorit', 'chytaite', 'pyshit',
     ];
     const entries = wordList.groups.flatMap(group => group.items);

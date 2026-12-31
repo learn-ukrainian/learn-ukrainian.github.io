@@ -8,6 +8,7 @@ const recordings = [
   family.lines[2].line, read.lines[2].line,
 ];
 const pictures = {
+  'ма́ма　● ○': <span className="syllable-picture">ма́ма<br />● ○</span>,
   'Marta waving': <Friends />,
   'The customer and the bookseller': <Indoors shop />,
   'The blank name card': <Indoors solo />,

@@ -48,9 +48,9 @@ export function Greetings() {
     </div>
     <Attempt><Turn exchange={replyHi} /></Attempt>
     <p>Tap {inline(w.hi)} to hear it again. Tap other words and phrases to see what they mean.</p>
-    <p>Listen for the two beats in {inline(w.hi)} Say the word with a stronger second beat (●).</p>
+    <p>A syllable ({inline(w.syllable)}) is a part of a word with one vowel sound. Listen for the two syllables in {inline(w.hi)} Stress the second syllable (●).</p>
     <p>{inline(w.hi)}　○ ●</p>
-    <p>The little mark over {inWord(w.hi, 'і')} tells you which beat to stress.</p>
+    <p>The mark over {inWord(w.hi, 'і')} shows which syllable to stress.</p>
     <Part id="greet" title={<>{inline(w.hi)} · {inline(w.hello)}</>}>
       <Command action="listen" />
       <Command action="repeat" />
@@ -166,7 +166,7 @@ function Parents() {
       <p className="build" lang="uk">м + а → {inline(w.ma)}</p>
       <p className="build" lang="uk">{inline(w.ma)} + {inline(w.ma)} → {inline(w.mom)}</p>
       <Reader clips={[l.blendMom]} pauses />
-      <p>Each vowel gives a word one beat, or syllable. {inline(w.mom, 'Ма́ма')} has two syllables, with the stress on the first. In {inline(w.hi)}, the stress falls on the second.</p>
+      <p>{inline(w.mom, 'Ма́ма')} has two vowels and two syllables. The stress falls on the first syllable in {inline(w.mom)} and the second in {inline(w.hi)}</p>
       <p>{inline(w.mom)}　● ○</p>
       <p>{inline(w.hi)}　○ ●</p>
       <p>Everyday Ukrainian writing usually leaves out the stress mark, so it helps to learn the stress along with each new word.</p>
@@ -295,7 +295,7 @@ export function Stress() {
   return <Part id="stress" title={<><Cue action="listen" heading />: {inline(w.mom)} · {inline(w.hi)}</>}>
     <Reader clips={[l.parents, w.hi]} />
     {[w.mom, w.dad, w.hi].map((word, i) => <div key={word.id} className="beat">{inline(word)} <span>{i === 2 ? '○ ●' : '● ○'}</span></div>)}
-    <p>In {inline(w.mom)} and {inline(w.dad)}, the first beat is stronger. In {inline(w.hi)}, it's the second.</p>
+    <p>In {inline(w.mom)} and {inline(w.dad)}, the first syllable is stressed. In {inline(w.hi)}, it's the second.</p>
     <p>The next four words include two new ones, both spelt with letters you've learnt.</p>
     <SetWithKey count={4} model={<>
       <div className="tiles pictures">
@@ -305,16 +305,16 @@ export function Stress() {
       <Reader model clips={[l.parents, l.eyeCocoa]} />
       <p>{inline(w.mom)}　● ○　　{inline(w.eye)}　● ○</p>
       <p>{inline(w.dad)}　● ○　　{inline(w.cocoa)}　○ ● ○</p>
-      <p>In {inline(w.cocoa)}, the last two vowels belong to separate beats.</p>
+      <p>In {inline(w.cocoa)}, the last two vowels belong to separate syllables.</p>
       <Cue action="read" />
       <div className="read" lang="uk"><p>о́ко　кака́о</p><p>кака́о　о́ко</p></div>
       <Attempt label="🎧 Show a sample answer"><Reader model clips={[l.eyeCocoa, l.cocoaEye]} /></Attempt>
-      <p>Did you hear two beats in {inline(w.eye)} and three in {inline(w.cocoa)}?</p>
+      <p>Did you hear two syllables in {inline(w.eye)} and three in {inline(w.cocoa)}?</p>
     </>}>
       <div className="reference">
         <div className="row food"><Tile subject="Eye" /><Tile subject="Cocoa" /></div>
         <Subheading><Cue action="listen" heading /></Subheading>
-        <p>Choose the vowel you hear on the strongest beat. The small numbers tell the vowels apart. <b lang="uk">о₁</b> is the first <b lang="uk">о</b> and <b lang="uk">о₂</b> is the second. The same applies to <b lang="uk">а</b>.</p>
+        <p>Choose the vowel in the stressed syllable. The small numbers tell the vowels apart. <b lang="uk">о₁</b> is the first <b lang="uk">о</b> and <b lang="uk">о₂</b> is the second. The same applies to <b lang="uk">а</b>.</p>
         <Question number={1} prompt="око" solution={w.eye} pattern="● ○" heard={reading({ ...w.eye, uk: 'О́ко.' })} options={['о₁', 'о₂']} answer={0} />
         <Question number={2} prompt="мама" solution={w.mom} pattern="● ○" heard={reading({ ...w.mom, uk: 'Ма́ма.' })} options={['а₁', 'а₂']} answer={0} />
         <Question number={3} prompt="какао" solution={w.cocoa} pattern="○ ● ○" heard={reading({ ...w.cocoa, uk: 'Кака́о.' })} options={['а₁', 'а₂', 'о']} answer={1} />
@@ -485,7 +485,7 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
               <p>The computer-made voices are Achernar, Puck, Leda, Achird and Autonoe
                 from <a target="_blank" rel="noreferrer" href="https://ai.google.dev/gemini-api/docs/speech-generation">Google Gemini</a>.</p>
             </details>
-            <LessonEnd message="End of lesson 1." nextLesson={2} nextLabel="Lesson 2 — This is… →" />
+            <LessonEnd message="End of lesson 1." nextLesson={2} />
           </footer>
         </article>
       </Progress>

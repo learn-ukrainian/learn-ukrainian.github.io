@@ -294,6 +294,7 @@
 .learning .thumbnail { flex: 0 0 2.85rem; text-align: center; font-size: 1.45rem; }
 .learning .thumbnail .picture { border-radius: .35rem; }
 .learning .thumbnail .tile { max-width: 2.5rem; margin: auto; }
+.learning .syllable-picture { display: block; font-size: .9rem; line-height: 1.15; white-space: nowrap; }
 
 /* Playback sits beside each prompt. Only the outlined choice submits an answer. */
 .learning .action.conversation { min-width: 13.75rem; }

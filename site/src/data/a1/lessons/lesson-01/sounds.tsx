@@ -6,6 +6,7 @@ import { Portrait, type Person } from './People';
 const clip = (id: string, uk: string, en: string): Clip => ({ id, uk, en });
 export const words = {
   hi: clip('pryvit', 'Приві́т!', 'Hi!'),
+  syllable: clip('sklad', 'склад', 'syllable'),
   hello: clip('dobryi-den', 'До́брий день!', 'Hello!'),
   good: clip('dobryi', 'до́брий', 'good'),
   day: clip('den', 'день', 'day'),
