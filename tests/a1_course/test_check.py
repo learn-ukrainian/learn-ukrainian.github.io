@@ -197,6 +197,20 @@ def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     assert "% Ukrainian" in advice and (code, result) == (0, "0 fault(s) in 1 lesson(s)")
 
 
+@pytest.mark.parametrize("orders", [
+    "<p>Listen. Repeat. Compare.</p>",
+    "<p>Listen. Say “Hello!” Repeat.</p>",
+    "<p>Listen!</p><p>Now repeat.</p><p>Compare.</p>",
+    "<p>Listen. Repeat.</p><p>Compare. Try again.</p>",
+])
+def test_three_orders_warn_at_their_place_without_failing_the_lesson(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], orders: str
+) -> None:
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS, text="<h2>Two vowels</h2>" + orders))
+    assert code == 0 and "0 fault(s)" in out, out
+    assert out.count("warning") == 1 and "lesson 1: Two vowels: warning" in out, out
+
+
 SORRY = "Sorry, I don't understand"
 PAGE_FAULTS = [
     ({"title": "The alphabet"}, "title: is “The alphabet”, but the outline says “Hello!”"),
@@ -204,12 +218,6 @@ PAGE_FAULTS = [
     ({"text": "<p>About 55 minutes.</p>"}, "a note about the making of the lesson, “55 minutes”"),
     ({"text": "<p>▶ marks a recording</p>"}, "a note about the making of the lesson"),
     ({"text": "<p>See plans/a1 and cto-opus56-a1l1page.</p>"}, "a note about the making of the lesson"),
-    ({"text": "<p>It sounds like the a in father.</p>"}, "describes how something sounds"),
-    ({"text": "<p>This is a rolled r.</p>"}, "describes how something sounds"),
-    ({"text": "<p>The sound comes from the throat.</p>"}, "describes how something sounds"),
-    ({"text": "<p>It is short. Listen to it.</p>"}, "gives an order outside an exercise: “Listen to it”"),
-    ({"text": "<h2>Now read the signs</h2>"}, "gives an order outside an exercise"),
-    ({"after": "<h2>Next part</h2><p>Take this word.</p>"}, "gives an order outside an exercise: “Take this word”"),
     ({"text": "<h2>Нові слова</h2>"}, "only in Ukrainian: “Нові слова”"),
     ({"text": "<img alt='Кіт на столі'>"}, "only in Ukrainian: “Кіт на столі”"),
     ({"text": "<p>As an AI I like this.</p>"}, "AI persona disclaimer"),

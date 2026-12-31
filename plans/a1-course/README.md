@@ -307,7 +307,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 
 | Checked | Rules |
 | --- | --- |
-| Text | no production notes, no descriptions of sounds, no orders outside an exercise, no syllable called a beat |
+| Text | No production notes or syllables called beats. You can describe sounds and address the learner directly. Three orders in a row outside an exercise trigger a warning. |
 | Course | title and number as in `lessons.tsv`; complete letter cards; only letters already met |
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |

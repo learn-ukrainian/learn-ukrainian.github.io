@@ -22,7 +22,7 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
-import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
+import { numberExercises, parseProse } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 
 const play = vi.hoisted(() => vi.fn((clip: { url: string }) => ({ ok: Boolean(clip.url), token: 1 })));
@@ -50,7 +50,6 @@ const learnerText = [
 ].map((text) => text.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
 const PRODUCTION_NOTE = /\b\d+ minutes?\b|marks a recording|not counted|\bthis page\b|\bdraft\b|\bpreview\b|\bTODO\b|\bPR #?\d|#\d{3,}|\bcto-|\ba1l\d/i;
-const PRONUNCIATION = /sounds? like the (?!А\b|\s)|sounds? like (an? |English|in )|as in (the )?English|\bas in “|close to the|\b(rolled|throat|vibration|lips|tongue|loch|hiss|breathy|softer than)\b/i;
 
 beforeEach(() => { document.documentElement.dataset.chromeLocale = 'en'; play.mockClear(); });
 afterEach(cleanup);
@@ -62,22 +61,6 @@ describe('A1 lesson 1: what the learner reads', () => {
     }
     expect(learnerText.length).toBeGreaterThan(300);
     expect(learnerText.filter((text) => PRODUCTION_NOTE.test(text))).toEqual([]);
-  });
-
-  test('defect class: the lesson describes how to pronounce a letter', () => {
-    for (const note of ['It sounds like the a in father', 'Sounds like English v', 'as in the English word', 'close to the i in bit', 'a rolled r', 'the ch in loch']) {
-      expect(note).toMatch(PRONUNCIATION);
-    }
-    expect(learnerText.filter((text) => PRONUNCIATION.test(text))).toEqual([]);
-  });
-
-  test('defect class: the text gives the reader orders outside an exercise', () => {
-    const outside = (block: LessonBlock) => ('exercise' in block ? [] : 'p' in block ? [block.p] : 'heading' in block ? [block.heading] : 'pictures' in block ? block.pictures.map(({ caption = '' }) => caption) : []);
-    const text = [...lesson.cover.text, ...blocks.flatMap(outside)].join(' ').replace(/\{[^{}]*\}/g, ' X ').replace(/\s+/g, ' ');
-    const order = /(?:^|[.!?:] )(Listen|Watch|Read|Look|Tap|Click|Press|Play|Choose|Repeat|Say|Try|Notice|Remember|Compare|Find|Write|Trace|Learn|Don’t|Let’s)\b/;
-    expect('It is short. Listen to it.').toMatch(order);
-    expect(text.length).toBeGreaterThan(2500);
-    expect(text.match(order)).toBeNull();
   });
 
   test('defect class: a Ukrainian word has no recording', () => {
