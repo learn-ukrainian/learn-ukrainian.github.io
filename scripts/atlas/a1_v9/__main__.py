@@ -42,14 +42,16 @@ def main(argv: list[str] | None = None) -> int:
             "Examples:\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 words\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 words --check\n"
-            "  .venv/bin/python -m scripts.atlas.a1_v9 build --out /tmp/a1-v9-build\n"
-            "  .venv/bin/python -m scripts.atlas.a1_v9 build --out /tmp/a1-v9-l1-8 --lessons 1-8\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 build --out $TMPDIR/a1-v9-build\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 build --out $TMPDIR/a1-v9-l1-8 --lessons 1-8\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 decide --picks picks.json --review review.json "
             "--picked-by-model MODEL --approved-by-model MODEL --picks-sha256 SHA256 "
             f"--out {DECISIONS_DIR}/batch.json\n"
             f"  .venv/bin/python -m scripts.atlas.a1_v9 site-export --out {SITE_CARDS_FILE}\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 site-export --out $TMPDIR/a1/cards.json "
+            "--idioms data/datasets/word-cards/builds/ulif-idioms/ulif_idioms.json\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 certify\n"
-            "  .venv/bin/python -m scripts.atlas.a1_v9 preview --out /tmp/word-cards-v9.html\n\n"
+            "  .venv/bin/python -m scripts.atlas.a1_v9 preview --out $TMPDIR/word-cards-v9.html\n\n"
             "Outputs: words writes registry/atlas/a1-v9/words.json; build writes cards.jsonl, waiting.jsonl, "
             "summary.json and index.html; decide writes one a1-v9-decisions.v1 file; certify compares (or with "
             "--write rewrites) the 38 pilot records; preview writes one HTML file from the committed records. "
@@ -119,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
         help="write records.jsonl and receipt.json instead of comparing (default: compare only)",
     )
     prev = sub.add_parser("preview", help="render the Ukrainian browse HTML from the committed records only")
-    prev.add_argument("--out", required=True, type=Path, help="output HTML path, e.g. /tmp/word-cards-v9.html")
+    prev.add_argument("--out", required=True, type=Path, help="output HTML path, e.g. $TMPDIR/word-cards-v9.html")
     ex = sub.add_parser(
         "examples",
         help="list admissible A1 textbook sentences for committed cards (input to the recorded example pick)",
@@ -133,6 +135,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     se.add_argument("--out", type=Path, default=None, help=f"output JSON path (default: {SITE_CARDS_FILE})")
     se.add_argument("--check", action="store_true", help="verify committed site-cards.json matches live rebuild")
+    se.add_argument(
+        "--idioms",
+        type=Path,
+        default=None,
+        help="ulif_idioms.json of scripts.atlas.ulif_idioms.build: cards name their idioms, and a1-v9-word-idioms.json "
+        "is written beside the cards (default: cards without idioms; required when that file already exists)",
+    )
     se.add_argument("--word", action="append", default=[], help="limit to a word or card ID (repeatable)")
     se.add_argument("--words", type=Path, default=None, help="override words.json path")
     se.add_argument(
@@ -237,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
                     words=args.word,
                     words_path=args.words,
                     decisions_dir=args.decisions_dir,
+                    idioms_build=args.idioms,
                     check=args.check,
                 )
             print(
@@ -244,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
                     {
                         "cards": len(doc["cards"]),
                         "slugs": [card["slug"] for card in doc["cards"]],
+                        "with_idioms": sum("idioms" in card for card in doc["cards"]),
                         "checked": bool(args.check),
                         "out": str(args.out or (ROOT / SITE_CARDS_FILE)),
                     },

@@ -74,6 +74,7 @@ const views = page.cards.map((card) => ({
       ? 'УМІФ (Словники України, УМІФ НАН України)'
       : card.stress.source_label,
   formsSourceText: formsSourceText(card),
+  idioms: page.idioms[card.card_id],
 }));
 
 function formatCell(cell: A1V9TableCell): string {
@@ -118,7 +119,7 @@ function formatCell(cell: A1V9TableCell): string {
       </>
     )}
 
-  {views.map(({ card, headingId, coreTables, advancedTables, stressSourceText, formsSourceText }) => (
+  {views.map(({ card, headingId, coreTables, advancedTables, stressSourceText, formsSourceText, idioms }) => (
   <article
     class="a1-word-card"
     id={a1V9EntryAnchor(card)}
@@ -261,6 +262,36 @@ function formatCell(cell: A1V9TableCell): string {
       </section>
     )}
 
+    {idioms && (
+      <section class="a1-word-card__section" aria-labelledby={headingId('idioms')} data-idioms-section>
+        <SectionHeading id={headingId('idioms')}>Фразеологізми ({idioms.total})</SectionHeading>
+        <ul class="a1-word-card__idioms">
+          {idioms.shown.map((idiom) => (
+            <li data-idiom={idiom.key}>
+              <p class="a1-word-card__definition">
+                <strong>{idiom.variants.join('; ')}</strong>
+                {idiom.variantTotal > idiom.variants.length && ` … (${idiom.variantTotal})`}
+                {idiom.articles.map((article) => (
+                  <>
+                    {article.note && <span class="a1-word-card__qualifier"> {article.note}</span>}
+                    {article.senses.map((sense) => (
+                      <>
+                        {sense.number !== null && ` ${sense.number}.`}
+                        {sense.note && <span class="a1-word-card__qualifier"> {sense.note}</span>} {sense.text}
+                      </>
+                    ))}
+                  </>
+                ))}
+              </p>
+              <p class="a1-word-card__source">
+                Джерело: <strong>{idiom.source.label}</strong>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <section class="a1-word-card__section a1-word-card__provenance" aria-labelledby={headingId('sources')} data-sources-section>
       <SectionHeading id={headingId('sources')}>Джерела картки</SectionHeading>
       <dl class="a1-word-card__source-list">
@@ -280,6 +311,12 @@ function formatCell(cell: A1V9TableCell): string {
           <dt>Приклад</dt>
           <dd>{card.examples.map((example) => example.source_label).join('; ')}</dd>
         </div>
+        {idioms && (
+          <div>
+            <dt>Фразеологізми</dt>
+            {[...new Set(idioms.shown.map((idiom) => idiom.source.citation))].map((citation) => <dd>{citation}</dd>)}
+          </div>
+        )}
       </dl>
     </section>
   </article>
@@ -449,6 +486,16 @@ function formatCell(cell: A1V9TableCell): string {
 
   .a1-word-card__other-senses li + li {
     margin-top: 0.35rem;
+  }
+
+  .a1-word-card__idioms {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .a1-word-card__idioms li + li {
+    margin-top: 1rem;
   }
 
   .a1-word-card__source-list {

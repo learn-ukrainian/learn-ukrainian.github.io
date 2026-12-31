@@ -5,7 +5,16 @@
 
 import rawSiteCards from '../../data/a1-v9-word-cards.json';
 
+/** The export writes this file only when it was given the idiom build. Without it no card may name an idiom. */
+const [rawIdioms] = Object.values(
+  import.meta.glob<unknown>('../../data/a1-v9-word-idioms.json', { eager: true, import: 'default' }),
+);
+
 export const A1_V9_SITE_CARDS_SCHEMA = 'a1-v9-site-cards.v1';
+export const A1_V9_SITE_IDIOMS_SCHEMA = 'a1-v9-site-idioms.v1';
+/** A card may have hundreds of idioms, an idiom a hundred variants: the page shows the first ones and the number. */
+const IDIOMS_SHOWN = 10;
+const VARIANTS_SHOWN = 10;
 export const A1_V9_ROUTE_PREFIX = '/lexicon/a1/';
 
 const ALLOWED_DICTIONARY_TABLES = new Set([
@@ -164,6 +173,37 @@ export interface A1V9SiteCard {
       approved_by: { model: string; family: string; task: string };
     };
   };
+  /** Keys into the idioms document, the most used first, each with the ULIF entry that links it. */
+  idioms?: Array<{ key: string; entry: string }>;
+}
+
+/** One idiom: every variant to which its dictionary gives the same article. Stored once however many cards name it. */
+export interface A1V9Idiom {
+  /** The most used first, each with the ULIF entries of the cards it belongs to. */
+  variants: Array<{ text: string; entries: string[] }>;
+  articles: Array<{ note: string; senses: Array<{ number: number | null; note: string; text: string }> }>;
+  /** «вульг.», «лайл.» or «грубо», where the dictionary prints it. Such an idiom is counted but not shown. */
+  marks: string[];
+  source: string;
+}
+
+export interface A1V9IdiomsDoc {
+  schema: string;
+  sources: Record<string, { label: string; citation: string }>;
+  idioms: Record<string, A1V9Idiom>;
+}
+
+export interface A1V9CardIdioms {
+  total: number;
+  shown: Array<
+    Omit<A1V9Idiom, 'source' | 'variants'> & {
+      key: string;
+      /** The first variants that belong to this card, and how many there are. */
+      variants: string[];
+      variantTotal: number;
+      source: { label: string; citation: string };
+    }
+  >;
 }
 
 export interface A1V9SiteCardsDoc {
@@ -189,6 +229,8 @@ export interface A1V9SpellingPage {
   slug: string;
   cards: A1V9SiteCard[];
   linkedForms: Array<{ word: string; target: A1V9SiteCard }>;
+  /** By card ID, only for cards with an idiom to show. */
+  idioms: Record<string, A1V9CardIdioms>;
 }
 
 export const a1V9EntryAnchor = (card: A1V9SiteCard) => `entry-${card.card_id}`;
@@ -413,19 +455,49 @@ export function loadA1V9SiteCards(rawDoc: unknown = rawSiteCards): A1V9SiteCard[
   });
 }
 
+/** The idioms that a card names, each with its meaning and its source, or the build stops. */
+function resolveIdioms(card: A1V9SiteCard, rawDoc: unknown): A1V9CardIdioms {
+  const doc = rawDoc as A1V9IdiomsDoc | undefined;
+  assertCondition(doc?.schema === A1_V9_SITE_IDIOMS_SCHEMA, 'idioms_doc_missing');
+  const all = card.idioms!.map(({ key, entry }) => {
+    const idiom = doc.idioms[key];
+    const source = doc.sources[idiom?.source ?? ''];
+    assertCondition(
+      idiom &&
+        Array.isArray(idiom.marks) &&
+        idiom.articles?.length > 0 &&
+        idiom.articles.every(({ senses }) => senses?.length > 0 && senses.every(({ text }) => isNonEmptyString(text))),
+      `idiom_meaning_missing:${key}`,
+    );
+    assertCondition(isNonEmptyString(source?.label) && isNonEmptyString(source.citation), `idiom_source_missing:${key}`);
+    const variants = (idiom.variants ?? []).filter(({ entries }) => entries.includes(entry)).map(({ text }) => text);
+    assertCondition(variants.length > 0 && variants.every(isNonEmptyString), `idiom_variant_missing:${key}`);
+    return { ...idiom, key, source, variants: variants.slice(0, VARIANTS_SHOWN), variantTotal: variants.length };
+  });
+  return { total: all.length, shown: all.filter(({ marks }) => marks.length === 0).slice(0, IDIOMS_SHOWN) };
+}
+
 /** One page for each spelling, in the same order whatever the order of the document. */
-export function a1V9SpellingPages(rawDoc: unknown = rawSiteCards): A1V9SpellingPage[] {
+export function a1V9SpellingPages(
+  rawDoc: unknown = rawSiteCards,
+  idiomsDoc: unknown = rawIdioms,
+): A1V9SpellingPage[] {
   const cards = loadA1V9SiteCards(rawDoc);
   const byId = new Map(cards.map((card) => [card.card_id, card]));
   const pages = new Map<string, A1V9SpellingPage>();
   const pageFor = (slug: string) => {
-    const page = pages.get(slug) ?? { slug, cards: [], linkedForms: [] };
+    const page = pages.get(slug) ?? { slug, cards: [], linkedForms: [], idioms: {} };
     pages.set(slug, page);
     return page;
   };
   const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-  for (const card of cards) pageFor(card.slug).cards.push(card);
+  for (const card of cards) {
+    const page = pageFor(card.slug);
+    page.cards.push(card);
+    const idioms = card.idioms?.length ? resolveIdioms(card, idiomsDoc) : undefined;
+    if (idioms?.shown.length) page.idioms[card.card_id] = idioms;
+  }
   for (const form of (rawDoc as A1V9SiteCardsDoc).linked_forms ?? []) {
     const target = byId.get(form?.target_card_id);
     assertCondition(isNonEmptyString(form?.slug) && isNonEmptyString(form?.word), 'linked_form_malformed');
@@ -440,6 +512,6 @@ export function a1V9SpellingPages(rawDoc: unknown = rawSiteCards): A1V9SpellingP
   return [...pages.values()].sort((a, b) => byText(a.slug, b.slug));
 }
 
-export function a1V9StaticPaths(rawDoc: unknown = rawSiteCards) {
-  return a1V9SpellingPages(rawDoc).map((page) => ({ params: { slug: page.slug }, props: { page } }));
+export function a1V9StaticPaths(rawDoc: unknown = rawSiteCards, idiomsDoc: unknown = rawIdioms) {
+  return a1V9SpellingPages(rawDoc, idiomsDoc).map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }
