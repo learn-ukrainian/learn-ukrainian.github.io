@@ -1,4 +1,8 @@
-import { expect, test } from 'vitest';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, test } from 'vitest';
+import Trial from '@site/src/data/a1/lessons/lesson-07/Trial';
+import { paths } from '@site/src/data/a1/lessons/lesson-07/sounds';
+import list from '@site/src/data/a1/lessons/lesson-07/words-7.json';
 import { typingReply } from '@site/src/components/TypeWords';
 import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-07/lesson';
 import { parseProse, soundsForEveryText, type LessonExercise } from '@site/src/trail-post/lesson/lesson';
@@ -142,4 +146,113 @@ test('each whole conversation and its printed turns link to cuts from the same t
     }
   }
   expect(found).toEqual(expected);
+});
+
+describe('the spoken street-sign lesson', () => {
+  afterEach(cleanup);
+  const page = () => render(<Trial files={paths} sources={paths} />).container;
+
+  test('every choice allows correction, including the two different vowels in the exit sign', () => {
+    const questions = page().querySelectorAll('fieldset');
+    // One-based positions in the author’s key, including the positions among vowels only.
+    const key = [
+      2, 1, 3, 4, 5, 1, 2, 6, 3, 2, 1, 1,
+      2, 3, 1, 1, 2, 3, 3, 1, 2, 3, 2, 2,
+      1, 2, 3, 2, 2, 1, 2, 1, 2, 2, 2,
+    ];
+    expect(questions).toHaveLength(key.length);
+    questions.forEach((question, i) => {
+      const choices = question.querySelectorAll('button.choice');
+      expect(question.querySelector('[role=status]')).toBeNull();
+      fireEvent.click(choices[key[i] % choices.length]);
+      expect(question.querySelector('[role=status]')?.textContent, 'wrong choice ' + (i + 1)).toContain('Try again');
+      fireEvent.click(question.querySelectorAll('button.choice')[key[i] - 1]);
+      expect(question.querySelector('[role=status]')?.textContent, 'retry ' + (i + 1)).toContain('Correct');
+      fireEvent.click(choices[key[i] % choices.length]);
+      expect(choices[key[i] - 1].getAttribute('aria-pressed')).toBe('true');
+    });
+  });
+
+  test('listening prompts conceal their text and replay key until attempted, reading choices have no sound hint', () => {
+    const lesson = page();
+    for (const id of ['international', 'warnings', 'facades']) {
+      expect(lesson.querySelector('#' + id + ' fieldset [data-say]')).toBeNull();
+    }
+    const punctuation = lesson.querySelector('#punctuation')!;
+    const items = punctuation.querySelectorAll('fieldset');
+    expect(items).toHaveLength(6);
+    items.forEach((item, index) => {
+      expect(punctuation.textContent).not.toContain('Replay 3, 5 and 2');
+      expect(item.querySelector('[lang=uk], [data-say]')).toBeNull();
+      expect(item.querySelector('.face')?.getAttribute('aria-label')).toBe('Narrator. Play the prompt');
+      fireEvent.click(item.querySelectorAll('button.choice')[[1, 2, 0, 0, 1, 2][index]]);
+      expect(item.querySelector('.turn .visually-hidden')?.textContent).toBe('Narrator');
+      expect(item.querySelector('.turn .who')).toBeNull();
+      expect(item.querySelector('.turn .face')?.getAttribute('aria-label')?.at(-1)).toBe('?!..?!'[index]);
+    });
+    expect(punctuation.textContent).toContain('Replay 3, 5 and 2');
+    for (const item of lesson.querySelectorAll('#stress fieldset')) {
+      expect(item.textContent).not.toContain('\u0301');
+      expect(item.querySelector('[data-say]')).toBeNull();
+    }
+  });
+
+  test('a cover hides only the preceding models and keeps dictation and later lessons usable', () => {
+    const lesson = page();
+    const section = lesson.querySelector('#dictation')!;
+    const cover = section.querySelector('button[aria-controls]')!;
+    const models = document.getElementById(cover.getAttribute('aria-controls')!)!;
+    expect(models.querySelector('.joined')).not.toBeNull();
+    fireEvent.click(cover);
+    expect(models.getAttribute('aria-hidden')).toBe('true');
+    expect(section.querySelector('.face')?.closest('[inert]')).toBeNull();
+    expect(lesson.querySelector('#lunch')?.closest('[inert]')).toBeNull();
+    expect(section.querySelectorAll('[aria-label="Blank writing line"]')).toHaveLength(4);
+    fireEvent.click(cover);
+    expect(models.getAttribute('aria-hidden')).toBe('false');
+    expect(section.querySelector('[role=img][aria-label*="Blank"]')?.querySelector('text')).toBeNull();
+    expect(section.querySelector('.model')).toBeNull();
+    fireEvent.click(section.querySelector('.attempt button')!);
+    expect(section.querySelectorAll('.model .joined')).toHaveLength(4);
+    expect(section.querySelectorAll('.model .turn [data-say].face')).toHaveLength(3);
+  });
+
+  test('the juice conversation and illustration stay hidden through a first miss', () => {
+    const section = page().querySelector('#food')!;
+    const choices = section.querySelectorAll('button.choice');
+    const revealed = () => section.querySelector('[data-say$="more-juice-1.mp3"], [aria-label*="nearly empty"]');
+    expect(revealed()).toBeNull();
+    fireEvent.click(choices[0]);
+    expect(revealed()).toBeNull();
+    fireEvent.click(choices[1]);
+    expect(section.querySelector('[data-say$="more-juice-1.mp3"]')).not.toBeNull();
+    expect(section.querySelector('[aria-label*="nearly empty"]')).not.toBeNull();
+  });
+
+  test('each menu destination has the same number and title as its visible heading', () => {
+    const lesson = page();
+    for (const option of lesson.querySelectorAll<HTMLOptionElement>('nav option:not([disabled])')) {
+      const heading = document.getElementById(option.value)?.querySelector('h1,h2');
+      expect(heading?.textContent?.replace(/[▶🎧✍️📖]/gu, '').replace(/\s+/g, ' ').trim()).toBe(option.textContent);
+    }
+    expect(lesson.querySelector('footer a[href$="/lesson-08/"]')).not.toBeNull();
+  });
+
+  test('the final list plays each requested reading in context and keeps silent entries out of the tab order', () => {
+    const rows = page().querySelectorAll('#words li');
+    const entries = list.groups.flatMap(group => group.items);
+    expect(rows).toHaveLength(entries.length);
+    entries.forEach((entry, i) => {
+      const button = rows[i].querySelector('button');
+      if (!entry.line) {
+        expect(button).toBeNull();
+        expect(rows[i].textContent).toContain(entry.en);
+      } else {
+        expect(button?.getAttribute('data-say')).toMatch(/^\/audio\/a1\//);
+      }
+      if (entry.picture) expect(rows[i].querySelector('svg')).not.toBeNull();
+    });
+    const row = entries.findIndex(entry => entry.uk === 'де');
+    expect(rows[row].querySelector('button')?.getAttribute('data-say')).toMatch(/where-entrance\.mp3$/);
+  });
 });

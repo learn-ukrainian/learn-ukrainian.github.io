@@ -1,0 +1,66 @@
+.street-signs header { display: block; max-width: 46rem; }
+.street-signs table { width: 100%; max-width: 38rem; border-collapse: collapse; margin-block: .45rem; }
+.street-signs td { border-bottom: 1px solid var(--rule); padding: .3rem .5rem; }
+.street-signs td .word, .street-signs .notices .choice { font-size: 1.07rem; text-align: left; }
+.street-signs .beside { margin-block: .75rem; }
+.street-signs .gallery { grid-template-columns: repeat(3, 1fr); max-width: 38rem; margin: .55rem auto; }
+.street-signs .gallery li::before { left: 0; top: 0; width: 1.35rem; line-height: 1.35; font-size: .9rem; }
+.street-signs .rounds { padding-left: 1.6rem; }
+.street-signs .dialogue + .dialogue, .street-signs .rounds li + li { margin-top: .5rem; }
+.street-signs .gap { display: inline-flex; gap: .3rem; align-items: center; flex-wrap: wrap; color: var(--brick); }
+.street-signs .gap .portrait { width: 2rem; height: 2rem; }
+.street-signs .gap .mic { min-width: 1.6rem; }
+.street-signs .signpost { display: grid; width: fit-content; margin: auto; gap: .25rem; padding: .75rem; background: var(--art-sky); border-radius: 1rem; }
+.street-signs .signpost b { padding: .25rem 1rem; border-radius: .35rem; background: #17574d; color: #fff3d4; text-align: left; }
+.street-signs .sign-line { display: grid; align-items: center; grid-template-columns: 6rem 1fr; gap: .7rem; }
+.street-signs .pen [data-activity] > :first-child, .street-signs .pen [data-activity] p { display: none; }
+.street-signs .pen [data-activity] { margin: 0; }
+.street-signs .pen [data-handwriting] svg g:first-of-type:not([class*="watching"]) path { stroke-dasharray: .015 .03; }
+.street-signs .prefixes .joined:nth-child(2) path[stroke="#b03822"] { stroke: #147355; }
+.street-signs .trace .row { font-size: .95rem; }
+.street-signs .trace .word { font-size: 1.13rem; }
+.street-signs .notices .options { flex-direction: column; }
+.street-signs .notices .choice { width: 100%; }
+@media (max-width: 520px) {
+  .street-signs td { padding-inline: .16rem; }
+  .street-signs td .word { font-size: 1rem; }
+  .street-signs .gallery { gap: .35rem; }
+  .street-signs .scenes .picture { max-width: 100%; }
+  .street-signs #food .scenes .picture { max-width: 9rem; }
+  .street-signs .pen [data-handwriting] button { padding: .2rem .55rem; }
+  .street-signs .scenes { padding-inline-start: 1.3rem; }
+  .street-signs #international .options { justify-content: space-between; gap: 0; }
+}
+.street-signs [data-handwriting=""] { display: flex; align-items: center; gap: .2rem; }
+.street-signs [data-handwriting=""] svg { min-width: 0; min-height: 3.5rem; }
+.street-signs [data-handwriting=""] > div { margin: 0; }
+.street-signs [data-handwriting=""] button { font-size: .86rem; padding: .2rem .35rem; }
+.street-signs #write-hours .trace [data-handwriting=""] { display: block; }
+.street-signs .trace .pen [data-handwriting] svg { height: 5rem; }
+.street-signs .trace .pen [data-handwriting] button { padding: .2rem .3rem; }
+.street-signs .pen [data-handwriting] > div { margin-top: .12rem; }
+.street-signs .pen [data-handwriting] button { min-height: 40px; }
+.street-signs .question .feedback { clear: both; }
+@media (max-width: 520px) {
+  .street-signs .cards .question { margin: 0; }
+  .street-signs .reader { gap: .1rem; }
+  .street-signs .scenes .gap { font-size: .8rem; }
+}
+.street-signs .scenes { counter-reset: scene; }
+.street-signs .scenes li { counter-increment: scene; list-style: none; position: relative; }
+.street-signs .scenes li::before { content: counter(scene) '.'; position: absolute; left: -1.25rem; font-weight: bold; }
+.street-signs .offer legend { position: absolute; clip-path: inset(50%); }
+.street-signs .offer .choice { font-size: 1.1rem; }
+.street-signs .trace { grid-template-columns: minmax(0, 1fr); }
+.street-signs .sign-pad .picture { max-width: 11rem; margin-inline: auto; }
+.street-signs .signs { max-width: 37rem; }
+.street-signs .sign-line, .street-signs .dictated { margin-block: 1rem; }
+.street-signs .pen, .street-signs .dictated { max-width: 34rem; }
+.street-signs .gap { border-bottom: 2px dotted currentColor; padding-bottom: .15rem; }
+.street-signs .beats { font-size: clamp(1.15rem, 5vw, 1.65rem); gap: 0; }
+.street-signs #leaving .trace { grid-template-columns: 1fr 1fr; }
+@media (max-width: 809px) {
+  .street-signs .scenes > li > .picture { max-height: 10rem; }
+  .street-signs .gallery { grid-template-columns: repeat(3, 1fr); }
+  .street-signs .signpost { background-color: var(--paper); }
+}
