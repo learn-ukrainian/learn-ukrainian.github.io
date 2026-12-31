@@ -1048,17 +1048,43 @@ describe('link repairs', () => {
 
 describe('text repairs', () => {
   const run = { task: 'compare-x', sha256: 'e'.repeat(64) };
-  const texts = (sentences: Array<[string, string]>, overrides: Record<string, unknown> = {}) => [
+  type Pair = [string, string];
+  const item = ([old, to]: Pair) => ({
+    old,
+    new: to,
+    point: 'Лист каже інше',
+    reading: run,
+    ...(to && { authority: 'Лист короля, с. 190', comparison: run }),
+  });
+  const entry = (pairs: Pair[], step = 0, more: Record<string, unknown> = {}) => ({
+    date: '2026-12-26',
+    before_sha256: `${step}`.repeat(64),
+    after_sha256: `${step + 1}`.repeat(64),
+    sentences: pairs.map(item),
+    ...more,
+  });
+  const texts = (pairs: Pair[], overrides: Record<string, unknown> = {}) => [
     undefined,
-    {
-      schema: 'text-repairs.v1',
-      page: 'bio/x',
-      repairs: [
-        { sentences: sentences.map(([old, to]) => ({ old, new: to, ...(to && { comparison: run }) })) },
-      ],
-      ...overrides,
-    },
+    { schema: 'text-repairs.v1', page: 'bio/x', repairs: [entry(pairs)], ...overrides },
   ];
+  /** The record of a page that two companies compared. */
+  const recordOf = (one: object) => {
+    const answers = readerText(one).map(({ id }) => ({ ...ok, id }));
+    const more = { page: one, answers };
+    return check(check(undefined, sol, more), neon, more);
+  };
+  const edited = (one: object, from: string, to: string) => {
+    const text = JSON.stringify(one);
+    expect(text).toContain(from);
+    return JSON.parse(text.replace(from, to));
+  };
+  /** The page with one chapter of these paragraphs. */
+  const chapter = (...paragraphs: string[]) => ({
+    ...page,
+    chapters: [
+      { number: 'I', title: 'Поводи', paragraphs: paragraphs.map((text, i) => ({ n: i + 1, text: [text] })) },
+    ],
+  });
   const [old, now] = ['Це було 1528 р. восени.', 'Це було 1528 р. навесні.'];
   const repaired = () => changed('восени', 'навесні');
 
@@ -1068,12 +1094,59 @@ describe('text repairs', () => {
     ['a sentence that becomes two', 'восени.', 'навесні. Хан приїхав сам.', old, `${now} Хан приїхав сам.`],
     ['a sentence before another', 'Прибув ', 'Приїхав ', 'Прибув гонець від царевича.', 'Приїхав гонець від царевича.'],
     ['a note with its number and address', 'с. 190</a>', 'с. 19</a>', '1. Лист короля, с. 190.', '1. Лист короля, с. 19.'],
+    ['a stop of the journey', 'Канів', 'Львів', '1527 · Канів', '1527 · Львів'],
     ['a sentence taken out', ' Це було 1528 р. восени.', '', old, ''],
-  ])('counts the comparison that the receipt names for %s', (_, from, to, was, is) => {
+  ] as const)('counts the comparison that the receipt names for %s', (_, from, to, was, is) => {
     const page = changed(from, to);
     expect(uncompared(page, compared, [undefined, undefined])).not.toEqual([]);
     expect(uncompared(page, compared, texts([[was, is]]))).toEqual([]);
     expect(problems('bio/x', page, compared, texts([[was, is]]))).toEqual([]);
+  });
+
+  // Defect class: words on both sides of an unchanged link are repaired, and the place of the link is lost.
+  it('counts a repair on both sides of a link', () => {
+    const before = structuredClone(page) as any;
+    before.sources[0].body = [
+      '<p id="e4">4. Це було <a href="https://example.org/c">у 1528</a> р. восени.</p>',
+    ];
+    const after = edited(edited(before, 'Це було <a', 'Це сталось <a'), '</a> р. восени', '</a> р. навесні');
+    const receipt = texts([['4. Це було у 1528 р. восени.', '4. Це сталось у 1528 р. навесні.']]);
+    expect(problems('bio/x', after, recordOf(before), receipt)).toEqual([]);
+  });
+
+  // Defect class: a repair is taken back also in an unchanged passage that holds its new words, and the title is asked again.
+  it('leaves an unchanged paragraph alone that holds the new words inside a longer sentence', () => {
+    const before = chapter('Він приїхав.', 'Хан сказав: Він прибув.');
+    const after = edited(before, 'Він приїхав.', 'Він прибув.');
+    const receipt = texts([['Він приїхав.', 'Він прибув.']]);
+    expect(problems('bio/x', after, recordOf(before), receipt)).toEqual([]);
+    // Also when they are a whole sentence there, before or after the repaired one.
+    const three = chapter('Хан чекав. Він прибув.', 'Він приїхав.', 'Гонець спав. Він прибув.');
+    const again = edited(three, 'Він приїхав.', 'Він прибув.');
+    expect(problems('bio/x', again, recordOf(three), receipt)).toEqual([]);
+  });
+
+  // Defect class: a stop whose date has a point of its own gets another town back.
+  it('takes back the town of a stop with two parts in its date', () => {
+    const before = edited(page, '"date":"1527"', '"date":"Полон · 1527"');
+    const approx = edited(before, '"approx":false', '"approx":true');
+    const receipt = (more: string) => texts([[`Полон · 1527 · Канів${more}`, `Полон · 1527 · Львів${more}`]]);
+    expect(problems('bio/x', edited(before, 'Канів', 'Львів'), recordOf(before), receipt(''))).toEqual([]);
+    const label = receipt(' · Місце приблизне');
+    expect(problems('bio/x', edited(approx, 'Канів', 'Львів'), recordOf(approx), label)).toEqual([]);
+  });
+
+  // Defect class: a deleted first sentence is put into every paragraph, because each of them begins after nothing.
+  it('puts a deleted sentence only into the paragraph where it stood', () => {
+    const before = chapter('Хан чекав. Гонець мовчав.', 'Минула доба. Хан поїхав. Усі спали.');
+    const after = edited(before, 'Минула доба. ', '');
+    expect(problems('bio/x', after, recordOf(before), texts([['Минула доба.', '']]))).toEqual([]);
+    const both = edited(after, 'Хан поїхав. ', '');
+    const receipt = texts([
+      ['Хан поїхав.', ''],
+      ['Минула доба.', ''],
+    ]);
+    expect(problems('bio/x', both, recordOf(before), receipt)).toEqual([]);
   });
 
   // Defect class: with a receipt for one sentence, another changed sentence of the page or the passage passes too.
@@ -1087,28 +1160,158 @@ describe('text repairs', () => {
     expect(found).toContain(text);
   });
 
+  // Defect class: the words of a listed sentence are changed somewhere else, and that unlisted change passes.
+  it.each([
+    [
+      'inside a longer sentence',
+      chapter('Хан сказав: Він приїхав.'),
+      ['Він приїхав.', 'Він прибув.'],
+      ['Він приїхав.', 'Він прибув.'],
+      'Хан сказав: Він прибув.',
+    ],
+    [
+      'after an abbreviation, where no sentence begins',
+      chapter('Літопис, упоряд. Він приїхав.'),
+      ['Він приїхав.', 'Він прибув.'],
+      ['Він приїхав.', 'Він прибув.'],
+      'Він прибув.',
+    ],
+    [
+      'in the text, for a note with its number',
+      chapter('Він згадав Лист короля, с. 190.'),
+      ['с. 190.', 'с. 19.'],
+      ['1. Лист короля, с. 190.', '1. Лист короля, с. 19.'],
+      'Він згадав Лист короля, с. 19.',
+    ],
+    [
+      'in a second place',
+      chapter('Він приїхав.', 'Хан чекав. Він приїхав.'),
+      ['Він приїхав."', 'Він прибув."'],
+      ['Він приїхав.', 'Він прибув.'],
+      'Він прибув.',
+    ],
+    [
+      'in a heading',
+      chapter('Хан чекав.'),
+      ['"Поводи"', '"Привід"'],
+      ['Поводи', 'Привід'],
+      'Привід',
+    ],
+  ] as const)('asks for the words of the receipt %s', (_, before, [from, to], pair, text) => {
+    const after = edited(before, from, to);
+    const found = problems('bio/x', after, recordOf(before), texts([[...pair]]));
+    expect(found.join('\n')).toContain(text);
+  });
+
+  // Defect class: a receipt that does not describe this page gives credit for the part that fits.
+  it.each([
+    ['changed', ['Хан утік.', 'Хан зник.']],
+    ['deleted', ['Хан утік.', '']],
+  ] as const)('gives no credit when a sentence that it lists as %s never stood there', (_, pair) => {
+    const found = problems('bio/x', repaired(), compared, texts([[old, now], [...pair]]));
+    expect(found.join('\n')).toContain(now);
+  });
+
+  // Defect class: a sentence that stood twice is deleted once, and the receipt cannot say where.
+  it('asks again when a deleted sentence still stands somewhere else', () => {
+    const before = chapter('Хан чекав. Він приїхав.', 'Гонець спав. Він приїхав.');
+    const after = edited(before, 'Хан чекав. Він приїхав.', 'Хан чекав.');
+    expect(problems('bio/x', after, recordOf(before), texts([['Він приїхав.', '']]))).not.toEqual([]);
+  });
+
+  // Defect class: a receipt that the publisher's parse_text_repairs refuses gives credit here.
+  const twelve = Array.from({ length: 12 }, (_, i): Pair => [`Хан ${i} чекав.`, `Хан ${i} спав.`]);
+  const without = (name: string) => ({ repairs: [{ ...entry([[old, now]]), [name]: undefined }] });
+  const listed = (more: object) => ({ repairs: [entry([], 0, { sentences: [{ ...item([old, now]), ...more }] })] });
   it.each([
     ['another page', { page: 'bio/y' }, 'is for bio/y'],
     ['another schema', { schema: 'link-repairs.v1' }, 'needs the schema'],
-    ['no comparison', { repairs: [{ sentences: [{ old, new: now }] }] }, 'names no comparison'],
+    ['a further field', { note: 'x' }, 'unknown fields'],
+    ['no entry', { repairs: [] }, 'no entry'],
+    ['no sentence', { repairs: [entry([])] }, 'entry 1'],
+    ['12 sentences', { repairs: [entry([[old, now], ...twelve])] }, 'entry 1'],
+    ['a sentence listed twice', { repairs: [entry([[old, now], [old, 'Інше.']])] }, 'entry 1'],
+    ['no date', without('date'), 'entry 1'],
+    ['an impossible date', { repairs: [entry([[old, now]], 0, { date: '2026-02-30' })] }, 'entry 1'],
+    ['a future date', { repairs: [entry([[old, now]], 0, { date: '9999-01-01' })] }, 'entry 1'],
+    ['no digest before', without('before_sha256'), 'entry 1'],
+    ['no digest after', without('after_sha256'), 'entry 1'],
+    ['equal digests', { repairs: [entry([[old, now]], 0, { after_sha256: '0'.repeat(64) })] }, 'entry 1'],
+    ['a broken chain', { repairs: [entry([[old, now]]), entry([['Він.', 'Хан.']], 2)] }, 'entry 2'],
+    [
+      'dates out of order',
+      { repairs: [entry([[old, now]]), entry([['Він.', 'Хан.']], 1, { date: '2026-12-25' })] },
+      'entry 2',
+    ],
+    ['no comparison', listed({ comparison: undefined }), 'entry 1'],
+    ['a bad task', listed({ comparison: { ...run, task: 'bad task with spaces' } }), 'entry 1'],
+    ['a bad digest of a run', listed({ comparison: { ...run, sha256: 'not-a-sha' } }), 'entry 1'],
+    ['no reading', listed({ reading: undefined }), 'entry 1'],
+    ['no point', listed({ point: undefined }), 'entry 1'],
+    ['no authority', listed({ authority: ' ' }), 'entry 1'],
+    ['a sentence that stays', listed({ old: now }), 'entry 1'],
+    ['a sign for the direction of writing', listed({ new: `\u202e${now}` }), 'entry 1'],
+    ['two old sentences in one', listed({ old: `Він прибув. ${old}` }), 'entry 1'],
+    ['four new sentences for one', listed({ new: `${now} Раз. Два. Три.` }), 'entry 1'],
   ])('gives no credit to a receipt with %s', (_, overrides, reason) => {
-    const found = problems('bio/x', repaired(), compared, texts([[old, now]], overrides));
+    const receipt = JSON.parse(JSON.stringify(texts([[old, now]], overrides)[1]));
+    const found = problems('bio/x', repaired(), compared, [undefined, receipt]);
     expect(found[0]).toContain(reason);
     expect(found[1]).toContain('sentence(s) are new, changed or moved');
   });
 
-  it('reads the receipt of the page from the disk', async () => {
+  // Defect class: a lesson takes the receipt that is only for lives.
+  it('gives no credit to the receipt of a lesson', () => {
+    const receipt = texts([[old, now]], { page: 'hist/x' });
+    const found = problems('hist/x', repaired(), { ...compared, page: 'hist/x' }, receipt);
+    expect(found[0]).toContain('only for a life');
+  });
+
+  // Defect class: a second repair, or a link repair between two, breaks the way back to the compared sentence.
+  it('follows repairs of the same sentence and a link repair between them', () => {
+    const last = 'Це було 1528 р. влітку.';
+    const receipt = (step: number) =>
+      texts([], { repairs: [entry([[old, now]]), entry([[now, last]], step)] })[1];
+    const after = changed('восени', 'влітку');
+    expect(problems('bio/x', after, compared, [undefined, receipt(1)])).toEqual([]);
+    const links = {
+      schema: 'link-repairs.v1',
+      page: 'bio/x',
+      repairs: [
+        {
+          before_sha256: '1'.repeat(64),
+          after_sha256: '2'.repeat(64),
+          links: [{ old: 'https://example.org/b', new: 'https://example.org/c' }],
+        },
+      ],
+    };
+    const moved = edited(after, 'https://example.org/b', 'https://example.org/c');
+    expect(problems('bio/x', moved, compared, [links, receipt(2)])).toEqual([]);
+  });
+
+  // Defect class: callers that omit the receipts miss the one on disk, or take one that the publisher would not read.
+  it('reads the receipt from the disk only for a page in before-check.json, and refuses a field that stands twice', async () => {
+    const receipt = JSON.stringify(texts([[old, now]])[1]);
+    const write = (root: string, file: string, text: string) => {
+      mkdirSync(dirname(join(root, file)), { recursive: true });
+      writeFileSync(join(root, file), text);
+    };
     await withIsolatedScript(
       (root) => {
-        for (const [file, data] of [
-          ['site/src/data/bio/entries/x/entry.json', repaired()],
-          ['plans/text-repairs/bio/x.json', texts([[old, now]])[1]],
-        ] as const) {
-          mkdirSync(dirname(join(root, file)), { recursive: true });
-          writeFileSync(join(root, file), JSON.stringify(data));
-        }
+        write(root, 'site/src/data/bio/entries/x/entry.json', JSON.stringify(repaired()));
+        write(root, 'plans/text-repairs/bio/x.json', receipt);
       },
-      (mod) => expect(mod.problems('bio/x', mod.loadPage('bio/x'), compared)).toEqual([]),
+      (mod, root) => {
+        const found = () => mod.problems('bio/x', mod.loadPage('bio/x'), compared).join('\n');
+        const waiting = 'plans/teacher-reads/before-check.json';
+        expect(found()).toContain('sentence(s) are new');
+        write(root, waiting, '{"bio/y": "x"}');
+        expect(found()).toContain('sentence(s) are new');
+        write(root, waiting, '{"bio/x": "x"}');
+        expect(found()).toBe('');
+        write(root, 'plans/text-repairs/bio/x.json', receipt.replace('{', '{"page":"bio/y",'));
+        expect(found()).toContain('a field stands twice');
+      },
     );
   });
 });

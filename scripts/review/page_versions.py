@@ -805,28 +805,22 @@ def _reader(root: Path, ref: str | None = None) -> Any:
     return page_proof.Reader(raw, ref)
 
 
-def _publisher() -> Any:
-    """The publisher's rules, untyped: a release before text repairs lacks the functions for them, and a receipt fails."""
+def _repairs(page: str, reader: Any, folder: Path = LINK_REPAIRS) -> list[dict[str, Any]]:
     from lu_machinery.ops import page_proof
 
-    return page_proof
-
-
-def _repairs(page: str, reader: Any, folder: Path = LINK_REPAIRS) -> list[dict[str, Any]]:
+    # A page may have both kinds in turn, so each parser also gets the receipt of the other kind.
     links, texts = (reader.raw(f"{name}/{page}.json") for name in (LINK_REPAIRS, TEXT_REPAIRS))
-    found: list[dict[str, Any]] | None
     if folder == TEXT_REPAIRS:
-        found = None if texts is None else _publisher().parse_text_repairs(page, texts, links)
-    else:
-        # A page may have both kinds in turn. Releases before text repairs take only the links.
-        found = _publisher().parse_link_repairs(page, links, *([] if texts is None else [texts]))
-    return found or []
+        return page_proof.parse_text_repairs(page, texts, links) or []
+    return page_proof.parse_link_repairs(page, links, texts) or []
 
 
 def _leads_to(page: str, reader: Any, after: str, digest: str, folder: Path) -> bool:
     """Whether a receipt that ends with ``after`` reaches this edition, if need be through repairs of the other kind."""
+    from lu_machinery.ops import page_proof
+
     other = reader.raw(f"{TEXT_REPAIRS if folder == LINK_REPAIRS else LINK_REPAIRS}/{page}.json")
-    return after == digest or (other is not None and bool(_publisher()._bridged(after, digest, other)))
+    return page_proof._bridged(after, digest, other)
 
 
 def _untouched_proof_paths(page: str) -> tuple[str, ...]:
@@ -1015,6 +1009,8 @@ def _is_text_repair(root: Path, page: str, record: dict[str, Any], old: dict[str
 
     The publisher also checks the runs that the entry names and the built page. CI has neither.
     """
+    from lu_machinery.ops import page_proof
+
     prior_read, cur_read = _reader(root, ref), _reader(root)
     prior, repairs = (_repairs(page, reader, TEXT_REPAIRS) for reader in (prior_read, cur_read))
     if len(repairs) <= len(prior):
@@ -1034,15 +1030,15 @@ def _is_text_repair(root: Path, page: str, record: dict[str, Any], old: dict[str
         or record["kept"] != old["kept"]
     ):
         raise ValueError("a text repair keeps the version and its history, and takes the date of its entry")
-    if prior_meta["baseline"] is None or cur_meta["baseline"] is None:
-        raise ValueError("a text repair is only for a page in before-check.json")
+    if not page.startswith("bio/") or prior_meta["baseline"] is None or cur_meta["baseline"] is None:
+        raise ValueError("a text repair is only for a life in before-check.json")
     story = _link_repair_content_path(page)
     files, prior_files = ({p: h for p, h in meta["files"].items() if p != story} for meta in (cur_meta, prior_meta))
     if files != prior_files or any(
         prior_read.raw(rel) != cur_read.raw(rel) for rel in (*_untouched_proof_paths(page), f"{LINK_REPAIRS}/{page}.json")
     ):
         raise ValueError("a text repair changes no picture, link receipt or other proof")
-    _publisher()._verify_story_text(
+    page_proof._verify_story_text(
         prior_blobs[prior_meta["files"][story]],
         cur_blobs[cur_meta["files"][story]],
         {item["old"]: item["new"] for item in entry["sentences"]},

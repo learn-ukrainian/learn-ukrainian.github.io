@@ -1,6 +1,8 @@
 """Publication checks for the three route families that display a version."""
 
+import copy
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -2973,7 +2975,7 @@ def test_text_repair_keeps_the_version_of_an_old_life(tmp_path: Path) -> None:
         ("other_digest", "does not lead from the page on the base"),
         ("other_date", "takes the date of its entry"),
         ("history", "keeps the version and its history"),
-        ("not_waiting", "only for a page in before-check.json"),
+        ("not_waiting", "only for a life in before-check.json"),
         ("other_file", "changes no picture"),
         ("language_record", "changes no picture, link receipt or other proof"),
     ],
@@ -2999,3 +3001,78 @@ def test_link_repair_receipt_stays_valid_after_a_text_repair(tmp_path: Path) -> 
     """Defect class: a page whose link was repaired first can never have a sentence repaired."""
     base = repair_old_life(tmp_path, link_first=True)
     assert versions.check(tmp_path, base) == ([], 1)
+
+
+_JUDGE = """
+import { addCheck, problems, readerText } from './site/scripts/source-check.mjs';
+import { readFileSync } from 'node:fs';
+const compared = (page) => ['gpt-6-2-sol', 'gemini-4-neon'].reduce((record, checker) => addCheck(record, {
+  page, checker, wrote: ['claude-opus-5-6'], date: '2026-12-24',
+  answers: readerText(page).map(({ id }) => ({ id, verdict: 'ok', source: 'x', words: 'x' })),
+}), { page: 'bio/story' });
+console.log(JSON.stringify(JSON.parse(readFileSync(0, 'utf8')).map(([before, after, receipt]) =>
+  problems('bio/story', after, compared(before), [undefined, receipt]).length === 0)));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not available")
+def test_the_source_check_reads_a_text_receipt_as_the_publisher_does() -> None:
+    """Defect class: the JavaScript check has its own rules for receipts and sentences, and they drift from the publisher's."""
+    from lu_machinery.ops import page_proof, page_state
+
+    old, new = "Він приїхав.", "Він прибув."
+    good = {"schema": "text-repairs.v1", "page": LIFE, "repairs": [_receipt_entry("a" * 64, "b" * 64, old=old, new=new)]}
+    cases = []
+
+    def add(name: str, story: dict, receipt: dict = good) -> None:
+        after = json.loads(json.dumps(story).replace(json.dumps(old)[1:-1], json.dumps(new)[1:-1]))
+        cases.append((name, story, after, receipt))
+
+    for word in sorted(page_proof._ABBREVIATIONS | {"замок", "1528", "р"}):
+        add(f"after «{word}.»", {"witness": [f"<p>Літопис, {word}. {old}</p>"]})
+    for field in sorted(page_proof._REPAIRED_FIELDS | {"opening", "person", "media"}):
+        add(f"field {field}", {field: f"<p>{old}</p>" if field == "sentence" else [{"note": f"<p>{old}</p>"}]})
+    for field in ("title", "number", "heading", "alt", "file", "text"):
+        add(f"field {field} of a chapter", {"witness": [{field: old, "note": "Хан чекав."}]})
+    for tag in sorted(page_proof._INLINE_TAGS - {"#hidden"} | {"p", "li", "td", "th", "h2", "h3", "h4", "summary", "blockquote"}):
+        add(f"<{tag}>", {"witness": [f"<div>Хан чекав. <{tag}>{old}</{tag}></div>"]})
+        add(f"<{tag}> before it", {"witness": [f"<div><{tag}>Хан чекав, </{tag}>{old}</div>"]})
+
+    add("a line of a verse", {"witness": [f"<p><span>Хан чекав.</span><span>{old}</span></p>"]})
+    add("the bold name of a link", {"witness": [f'<li><a href="#x"><b>Хан чекав</b><span>{old}</span></a></li>']})
+
+    def without(path: tuple[str | int, ...]) -> dict:
+        receipt = copy.deepcopy(good)
+        node = receipt
+        for key in path[:-1]:
+            node = node[key]
+        del node[path[-1]]
+        return receipt
+
+    entry, sentence = good["repairs"][0], good["repairs"][0]["sentences"][0]
+    story = {"witness": [f"<p>{old}</p>"]}
+    paths = [(key,) for key in good] + [("repairs", 0, key) for key in entry]
+    paths += [("repairs", 0, "sentences", 0, key) for key in sentence]
+    paths += [("repairs", 0, "sentences", 0, run, key) for run in ("comparison", "reading") for key in ("task", "sha256")]
+    paths += [("repairs", 0, "sentences", 0, "point", key) for key in ("place", "issue", "quote")]
+    for path in paths:
+        add(f"receipt without {path}", story, without(path))
+
+    def publishes(before: dict, after: dict, receipt: dict) -> bool:
+        try:
+            entries = page_proof.parse_text_repairs(LIFE, json.dumps(receipt).encode())
+            pairs = {item["old"]: item["new"] for item in entries[-1]["sentences"]}
+            page_proof._verify_story_text(json.dumps(before).encode(), json.dumps(after).encode(), pairs)
+        except page_state.Invalid:
+            return False
+        return True
+
+    done = subprocess.run(
+        ["node", "--input-type=module", "-e", _JUDGE],
+        input=json.dumps([case[1:] for case in cases]), cwd=versions.ROOT, capture_output=True, text=True, timeout=60, check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    here = dict(zip((case[0] for case in cases), json.loads(done.stdout), strict=True))
+    there = {name: publishes(*case) for name, *case in cases}
+    assert set(there.values()) == {True, False}
+    assert here == there
