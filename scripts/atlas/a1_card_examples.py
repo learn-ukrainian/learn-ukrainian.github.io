@@ -258,18 +258,31 @@ def _analyze_sentence(tokens, readings):
     return analyses
 
 
+def _clean_reading(row):
+    return not row["markers"] or DISALLOWED_MARKERS.isdisjoint(row["markers"].split(","))
+
+
+def _outside_level(rows, is_a1):
+    return not rows or any(not is_a1(row) for row in rows if _clean_reading(row))
+
+
 def _post_hit_refusal(text, analyses):
-    if any(set((row["markers"] or "").split(",")) & DISALLOWED_MARKERS
-           for rows in analyses for row in rows):
-        return "example has nonstandard, archaic or dialect morphology"
+    # Keep every case-matched identity for target resolution and reviewed choices.
+    # Only clean readings can supply evidence about the sentence.
+    clean = []
+    for rows in analyses:
+        allowed = [row for row in rows if _clean_reading(row)]
+        if rows and not allowed:
+            return "example has nonstandard, archaic or dialect morphology"
+        clean.append(allowed)
     # A punctuated list or offcut is common in the corpus. A finite verb is
     # positive, code-verifiable evidence for a standalone sentence.
     if not any(rows and all(row["pos"] == "verb" and FINITE_VERB_TAGS.intersection(row["tags"].split(":"))
-                            for row in rows) for rows in analyses):
+                            for row in rows) for rows in clean):
         return "example needs context or is not a complete sentence"
-    if any(needs_antecedent(row) for rows in analyses for row in rows):
+    if any(needs_antecedent(row) for rows in clean for row in rows):
         return "example needs context or is not a complete sentence"
-    if text.endswith("?") and not self_contained_question(analyses):
+    if text.endswith("?") and not self_contained_question(clean):
         return "example needs context or is not a complete sentence"
     return None
 
@@ -319,7 +332,7 @@ def _refusal_from_check(text, tokens, gap, check, is_a1, *, token_readings=None)
         post_reason = _post_hit_refusal(text, analyses)
         if post_reason is not None:
             return post_reason
-        if any(not rows or any(not is_a1(row) for row in rows)
+        if any(_outside_level(rows, is_a1)
                for index, rows in enumerate(analyses) if index not in hits):
             return "example word outside verified A1–A2"
     else:
@@ -333,7 +346,7 @@ def _refusal_from_check(text, tokens, gap, check, is_a1, *, token_readings=None)
         if check.non_a1_indices is None:
             check.non_a1_indices = frozenset(
                 index for index, rows in enumerate(check.analyses)
-                if not rows or any(not is_a1(row) for row in rows)
+                if _outside_level(rows, is_a1)
             )
         if check.non_a1_indices - hits:
             return "example word outside verified A1–A2"
