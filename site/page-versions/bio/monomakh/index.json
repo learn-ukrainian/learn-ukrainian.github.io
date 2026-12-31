@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/monomakh",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-30",
-    "change": "Уточнили джерела й додали пояснення до слів.",
-    "sha256": "b89e31e5795920039a7d343b01331c56c3f289c4eb50f24ed84d5d293ad77c3d",
-    "proof": {
-      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
-      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
-      "inputs_sha256": "6d70ccce9a0d19ab0b04c25517278881e9b8e834571d61145a5d79760de3879d"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Мати Володимира, мабуть, була родичкою візантійського імператора Константина IX Мономаха.",
+    "sha256": "dd1f9b96adb8956498f7537bc9c92d85a2b7cab3b6b2953ea9a65308e3e8a6bc"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "399771ccf5e5a604d4186cd0ae833e131e1a2cb522fb27dff2465dc9fe57dcd8",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили джерела й додали пояснення до слів.",
+      "sha256": "b89e31e5795920039a7d343b01331c56c3f289c4eb50f24ed84d5d293ad77c3d",
+      "proof": {
+        "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+        "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+        "inputs_sha256": "6d70ccce9a0d19ab0b04c25517278881e9b8e834571d61145a5d79760de3879d"
+      },
       "state": "former"
     }
   ]
