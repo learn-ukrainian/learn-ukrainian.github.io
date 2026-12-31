@@ -4618,12 +4618,17 @@ async def handle_query_slovnyk_me(args: dict) -> list[TextContent]:
             "http_status": result.get("http_status"),
             "challenge": bool(result.get("challenge")),
         }
+        boundary_note = ""
+        if result.get("reason") == "unparseable_page":
+            from wiki.slovnyk_me import UNATTRIBUTABLE_BOUNDARY_NOTE
+
+            boundary_note = f" {UNATTRIBUTABLE_BOUNDARY_NOTE}"
         return [
             TextContent(
                 type="text",
                 text=(
                     f"slovnyk.me/{canonical_slug} ({SLOVNYK_ME_DICTS[canonical_slug]}) is "
-                    f"unavailable for '{word}'{detail}. Treat as unknown, not a negative — "
+                    f"unavailable for '{word}'{detail}.{boundary_note} Treat as unknown, not a negative — "
                     "do not cite this as 'no entry'.\n"
                     f"{json.dumps(payload, ensure_ascii=False)}"
                 ),
@@ -4878,8 +4883,13 @@ _SLOVNYK_USE_ROLE_NOTES = {
 def _slovnyk_outage_note(outages: list[dict]) -> str:
     """One line naming the failed live slovnyk.me lookups (#9005)."""
     failed = sorted({f"{o.get('dictionary_slug', '?')} ({o.get('error', '?')})" for o in outages})
+    boundary_note = ""
+    if any(o.get("error") == "unparseable_page" for o in outages):
+        from wiki.slovnyk_me import UNATTRIBUTABLE_BOUNDARY_NOTE
+
+        boundary_note = f" {UNATTRIBUTABLE_BOUNDARY_NOTE}"
     return (
-        f"slovnyk.me unavailable for {len(failed)} live lookup(s): {', '.join(failed)}. "
+        f"slovnyk.me unavailable for {len(failed)} live lookup(s): {', '.join(failed)}.{boundary_note} "
         "An unavailable source is not a negative result (#9005)."
     )
 

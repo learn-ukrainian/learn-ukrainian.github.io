@@ -1356,14 +1356,17 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 if not met:
                     raise ValueError(f"words.tsv has no prior words for {page}")
                 words_met = sum(len(found) for found in met.values())
+                kind = row["kind"]
                 step = immersion_step(num, words_met, course_dir)
+                step_label = f"{step.lessons}, review" if kind == "review" else step.lessons
                 questions = "\n".join(f"  {n}. {question}" for n, question in enumerate(CLOSING_QUESTIONS, 1))
                 immersion = (
                     "- For title words, directions and grammar words, first teach and practise with English. "
                     "Then use them with English beside them. Finally, use them alone.\n"
-                    f"- Immersion step {step.lessons} ({words_met:,} words met before; {step.share} Ukrainian words). "
+                    f"- Immersion step {step_label} ({words_met:,} words met before; lowest limit {step.limit(kind)}% Ukrainian words, no upper limit). "
                     f"{step.guidance}\n"
-                    "- The share follows from what the learner has been taught. Record a reason for a share outside the range.\n"
+                    "- Explanations of new grammar stay in English through lesson 114; no A1 lesson is wholly in Ukrainian. "
+                    "Record a reason when the share falls below the lowest limit.\n"
                     "- Closing reader: each yes stops release. Mark the line.\n"
                     f"{questions}\n"
                 )
@@ -5039,15 +5042,22 @@ def check_all(
                         f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
                     )
                 moved = [page for page in sorted(set(waiting) & set(base_waiting)) if waiting[page] != base_waiting[page]]
-                beyond_repair = _beyond_repair(moved, root=root, base_ref=base_ref) if moved else None
+                exercises = [page for page in moved if not page.startswith("bio/")]
+                beyond_repair = _beyond_repair(exercises, root=root, base_ref=base_ref) if exercises else None
                 for page in moved:
-                    refusal = beyond_repair or _repair_refusal(
-                        page,
-                        base_waiting[page],
-                        root=root,
-                        base_ref=base_ref,
-                        dist=None if no_dist else dist or root / "site/dist",
-                    )
+                    if page.startswith("bio/"):
+                        from scripts.review.page_versions import text_repair_refusal
+
+                        # The loop over the pages below compares the new fingerprint with the page itself.
+                        refusal = text_repair_refusal(root, page, base_ref)
+                    else:
+                        refusal = beyond_repair or _repair_refusal(
+                            page,
+                            base_waiting[page],
+                            root=root,
+                            base_ref=base_ref,
+                            dist=None if no_dist else dist or root / "site/dist",
+                        )
                     if refusal is not None:
                         faults.append(
                             f"before-check.json: cannot change baseline fingerprint of {page} ({refusal}); "

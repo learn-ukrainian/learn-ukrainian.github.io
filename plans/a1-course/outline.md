@@ -8,9 +8,9 @@ Each teaching lesson starts with a situation and an example before explaining a 
 
 **How much Ukrainian.** Teach the words in titles, directions and grammar explanations before asking learners to use them on their own. Introduce and practise each with English, use it again with English beside it, then use it alone. Fade the support line by line as learners can do more in Ukrainian.
 
-The share follows from what learners have been taught. It rises gradually from lesson 10 toward the level of Oho! A1 and season 1 of the Ukrainian Lessons Podcast during unit 2. Writers choose language the learner can understand. The [immersion table](immersion.tsv) gives advisory ranges. When the checker reports a share outside its range, the closing reader records the reason and decides whether the page needs changes.
+The share follows from what learners have been taught, in four steps from lesson 10: at least 47% Ukrainian words in lessons 10–11, 57% in 12–17, 63% in 18–26, 58% in 27–114, and 75% in review lessons (17, 26, 36, 46, 55, 64, 74, 83, 93, 100, 107, 111, 114), with no upper limit. The [immersion table](immersion.tsv) holds the step limits, and the full plan stands in [English](immersion-plan.en.md) and [Ukrainian](immersion-plan.uk.md). When the checker reports a share below the lowest limit, the closing reader records the reason and decides whether the page needs changes.
 
-From lesson 94, English appears only on tap to give a new word's meaning. The last unit and the beginning of A2 are entirely in easy Ukrainian.
+Explanations of new grammar stay in English through lesson 114, and no A1 lesson is wholly in Ukrainian.
 
 ## Unit 1. Letters and first conversations (1–9)
 

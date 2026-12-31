@@ -17,6 +17,7 @@ import yaml
 
 from scripts.review import page_versions as versions
 from scripts.review import teacher_read as tr
+from tests.review.test_page_versions import repair_old_life
 
 VALID_TUTOR_SHA = "a" * 64
 VALID_MODEL = "gemini-4-neon"
@@ -1654,7 +1655,7 @@ def test_the_packet_names_the_words_taught_before_and_no_later_ones() -> None:
 
 
 def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions() -> None:
-    """Defect class: a new packet gives the wrong vocabulary step or puts the reader's questions out of order."""
+    """Defect class: a new packet gives the wrong step or review limit, claims English disappears, or misorders closing questions."""
     packet = tr.build_plan_packet("a1/lesson-16")
     decisions = packet.split("## Standing decisions of the owner (A1)")[1]
     readme = (tr.ROOT / tr.A1_COURSE_DIR_REL / "README.md").read_text(encoding="utf-8")
@@ -1662,12 +1663,24 @@ def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions()
     assert len(questions) == 3
     assert questions[0].startswith("Is there Ukrainian, also a title, a heading or a direction")
     sequence = decisions.index("practise with English")
-    step = decisions.index("Immersion step 13–17 (142 words met before; 35–50% Ukrainian words)")
+    step = decisions.index("Immersion step 12–17 (142 words met before; lowest limit 57% Ukrainian words, no upper limit)")
     positions = [sequence, step, *(decisions.index(question) for question in questions)]
     assert positions == sorted(positions)
-    assert "Bring back practised titles and directions" in decisions
+    assert "Keep exercise instructions, grammar explanations" in decisions
+    assert "Explanations of new grammar stay in English through lesson 114" in decisions
+    assert "only on tap" not in packet
+    assert "entirely in easy Ukrainian" not in packet
     assert "Directions are in English in units 1–6" not in packet
     assert "Does the language of explanations and directions suit the unit?" not in packet
+
+    review_decisions = tr.build_plan_packet("a1/lesson-17").split("## Standing decisions of the owner (A1)")[1]
+    assert "Immersion step 12–17, review (154 words met before; lowest limit 75% Ukrainian words, no upper limit)" in review_decisions
+
+    late_decisions = tr.build_plan_packet("a1/lesson-112").split("## Standing decisions of the owner (A1)")[1]
+    assert "Immersion step 27–114 (" in late_decisions
+    assert "lowest limit 58% Ukrainian words, no upper limit)" in late_decisions
+    assert "Explanations of new grammar stay in English through lesson 114" in late_decisions
+    assert "100%" not in late_decisions
 
 
 def test_closing_packet_includes_english_edit_counts(tmp_path: Path) -> None:
@@ -5541,3 +5554,24 @@ def test_entrance_requires_independent_writer_even_for_staged_or_revised_reading
     assert any("writer" in fault for fault in faults())
     path.write_text(json.dumps(data | {"writer": VALID_ROLES["writer"]}))
     assert faults() == []
+
+
+def test_text_repair_moves_the_fingerprint_of_an_old_life(tmp_path: Path) -> None:
+    """Defect class: a judged mistake stays on an old life because its repair moves the fingerprint."""
+    base = repair_old_life(tmp_path)
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=base) == ([], 1)
+
+
+@pytest.mark.parametrize("fault", ["no_receipt", "unlisted_sentence", "other_page"])
+def test_text_repair_moves_no_fingerprint_that_its_receipt_does_not_cover(tmp_path: Path, fault: str) -> None:
+    """Defect class: changed words pass on the waiting list without a receipt, beyond it, or with that of another page."""
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref=repair_old_life(tmp_path, fault))
+    assert len(faults) == 1 and "cannot change baseline fingerprint of bio/story" in faults[0], faults
+
+
+def test_text_repair_needs_the_new_fingerprint_on_the_waiting_list(tmp_path: Path) -> None:
+    """Defect class: the waiting list keeps or invents a fingerprint although the receipt is right."""
+    base = repair_old_life(tmp_path)
+    tr.waiting_path(tmp_path).write_text(json.dumps({"bio/story": "sha256-v2-b64:" + "A" * 43}), encoding="utf-8")
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref=base)
+    assert len(faults) == 1 and "learner text changed on a pre-check public page" in faults[0], faults
