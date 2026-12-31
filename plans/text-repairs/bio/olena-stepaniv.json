@@ -13,12 +13,12 @@
           "point": "17 (СТ2): World events, Budapest 1956",
           "authority": "Щупак, «Всесвітня історія», 11 клас, 2024, с. 99: «точилися до 11 листопада 1956 р. (а в окремих місцях — до початку 1957 р.)»",
           "comparison": {
-            "task": "<comparison bio/olena-stepaniv>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-stepaniv",
+            "sha256": "f6b8ac594c3b4cae673a6c11a1a2fec490ea78b2f3c5981642a17f82e11fd1a5"
           },
           "reading": {
-            "task": "<reading bio/olena-stepaniv>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-stepaniv",
+            "sha256": "5bf0371381bf0c6b4391af8e5bdbfa5e48ef498eaa4d00ebde3ce40f3773267b"
           }
         },
         {
@@ -27,12 +27,12 @@
           "point": "19 (СТ4): A source note",
           "authority": "Judged point СТ4 («і» before «його»)",
           "comparison": {
-            "task": "<comparison bio/olena-stepaniv>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-stepaniv",
+            "sha256": "f6b8ac594c3b4cae673a6c11a1a2fec490ea78b2f3c5981642a17f82e11fd1a5"
           },
           "reading": {
-            "task": "<reading bio/olena-stepaniv>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-stepaniv",
+            "sha256": "5bf0371381bf0c6b4391af8e5bdbfa5e48ef498eaa4d00ebde3ce40f3773267b"
           }
         }
       ]

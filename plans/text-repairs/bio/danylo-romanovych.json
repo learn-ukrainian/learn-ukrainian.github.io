@@ -3,7 +3,7 @@
   "page": "bio/danylo-romanovych",
   "repairs": [
     {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "before_sha256": "eaceef0909de969a43b1eaa1f469e247fe1d185571553164a12adba6cf935e82",
       "after_sha256": "f00f35e2b6e2c5b22be687d15214e7a1cab63d64bec7d0f04602dd9cb321d4b0",
       "sentences": [
@@ -13,12 +13,12 @@
           "point": "33 (ДР5): «Що залишилося невідомим», four places",
           "authority": "Літопис руський, переклад Махновця, с. 370: «вчинила раду з [воєводою] Мирославом, із дядьком»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -27,12 +27,12 @@
           "point": "33 (ДР5): «Що залишилося невідомим», four places",
           "authority": "Літопис руський, переклад Махновця, с. 370–373",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -41,12 +41,12 @@
           "point": "33 (ДР5): «Що залишилося невідомим», four places",
           "authority": "Літопис руський, переклад Махновця, с. 370: «При цім Данила узяв дядько перед себе»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -55,12 +55,12 @@
           "point": "33 (ДР5): «Що залишилося невідомим», four places",
           "authority": "Літопис руський, переклад Махновця, рік 6718 [1210]: «якого переконав Олександр [Всеволодович]… і забрав Белз [у Василька]»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -69,12 +69,12 @@
           "point": "33 (ДР5): «Що залишилося невідомим», four places",
           "authority": "Літопис руський, переклад Махновця, с. 374: «Пакослав же був приятелем і Романовій княгині, і дітям її»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -83,12 +83,12 @@
           "point": "33 (ДР5): «Що залишилося невідомим», four places",
           "authority": "Грушевський, «Історія України-Руси»; Літопис руський, переклад Махновця, с. 420–421: «схопив Войшелк сина його Романа»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -97,12 +97,12 @@
           "point": "33 (ДР5): «Що залишилося невідомим», four places",
           "authority": "Джерела словоформ, які називає сторінка: ВЕСУМ і «Словники України» (УМІФ)",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -111,12 +111,12 @@
           "point": "34 (ДР1): The name of prince Володимир, five places",
           "authority": "Український правопис, 2019, § 32, п. 11, примітка, с. 41–42: «І́горьович»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -125,12 +125,12 @@
           "point": "34 (ДР1): The name of prince Володимир, five places",
           "authority": "Український правопис, 2019, § 32, п. 11, примітка, с. 41–42: «І́горьович»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         },
         {
@@ -139,12 +139,12 @@
           "point": "34 (ДР1): The name of prince Володимир, five places",
           "authority": "Український правопис, 2019, § 32, п. 11, примітка, с. 41–42: «І́горьович»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-danylo",
+            "sha256": "7ee6d07f432ca710e7a550f35d1306055a30f47065ca76edf8ae0cce821cafeb"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-danylo",
+            "sha256": "d6d0bbfd4c3116ee3788cdd3b718680ae5395bfe2f65e100e79f3c99651a7fed"
           }
         }
       ]

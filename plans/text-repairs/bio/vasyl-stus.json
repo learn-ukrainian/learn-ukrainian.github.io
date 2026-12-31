@@ -13,12 +13,12 @@
           "point": "20 (ВС1): The visit to the camp",
           "authority": "Дмитро Стус у публікації «Читомо»: «ми просиділи в кімнаті заступника начальника табору півтори години»",
           "comparison": {
-            "task": "<comparison bio/vasyl-stus>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-stus",
+            "sha256": "4c9a460ff82080ded7dbb0c511fd609213aed875977231e3bdbda226c5551038"
           },
           "reading": {
-            "task": "<reading bio/vasyl-stus>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-stus",
+            "sha256": "78b991f30ee7a06df709d53f145e9ff94a8e9e806e5e2a9c765ea7bfcb1d053e"
           }
         },
         {
@@ -27,12 +27,12 @@
           "point": "22 (ВС5): Quotations, 154 places",
           "authority": "Український правопис, 2019, § 164, п. 1, примітка 1, с. 246: кому перед закритими лапками ніколи не ставимо",
           "comparison": {
-            "task": "<comparison bio/vasyl-stus>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-stus",
+            "sha256": "4c9a460ff82080ded7dbb0c511fd609213aed875977231e3bdbda226c5551038"
           },
           "reading": {
-            "task": "<reading bio/vasyl-stus>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-stus",
+            "sha256": "78b991f30ee7a06df709d53f145e9ff94a8e9e806e5e2a9c765ea7bfcb1d053e"
           }
         },
         {
@@ -41,12 +41,12 @@
           "point": "22 (ВС5): Quotations, 154 places",
           "authority": "Український правопис, 2019, § 164, п. 1, примітка 1, с. 246: крапку перед закритими лапками ніколи не ставимо",
           "comparison": {
-            "task": "<comparison bio/vasyl-stus>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp-stus",
+            "sha256": "4c9a460ff82080ded7dbb0c511fd609213aed875977231e3bdbda226c5551038"
           },
           "reading": {
-            "task": "<reading bio/vasyl-stus>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-stus",
+            "sha256": "78b991f30ee7a06df709d53f145e9ff94a8e9e806e5e2a9c765ea7bfcb1d053e"
           }
         }
       ]

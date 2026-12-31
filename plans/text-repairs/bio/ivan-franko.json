@@ -13,12 +13,12 @@
           "point": "4 (ФР1): Family, Ганна",
           "authority": "Енциклопедія Сучасної України, «Франко-Ключко Анна Іванівна», https://esu.com.ua/article-891955",
           "comparison": {
-            "task": "<comparison bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp2-franko",
+            "sha256": "40ad4726394286589d150b3582cc459be13e425bd2cdad5593e102ffec8df83a"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -27,12 +27,12 @@
           "point": "5 (ФР9): «Двоє про одного», first paragraph",
           "authority": "Наталя Тихолоз, «Найдорожчий помічник. Згасла свічка Андрія Франка», https://franko.live/rodynni-istoriyi/najdorozhchyj-pomichnyk-zgasla-svichka-a/",
           "comparison": {
-            "task": "<comparison bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp2-franko",
+            "sha256": "40ad4726394286589d150b3582cc459be13e425bd2cdad5593e102ffec8df83a"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -41,12 +41,12 @@
           "point": "6 (ФР3): «Двоє про одного»",
           "authority": "Judged point ФР3",
           "comparison": {
-            "task": "<comparison bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp2-franko",
+            "sha256": "40ad4726394286589d150b3582cc459be13e425bd2cdad5593e102ffec8df83a"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -55,12 +55,12 @@
           "point": "7 (ФР5): Source 20",
           "authority": "Олександра Салій, «Слово і Час», 2022, № 4, с. 34: «власти й доси не знають, що лист був до мене»",
           "comparison": {
-            "task": "<comparison bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-cmp2-franko",
+            "sha256": "40ad4726394286589d150b3582cc459be13e425bd2cdad5593e102ffec8df83a"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -68,8 +68,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -77,8 +77,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -86,8 +86,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -95,8 +95,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -104,8 +104,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         },
         {
@@ -113,8 +113,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist25-rd-franko",
+            "sha256": "61d88d24d57f9c3945102730add4099fdf478f33a5afbbbd82a04c4bc9d92c19"
           }
         }
       ]
