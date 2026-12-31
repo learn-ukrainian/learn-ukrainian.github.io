@@ -485,7 +485,7 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
               <p>The computer-made voices are Achernar, Puck, Leda, Achird and Autonoe
                 from <a target="_blank" rel="noreferrer" href="https://ai.google.dev/gemini-api/docs/speech-generation">Google Gemini</a>.</p>
             </details>
-            <LessonEnd message="End of lesson 1." nextLesson={2} nextLabel="Lesson 2 — This is… →" />
+            <LessonEnd message="End of lesson 1." nextLesson={2} />
           </footer>
         </article>
       </Progress>

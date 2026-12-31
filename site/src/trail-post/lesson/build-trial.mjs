@@ -21,7 +21,7 @@ mkdirSync(page, { recursive: true });
 const settings = {
   bundle: true, minify: true, jsx: 'automatic', legalComments: 'inline',
   define: { 'process.env.NODE_ENV': '"production"' },
-  loader: { '.svg': 'dataurl' },
+  loader: { '.svg': 'dataurl', '.tsv': 'text' },
   absWorkingDir: folder,
 };
 const entry = contents => ({ contents: "import Trial from './Trial';\n" + contents, resolveDir: data, loader: 'tsx' });

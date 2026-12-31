@@ -1,4 +1,5 @@
 import { Children, Fragment, createContext, isValidElement, useContext, useEffect, useState, type ReactNode } from 'react';
+import table from '../../../../plans/a1-course/lessons.tsv?raw';
 
 const Parts = createContext<Record<string, string> | undefined>(undefined);
 
@@ -88,13 +89,21 @@ export function Subheading({ children }: { children: ReactNode }) {
   return <h3>{punctuated(children)}</h3>;
 }
 
+// Use the same column names and apostrophes as the course entrance.
+const [columns, ...rows] = table.trim().split(/\r?\n/).map(line => line.split('\t'));
+const titles = new Map(rows.map(row => [
+  Number(row[columns.indexOf('lesson')]), row[columns.indexOf('title')]?.replaceAll("'", '’'),
+]));
+
 /** Standalone lessons open from a file URL, so the onward link needs the public origin. */
-export function LessonEnd({ message, nextLesson, nextLabel }: {
-  message: string; nextLesson: number; nextLabel: string;
+export function LessonEnd({ message, nextLesson }: {
+  message: string; nextLesson: number;
 }) {
+  const title = titles.get(nextLesson);
+  if (!title) throw new Error('Missing title for lesson ' + nextLesson + ' in lessons.tsv');
   const page = 'https://learn-ukrainian.github.io/a1/lesson-' + String(nextLesson).padStart(2, '0') + '/';
   return <div className="finish">
     <p>{message}</p>
-    <a href={page}>{nextLabel}</a>
+    <a href={page}>Lesson {nextLesson} — {title} →</a>
   </div>;
 }
