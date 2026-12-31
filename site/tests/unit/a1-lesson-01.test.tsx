@@ -858,7 +858,7 @@ describe('Spoken lesson 1', () => {
       'pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'marta-back', 'duzhe-pryiemno',
       'mama', 'tato', 'tut', 'tak', 'mama-tut', 'mama-tut-q', 'tak-mama-tut',
       'tato-tam', 'mak', 'kakao', 'tomat', 'pomidor', 'kava-anna', 'family-3', 'read-3',
-      'yak', 'vas', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtoriuite', 'chytaite', 'pyshit',
+      'yak', 'vas-natural', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtoriuite', 'chytaite', 'pyshit',
     ];
     const entries = wordList.groups.flatMap(group => group.items);
     const buttons = screen.getAllByRole('button');
@@ -882,7 +882,7 @@ describe('Spoken lesson 1', () => {
     expect(screen.getByText(lines.askName.en)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'вас' }));
     expect(screen.getByText('you')).toBeVisible();
-    expect(takes.map(take => take.url)).toEqual([paths['yak-vas-zvaty'], paths.vas]);
+    expect(takes.map(take => take.url)).toEqual([paths['yak-vas-zvaty'], paths['vas-natural']]);
     expect(takes[0].pause).toHaveBeenCalledOnce();
   });
 
@@ -946,7 +946,7 @@ describe('Spoken lesson 1', () => {
     expect(container.querySelector('[data-say]')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Choose reply 2' }));
     expect(screen.getByRole('button', { name: 'Play Як вас зва́ти?' })).toHaveAttribute('data-say', paths['marta-ask']);
-    expect(screen.getByRole('button', { name: 'вас' })).toHaveAttribute('data-say', paths.vas);
+    expect(screen.getByRole('button', { name: 'вас' })).toHaveAttribute('data-say', '/audio/a1/lesson-01/vas-natural.mp3');
   });
 
   test('a repeated letter can only be used as often as it was supplied, and the set waits for both attempts', () => {

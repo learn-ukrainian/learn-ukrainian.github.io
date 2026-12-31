@@ -10,7 +10,7 @@ export const words = {
   good: clip('dobryi', 'до́брий', 'good'),
   day: clip('den', 'день', 'day'),
   how: clip('yak', 'як', 'how'),
-  you: clip('vas', 'вас', 'you'),
+  you: clip('vas-natural', 'вас', 'you'),
   call: clip('zvaty', 'зва́ти', 'to call'),
   me: clip('mene', 'мене́', 'me'),
   very: clip('duzhe', 'ду́же', 'very'),
