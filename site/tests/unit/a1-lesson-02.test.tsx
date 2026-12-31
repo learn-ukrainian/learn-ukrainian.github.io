@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import Anagram from '@site/src/components/Anagram';
 import FillIn from '@site/src/components/FillIn';
@@ -16,6 +16,9 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords from '@site/src/components/TypeWords';
 import { alphabet as firstAlphabet, exercises as firstExercises } from '@site/src/data/a1/lessons/lesson-01/lesson';
 import * as data from '@site/src/data/a1/lessons/lesson-02/lesson';
+import { Counter, Juice, PictureMatch } from '@site/src/data/a1/lessons/lesson-02/Trial';
+import { paths, vocabulary } from '@site/src/data/a1/lessons/lesson-02/sounds';
+import { Speech } from '@site/src/trail-post/lesson/Speech';
 import { numberExercises, parseProse, type ProseToken } from '@site/src/trail-post/lesson/lesson';
 
 const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
@@ -333,4 +336,88 @@ test('defect class: at night the picture on the wall loses the red flowers the t
   expect(wall.day.alt).toContain('poppies');
   expect(wall.night.alt).toContain('poppies');
   expect(wall.night.src).toBe(wall.day.src);
+});
+
+describe('Spoken lesson 2', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  test('the café prompts keep both transcripts hidden and pass the next turn to the correct side of the counter', () => {
+    const takes: { url: string; onended?: () => void }[] = [];
+    vi.stubGlobal('Audio', class {
+      constructor(public url: string) { takes.push(this); }
+      play = async () => {};
+      pause = vi.fn();
+    });
+    for (const customer of [true, false]) {
+      const { container, unmount } = render(<Speech files={paths} sources={paths} words={vocabulary}>
+        <Counter customer={customer} />
+      </Speech>);
+      const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
+      const pauses = () => [...container.querySelectorAll('[data-ready]')].map(node => node.getAttribute('data-ready'));
+      expect(pauses()).toEqual([String(customer), 'false']);
+      for (const [i, prompt] of prompts.entries()) {
+        fireEvent.click(prompt);
+        const turn = takes.at(-1)!;
+        const id = (customer ? 'customer-' : 'serve-') + (2 * i + (customer ? 2 : 1));
+        expect(turn.url).toBe(`/audio/a1/lesson-02/${id}.mp3`);
+        expect(prompt).not.toHaveAttribute('data-say');
+        expect(container.innerHTML).not.toMatch(/сік|Дя́кую|ла́ска|this (?:is )?juice|Thank you/iu);
+        act(() => turn.onended?.());
+        expect(pauses()).toEqual(customer ? ['false', String(i === 0)] : [String(i === 0), String(i === 1)]);
+      }
+      fireEvent.click(screen.getByRole('button', { name: 'Show the model' }));
+      expect(container).toHaveTextContent('Це сік?');
+      expect(container).toHaveTextContent('You’re welcome!');
+      fireEvent.click(screen.getByRole('button', { name: /Play the conversation/ }));
+      expect(takes.at(-1)?.url).toMatch(customer ? /-customer\.mp3$/ : /-serve\.mp3$/);
+      unmount();
+    }
+  });
+
+  test('the listening quiz plays the hidden word and reveals its meaning only after a choice', () => {
+    const heard: string[] = [];
+    vi.stubGlobal('Audio', class {
+      constructor(url: string) { heard.push(url); }
+      play = async () => {};
+      pause = vi.fn();
+    });
+    render(<Speech files={paths} sources={paths} words={vocabulary}><Juice /></Speech>);
+    const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
+    const answers = [1, 1, 1, 1, 0, 1];
+    const meanings = ['no', 'juice', 'not', 'cat', 'not', 'no'];
+    expect(prompts).toHaveLength(answers.length);
+    prompts.forEach((prompt, i) => {
+      const exercise = prompt.closest('fieldset')!;
+      fireEvent.click(prompt);
+      expect(exercise.querySelector('[data-say], [role=status], small')).toBeNull();
+      const choices = within(exercise).getAllByRole('button').filter(button => button !== prompt);
+      fireEvent.click(choices[1 - answers[i]]);
+      const feedback = within(exercise).getByRole('status');
+      expect(feedback).toHaveTextContent('Try again');
+      expect(within(feedback).getByText(meanings[i])).toBeVisible();
+      fireEvent.click(choices[answers[i]]);
+      expect(feedback).toHaveTextContent('Correct');
+    });
+    expect(heard.map(file)).toEqual(['ni.mp3', 'sik.mp3', 'ne.mp3', 'kit.mp3', 'ne.mp3', 'ni.mp3']);
+  });
+
+  test('matching puts the correction beside the chosen picture and allows a second try without losing other matches', () => {
+    render(<Speech files={paths} words={vocabulary}><PictureMatch /></Speech>);
+    const sentences = screen.getAllByRole('button', { name: /^[АБВГ]\./u });
+    const pictures = screen.getAllByRole('button', { name: /^Picture / });
+    expect(pictures).toHaveLength(4);
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(pictures[0]).toBeDisabled();
+    for (const [i, answer] of [2, 3, 0, 1].entries()) {
+      fireEvent.click(sentences[(answer + 1) % 4]);
+      fireEvent.click(pictures[i]);
+      const feedback = within(pictures[i].parentElement!).getByRole('status');
+      expect(feedback).toHaveTextContent('Try again');
+      expect(feedback).toHaveTextContent(sentences[answer].textContent!.slice(3));
+      fireEvent.click(sentences[answer]);
+      fireEvent.click(pictures[i]);
+      expect(feedback).toHaveTextContent('Correct');
+    }
+    expect(screen.getAllByRole('status').filter(node => node.textContent?.includes('Correct'))).toHaveLength(4);
+  });
 });

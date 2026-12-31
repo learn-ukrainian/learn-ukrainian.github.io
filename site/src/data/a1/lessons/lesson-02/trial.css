@@ -1,0 +1,60 @@
+.learning [data-a1-lesson="2"] {
+  .pupil { outline: 3px solid #277bc6; }
+  [data-ready=true] .pupil { box-shadow: 0 0 0 8px var(--gold); }
+  .letter-cards { position: relative; margin-block: .7rem; max-width: 32rem; }
+  .letter-cards .tile { position: absolute; width: 3.2rem; right: .6rem; bottom: .45rem; border-radius: .55rem; }
+  .letter-cards .card a { text-align: left; }
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .places > .tile { width: min(100%, 10rem); margin: auto; }
+  .pictures .sound .tile { width: 7rem; }
+  .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; max-width: 33rem; }
+  .frames button { padding: 0; border: 0; }
+  .new-pair { margin-top: .6rem; }
+  .quiz { row-gap: 0; }
+  table { width: 100%; text-align: left; border-collapse: collapse; }
+  td, th { padding: .2rem .4rem; border-bottom: 1px solid var(--rule); }
+  td .word { font-size: 1.22rem; }
+  .match-options { display: grid; gap: .3rem; }
+  .match-options .choice { text-align: left; font-size: 1.18rem; }
+  .match-options [aria-pressed=true] { color: var(--paper); background: var(--accent); }
+  .picture-match .places button:disabled { opacity: 1; }
+  .picture-match .places button { padding: .25rem; }
+  .picture-match .feedback .word { font-size: 1.15rem; }
+  .match .joined { width: 50%; }
+  .match .joined svg { height: 3rem; }
+  .captions { grid-template-columns: 1fr 1fr; }
+  .captions .read { font-size: 1.12rem; }
+  .captions .cards { gap: .2rem; }
+  .gallery > :nth-child(3):last-child { grid-column: span 2; }
+  @media (min-width: 810px) {
+    .picture-match { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.2rem; align-items: center; }
+  }
+}
+.learning [data-a1-lesson="2"] {
+  .reader .turn { padding-block: .12rem; }
+  .beside > .places, .beside > figure { max-width: 22rem; margin-inline: auto; }
+  .beside .places .tile { max-width: 8rem; }
+  .beside .places figcaption { font-size: .95rem; }
+  .question:has(> .prompt):not(:has(.feedback)) .prompt { float: left; margin: .65rem .6rem 0 0; }
+  .question:has(> .prompt):not(:has(.feedback)) .options { min-width: min-content; }
+  .question .feedback { clear: both; }
+  .row [aria-pressed=true]:not(.sound) { background: var(--accent); color: var(--paper); }
+  @media (max-width: 800px) {
+    .beside > figure:not(:has(.joined)) { max-width: 17rem; }
+    .beside .places .tile { max-width: 6rem; }
+    .beside .places { gap: .3rem; }
+    .dialogue .turn { padding-block: .12rem; }
+    .reader .turn .word { font-size: 1.15rem; }
+    .reader .turn .portrait { width: 2.4rem; height: 2.4rem; }
+    .reader .turn .triangle { left: 1.4rem; }
+    .reader .turn { gap: .4rem; }
+    .question { margin-block: .2rem; }
+    .reader.short { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .35rem; align-items: end; }
+    .reader.short .turn:only-child { grid-column: span 2; }
+    .gallery:not(.captions) { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .gallery:not(.captions) li::before { width: 1.25rem; line-height: 1.25rem; top: .1rem; left: .1rem; font-size: .85rem; }
+    .read { font-size: 1.24rem; }
+    .question .prompt { font-size: 1rem; }
+    .question .options { gap: .16rem; }
+  }
+}
