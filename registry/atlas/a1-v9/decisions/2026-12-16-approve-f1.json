@@ -1,0 +1,1206 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "705b40db8b7c25c226d1a343aa06ff8120ceee30857277c90db6cd38cd793f2d",
+  "review_sha256": "2f15f33d1865e034c4935c68238bcca6bb6abceab1a96c6df69e4b8c7e735a3c",
+  "carry_over": {
+    "from": "2026-12-16-approve-f1.json",
+    "from_sha256": "009e6a72a6911af973c3c4f13545c71f24d7f00dca69edff1bb0556e8ffe7166",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {
+    "wc_11stp8sq75ka": {
+      "word": "син",
+      "entry": 357755,
+      "sense_id": "s1",
+      "definition_sha256": "efd485becae9ee82fea50e0196ca65125e0be0162b48df97a8ee0096396b808d",
+      "meaning_form_link_sha256": "926a3633d7578bf977257727024d6d06304656b3c4f9484d368667fb4a71e892",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "У ме́не є син.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115213,
+            "span": [
+              123,
+              137
+            ],
+            "chunk_sha256": "823aeda961a7f2d958b147ecc1357e19fbc8c33c9eaf9ccce4e7a6f82d298e6c"
+          },
+          "value_sha256": "2686456ac92a108624d418e11ff13d5000a3c431601367a8cc960a3d4263d278"
+        },
+        {
+          "text": "Так, це мій син.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115146,
+            "span": [
+              530,
+              546
+            ],
+            "chunk_sha256": "d36763131c207b1eef86239c6846fb3a79261fc8f957b73c0501ebfa785b9dd9"
+          },
+          "value_sha256": "4cb28f039b921abcf4ab2cf0892a18ba9895ddab0fcebaf17bc9c2d3a8a91f98"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_1eqmva4qynex": {
+      "word": "питання",
+      "entry": 275979,
+      "sense_id": "s1",
+      "definition_sha256": "e69bc17c47c86e76b4b6197de5490f867de6fd822b336feebe10a5f444d675c8",
+      "meaning_form_link_sha256": "5505c52064c13e7854841583472a6ab6a7144d678201854915d55c8c1ca8f54f",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Дякую вам за питання про подорожі!",
+          "passage": {
+            "table": "textbooks",
+            "id": 54591,
+            "span": [
+              327,
+              361
+            ],
+            "chunk_sha256": "18e38b46a6810467d63318d9aed1a6c90593ac81b68a387858dd1668055acdd3"
+          },
+          "value_sha256": "641ea3a5fa6018a1ed5070935c53c5f1e67e701bf82dfc4f29f7ec7dbc39a4ee"
+        },
+        {
+          "text": "Дякую за гарні слова і відповідаю на ваше питання.",
+          "passage": {
+            "table": "textbooks",
+            "id": 54597,
+            "span": [
+              995,
+              1045
+            ],
+            "chunk_sha256": "f188ae305bb3b5d67522dc93b6af463a377f51a52fc514ca0097ecff46726b87"
+          },
+          "value_sha256": "3647031066b924132e1b4511a72552d445e3662b32b38391a93940dcf10e1460"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_1rtt7dgcf5m4": {
+      "word": "людина",
+      "entry": 191578,
+      "sense_id": "s1",
+      "definition_sha256": "4ade97e19030e7f9f0895613b23481197d86026c6b5da3bd2076b30b8d95f3ff",
+      "meaning_form_link_sha256": "a85b2565e736ffbf40c710a8ab5e29bd123332d2ad8c2fa370b0f2d3d80eb9dd",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Життя сучасної людини досить комфортне.",
+          "passage": {
+            "table": "textbooks",
+            "id": 90380,
+            "span": [
+              784,
+              823
+            ],
+            "chunk_sha256": "54bb43845e37d98a70331c519408ba7bd16c32b8b6b04dbcbcf05e38fecf3933"
+          },
+          "value_sha256": "24dd2f893d28499b50d96a0dae9697f81257ab1275e30cca70a604570273c065"
+        },
+        {
+          "text": "Вони́ ду́же хоро́ші лю́ди.",
+          "passage": {
+            "table": "textbooks",
+            "id": 51787,
+            "span": [
+              819,
+              845
+            ],
+            "chunk_sha256": "c837f6cd02482f2f242cd75989ce183b626746c18c7cab8b1765f1851748979f"
+          },
+          "value_sha256": "6d15c43ac1b28f10c32d4cef49b4053704e21d5c8bd091306672f167c2c38418"
+        },
+        {
+          "text": "Люди читають книжки по-різному.",
+          "passage": {
+            "table": "textbooks",
+            "id": 99904,
+            "span": [
+              19,
+              50
+            ],
+            "chunk_sha256": "9699cdbcdd05b3d9af8ad742a059d21a15715a9240d322f82e54f665be88a105"
+          },
+          "value_sha256": "0955836cc0f50ceeb340fffb4e488ad7998ca668ca24bf5f6a84e30eef7f3051"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_35dvbsbx3dxh": {
+      "word": "тітка",
+      "entry": 387419,
+      "sense_id": "s1",
+      "definition_sha256": "ca94201c99717005a54cb0bfd4ed0131eb3e60be676d19cfb682954c8a191d2d",
+      "meaning_form_link_sha256": "f6b1d0f6c41e85ce39f7f2e19e011881509479e72186f5222b99563b55ac74b9",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Він поїхав до тітки.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 10385,
+            "span": [
+              803,
+              823
+            ],
+            "chunk_sha256": "80d7b41d1853ca934663580b69b1ca4ae3b6d7b8872355eb6ebc26160c34fa75"
+          },
+          "value_sha256": "fec3f132b2390543cc571c691abba2730a8b48961d15445f26a6fa5eac3b6aea"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_36wyvf4eqgwb": {
+      "word": "ложка",
+      "entry": 189528,
+      "sense_id": "s1",
+      "definition_sha256": "242a9a0ffa8276d24e1af6f10fd80f1b8f336c0ba34e88f23d1ec20b6e95b896",
+      "meaning_form_link_sha256": "ecb35128c83d8b6e550d1019d0b0186af8c881241f13bd029cc0f10bc138afe6",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Сідайте та беріть ложки.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 41662,
+            "span": [
+              1747,
+              1771
+            ],
+            "chunk_sha256": "91e8d013ac8beb2f735f28969bc81b53fb24bc55bd327d2a36be25177a3a3867"
+          },
+          "value_sha256": "c38110e50a1c25c4c8de268c48d2e83147708878b2e9c8c21a37e7eed72f7f9b"
+        },
+        {
+          "text": "А де ж це, мамо, ложка велика?",
+          "passage": {
+            "table": "textbooks",
+            "id": 99943,
+            "span": [
+              720,
+              750
+            ],
+            "chunk_sha256": "0cff78690f4e20fc6dc6217a867d0cff11f44710f28c8c8e0d5bb8de30fc3027"
+          },
+          "value_sha256": "a876ded105d64218729bfd24a10508d2b2f498adcd88cd47d12f6ece73d15990"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_3865qdpkms6z": {
+      "word": "програміст",
+      "entry": 318479,
+      "sense_id": "s1",
+      "definition_sha256": "61bdbcc210d3ac4594be804e1f1707d3e82ad94f419687129f559c365f986648",
+      "meaning_form_link_sha256": "50fe0c6814024345622a0cbdf4a0565fb1fc6e5c44f965020adae11db42078ce",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Він — дуже добрий програміст.",
+          "passage": {
+            "table": "textbooks",
+            "id": 53605,
+            "span": [
+              442,
+              471
+            ],
+            "chunk_sha256": "ada538f3727876a851ced4b27faf94be8b1df5039fd306271202d1076651749e"
+          },
+          "value_sha256": "1cb174e362110e39caec41a0e626fd4717340d8e1ddb7986ed1f6093d307b6f7"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_53j9factb4yn": {
+      "word": "музей",
+      "entry": 208868,
+      "sense_id": "s1",
+      "definition_sha256": "25567e9daf020a1f6616bd48d7fa788f2f01c74227870e06c500eb6cfe269bd0",
+      "meaning_form_link_sha256": "7bee382f1e93dcb223842dcbf799bd8bb849fbf21140523ed24d7781f9128b6e",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Музеї бувають різні.",
+          "passage": {
+            "table": "textbooks",
+            "id": 87827,
+            "span": [
+              853,
+              873
+            ],
+            "chunk_sha256": "d7de15b93605406d16da35127044ab8c8ad2130c9076210ecde013dfe55edac0"
+          },
+          "value_sha256": "d7248c92281d761312417f5ecdafe0f230dc2464b6db25fb56ac0535d2e1982a"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_66q1zkhz0n37": {
+      "word": "каша",
+      "entry": 162776,
+      "sense_id": "s1",
+      "definition_sha256": "8bf5a1ec0c6257448e1087973a7e85fe2d0c325bd565c0dac8d2701b6995743b",
+      "meaning_form_link_sha256": "4fe047d4e13283b2a00cf0f2b438b73e34ad26ee1f6d897a9a912b57d9796b62",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Ти вариш чудову кашу!",
+          "passage": {
+            "table": "literary_texts",
+            "id": 34199,
+            "span": [
+              874,
+              895
+            ],
+            "chunk_sha256": "b080109264304f8ff8e1ef354aa4e7a9ca024cb3522cda7fffdfb53cb5ad0ffd"
+          },
+          "value_sha256": "8fc1d169a96e9ca74e5e26624f47ae2bb212e1a6022fdf92ff57e7b003d43ee2"
+        },
+        {
+          "text": "Ця каша дуже смачна і гарна така, помаранчева.",
+          "passage": {
+            "table": "textbooks",
+            "id": 53442,
+            "span": [
+              1338,
+              1384
+            ],
+            "chunk_sha256": "96ed75c928e162951de3b1f4c544140517810d219b2962041d59fdbb3448691b"
+          },
+          "value_sha256": "a7d4a7d59b450ce9fb718d4f4ff7e6376c02b0666b08163989b4599faabe62e0"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_8zw060wac5qa": {
+      "word": "аптека",
+      "entry": 10756,
+      "sense_id": "s1",
+      "definition_sha256": "1debed9aa717e119e800f14248d318ca6014f9bb661653aaf888f75242d757a7",
+      "meaning_form_link_sha256": "98a2261265b6c70a56bc26e607ac3544b7973f1d193d248fdefd4eaa591e8f01",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Він має аптеку.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 34116,
+            "span": [
+              624,
+              639
+            ],
+            "chunk_sha256": "3ac3ba9cfd6a2a2716b57f34dda98d71ada0682cc35cbe129254ba947b4c99f4"
+          },
+          "value_sha256": "eeaf5a585499bcf91584b18241629c5eb4cdc0e1a47507397e5dee6bfbefaaa0"
+        },
+        {
+          "text": "Мій тато мав на площі Ринок аптеку.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 618,
+            "span": [
+              275,
+              310
+            ],
+            "chunk_sha256": "4f85da805b2f23358dbae2437626f239855702a3eb3c22450af71d2257e3913f"
+          },
+          "value_sha256": "c834da760b3fcccd7a8f8cdf235760ec57d617b7539a5e3d8cb8e749f03f9dc9"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_ap31z5gc2j5z": {
+      "word": "привіт",
+      "entry": 310865,
+      "sense_id": "s1.2",
+      "definition_sha256": "9ce8bf2621decfda70f999b7120e4ddcb5f50927f98fcc3aabc41d2735737468",
+      "meaning_form_link_sha256": "9bd856f36c9dad9e55d6b7139610e8e2b9b45203ee713cd15770fa5de766b386",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Привіт і добрий день!",
+          "passage": {
+            "table": "textbooks",
+            "id": 54590,
+            "span": [
+              727,
+              748
+            ],
+            "chunk_sha256": "b18994c91827db6a23957f100a83501c9d510b1cd1cd910de2633ea6755755db"
+          },
+          "value_sha256": "c068e2bd6de902f9d94788e65ad3f8d1eb85b3fc2e0e4f7ef2b34c3acc5b8890"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_cahfacc2r044": {
+      "word": "пити",
+      "entry": 275992,
+      "sense_id": "s1",
+      "definition_sha256": "c6f9203fb330df5f83e3abbd53c2044d70c5dfb2893500f1ba214f94abeab34c",
+      "meaning_form_link_sha256": "83b5e26ee8a8695a38ec5d32e31d7ea0b7a91ee9b061f2c2deb8d14a22b19578",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Що ви їсте́ і п’єте́?",
+          "passage": {
+            "table": "textbooks",
+            "id": 51833,
+            "span": [
+              432,
+              453
+            ],
+            "chunk_sha256": "00864802e6d30e6e767312612da782654f85635a5f7253041b226a82ea25fab4"
+          },
+          "value_sha256": "e3a788fa2c6365ad1502b7f6694ae9060539b6cd82acad4e2b80c20394fdb348"
+        }
+      ],
+      "pos": "verb"
+    },
+    "wc_cfymwe6n71bb": {
+      "word": "актор",
+      "entry": 5312,
+      "sense_id": "s1",
+      "definition_sha256": "036ba0db90672d5287db47d98d8d78bd2ffa1e896938a4c9f4a58020077d99a6",
+      "meaning_form_link_sha256": "ee22128435f09aff4157b3e0205b3e2ac1eaf1a7e362ef6bd9509d8db44042fd",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Акторами були лише чоловіки.",
+          "passage": {
+            "table": "textbooks",
+            "id": 86375,
+            "span": [
+              1459,
+              1487
+            ],
+            "chunk_sha256": "2561725d11ac552479b4adeb38ce93893fa73868e9c62389605234e2f799ea8f"
+          },
+          "value_sha256": "43fe6ddcba59fb58694a76c08903fc7b5479330cd9cbc94d671b49d113aa9ce3"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_d8j5rnnenw30": {
+      "word": "кінь",
+      "entry": 166984,
+      "sense_id": "s1",
+      "definition_sha256": "62b03c89ab17a76b4969c8bc1520cbf288a64c97a86f6d64efe8dcbd7bf6e5e9",
+      "meaning_form_link_sha256": "463481732810d4e754857df4536dcaeb3a6fff5b6c6024906a5e7d043ebcf711",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Коні лежали в траві.",
+          "passage": {
+            "table": "textbooks",
+            "id": 89736,
+            "span": [
+              294,
+              314
+            ],
+            "chunk_sha256": "5299d9414d72532f4f1d4a9e3a8f0490cf1a88dd9f26d7e659c9c84e4f82b3c7"
+          },
+          "value_sha256": "5adb786d93d7edc89e3ecbd5514372eae425053c559f6baa123e7bed77488df4"
+        },
+        {
+          "text": "Поруч біг ще один кінь.",
+          "passage": {
+            "table": "textbooks",
+            "id": 93142,
+            "span": [
+              988,
+              1011
+            ],
+            "chunk_sha256": "92635d0690903866382350d587ed967d5a8ad13ec81a802732c59cbb4bc7dab6"
+          },
+          "value_sha256": "74abecdf516367b19779958c73eab6c60c35a2e99b201e55aabd14090bbfcdff"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_jhar8ysqfdjp": {
+      "word": "яблуко",
+      "entry": 436589,
+      "sense_id": "s1",
+      "definition_sha256": "49ed011874c8d47f34c3344f5a59268c2d0206faa921ec711470b7993d0649dc",
+      "meaning_form_link_sha256": "ca0add9cf56b4b016f8da09d22413c1890b49a53f15fe6c6008c7e5f89b28b18",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Дивіться – він яблуко їсть!",
+          "passage": {
+            "table": "textbooks",
+            "id": 98695,
+            "span": [
+              885,
+              912
+            ],
+            "chunk_sha256": "bc7f73a3e48f65e923589db03d79dc7875600ecdb0e4bd7ff2930dcad173498e"
+          },
+          "value_sha256": "f3616e5fae340e9d671d6e3e289378634ea40908a33790c2f6c56c51009f7d24"
+        },
+        {
+          "text": "Мама купила в магазині 6 груш і 3 яблука.",
+          "passage": {
+            "table": "textbooks",
+            "id": 81190,
+            "span": [
+              20,
+              61
+            ],
+            "chunk_sha256": "5bf8f2d23202f722b148847abc42e41eb996aba267a3ef90bc56085173289373"
+          },
+          "value_sha256": "6111283b8d2b13c681e2735569ffe3880e20b9ef054a5ec04d8b6dd2f6b48a00"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_ktd3je2d66tr": {
+      "word": "потім",
+      "entry": 306069,
+      "sense_id": "s1",
+      "definition_sha256": "e5376fb7ea141db98547f7b1abece4b4dec47047071003630e2a3fa5639f760a",
+      "meaning_form_link_sha256": "04ca0e96b815f6918ec05f32266048986d8a9be049a950a63153b92f39467ddd",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Потім ми знову пішли.",
+          "passage": {
+            "table": "textbooks",
+            "id": 72010,
+            "span": [
+              868,
+              889
+            ],
+            "chunk_sha256": "9f44bebed767efe1cc61d39b1b4c77d21a570dc8f8e73bbfce8e6f8f5a490eca"
+          },
+          "value_sha256": "ba7ae4b41206b00b01c50a6defdc4439f07d0394ec55e91edf80e8244116298d"
+        },
+        {
+          "text": "Потім я ліг на землю.",
+          "passage": {
+            "table": "textbooks",
+            "id": 85247,
+            "span": [
+              890,
+              911
+            ],
+            "chunk_sha256": "3ab4a99a38b3b74cdc575f5801adb64c1b547642ef2d417cbd332f4d56cdfbd9"
+          },
+          "value_sha256": "27ed5d4c174edf5fc689855322382f08c5effed9409b439d0f69cc0eb747a116"
+        }
+      ],
+      "pos": "adv"
+    },
+    "wc_m1bccqsq14cx": {
+      "word": "лікар",
+      "entry": 187809,
+      "sense_id": "s1",
+      "definition_sha256": "ed7a8ee366f77fcb94c6eb78916140a8a0975881f7340e3bb72e451fbb83da19",
+      "meaning_form_link_sha256": "32b1af9bd129367160fe9dcf49db0a49368ee36a2f10986f0ed4dce8b3a71485",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Синку, це наш лікар телефонував.",
+          "passage": {
+            "table": "textbooks",
+            "id": 81621,
+            "span": [
+              333,
+              365
+            ],
+            "chunk_sha256": "73dfdfc85cdfb00dc1047531e5c6f41b7ed86195b9c952eb7fe2a04cc09c92ea"
+          },
+          "value_sha256": "712d062d8d77f0421a45bc59bb80778e5f1d9afa3f9942e5a8e9ae05d60a2370"
+        },
+        {
+          "text": "За якийсь час лікарі вийшли.",
+          "passage": {
+            "table": "textbooks",
+            "id": 98584,
+            "span": [
+              242,
+              270
+            ],
+            "chunk_sha256": "ed492f57af06c99a634923c1e38f46570ff4e3be1039401b490726da24bd2e5d"
+          },
+          "value_sha256": "fae2b05cd6566d4a53efc776cb1d0a839fc4e2c56551ba68a9630229b8d97e5a"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_m5tzc8t3ck7z": {
+      "word": "вікно",
+      "entry": 59992,
+      "sense_id": "s1",
+      "definition_sha256": "66466e21626dac47cc6c079d5285cfe413468cf64666577e0474c5d1c8dd13d1",
+      "meaning_form_link_sha256": "c85db273ea977859774813f98603b1237702720fda709281536bc895e89d97bd",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Дощу не чути за вікном.",
+          "passage": {
+            "table": "textbooks",
+            "id": 89783,
+            "span": [
+              1076,
+              1099
+            ],
+            "chunk_sha256": "d1bbd7e953dcfdfd2a6ce7de559e7996757f6d533434fa4ae0d5932ae3d1fb86"
+          },
+          "value_sha256": "85ae989bbb370ecaca5cce87325c1e8a6a52b967448b0dbf484f7833258dd28a"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_n3n7wryy1b3m": {
+      "word": "читати",
+      "entry": 420694,
+      "sense_id": "s1",
+      "definition_sha256": "24e3f7a79ecdd823385a02c4d3c7f8646a31b89da3827ed06e574315ee563cb7",
+      "meaning_form_link_sha256": "c6e20a50b687f341fd048f3a98ce372608d63921ad088fe992c019068d9a96b1",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Я почав читати казки.",
+          "passage": {
+            "table": "textbooks",
+            "id": 93657,
+            "span": [
+              1162,
+              1183
+            ],
+            "chunk_sha256": "569ec8461b088dc7ff64f659db394ae2166958eb1b27455de0b31e949d89ce1c"
+          },
+          "value_sha256": "809b6f7107676ad4957286b1b87ef1b11826bc4ab5fb55794128333409a6165e"
+        }
+      ],
+      "pos": "verb"
+    },
+    "wc_nmyn89e5gcd4": {
+      "word": "родина",
+      "entry": 337323,
+      "sense_id": "s1",
+      "definition_sha256": "2240d103f8035e5c9b2db57895db2112b2d1d351673643f696c9b248b0fcdaea",
+      "meaning_form_link_sha256": "87a061fb47ffb78b94dd5a5e2115bed0770bc54e36081612f4a988303d1406de",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "У кожної родини є свої традиції.",
+          "passage": {
+            "table": "textbooks",
+            "id": 81688,
+            "span": [
+              840,
+              872
+            ],
+            "chunk_sha256": "1c6809c2aa1ed822affbd8a77c651714ea23dfe1840cd6f6ec969c15e398fb24"
+          },
+          "value_sha256": "2f8b8746cfaf15edd2f2527501be3ce2d175764f06e271362e8b8211f3a65851"
+        },
+        {
+          "text": "Це було свято для всієї родини.",
+          "passage": {
+            "table": "textbooks",
+            "id": 86189,
+            "span": [
+              1048,
+              1079
+            ],
+            "chunk_sha256": "80bfcdf3c3ff75df2718edeaae6f280c97ddbb759a5bbc5013ceef093d185df0"
+          },
+          "value_sha256": "56cc039377118a20054da5f57d191e700d0ee19d97100aff33959e77ff6c3197"
+        },
+        {
+          "text": "Тут живе твоя родина, ростеш ти.",
+          "passage": {
+            "table": "textbooks",
+            "id": 68232,
+            "span": [
+              348,
+              380
+            ],
+            "chunk_sha256": "0655995eb78bbd53a8c0e2793f16171689bc574df01055a5c9ccee7c552ddee3"
+          },
+          "value_sha256": "9aebf4109bf6c08c4ff767aa75226f22265d56e13a8969aa213a543c2f1d2aaa"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_qx6g6av4pwne": {
+      "word": "прізвище",
+      "entry": 317122,
+      "sense_id": "s1",
+      "definition_sha256": "552b01cbe64d200a311aa8bfec0f8a08d3196af6253f0ad6018ddbc9f483b756",
+      "meaning_form_link_sha256": "e2bfa2438ef6c347bf66a548189855120ae86432237d43b900fa957d21af7ad5",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Як твоє прізвище, хлопчику?",
+          "passage": {
+            "table": "textbooks",
+            "id": 84688,
+            "span": [
+              930,
+              957
+            ],
+            "chunk_sha256": "96a94176c0de9c5d431f2952daf8af062fbf00f3c5f4442a6b6a882e6d9045c5"
+          },
+          "value_sha256": "a96a7fe820fb6c47412e2a083bdc5e6c988ca13c4fb60ec74be7206121a57587"
+        },
+        {
+          "text": "Я не знаю його прізвища.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 45939,
+            "span": [
+              1113,
+              1137
+            ],
+            "chunk_sha256": "f2d2c13e2ce6ad2832a64418442f8d972649e2ee4555452d192ccb825b2d6359"
+          },
+          "value_sha256": "49bc6203f0d5fdf5afc171d992e44234fb340de01c682dc0c747e054939ce3f0"
+        },
+        {
+          "text": "Я б хотіла знати ваше прізвище.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 12903,
+            "span": [
+              1661,
+              1692
+            ],
+            "chunk_sha256": "718adf54605aaa41b7215668d2990616f7f62b7a7ce406923039e476cd7cf22f"
+          },
+          "value_sha256": "5bfda082c141ee0735355c3e1ca5b7dc2fb2b046ae6e74cf6b59e22271613e53"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_tabtj29yne4z": {
+      "word": "ім'я",
+      "entry": 153660,
+      "sense_id": "s1",
+      "definition_sha256": "5b8dcf089cda9be46a7cb4b337bbffd64d5e8dfdf37760f04ba30c74d2257426",
+      "meaning_form_link_sha256": "62f87f8e5d99a44fb3c110946b3f185372b6ad055bb78df31706ab91e0ef79af",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "У тебе цікаве ім’я.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80766,
+            "span": [
+              1114,
+              1133
+            ],
+            "chunk_sha256": "5b531c704ecee243731f7225e2e981139ffa94aa01423efc938887926a62936a"
+          },
+          "value_sha256": "e5d72f001a37ea60623de5f642b6214a62865059d08d90765c90ac3527ea5dc8"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_tdpr4c96sg4p": {
+      "word": "так",
+      "entry": 381081,
+      "sense_id": "s1",
+      "definition_sha256": "1306271b93c3dc66181b278f9635ff15647cd451fa1765d59e7a90f58b0c2a03",
+      "meaning_form_link_sha256": "d5927f79b6c081070e86448afa35e979ae3b60a74ae0a8b91fb29c3956cf4b91",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Так ви допомагаєте одне одному.",
+          "passage": {
+            "table": "textbooks",
+            "id": 53773,
+            "span": [
+              1273,
+              1304
+            ],
+            "chunk_sha256": "9cad459444a6d63592349a2928d75847801a50a51ff54c9786b490599ee51e0e"
+          },
+          "value_sha256": "821446b60de3c440742cfeee894709d02607bd8c5f9a75e17c28c3329c844584"
+        }
+      ],
+      "pos": "adv"
+    },
+    "wc_vqth4qydrs6m": {
+      "word": "комп'ютер",
+      "entry": 172123,
+      "sense_id": "s1",
+      "definition_sha256": "67ad347b03d2e51bcffc960e9a0e8865bd6b410407dfe61784e4a5876db32f96",
+      "meaning_form_link_sha256": "f066a5db21b8e1e6ba3c9c6f37251cda1a2a541795d2940f99ba9702c6b37f87",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Зима сіла за комп’ютер.",
+          "passage": {
+            "table": "textbooks",
+            "id": 99975,
+            "span": [
+              582,
+              605
+            ],
+            "chunk_sha256": "786b021a6ddc8c31d3f48bfe1f77f11833be905689b2f9909f8b77ae24e37e80"
+          },
+          "value_sha256": "d533b244f758c5ec3de311bc3db01ff9f17688e2cdd8f6ea030968dd9a08ea2b"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_wm7mmb0j706h": {
+      "word": "свято",
+      "entry": 354360,
+      "sense_id": "s1",
+      "definition_sha256": "0c15f1e1fbc439d3dccf18fae596c82a8ceb4bf76b51f9fd91ed2fd0b0ec82be",
+      "meaning_form_link_sha256": "1749bf5bc093262cff2fecf0b4268187770f4d55a4b8976e010ec268acc7707d",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Я вітаю тебе зі святом.",
+          "passage": {
+            "table": "textbooks",
+            "id": 67820,
+            "span": [
+              10,
+              33
+            ],
+            "chunk_sha256": "8ec56c9a36da1868ac78c772e400e35f01fa0e3de95b36966a453c3f3c3428fa"
+          },
+          "value_sha256": "41e17970671990ef6d3875931f23d8d43365e386950b8afd3ec8a70a94f873eb"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_x659asbnjbfj": {
+      "word": "дзеркало",
+      "entry": 94974,
+      "sense_id": "s1",
+      "definition_sha256": "45bac5dafb654501beab244cab6e3e52ee2862184a5b8a66a77966b68200c7c9",
+      "meaning_form_link_sha256": "59faab92e891d58515e3496af97a609937f43babb57bab3f6f1d2f8e09215764",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Праворуч від ліжка стояло велике дзеркало.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 25429,
+            "span": [
+              185,
+              227
+            ],
+            "chunk_sha256": "34e4e182ec22e7d6df85aa92a6cd9c6553958dc78b7e41317345ae5512597e8a"
+          },
+          "value_sha256": "d03394e90e019d9851c5649babee708ab0aecf363688dcc306106ee4f4db5be5"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_xsw0nr5s7tjp": {
+      "word": "маленький",
+      "entry": 193943,
+      "sense_id": "s1",
+      "definition_sha256": "353ee5fbe45c9d8b468da6f0736db13a5c78e6e8ea5398a407f85ede62686530",
+      "meaning_form_link_sha256": "93bae1d8947429bed3543c015401c288b35172b65d5e500ead530e3d1ca33c70",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Оце́ мі́сто мале́ньке.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115152,
+            "span": [
+              1039,
+              1061
+            ],
+            "chunk_sha256": "b79077b7efd152402486683dde26428f895b791f38792f81f23d150093008f17"
+          },
+          "value_sha256": "6975a53c0d898d264ec673e8ad65664cd95189f742563fdf14f4599f7b9487a1"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_yp5hnbs3k0k8": {
+      "word": "спасибі",
+      "entry": 367472,
+      "sense_id": "s1",
+      "definition_sha256": "92ae7371bf391947ad791fdb129775b3a342e53f5cf2c9e958242debcf1882ce",
+      "meaning_form_link_sha256": "476643cfcd627d1339dcec8a24551db8337fe92fa5d5becc973137d90621b937",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Ой, спасибі вам, хлопчики!",
+          "passage": {
+            "table": "textbooks",
+            "id": 101168,
+            "span": [
+              1844,
+              1870
+            ],
+            "chunk_sha256": "e66abd9c081e04be6cd343e632e5153b3636b3780f302aa1bb38be55b0acfda6"
+          },
+          "value_sha256": "fca5d1fc82019e6e428a2f8aec5c7f1387a5f11fc133139171bd4f0e0b3cad15"
+        },
+        {
+          "text": "От спасибі, друже.",
+          "passage": {
+            "table": "textbooks",
+            "id": 87124,
+            "span": [
+              294,
+              312
+            ],
+            "chunk_sha256": "1be38178508b52d4169ad06ce8fcf8e3a474e02a8402e32d77d7800863dc6265"
+          },
+          "value_sha256": "a045822dce10324ac1faab23249953983d883394ce814dbf0e5fbfdcd0e6dd31"
+        },
+        {
+          "text": "Спасибі, що не забув нас!",
+          "passage": {
+            "table": "literary_texts",
+            "id": 3607,
+            "span": [
+              1501,
+              1526
+            ],
+            "chunk_sha256": "700461e1187d00e6183887cea3352752d1e062d3f772f65ea7ce8235811586b3"
+          },
+          "value_sha256": "09f6b9c0c6df2a6ca43687766159dba112fa649404b7a8ef3ce98910d020ede6"
+        }
+      ],
+      "pos": "intj"
+    },
+    "wc_yrpf92376k5r": {
+      "word": "чудово",
+      "entry": 422198,
+      "sense_id": "s2.1",
+      "definition_sha256": "06b4322d9b91cf63a1fc18a4fce7f586bbeb69589964cc692764f470c45ff131",
+      "meaning_form_link_sha256": "799041df57175fe4af2e83f4afd18145c1bc8af9e49d74c5262c8c64d984dd4d",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "У ме́не все чудо́во.",
+          "passage": {
+            "table": "textbooks",
+            "id": 51822,
+            "span": [
+              269,
+              289
+            ],
+            "chunk_sha256": "43b484a5560af65d2c62b24925fee1d05e6a3af3710d47b0562eb4dfa1a60d2f"
+          },
+          "value_sha256": "23b32fcb6c5682dbf9f1170aae926cb559d3ce5c1a105fe0f19288b69d0ea806"
+        },
+        {
+          "text": "Це так чудово!",
+          "passage": {
+            "table": "textbooks",
+            "id": 53189,
+            "span": [
+              818,
+              832
+            ],
+            "chunk_sha256": "5820143db8f21a3c001cf83f3841f857935cb2da517cf2361a81f598636b2932"
+          },
+          "value_sha256": "08a1c53fc1eae8b77b9e4d794198603ec78689fde30f0dde46324ce0f44c7170"
+        }
+      ],
+      "pos": "adv"
+    },
+    "wc_zcbh1yxrx2hd": {
+      "word": "так",
+      "entry": 381084,
+      "sense_id": "s1",
+      "definition_sha256": "c6993cfb553683a35b47761447215c6d568a8f88783281619c81eae1edd1bc2c",
+      "meaning_form_link_sha256": "8aa01c442c61f6d07dbc1dd9f8c0b65e44e64ebb92e8edd10a9bc43a72dc2923",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-f1"
+      },
+      "examples": [
+        {
+          "text": "Так, я дуже люблю чай!",
+          "passage": {
+            "table": "textbooks",
+            "id": 53126,
+            "span": [
+              798,
+              820
+            ],
+            "chunk_sha256": "a5bb40bfd02efdcad96761a16c5c8264cfcf0bc36389519afee695b607c804e6"
+          },
+          "value_sha256": "a00da2a6b8fb4a2d6aec70990d4ee5880463a0b738e191e63d587be1146f52cc"
+        }
+      ],
+      "pos": "part"
+    }
+  },
+  "bindings": {}
+}

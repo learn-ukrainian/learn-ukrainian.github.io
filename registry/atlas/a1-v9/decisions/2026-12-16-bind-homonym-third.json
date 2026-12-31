@@ -1,0 +1,164 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "86e06ba3be6e769ca80fc845cb5dcd8acfb64065cf5808baec04b08bf449936e",
+  "review_sha256": "86e06ba3be6e769ca80fc845cb5dcd8acfb64065cf5808baec04b08bf449936e",
+  "carry_over": {
+    "from": "2026-12-16-bind-homonym-third.json",
+    "from_sha256": "ead6e344eb93af711e482fbb5b15b641458c3ca1e2dc5d76ae61ae889b72c8d7",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {},
+  "bindings": {
+    "wc_5vceavqz3pwa": {
+      "entry": 128973,
+      "ulif": [
+        {
+          "ulif_entry_id": 76792,
+          "sense_gloss": "(будівля)",
+          "headword": "за́мок",
+          "sha256": "75145ac6e52cdf0a7ecaf07ee737c2c5b06be65f9a5a0824c6db426c832ab06f"
+        }
+      ],
+      "partition": "I",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym-s"
+        }
+      ],
+      "dictionary": {
+        "table": "slovnyk_me_entries",
+        "id": 3605,
+        "sha256": "a7d68d0cc4b4aa072d5787815b218c940909db4c930c101c6bd348e713dd0016",
+        "partition": "I"
+      },
+      "vesum_entry_sha256": "389e4b0226210defea8dd6054406b86e87ed9eeccee6dd8326b20ba5b47e8e9b"
+    },
+    "wc_62yzks78z4d3": {
+      "entry": 44026,
+      "ulif": [
+        {
+          "ulif_entry_id": 35622,
+          "sense_gloss": "",
+          "headword": "ви́кликати",
+          "sha256": "4b26fdd2f75768c84355d279322db4c6a1a23214676527bb8bd53255ad9067f1"
+        }
+      ],
+      "partition": "ВИ́КЛИКАТИ",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 15207,
+        "sha256": "c90cc07a381b741e536585998c0601eef3e32426ae1165fb0f65c67efff27bfe",
+        "partition": "ВИ́КЛИКАТИ"
+      },
+      "vesum_entry_sha256": "0b690ff70528be697a5fe8774b079d2d1fa4797e3f1da4be377c518ab730547e"
+    },
+    "wc_fmhppmhr5c1t": {
+      "entry": 255511,
+      "ulif": [
+        {
+          "ulif_entry_id": 148982,
+          "sense_gloss": "(частина організму; установа; друковане видання)",
+          "headword": "о́рган",
+          "sha256": "6e95b806af7fc0fc2381f9f2278ccd02e32a8215dc5a7ce524c8c744a7487247"
+        }
+      ],
+      "partition": "О́РГАН",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 76146,
+        "sha256": "59c7532174dedfd6711321dae49adb0d533aad1bbcde7622b456f96097acbdae",
+        "partition": "О́РГАН"
+      },
+      "vesum_entry_sha256": "ca94bbbf9e93967a20e53a59765c28f21e1f414917e1efe053ba7090d36a5a9a"
+    },
+    "wc_s8fv7xyfqv7h": {
+      "entry": 196042,
+      "ulif": [
+        {
+          "ulif_entry_id": 115606,
+          "sense_gloss": "(письмове приладдя)",
+          "headword": "ма́ркер",
+          "sha256": "725c94d321cfa5a374e16932235f8d24e666ff32704b73064d13a667b26c2e2b"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym-s"
+        }
+      ],
+      "vesum_entry_sha256": "4a2b71c37899f767547933f7395a328a1aaa84edfa62b547c688145666b1bc4f"
+    },
+    "wc_tn2aag5srz0m": {
+      "entry": 313261,
+      "ulif": [
+        {
+          "ulif_entry_id": 186928,
+          "sense_gloss": "",
+          "headword": "примі́ряти",
+          "sha256": "87da212c743c423f0cd3abef23be891c87bc6a78c36bac892dcafdf612df0d53"
+        }
+      ],
+      "partition": "ПРИМІ́РЯТИ",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 101588,
+        "sha256": "f37a99192e7739d44ca77194753b05f8feaf8b2f3f5236c34cf62b9c85f7c699",
+        "partition": "ПРИМІ́РЯТИ"
+      },
+      "vesum_entry_sha256": "567698523d3fa08e5456d6c3c5ce87e02fbdd6b7bb69c717c2ab8b2209cd76f0"
+    }
+  }
+}

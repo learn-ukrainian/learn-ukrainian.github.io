@@ -1,0 +1,264 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "9496c17a8b7f422ce22701995b1097636f430986b36ec120b0f36870599c0c7b",
+  "review_sha256": "1921ee1acd0db0357e9cf286fe422418420966a59e3a424c3c40a7b55936acd5",
+  "carry_over": {
+    "from": "2026-12-16-approve-n1.json",
+    "from_sha256": "282eb2bbeb7df76dd2bb571e72c6fdc4402e4fc04d30381eb427b1608b60bbdb",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {
+    "wc_5x2f1333rs8a": {
+      "word": "побачення",
+      "entry": 285608,
+      "sense_id": "s1.1",
+      "definition_sha256": "c89fa693d4bbb3ca8a0c8524dbc6c1b802d73eff12b379133c6743481a35cf07",
+      "meaning_form_link_sha256": "6ebc2f866049e5c9098d1aac9fc0c0cbfb3951219ee5631946970a26a2ac19f5",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "Побачення у вас, Маріє, чи що?",
+          "passage": {
+            "table": "literary_texts",
+            "id": 13029,
+            "span": [
+              869,
+              899
+            ],
+            "chunk_sha256": "ad221bb92614687771d0656e93dc3c302c5403abe2541e497d3a2c11fbd2f5c4"
+          },
+          "value_sha256": "26e317f27fe2a56693aae55bc235bc00fd9bd96865d3c4e1f253080ab86fffdb"
+        },
+        {
+          "text": "На побаченні був?",
+          "passage": {
+            "table": "literary_texts",
+            "id": 10557,
+            "span": [
+              1787,
+              1804
+            ],
+            "chunk_sha256": "f6ee0ce1f963e3f13f2c3d82c5bdead0191d1e0f676cd203fe7c42211377c5ba"
+          },
+          "value_sha256": "d6707b7464adfcc065c06307d2c186d84efc733651f9305f939f2d7e87bf7c01"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_c63s5b4rt8n9": {
+      "word": "повертатися",
+      "entry": 286369,
+      "sense_id": "s4",
+      "definition_sha256": "23c8353f94bc40ccd353a5f2c8821cf10451f117ba56ac5bdcc73ce5ae7e5720",
+      "meaning_form_link_sha256": "3200cbe1d55d310f34afad6241e0499270ac9231a1b8e3b6078284153f0319e2",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "Пізно я повертався додому.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 20041,
+            "span": [
+              1474,
+              1500
+            ],
+            "chunk_sha256": "a5248d61d859ed496f702306fc91d9ae9ceefef7c30cc5b7e2402c5d622be6fa"
+          },
+          "value_sha256": "c49511e5c181c3d6c38e055a8078e9ab1ea41e540b39d73978e5845dafa00329"
+        },
+        {
+          "text": "Чому ж нам треба повертатись додому?",
+          "passage": {
+            "table": "literary_texts",
+            "id": 44787,
+            "span": [
+              1228,
+              1264
+            ],
+            "chunk_sha256": "da631b799537080aa19548d8e2ae5e0ad7b358addcd0d4aa859acf5caa31634d"
+          },
+          "value_sha256": "7a90dcd89202553d8fc006847574142e5f0fb9fc37cad6f6162bbcc0bfe7e956"
+        },
+        {
+          "text": "Прокіп Гордійович повертався десь близько півночі.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 10431,
+            "span": [
+              1554,
+              1604
+            ],
+            "chunk_sha256": "8d0c60f909e60deaf6ce4808eb539a05047bd8768abc101c8c78613e4c0bcc24"
+          },
+          "value_sha256": "fcd6264aef2b2bbccfbc086e933e151815942b82de83a7b65de97be981137771"
+        }
+      ],
+      "pos": "verb"
+    },
+    "wc_e8ffwhn31zgz": {
+      "word": "зустріч",
+      "entry": 150973,
+      "sense_id": "s2",
+      "definition_sha256": "67a623df5d0f918a9f584b90615371b02b307c41026485e55dd91ce9cc71fe4a",
+      "meaning_form_link_sha256": "b5f42ad7c7c698e545e7fee05137349b65dbbaa3461a6f0fe6a8383dcbfc4004",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "Цікава була зустріч братів — найстаршого і наймолодшого.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 35224,
+            "span": [
+              487,
+              543
+            ],
+            "chunk_sha256": "a71438914f37acca481d70645fc83cb2edbc51266582d2cb65ae216d898d117f"
+          },
+          "value_sha256": "30aff1e5f0da58fdfacca361d5d5850c7c434f0dd3853f168617b4492bb11873"
+        },
+        {
+          "text": "Він не хоче зустрічі з Євгеном.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 37024,
+            "span": [
+              1188,
+              1219
+            ],
+            "chunk_sha256": "d4db4c3f0b59b6010be1de58ea1fcf60d4b82c6881f0cfd0c485ff3e4175989d"
+          },
+          "value_sha256": "7dfedb6873ee1cdb51ba6708c0f85358ae74a2eb3065d0817455bbbdd452b343"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_f3awgyz6stdk": {
+      "word": "коли",
+      "entry": 170386,
+      "sense_id": "s1.1",
+      "definition_sha256": "a8e3ada1d684b3035e1d5c257209897a96446633b38b750bc0e6f5888fd8f3ea",
+      "meaning_form_link_sha256": "6d431e0381e80775bf6451434dd1ae6672480822b8858bf1d9b3372a283cbc74",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "Так коли вас чекати?",
+          "passage": {
+            "table": "textbooks",
+            "id": 101238,
+            "span": [
+              372,
+              392
+            ],
+            "chunk_sha256": "07c78d0fb090f5165e27ca4cd5e83b37901e219da2d5a9177f615117b8609276"
+          },
+          "value_sha256": "3b2c2e4a78308558e70f9e291159c274144b87d81d8c03414a84e97d9abf0d5f"
+        }
+      ]
+    },
+    "wc_sm8zfshnp0pt": {
+      "word": "вісімнадцять",
+      "entry": 60961,
+      "sense_id": "s1.1",
+      "definition_sha256": "1067140fb3c01f6eeb770a1cb5af373c735efc16cf0823c23f5285ebb66336e9",
+      "meaning_form_link_sha256": "01d4a6d6e7b1ce4557a4ebdccb5cd127ea1c0955cfc3f86e4bf329d1b74267ec",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "То таки сума — вісімнадцять тисяч!",
+          "passage": {
+            "table": "literary_texts",
+            "id": 25199,
+            "span": [
+              325,
+              359
+            ],
+            "chunk_sha256": "cd81ac82a160482a1b8e27d73f3cef3c150cbdacfb0e9ae651541348b27e2175"
+          },
+          "value_sha256": "7f515e9c87ed06bb83d11bc91634b1259218cd95be01a577d9e5cb27cb517e7c"
+        }
+      ],
+      "pos": "numr"
+    },
+    "wc_zd0q2nffhnqv": {
+      "word": "при",
+      "entry": 310340,
+      "sense_id": "s1",
+      "definition_sha256": "60345c4870dd27be8287b734542024fe794f5f65ef9f4d0943b8181cdd5c0238",
+      "meaning_form_link_sha256": "c694bcfa90ccb4b66646024614ddf4e92623657365e83b6367b952d9e7601333",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "Сиджу при столі і пишу.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 22676,
+            "span": [
+              66,
+              89
+            ],
+            "chunk_sha256": "5d88785a1277ae6d803eb86a9812dab6a861b4f8c2ca050682d2d62856feb731"
+          },
+          "value_sha256": "7d0d4ec1c913357b06dc2f1dde3a8f68b02a011d55566b3c3b0c5dbc6be69356"
+        }
+      ],
+      "pos": "prep"
+    }
+  },
+  "bindings": {}
+}

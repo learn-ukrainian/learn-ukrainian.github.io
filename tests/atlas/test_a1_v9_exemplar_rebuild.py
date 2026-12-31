@@ -154,12 +154,14 @@ def test_exemplar_card_rebuilds_from_main_and_matches_committed_site_cards(tmp_p
         assert summary["compiled"] == 1
         assert summary["finished"] == 1
         assert summary["waiting"] == 0
-        assert summary["decisions"]["files"] == [f"{EXEMPLAR_CARD_ID}.json"]
+        assert f"{EXEMPLAR_CARD_ID}.json" in summary["decisions"]["files"]
 
-        doc = site_export.export_site_cards(ROOT, readers, check=True)
+        doc = site_export.export_site_cards(ROOT, readers, tmp_path / "site-cards.json", words=[EXEMPLAR_CARD_ID])
         assert doc["schema"] == site_export.SITE_CARDS_SCHEMA
         assert [card["card_id"] for card in doc["cards"]] == [EXEMPLAR_CARD_ID]
         card = doc["cards"][0]
+        committed = json.loads(SITE_CARDS_PATH.read_text(encoding="utf-8"))["cards"]
+        assert [c for c in committed if c["card_id"] == EXEMPLAR_CARD_ID] == [card]
         assert card["slug"] == EXEMPLAR_HEADWORD
         assert card["display_headword"] == "ба́чити"
         assert card["meaning"]["source"]["table"] == "sum20_mirror_articles"

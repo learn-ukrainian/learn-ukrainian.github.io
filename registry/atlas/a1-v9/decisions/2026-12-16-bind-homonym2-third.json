@@ -1,0 +1,108 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "79876d3189ee6f631bdd6a0f312fac934e278246ed0bb7b049adf9dc94ec1568",
+  "review_sha256": "79876d3189ee6f631bdd6a0f312fac934e278246ed0bb7b049adf9dc94ec1568",
+  "carry_over": {
+    "from": "2026-12-16-bind-homonym2-third.json",
+    "from_sha256": "77fbd75359ed7ec6d03b042ef5dc4d70b240ac09c7eaed51a398a7f77bcdb4f2",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {},
+  "bindings": {
+    "wc_ckmq8dhw7f75": {
+      "entry": 390220,
+      "ulif": [
+        {
+          "ulif_entry_id": 237109,
+          "sense_gloss": "(засоби перевезення)",
+          "headword": "тра́нспорт",
+          "sha256": "31ea7cc9a6f41ede60aa2a4cc9de32d4f426665851a5dd950dc4935f7970bd6e"
+        }
+      ],
+      "partition": "ТРА́НСПОРТ",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 141130,
+        "sha256": "95d1ab1b7ca2b05993cdd1b9506d167f51ffef31a8d3ea599d11955150b87ae3",
+        "partition": "ТРА́НСПОРТ"
+      },
+      "vesum_entry_sha256": "ffcb342b527681855697e0bee9b8c51de44831c06022a95d3449c4ad4f30b494"
+    },
+    "wc_jsjm13rtb7g8": {
+      "entry": 12976,
+      "ulif": [
+        {
+          "ulif_entry_id": 19817,
+          "sense_gloss": "(альбом)",
+          "headword": "а́тлас",
+          "sha256": "93261301c700ee625bde76b1cae392543254b3a21e2f6cc39b4dcbdb4a075c18"
+        }
+      ],
+      "partition": "А́ТЛАС",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 3950,
+        "sha256": "059ef17d5a5379d30edef3861c5496076c944d905b894052c1e597ecf3ec5ae9",
+        "partition": "А́ТЛАС"
+      },
+      "vesum_entry_sha256": "521f479bc8f653d31c0afe20ae0e035ea84ec9eb3896a9b80719e2065a94f874"
+    },
+    "wc_m18aqrm2pzjz": {
+      "entry": 180859,
+      "ulif": [
+        {
+          "ulif_entry_id": 105703,
+          "sense_gloss": "(обробляти метал)",
+          "headword": "кува́ти",
+          "sha256": "c57c44b034e4a65202653aa1ab8e6bb2075b79f85db77703d64f76a1514dc6a5"
+        }
+      ],
+      "partition": "КУВА́ТИ¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 46742,
+        "sha256": "a5bb08b145bc07e6f2b72ad3e1c48aba83d71c62d533dd285c7e6aefbede7129",
+        "partition": "КУВА́ТИ¹"
+      },
+      "vesum_entry_sha256": "4ff4a450f7a58a99414ccc367957242b4a4b15507550c2eff35d43889ba62397"
+    }
+  }
+}
