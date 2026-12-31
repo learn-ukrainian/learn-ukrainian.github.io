@@ -29,7 +29,7 @@ import wordList from '@site/src/data/a1/lessons/lesson-01/words-1.json';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 import { Conversation, Line, Speaking, Speech, Timed, Turn } from '@site/src/trail-post/lesson/Speech';
-import { BuildWord, Question, SetWithKey } from '@site/src/trail-post/lesson/Practice';
+import { BuildWord, CoverWords, Question, SetWithKey } from '@site/src/trail-post/lesson/Practice';
 import { Alphabet, BlankPad, Card, Joined, Trace, Writing } from '@site/src/trail-post/lesson/LetterPractice';
 import { learner, letters, lines, martaAsk, mates, meeting, oleh, paths, reading, vocabulary, words, yours } from '@site/src/data/a1/lessons/lesson-01/sounds';
 
@@ -767,6 +767,9 @@ describe('Spoken lesson 1', () => {
     fireEvent.click(first.getByRole('button', { name: /Play the prompt/ }));
     expect(takes.at(-1)!.url).toBe('/audio/a1/lesson-01/oko.mp3');
     fireEvent.click(two);
+    expect(first.getByRole('status')).toHaveTextContent('Try again');
+    expect(first.queryByText('eye')).toBeNull();
+    fireEvent.click(two);
     const answer = within(first.getByRole('status'));
     expect(answer.getByText('Try again')).toBeVisible();
     expect(answer.getByText(/о₁/)).toHaveTextContent('eye');
@@ -817,6 +820,122 @@ describe('Spoken lesson 1', () => {
     expect(takes.at(-1)!.url).toBe(paths[meeting.take.id]);
   });
 
+  test('a first miss leaves the spoken key and explanations hidden, including after a retry', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <SetWithKey count={1} model={<Line clip={lines.matched} />}>
+        <Question number={1} heard={martaAsk} options={[words.mom, words.dad]} answer={1}
+          reply={oleh} explanation={lines.nameOleh.en} />
+      </SetWithKey>
+    </Speech>);
+    const wrong = () => fireEvent.click(screen.getByRole('button', { name: 'Choose reply 1' }));
+    wrong();
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(container.querySelector('[data-result=right]')).toBeNull();
+    expect(screen.queryByText(lines.matched.en)).toBeNull();
+    expect(screen.queryByText(lines.nameOleh.en)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Play the prompt' })).toBeVisible();
+    wrong();
+    expect(screen.getByText(lines.matched.en)).toBeVisible();
+    expect(screen.getByText(lines.nameOleh.en)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
+    wrong();
+    expect(screen.queryByText(lines.matched.en)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
+    expect(screen.getByText(lines.matched.en)).toBeVisible();
+  });
+
+  test('a correct choice stays correct after another tap until the learner selects Retry', () => {
+    render(<Speech files={paths} words={vocabulary}>
+      <Question number={1} options={[words.mom.uk, words.dad.uk]} answer={1} />
+    </Speech>);
+    const wrong = screen.getByRole('button', { name: words.mom.uk });
+    const right = screen.getByRole('button', { name: words.dad.uk });
+    fireEvent.click(right);
+    fireEvent.click(wrong);
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+    expect(right).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: /Retry/ }));
+    fireEvent.click(wrong);
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+  });
+
+  test('undoing a miss preserves the first incorrect tile attempt and the second opens the key', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <SetWithKey count={1} model={<Line clip={lines.matched} />}>
+        <BuildWord number={1} prompt="Mom" tiles="амма" answer={words.mom} />
+      </SetWithKey>
+    </Speech>);
+    const tiles = screen.getAllByRole('button', { name: /^[ам]$/u });
+    for (const tile of tiles) fireEvent.click(tile);
+    expect(container).toHaveTextContent('Try again');
+    expect(container).not.toHaveTextContent(words.mom.uk);
+    expect(screen.queryByText(lines.matched.en)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    fireEvent.click(tiles[3]);
+    expect(container).toHaveTextContent(words.mom.uk);
+    expect(screen.getByText(lines.matched.en)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.queryByText(lines.matched.en)).toBeNull();
+    for (const tile of tiles) fireEvent.click(tile);
+    fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
+    expect(screen.getByText(lines.matched.en)).toBeVisible();
+  });
+
+  test('menu numbers, printed part headings and the counter agree at each scroll position', () => {
+    const { container } = render(<Trial files={paths} />);
+    const menu = screen.getByRole('combobox', { name: 'Jump to' }) as HTMLSelectElement;
+    const entries = Array.from(menu.options).filter(option => option.value);
+    const parts = entries.map(option => container.querySelector<HTMLElement>('#' + option.value)!);
+    let at = 0;
+    for (const [i, part] of parts.entries()) {
+      vi.spyOn(part, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, (i - at) * 500, 300, 500));
+    }
+    for (const [i, option] of entries.entries()) {
+      at = i;
+      fireEvent.scroll(window);
+      expect(option.textContent).toMatch(new RegExp('^' + (i + 1) + '[.] '));
+      expect(parts[i].querySelector('h1,h2')!.textContent).toMatch(new RegExp('^' + (i + 1) + '[.] '));
+      expect(screen.getByText('Part ' + (i + 1) + ' of ' + entries.length)).toBeVisible();
+    }
+    vi.restoreAllMocks();
+  });
+
+  test('the sound and meaning cue appears just once by the first playable word', () => {
+    const { container } = render(<Trial files={paths} />);
+    const cue = screen.getByText('Tap for sound and meaning.');
+    expect(container.querySelector('header')).toContainElement(cue);
+  });
+
+  test('covering one set hides only its words, keeps later controls usable and stops playback', () => {
+    render(<Speech files={paths} words={vocabulary}>
+      <CoverWords cover="Cover first" uncover="Uncover first"><Line clip={words.mom} /></CoverWords>
+      <CoverWords cover="Cover second" uncover="Uncover second"><Line clip={words.dad} /></CoverWords>
+      <Line clip={words.here} />
+    </Speech>);
+    const first = screen.getByRole('button', { name: words.mom.uk });
+    fireEvent.click(first);
+    fireEvent.click(screen.getByRole('button', { name: 'Cover first' }));
+    expect(takes[0].pause).toHaveBeenCalledOnce();
+    expect(first).not.toBeVisible();
+    expect(screen.queryByRole('button', { name: words.mom.uk })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: words.dad.uk }));
+    expect(takes.at(-1)!.url).toBe(paths.tato);
+    fireEvent.click(screen.getByRole('button', { name: 'Cover second' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Uncover first' }));
+    expect(first).toBeVisible();
+    expect(screen.queryByRole('button', { name: words.dad.uk })).toBeNull();
+    expect(screen.getByRole('button', { name: words.here.uk })).toBeVisible();
+  });
+
+  test('the lesson finishes with a labelled credits panel and a link to the next course page', () => {
+    const { container } = render(<Trial files={paths} />);
+    const footer = within(container.querySelector('footer')!);
+    expect(footer.getByText(/Credits/)).toBeVisible();
+    expect(footer.getByText('End of lesson 1.')).toBeVisible();
+    const next = footer.getByRole('link', { name: 'Lesson 2 — This is… →' });
+    expect(next).toHaveAttribute('href', 'https://learn-ukrainian.github.io/a1/lesson-02/');
+  });
+
   test('the greeting key follows both situations and replays the answers in order after both attempts', () => {
     const { container } = render(<Speech files={paths} words={vocabulary}><Greetings /></Speech>);
     const questions = container.querySelectorAll('fieldset');
@@ -826,6 +945,8 @@ describe('Spoken lesson 1', () => {
     expect(screen.queryByText(/A polite greeting for a stranger/)).toBeNull();
     choose(1);
     expect(within(questions[1]).getByRole('status')).toHaveTextContent('Try again');
+    expect(screen.queryByText(/A polite greeting for a stranger/)).toBeNull();
+    fireEvent.click(within(questions[1]).getByRole('button', { name: 'Show the answer' }));
     const key = screen.getByText(/A polite greeting for a stranger/).closest('ol')!;
     expect(questions[1].compareDocumentPosition(key) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const answers = within(key).getAllByRole('listitem');
@@ -863,6 +984,8 @@ describe('Spoken lesson 1', () => {
     expect(takes[0].url).toBe(paths['anna-o']);
     expect(screen.queryByRole('status')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: words.a.uk }));
+    expect(screen.getByRole('status')).not.toHaveTextContent(words.here.en);
+    fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
     const answer = within(screen.getByRole('status'));
     fireEvent.click(answer.getByRole('button', { name: words.u.uk }));
     expect(takes.at(-1)!.url).toBe(paths['anna-u']);
@@ -892,6 +1015,8 @@ describe('Spoken lesson 1', () => {
     expect(screen.queryByRole('status')).toBeNull();
     const choose = screen.getByRole('button', { name: 'Choose reply 1' });
     expect(choose).toHaveTextContent('Choose');
+    fireEvent.click(choose);
+    expect(screen.queryByText(lines.matched.en)).toBeNull();
     fireEvent.click(choose);
     expect(screen.getByText(lines.matched.en)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
@@ -997,20 +1122,43 @@ describe('Spoken lesson 1', () => {
     }
   });
 
-  test('shared handwriting places the stress stroke above both dots', () => {
-    const letter = letters.find(item => item.upper === 'Ї')!.lower;
-    const { container } = render(<Joined text={letter + '\u0301'} stress />);
-    const dots = layoutHandwriting(letter).strokes.slice(-2).map(s => strokeStart(s.d)[1]);
-    const accent = container.querySelector('svg > g > path')!;
-    expect(strokeStart(accent.getAttribute('d')!)[1]).toBeLessThan(Math.min(...dots) - 3);
+  test.each(['І', 'Ї'])('the dots in %s survive removing stress in specimens, animation and copy overlays', upper => {
+    const letter = letters.find(item => item.upper === upper)!.lower;
+    const accented = letter + '\u0301';
+    const plain = layoutHandwriting(letter).strokes;
+    const dots = plain.slice(upper === 'Ї' ? -2 : -1);
+    expect(dots.every(dot => strokeStart(dot.d)[1] < 36)).toBe(true);
+    expect(letterImage(accented)).toEqual(letterImage(letter));
+    const { container } = render(<>
+      <Joined text={accented} /><Joined text={accented} quiz />
+      <Handwriting lines={[accented]} copy={accented} />
+    </>);
+    expect(container.innerHTML).not.toContain('\u0301');
+    fireEvent.click(screen.getByRole('button', { name: 'Watch ' + letter + ' being written' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Compare with ' + letter }));
+    for (const drawing of screen.getAllByRole('img')) {
+      const strokes = drawing.querySelectorAll('path[transform], g > g > path');
+      expect([...strokes].map(path => path.getAttribute('d'))).toEqual(plain.map(stroke => stroke.d));
+    }
   });
 
-  test('shared handwriting can trace a stressed question without losing any strokes', () => {
-    const text = lines.askMom.uk;
-    render(<Trace lines={[text]} />);
+  test('shared handwriting can trace a stressed question without losing any letters or punctuation', () => {
+    const text = lines.askMom.uk.replaceAll('\u0301', '');
+    render(<Trace lines={[lines.askMom.uk]} />);
     fireEvent.click(screen.getByRole('button', { name: 'Watch ' + text }));
     const pad = screen.getByRole('img', { name: 'Joined handwriting to trace: ' + text });
-    expect(pad.querySelectorAll('path[pathLength]')).toHaveLength(layoutHandwriting(text.replaceAll('\u0301', '')).strokes.length + 1);
+    expect(pad.querySelectorAll('path[pathLength]')).toHaveLength(layoutHandwriting(text).strokes.length);
+    expect(layoutHandwriting(lines.askMom.uk)).toEqual(layoutHandwriting(text));
+  });
+
+  test('a handwritten answer uses the unaccented spelling and still plays the original word', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Question number={1} options={['1', '2']} answer={1} handwritten={<Joined quiz text={words.mom.uk} />} solution={words.mom} />
+    </Speech>);
+    fireEvent.click(screen.getByRole('button', { name: '2' }));
+    expect(container.innerHTML).not.toContain('\u0301');
+    fireEvent.click(screen.getByRole('button', { name: words.mom.uk.replaceAll('\u0301', '') }));
+    expect(takes.at(-1)!.url).toBe(paths.mama);
   });
 
   test('shared picture clues can wait for playback to reveal their meaning', () => {
@@ -1074,6 +1222,8 @@ describe('Spoken lesson 1', () => {
     expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}|What's your name|My name is/u);
     fireEvent.click(screen.getByRole('button', { name: 'Choose reply 1' }));
     expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}/u);
+    fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
     expect(screen.getByText(lines.askName.en)).toBeVisible();
     expect(screen.getByRole('status')).toHaveTextContent('Мене́ зва́ти Оле́г.');
     fireEvent.click(screen.getByRole('button', { name: 'Choose Мене́ зва́ти Оле́г.' }));

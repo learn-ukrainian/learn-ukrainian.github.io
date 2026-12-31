@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import HandwritingGuide from '../../components/HandwritingGuide';
 import Handwriting, { BlankPad } from '../../components/Handwriting';
 import { letterGuides } from '../../components/letterGuides';
-import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, joinsLetters, layoutHandwriting, letterImage, stressStrokes, strokeStart } from '../../components/letterStrokes';
+import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, handwritingText, joinsLetters, layoutHandwriting, letterImage, strokeStart } from '../../components/letterStrokes';
 import { Line, Play, VowelVideo, type Clip } from './Speech';
 export { BlankPad };
 
@@ -76,6 +76,7 @@ export function Alphabet({ letters, playOnOpen = false }: { letters: Letter[]; p
 export function Writing({ upper, pair, words }: { upper: string; pair: string; words: string[] }) {
   const [open, setOpen] = useState(false);
   const [trying, setTrying] = useState(false);
+  pair = handwritingText(pair);
   const [guide] = letterGuides(upper);
   const before = pair[1] === guide.small ? pair[0] : undefined;
   const letters = [{ ...guide, before, next: before ? undefined : pair[1],
@@ -83,7 +84,7 @@ export function Writing({ upper, pair, words }: { upper: string; pair: string; w
   return <div className="pen">
     <details name="pen" onToggle={e => setOpen(e.currentTarget.open)}>
       <summary>Watch the pen strokes and joins</summary>
-      {open && <HandwritingGuide letters={letters} words={words} />}
+      {open && <HandwritingGuide letters={letters} words={words.map(handwritingText)} />}
     </details>
     <div className="trace">
       {(guide.capitalText ? [upper, guide.small] : [guide.small]).map((item, index) => <div key={item}>
@@ -102,22 +103,24 @@ export function Writing({ upper, pair, words }: { upper: string; pair: string; w
 export function Trace({ lines }: { lines: string[] }) {
   const [picked, choose] = useState<string>();
   return <div className="joins">
-    <div className="row">{lines.map(line => <button key={line} type="button" aria-expanded={picked === line}
+    <div className="row">{lines.map(handwritingText).map(line => <button key={line} type="button" aria-expanded={picked === line}
       onClick={() => choose(picked === line ? undefined : line)}>Watch <span lang="uk">{line}</span></button>)}</div>
     {picked && <Handwriting key={picked} lines={[picked]} />}
   </div>;
 }
 
 /** Commas occupy a space in the course stroke layout. Draw the punctuation separately. */
-export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', highlightCapitals, numbered, tails }: {
-  text: string; quiz?: boolean; peaks?: boolean; stress?: boolean; highlight?: string; highlightCapitals?: boolean;
+export function Joined({ text, quiz, peaks, highlight = '', highlightCapitals, numbered, tails }: {
+  /** @deprecated Stress marks are omitted from all handwriting, including quizzes. */
+  stress?: boolean;
+  text: string; quiz?: boolean; peaks?: boolean; highlight?: string; highlightCapitals?: boolean;
   numbered?: boolean; tails?: boolean;
 }) {
-  const bare = text.replaceAll('\u0301', '').replaceAll(',', ' ');
+  text = handwritingText(text);
+  const bare = text.replaceAll(',', ' ');
   const { strokes, width } = layoutHandwriting(bare);
   const joins = new Set<number>();
   const emphasized = new Set<number>();
-  const accents = stress ? stressStrokes(text.replaceAll(',', ' ')) : [];
   const commas: number[] = [];
   const endings: number[] = [];
   // A lead into an oval can add a separate stroke. Count the drawn prefix for each letter.
@@ -146,7 +149,6 @@ export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', highl
           {!quiz && joins.has(i) && <circle cx={strokeStart(d)[0]} cy={strokeStart(d)[1]} r="5" stroke="#be4022" strokeWidth="1.6" />}
         </g>)}
         {commas.map(x => <path key={x} d={`M${x} 57q1 6 -4 9`} stroke="#12305c" strokeWidth="3" />)}
-        {accents.map(({ x, d }) => <path key={x} d={d} transform={`translate(${x} 0)`} stroke="#a12f1c" strokeWidth="2.5" />)}
         {endings.map(x => <path key={x} d="M26 36V53C26 58 28 60 31 60C34 60 36 57 38 53"
           transform={`translate(${x} 0)`} stroke="#b03822" strokeWidth="3.3" />)}
         {numbered && strokes.slice(0, 3).map(({ d, x }, i) => <text key={i} x={x + strokeStart(d)[0] - 3}
