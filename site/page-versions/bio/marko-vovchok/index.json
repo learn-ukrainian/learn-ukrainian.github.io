@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/marko-vovchok",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Скоротили уривки про вік і журнал, прибрали фразу про підпис, уточнили згадки про Етцеля і те, що Тургенєв міг їхати з Марією.",
-    "sha256": "7f7dc5b669d1c28cb64cdbd6ff36251b6bfe347c9a86ed91e4b994978a28616f"
+    "sha256": "7f7dc5b669d1c28cb64cdbd6ff36251b6bfe347c9a86ed91e4b994978a28616f",
+    "proof": {
+      "head": "150c8cafe8cc203cae14416a20da3bf0509ffb8b",
+      "sha256": "bc69e826f87ec8440380148833b4f96947d95844606734f0e0d6b51cab50968d",
+      "inputs_sha256": "61f83c99d788744cb907eff8f4ec2192b47e9b128fdff344618258116bf43a8b"
+    }
   },
   "kept": [
     {
