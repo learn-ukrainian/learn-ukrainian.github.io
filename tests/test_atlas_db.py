@@ -484,7 +484,9 @@ def test_migration_separates_reviewed_synonyms_from_suggestions_and_comparisons(
     restored = sections["сердечний"]["synonyms"]
     assert "https://example.test/dict" in restored["source_urls"]
     assert "https://lcorp.ulif.org.ua/dictua" in restored["source_urls"]
+    assert "curated authentic synonyms" in restored["source"]
     assert "Словники України" in restored["source"]
+    assert "→ задушевний" in restored["source"]
     assert sections["промисловість"]["synonyms"]["items"] == ["індустрія"]
     assert sections["промисловість"]["synonyms"]["synsets"] == section["synsets"][1:]
 
@@ -511,5 +513,42 @@ def test_legacy_avoid_gloss_keeps_the_supported_sense_and_citation():
     }
     projected = project_article(entry)
     assert projected["gloss"] == "next"
+    note, = projected["sections"]["usage_notes"]["items"]
+    assert "наступний" in note["text"]
+    assert "Глазова" in note["source"] and "218" in note["source"]
+    assert project_article(projected) == projected
     assert projected["enrichment"] == entry["enrichment"]
     assert entry["gloss"] == "avoid: наступний"
+
+
+@pytest.mark.parametrize(("lemma", "pos", "terms"), [
+    ("хотя", "particle", ["хоча"]),
+    ("міроприємство", "noun", ["захід"]),
+    ("слідуючий", "adj", ["дальший", "наступний", "черговий"]),
+])
+def test_corrections_and_wrong_sense_are_not_lexical_synonyms(lemma, pos, terms):
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = {
+        "lemma": lemma, "pos": pos, "enrichment_version": 2,
+        "sections": {"synonyms": {"items": terms, "source": "curated standard alternatives"}},
+        "heritage_status": {"curated_calque": {"corrections": terms}},
+    }
+    projected = project_article(entry)
+    assert "synonyms" not in projected["sections"]
+    assert projected["heritage_status"] == entry["heritage_status"]
+
+
+def test_conflicting_parts_of_speech_cannot_certify_a_standard_reading():
+    """ULIF во 45457 is a preposition, 7621 a canton. Neither attests the interjection."""
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = {
+        "lemma": "во", "pos": "interjection", "enrichment_version": 2,
+        "calque_warning": {"is_calque": True},
+        "heritage_status": {"classification": "russianism", "calque_warning": {"standard_alternatives": ["в"]}},
+    }
+    projected = project_article(entry)
+    assert projected["heritage_status"]["classification"] == "unknown"
+    assert not projected["heritage_status"].get("vesum_attested")
+    assert not projected.get("calque_warning")

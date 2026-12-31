@@ -7,7 +7,9 @@ both releases, and independently reviewed directed additions. Prior membership
 only preserves unchanged data. It cannot create a new edge. ULIF locators are
 entry id and synonym group. Review locators identify the reference sense
 checked during review, not a verbatim list of synonyms. Attestations record
-the ULIF and VESUM ids and the manifest part of speech.
+the ULIF and VESUM ids and the manifest part of speech. Unresolved rows
+have conflicting senses or parts of speech. They cannot establish either
+a calque or a standard reading.
 """
 
 from __future__ import annotations
@@ -63,7 +65,10 @@ def _synonyms(section: dict[str, Any], row: dict[str, Any]) -> dict[str, Any] | 
             if " → " not in clause or _key(clause.split(" → ")[-1].removesuffix(" (reciprocal)")) in allowed
         )
     if row.get("restore"):
-        result["source"] = ULIF_DICTUA_LABEL
+        # Credit only the restored member. Its peers retain their sources.
+        clauses = result["source"].split(" + ")
+        clauses.extend(f"{ULIF_DICTUA_LABEL} → {term}" for term in row["restore"])
+        result["source"] = " + ".join(dict.fromkeys(clauses))
         result["source_urls"] = list(dict.fromkeys([*section.get("source_urls", []), ULIF_DICTUA_URL]))
     return result
 
@@ -120,9 +125,10 @@ def project_article(entry: dict[str, Any]) -> dict[str, Any]:
     status = entry.get("heritage_status") or {}
     warning = status.get("calque_warning") or {}
     attested = evidence["attested"].get(slug)
+    confirmed = bool(attested and entry.get("pos") == attested[2])
+    unresolved = evidence["unresolved"].get(slug)
     if (
-        attested
-        and entry.get("pos") == attested[2]
+        (confirmed or (unresolved and entry.get("pos") == unresolved))
         and not status.get("curated_calque")
         and set(warning) == {"standard_alternatives"}
         and (entry.get("calque_warning") or {}).get("is_calque")
@@ -132,12 +138,12 @@ def project_article(entry: dict[str, Any]) -> dict[str, Any]:
         entry["is_russianism"] = False
         entry["heritage_status"] = {
             **status,
-            "classification": "standard",
+            "classification": "standard" if confirmed else "unknown",
             "warning_severity": "none",
             "calque_warning": None,
             "russian_shadow": False,
             "is_russianism": False,
-            "vesum_attested": True,
+            "vesum_attested": confirmed or bool(status.get("vesum_attested")),
             "attestations": [
                 a
                 for a in status.get("attestations", [])
@@ -153,7 +159,11 @@ def project_article(entry: dict[str, Any]) -> dict[str, Any]:
         and entry.get("primary_source") == "surzhyk_to_avoid"
         and entry.get("gloss") == "avoid: наступний"
     ):
-        entry = {**entry, "gloss": "next"}
+        source = "Глазова, «Українська мова», 10 клас (2018), с. 218"
+        note = {"text": "Замість просторічного «слідуючий» у цьому значенні вживають «наступний».", "source": source}
+        sections = dict(sections)
+        sections.setdefault("usage_notes", {"items": [note], "source": source})
+        entry = {**entry, "gloss": "next", "sections": sections}
 
     block = entry.get("enrichment") or {}
     if (
