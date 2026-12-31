@@ -257,3 +257,17 @@ it('offers the original video link without a broken embedded player when opened 
   fireEvent.click(letter);
   expect(find('#line-477 a')).toBeNull();
 });
+
+it('credits the friend greeting to the same speaker as its model and links to her page', () => {
+  const friend = cues[74][0];
+  expect(friend.voice).toBe(cues[49][0].voice);
+  const { visit } = open();
+  visit(1118);
+  const credit = all('details li').find(
+    (row) =>
+      row.textContent?.includes(friend.spoken) &&
+      row.textContent?.includes(friend.voice) &&
+      row.querySelector('a')?.href === friend.source,
+  );
+  expect(credit).toBeTruthy();
+});
