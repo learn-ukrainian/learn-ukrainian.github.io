@@ -12,7 +12,7 @@ const looks = {
 } as const;
 type Person = keyof typeof looks;
 type Family = 'Mom' | 'Dad';
-type Subject = Person | Family | 'Cat' | 'Juice' | 'Cocoa' | 'Tomato' | 'Poppy' | 'Village' | 'Cinema' | 'Summer' | 'Price' | 'No' | 'This' | 'Bow' | 'Hatch';
+type Subject = Person | Family | 'Cat' | 'Juice' | 'Cocoa' | 'Here' | 'Poppy' | 'Village' | 'Cinema' | 'Summer' | 'Price' | 'No' | 'This' | 'Bow' | 'Hatch';
 
 function Head({ who }: { who: Person }) {
   const [, hair] = looks[who];
@@ -48,33 +48,36 @@ export function Portrait({ person }: { person: Person | 'Narrator' }) {
     </svg>;
 }
 
-function PersonAt({ who, x, y = 273, scale = 1, flip, point, hold }: {
-  who: Person | Family; x: number; y?: number; scale?: number; flip?: boolean; point?: boolean; hold?: boolean;
+function PersonAt({ who, x, y = 273, scale = 1, flip, point, hold, bend }: {
+  who: Person | Family; x: number; y?: number; scale?: number; flip?: boolean; point?: boolean | 'far'; hold?: boolean; bend?: boolean;
 }) {
   if (who === 'Mom' || who === 'Dad') return <At who={who} x={x} y={y} scale={scale} flip={flip} />;
   const [coat] = looks[who];
-  const arm = point ? 'M25 92L76 122' : hold ? 'M25 92Q46 128 85 105' : 'M25 92L37 139';
+  const [handX, handY] = point === 'far' ? [103, 71] : point ? [76, 122] : hold ? [85, 105] : [37, 139];
+  const arm = hold ? 'M25 92Q46 128 85 105' : `M25 92L${handX} ${handY}`;
   return <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale}) translate(0 -225)`} strokeLinecap="round" strokeLinejoin="round">
     <path d="M-15 148L-19 215M15 148L18 215" stroke="#213e4c" strokeWidth="19" />
     <path d="M-29 225q0 -22 31 -7v7Zm37 0q0 -22 32 -7v7Z" fill={ink} />
-    <path d="M-24 98Q-41 111 -36 145" fill="none" stroke={coat} strokeWidth="18" />
-    <circle cx="-36" cy="147" r="9" fill={skin} />
-    <path d={who === 'Olena' ? 'M-25 80Q0 66 25 80L50 181Q0 192 -50 181Z' : 'M-26 80Q0 66 26 80L36 162Q0 171 -36 162Z'}
-      fill={coat} stroke={ink} strokeWidth="3" />
-    <path d="M0 79V130" stroke={ivory} strokeWidth="16" />
-    {[88, 104, 120].map(cy => <path key={cy} transform={`translate(0 ${cy})`} d="M0 -7L6 0L0 7L-6 0Z" fill="#b23726" />)}
-    {who === 'Barista' && <g>
-      <path d="M-25 81L-15 109H15L25 81" stroke={ivory} strokeWidth="6" fill="none" />
-      <path d="M-17 98H17L28 159H-28Z" fill="#6c3727" stroke={ivory} strokeWidth="3" />
-      <path d="M-12 126H12V141Q0 153 -12 141Z" fill="#ac5937" />
-    </g>}
-    <path d="M-31 153Q0 160 31 153" fill="none" stroke={gold} strokeWidth="5" strokeDasharray="5 6" />
-    <path d="M0 63V77" stroke={skin} strokeWidth="17" />
-    <Head who={who} />
-    <path d={arm} fill="none" stroke={ink} strokeWidth="21" />
-    <path d={arm} fill="none" stroke={coat} strokeWidth="17" />
-    <circle cx={point ? 76 : hold ? 85 : 37} cy={point ? 122 : hold ? 105 : 139} r="9" fill={skin} />
-    {point && <path d="M76 122l16 9" stroke={skin} strokeWidth="8" />}
+    <g transform={bend ? 'rotate(72 0 154)' : undefined}>
+      <path d="M-24 98Q-41 111 -36 145" fill="none" stroke={coat} strokeWidth="18" />
+      <circle cx="-36" cy="147" r="9" fill={skin} />
+      <path d={who === 'Olena' ? 'M-25 80Q0 66 25 80L50 181Q0 192 -50 181Z' : 'M-26 80Q0 66 26 80L36 162Q0 171 -36 162Z'}
+        fill={coat} stroke={ink} strokeWidth="3" />
+      <path d="M0 79V130" stroke={ivory} strokeWidth="16" />
+      {[88, 104, 120].map(cy => <path key={cy} transform={`translate(0 ${cy})`} d="M0 -7L6 0L0 7L-6 0Z" fill="#b23726" />)}
+      {who === 'Barista' && <g>
+        <path d="M-25 81L-15 109H15L25 81" stroke={ivory} strokeWidth="6" fill="none" />
+        <path d="M-17 98H17L28 159H-28Z" fill="#6c3727" stroke={ivory} strokeWidth="3" />
+        <path d="M-12 126H12V141Q0 153 -12 141Z" fill="#ac5937" />
+      </g>}
+      <path d="M-31 153Q0 160 31 153" fill="none" stroke={gold} strokeWidth="5" strokeDasharray="5 6" />
+      <path d="M0 63V77" stroke={skin} strokeWidth="17" />
+      <Head who={who} />
+      <path d={arm} fill="none" stroke={ink} strokeWidth="21" />
+      <path d={arm} fill="none" stroke={coat} strokeWidth="17" />
+      <circle cx={handX} cy={handY} r="9" fill={skin} />
+      {point && <path d={`M${handX} ${handY}l16 ${point === 'far' ? -5 : 9}`} stroke={skin} strokeWidth="8" />}
+    </g>
   </g>;
 }
 
@@ -143,13 +146,14 @@ function Field({ village = false }: { village?: boolean }) {
 }
 
 export function Photo({ of, crossed, point }: { of: Subject; crossed?: boolean; point?: boolean }) {
-  if (of === 'Poppy' || of === 'Tomato') return <Tile subject={of} />;
+  if (of === 'Poppy') return <Tile subject={of} />;
   return <svg className="picture tile" viewBox="-115 0 230 195" role="img" aria-label={(crossed ? 'Crossed out ' : '') + of}>
     <path d="M-115 128Q0 107 115 131V200H-115Z" fill="var(--art-ground)" />
     {(of in looks || of === 'Mom' || of === 'Dad') && <PersonAt who={of as Person | Family} x={0} y={190} scale={.8} />}
     {(of === 'Cat' || of === 'This') && <Cat />}
     {of === 'This' && <path d="M-98 45L-57 75M-80 80L-57 75L-61 52" stroke="#9c201b" strokeWidth="11" fill="none" />}
-    {of === 'No' && <g stroke="#ab261c" strokeWidth="18" fill="none"><circle cy="96" r="71" /><path d="M-50 46L50 146" /></g>}
+    {of === 'Here' && <path d="M0 25V156M-55 99L0 156L55 99" stroke="#154876" strokeWidth="19" strokeLinecap="round" fill="none" />}
+    {of === 'No' && <g stroke="#ab261c" strokeWidth="18" fill="none"><circle cy="96" r="71" fill={ivory} /><path d="M-50 46L50 146" /></g>}
     {of === 'Juice' && <Juice y={183} scale={.93} />}
     {of === 'Cocoa' && <Cocoa />}
     {point && <g stroke={ink} strokeWidth="4" fill={skin}>
@@ -194,8 +198,23 @@ function Scene({ alt, children }: { alt: string; children: ReactNode }) {
   return <svg className="picture" viewBox="0 0 600 285" role="img" aria-label={alt}>{children}</svg>;
 }
 
+export function Memories() {
+  return <Scene alt="Olena shows two album photos, a village and a summer landscape, beside a cinema screen.">
+    <path d="M0 0H600V285H0Z" fill="var(--art-wall)" />
+    <PersonAt who="Olena" x={55} point />
+    <rect x="123" y="106" width="275" height="144" rx="8" fill={ivory} stroke="#833d2c" strokeWidth="6" />
+    <path d="M260 108V248" stroke="#bc9762" strokeWidth="4" />
+    {(['Village', 'Summer', 'Cinema'] as const).map((of, i) =>
+      <g key={of} transform={i === 2 ? 'translate(503 28) scale(.8)' : `translate(${193 + i * 135} 128) scale(.53)`}>
+        <svg x="-115" width="230" height="195" viewBox="0 0 230 195">
+          <Photo of={of} />
+        </svg>
+      </g>)}
+  </Scene>;
+}
+
 export function Chair({ reveal = false }: { reveal?: boolean }) {
-  return <Scene alt={reveal ? 'A ginger cat peers out from behind the armchair.' : 'The brother and sister spot two ears behind an armchair.'}>
+  return <Scene alt={reveal ? 'A ginger cat peers out from behind the armchair.' : 'Nina and Maks spot two ginger ears behind an armchair.'}>
     <path d="M0 0H600V285H0Z" fill="var(--art-wall)" />
     <path d="M0 222H600V285H0Z" fill="#c37e4b" />
     <PersonAt who="Nina" x={70} point /><PersonAt who="Maks" x={524} flip />
@@ -219,33 +238,42 @@ interface YardProps {
   phone?: boolean;
 }
 export function Yard({ near, far, arrows, cat, simple, phone }: YardProps) {
+  const searching = !simple && (!near || near === 'Cat');
   const subject = (who: NonNullable<YardProps['near']>, close: boolean) => who === 'Cat' ?
     <Cat x={close ? 339 : 523} y={close ? 270 : 159} scale={close ? (simple ? .73 : .54) : .55} /> :
     <PersonAt who={who} x={close ? 312 : 452} y={close ? 270 : 150} scale={close ? .97 : .52} flip />;
-  return <Scene alt={`${near ? near + ' nearby' : 'An empty spot beside the speakers'}. ${far}${cat ? ' and the cat' : ''} by the distant gate.`}>
+  const alt = searching ? (near ? 'Maks spots the cat under the bench. Dad is by the gate.' :
+    'Nina looks under the empty bench. Maks points to the cat by the gate.') :
+    `${phone ? 'Nina and Maks look at Olena and cocoa on a phone. ' : ''}${near ? near + ' nearby. ' : ''}${far}${cat ? ' and the cat' : ''} by the distant gate.`;
+  return <Scene alt={alt}>
     <path d="M0 105Q130 43 244 89T600 60V285H0Z" fill="var(--art-hill)" />
     <path d="M0 180Q270 147 600 176V285H0Z" fill="#8ca54a" />
     <path d="M399 128H453L590 285H352Z" fill="#efbf78" />
     <path d="M348 137V46H568V137M350 81H566M350 129H566" stroke="#733b26" strokeWidth="12" fill="none" />
     {[370, 399, 428, 457, 486, 515, 544].map(x => <path key={x} d={`M${x} 58V132`} stroke="#b86033" strokeWidth="9" />)}
-    {subject(far, false)}
+    {far === 'Mom' ? <At who="Mom" pose="wave" x={452} y={150} scale={.52} flip /> : subject(far, false)}
     {cat && subject('Cat', false)}
     {simple && <path d="M35 240L78 194M38 194H78V234" fill="none" stroke="#ffe190" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />}
-    <g transform={!simple && (!near || near === 'Cat') ? 'rotate(24 65 270)' : undefined}>
+    {searching ? <>
+      <g stroke="#733b26" strokeWidth="13">
+        <path d="M262 173H434M278 179V268M417 179V268M278 173V121H417V173M278 140H417" fill="none" />
+      </g>
+      <PersonAt who="Nina" x={141} y={271} scale={.83} bend />
+      <PersonAt who="Maks" x={60} point={near ? true : 'far'} />
+    </> : <>
       <PersonAt who="Nina" x={simple ? 135 : 65} scale={.96} />
-    </g>
-    {!simple && <PersonAt who="Maks" x={near && near !== 'Cat' ? 176 : 210} flip={!!near && near !== 'Cat'} point={!near || near === 'Cat'} />}
-    {!simple && (!near || near === 'Cat') && <g stroke="#733b26" strokeWidth="13">
-      <path d="M262 173H434M278 179V268M417 179V268M278 173V121H417V173M278 140H417" fill="none" />
-    </g>}
+      {!simple && <PersonAt who="Maks" x={176} flip />}
+    </>}
     {near && subject(near, true)}
     {arrows && <g stroke={ivory} strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d="M245 117V204M224 179L245 204L266 179M520 222L550 169M526 174L550 169L556 193" />
     </g>}
-    {phone && <g transform="translate(121 197) rotate(8) scale(.92)">
+    {phone && <g transform="translate(121 196) rotate(8) scale(1.05)">
       <rect x="-47" y="-70" width="94" height="140" rx="17" fill={ink} />
       <path d="M-39 -57H39V55H-39Z" fill={ivory} />
-      <g transform="translate(0 -57) scale(.71)"><Head who="Olena" /></g><Cocoa y={50} scale={.33} />
+      <g transform="translate(0 -57) scale(.71)"><Head who="Olena" /></g>
+      <path d="M-39 1H39" stroke={ink} strokeWidth="4" />
+      <Cocoa y={50} scale={.33} />
     </g>}
   </Scene>;
 }
@@ -270,9 +298,15 @@ export function Table({ window, cocoa, family, reverse }: {
     <PersonAt who="Nina" x={cocoa ? 496 : 68} point={cocoa} flip={cocoa} />
     <PersonAt who="Maks" x={cocoa ? 106 : 173} flip={!cocoa} />
     <path d="M28 211H572V285H28Z" fill="#af542d" stroke="#783521" strokeWidth="8" />
+    {cocoa && <rect x="162" y="115" width="265" height="143" rx="4" fill="var(--art-sky)" stroke={ivory} strokeWidth="12" />}
     {reverse ? <Cat x={293} y={244} /> : <Juice x={cocoa ? 224 : family ? 366 : 300} y={238} scale={.6} />}
-    {cocoa && <Cocoa x={368} y={238} scale={.65} />}
-    {family && <path d="M58 127V194M36 171L58 194L80 171M462 222L520 150M488 151L520 150L523 184"
+    {cocoa && <>
+      <Cocoa x={345} y={238} scale={.65} />
+      <path d="M445 159L409 178" stroke={looks.Nina[0]} strokeWidth="18" strokeLinecap="round" />
+      <circle cx="408" cy="179" r="10" fill={skin} />
+      <path d="M408 179L382 191" stroke={skin} strokeWidth="8" strokeLinecap="round" />
+    </>}
+    {family && <path d="M231 127V194M209 171L231 194L253 171M462 222L520 150M488 151L520 150L523 184"
       fill="none" stroke="#115389" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />}
   </Scene>;
 }
@@ -329,6 +363,7 @@ export function Cafe({ role, hand = false, two, served }: { served?: boolean; ro
     <path d="M231 191H600V285H231Z" fill="#af542d" stroke="#783521" strokeWidth="9" />
     <path d="M238 224H600" stroke={gold} strokeWidth="8" strokeDasharray="12 10" />
     {two && <Cocoa x={494} y={187} scale={.58} />}
+    {!hand && !served && <path d="M243 181L276 158" stroke={skin} strokeLinecap="round" strokeWidth="9" />}
     <Juice x={hand || served ? 236 : 310} y={181} scale={.53} />
   </Scene>;
 }
@@ -345,6 +380,7 @@ export function Bench({ focus }: { focus: number }) {
     <PersonAt who="You" x={81} /><PersonAt who="Olena" x={237} hold />
     <Juice x={322} y={172} scale={.47} /><PersonAt who="Partner" x={406} flip />
     {focus === 4 && <>
+      <rect x="24" y="31" width="112" height="248" rx="20" fill="none" stroke="#ffda43" strokeWidth="9" />
       <circle cx="237" cy="93" r="64" fill="none" stroke="#ffda43" strokeWidth="10" />
       <circle cx="371" cy="46" r="35" fill={ivory} />
       <text x="371" y="60" fontSize="55" fontWeight="bold" textAnchor="middle" fill={ink}>а</text>

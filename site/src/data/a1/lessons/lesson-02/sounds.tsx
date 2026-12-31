@@ -32,14 +32,12 @@ export const words = {
   call: clip('zvaty', 'зва́ти', 'to call'),
   and: clip('a', 'а', 'and, but'),
   cocoa: clip('kakao', 'кака́о', 'cocoa'),
-  tomato: clip('tomat', 'тома́т', 'tomato (usually помідо́р)'),
-  secondTomato: clip('pomidor', 'помідо́р', 'tomato'),
 };
 const syllables = ['ма', 'та', 'то', 'кі', 'но', 'се', 'ло'].map((uk, i) =>
   clip(['ma', 'ta', 'to', 'ki', 'no', 'se', 'lo'][i], uk, 'syllable'));
 export const commands = {
   listen: clip('slukhaite', 'Слу́хайте.', 'Listen.'),
-  repeat: clip('povtoriuite', 'Повто́рюйте.', 'Repeat.'),
+  repeat: clip('povtoriuite', 'Повторі́ть.', 'Repeat.'),
   read: clip('chytaite', 'Чита́йте.', 'Read.'),
   write: clip('pyshit', 'Пиші́ть.', 'Write.'),
 };
@@ -90,6 +88,8 @@ export const lines = {
   stressKey: clip('stress-key', 'кіно́ — Оле́на — село́ — лі́то', 'cinema — Olena — village — summer'),
   priceMum: clip('price-mum', 'ціна́ — ма́ма', 'price — Mum'),
   welcome: expression(welcome),
+  myName: clip('mene-zvaty', 'Мене́ зва́ти …', 'My name is …'),
+  please: expression(clip('bud-laska', 'Будь ла́ска!', 'Please / Here you are')),
   name: clip('yak-vas-zvaty', 'Як вас зва́ти?', 'What’s your name?'),
   mumHere: clip('mama-tut', 'Ма́ма тут.', 'Mum’s here.'),
   dadThere: clip('tato-tam', 'Та́то там.', 'Dad’s over there.'),
@@ -145,7 +145,7 @@ export const lines = {
   villagePoppy: clip('village-poppy', 'Це село́. А це мак.', 'This is a village. And this is a poppy.'),
   andMum: clip('and-mom', 'Та́то там. А ма́ма?', 'Dad’s over there. What about Mum?'),
   catJuice: clip('kit-sik', 'кіт — сік', 'cat — juice'),
-  poppyTomato: clip('mak-tomat', 'мак — тома́т', 'poppy — tomato'),
+  poppyCocoa: clip('mak-kakao', 'мак — кака́о', 'poppy — cocoa'),
   olenaAndCat: clip('olena-and-cat', 'Це Оле́на, а це кіт.', 'This is Olena, and this is a cat.'),
   reversePlaces: clip('reverse-places', 'Та́то тут, а ма́ма там.', 'Dad’s here, but Mum’s over there.'),
   catOlena: clip('cat-olena', 'Кіт тут, а Оле́на там.', 'The cat’s here, but Olena’s over there.'),
@@ -221,7 +221,7 @@ export const talks = {
     [nina, 'Сік там?', 'Is the juice over there?'], [maks, 'Ні, сік тут.', 'No, the juice is here.'],
   ]),
   yourName: conversation('your-name', [
-    [olena, lines.name.uk, lines.name.en], [learner, 'Мене́ зва́ти …', 'My name is …'],
+    [olena, lines.name.uk, lines.name.en], [learner, lines.myName.uk, lines.myName.en],
   ]),
   fix: conversation('fix', [
     [nina, ...juiceQuestion], [maks, lines.noJuiceCocoa.uk, lines.noJuiceCocoa.en],
@@ -272,8 +272,8 @@ export const talks = {
 };
 
 const sources: Record<string, string[]> = {
-  '01': ['pyshit', 'pomidor', 'kit', 'mama', 'tato', 'ni', 'tak', 'tut', 'sik', 'olena', 'vas', 'yak-vas-zvaty',
-    'kakao', 'tomat', 'ma', 'ta', 'to', 'mama-tut', 'tato-tam', 'chytaite', 'slukhaite', 'povtoriuite', 'mama-tam', 'tato-tut'],
+  '01': ['pyshit', 'kit', 'mama', 'tato', 'ni', 'tak', 'tut', 'sik', 'olena', 'vas', 'yak-vas-zvaty', 'mene-zvaty',
+    'kakao', 'ma', 'ta', 'to', 'mama-tut', 'tato-tam', 'chytaite', 'slukhaite', 'mama-tam', 'tato-tut'],
   '03': ['ne'],
   '04': ['yak'],
   '08': ['mene', 'zvaty'],
@@ -281,5 +281,11 @@ const sources: Record<string, string[]> = {
 const reused = Object.fromEntries(Object.entries(sources).flatMap(([number, ids]) => ids.map(id => [id, number])));
 const all = [...vocabulary, ...placeOptions.flat(), ...Object.values(commands), ...Object.values(lines),
   ...Object.values(talks).flatMap(({ take, lines }) => [take, ...lines.map(item => item.line)])];
-export const paths = Object.fromEntries(all.map(({ id }) => [id, `/audio/a1/lesson-${reused[id] ?? '02'}/${id}.mp3`]));
-export const readings = {};
+export const paths = {
+  ...Object.fromEntries(all.map(({ id }) => [id, `/audio/a1/lesson-${reused[id] ?? '02'}/${id}.mp3`])),
+  povtoriuite: '/audio/a1/lesson-01/povtorit.mp3',
+  a: '/audio/a1/lesson-01/anna-a.mp3',
+  commonsI: '/audio/a1/lesson-01/vowel-i.mp3',
+};
+// The isolated vowel by Anna takes precedence as soon as the new file arrives.
+export const readings = { 'vowel-i': 'commonsI' };

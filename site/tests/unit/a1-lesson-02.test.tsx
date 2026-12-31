@@ -16,7 +16,8 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords from '@site/src/components/TypeWords';
 import { alphabet as firstAlphabet, exercises as firstExercises } from '@site/src/data/a1/lessons/lesson-01/lesson';
 import * as data from '@site/src/data/a1/lessons/lesson-02/lesson';
-import { Counter, Guess, Juice, LastPicture, PictureMatch, Sounds } from '@site/src/data/a1/lessons/lesson-02/Trial';
+import Trial, { Counter, Guess, Juice, LastPicture, PictureMatch, Sounds } from '@site/src/data/a1/lessons/lesson-02/Trial';
+import list from '@site/src/data/a1/lessons/lesson-02/words-2.json';
 import { paths, vocabulary } from '@site/src/data/a1/lessons/lesson-02/sounds';
 import { Speech } from '@site/src/trail-post/lesson/Speech';
 import { numberExercises, parseProse, type ProseToken } from '@site/src/trail-post/lesson/lesson';
@@ -341,12 +342,51 @@ test('defect class: at night the picture on the wall loses the red flowers the t
 describe('Spoken lesson 2', () => {
   afterEach(() => vi.unstubAllGlobals());
 
+  test('the review plays each word in its intended context and preserves human recordings outside dialogue', () => {
+    const { container } = render(<Trial files={paths} sources={paths} />);
+    const review = container.querySelector<HTMLElement>('#words')!;
+    expect(review).not.toBeNull();
+    const entries = within(review).getAllByRole('button');
+    const items = list.groups.flatMap(group => group.items);
+    expect(entries).toHaveLength(items.length);
+    items.forEach((item, index) => {
+      expect(entries[index]).toHaveTextContent(item.uk);
+      expect(entries[index]).toHaveTextContent(item.en);
+      expect(entries[index]).toHaveAttribute('data-say');
+      if (item.picture) expect(entries[index].querySelector('svg')).not.toBeNull();
+    });
+    const filesFor = (uk: string) => entries.filter((_, i) => items[i].uk === uk).map(button => button.getAttribute('data-say'));
+    expect(filesFor('тут')).toEqual(['/audio/a1/lesson-01/mama-tut.mp3']);
+    expect(filesFor('там')).toEqual(['/audio/a1/lesson-01/tato-tam.mp3']);
+    expect(filesFor('Дя́кую!')).toEqual(['/audio/a1/lesson-02/diakuiu.mp3']);
+    expect(new Set(filesFor('Будь ла́ска!'))).toEqual(new Set(['/audio/a1/lesson-02/you-are-welcome.mp3']));
+    expect(container.querySelector('#thanks .dialogue .face')).toHaveAttribute('data-say', '/audio/a1/lesson-02/thanks-1.mp3');
+  });
+
+  test('covering the memory words leaves their instructions, writing pad and model available', () => {
+    const { container } = render(<Trial files={paths} />);
+    const part = within(container.querySelector<HTMLElement>('#cat')!);
+    const hide = part.getByRole('button', { name: 'Hide words' });
+    const target = document.getElementById(hide.getAttribute('aria-controls')!)!;
+    expect(target).toHaveTextContent('кіт');
+    fireEvent.click(hide);
+    expect(target).not.toBeVisible();
+    expect(part.getByText(/Cover the words/)).toBeVisible();
+    fireEvent.click(part.getByRole('button', { name: /Write$/ }));
+    fireEvent.click(part.getByRole('button', { name: 'Show a sample answer' }));
+    expect(part.getByRole('img', { name: 'Joins in кіт' })).toBeVisible();
+    fireEvent.click(part.getByRole('button', { name: 'Show words' }));
+    expect(target).toBeVisible();
+  });
+
   test('the café prompts keep both transcripts hidden and pass the next turn to the correct side of the counter', () => {
     const takes: { url: string; onended?: () => void }[] = [];
     vi.stubGlobal('Audio', class {
       constructor(public url: string) { takes.push(this); }
       play = async () => {};
       pause = vi.fn();
+      removeAttribute = vi.fn();
+      load = vi.fn();
     });
     for (const customer of [true, false]) {
       const { container, unmount } = render(<Speech files={paths} sources={paths} words={vocabulary}>
@@ -374,12 +414,14 @@ describe('Spoken lesson 2', () => {
     }
   });
 
-  test('the listening quiz plays the hidden word and reveals its meaning only after a choice', () => {
-    const heard: string[] = [];
+  test('the listening quiz plays the hidden word and keeps its meaning hidden through the first miss', () => {
+    const heard: { url: string; onended?: () => void }[] = [];
     vi.stubGlobal('Audio', class {
-      constructor(url: string) { heard.push(url); }
+      constructor(public url: string) { heard.push(this); }
       play = async () => {};
       pause = vi.fn();
+      removeAttribute = vi.fn();
+      load = vi.fn();
     });
     render(<Speech files={paths} sources={paths} words={vocabulary}><Juice /></Speech>);
     const prompts = screen.getAllByRole('button', { name: 'Narrator. Play the prompt' });
@@ -389,16 +431,18 @@ describe('Spoken lesson 2', () => {
     prompts.forEach((prompt, i) => {
       const exercise = prompt.closest('fieldset')!;
       fireEvent.click(prompt);
+      act(() => heard.at(-1)?.onended?.());
       expect(exercise.querySelector('[data-say], [role=status], small')).toBeNull();
       const choices = within(exercise).getAllByRole('button').filter(button => button !== prompt);
       fireEvent.click(choices[1 - answers[i]]);
       const feedback = within(exercise).getByRole('status');
       expect(feedback).toHaveTextContent('Try again');
-      expect(within(feedback).getByText(meanings[i])).toBeVisible();
+      expect(within(exercise).queryAllByText(meanings[i])).toHaveLength(0);
       fireEvent.click(choices[answers[i]]);
-      expect(feedback).toHaveTextContent('Correct');
+      expect(within(exercise).getByRole('status')).toHaveTextContent('Correct');
+      expect(within(exercise).getAllByText(meanings[i])[0]).toBeVisible();
     });
-    expect(heard.map(file)).toEqual(['ni.mp3', 'sik.mp3', 'ne.mp3', 'kit.mp3']);
+    expect(heard.map(take => file(take.url))).toEqual(['ni.mp3', 'sik.mp3', 'ne.mp3', 'kit.mp3']);
   });
 
   test('each picture correction accepts a retry and the dialogue waits for all three pairs', () => {
@@ -414,8 +458,11 @@ describe('Spoken lesson 2', () => {
       expect(pair.queryByRole('status')).toBeNull();
       fireEvent.click(choices[1 - answer]);
       expect(pair.getByRole('status')).toHaveTextContent('Try again');
-      expect(pair.getByRole('status')).toHaveTextContent(correct);
+      expect(pair.getByRole('status')).not.toHaveTextContent(correct);
       fireEvent.click(choices[answer]);
+      expect(pair.getByRole('status')).toHaveTextContent('Correct');
+      expect(pair.getByRole('status')).toHaveTextContent(correct);
+      fireEvent.click(choices[1 - answer]);
       expect(pair.getByRole('status')).toHaveTextContent('Correct');
     }
     expect(model()).toBeEnabled();
@@ -429,6 +476,8 @@ describe('Spoken lesson 2', () => {
       onended?: () => void;
       play = async () => {};
       pause = vi.fn();
+      removeAttribute = vi.fn();
+      load = vi.fn();
     });
     const { container } = render(<Speech files={paths} words={vocabulary}><Guess /></Speech>);
     const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
@@ -454,6 +503,8 @@ describe('Spoken lesson 2', () => {
     expect(container.innerHTML).not.toMatch(/люк|лук|hatch|bow/iu);
     choose(3);
     expect(within(pairs[3]).getByRole('status')).toHaveTextContent('Try again');
+    expect(container.innerHTML).not.toMatch(/люк|лук|hatch|bow/iu);
+    choose(3);
     expect(screen.getByRole('img', { name: 'Hatch' })).toBeVisible();
     expect(screen.getByRole('img', { name: 'Bow' })).toBeVisible();
     expect(container).toHaveTextContent('люк');

@@ -14,7 +14,14 @@
   table { width: 100%; text-align: left; border-collapse: collapse; }
   td, th { padding: .2rem .4rem; border-bottom: 1px solid var(--rule); }
   td .word { font-size: 1.22rem; }
-  .fixed-photo > figure { position: sticky; top: 3.9rem; align-self: start; z-index: 1; background: var(--paper); }
+  .drink-pair { display: flex; }
+  .drink-pair .tile { width: 50%; }
+  .reference > :first-child { align-self: start; }
+  #olena > figure { max-width: 29rem; }
+  .album-pair { padding: .3rem; background: #fff2cd; border: 2px solid #783521; border-radius: .4rem; }
+  .album-pair .tile { border-radius: .1rem; }
+  .review-word:disabled { opacity: 1; }
+  .review-word:disabled [lang] { text-decoration: none; }
   .copy { text-align: center; }
   .read-turn .portrait { width: 2rem; height: 2rem; }
   .read-turn { display: flex; gap: .55rem; margin-block: .2rem; align-items: center; }
@@ -23,7 +30,7 @@
   .drinks:has(.turn:nth-of-type(-n+2)[data-speaking=true]) figure:first-child,
   .drinks:has(.turn:nth-of-type(n+3)[data-speaking=true]) figure:last-child { outline: 4px solid var(--gold); border-radius: .6rem; }
   .price .tile { width: 9rem; }
-  .price :is(.glass,.tag) { fill: none; }
+  .tile :is(.glass,.tag) { fill: none; }
   .price:has(.turn[data-speaking=true]) .glass { stroke: #fbbc18; stroke-width: 9px; }
   .price:has(.turn[data-speaking=true]) .tag { stroke: #fbbc18; stroke-width: 9px; animation: show-tag .45s step-end; }
   .cafe-steps .picture { display: none; }
@@ -72,7 +79,7 @@
     .reader { row-gap: 0; }
     .reader.short .turn > div { display: block; }
     .reader.short .turn:only-child > div { display: flex; }
-    .quiz .choice, .fixed-photo .choice, .correction .choice { font-size: 1.08rem; padding-inline: .5rem; }
+    .quiz .choice, .reference .choice, .correction .choice { font-size: 1.08rem; padding-inline: .5rem; }
     .quiz .prompt { font-size: 1.1rem; }
     .quiz fieldset:not(:has(.feedback)) .option { padding-block: 0; }
     .question:not(:has(.feedback)) legend { float: left; margin-top: .55rem; }
@@ -107,8 +114,7 @@
     .read-turn .portrait { width: 1.8rem; height: 1.8rem; }
     .question .option .choice { min-width: 44px; }
     .reader .turn .face { min-width: 44px; }
-    .review td { padding-block: .1rem; }
-    .review .word { font-size: 1.05rem; }
+    #review .word { font-size: 1.05rem; }
   }
 }
 @keyframes show-tag { from { stroke: none; } }
