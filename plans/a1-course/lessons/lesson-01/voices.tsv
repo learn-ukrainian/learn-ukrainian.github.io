@@ -113,7 +113,6 @@ mama-tam	Ма́ма там.	computer-Leda	https://ai.google.dev/gemini-api/docs/
 mama-tut	Ма́ма тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 mama-tut-q	Ма́ма тут?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 marta	Ма́рта	Tohaomg	https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%9C%D0%B0%D1%80%D1%82%D0%B0.wav	—	—	https://creativecommons.org/licenses/by-sa/4.0/
-marta-ask	Як вас зва́ти?	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 marta-back	А як вас зва́ти?	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 marta-name	Мене́ зва́ти Ма́рта.	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 meet-1	До́брий день!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -122,8 +121,7 @@ meet-3	Мене́ зва́ти Ма́рта. А як вас зва́ти?	comput
 meet-4	Мене́ зва́ти Оле́г.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 meet-5	Ду́же приє́мно!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 oleh	Оле́г	computer-Leda	none exists	—	—	—
-oleh-pleased	Ду́же приє́мно!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-povtoriuite	Повто́рюйте.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
+povtorit	Повторі́ть.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 pryiemno	приє́мно	computer-Leda	none exists	—	—	—
 read-1	Та́то тут?	computer-Autonoe	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 read-2	Так, та́то тут.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -145,7 +143,6 @@ your-turn-5	Мене́ зва́ти Оле́г.	computer-Puck	https://ai.google.
 your-turn-6	Ду́же приє́мно!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 conversation-lesson-01-introduce	Як вас зва́ти? Мене́ зва́ти Оле́г. Ду́же приє́мно! Мене́ зва́ти Ма́рта.	computer-Leda and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 conversation-lesson-01-mates	Приві́т! Приві́т!	computer-Achird and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-conversation-lesson-01-wave	Приві́т! Приві́т!	computer-Achernar and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 dad-poppy	Та́то тут. Мак там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 introduce-1	Як вас зва́ти?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 introduce-2	Мене́ зва́ти Оле́г.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -155,8 +152,6 @@ mates-2	Приві́т!	computer-Puck	https://ai.google.dev/gemini-api/docs/spee
 name-marta	Мене́ зва́ти Ма́рта.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 name-oleh	Мене́ зва́ти Оле́г.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 variant	Варіа́нт	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-%D0%B2%D0%B0%D1%80%D1%96%D0%B0%D0%BD%D1%82.ogg	—	—	https://creativecommons.org/licenses/by/3.0/us/
-wave-1	Приві́т!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-wave-2	Приві́т!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 you-name-marta	Мене́ зва́ти Ма́рта.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 conversation-lesson-01-phone	Та́то тут? Так, та́то тут. Ма́ма тут? Так, ма́ма тут.	computer-Autonoe and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 mak-tam	Мак там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—

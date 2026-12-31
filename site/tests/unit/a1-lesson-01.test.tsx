@@ -22,7 +22,7 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
-import { Greetings, Stress } from '@site/src/data/a1/lessons/lesson-01/Trial';
+import Trial, { Greetings, Stress } from '@site/src/data/a1/lessons/lesson-01/Trial';
 import { WordList } from '@site/src/data/a1/lessons/lesson-01/WordList';
 import { MyWords } from '@site/src/trail-post/lesson/MyWords';
 import wordList from '@site/src/data/a1/lessons/lesson-01/words-1.json';
@@ -777,6 +777,45 @@ describe('Spoken lesson 1', () => {
     expect(first.getByRole('status')).toHaveTextContent('Correct');
   });
 
+  test('both opening controls play Anna’s greeting and leave the learner a silent turn', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}><Greetings /></Speech>);
+    const greeting = container.querySelector<HTMLElement>('.speak-pause')!;
+    for (const name of ['Play ' + words.hi.uk, words.hi.uk]) {
+      fireEvent.click(within(greeting).getByRole('button', { name }));
+      expect(takes.at(-1)!.url).toBe(data.say('pryvit').url);
+      expect(greeting.querySelector('[data-ready=true]')).toBeNull();
+      act(() => takes.at(-1)!.onended!());
+      expect(greeting.querySelector('[data-ready=true]')).toBeVisible();
+    }
+    fireEvent.click(screen.getAllByRole('button', { name: 'Show a sample answer' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Play ' + words.hi.uk })[1]);
+    expect(takes.map(take => take.url)).toEqual(Array(3).fill(data.say('pryvit').url));
+  });
+
+  test('isolated choices and practice samples use human recordings while dialogues keep the cast', () => {
+    const { container } = render(<Trial files={paths} />);
+    const names = container.querySelector<HTMLElement>('#names')!;
+    for (const item of names.querySelectorAll('fieldset')) {
+      for (const button of within(item).getAllByRole('button', { name: /^(Play the prompt|Reply [12])$/ })) fireEvent.click(button);
+    }
+    const clips = takes.map(take => take.url);
+    const hello = paths['dobryi-den'], ask = paths['yak-vas-zvaty'], pleased = paths['duzhe-pryiemno'];
+    expect(clips).toEqual([
+      hello, hello, paths['meet-4'],
+      ask, pleased, paths['meet-4'],
+      paths['marta-name'], pleased, ask,
+    ]);
+    const speak = within(container.querySelector<HTMLElement>('#speak')!);
+    for (const group of [within(names), speak]) {
+      for (const button of group.getAllByRole('button', { name: /^Play sample answer/ })) fireEvent.click(button);
+    }
+    expect(takes.slice(clips.length).map(take => take.url)).toEqual([
+      ask, paths['introduce-3'], hello, paths['your-turn-4'], pleased, paths.pryvit,
+    ]);
+    fireEvent.click(within(names).getByText(/Play the conversation/));
+    expect(takes.at(-1)!.url).toBe(paths[meeting.take.id]);
+  });
+
   test('the greeting key follows both situations and replays the answers in order after both attempts', () => {
     const { container } = render(<Speech files={paths} words={vocabulary}><Greetings /></Speech>);
     const questions = container.querySelectorAll('fieldset');
@@ -982,13 +1021,22 @@ describe('Spoken lesson 1', () => {
     expect(takes.at(-1)!.url).toBe(paths.mama);
   });
 
+  test('all ten repeat instructions play the same one-word request, including the review card', () => {
+    const { container } = render(<Trial files={paths} />);
+    const cues = Array.from(container.querySelectorAll<HTMLButtonElement>('button'))
+      .filter(button => button.textContent.includes('Повторі́ть.'));
+    expect(cues).toHaveLength(10);
+    for (const cue of cues) fireEvent.click(cue);
+    expect(takes.map(take => take.url)).toEqual(Array(10).fill('/audio/a1/lesson-01/povtorit.mp3'));
+  });
+
   test('the word list shows meanings immediately and plays the assigned line, including questions and words in context', () => {
     render(<Speech files={paths} words={vocabulary}><WordList /></Speech>);
     const recordings = [
       'pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'marta-back', 'duzhe-pryiemno',
       'mama', 'tato', 'tut', 'tak', 'mama-tut', 'mama-tut-q', 'tak-mama-tut',
       'tato-tam', 'mak', 'kakao', 'oko-kakao', 'kava-anna', 'family-3', 'read-3',
-      'yak', 'vas-natural', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtoriuite', 'chytaite', 'pyshit',
+      'yak', 'vas-natural', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtorit', 'chytaite', 'pyshit',
     ];
     const entries = wordList.groups.flatMap(group => group.items);
     const buttons = screen.getAllByRole('button');
@@ -1021,7 +1069,7 @@ describe('Spoken lesson 1', () => {
       <Question number={1} heard={martaAsk} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={1} reply={oleh} />
     </Speech>);
     for (const button of screen.getAllByRole('button', { name: /^(Play the prompt|Reply [12])$/ })) fireEvent.click(button);
-    expect(takes.map(take => take.url)).toEqual([paths['marta-ask'], paths['meet-2'], paths['meet-4']]);
+    expect(takes.map(take => take.url)).toEqual([paths['yak-vas-zvaty'], paths['meet-2'], paths['meet-4']]);
     expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}|What's your name|My name is/u);
     fireEvent.click(screen.getByRole('button', { name: 'Choose reply 1' }));
     expect(screen.getByRole('status')).toHaveTextContent('Try again');
@@ -1075,7 +1123,7 @@ describe('Spoken lesson 1', () => {
     </Speech>);
     expect(container.querySelector('[data-say]')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Choose reply 2' }));
-    expect(screen.getByRole('button', { name: 'Play Як вас зва́ти?' })).toHaveAttribute('data-say', paths['marta-ask']);
+    expect(screen.getByRole('button', { name: 'Play Як вас зва́ти?' })).toHaveAttribute('data-say', paths['yak-vas-zvaty']);
     expect(screen.getByRole('button', { name: 'вас' })).toHaveAttribute('data-say', '/audio/a1/lesson-01/vas-natural.mp3');
   });
 

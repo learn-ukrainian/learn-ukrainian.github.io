@@ -26,7 +26,7 @@ export const words = {
   marta: clip('marta', 'Ма́рта', 'Marta'),
   oleh: clip('oleh', 'Оле́г', 'Oleh'),
   a: clip('anna-a', 'а', 'vowel'),
-  and: clip('a', 'а', 'and, what about…?'),
+  and: clip('anna-a', 'а', 'and, what about…?'),
   o: clip('anna-o', 'о', 'vowel'),
   u: clip('anna-u', 'у', 'vowel'),
   learner: clip('vy', 'Ви', 'You'),
@@ -37,7 +37,7 @@ export const words = {
 };
 export const commands = {
   listen: clip('slukhaite', 'Слу́хайте.', 'Listen.'),
-  repeat: clip('povtoriuite', 'Повто́рюйте.', 'Repeat.'),
+  repeat: clip('povtorit', 'Повторі́ть.', 'Repeat.'),
   read: clip('chytaite', 'Чита́йте.', 'Read.'),
   write: clip('pyshit', 'Пиші́ть.', 'Write.'),
 };
@@ -90,8 +90,9 @@ export const lines = {
 };
 const exchange = (speaker: Speaker, line: Clip): Exchange => ({ speaker, line });
 export const reading = (line: Clip): Exchange => exchange(narrator, line);
-export const olehPleased = { ...lines.pleased, id: 'oleh-pleased' };
-export const martaAsk = exchange(marta, { ...lines.askName, id: 'marta-ask' });
+// An isolated prompt or sample uses the human recording. The same words
+// inside a dialogue stay with the actors in that conversation's single take.
+export const martaAsk = exchange(marta, lines.askName);
 export const martaName = exchange(marta, clip('marta-name', 'Мене́ зва́ти Ма́рта.', 'My name is Ма́рта.'));
 export const ownNames = [exchange(learner, { ...lines.nameMarta, id: 'you-name-marta' }),
   exchange(learner, { ...lines.nameOleh, id: 'you-name-oleh' })];
@@ -104,7 +105,8 @@ function conversation(name: string, turns: [Speaker, Clip][], starts: number[] =
   }));
   return { take, lines };
 }
-export const wave = conversation('wave', [[marta, words.hi], [learner, words.hi]], [0, 1.25]);
+export const wave = exchange(marta, words.hi);
+export const replyHi = exchange(learner, words.hi);
 export const mates = conversation('mates', [[friend, words.hi], [oleh, words.hi]], [0, 1.38]);
 export const introduce = conversation('introduce', [
   [learner, lines.askName], [oleh, lines.nameOleh],
@@ -163,12 +165,12 @@ const explore: Record<string, Clip> = {
 export const letters: Letter[] = alphabetRows.map(([upper, lower, , video]) => ({
   upper, lower, video, today: upper in examples, word: examples[upper] ?? explore[upper], sound: sounds[upper],
 }));
-const conversations = [wave, mates, shop, family, meeting, read, yours, introduce, phone];
+const conversations = [mates, shop, family, meeting, read, yours, introduce, phone];
 const people = [marta, oleh, friend, bookseller, visitor, daughter, son];
 export const vocabulary = [...Object.values(words), ...Object.values(explore), ...people.map(p => p.label)];
-const all: Clip[] = [...vocabulary, ...Object.values(commands), ...Object.values(lines), olehPleased, martaAsk.line, martaName.line,
+const all: Clip[] = [...vocabulary, ...Object.values(commands), ...Object.values(lines), martaName.line,
   ...ownNames.map(item => item.line), ...conversations.flatMap(group => [group.take, ...group.lines.map(item => item.line)])];
-const otherLessons: Record<string, string> = { mak: '02', tam: '03', yak: '04', dobryi: '04', druh: '04', duzhe: '05', mene: '08', zvaty: '08', a: '08', vy: '10' };
+const otherLessons: Record<string, string> = { mak: '02', tam: '03', yak: '04', dobryi: '04', druh: '04', duzhe: '05', mene: '08', zvaty: '08', vy: '10' };
 export const paths = Object.fromEntries(all.filter(clip => clip.id && !clip.drill).map(({ id }) => [id, `/audio/a1/lesson-${otherLessons[id] ?? '01'}/${id}.mp3`]));
 
 // Keep missing clips silent until the recording by the intended speaker is available.
