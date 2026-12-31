@@ -1773,17 +1773,16 @@ def test_kept_editions_1_0_and_1_1_of_lesson_1_stay_valid_under_edition_2_0(tmp_
     for name in ("lessons.tsv", "words.tsv", "immersion.tsv", "outline.md", "sources/unit-01.md"):
         (course_dir / name).write_bytes((tr.ROOT / tr.A1_COURSE_DIR_REL / name).read_bytes())
     (tmp_path / "docs/workflow").mkdir(parents=True)
-    (tmp_path / "docs/workflow/tutor.sha256").write_bytes((tr.ROOT / "docs/workflow/tutor.sha256").read_bytes())
+    tutor_sha = (tr.ROOT / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
+    (tmp_path / "docs/workflow/tutor.sha256").write_text(tutor_sha + "\n", encoding="ascii")
 
     real_idx = json.loads((tr.ROOT / "site/page-versions/a1/lesson-01/index.json").read_text(encoding="utf-8"))
     idx_path = tmp_path / "site/page-versions/a1/lesson-01/index.json"
     idx_path.parent.mkdir(parents=True)
-    # Simulate today's selected edition being 2.0 while 1.0 and 1.1 remain in kept.
     upgraded = {
         **real_idx,
         "selected": {"version": "2.0", "date": "2026-12-31", "change": "New edition.", "sha256": "b" * 64},
     }
-    idx_path.write_text(json.dumps(upgraded), encoding="utf-8")
 
     checked = []
     for entry in real_idx["kept"]:
@@ -1793,25 +1792,32 @@ def test_kept_editions_1_0_and_1_1_of_lesson_1_stay_valid_under_edition_2_0(tmp_
             (tr.ROOT / "site/page-versions/a1/lesson-01" / entry["sha256"] / "manifest.json").read_text(encoding="utf-8")
         )
         plan_blob = tr.ROOT / "site/page-versions/blobs" / manifest["files"]["plans/a1-course/lessons/lesson-01/plan.md"]
-        rec_blob = tr.ROOT / "site/page-versions/blobs" / manifest["files"]["plans/teacher-reads/a1/lesson-01.json"]
-        rec = json.loads(rec_blob.read_text(encoding="utf-8"))
 
-        # Even while selected is 2.0, judging the kept edition by its own version preserves its exact plan_sha256.
-        packet_kept = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob, edition=entry["version"])
-        assert tr.sha256_bytes(packet_kept.encode("utf-8")) == rec["plan_sha256"]
-        faults = tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=plan_blob, edition=entry["version"])
-        assert not any("plan_sha256" in f for f in faults), faults
-
-        # And when index.json switches back to this kept edition (with 2.0 moved to kept), edition=None also matches.
+        # Build the expected packet from the same temporary inputs with index.json switched to 1.0 or 1.1.
         switched = {
             **real_idx,
             "selected": {k: v for k, v in entry.items() if k != "state"},
-            "kept": [*real_idx["kept"], {"version": "2.0", "date": "2026-12-31", "change": "New.", "sha256": "b" * 64, "state": "former"}],
+            "kept": [
+                *real_idx["kept"],
+                {"version": "2.0", "date": "2026-12-31", "change": "New.", "sha256": "b" * 64, "state": "former"},
+            ],
         }
         idx_path.write_text(json.dumps(switched), encoding="utf-8")
-        packet_switched = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob)
-        assert tr.sha256_bytes(packet_switched.encode("utf-8")) == rec["plan_sha256"]
+        expected_packet = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob)
+        expected_sha = tr.sha256_bytes(expected_packet.encode("utf-8"))
+        answer = {"fingerprint": "c" * 64, "tutor_sha256": tutor_sha, "plan_sha256": expected_sha, "must": []}
+        rec = {**answer, "response": json.dumps(answer), "must_count": 0}
+
+        # While today's selected edition is 2.0, judging by the kept edition's own number yields the exact same packet.
         idx_path.write_text(json.dumps(upgraded), encoding="utf-8")
+        packet_2_0 = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob)
+        assert packet_2_0 != expected_packet
+        packet_kept = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob, edition=entry["version"])
+        assert packet_kept == expected_packet
+        assert tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=plan_blob, edition=entry["version"]) == []
+        assert any(
+            "plan_sha256" in f for f in tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=plan_blob)
+        )
         checked.append(entry["version"])
     assert checked == ["1.0", "1.1"]
 

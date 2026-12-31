@@ -191,7 +191,9 @@ def test_uses_legacy_immersion_selects_rules_by_edition_threshold(
     assert errors == []
 
 
-@pytest.mark.parametrize("case", ["missing", "invalid-json", "wrong-schema", "wrong-page", "bad-version", "symlink"])
+@pytest.mark.parametrize(
+    "case", ["missing", "invalid-json", "wrong-schema", "wrong-page", "bad-version", "huge-version", "symlink"]
+)
 def test_uses_legacy_immersion_fails_closed_on_unreadable_edition_record(tmp_path: Path, case: str) -> None:
     """Defect class: a missing, broken, wrong-page or linked edition file silently grants new rules."""
     idx = tmp_path / "site/page-versions/a1/lesson-01/index.json"
@@ -212,6 +214,11 @@ def test_uses_legacy_immersion_fails_closed_on_unreadable_edition_record(tmp_pat
     elif case == "bad-version":
         idx.write_text(
             json.dumps({"schema": "page-versions.v1", "page": "a1/lesson-01", "selected": {"version": "2.0-beta"}, "kept": []}),
+            encoding="utf-8",
+        )
+    elif case == "huge-version":
+        idx.write_text(
+            json.dumps({"schema": "page-versions.v1", "page": "a1/lesson-01", "selected": {"version": "9" * 5000 + ".0"}, "kept": []}),
             encoding="utf-8",
         )
     elif case == "symlink":

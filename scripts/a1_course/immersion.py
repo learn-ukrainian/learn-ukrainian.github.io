@@ -55,11 +55,11 @@ def uses_legacy_immersion(
         version = edition if edition is not None else _read_edition_version(lesson, ROOT if root is None else root)
         if not (match := EDITION_RE.fullmatch(version)):
             raise ValueError(f"invalid version {version!r}")
-    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        return int(match.group(1) or 0) < 2
+    except (OSError, UnicodeDecodeError, ValueError, RecursionError) as exc:
         if errors is not None:
             errors.append(f"could not read edition record for a1/lesson-{lesson:02d}: {exc}")
         return True
-    return int(match.group(1) or 0) < 2
 
 
 EXPECTED_IMMERSION_HEADER = [
