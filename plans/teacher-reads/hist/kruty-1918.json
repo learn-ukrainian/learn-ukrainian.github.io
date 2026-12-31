@@ -14,8 +14,11 @@
   "response": "{\"fingerprint\": \"sha256-v2-b64:stLDOrAtFESrZzoUvrZtWJIkptcxWNCqbv9R7n-51hA\", \"plan_sha256\": \"51ec40be943867e8d8648b64d0fd0580419b91800c8719c22eb717f9605765c8\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
   "response_sha256": "551bd2116e67d17c6123bc677eeca1d5032992101a66b6d592c50b102fbf1e8d",
   "must_count": 0,
-  "recorded_at": "2026-12-31T13:33:58Z",
+  "recorded_at": "2026-12-31T17:57:05Z",
   "task": [
-    "hist27-rd-head7"
-  ]
+    "hist27-rd7h-kruty-1918"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T17:15:39Z"
+  }
 }

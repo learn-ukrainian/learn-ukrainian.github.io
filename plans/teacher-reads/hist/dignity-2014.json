@@ -14,8 +14,11 @@
   "response": "{\"fingerprint\": \"sha256-v2-b64:y8mN6CFl1eXQsOfgQVwrNjdX01CiKsvEAHdhtISakTY\", \"plan_sha256\": \"e7d1ef067b941414db466095c1130d2a856bb3d514857edf54c5b8675009b3c5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
   "response_sha256": "a519846aae844c44ee37918d11a3a154e9accac61e44681dfc30cc55dc1bfe59",
   "must_count": 0,
-  "recorded_at": "2026-12-31T13:33:58Z",
+  "recorded_at": "2026-12-31T17:57:05Z",
   "task": [
-    "hist27-rd-head7"
-  ]
+    "hist27-rd7h-dignity-2014"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T17:16:00Z"
+  }
 }
