@@ -105,3 +105,8 @@ the spring date to the public demands. Kravchuk’s denial concerns broadcasts.
 The museum’s account and the resignation letter can both be true. The eyewitness question moves with
 note 45. Kipiani distinguishes the report of mines from the result of the search. These findings
 supersede the earlier assessments of the election dates and Honchar in the second edition above.
+
+The [passages for notes 7, 22 and 45](sources.md#passages-for-the-draft-comparison) distinguish
+what Donii expected from what happened. The 161 votes concerned adding the demands to the agenda.
+The museum reports the burning of the card. The encyclopedia mentions Honchar’s resignation,
+and the excerpt from his statement gives no account of the card.
