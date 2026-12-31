@@ -115,7 +115,6 @@ export function layout(text: string) {
   const arrows: Arrow[] = [];
   let x = 0;
   let previous = '';
-  let connectingStroke: (typeof strokes)[number] | undefined;
   let right = 0;
   for (const char of text.replaceAll('\u0301', '')) {
     if (char === ' ') {
@@ -135,32 +134,36 @@ export function layout(text: string) {
       : 'C' + [point(step[0], step[1]), point(step[2], step[3]), point(step[4], step[5])].join(' ')).join('');
 
     // One SVG path per touchdown, even across a letter boundary (Янко pp. 65–66).
-    const hasTail = /[амтукМТК]/.test(previous);
-    const high = hasTail && /[тук]/.test(char);
+    const hasTail = /[амтукМК]/.test(previous);
+    const afterRoof = previous === 'Т';
+    const high = (hasTail || afterRoof) && /[тук]/.test(char);
     const low = hasTail && char === 'м';
     const foot = previous === 'о' && char === 'м';
-    if (hasTail && /[ао]/.test(char)) {
-      connectingStroke!.d += draw([[2,51,4,49,7,48]]);
+    // Before an oval the third leg's own tail reaches the oval, then the
+    // pen lifts for the roof. Never attach a following letter to the roof.
+    if ((hasTail || afterRoof) && /[ао]/.test(char)) {
+      strokes.at(afterRoof ? -2 : -1)!.d += draw([[2,51,4,49,7,48]]);
     } else if (high) {
-      connectingStroke!.d += draw([[4,47,7,40,10,36]]);
+      // After writing the roof, return to the tail tip. Low м already
+      // starts at this point, so only high entries need an extra lead.
+      if (afterRoof) {
+        const tip = point(0,53);
+        strokes.push({ start: tip, number: point(3,74), d: 'M' + tip });
+      }
+      strokes.at(-1)!.d += draw([[4,47,7,40,10,36]]);
       arrows.push([...point(2,50), -45]);
     }
     letter.parts.forEach(({ start, steps, number }, i) => {
       if (i === 0 && (high || low)) {
         // The hook starts exactly at the tail tip.
-        connectingStroke!.d += draw(steps);
-        return;
-      }
-      if (foot && i === 0) {
+        strokes.at(-1)!.d += draw(steps);
+      } else if (foot && i === 0) {
         const base = point(-12,60);
         strokes.push({ start: base, number: point(-6,74), d: 'M' + base + draw([[0,53], ...steps]) });
       } else {
         const at = point(...start);
         strokes.push({ start: at, number: point(...number), d: 'M' + at + draw(steps) });
       }
-      // Т reaches the next letter with leg three. Its roof comes after the
-      // tail extension and must never carry a joining line across the page.
-      if (char !== 'Т' || i !== 3) connectingStroke = strokes.at(-1);
     });
     for (const [ax, ay, angle] of letter.arrows) arrows.push([...point(ax, ay), angle]);
     x += letter.width;
