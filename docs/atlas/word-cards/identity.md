@@ -251,8 +251,8 @@ Senses are card-owned rows. Source sense units (`ulif:section:<id>` synonym grou
 
 `registry/atlas/identity/a1-v9-senses.json` gives each definition of a compiled A1 v9 card one `ws_` number and keeps every place where it was read. `scripts/atlas/a1_v9/sense_identity.py` allocates in a separate step; builds only read the file.
 
-- **What finds a meaning again:** the card, the dictionary table, the partition and the SHA-256 of the definition text. The article counts as the same when its row or its text is the same. The printed number is only displayed.
-- **What is held, with a reason:** a changed text, a split, a merge, one text twice, another partition, article or dictionary. A decision with evidence (`sense_rebind`, `sense_split`, `sense_merge`, `sense_retire`) settles it. A split has no default successor; a merge is followed.
+- **What finds a meaning again:** the card, and what the dictionary prints: the table, the stressed headword, the homonym number, the partition and the definition text (as SHA-256), which must agree exactly once on both sides. An unnumbered article counts only when no other article prints the same headword. The number of the meaning is only displayed, and the row in our store is only a place to look.
+- **What is held, with a reason:** a changed text, a split, a merge, one text twice, another headword, homonym number, partition or dictionary. A decision with evidence (`sense_rebind`, `sense_split`, `sense_merge`, `sense_retire`) settles it. A split has no default successor; a merge is followed.
 - **What stays apart:** the numbers minted earlier from other sources, and the `unsplit` holding senses. Aligning them with these meanings is a `sense_map` decision.
 
 ## 9. MWE identity

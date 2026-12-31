@@ -1,7 +1,8 @@
 """The lasting `ws_` number of each dictionary meaning on an A1 v9 card (#15282, identity.md §8).
 
-The number is random, given once and never reused. What finds it again is evidence: the card, the dictionary
-table, the partition and the SHA-256 of the definition text. The printed number (`s2.1`) is only displayed.
+The number is random, given once and never reused. What finds it again is evidence that the dictionary prints: the
+table, the stressed headword, the homonym number, the partition and the definition text (as SHA-256), on one card.
+The printed number of the meaning (`s2.1`) is only displayed, and the row of our store is only a place to look.
 
 Allocation (`update`, this file's command) writes the registry. A build (`attach`) only reads it: every meaning
 gets its number or the exact reason why it has none. What the evidence cannot prove stays held until a recorded
@@ -73,23 +74,36 @@ def meanings(record: dict[str, Any]) -> list[dict[str, Any]]:
     for sense in record.get("senses") or []:
         # A «Док. до X» meaning was read from the partner verb's article, not from the card's own.
         ref = sense.get("partner_ref")
-        table, article, sha, partition = (
-            (ref["target_source"], ref["target_id"], ref["target_sha256"], ref["target_partition"])
-            if ref
-            else (own.get("source"), own.get("id"), own.get("sha256"), own.get("partition"))
+        table, row, sha, partition, printed = (
+            (ref or own).get(("target_" if ref else "") + key)
+            for key in ("source", "id", "sha256", "partition", "printed")
         )
         out.append(
             {
                 "table": table,
-                "article": article,
+                "row": row,
                 "article_sha256": sha,
                 "partition": partition,
+                **{key: (printed or {}).get(key) for key in ("head", "homonym", "articles")},
                 "locator": sense.get("definition_locator"),
                 "number": str(sense.get("number")),
                 "definition_sha256": text_sha256(sense["definition"]) if sense.get("definition") else None,
             }
         )
     return out
+
+
+def another_article(old: dict[str, Any], new: dict[str, Any]) -> str | None:
+    """Why two readings may come from different articles, by what the dictionary prints; None when they do not."""
+    if old["article_sha256"] == new["article_sha256"]:
+        return None
+    if not old["head"] or old["head"] != new["head"]:
+        return "headword_changed"
+    if old["homonym"] != new["homonym"]:
+        return "homonym_number_changed"
+    if old["homonym"] is None and (old["articles"], new["articles"]) != (1, 1):
+        return "homonym_unnumbered"
+    return None
 
 
 def compare(
@@ -117,10 +131,8 @@ def compare(
             old = latest[same_text[0]]
             if old["table"] != unit["table"]:
                 reason = "dictionary_changed"
-            elif old["partition"] != unit["partition"]:
+            elif (reason := another_article(old, unit)) is None and old["partition"] != unit["partition"]:
                 reason = "partition_changed"
-            elif old["article"] != unit["article"] and old["article_sha256"] != unit["article_sha256"]:
-                reason = "article_changed"
         elif text in earlier:
             reason = "text_of_an_earlier_reading"
         else:

@@ -21,18 +21,23 @@ CARD = next(record for record in COMMITTED if record["card_id"] == "wc_ypzn1h33b
 A, B, C, D, E = (CARD["senses"][i]["definition"] for i in (0, 1, 3, 4, 5))
 EMPTY: dict[str, Any] = {"schema_version": sense_identity.SCHEMA, "cards": {}, "events": []}
 HOMONYM = {"partition": "БА́ЧИТИ¹"}
+HEADS = ("АРТИ́КУЛ", "АРТИКУ́Л", "АРТИ́КУЛ")
 
 
-def read(*texts: str, card_id: str = CARD["card_id"], article: int = 5703, **place: Any) -> dict[str, Any]:
+def printed(homonym: int | None = None, articles: int = 1, head: str = "ба́чити") -> dict[str, Any]:
+    return {"head": head, "homonym": homonym, "articles": articles}
+
+
+def read(*texts: str, card_id: str = CARD["card_id"], row: int = 5703, **place: Any) -> dict[str, Any]:
     """One card compiled from an article that numbers `texts` 1, 2, 3 …, through the real parser."""
     body = " ".join(f"{number}. {text}" for number, text in enumerate(texts, 1))
     text = f"бачити БА́ЧИТИ, чу, чиш, недок. {body} Джерело: СУМ-20"
-    source = {"table": "sum20_mirror_articles", "id": article, "headword": "бачити", "article_text": text}
+    source = {"table": "sum20_mirror_articles", "id": row, "headword": "бачити", "article_text": text}
     source["sha256"] = text_sha256(text)
     (part,) = dic.partitions(source, "бачити")
     block = dic.senses(source, part)
     assert [sense["definition"] for sense in block["senses"]] == list(texts)
-    identity = {**{key: block[key] for key in ("source", "id", "sha256", "partition")}, **place}
+    identity = {key: block[key] for key in ("source", "id", "sha256", "partition")} | {"printed": printed()} | place
     return {"card_id": card_id, "identity": {"dictionary": identity}, "senses": block["senses"]}
 
 
@@ -51,7 +56,6 @@ def settle(kind: str, sources: list[str], record: dict[str, Any], *texts: str, *
     return {"kind": kind, "from": sources, "to": units, "evidence": "e", "decided_by": "d", **extra}
 
 
-REPEATED = read(A, B, C, article=9)
 SPLIT, MERGED = read(A, D, E, C), read(A, D)
 # case: second reading, recorded decisions, then what became of the references to A, B and C (local ID or reason).
 CASES: dict[str, tuple[dict[str, Any], list[dict[str, Any]], tuple[str, str, str]]] = {
@@ -74,12 +78,24 @@ CASES: dict[str, tuple[dict[str, Any], list[dict[str, Any]], tuple[str, str, str
         ("s1", "s2", "s2"),
     ),
     "one text twice": (read(A, B, B, C), [], ("s1", "two_candidates", "s4")),
-    "repeated headword": (
-        {**REPEATED, "identity": {"dictionary": {**REPEATED["identity"]["dictionary"], "sha256": "0" * 64}}},
+    "moved row": (read(A, B, C, row=9), [], ("s1", "s2", "s3")),
+    "moved row, changed neighbour": (read(A, D, C, row=9), [], ("s1", "changed_or_split", "s3")),
+    "same article, new unnumbered homonym": (read(A, B, C, printed=printed(articles=2)), [], ("s1", "s2", "s3")),
+    "homonym on the old row, unnumbered": (
+        read(A, B, C, D, printed=printed(articles=2)),
         [],
-        ("article_changed",) * 3,
+        ("homonym_unnumbered",) * 3,
     ),
-    "same article, new row": (REPEATED, [], ("s1", "s2", "s3")),
+    "homonym on the old row, numbered": (
+        read(A, B, C, D, printed=printed(homonym=2, articles=2)),
+        [],
+        ("homonym_number_changed",) * 3,
+    ),
+    "other stress on the old row": (
+        read(A, B, C, D, printed=printed(head="бачити")),
+        [],
+        ("headword_changed",) * 3,
+    ),
     "changed partition": (read(A, B, C, **HOMONYM), [], ("partition_changed",) * 3),
     "other dictionary": (read(A, B, C, source="slovnyk_me_entries"), [], ("dictionary_changed",) * 3),
 }
@@ -128,6 +144,37 @@ def test_same_spelling_and_text_on_two_cards_stay_apart() -> None:
     assert sense_identity.resolve(registry, first, foreign)["reason"] == "lasting_id_unknown"
     bare = {"card_id": first["card_id"], "sense_id": "s1"}
     assert sense_identity.resolve(registry, first, bare)["reason"] == "definition_hash_missing"
+
+
+def test_printed_article_reads_headword_and_homonym_number_from_the_store_text() -> None:
+    """Defect class: two articles of one headword look like one, or another stress counts as the same headword."""
+
+    def row(table: str, number: int, headword: str, text: str) -> dict[str, Any]:
+        return {"table": table, "id": number, "headword": headword, "article_text": text}
+
+    numbered = row(
+        "sum20_mirror_articles",
+        1,
+        "коса",
+        f"коса КОСА́¹, и́, ж. 1. {A} КОСА́², и́, ж. 1. {B} КО́СА, и, ж. {C} Джерело: СУМ-20",
+    )
+    official = [row("sum20_articles", n, "АРТИКУЛ", f"{head} , а, ч. 1 . {A}") for n, head in enumerate(HEADS, 2)]
+
+    class Readers:
+        sum20_official = staticmethod(lambda _key: official)
+        sum20_mirror = staticmethod(lambda _key: [numbered])
+        vts = staticmethod(lambda _key: [])
+
+    def read_all(source: dict[str, Any], spelling: str) -> list[tuple[Any, ...]]:
+        parts = dic.partitions(source, spelling)
+        return [tuple(compiler.printed_article(Readers(), spelling, source, part).values()) for part in parts]
+
+    assert read_all(numbered, "коса") == [("коса́", 1, 2), ("коса́", 2, 2), ("ко́са", None, 1)]
+    assert [read_all(source, "артикул") for source in official] == [
+        [("арти́кул", None, 2)],
+        [("артику́л", None, 1)],
+        [("арти́кул", None, 2)],
+    ]
 
 
 def test_text_that_returns_after_a_recorded_change_is_held() -> None:
@@ -189,7 +236,7 @@ def test_every_committed_meaning_has_its_number_or_a_reason() -> None:
         for sense in record["senses"]:
             lasting = sense["lasting"]
             assert bool(lasting["sense_id"]) != bool(lasting["reason"])
-            assert all(lasting[key] for key in ("table", "article", "article_sha256", "partition", "locator"))
+            assert all(lasting[key] for key in ("table", "row", "article_sha256", "partition", "head", "locator"))
             assert lasting["definition_sha256"] == text_sha256(sense["definition"])
     assert all(sense["lasting"]["sense_id"] for sense in CARD["senses"])
 

@@ -448,6 +448,7 @@ def decided_dictionary_block(
         # A printed stressed head must be the bound ULIF headword: за́мок is never замо́к.
         require(head == binding["headword"].lower(), f"homonym_decision_head_stress_mismatch:{decision['partition']}")
     redirect = None
+    printed_as = lemma
     source_note: str | None = None
     if part.get("pos") == "redirect" and part.get("redirect_to"):
         target = part["redirect_to"]
@@ -467,7 +468,7 @@ def decided_dictionary_block(
                 {"state": "unresolved:redirect_" + (t_reason or "chain"), "senses": [], "redirect": redirect},
                 None,
             )
-        source, part = t_src, t_part
+        source, part, printed_as = t_src, t_part, target
         if (teaching or "noun") == "noun" and not is_plural_only:
             (th_start, th_end), _ = dic.split_senses(source, part["span"])
             if dic.is_plural_headword_header(source["article_text"][th_start:th_end]):
@@ -483,6 +484,7 @@ def decided_dictionary_block(
                         None,
                     )
     block = dic.senses(source, part)
+    block["printed"] = printed_article(readers, printed_as, source, part)
     if _senses_damaged(readers, lemma, source["table"], block["senses"]):
         return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}, None
     if source_note:
@@ -559,6 +561,34 @@ def _partition_homonym_index(source: dict[str, Any], part: dict[str, Any]) -> in
     if match:
         return _SUP_TO_INT[match.group(1)]
     return None
+
+
+def printed_article(
+    readers: SourceReaders, spelling: str, source: dict[str, Any], part: dict[str, Any]
+) -> dict[str, Any]:
+    """What the dictionary prints to tell this article from others: stressed headword and homonym number.
+
+    `articles` counts the articles of the same table that print the same headword. A row whose headword cannot be
+    read counts too, because it may be one of them.
+    """
+    served = {
+        "sum20_articles": readers.sum20_official,
+        "sum20_mirror_articles": readers.sum20_mirror,
+        "slovnyk_me_entries": readers.vts,
+    }[source["table"]](spelling)
+
+    def printed(row: dict[str, Any], at: dict[str, Any]) -> tuple[str, int | None]:
+        base = {**at, "partition": str(at.get("partition") or "").split(":")[0]}
+        return at.get("head") or "", _partition_homonym_index(row, base)
+
+    head, homonym = printed(source, part)
+    same = set()
+    for row in served:
+        if dic.is_empty_stub(row):
+            continue
+        found = [printed(row, at) for at in dic.partitions(row, spelling)] or [(head, None)]
+        same |= {(row["id"], number) for other, number in found if other in (head, "")}
+    return {"head": head or None, "homonym": homonym, "articles": len(same)}
 
 
 def _pron_adverb_partition(
@@ -1057,6 +1087,7 @@ def _feminine_substantivized_block(
                 continue
             block = dic.senses(src, part)
             block["senses"] = found
+            block["printed"] = printed_article(readers, masc, src, part)
             block["substantivized_noun"] = True
             block["substantivized_from"] = masc
             block["head"] = part.get("head") or ""
@@ -1142,6 +1173,7 @@ def dictionary_block(
         block["source_note"] = source_note
         block["source_label"] = f"{block['source_label']} ({source_note})"
         block["header"]["source_note"] = source_note
+    block["printed"] = printed_article(readers, target or lemma, source, part)
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
     block["aspect_heads"] = dic.aspect_heads(
         source, (h_start, h_end), default_head=part.get("head") or source.get("headword")
@@ -2106,6 +2138,9 @@ def compile_card(
                                             "target_sense_id": ts["sense_id"],
                                             "target_locator": ts["definition_locator"],
                                             "target_sha256": t_src["sha256"],
+                                            "target_printed": printed_article(
+                                                readers, dok_ref["target"], t_src, t_part
+                                            ),
                                         },
                                     }
                                 )
@@ -2325,7 +2360,7 @@ def compile_card(
     notes = sorted({code for cell in cells for code in notices(cell)})
     own_forms = {f["form"] for f in forms} if name else {f["form"].lower() for f in forms if is_clean(f["tags"])}
     card_id = homonym["card_id"] if homonym else selection["card_id"]
-    dict_identity = {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")}
+    dict_identity = {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect", "printed")}
     if homonym is not None and homonym["dictionary"]["partition"] == "article" and block["state"] == "bound":
         dict_identity["source_label"] = block["source_label"]
     if block.get("source_note"):
