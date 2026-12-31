@@ -341,7 +341,7 @@ _MOLOKO_ULIF_ROWS = [
 
 
 def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural():
-    """Defect class: partial plural, unreadable/malformed ULIF JSON, plural-only word/sense, or plural-bearing sibling triggers no-plural rule."""
+    """Defect class: partial plural, unreadable/malformed ULIF JSON, plural-only word, or plural-bearing sibling triggers no-plural rule."""
     block = {"header": {"singular_only": []}, "senses": [{"sense_id": "s1", "singular_only": []}]}
     binding = {"state": "bound", "ulif_entry_id": 1, "headword": "молоко́", "label": "іменник середнього роду"}
 
@@ -400,7 +400,8 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
         assert bad_ctx.helper("молоко", "noun:inanim:n:v_naz")["state"] == "unresolved:ulif_slot_omitted"
         assert compiler.ulif_binding(dup_readers, "молоко", "noun", None)["state"] == "unresolved:same_label_homonyms"
 
-    # 2b. An included sense marked plural-only («жито», ВТС 3159 sense 3) keeps the number hold even when ULIF shows no plural.
+    # 2b. A sense marked plural-only elsewhere in the article («жито», ВТС 3159 sense 3) does not hold the singular
+    # that ULIF prints for this entry; case 1 above keeps the hold when the ULIF table is cut or partial.
     zhyto_block = {
         "header": {"singular_only": []},
         "senses": [
@@ -419,9 +420,8 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
     number, _ = compiler.noun_number(
         zhyto_table, _sg_forms("жито", _MOLOKO_CASES), zhyto_binding, zhyto_block, zhyto_readers, "жито"
     )
-    assert number == "plural_unverified"
-    assert "plural_note" not in zhyto_table
-    assert all(paradigm.blockers(c) == ["noun_number_restriction_unreviewed"] for c in zhyto_table["cells"]["p"])
+    assert number == "ulif_no_plural"
+    assert "p" not in zhyto_table["cells"] and zhyto_table["plural_note"]
 
     # 3. Plural-only noun («двері») never triggers the singular-only rule, even if page looks singular-complete;
     # an unconfirmed plural-only noun still blocks on singular cells.
