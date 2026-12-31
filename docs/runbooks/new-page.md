@@ -21,15 +21,8 @@ verified_against:
 
 # New Page Runbook
 
-Read [Writer Onboarding](../onboarding/writer.md) first.
-
-## When to use
-
-For a new A1 lesson (`a1/lesson-NN`), life (`bio/<slug>`) or history lesson (`hist/<slug>`), from the first source to the
-look at the public page. For a page that is already public, use [Repair a public page](repair-page.md).
-
-Your order names the page, one stage and your paths. If one of them is missing, ask before you begin, also when the order just
-says "write the life of X". Do that one stage, push it and report to the coordinator, who starts the next one.
+Read [Writer Onboarding](../onboarding/writer.md). For an existing page use [Repair a public page](repair-page.md).
+Confirm the page, stage and paths in your order. Push that stage and report to the coordinator.
 
 ## Steps: an A1 lesson
 
@@ -39,13 +32,8 @@ says "write the life of X". Do that one stage, push it and report to the coordin
 <!-- BEGIN GENERATED: workflow-steps src="plans/workflow/a1.json" -->
 <!-- END GENERATED: workflow-steps -->
 
-It stays empty until our tools can write it from the file. Do not fill it in by hand. Print the steps instead:
-
-```bash
-jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title)"' plans/workflow/a1.json
-```
-
-What the guide does not tell you:
+Leave the table empty until it can be generated. Print it with
+`jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title)"' plans/workflow/a1.json`.
 
 - **On `main` no lesson is hidden.** Every `site/src/data/a1/lessons/lesson-NN/lesson.ts` there is a public page. Until the
   lesson is finished it stays in its held pull request, and CI stays red: `teacher_read check` names each step that
@@ -53,14 +41,10 @@ What the guide does not tell you:
 - **The computer voice is not ready for lessons.** The lesson check accepts only recordings by Anna Ohoiko and from
   Wikimedia Commons ([Computer Voice](computer-voice.md), section 1). If neither has the word, ask the coordinator.
 
-Before you build, make sure of two things. Without them the checks below refuse the lesson:
-
-- The column `teaches` of [`lessons.tsv`](../../plans/a1-course/lessons.tsv) says what the lesson teaches. It selects the
-  checks and the teacher's questions ([what each kind needs](../../plans/a1-course/README.md#what-is-checked-in-each-lesson)).
-  If it does not fit your lesson, ask the coordinator.
-- The main text stands in one section with the ID `main-text`. The check counts its words.
-
-Build and check lesson N (`NN` has two digits):
+The `teaches` column in [lessons.tsv](../../plans/a1-course/lessons.tsv) selects the
+[checks and teacher questions](../../plans/a1-course/README.md#what-is-checked-in-each-lesson).
+Ask the coordinator about a mismatch. Put the main text in one section with ID `main-text` for the word count.
+Build lesson N (`NN` has two digits), then follow [Teacher reading](#teacher-reading) and [Publication](#publication).
 
 ```bash
 npm --prefix site run build:shell
@@ -69,46 +53,79 @@ npm --prefix site run build:shell
 (cd site && ./node_modules/.bin/playwright test e2e/a1-lessons.spec.ts)
 ```
 
-Then follow [Teacher reading](#teacher-reading) and [Publication](#publication).
+## New lives
 
-## Steps: a life or a history lesson
+Use [one held pull request](one-page-one-pull-request.md) and [the six steps](../../plans/workflow/life.json).
+The coordinator marks the chosen [source collection](../best-practices/story-sources.md) before writing.
+Fill in and send only the assigned [`@@` block](../bio-epic/new-way-orders.md). Keep private text outside Git.
 
-[`life.json`](../../plans/workflow/life.json) and [`history.json`](../../plans/workflow/history.json) hold the steps, their
-order, who does each and its proof. [One Page, One Pull Request](one-page-one-pull-request.md) prints them and says who holds
-the branch. For your step, open:
+1. **Draft.** The writer uses prompt v3, given by the coordinator, and writes from the collection in
+   `plans/bio-drafts/<slug>/draft.md`.
+2. **Letter and rework.** Give Gemini Neon the first block, the private teacher text at the marked place
+   and the whole story. Give the same writer the free letter, the fifth block, the page and the collection.
+   In `changes.md`, put the public letter under `## Gemini Neon` and the revised story under `## Rework`.
+   Put the text and announcement into `entry.json` while the page is hidden.
+3. **Words.** Run `.venv/bin/python -m scripts.story_checks bio/<slug> --receipts`.
+   Keep the [dictionary record](language-checks.md) and give the writer any doubts for step 5.
+4. **Sources.** [Two readers from different companies](../bio-epic/source-check.md) independently compare
+   every sentence and entry with the collection, the Sources corpus and the main reference for the period.
+   Use the translated chronicle for medieval lives and the encyclopedia and academic edition for others.
+   Open the original page for disputed dates, identities, numbers and quotations. Keep findings out of the story.
+   Before repair, the collector adds each missing passage a reader finds to the collection as a new numbered statement.
+5. **One repair.** Give the writer both reports, the word list and block six. Correct each fact wherever it occurs.
+   Refresh the word record for changed text. Have one reader compare only the passages the program lists, using
+   block three. Save the decisions in the source record. If anything remains open, hold the page.
+6. **Whole page and publication.** Finish the pictures and links and [build the page](#build-a-hidden-page).
+   Give one fresh reader the whole page once, including phone pictures. Read as a learner across the story,
+   captions, map, cards and questions. Use the commands below. Hold any unresolved finding for the coordinator.
+   Set `published` to true and include the person in `series.json`. Follow
+   [publication on the same branch](one-page-one-pull-request.md#publication).
 
-| Step | Instructions |
-| --- | --- |
-| `sources` | [How One Biography Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-biography-is-made), step 1, and the [source rules](../best-practices/story-sources.md) |
-| `scenes` to `fact_check` | [Order for the first writer](../bio-epic/orders-first-writer.md) |
-| `edit` to `language_check` | [Order for the second writer](../bio-epic/orders-second-writer.md) and [Dictionary Check](language-checks.md). Write the announcement `whats_new` now: all later checks read it too |
-| `source_check` | [Every Statement Against Its Source](../bio-epic/source-check.md) |
-| `teacher_read` to `teacher_reread` | [Teacher reading](#teacher-reading) |
-| `final_read` to `live_check` | [Publication](#publication) |
+Set `LU_TEACHER_TUTOR_PATH` to the input used for the letter. The program binds its digest but sends the fresh
+reader only block four, the page and its pictures. Use a reader who has never seen the page.
+Keep the one JSON answer unchanged. Supply the actual UTC times in order, including when repair finished
+if no changes were needed. The last time is the fresh reading. Use catalogue model IDs. The example assumes a clean answer.
 
-A history lesson has other sources, another size and another way into the site:
-[How One History Lesson Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-history-lesson-is-made) and
-[History lessons on the site](../../site/src/trail-post/history/README.md).
+```bash
+.venv/bin/python -m scripts.review.teacher_read prepare "$page" --dist "$dist" --out-dir "$LU_TASK_SCRATCH/read"
+.venv/bin/python -m scripts.review.teacher_read record "$page" --dist "$dist" --writer "$writer" --model "$reader" \
+  --read-fingerprint "$fingerprint" --response-file "$answer" --could 0 \
+  --step-ts draft="$draft" --step-ts rework="$rework" --step-ts language_check="$words" \
+  --step-ts source_check="$sources" --step-ts repair="$repair" --step-ts teacher_read="$whole"
+```
 
-**To see a hidden page,** build a test copy of the section. No normal build shows it. The command prints the folder of the
-built copy, `<dist>`:
+The program copies the writer into the editor field. Leave the final verdict and its time to the publisher,
+which checks the exact commit. After deployment the coordinator looks at the public page.
+
+## History lessons
+
+Follow [history.json](../../plans/workflow/history.json) on [one branch](one-page-one-pull-request.md).
+Use [the history guide](../bio-epic/how-history-and-biographies-were-made.md#how-one-history-lesson-is-made)
+and [the import instructions](../../site/src/trail-post/history/README.md).
+Include the announcement with the hidden page. Follow the [dictionary](language-checks.md),
+[source](../bio-epic/source-check.md), [teacher](#teacher-reading) and [publication](#publication) instructions.
+
+## Build a hidden page
+
+A normal build omits hidden pages. The fixture prints the test folder. Set `dist` to that folder.
 
 ```bash
 (cd site && node src/trail-post/bio/build-fixture.mjs)      # lives
 (cd site && node src/trail-post/history/build-fixture.ts)   # history lessons
 ```
 
-The copy of the lives needs the number `person` of `entry.json` in `order` of `site/src/data/bio/series.json`. Add it for
-the build, and do not commit it before publication.
+For the build only, put `entry.json`’s `person` in `series.json`’s `order`. Commit it at publication.
 
 ## Teacher reading
+
+For A1 and history. For a new life use [the whole-page reading](#new-lives).
 
 Gemini Neon reads the finished page as a teacher. When Neon wrote or edited the page, `claude-opus-5-6` gives all its
 teacher readings instead, with the same tutor text and the same briefs
 ([decision](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14800#issuecomment-8111687284)). Opus must
 not have written, edited or committed the page. `changes.md` (A1: `edit-notes.md`) must then name both on lines of their
 own, `Writer: <model>` and `Editor: <model>`. Below, "Neon" means whichever of the two reads. The teacher may also give the
-final review, but only in a separate session. `<page>` is `a1/lesson-NN`, `bio/<slug>` or `hist/<slug>`. `prepare`
+final review, but only in a separate session. `<page>` is `a1/lesson-NN` or `hist/<slug>`. `prepare`
 and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
 coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
 When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
@@ -142,32 +159,26 @@ same reading packet before you can publish.
      --recorded-at <first reading> --step-ts teacher_reread=<last reading>
    ```
 
-   Keep Neon's public answers in `answer.txt` for every page, including entrances, lives and history lessons.
-   Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
-   Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
-   one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
-   After a repair, supply `--before-fingerprint <original>`. Every answer must use the current tutor.
-   If the first reading used a different plan, add `--before-plan <first-reading-dir>/plan.md` and keep
-   all lines of the first reading together at the start. Each must have the original fingerprint and
-   match the exact digest of this **public** packet, which the command saves in the record. Include the
-   first snapshot with `--before-text`. Every rereading must use the current plan. If the original packet
-   is missing or changed, repeat the reading. Never supply the tutor file as a plan.
-   For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
-   the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
-   A quote is checked as a whole first. When a reader joins excerpts with ` / `, `...` or `…`, every excerpt
-   must occur in the original snapshot and at least one must disappear or occur less often after repair.
-   The last answer must match the current page. The quote of a point that you decline on this version must be there.
-   A repair can leave another occurrence of the phrase or move the correct option marker. The record keeps
-   counts from the original so the check can compare it again.
-   When the quoted text must stay, such as a line of an old source that needs a gloss, give the exact words you added as
-   `added` in the object of the point. A learner must see them on the built page now, or open them with a press on the word,
-   and they may not have stood on the page that was read.
-   The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
-   In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
-   Add `--about-plan "<doubt>"` for each doubt on the plan. For an open question about lesson content, follow the
-   [A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Each run writes the whole record again, so give every option again.
+   Save each public answer verbatim on one line of `answer.txt`, in order, including for entrances.
+   Keep the first answers when adding a rereading. Each answer repeats the fingerprint, plan and tutor
+   digests and lists `place`, `issue` and exact `quote` for each point in `must`. Use `[]` for no points.
+   Keep private text, prompts and transcripts out of Git.
 
-**The record of a new page also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. For the writing steps (`sources`, `scenes`, `draft`, `fact_check`, `edit`, `additions`, `render`, `hidden_page`), use the time of the commit that first held the file; equal times are right. In A1
+   After repairs, give `--before-fingerprint <original>` and `--before-text <read-….json>` for each repaired
+   version from the snapshots in scratch. If the first plan differed, supply its exact public packet with
+   `--before-plan <first-reading-dir>/plan.md`. Keep those answers together at the start. Never supply the
+   tutor as a plan. Repeat a reading if the packet is missing or changed. Every answer needs the current
+   tutor, every rereading needs the current plan and the last answer must match the current page.
+
+   The program checks whole quotes first, then excerpts joined by ` / `, `...` or `…`. All must occur in the
+   original. At least one must disappear or occur less often. Counts allow another occurrence to remain.
+   If a quote must stay, put the newly visible explanation in `added`. It can open on a press. A declined
+   point must still quote this version. In `must.json`, keep the same order and supply `place`, `issue`,
+   `status` (`repaired` or `declined`) and `proof`. Use `--about-plan "<doubt>"` for each doubt and follow
+   the [A1 guide](../../plans/a1-course/README.md#how-a-lesson-is-made) for open questions.
+   Supply every option each time because the command replaces the record.
+
+**The record of an A1 or history lesson also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. For the writing steps (`sources`, `scenes`, `draft`, `fact_check`, `edit`, `additions`, `render`, `hidden_page`), use the time of the commit that first held the file; equal times are right. In A1
 the `sound` time comes from the receipt. If a repair repeated the dictionary or
 the source check, give the time of the repeated check. `teacher_read` keeps the time of the first reading.
 Add `final_read` (when the final review ended) and `publish` (when you freeze the page for landing) at the end. That
@@ -204,7 +215,7 @@ closing step, check whether it is needed, already settled for this digest, or or
 
 The command returns `0` for `run` or `skip` and `1` for `wait` (missing prerequisites).
 
-For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
+For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` in the recording environment.
 The run may come before, between or after the readings of the text, once the final text and the final files exist. It counts
 while each recording on the page has the file and the text of the run. The final reading plays the recordings, so it follows the run.
 The English edit may end beside the sound run, the first teacher reading and the Ukrainian check; the repairs and the last
@@ -216,54 +227,45 @@ final verdict. Copy the values from the new receipt. A person who settles a doub
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
 must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
 
-**The source check keeps the page and the numbers of the sentences that each checker answered** (`ids`). A whole reading counts only when
-it names this page, its numbers give the text it names and more than half of the page still stands as it was read. After a larger rewrite,
-let two models read the whole page again: `source:order -- <page> --all`. Whole readings from before 26 December 2026
-are listed in `site/scripts/source-check.mjs` and stay valid.
+## Existing lives and history lessons
 
-**A correction of a life or history lesson** owes only the steps that were in force when the page was published
-(`required_since`). For a page published before 26 December 2026 the reading alone is enough: no other times, models or links.
-The dictionary and source checks have their own records and stay necessary.
+Follow [Repair a public page](repair-page.md). Keep the original `required_since` dates.
+Before 26 December 2026 a reading alone suffices. Dictionary and source records still apply.
+A whole comparison needs the page, matching sentence IDs and over half the page still standing.
+See [how changes are counted](../bio-epic/source-check.md#when-you-change-a-sentence-on-a-public-page).
+For history after a larger rewrite, use `source:order -- <page> --all` for both readers.
 
-**Repairing an outside link on a public page** keeps the page's version number and existing proofs when only the
-target address changes (no other text, formatting or proof files change), `site/page-versions/<page>/index.json`
-updates the digest and matches the repair date, and `plans/link-repairs/<page>.json` (`schema: "link-repairs.v1"`)
-appends a receipt entry listing `date`, `before_sha256`, `after_sha256` and `links` (`old`, `new` and `reason`)
-without changing earlier entries. The comparison record in `site/src/data/source-checks/<page>.json` stays untouched when the receipt's net address pairs are one to one and no address is both old and new; merged links (two old addresses to one new), splits, swaps and circles get no credit from the source check and need a new comparison. A sentence that was compared with both the old and the new address also needs a new comparison when only the old one is repaired, because the receipt does not say which place changed. One exception: an address written with `&amp;` in the HTML text of a life or
-history lesson needs a new version of the page until the publisher supports it.
+For a link target alone, keep the edition and proofs. Update the index digest and date and append
+`date`, `before_sha256`, `after_sha256` and `links` (old, new and reason) to `plans/link-repairs/<page>.json`
+with schema `link-repairs.v1`. The net changes must pair addresses one to one with no overlapping ends.
+Ambiguous changes need comparison. An HTML address containing `&amp;` needs a new edition.
 
-**Repairing judged mistakes in an old life** (one in `before-check.json`) keeps its version number and its old records. Change
-only the listed sentences, append one entry to `plans/text-repairs/bio/<slug>.json` (its form: `publish-lesson-site.md` of the
-machinery repository), give `site/page-versions/bio/<slug>/index.json` the new digest and the date of the entry, and
-`before-check.json` the output of `teacher_read fingerprint bio/<slug>`. Then run `story_checks bio/<slug> --receipts`: it writes
-a second record under `site/src/data/language-checks/text-repairs/`. Commit all five files in one pull request.
+For judged mistakes on a life in `before-check.json`, change only the listed sentences. Append the receipt to
+`plans/text-repairs/bio/<slug>.json` as in the publisher guide. Update the index digest and date,
+the waiting fingerprint from `teacher_read fingerprint bio/<slug>` and the extra dictionary receipt with
+`story_checks bio/<slug> --receipts`. Commit those five files together. Keep the edition and old records.
 
-Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
-The reader sees the scenes, course outline and unit sources when present. The packet includes the A1 plan
-up to `Changes to the text` and the SHA-256 digests of the whole plan and `fact-check.md`. This binds the
-reading to those files without showing earlier findings. Give each lesson its own plan and editing notes.
+A change to either picture size or the announcement needs a current reading. For history and A1 keep
+the plan and notes specific to the lesson. The packet binds the full plan and fact check by digest.
 
 ## Publication
 
-The coordinator does this, or you when your order says so.
+For a new life use [publication on the same branch](one-page-one-pull-request.md#publication).
 
-1. **Switch the page on in the pull request of the page, before the review of record.** A page that already landed hidden gets
-   one small publication pull request. So does a page that was public and was hidden again. Its final review (`final_read`)
-   must be newer than the last change of the text on `main` and must stand on that pull request or name it, like `#123`.
-   Earlier readings of the same text stay valid. A page on the pre-check list loses its exemption when it is hidden. Set `"published": true` in `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`.
-   `whats_new.published` is the time the page goes public. If you change `whats_new` or
-   any other text now, repeat the checks of the text first. An A1 lesson has no switch.
+1. **Switch on the history lesson** with `published` true in `lesson.json` before review. A1 has no switch.
+   A page merged while hidden or hidden again needs one publication PR. Its `final_read` must come after
+   the last text change on `main` and appear on the PR or name it by number. Earlier readings of unchanged
+   text still count. Hiding ends the pre-check exemption. Set `whats_new.published` to publication time.
+   Repeat text checks for any change including the announcement.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
-3. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
-   `Refs #12` on separate lines. Collect the PR and review
-   threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
-   `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
-   with `number` and `files` from the PR to check page tickets and comments. Each changed page needs
-   a linked ticket naming its slug in the title or body. Reference parent epics separately with `Refs`. CI reports
-   open points on the pull request and refuses them in the merge queue. After resolving a point, replace its original heading or line
-   with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments --pull-request <number>`.
-   A change of only the editing notes, the dictionary receipt or the source receipt needs the page ticket too.
+3. **Resolve open points.** Give each changed page, even a receipt or notes change, a ticket naming its slug.
+   Put each reference, including parent epics, on its own PR line with `Refs #9` or the appropriate number.
+   [Collect threads](../../plans/a1-course/README.md#how-a-lesson-is-made), include PR `number` and `files`, then
+   run `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`.
+   Use `MUST: resolved` in place of each settled heading or line, or `MUST: none` for a clean report.
+   Open points block the queue. After a fresh `build:shell` run
+   `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments --pull-request <number>`.
 4. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.
 5. **Look at the public page** when the site is deployed, and record it:
@@ -285,14 +287,11 @@ The coordinator does this, or you when your order says so.
 
 ## Proof of each step
 
-| Step | Proof |
-| --- | --- |
-| A1 steps | The `proof` of each step in `plans/workflow/a1.json` |
-| Life or history steps | The `proof` of each step in `plans/workflow/life.json` or `history.json` |
-| Teacher reading | `plans/teacher-reads/<page>.json` |
-| Owner reading | `plans/teacher-reads/owner-reads/<page>.json` |
-| Review and landing | The recorded approval and a green CI Gate on the head that was merged |
-| Look at the public page | `plans/teacher-reads/live-checks/<page>.json` |
+See `proof` in [A1](../../plans/workflow/a1.json), [lives](../../plans/workflow/life.json) or
+[history](../../plans/workflow/history.json). On a life, `repair.proof.path` holds the comparisons.
+The additional paths keep the collection and any older files with the edition. Never request those older files.
+Readings are in `plans/teacher-reads/<page>.json`, with A1 owner readings in `owner-reads/` and A1 and
+history deployment records in `live-checks/` below it. The merged head needs approval and green CI.
 
 ## When a step fails
 
@@ -305,8 +304,7 @@ The coordinator does this, or you when your order says so.
 
 ## Who decides
 
-- **You:** the text, the exercises and the repairs inside your paths.
-- **Gemini Neon as teacher, or Opus in its place:** what a learner would stumble over. It judges no recordings.
-- **The reviewer of record:** whether this exact version is good enough.
-- **The coordinator:** the order of stages, more paths, doubts about the plan, and when a page goes public.
-- **The owner:** changes of the plan, the owner reading and the standing rules.
+You handle the text, exercises and repairs in your paths. The A1 or history teacher identifies difficulties
+for learners and leaves recordings to the sound check. The reviewer judges this version. The coordinator
+sets the order, assigns paths, settles doubts and handles publication. The owner decides plan changes,
+the owner reading and standing rules.

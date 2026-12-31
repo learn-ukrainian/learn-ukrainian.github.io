@@ -1,82 +1,25 @@
 # How the Lives and History Lessons Are Made
 
-This page says how a life and a history lesson are made today, how that way of work changed and why, and how
-the project came to it since its first commit on 2025-11-28. *State of 2026-12-24.*
+## How One Biography Is Made
 
-## In Short
+The coordinator starts with a collection of sources. The writer tells the story and reworks it after
+a free letter from Gemini Neon. The word program checks the text. Two readers from different companies
+compare every sentence and entry with the sources. The writer makes one repair and only changed passages
+go back for comparison. Findings stay in the source list and working notes.
 
-> Each life is written from historical sources, never Russian ones. The sources are collected first, with
-> their exact words and page numbers. One writer lists the scenes, tells the story and checks each sentence. A second
-> writer edits and enriches it, records the source of every added fact, and builds the page. Then two models
-> from different companies compare every statement with its source, each finding is checked in the opened
-> source, and a Ukrainian reviewer reads the whole text. A page that passes goes public.
+One fresh reader sees the built page as a learner. The independent review of record covers the exact commit
+that will go online. After publication the coordinator looks at the page.
 
-The writers, checkers and reviewers are AI models. The pull request of each page says which of them did what. The
-order that each writer gets is in the repository:
-
-- [Order for the first writer](orders-first-writer.md)
-- [Order for the second writer](orders-second-writer.md)
-- [One Page, One Pull Request](../runbooks/one-page-one-pull-request.md) (branch, PR ownership, and reviewer independence across stages)
+Use [the six steps and proofs](../../plans/workflow/life.json),
+[the instructions](../runbooks/new-page.md#new-lives) and [the orders](new-way-orders.md).
 
 How true are the published pages? After correction, a random sample of 573 sentences still had 8 faults, about 1 to 2 in
 100. The measurement and its limits:
 [How True Are the Published Lives and History Lessons?](quality-of-lives-and-lessons.md)
 
-## How One Biography Is Made
-
-From 2026-12-25 onward, every new life or history lesson runs on **one branch and one pull request** from the collector's
-first ten claims through the finished page: see [One Page, One Pull Request](../runbooks/one-page-one-pull-request.md)
-for who holds the branch and how reviewers stay independent of every author family on it. Which steps a new page needs, in
-which order and with which proof, stands in [`life.json`](../../plans/workflow/life.json) and
-[`history.json`](../../plans/workflow/history.json). The text here explains how the work is done.
-
-1. **Sources.** A collector gathers letters, documents, chronicles and scholarly work into one file, the *source
-   pack*. Each claim in it has a number, the exact words of its source (at most 25 words per excerpt), the page and a
-   link, and is marked as fact, dispute, guess or legend. The collector opens the single draft pull request with the
-   first ten claims and pushes after each part. Page numbers, names and titles are looked up here, once, in the opened
-   source. Until the page is public, a mistake found later is corrected everywhere at the same time. The collector then
-   goes back to 30 random claims. Another model reads the pack too, but not always: by 2026-12-24 it had read 16 of 26
-   packs, and not yet the newest ones. (Example: [#14294](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14294).)
-2. **Scenes and first text.** The first writer lists every scene in the pack that could carry the story, at least
-   20, and decides which come in. Then this writer tells the life and compares each sentence with the pack in a
-   table. (Example: [#14400](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14400), 55 scenes and 303 sentences.)
-3. **Second text.** The second writer, a different model, edits and enriches the story and says in a list what
-   changed and why (example: [#14434](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14434)). Every fact added or changed goes into a table with the exact words of its
-   source. This table is ordered since 2026-12-24; the lives published by then were made without it.
-4. **The page.** Only when that table is finished does the second writer build the page: map, timeline, word cards with
-   stress, pictures with author and licence, questions, sources. Captions, dates and map cards get rows in the
-   same table. The writer looks at the page at the width of a phone and of a computer (390 and 1440 pixels).
-5. **Into the site, hidden.** The page stands in the site data with `"published": false` and already has its announcement
-   in `whats_new`, so that every later check reads it too. One shared test,
-   `trail-post-bio-series.test.ts`, holds hidden and public lives to the same rules, so a new life
-   brings no test file of its own.
-6. **Every statement against its source.** Two models from different companies compare each statement of
-   the page with the opened source: story, notes, cards, timeline, map and family. Neither sees the other's
-   list. This too is new: the 25 lives public on 2026-12-24 were read whole by one model. Two
-   models read only a random sample of sentences, 25 from each of 13 lives, and only after the corrections.
-   A record in the repository names who compared what, and CI refuses a public page, or a later change of a
-   sentence, without it. The order for the checkers, the two commands and what the record does not prove:
-   [Every Statement Against Its Source](source-check.md).
-7. **Corrections.** An editor opens the source for every finding before changing anything, because the checkers also
-   err. A true finding is corrected in every place that repeats the fact. For a mistaken one the text stays, and
-   the pull request says why. (Examples: [#14394](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14394), [#14414](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14414).)
-8. **Teacher reading.** After the writers' checks and the dictionary check
-   ([Dictionary Check](../runbooks/language-checks.md)), Gemini Neon reads it with the tutor text, the
-   finished page and its plan (`scripts/review/teacher_read.py`); the page worker checks every point (repairs confirmed
-   ones or declines with proof) and repeats the teacher reading on what changed until nothing wrong is left, recording
-   the settled result in `plans/teacher-reads/`.
-9. **Ukrainian review of record.** A model from another company than the writers reads the corrected text in full. It
-   checks language, stress and sources with the dictionaries, and after corrections reads again until it approves.
-10. **Publication.** The pull request of the page itself sets `published` and puts the person into `series.json`, before the
-    review of step 9. A page that already landed hidden gets one small publication pull request with a fresh review. The
-    records of step 6 and step 8 come with it, and CI refuses a public page or a changed learner text without them. The
-    project's coordinating model publishes it and looks at the live page. After that, the page
-    [stays as it is](#an-accepted-biography-stays-as-it-is). A real fault holds back its own page, not the others.
-
 ### An accepted biography stays as it is
 
-A biography is accepted when it has passed step 9 and is public. The outside reader review is the teacher reading of
-step 8. It runs once, before acceptance. Reading again what was repaired in that step is part of it.
+A biography is accepted once the reviewed page is public.
 
 After that, a change to the biography needs the operator's decision, and so does another review of it. The same holds for
 every accepted page. A reported error, even a proven one, does not permit the change by itself.
@@ -92,9 +35,7 @@ The repair changes nothing else, and the page keeps its date and its place in th
 a new teacher reading is among them, do not start it on your own: stop and ask the coordinator, unless the decision
 already allows it. Whatever a checker names elsewhere on the page is a new change and needs a decision too.
 
-### What both writers keep to
-
-These rules stand only here. Both orders point to them.
+### Writing a life
 
 **Truth**
 
@@ -118,8 +59,7 @@ These rules stand only here. Both orders point to them.
 
 **Measure**
 
-- 2,500 to 3,300 words; 8 to 12 stops on the map, more if the person travelled far; 40 to 55 word cards; 8 to
-  12 pictures under a free licence, with credit.
+- Let the story determine its length. Credit the pictures.
 - «Після розповіді» asks open questions that send the reader back to the sources. It is no quiz.
 - The cover is one strong, large picture of the person or a monument, not a small miniature.
 
@@ -136,22 +76,21 @@ These rules stand only here. Both orders point to them.
 
 ## How One History Lesson Is Made
 
-The steps are those of a life. The ten public lessons were made in December 2026, before the table of additions and
-the second checking model. A new lesson needs the record of step 6 as a life does. This is different:
+History keeps [its own steps](../../plans/workflow/history.json) and
+[its own instructions](../runbooks/new-page.md#history-lessons).
 
 | | A life | A history lesson |
 | --- | --- | --- |
 | In the middle | one person | an event or a place, told through several people |
 | Collected first | the source pack, with numbered claims | a dossier and a list of sources, begun by a model that does not write the lesson |
-| Check of the first text | by the first writer | by the first writer and by another model |
-| Size | 2,500 to 3,300 words, 40 to 55 word cards | about 1,900 to 2,000 words, about 25 to 30 word cards |
+| Check of the first text | a letter from Gemini Neon | by the first writer and by another model |
+| Size | as long as the story needs | about 1,900 to 2,000 words, about 25 to 30 word cards |
 | Also on the page | | myths and errors, each with the evidence against it |
 | Recent history | | [rules for people who are alive and for those who died](../../plans/history-drafts/dignity-2014/rules.md) |
-| Way into the site | the second writer writes the page data | the approved page is imported; the import stops if a word, stress mark, link or picture would change |
+| Way into the site | the writer prepares the page data | the approved page is imported; the import stops if a word, stress mark, link or picture would change |
 
 (Examples: [#14350](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14350) and [#14356](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14356), the first and second text of one lesson; [#14382](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14382), the import of all ten;
-[#14398](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14398) and [#14410](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14410), the corrections after the comparison with the sources; [#14412](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14412), publication.) The two orders above are
-written for lives. The steps of the import and the shape of the data are in
+[#14398](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14398) and [#14410](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14410), the corrections after the comparison with the sources; [#14412](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14412), publication.) The steps of the import and the shape of the data are in
 [`site/src/trail-post/history/README.md`](../../site/src/trail-post/history/README.md).
 
 ## Steps That Are Not Part of the Work Today
