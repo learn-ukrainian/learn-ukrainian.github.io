@@ -1,0 +1,1 @@
+{"task_id": "sample-neon-s010-r01", "model": "gemini-4-neon-high", "status": "done", "duration_s": 90.0, "usage": {"input_tokens": 41000, "output_tokens": 1000}, "note": "stored sample, not a live run"}
