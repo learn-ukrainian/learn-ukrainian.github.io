@@ -7,7 +7,7 @@ import { Alphabet, Card, CopyPairs, Joined, Trace, WriteHere, Writing } from '..
 import { Cinema, Friends, Garden, Indoors, Pharmacy, Tile } from './People';
 import {
   commands, family, introduce, learner, letters, lines as l, marta, martaAsk, martaName, mates, meeting,
-  oleh, ownNames, phone, read, reading, replyHi, shop, vocabulary, wave, words as w, yours,
+  oleh, olehPleased, ownNames, phone, read, reading, replyHi, shop, vocabulary, wave, words as w, yours,
 } from './sounds';
 import '../../../../trail-post/lesson/art.css';
 import '../../../../trail-post/lesson/learning.css';
@@ -95,7 +95,7 @@ function Class({ names }: { names: number[] }) {
 }
 
 function Names() {
-  const practice = [martaAsk, meeting.lines[3], martaName, { speaker: marta, line: l.pleased }];
+  const practice = [martaAsk, meeting.lines[3], martaName, meeting.lines[4]];
   const [names, addName] = useState<number[]>([]);
   return <section id="names">
     <h2><Line clip={l.askName} help="repeat" /></h2>
@@ -137,17 +137,17 @@ function Names() {
     <Turn exchange={{ speaker: marta, line: l.back }} help="repeat" pause />
     <h3><Cue action="listen" heading /></h3>
     <p>For each line from Marta, listen to Oleh's two possible replies. Choose the one that fits best.</p>
-    <Question number={1} heard={{ speaker: marta, line: w.hello }} options={[w.hello, meeting.lines[3].line]} answer={0}
+    <Question number={1} heard={meeting.lines[0]} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={0}
       reply={oleh} optionLabel={l.variant} />
-    <Question number={2} heard={martaAsk} options={[l.pleased, meeting.lines[3].line]} answer={1}
+    <Question number={2} heard={martaAsk} options={[olehPleased, meeting.lines[3].line]} answer={1}
       reply={oleh} explanation="   Marta asks for his name." optionLabel={l.variant} />
-    <Question number={3} heard={martaName} options={[l.pleased, l.askName]} answer={0}
+    <Question number={3} heard={martaName} options={[olehPleased, yours.lines[2].line]} answer={0}
       reply={oleh} explanation="   She's just introduced herself." optionLabel={l.variant} />
     <h3><Badge person={learner} /> — Your turn</h3>
     <p>You're meeting Oleh for the first time.</p>
     <ol><li>Ask his name.</li><li>After he answers, say “Nice to meet you!” and give your own name.</li></ol>
     <Speaking learnerFirst firstGap="…?" prompts={[introduce.lines[1]]} gaps={['… …']} learner={learner}
-      firstExample={l.askName} examples={[introduce.lines[2].line]} />
+      firstExample={introduce.lines[0].line} examples={[introduce.lines[2].line]} />
     <Attempt><Conversation {...introduce} show={[0, 1, 2]} /></Attempt>
     <p>Check that your question starts with {inline(w.how)} and your introduction ends with your own name.</p>
   </section>;
@@ -440,8 +440,8 @@ function YourTurn() {
     <ol><li>Return Oleh's greeting.</li><li>Give your name <b>and ask his</b>.</li><li>Say you're pleased to meet him.</li></ol>
     <div className="beside">
       <Indoors solo />
-      <Speaking prompts={[{ speaker: oleh, line: w.hello }, { speaker: oleh, line: l.askName }, yours.lines[4]]} gaps={['…', '… …?', '…']} learner={learner}
-        examples={[w.hello, yours.lines[3].line, l.pleased]} />
+      <Speaking prompts={[yours.lines[0], yours.lines[2], yours.lines[4]]} gaps={['…', '… …?', '…']} learner={learner}
+        examples={[yours.lines[1].line, yours.lines[3].line, yours.lines[5].line]} />
     </div>
     <Attempt>
       <Conversation {...yours} show={[0, 1, 2, 3, 4, 5]} />

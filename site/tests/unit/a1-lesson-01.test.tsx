@@ -792,26 +792,27 @@ describe('Spoken lesson 1', () => {
     expect(takes.map(take => take.url)).toEqual(Array(3).fill(data.say('pryvit').url));
   });
 
-  test('isolated choices and practice samples use human recordings while dialogues keep the cast', () => {
+  test('the same cast voices each role in prompts, choices, samples and dialogues', () => {
     const { container } = render(<Trial files={paths} />);
     const names = container.querySelector<HTMLElement>('#names')!;
-    for (const item of names.querySelectorAll('fieldset')) {
-      for (const button of within(item).getAllByRole('button', { name: /^(Play the prompt|Reply [12])$/ })) fireEvent.click(button);
-    }
-    const clips = takes.map(take => take.url);
-    const hello = paths['dobryi-den'], ask = paths['yak-vas-zvaty'], pleased = paths['duzhe-pryiemno'];
-    expect(clips).toEqual([
-      hello, hello, paths['meet-4'],
-      ask, pleased, paths['meet-4'],
-      paths['marta-name'], pleased, ask,
+    const speak = container.querySelector<HTMLElement>('#speak')!;
+    const rows = readFileSync(resolve(__dirname, '../../../plans/a1-course/lessons/lesson-01/voices.tsv'), 'utf8');
+    const voices = new Map(rows.trim().split('\n').map(row => {
+      const [id, , voice] = row.split('\t');
+      return [paths[id], voice] as const;
+    }));
+    const play = (group: HTMLElement, name: RegExp) => {
+      const start = takes.length;
+      for (const button of within(group).getAllByRole('button', { name })) fireEvent.click(button);
+      return takes.slice(start).map(take => voices.get(take.url));
+    };
+    const marta = 'computer-Achernar', oleh = 'computer-Puck', you = 'computer-Leda';
+    expect(play(names, /^(Play the prompt|Reply [12])$/)).toEqual([
+      marta, oleh, oleh, marta, oleh, oleh, marta, oleh, oleh, oleh,
     ]);
-    const speak = within(container.querySelector<HTMLElement>('#speak')!);
-    for (const group of [within(names), speak]) {
-      for (const button of group.getAllByRole('button', { name: /^Play sample answer/ })) fireEvent.click(button);
-    }
-    expect(takes.slice(clips.length).map(take => take.url)).toEqual([
-      ask, paths['introduce-3'], hello, paths['your-turn-4'], pleased, paths.pryvit,
-    ]);
+    expect(play(names, /^Play sample answer/)).toEqual([you, you]);
+    expect(play(speak, /^Play the prompt$/)).toEqual([oleh, oleh, oleh, 'Anna Ohoiko']);
+    expect(play(speak, /^Play sample answer/)).toEqual([you, you, you, 'Anna Ohoiko']);
     fireEvent.click(within(names).getByText(/Play the conversation/));
     expect(takes.at(-1)!.url).toBe(paths[meeting.take.id]);
   });
@@ -1069,7 +1070,7 @@ describe('Spoken lesson 1', () => {
       <Question number={1} heard={martaAsk} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={1} reply={oleh} />
     </Speech>);
     for (const button of screen.getAllByRole('button', { name: /^(Play the prompt|Reply [12])$/ })) fireEvent.click(button);
-    expect(takes.map(take => take.url)).toEqual([paths['yak-vas-zvaty'], paths['meet-2'], paths['meet-4']]);
+    expect(takes.map(take => take.url)).toEqual([paths['marta-ask'], paths['meet-2'], paths['meet-4']]);
     expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}|What's your name|My name is/u);
     fireEvent.click(screen.getByRole('button', { name: 'Choose reply 1' }));
     expect(screen.getByRole('status')).toHaveTextContent('Try again');
@@ -1123,7 +1124,7 @@ describe('Spoken lesson 1', () => {
     </Speech>);
     expect(container.querySelector('[data-say]')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Choose reply 2' }));
-    expect(screen.getByRole('button', { name: 'Play Як вас зва́ти?' })).toHaveAttribute('data-say', paths['yak-vas-zvaty']);
+    expect(screen.getByRole('button', { name: 'Play Як вас зва́ти?' })).toHaveAttribute('data-say', '/audio/a1/lesson-01/marta-ask.mp3');
     expect(screen.getByRole('button', { name: 'вас' })).toHaveAttribute('data-say', '/audio/a1/lesson-01/vas-natural.mp3');
   });
 

@@ -113,6 +113,7 @@ mama-tam	Ма́ма там.	computer-Leda	https://ai.google.dev/gemini-api/docs/
 mama-tut	Ма́ма тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 mama-tut-q	Ма́ма тут?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 marta	Ма́рта	Tohaomg	https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%9C%D0%B0%D1%80%D1%82%D0%B0.wav	—	—	https://creativecommons.org/licenses/by-sa/4.0/
+marta-ask	Як вас зва́ти?	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 marta-back	А як вас зва́ти?	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 marta-name	Мене́ зва́ти Ма́рта.	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 meet-1	До́брий день!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
@@ -122,6 +123,7 @@ meet-4	Мене́ зва́ти Оле́г.	computer-Puck	https://ai.google.dev/g
 meet-5	Ду́же приє́мно!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 oleh	Оле́г	computer-Leda	none exists	—	—	—
 povtorit	Повторі́ть.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
+oleh-pleased	Ду́же приє́мно!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 pryiemno	приє́мно	computer-Leda	none exists	—	—	—
 read-1	Та́то тут?	computer-Autonoe	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
 read-2	Так, та́то тут.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—

@@ -90,9 +90,8 @@ export const lines = {
 };
 const exchange = (speaker: Speaker, line: Clip): Exchange => ({ speaker, line });
 export const reading = (line: Clip): Exchange => exchange(narrator, line);
-// An isolated prompt or sample uses the human recording. The same words
-// inside a dialogue stay with the actors in that conversation's single take.
-export const martaAsk = exchange(marta, lines.askName);
+export const olehPleased = { ...lines.pleased, id: 'oleh-pleased' };
+export const martaAsk = exchange(marta, { ...lines.askName, id: 'marta-ask' });
 export const martaName = exchange(marta, clip('marta-name', 'Мене́ зва́ти Ма́рта.', 'My name is Ма́рта.'));
 export const ownNames = [exchange(learner, { ...lines.nameMarta, id: 'you-name-marta' }),
   exchange(learner, { ...lines.nameOleh, id: 'you-name-oleh' })];
@@ -105,6 +104,7 @@ function conversation(name: string, turns: [Speaker, Clip][], starts: number[] =
   }));
   return { take, lines };
 }
+// The greeting leaves a silent turn for the learner. The sample is a separate replay.
 export const wave = exchange(marta, words.hi);
 export const replyHi = exchange(learner, words.hi);
 export const mates = conversation('mates', [[friend, words.hi], [oleh, words.hi]], [0, 1.38]);
@@ -168,7 +168,7 @@ export const letters: Letter[] = alphabetRows.map(([upper, lower, , video]) => (
 const conversations = [mates, shop, family, meeting, read, yours, introduce, phone];
 const people = [marta, oleh, friend, bookseller, visitor, daughter, son];
 export const vocabulary = [...Object.values(words), ...Object.values(explore), ...people.map(p => p.label)];
-const all: Clip[] = [...vocabulary, ...Object.values(commands), ...Object.values(lines), martaName.line,
+const all: Clip[] = [...vocabulary, ...Object.values(commands), ...Object.values(lines), olehPleased, martaAsk.line, martaName.line,
   ...ownNames.map(item => item.line), ...conversations.flatMap(group => [group.take, ...group.lines.map(item => item.line)])];
 const otherLessons: Record<string, string> = { mak: '02', tam: '03', yak: '04', dobryi: '04', druh: '04', duzhe: '05', mene: '08', zvaty: '08', vy: '10' };
 export const paths = Object.fromEntries(all.filter(clip => clip.id && !clip.drill).map(({ id }) => [id, `/audio/a1/lesson-${otherLessons[id] ?? '01'}/${id}.mp3`]));
