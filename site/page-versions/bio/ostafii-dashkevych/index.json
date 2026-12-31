@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/ostafii-dashkevych",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-28",
-    "change": "Оновили посилання на «Енциклопедію історії України», які не відкривалися, уточнили слова й цитати за джерелами та додали чотири картки слів.",
-    "sha256": "a4ab359c15afde63c9dbff91d2b1582ee70f189d18ed34e6041825bcffbd4a89",
-    "proof": {
-      "head": "8c00467ac73f2433d3bb70e4caf34a5328075f5b",
-      "sha256": "4c9c9c9423ee4cdfc9f56ecc6a17b0d2bf63daebf90c4ff990c77e5a9d3a9cd4",
-      "inputs_sha256": "84684d225fda4f44144ee1aa6cc225ebf330ef07a913ad91a0e83dc009da3873"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Спростили виклад, зокрема припущення про старосту й заручника, та уточнили згадки про посланців, розвідку, загін і смерть.",
+    "sha256": "3b253632a4db0f0fc29678e52793d778fabeca29300381851ba3e63224de39ac"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "3a974e357d119ea23aea14976bd8bdcd1a4333d435f35f16e0a1e4e719c6bc07",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-28",
+      "change": "Оновили посилання на «Енциклопедію історії України», які не відкривалися, уточнили слова й цитати за джерелами та додали чотири картки слів.",
+      "sha256": "a4ab359c15afde63c9dbff91d2b1582ee70f189d18ed34e6041825bcffbd4a89",
+      "proof": {
+        "head": "8c00467ac73f2433d3bb70e4caf34a5328075f5b",
+        "sha256": "4c9c9c9423ee4cdfc9f56ecc6a17b0d2bf63daebf90c4ff990c77e5a9d3a9cd4",
+        "inputs_sha256": "84684d225fda4f44144ee1aa6cc225ebf330ef07a913ad91a0e83dc009da3873"
+      },
       "state": "former"
     }
   ]
