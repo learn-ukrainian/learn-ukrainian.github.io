@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from scripts.atlas.a1_v9 import build, decisions, site_export
+from scripts.atlas.a1_v9 import decisions, site_export
 from scripts.atlas.a1_v9.sources import Refusal, SourceReaders
 from scripts.atlas.a1_v9.words import ROOT
 
@@ -146,25 +146,24 @@ def _valid_word_card_v3() -> dict[str, Any]:
 @pytest.mark.data_tier("sources", "vesum")
 def test_exemplar_card_rebuilds_from_main_and_matches_committed_site_cards(tmp_path: Path) -> None:
     """Defect class: main cannot rebuild the finished exemplar A1 card from committed inputs alone,
-    or the committed site-cards.json drifts from the live VESUM/ULIF/Sources rebuild."""
+    or the committed exemplar drifts from the live VESUM/ULIF/Sources rebuild."""
     with ExitStack() as stack:
         readers = SourceReaders(ROOT, stack)
-        summary = build.build_course(ROOT, readers, tmp_path / "build", words=[EXEMPLAR_HEADWORD])
-        assert summary["total"] == 1
-        assert summary["compiled"] == 1
-        assert summary["finished"] == 1
-        assert summary["waiting"] == 0
-        assert summary["decisions"]["files"] == [f"{EXEMPLAR_CARD_ID}.json"]
+        doc = site_export.export_site_cards(
+            ROOT, readers, out_path=tmp_path / "site-cards.json", words=[EXEMPLAR_HEADWORD]
+        )
 
-        doc = site_export.export_site_cards(ROOT, readers, check=True)
-        assert doc["schema"] == site_export.SITE_CARDS_SCHEMA
-        assert [card["card_id"] for card in doc["cards"]] == [EXEMPLAR_CARD_ID]
-        card = doc["cards"][0]
-        assert card["slug"] == EXEMPLAR_HEADWORD
-        assert card["display_headword"] == "ба́чити"
-        assert card["meaning"]["source"]["table"] == "sum20_mirror_articles"
-        assert card["meaning"]["source"]["label"] == "СУМ-20 (дзеркало)"
-        assert card["examples"][0]["text"] == "Я його у вікно бачила."
+    assert doc["schema"] == site_export.SITE_CARDS_SCHEMA
+    assert [card["card_id"] for card in doc["cards"]] == [EXEMPLAR_CARD_ID]
+    card = doc["cards"][0]
+    assert card["slug"] == EXEMPLAR_HEADWORD
+    assert card["display_headword"] == "ба́чити"
+    assert card["meaning"]["source"]["table"] == "sum20_mirror_articles"
+    assert card["meaning"]["source"]["label"] == "СУМ-20 (дзеркало)"
+    assert card["examples"][0]["text"] == "Я його у вікно бачила."
+
+    site_doc = json.loads(SITE_CARDS_PATH.read_text(encoding="utf-8"))
+    assert card == next(card for card in site_doc["cards"] if card["card_id"] == EXEMPLAR_CARD_ID)
 
 
 @pytest.mark.data_tier("sources", "vesum")

@@ -1,0 +1,1445 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "c0aa067b5e15890768c1403ee29dd60c77451ea22014a7adc49fe8796864cf68",
+  "review_sha256": "c0aa067b5e15890768c1403ee29dd60c77451ea22014a7adc49fe8796864cf68",
+  "carry_over": {
+    "from": "2026-12-16-bind-homonym2.json",
+    "from_sha256": "dc3754145a5ce7c4b06171f1c2145720fc9f24caa591f1e070e5e7a527a642f2",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {},
+  "bindings": {
+    "wc_031fr3z6n7g1": {
+      "entry": 201563,
+      "ulif": [
+        {
+          "ulif_entry_id": 118627,
+          "sense_gloss": "(відсутність ворожнечі, війни)",
+          "headword": "мир",
+          "sha256": "c28bfb138f71cc27629ba1a595e686e555088a448db8174c79809cd70c419352"
+        }
+      ],
+      "partition": "МИР¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 54523,
+        "sha256": "d3558e9e961e1fc2661eaa2c1bdd39393607a1f7a729ccc2c265bbfd1dead363",
+        "partition": "МИР¹"
+      },
+      "vesum_entry_sha256": "7961fe15a52705b094d3cf236f83b3473d39cdb4c98df6372eead0fa41e3abaa"
+    },
+    "wc_0xy7gbrxsjst": {
+      "entry": 102564,
+      "ulif": [
+        {
+          "ulif_entry_id": 64216,
+          "sense_gloss": "(сприяння, підтримка)",
+          "headword": "допомо́га",
+          "sha256": "18978cf2c93a7f47a0647dfda16a0042ce4eedf829a7b10c450ff6f22ad84f0b"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "fe36546af7a47cdcbc4620ae7ae0ccaa0fcde96e2264be1ef6375921b988cd6a"
+    },
+    "wc_1ezw8ax1cf8b": {
+      "entry": 79776,
+      "ulif": [
+        {
+          "ulif_entry_id": 53483,
+          "sense_gloss": "(одиниця часу)",
+          "headword": "годи́на",
+          "sha256": "cdc990066ac02d1f2a6862cc1f45ef9713bc9097c4dae2d0600208b210a1f0ab"
+        }
+      ],
+      "partition": "ГОДИ́НА¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 29779,
+        "sha256": "b46745e6fe77da800e88a59b4815bc66197ef89b00d15cb2e35e961ed6f33d2a",
+        "partition": "ГОДИ́НА¹"
+      },
+      "vesum_entry_sha256": "d82d586f313b9cc03aefc87d673b82b9b4151c375b676077635658f4908f3845"
+    },
+    "wc_1mt34rwfe6hp": {
+      "entry": 276636,
+      "ulif": [
+        {
+          "ulif_entry_id": 162685,
+          "sense_gloss": "(від: північ - сторона світу)",
+          "headword": "півні́чний",
+          "sha256": "14753af80a2bed1ac6484e839eb6e6f1dfc3a1e08d9df2c099f4a528b954fae4"
+        }
+      ],
+      "partition": "ПІВНІ́ЧНИЙ²",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 109162,
+        "sha256": "a0138e1795f3b6cf88a4fc40ca3b6665a6f81960ab59aaee0e906ad49e6c0edf",
+        "partition": "ПІВНІ́ЧНИЙ²"
+      },
+      "vesum_entry_sha256": "c23a3a5bb6c0e7e87c4449185d5a4043164d92bf209ff3114511d6beb67fc484"
+    },
+    "wc_21cbx08fthn0": {
+      "entry": 87938,
+      "ulif": [
+        {
+          "ulif_entry_id": 57465,
+          "sense_gloss": "",
+          "headword": "да́ти",
+          "sha256": "4bfe0ba3ad4b8aa7cca3a55ef3136db4fde2d1bbc7c867f44b6e350be3ede097"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "ac66a7dd68fbf819576c25d26a1bddb24dde270aa5ced8484db7f7f86ac4c731"
+    },
+    "wc_2eay37bkxw5j": {
+      "entry": 106125,
+      "ulif": [
+        {
+          "ulif_entry_id": 65955,
+          "sense_gloss": "",
+          "headword": "дуб",
+          "sha256": "57d9cdc529cff78db434f68d7562bbeb55b1ac91cdc3f09563affa08257f44dc"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "d133ad2f7ee042ebb33f1e4285a621b39ed9cea9e046b8e4c2231ab588899a3c"
+    },
+    "wc_2enferzm3jpx": {
+      "entry": 367608,
+      "ulif": [],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "30a7f482c714094d0be7bf05ca1604e33fee7364c1a97dc1191d07f8a7f5feec"
+    },
+    "wc_2jppkbb2r012": {
+      "entry": 95003,
+      "ulif": [
+        {
+          "ulif_entry_id": 60425,
+          "sense_gloss": "",
+          "headword": "дзи́ґа",
+          "sha256": "6a7266c4934dc343dce030c43a4dd5e4ecb258ddeeeb9149ccfcdc4a32c16728"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "e0341c848b09ce491785d8335ab7620076dd5bc70fd5452e8eb6a306c03543aa"
+    },
+    "wc_2pz4fz2mf1ye": {
+      "entry": 412841,
+      "ulif": [
+        {
+          "ulif_entry_id": 251898,
+          "sense_gloss": "(печений)",
+          "headword": "хліб",
+          "sha256": "42131a3985b20b60f1f4da39e2c30d6edf8036c6612cb44d5f84308336969959"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "70710851c645de9dc2813a5a0d7bb82f1646ffa4720fdcc3aa9e64a3a218c5c2"
+    },
+    "wc_2vp593w3xwmn": {
+      "entry": 322436,
+      "ulif": [
+        {
+          "ulif_entry_id": 192583,
+          "sense_gloss": "(звертатися з проханням, клопотати)",
+          "headword": "проси́ти",
+          "sha256": "fd08f22b543b3c93a32adf78c0d11d66f45ffdb9189a5b9dc43822d1978d580b"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "5aa1249b0fc23d83f9e7745dd0b46e458a3a12cee0f83125cbddada830fc13c5"
+    },
+    "wc_39kncvp1bnpv": {
+      "entry": 364114,
+      "ulif": [
+        {
+          "ulif_entry_id": 219839,
+          "sense_gloss": "",
+          "headword": "смета́на",
+          "sha256": "7f0333f7060bc17f6ab5686e9c4ed058bdbed4253ef05c3d9f0f43a2c057bf1c"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "afdf521879b39c26404c982258fd9eef19c021e8232110428b2f86a9dc20ccc2"
+    },
+    "wc_71cnbsdxq232": {
+      "entry": 276347,
+      "ulif": [
+        {
+          "ulif_entry_id": 162546,
+          "sense_gloss": "(від: південь 2)",
+          "headword": "півде́нний",
+          "sha256": "b792cd13c9760a5bacecdd568243ec55d38f483304154227f2d4d77d7e475276"
+        }
+      ],
+      "partition": "ПІВДЕ́ННИЙ²",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 109029,
+        "sha256": "521b3df6da299011ad0bec296b56b73bca859c76135478a3080ae88e75f7e695",
+        "partition": "ПІВДЕ́ННИЙ²"
+      },
+      "vesum_entry_sha256": "38be95ace08dece122aecb9a7ad36a1d10416033bdec762a47a79f9a498fff17"
+    },
+    "wc_815r8crg8zrk": {
+      "entry": 381119,
+      "ulif": [
+        {
+          "ulif_entry_id": 230984,
+          "sense_gloss": "",
+          "headword": "та́ко́ж",
+          "sha256": "9357a59c96d5055149fde86daf9e176bcdb37cd4e76333c023d32c64eed77d3a"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "7d6703990adf558f036984bbfb1db7b80b191dd931efa6c4c19263e2bd5bdd7f"
+    },
+    "wc_b0v5g3v03mxs": {
+      "entry": 360718,
+      "ulif": [
+        {
+          "ulif_entry_id": 217396,
+          "sense_gloss": "(частина слова)",
+          "headword": "склад",
+          "sha256": "e2d4288ed4151b1fa0f689609ae4318b46d367f2ee0d2ff9d05c46524d2445ed"
+        }
+      ],
+      "partition": "СКЛАД²",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 127396,
+        "sha256": "784f95971abee468fb4ac46fbe2f3b05f16c808f1337274cf749f8033d42047a",
+        "partition": "СКЛАД²"
+      },
+      "vesum_entry_sha256": "7671a14edfcb96d8cf57b260d1b1755ca6496608d27ab707569a22fdfb226818"
+    },
+    "wc_e17sf1w6hn2g": {
+      "entry": 284018,
+      "ulif": [
+        {
+          "ulif_entry_id": 167386,
+          "sense_gloss": "(складати план або проект)",
+          "headword": "планува́ти",
+          "sha256": "322aa8f80a19d1c0be77f43306ff32868508017564c6afc50e0ec1e1f80e8dc6"
+        }
+      ],
+      "partition": "ПЛАНУВА́ТИ¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 86187,
+        "sha256": "4287cb6c51fe47545ebc5f85a475c2a953fe810971109a2f031f574c7091c753",
+        "partition": "ПЛАНУВА́ТИ¹"
+      },
+      "vesum_entry_sha256": "4caf49cd329511c85067b3de1408a4d03567b377538748082e8e3ce45e6428a2"
+    },
+    "wc_ejj7gqp8emsa": {
+      "entry": 394472,
+      "ulif": [
+        {
+          "ulif_entry_id": 240176,
+          "sense_gloss": "",
+          "headword": "у",
+          "sha256": "ed62e78e07387029e59945d0d80f4da63c7755af34fffe479b0b37038d3eab26"
+        }
+      ],
+      "partition": "У²",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 143528,
+        "sha256": "f61c9c1783989107b00890100084a57a0b94a8b9579e31cbb2ee759944c00155",
+        "partition": "У²"
+      },
+      "vesum_entry_sha256": "c62960c824a8f6ff59eef1624c7e2f1c8f4726523dafab9c8facaa9451f05e96"
+    },
+    "wc_eqhd6pm3d2n4": {
+      "entry": 184490,
+      "ulif": [
+        {
+          "ulif_entry_id": 108232,
+          "sense_gloss": "(доброзичливе ставлення; пещення)",
+          "headword": "ла́ска",
+          "sha256": "354a642ff8a2d9f1977cb353a35072c70b6cec137fc860b19d2d46cffc63b7c3"
+        }
+      ],
+      "partition": "ЛА́СКА¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 48615,
+        "sha256": "5132a91572e04159d250b2c8390fee78d0817b640c2f31e848dfead223b179f9",
+        "partition": "ЛА́СКА¹"
+      },
+      "vesum_entry_sha256": "5295b8e10ffe75a8ff87d474220224ab2138b195711e25970a9a41a1edb69cd7"
+    },
+    "wc_f279g050k6hg": {
+      "entry": 71268,
+      "ulif": [
+        {
+          "ulif_entry_id": 49337,
+          "sense_gloss": "(речовина)",
+          "headword": "газ",
+          "sha256": "1c32effa436b5141904015c405bdfbdd01ad976cf1dd45d4009034def5056318"
+        }
+      ],
+      "partition": "ГАЗ¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 27272,
+        "sha256": "62a02a8991c0076db7c101f77a130324235005da1f35a18fdbf0a2c0113150de",
+        "partition": "ГАЗ¹"
+      },
+      "vesum_entry_sha256": "68da878cc768e10c43629a2d911a735bb0e8bc70814fc5e18d6b1ce078c125f1"
+    },
+    "wc_g59eyf8q3f8b": {
+      "entry": 97787,
+      "ulif": [
+        {
+          "ulif_entry_id": 61862,
+          "sense_gloss": "",
+          "headword": "діста́тися",
+          "sha256": "b0805a37803af7459ec0a8962c8991f7fbbb3316dd9f089099435187c89bc24a"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "cbde55e207fefc8051b1ebb96ddb7f78f30d66ce0068af210261179193ddf0c7"
+    },
+    "wc_gdakjjgbr0xn": {
+      "entry": 417746,
+      "ulif": [
+        {
+          "ulif_entry_id": 256035,
+          "sense_gloss": "(харчовий продукт)",
+          "headword": "цу́кор",
+          "sha256": "92c1eb11bcc17f5d91b683c456fe38a503f220d5c28dd4b5ad8d05aeb23f60da"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "046c78fca330c13e738da98393b8c496d913cd87ec97cf917284f0614bedb338"
+    },
+    "wc_hky57016s62m": {
+      "entry": 117237,
+      "ulif": [
+        {
+          "ulif_entry_id": 71359,
+          "sense_gloss": "(комаха)",
+          "headword": "жук",
+          "sha256": "ea5d01c004e781fc9b1b9ef992f1f23a13412b7af1e004d1dd0cf280e9d22701"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "481701e69ffe82be443f6314f36d2fa3a05d76b941791ada0fbf9c900c6248c5"
+    },
+    "wc_hx7dn93de1mz": {
+      "entry": 286357,
+      "ulif": [
+        {
+          "ulif_entry_id": 169291,
+          "sense_gloss": "",
+          "headword": "поверну́тися",
+          "sha256": "855f7128761c330d5b64cf35dcf36acf7907158a38d380d732e093a9e4d147e2"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "e2930765efa1023e5575b8c73a9fce86843a5ef4fcbe6f33af04dcf284901e2f"
+    },
+    "wc_jyp6pvd5f5nf": {
+      "entry": 183405,
+      "ulif": [
+        {
+          "ulif_entry_id": 107502,
+          "sense_gloss": "(для сидіння)",
+          "headword": "ла́вка",
+          "sha256": "092d3abcf56f1dba81e8d906c6c46dfb08480a379a4bfd1459d838262976bee8"
+        }
+      ],
+      "partition": "ЛА́ВКА¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 48172,
+        "sha256": "79369278dcfbe5923fe43799b97bb68c3b428b60226a68750883149852cfe282",
+        "partition": "ЛА́ВКА¹"
+      },
+      "vesum_entry_sha256": "4232700d51e4462bb6ebeba259d3df48b3d66bd125180135deec6288cf50fe6b"
+    },
+    "wc_k08rwgw12b23": {
+      "entry": 105932,
+      "ulif": [
+        {
+          "ulif_entry_id": 65844,
+          "sense_gloss": "(одружена жінка стосовно до свого чоловіка; одружений чоловік стосовно до своєї жінки - поет.)",
+          "headword": "дружи́на",
+          "sha256": "b25f8a39bd8457ed43bb23e29505cda647190d29df5fa832b310eb70b680a5df"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "548283c9e91225a0bf071046581ceb21710a93e3875a0841f2c846e235a6524c"
+    },
+    "wc_kakk51dc79qf": {
+      "entry": 32714,
+      "ulif": [
+        {
+          "ulif_entry_id": 30194,
+          "sense_gloss": "(один корінь)",
+          "headword": "буря́к",
+          "sha256": "132e2fe59096a1bb9ef44168fc862514941fe13b7af029e6f2b9f09e799effe4"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "78b7b212064a8940a0afec48bf0c316d5c69406b8c8503932d5b1f219a28242e"
+    },
+    "wc_kc4w1c7ph4g3": {
+      "entry": 365061,
+      "ulif": [
+        {
+          "ulif_entry_id": 5490,
+          "sense_gloss": "(тварина)",
+          "headword": "соба́ка",
+          "sha256": "cff2ad0ecacb8dffd4ea54a99b5cfbe4f549aacc12f9043084975d02d428a9f6"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "79ed00ca80e4ce528e9229da760dde927cf108233cde6314e04aa17f1b9a0602"
+    },
+    "wc_mgfdwbd809wm": {
+      "entry": 142144,
+      "ulif": [
+        {
+          "ulif_entry_id": 83386,
+          "sense_gloss": "(в музиці, лінгвістиці)",
+          "headword": "звук",
+          "sha256": "a1cf9d63d5da22a030c06a940f152bca4542a7b882926457cfa9e10e28f3b61f"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "9bb611e35608bc08db9b17aa897689097f48eb7bf225d965ec4e0d6c9020a8a2"
+    },
+    "wc_mw31173pnhvw": {
+      "entry": 191864,
+      "ulif": [
+        {
+          "ulif_entry_id": 113232,
+          "sense_gloss": "(місяць)",
+          "headword": "лю́тий",
+          "sha256": "1b13aa4ac452d90ba7385c6456e71632ed3d87d0851edd473e698fc2bb0cc263"
+        }
+      ],
+      "partition": "ЛЮ́ТИЙ²",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 50542,
+        "sha256": "700378a8614a6cc5d75bba4f2ae3b3267a0f85bde03a3c8f8b8ceef5784cc1c1",
+        "partition": "ЛЮ́ТИЙ²"
+      },
+      "vesum_entry_sha256": "40d7e6620f0e6a53323a5e7039e39290b67d4d44e9eb57858cc520206104049e"
+    },
+    "wc_mzy5xjzm7561": {
+      "entry": 266376,
+      "ulif": [
+        {
+          "ulif_entry_id": 156850,
+          "sense_gloss": "",
+          "headword": "переда́ти",
+          "sha256": "d57f1ebab5865b2f8e575410cbefe84fab471d8acb2fb2063cc543ce7f0f73c3"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "5aec496de6b0781e50ab11103eab9fd74a8bf3c6ca8e745322ac95f908efa844"
+    },
+    "wc_n58zrh2bcsja": {
+      "entry": 95277,
+      "ulif": [
+        {
+          "ulif_entry_id": 60540,
+          "sense_gloss": "",
+          "headword": "дива́н",
+          "sha256": "461db9a26a096b911a14f64d6a6fa650dafc19439455cbb8c068b93923ceb309"
+        }
+      ],
+      "partition": "III",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "slovnyk_me_entries",
+        "id": 2071,
+        "sha256": "0f1d096deac6dc69ee13dce775751035fb0283c57f8c7234c722df31c876923f",
+        "partition": "III"
+      },
+      "vesum_entry_sha256": "10b3a224a6731253d5d492a4c3bacd0a4c8ae4bd2530f2d0ddff184a23485603"
+    },
+    "wc_nxhdza3x0712": {
+      "entry": 17025,
+      "ulif": [
+        {
+          "ulif_entry_id": 21977,
+          "sense_gloss": "",
+          "headword": "банк",
+          "sha256": "ef228541a2fb19c9c5296a3a6dc7bdd41c1f1a5cfb25add31e7ea8656272706b"
+        }
+      ],
+      "partition": "БАНК¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 5199,
+        "sha256": "00dbd38c6f7899da536f8bbb3002843d2595d67c567edf40cf5ee3892a1b122f",
+        "partition": "БАНК¹"
+      },
+      "vesum_entry_sha256": "edc8f3bd1bb795b17b241b9df5deafcad425686c95a12ab278c7aab55882b093"
+    },
+    "wc_nyb2hw5v8fpn": {
+      "entry": 239112,
+      "ulif": [
+        {
+          "ulif_entry_id": 137723,
+          "sense_gloss": "",
+          "headword": "ні",
+          "sha256": "9ff7747899562744fcfc373be0e6ec7c932ffd6db188085ea1aebfc488c0787e"
+        }
+      ],
+      "partition": "НІ¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 69342,
+        "sha256": "dbf5fdbb84fbd9dd74a41b2af8cbb1b064a1c76519cec6a8b0706916bbcaad4b",
+        "partition": "НІ¹"
+      },
+      "vesum_entry_sha256": "65f1b47eab4e7f3e60d90235cf70bf0aef4c17e43a1556b1de6f4049d4d78297"
+    },
+    "wc_py0epqn7swtw": {
+      "entry": 157965,
+      "ulif": [
+        {
+          "ulif_entry_id": 91699,
+          "sense_gloss": "(напій)",
+          "headword": "ка́ва",
+          "sha256": "43f770667b495489bd04e684f6d26e743265805ffce7362de968101d55e4f96e"
+        }
+      ],
+      "partition": "I",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "slovnyk_me_entries",
+        "id": 4779,
+        "sha256": "0081685b129cd3b4a112c764eb74f0f6bdb32edff082b73eee41677b3e78a092",
+        "partition": "I"
+      },
+      "vesum_entry_sha256": "b9c0d0644a4ad5ef7a329888cc99d026caee28150ec3ae13397004cdea0eaf2f"
+    },
+    "wc_q5nda40qxatn": {
+      "entry": 361099,
+      "ulif": [
+        {
+          "ulif_entry_id": 217691,
+          "sense_gloss": "(посудина)",
+          "headword": "скля́нка",
+          "sha256": "e1761cec4929a24a08fed77f244450139b012a061db74b0d73edd19c8859fcce"
+        }
+      ],
+      "partition": "СКЛЯ́НКА¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 127599,
+        "sha256": "753cd8f772b6fbd08aa752d47d2777e9575bd7c57fc749e06ee0c9167a9afdbd",
+        "partition": "СКЛЯ́НКА¹"
+      },
+      "vesum_entry_sha256": "ac82a4fd6491da10b3aa609fe6b5c5d4fed7f7b1f24bdd2b0220b59d649514c9"
+    },
+    "wc_r7vzrv0h1m49": {
+      "entry": 335618,
+      "ulif": [
+        {
+          "ulif_entry_id": 200075,
+          "sense_gloss": "",
+          "headword": "рись",
+          "sha256": "a50663432c1f0fdd796ebf55af972a0262b74dffc0fa0137d082a68bf77dc426"
+        }
+      ],
+      "partition": "РИСЬ¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 115482,
+        "sha256": "5fab8014c466bfba9972e47a694757a79eb53ef25642648bd386895c18fbf2f9",
+        "partition": "РИСЬ¹"
+      },
+      "vesum_entry_sha256": "e6bad423029a09fb97534e11e6cd4dabce9c3a35e8876e955c514c0046400735"
+    },
+    "wc_rnw54fmgz75k": {
+      "entry": 366185,
+      "ulif": [
+        {
+          "ulif_entry_id": 221497,
+          "sense_gloss": "(сновидіння)",
+          "headword": "сон",
+          "sha256": "50d89e8d3fd028d87096fab9968bf72640c438c3694d427e2b015e8ffbf5389a"
+        }
+      ],
+      "partition": "СОН¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 130055,
+        "sha256": "95b9ab3b3a0dd5e7b53a5cb50b6553d374c0ea1c9bde1d72ee51239919b8d118",
+        "partition": "СОН¹"
+      },
+      "vesum_entry_sha256": "d3f2ca13c87c31a65e15689fd7e46de9e057ae7aca99ccbdca35431ff21c4f07"
+    },
+    "wc_s8wvcp7aycnz": {
+      "entry": 261346,
+      "ulif": [
+        {
+          "ulif_entry_id": 153614,
+          "sense_gloss": "(матеріал)",
+          "headword": "папі́р",
+          "sha256": "801e39464e98c4f02e7f43bb2586148bcf1f57aedbb79556803763ce03e3b1d5"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "3485f0884313c9c56d13f7c3206a5db47ede44f433cf6633aada38b8cadb5731"
+    },
+    "wc_sbk22znyh3jz": {
+      "entry": 206558,
+      "ulif": [
+        {
+          "ulif_entry_id": 121087,
+          "sense_gloss": "",
+          "headword": "моло́дший",
+          "sha256": "d61c7ee9b1839363b55dd71751f5298980976264f356d10c6b725d25dcd9ca2d"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "c1befae0f1589c6dc84e93d461da25bfc26ed1ebc9241cf408cb6e8f93c4cdff"
+    },
+    "wc_sp2dv55rx6kx": {
+      "entry": 168409,
+      "ulif": [
+        {
+          "ulif_entry_id": 3,
+          "sense_gloss": "(знаряддя; засіб для розуміння; найважливіший пункт; вимикач у телеграфному апараті; знак на початку нотного рядка; ряд однорідних предметів або живих істот, які рухаються один за одним, утворюючи кут)",
+          "headword": "ключ",
+          "sha256": "bc9c727ed53928b9d5deb0803f77a0960b3bda0b8e081b3a80879491959ff6fa"
+        }
+      ],
+      "partition": "КЛЮЧ¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 41861,
+        "sha256": "9dd0a71fb33d15b2156bb2cded73645d42d8ed2dc6cb4dae9403a4b0f798f482",
+        "partition": "КЛЮЧ¹"
+      },
+      "vesum_entry_sha256": "42ed398b94ff039a8dc6901143ec7ecb13a20d02a97c5ed89f84c7c89de7be3a"
+    },
+    "wc_ssd5vacc61jx": {
+      "entry": 31628,
+      "ulif": [
+        {
+          "ulif_entry_id": 29619,
+          "sense_gloss": "",
+          "headword": "бук",
+          "sha256": "e786bfda622331cc08762264d111844c5e29c03479a68867024b6a730cefef01"
+        }
+      ],
+      "partition": "I",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "slovnyk_me_entries",
+        "id": 491,
+        "sha256": "a376c7f4b77653fca2da9c36eaf90b7f31702d46eecf700e65d75c529aeceee0",
+        "partition": "I"
+      },
+      "vesum_entry_sha256": "f1506f2743ec637a6f636a9fe1d16ccdd42b2dca2359388cc0bf185525ac1d9f"
+    },
+    "wc_w9hznfrzxxv2": {
+      "entry": 114845,
+      "ulif": [
+        {
+          "ulif_entry_id": 69931,
+          "sense_gloss": "",
+          "headword": "жа́бка",
+          "sha256": "9496cd13157866a8144e60f93106d979855b0bcea45472d6ae1af144bf334bce"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "16da5f9924d22a1193db32d2b7bacca3cfe82271f75344a8bd8653f5e7b984c7"
+    },
+    "wc_wmqrn30c224z": {
+      "entry": 348397,
+      "ulif": [
+        {
+          "ulif_entry_id": 209223,
+          "sense_gloss": "(рукоятка; письмове приладдя)",
+          "headword": "ру́чка",
+          "sha256": "5ff66d872a8773eb5908f4cf1169882faf8e9546781b19befbfdabbc7d98df51"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "75f853127a9215fba372a142076082680ad18f0565189fbf4d980ae6171db317"
+    },
+    "wc_wz1vfgs96m6j": {
+      "entry": 137612,
+      "ulif": [
+        {
+          "ulif_entry_id": 80958,
+          "sense_gloss": "(від: за́хід)",
+          "headword": "за́хідний",
+          "sha256": "2a664529fe01de038eb4696e0554c0550381f8405b70dec79097542b049be337"
+        }
+      ],
+      "partition": "II",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "slovnyk_me_entries",
+        "id": 3949,
+        "sha256": "cbd2fb50fc9a08682e6bcef4144509d459de7d7f61fd5280dfc5537e8f4daf1d",
+        "partition": "II"
+      },
+      "vesum_entry_sha256": "ebd8299c646ce8335cca91da6da4debe9305e771d73653c8a0f26d62693b2dda"
+    },
+    "wc_xbsn7xgtjx16": {
+      "entry": 158856,
+      "ulif": [
+        {
+          "ulif_entry_id": 92314,
+          "sense_gloss": "",
+          "headword": "кали́на",
+          "sha256": "af12c0b2ca0adf1deb295e0b84a3e4dabe1f026180e868787584b9d67c1e6739"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "eb67e49abdf3179b85f6094396146cafeb03759838cc47168a155ca22f1e4e11"
+    },
+    "wc_xd83qkkg4h21": {
+      "entry": 252037,
+      "ulif": [
+        {
+          "ulif_entry_id": 146673,
+          "sense_gloss": "",
+          "headword": "о́ко",
+          "sha256": "acc70e7690f929c52720d99a5d1e22524ad5c9ac44a48839f6c3dd4a681b0955"
+        }
+      ],
+      "partition": "О́КО¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 74500,
+        "sha256": "c08c472c43e57836c75b27e4ce1e229e28bd3015f03aed3479a8f8900fa17905",
+        "partition": "О́КО¹"
+      },
+      "vesum_entry_sha256": "691ce7c0ef70ea3e12fb414f22254cfca56221268813f614b3904dc1bf076bde"
+    },
+    "wc_y59apanbc96r": {
+      "entry": 157363,
+      "ulif": [
+        {
+          "ulif_entry_id": 91425,
+          "sense_gloss": "",
+          "headword": "й",
+          "sha256": "3bffe25480208375358c668ec554b6b741360db4849b0b585884a9b366718977"
+        }
+      ],
+      "partition": "II",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "slovnyk_me_entries",
+        "id": 4744,
+        "sha256": "dd8cd8f5e13ce0acde31bf991d7a81055ec6a07a9f2bed5f8abdc44cf2a76f52",
+        "partition": "II"
+      },
+      "vesum_entry_sha256": "7846e15a63a02efcdd44b5364bb6047fb9107bf25893c50ddd7445e185f3ba98"
+    },
+    "wc_y5z6rzcf009h": {
+      "entry": 16017,
+      "ulif": [
+        {
+          "ulif_entry_id": 3892,
+          "sense_gloss": "(посудина)",
+          "headword": "бак",
+          "sha256": "9903cb1148216d512bb7bd6961842f65ba063cebeedeebd12e48727501394733"
+        }
+      ],
+      "partition": "БАК¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 4838,
+        "sha256": "a8bdfecbee35bff11817297902f873045f2ec5617be476260ce6e7cbe29b70e6",
+        "partition": "БАК¹"
+      },
+      "vesum_entry_sha256": "f51da30df67f0809e6da7c9fc19aaefb5bdcd9fc6e1723f4344c4e22f2c1aa22"
+    },
+    "wc_yb4w7vkzt33g": {
+      "entry": 147519,
+      "ulif": [
+        {
+          "ulif_entry_id": 86719,
+          "sense_gloss": "(мітка, позначка, марка, літера, значок, сигнал)",
+          "headword": "знак",
+          "sha256": "698130554024fe192cf84ab9c2ed88e42455ea8ba45747596ea56cae5c3fd2ee"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "vesum_entry_sha256": "11419982b938afd06a5b5d71673d80949a47a3068dcbc697c5f1a0070818f2e7"
+    },
+    "wc_ym7059rgw2y5": {
+      "entry": 405406,
+      "ulif": [
+        {
+          "ulif_entry_id": 247306,
+          "sense_gloss": "(сільськогосподарське підприємство)",
+          "headword": "фе́рма",
+          "sha256": "cae142f3b69d334d7ada2ed3aa53af57ede6dd46f1fb421594991a791259551e"
+        }
+      ],
+      "partition": "ФЕ́РМА¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 149265,
+        "sha256": "3d2325d7762c5144522dfcc793d7c77213b1e727965bbe511ec1255efa7cbeee",
+        "partition": "ФЕ́РМА¹"
+      },
+      "vesum_entry_sha256": "103a10b6554e73814399f4975171331aa58d0e552ed603e00aa4df452ca8919b"
+    },
+    "wc_ze7cs2s2jr4z": {
+      "entry": 283910,
+      "ulif": [
+        {
+          "ulif_entry_id": 167308,
+          "sense_gloss": "",
+          "headword": "план",
+          "sha256": "abb2691f0c97172edd6ed84ee33906fbbd55aa48ecfc13b85140288e2d1bf273"
+        }
+      ],
+      "partition": "ПЛАН¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 86127,
+        "sha256": "4b206867cd975fe8cea40ca090959ab7b5dbd6b4d1caca38e8f3f96e3276ec84",
+        "partition": "ПЛАН¹"
+      },
+      "vesum_entry_sha256": "0546fc5999818ee78044bf7fbe23cf206475a77851159b328f1d9cca9c7fb5f3"
+    },
+    "wc_zrpwj311m5v3": {
+      "entry": 336848,
+      "ulif": [
+        {
+          "ulif_entry_id": 200846,
+          "sense_gloss": "(предмет; явище дійсності, випадок, факт, подія; твір літератури, мистецтва; робота, справа)",
+          "headword": "річ",
+          "sha256": "4f3bd3a17c37043ef50b839e1e05561d635a5542ae75faa908406f0a878e2989"
+        }
+      ],
+      "partition": "РІЧ¹",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 123061,
+        "sha256": "121e7e54dd7622752552c4d49d4e195e3c74e046091e550df6f1e98591bcd2bf",
+        "partition": "РІЧ¹"
+      },
+      "vesum_entry_sha256": "30797fea82131effde1c6c5198353eadfaca0c9dfe818c409a68d2548d788e1d"
+    }
+  }
+}
