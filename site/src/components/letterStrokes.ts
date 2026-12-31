@@ -272,22 +272,14 @@ function join(before: string, char: string, own: string, width: number): [lead: 
   return [`M${start} 60 C${start / 2} 60 -4 57 0 53${(LEADS[char] ?? '').replace('M0 53', '')}`, foot[1]];
 }
 
-/** Add accents after the word so they neither break a join nor touch the dots of і and ї. */
-export function stressStrokes(text: string): Stroke[] {
-  return Array.from(text.matchAll(/.\u0301/gu), match => {
-    const prefix = text.slice(0, match.index).replaceAll('\u0301', '');
-    const dotted = /[ії]/.test(match[0]);
-    const x = layoutHandwriting(prefix).width + (dotted ? 1 : 7);
-    return { x, d: dotted ? 'M0 19 L6 10' : 'M0 29 L6 20' };
-  });
-}
+/** Stress belongs to reading text. Keep the letters, dots and punctuation in pen models. */
+export const handwritingText = (text: string) => text.replaceAll('\u0301', '');
 
 /** Only adjacent Ukrainian letters can share a stroke. */
 export const joinsLetters = (left: string, right: string) => /\p{Script=Cyrillic}/u.test(left) && /\p{Script=Cyrillic}/u.test(right);
 
 export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) {
-  const accents = print ? [] : stressStrokes(text);
-  if (accents.length) text = text.replaceAll('\u0301', '');
+  text = handwritingText(text);
   let x = print ? 10 : 30;
   let before = ' ';
   let last = 0;
@@ -320,7 +312,6 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
     }
     before = char;
   }
-  strokes.push(...accents);
   return { strokes, width: x + (print ? 14 : 4) };
 }
 

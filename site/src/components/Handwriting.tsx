@@ -1,7 +1,7 @@
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import activity from './Activities.module.css';
 import { Spoken, withRecordings } from './Spoken';
-import { GUIDE_ID, HANDWRITING_HEIGHT, HANDWRITING_SLANT, PRACTICE_ID, layoutHandwriting, strokeTimes } from './letterStrokes';
+import { GUIDE_ID, HANDWRITING_HEIGHT, HANDWRITING_SLANT, PRACTICE_ID, handwritingText, layoutHandwriting, strokeTimes } from './letterStrokes';
 import styles from './Writing.module.css';
 
 /** The same ruled line and ink controls, without receiving a dictation answer. */
@@ -117,6 +117,7 @@ export interface HandwritingProps {
 
 /** Printed letters or joined handwriting to watch, trace on the screen and copy without help. */
 function Handwriting({ lines, instruction, print, copy, guided }: HandwritingProps) {
+  if (copy) copy = handwritingText(copy);
   return (
     <div className={`${activity.activityContainer} ${styles.practice}`} data-activity="handwriting" id={guided ? PRACTICE_ID : undefined}>
       <div className={activity.activityHeader}>
@@ -125,7 +126,7 @@ function Handwriting({ lines, instruction, print, copy, guided }: HandwritingPro
       </div>
       {instruction && <p className={activity.instruction}><strong><Spoken text={instruction} /></strong></p>}
       {guided && <p><a href={`#${GUIDE_ID}`}>How the letters are written</a></p>}
-      <div className={styles.pads}>{lines.map((text) => <Pad key={text} text={text} print={print} />)}</div>
+      <div className={styles.pads}>{lines.map((text) => <Pad key={text} text={handwritingText(text)} print={print} />)}</div>
       {copy && (
         <div className={styles.copy}>
           <p>Word to copy — <b lang="uk"><Spoken text={copy} /></b></p>

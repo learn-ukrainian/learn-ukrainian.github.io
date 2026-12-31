@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Part } from './Progress';
 import { Play, type Clip } from './Speech';
 
 interface Entry {
@@ -33,8 +34,7 @@ function Word({ item, clip, picture }: { item: Entry; clip?: Clip; picture: Reac
 export function MyWords({ list, recordings, pictures = {} }: {
   list: List; recordings: Clip[]; pictures?: Record<string, ReactNode>;
 }) {
-  return <section id="words">
-    <h2>{list.heading}</h2>
+  return <Part id="words" title={list.heading}>
     <p>{list.line}</p>
     {list.groups.filter(group => group.items.length).map(group => <div key={group.title}>
       <h3>{group.title}</h3>
@@ -45,5 +45,5 @@ export function MyWords({ list, recordings, pictures = {} }: {
         return <Word key={item.uk} item={item} clip={clip} picture={picture} />;
       })}</ul>
     </div>)}
-  </section>;
+  </Part>;
 }

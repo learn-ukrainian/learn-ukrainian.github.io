@@ -367,3 +367,37 @@
 .learning .vowel-practice summary { background: var(--surface); color: var(--accent); border: 1px solid var(--rule); }
 .learning .complete { border-left: .3rem solid var(--accent); padding-left: .65rem; }
 .learning .complete::before { content: '✓ '; font-weight: 800; color: var(--accent); }
+
+.learning .keep { display: inline-block; vertical-align: middle; max-width: 100%; white-space: nowrap; }
+.learning .choice[aria-disabled=true] { cursor: default; }
+.learning .feedback > strong { margin-right: .4rem; }
+.learning footer summary { list-style: none; }
+.learning footer summary::-webkit-details-marker { display: none; }
+.learning footer summary::before { content: '+ '; }
+.learning footer details[open] > summary::before { content: '− '; }
+.learning footer .finish { font-size: 1.15rem; font-weight: 650; color: var(--text); }
+.learning footer .finish a { display: inline-block; padding-block: .6rem; }
+
+@media (max-width: 809px) {
+  /* Limit the sticky area to the items that need this particular picture.
+     A reference group can also hold a sign or a row of symbols. */
+  .learning .reference > :first-child,
+  .learning :is(.matches, .beside, .cards > div, .scenes > li) >
+    :is(.picture, .names, .gallery, figure):first-child,
+  .learning section > .cafe {
+    position: sticky; top: calc(45px + .9rem); z-index: 2; background-color: var(--paper);
+  }
+  .learning .cards > div > .picture:first-child {
+    max-width: 100%; height: min(36vw, 11rem); border-radius: 0;
+  }
+  .learning .picture-questions > div > .picture:first-child { background-color: var(--surface); }
+  .learning :is(.reference, .matches, .beside, .cards > div, .scenes > li) :is(.question,button) {
+    scroll-margin-top: calc(4rem + min(11rem, 24svh));
+  }
+  .learning .gallery { margin-block: .4rem; padding-block: .25rem; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+  .learning .gallery li::before { top: .1rem; left: .1rem; width: 1.35rem; line-height: 1.35rem; font-size: .9rem; }
+  .learning .reference .food .tile { max-width: min(32%, 8rem); }
+  .learning .trace { grid-template-columns: 1fr; }
+  .learning .pen .try { margin-top: .5rem; }
+  .learning :is(.joins, .trace) [data-handwriting] { width: 100%; }
+}
