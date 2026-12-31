@@ -1,0 +1,24 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/kryshtof-kosynskyi",
+  "selected": {
+    "version": "1.0",
+    "date": "2026-12-30",
+    "change": "Уточнили, де лежить Підляшшя, ким був Замойський і що означають давні слова.",
+    "sha256": "87191d14839f6464266e36572d7e86a0ac959f32b19a2416d8e9f6a56e72a5a2",
+    "proof": {
+      "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
+      "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
+      "inputs_sha256": "beec130a00e129d1b6dd6bdf02a9f450ecac3cd31d21706e1c161982ff6b0d8e"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-29",
+      "change": "Оновили посилання на Шевченківський заповідник.",
+      "sha256": "b1546d34bc8efb1068bbf54c5e5a8a8abba34d96c9ee3e255c02006a64afbabb",
+      "state": "former"
+    }
+  ]
+}

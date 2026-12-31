@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-franko",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-31",
+    "change": "Уточнили текст і примітки до джерел.",
+    "sha256": "e78c2dcd15d834dc3a7c8dacd0f04939436c0d5659dfd1df037f0a1de80eba52"
+  },
+  "kept": []
+}

@@ -1,0 +1,84 @@
+{
+  "page": "bio/iov-boretskyi",
+  "fingerprint": "sha256-v2-b64:SvO1xjzcZAOPrOA2dOV2lZRs9aw3L8Pw4J3Kz5fU0UU",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "bc2ea2ecf6c8d9ec7b4ed5ad1ca787c1ade4658c863986eaff914ad0b15fecf5",
+  "model": "gemini-4-neon",
+  "date": "2026-12-29",
+  "recordings_checked": false,
+  "could_count": 7,
+  "about_plan": [
+    "plan.md → scenes.md: The scene table is slightly out of sync with the finished page: Part IV is titled «Один співець» in plan.md («Забиті вікна» on the page), and Part VI is titled «Лист на голові» with scene «Рада в Сухій Діброві» and the note «Урочища Суха Діброва на мапі немає: певного місця ми не знаємо», whereas the finished page titles Part VI «Не бунтівники ми» and locates the council «над річкою Мокрий Кагарлик» (абзац 38). Decision of the lead: the page decides: «Забиті вікна», «Не бунтівники ми», the council «над річкою Мокрий Кагарлик»; plan.md stays as the record of the first idea",
+    "plan.md → Standing decisions of the owner (Biographies): The standing decision «every hard or archaic word has a stressed word card» does not specify whether archaic or obsolete words inside historical quotes should receive word cards or inline glosses; clarifying this policy would make treatment consistent across all quoted passages. Decision of the lead: yes: an old word that a learner cannot understand gets a card or an explanation also inside a quotation; «господарчикови» was repaired that way after your first reading"
+  ],
+  "must": [
+    {
+      "place": "Частина V «Іскра», абзац 31",
+      "issue": "In narrator prose (not a direct quote, translating Polish «tego urzędu»), «уряд» is used in the archaic sense of «office/post» with neither a word card nor a gloss. In ULIF, the primary entry is «у́ряд (вищий державний орган)» (the modern meaning used on this same page in абзац 41: «королівський уряд»), whereas «уря́д (правління, посада)» has a different stress and is marked «заст.» (archaic) in СУМ-20 («Посада, що дає право керувати людьми»). A learner will read this as «it is hard to leave this government» instead of «this office/post of metropolitan»; this also breaks the standing decision that the text is in plain Ukrainian and every hard or archaic word has a stressed word card.",
+      "status": "repaired",
+      "proof": "Settled in 5de94b1ecf26 (hist20-settle14992). Now «цю посаду покинути». УМІФ «уря́д»: «правління, посада». Затилюк, с. 89: «trudno tego urzędu porzucić».",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина VII «Як віл обуха», абзац 51",
+      "issue": "Outside quotation marks in narrator prose, «печатав» is not found in VESUM (unlike modern «запечатали» in абзац 49 and «запечатував» in VESUM), carries a Russian shadow («печатать», confidence 1.0), is glossed in ULIF solely as «печа́тати (робити відбитки; друкувати)» («to print»), and is marked «заст.» (archaic) in СУМ-20 for the sense «ставити печатку». With no quotation marks and no word card, a learner will misread it as «printed churches» or learn archaic «печатати» as modern standard Ukrainian instead of «запечатувати», breaching the standing decision on plain Ukrainian and word cards for archaic words.",
+      "status": "repaired",
+      "proof": "Settled in 5de94b1ecf26 (hist20-settle14992). Now «церкви запечатував». ІУР VII, с. 530–532: «церкви печатає», «запечатана війтом». ВЕСУМ has «запечатував».",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина X «За спиною», абзац 75",
+      "issue": "«господарчикови» (lemma «господарчик» is not found in VESUM or ULIF) has no word card and no explanation anywhere on the page or in footnote 75, and Petro Mohyla is never introduced as the son of a Moldavian hospodar (абзац 55 introduces him only as «печерський архімандрит Петро Могила»). Knowing modern «госпо́дар» («host/owner»), a learner cannot tell that «господарчикови» is a mocking nickname for Mohyla and cannot understand why the threat makes Mohyla burst into tears in the next sentence; this also breaks the standing decision on word cards for hard or archaic words.",
+      "status": "repaired",
+      "proof": "Settled in 5de94b1ecf26 (hist20-settle14992). Paragraph 75 now says «Козак назвав так Петра Могилу, сина молдавського господаря, тобто правителя Молдавії.» ІУР VIII, с. 92–93; Encyclopedia of Ukraine, «Mohyla, Petro»: «son of Simeon, hospodar of Wallachia (1601–2) and Moldavia (1606–7)».",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина VII «Як віл обуха», абзац 43 (та блок «Одне речення»)",
+      "issue": "«обуха» has a word card in абзац 43, but «небожата» has neither a word card nor a gloss here or when repeated as the page's featured pull quote («Одне речення»). In СУМ-20, «небожа́» is defined as «1. Зменш.-пестл. до не́біж і небо́га» (nephew/niece) and «2. звертання старшого до молодших», whereas Boretskyi uses the obsolete sense «бідолахи» («Словник застарілих та маловживаних слів»). A learner who knows «небіж»/«небога» or checks СУМ-20 will misread the page's signature quote as «we nephews/nieces» instead of «we poor wretches», breaching the standing decision on word cards for archaic words.",
+      "status": "repaired",
+      "proof": "Settled in 5de94b1ecf26 (hist20-settle14992). The quotation stays. The featured line, exercise 4 and a word card now explain «небожата» as «бідолахи». СУМ-20, «небіж» 3: «заст. Бідолаха».",
+      "added": "«Небожата» тут означає «бідолахи».",
+      "before_count": [
+        2,
+        2
+      ],
+      "correct_before": 0,
+      "added_before": [
+        0,
+        0
+      ]
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:zXNQdjk5wFRvLyc7WCb7IEr-hEdId4DApm2108LqOh8\", \"plan_sha256\": \"bc2ea2ecf6c8d9ec7b4ed5ad1ca787c1ade4658c863986eaff914ad0b15fecf5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Частина V «Іскра», абзац 31\", \"issue\": \"In narrator prose (not a direct quote, translating Polish «tego urzędu»), «уряд» is used in the archaic sense of «office/post» with neither a word card nor a gloss. In ULIF, the primary entry is «у́ряд (вищий державний орган)» (the modern meaning used on this same page in абзац 41: «королівський уряд»), whereas «уря́д (правління, посада)» has a different stress and is marked «заст.» (archaic) in СУМ-20 («Посада, що дає право керувати людьми»). A learner will read this as «it is hard to leave this government» instead of «this office/post of metropolitan»; this also breaks the standing decision that the text is in plain Ukrainian and every hard or archaic word has a stressed word card.\", \"quote\": \"Тяжко вже цей уряд покинути, відповів Борецький, доведеться й маєтки, що належать митрополитові, повідбирати.\"}, {\"place\": \"Частина VII «Як віл обуха», абзац 51\", \"issue\": \"Outside quotation marks in narrator prose, «печатав» is not found in VESUM (unlike modern «запечатали» in абзац 49 and «запечатував» in VESUM), carries a Russian shadow («печатать», confidence 1.0), is glossed in ULIF solely as «печа́тати (робити відбитки; друкувати)» («to print»), and is marked «заст.» (archaic) in СУМ-20 for the sense «ставити печатку». With no quotation marks and no word card, a learner will misread it as «printed churches» or learn archaic «печатати» as modern standard Ukrainian instead of «запечатувати», breaching the standing decision on plain Ukrainian and word cards for archaic words.\", \"quote\": \"Війт, казали вони, церкви печатав, «обидні слова» говорив «на нашого митрополита київського і на нас самих», і цього «й чоловік найгіршої кондиції не витримав би».\"}, {\"place\": \"Частина X «За спиною», абзац 75\", \"issue\": \"«господарчикови» (lemma «господарчик» is not found in VESUM or ULIF) has no word card and no explanation anywhere on the page or in footnote 75, and Petro Mohyla is never introduced as the son of a Moldavian hospodar (абзац 55 introduces him only as «печерський архімандрит Петро Могила»). Knowing modern «госпо́дар» («host/owner»), a learner cannot tell that «господарчикови» is a mocking nickname for Mohyla and cannot understand why the threat makes Mohyla burst into tears in the next sentence; this also breaks the standing decision on word cards for hard or archaic words.\", \"quote\": \"Раптом один гукнув: «Буде унїя господарчикови та й Борецькому така як війтови перше!» А війтові Ходиці за чотири роки до того відрубали голову. Могила розплакався.\"}, {\"place\": \"Частина VII «Як віл обуха», абзац 43 (та блок «Одне речення»)\", \"issue\": \"«обуха» has a word card in абзац 43, but «небожата» has neither a word card nor a gloss here or when repeated as the page's featured pull quote («Одне речення»). In СУМ-20, «небожа́» is defined as «1. Зменш.-пестл. до не́біж і небо́га» (nephew/niece) and «2. звертання старшого до молодших», whereas Boretskyi uses the obsolete sense «бідолахи» («Словник застарілих та маловживаних слів»). A learner who knows «небіж»/«небога» or checks СУМ-20 will misread the page's signature quote as «we nephews/nieces» instead of «we poor wretches», breaching the standing decision on word cards for archaic words.\", \"quote\": \"«Що день і година як віл обуха чекаємо ми, небожата».\"}], \"could\": [{\"place\": \"Частини V, VI, VII, X, XI (абзаци 28, 38, 39, 45, 73–76, 82) та «Звідки ми це знаємо»\", \"issue\": \"Quotes taken from Hrushevsky's «Історія України-Руси» retain pre-1919 Galician orthography («оглядати ся», «зворушеннєм», «увязнено», «Тодї», «счинив ся», «всї», «тиснути ся», «унїя», «пяні», «розійшли ся», «дїтей») even when the underlying 17th-century source was Polish, sitting beside modernized quotes from other editions. Adding one sentence in «Звідки ми це знаємо» noting that Hrushevsky's early-20th-century spelling is preserved (or normalizing his 20th-century translations to Правопис 2019) would prevent learners from mistaking «увязнено», «пяні», «счинив ся» or «дїтей» for typos or 17th-century Ukrainian.\", \"quote\": \"«Тодї раптом счинив ся крик: присягали всї, що боронитимуть своєї старої віри „аж до горла“».\"}, {\"place\": \"Частина IV «Забиті вікна», абзац 20 (та Частина X «За спиною», абзац 76)\", \"issue\": \"The word card for «лях» appears only at «Ляше» in абзац 76, 56 paragraphs after the first occurrence «Ляхів» in абзац 20. Attaching the word card on first occurrence would help learners earlier.\", \"quote\": \"боявся біди «від короля і Ляхів».\"}, {\"place\": \"Абзаци 41, 51, 60, 66, 74, 86 та «Після розповіді»\", \"issue\": \"Unlike «многа ж і істолкував» (абзац 14), «аки пчелы матицу свою» (абзац 18) and «яко шпекги и турбаторы» (абзац 28), several archaic or false-friend words inside quotes lack inline glosses or cards: «Послідки» (абзац 41, absent from VESUM/ULIF, easily confused with «наслідки») and «черні»; «кондиції» (абзац 51, old «social standing», absent from СУМ-20); «виводів» and «захід» (абзац 60, archaic Polonisms for arguments/remedy rather than modern senses in ULIF/СУМ-20); «покута» (абзац 66); «розріжнення» and «не одно єсьмо!» (абзац 74, neither in VESUM); «а не гдѣ индей» (абзац 86, «а не деінде»); and «почту» («почет») in «Після розповіді», which was not used in the narrative.\", \"quote\": \"«Послідки народу, виродки з черні».\"}, {\"place\": \"Частина II «Половина платні», абзац 10 та «Джерела» → «Де розходяться свідчення»\", \"issue\": \"Абзац 10 infers a masculine nominative («Де той Борч?»), while «Де розходяться свідчення» gives a neuter nominative («Стара назва в обох версіях та сама — Борче.»). Harmonizing the nominative form would remove a minor internal inconsistency.\", \"quote\": \"Де той Борч?\"}, {\"place\": \"«Джерела» → «Абзаци оповіді», абзац 38 та «Основні джерела»\", \"issue\": \"Footnote 38 cites «Сас, 2024, с. 335», but «Основні джерела» lists only Petro Sas's article in «Енциклопедія історії України», т. 1, with no 2024 publication. Adding the 2024 work to «Основні джерела» would complete the bibliography.\", \"quote\": \"Місце — Сас, 2024, с. 335: «над р. Мокрий Кагарлик».\"}], \"about_plan\": [{\"place\": \"plan.md → scenes.md\", \"issue\": \"The scene table is slightly out of sync with the finished page: Part IV is titled «Один співець» in plan.md («Забиті вікна» on the page), and Part VI is titled «Лист на голові» with scene «Рада в Сухій Діброві» and the note «Урочища Суха Діброва на мапі немає: певного місця ми не знаємо», whereas the finished page titles Part VI «Не бунтівники ми» and locates the council «над річкою Мокрий Кагарлик» (абзац 38).\"}, {\"place\": \"plan.md → Standing decisions of the owner (Biographies)\", \"issue\": \"The standing decision «every hard or archaic word has a stressed word card» does not specify whether archaic or obsolete words inside historical quotes should receive word cards or inline glosses; clarifying this policy would make treatment consistent across all quoted passages.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:B2bZA8glkQ6vImtc4qAQJE4NfbpCCrKD61ZELhphlPg\", \"plan_sha256\": \"bc2ea2ecf6c8d9ec7b4ed5ad1ca787c1ade4658c863986eaff914ad0b15fecf5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"179 (para 75)\", \"issue\": \"Naming «господарчиком» explicitly instead of «Козак назвав так Петра Могилу» would anchor the referent immediately before the learner reaches «сина молдавського господаря».\"}, {\"place\": \"487 (Witnesses)\", \"issue\": \"Writing «всї» замість «всі» instead of «всї» замість «усі» would isolate the edition's «ї»/«і» spelling difference without mixing in the «у»/«в» alternation (in paragraph 74, «стогнемо всї ми» follows a vowel, where modern Правопис § 23.2.6 also takes «всі»).\"}]}\n{\"fingerprint\": \"sha256-v2-b64:SvO1xjzcZAOPrOA2dOV2lZRs9aw3L8Pw4J3Kz5fU0UU\", \"plan_sha256\": \"bc2ea2ecf6c8d9ec7b4ed5ad1ca787c1ade4658c863986eaff914ad0b15fecf5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n{\"fingerprint\": \"sha256-v2-b64:SvO1xjzcZAOPrOA2dOV2lZRs9aw3L8Pw4J3Kz5fU0UU\", \"plan_sha256\": \"bc2ea2ecf6c8d9ec7b4ed5ad1ca787c1ade4658c863986eaff914ad0b15fecf5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n",
+  "response_sha256": "4998967a1f1d90554e3bc064d0feb37c54d8da4e8631e33b1960f3458172f24b",
+  "must_count": 4,
+  "before_fingerprint": "sha256-v2-b64:zXNQdjk5wFRvLyc7WCb7IEr-hEdId4DApm2108LqOh8",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "recorded_at": "2026-12-29T09:09:18Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-29T09:09:18Z",
+    "teacher_repairs": "2026-12-29T12:43:50Z",
+    "source_check": "2026-12-30T07:17:13Z",
+    "teacher_reread": "2026-12-29T21:29:39Z"
+  },
+  "task": [
+    "hist20-teach-boretskyi",
+    "hist20-teach2-boretskyi",
+    "hist20-teach4-boretskyi",
+    "hist20-teach5-boretskyi"
+  ]
+}

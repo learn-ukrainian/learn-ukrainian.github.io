@@ -85,6 +85,7 @@ term of protection (Art. 31) and public domain (Art. 32(3)).
 | `frazeolohichnyi` | Compilers В. М. Білоноженко, І. С. Гнатюк, В. В. Дятчук, Неровня, Т. О. Федоренко; responsible editor В. О. Винник; publisher Наукова думка; Український мовно-інформаційний фонд НАН України | internal, site, dataset | In copyright (co-authored, 2003); no licence found | Фразеологічний словник української мови — scripts/lexicon/source_attribution.py PHRASEOLOGY_LABEL |
 | `antonenko_style_guide` | Heirs of Борис Антоненко-Давидович (d. 9 May 1984) — no contact found | internal, site, dataset | In copyright until 31 Dec 2054 (Art. 31(2)); rights with the heirs | «Як ми говоримо» Антоненка-Давидовича — scripts/lexicon/source_attribution.py DAVYDOV_LABEL |
 | `ulp_private` | Anna Ohoiko (Ukrainian Lessons) | internal, site | All rights reserved (Anna Ohoiko) | `<authors as published>, «<title>»` |
+| `ulp_public` | Anna Ohoiko (Ukrainian Lessons) | site | All rights reserved (Anna Ohoiko) | Anna Ohoiko, Ukrainian Lessons |
 | `zno_nmt` | Український центр оцінювання якості освіти (test author); copies published by osvita.ua, zno.osvita.ua and lv.testportal.gov.ua | internal | No licence text recorded | — |
 | `pravopys_2019` | Інститут мовознавства ім. О. О. Потебні НАН України, Інститут української мови НАН України and Український мовно-інформаційний фонд НАН України (copyright holders per the imprint page); publisher Наукова думка | internal, site, dataset | No licence text recorded | — |
 | `pohribnyi_1992` | Author М. І. Погрібний; published by агентство «TRANSFORM», Дніпропетровськ (per the ingest record) | internal | No licence text recorded | — |
@@ -160,8 +161,8 @@ Correcting those texts is #9000.
 - **Role:** Lemmas, all word forms, POS and grammatical tags — the open backbone of every card.
 - **Fields:** lemma, word_forms, pos, morph_tags, markers
 - **Appears in:** internal, site, dataset — 26,743 public payloads carry the VESUM label (atlas.db public-route payloads of the 2026-09-11 manifest, published as the atlas-manifest release asset; counted 2026-09-28).
-- **Stored in:** data/vesum.db (forms_all, form_markers, vesum_build_metadata) from dict_corp_vis.txt.bz2 v6.8.0 (scripts/config/vesum_source.lock.json)
-- **Where from:** https://github.com/brown-uk/dict_uk/releases/download/v6.8.0/dict_corp_vis.txt.bz2 · Retrieval date not recorded; scripts/config/vesum_source.lock.json pins release v6.8.0 (upstream commit bcb5ccd9585a79dbbbb7c8c5e241adcd8a64f824, sha256 e3380378…) instead.
+- **Stored in** `data/vesum.db` (forms_all, form_markers, vesum_build_metadata). The candidate uses `scripts/config/vesum_source.lock.json`. The frozen evaluation release retains its own v6.8.0 lock.
+- **Source** [dict_uk at d97a9f1](https://github.com/brown-uk/dict_uk/tree/d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c), retrieved 2026-12-31. The lock pins the commit, toolchain and compressed expansion. The [v6.8.0 release asset](https://github.com/brown-uk/dict_uk/releases/download/v6.8.0/dict_corp_vis.txt.bz2) (sha256 e3380378…) is the historical comparison input.
 - **Licence as found:** CC BY-NC-SA 4.0 (dictionary data); GPL-3.0-or-later (software) (`CC-BY-NC-SA-4.0`). Share-alike: yes. Non-commercial: yes.
   - Adaptations may only be licensed under BY-NC-SA 4.0 or later (CC compatibility page) — see the dataset-licence open question.
 - **Terms as found:**
@@ -649,7 +650,7 @@ The held edition remains unverified in the holdings record; a 1991 ingest filena
 
 ### Ukrainian Lessons Podcast notes and Anna Ohoiko's books (private references) — `ulp_private`
 
-- **Permission status:** `granted` — Operator decision 2026-10-20 admits the dictionary parts (Oho! A1 Словничок; 1000 words; 500 verbs; ULP lesson-note vocabulary zones) as a database and word-card source. Prose, transcripts, flashcards and audio stay private references. Anna Ohoiko directly confirmed consent to citation display on 2026-10-20 after reviewing example citations from her books. The confirmed display rule permits attributed quotations of example sentences and glosses on public learner pages.
+- **Permission status:** `granted` — Operator decision 2026-10-20 admits the dictionary parts (Oho! A1 Словничок; 1000 words; 500 verbs; ULP lesson-note vocabulary zones) as a database and word-card source. Prose, transcripts, flashcards and audio from these works stay private references (see `ulp_public` for free recordings). Anna Ohoiko directly confirmed consent to citation display on 2026-10-20 after reviewing example citations from her books. The confirmed display rule permits attributed quotations of example sentences and glosses on public learner pages.
 - **Organisation:** Anna Ohoiko (Ukrainian Lessons)
 - **Role:** Dictionary-part source for lexdata L1 and for word-card lexical facts; private pedagogy reference otherwise.
 - **Fields:** headword, grammatical_label, en_gloss, example_sentence, course_usage
@@ -662,6 +663,21 @@ The held edition remains unverified in the holdings record; a 1991 ingest filena
   - «(h) to spam, phish, pharm, pretext, spider, crawl, or scrape» — Listed among prohibited uses of the website (https://www.ukrainianlessons.com/terms-and-conditions/, read 2026-09-27)
 - **Citation:** Mark quoted example sentences and glosses as quotations and display `<authors as published>, «<title>»` beside them, linked to the work where possible; the authors and title come from the work's registry `resource_credit` in `docs/l2-uk-direct/textbook-selection.yaml`. Keep the source locator for each quotation. Visible attribution credits and promotes the authors' work without presenting it as our own teaching content. Anna Ohoiko directly consented to citation display on 2026-10-20 after reviewing example citations from her books. Label shown: `<authors as published>, «<title>»`.
 - **Removal:** [GitHub issue](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues) — the Atlas/practice fields carrying this source's label; the same fields in the open dataset export; the stored copies listed in stored_in (deleted only with the operator's authorisation).
+
+### Anna Ohoiko's free public recordings — `ulp_public`
+
+- **Permission status:** `unknown` — Course owner decision, 31 December 2026. For A1, use Anna Ohoiko's free public recordings first, ahead of Wikimedia Commons and computer voices. For a single letter, use only her recordings. Written permission from Anna Ohoiko for these recordings is unverified.
+- **Organisation:** Anna Ohoiko (Ukrainian Lessons)
+- **Role:** Pronunciation models for A1 lessons.
+- **Fields:** audio, video
+- **Appears in:** site. Use sound files that a free public page on ukrainianlessons.com plays or links, excerpts from free podcast episodes and embeds of her public videos. Check that the page offers the recording without payment or sign-in. Keep all purchased material private, including Oho! audio, premium packs, transcripts and flashcards. See `ulp_private` for the separate rules on quotations.
+- **Stored in:** site/public/audio/a1/ (audio clips); site/src/data/a1/lessons/ (video links and credits)
+- **Where from:** https://www.ukrainianlessons.com/ph-essential/; https://www.ukrainianlessons.com/episode3/; https://www.ukrainianlessons.com/ukrainian-alphabet/ · Example pages checked on 31 December 2026. The lesson records each source page.
+- **Licence as found:** All rights reserved (Anna Ohoiko). Share-alike: not stated. Non-commercial: not stated.
+- **Terms as found:**
+  - «This Agreement does not transfer to you any intellectual property owned by Ogoiko, Anna or third parties, and all rights, titles, and interests in and to such property will remain (as between the parties) solely with Ogoiko, Anna.» (https://www.ukrainianlessons.com/terms-and-conditions/, read 2026-12-31)
+- **Citation:** Credit Anna Ohoiko, Ukrainian Lessons, and link to the public page that plays or links each recording. Label shown: `Anna Ohoiko, Ukrainian Lessons`.
+- **Removal:** [GitHub issue](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues) — The affected lesson clips, video embeds and credits.
 
 ### ЗНО (2010–2021) and НМТ (2022–2025) Ukrainian-language tests with official answer keys — `zno_nmt`
 

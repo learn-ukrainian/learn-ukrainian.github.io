@@ -19,6 +19,7 @@ import importlib.util
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 import threading
 from importlib.metadata import distribution
@@ -128,6 +129,61 @@ def server_module():
 def _run(coro):
     """Run an async coroutine synchronously."""
     return asyncio.run(coro)
+
+
+_START_PROBE = """
+import asyncio, importlib.util, os, sys
+
+opened = []
+sys.addaudithook(lambda event, args: opened.append(os.fsdecode(args[0]))
+                 if event in ("open", "sqlite3.connect") and not isinstance(args[0], int) else None)
+spec = importlib.util.spec_from_file_location("sources_server", sys.argv[1])
+server = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(server)
+asyncio.run(server.list_tools())
+language_data = ("pymorphy3_dicts_ru/data/", "pymorphy3_dicts_uk/data/", "stress.trie", ".db")
+print("AT_START", [path for path in opened if any(part in path for part in language_data)])
+from scripts.verification import check_ru_morph
+check_ru_morph._morph_uk
+print("ON_USE", any("pymorphy3_dicts_uk/data/" in path for path in opened))
+"""
+
+
+def test_server_start_loads_no_language_data(tmp_path):
+    """Defect: a table loaded whole at the start is private memory of every worker's server.
+
+    The two morphology dictionaries were 40 of the 124 MB of an idle copy
+    (agentic-machinery/machinery#3475).
+    """
+    probe = subprocess.run(
+        [sys.executable, "-c", _START_PROBE, str(SOURCES_SERVER_PATH)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+        env={**os.environ, "LU_MCP_SOURCES_LOG_DIR": str(tmp_path)},
+    )
+    assert probe.returncode == 0, probe.stderr
+    assert "AT_START []" in probe.stdout
+    assert "ON_USE True" in probe.stdout  # the probe does see a dictionary that is loaded
+
+
+def test_each_thread_reader_keeps_a_small_page_cache(tmp_path, monkeypatch):
+    """Defect: a large page cache per thread and database grows one server by hundreds of MB."""
+    from tests.mcp.sources_probe_fixture import build
+    from wiki import sources_db
+
+    path, _ = build(tmp_path)
+    monkeypatch.setattr(sources_db, "_thread_readers", threading.local())
+    reader = sources_db._thread_reader(path)
+    try:
+        cache_size = reader.execute("PRAGMA cache_size").fetchone()[0]
+        page_size = reader.execute("PRAGMA page_size").fetchone()[0]
+    finally:
+        reader.close()
+    # SQLite states KiB as a negative number and pages as a positive one.
+    cache_bytes = -cache_size * 1024 if cache_size < 0 else cache_size * page_size
+    assert cache_bytes <= 4 * 1024 * 1024
 
 
 def test_sources_metrics_endpoint_counts_tool_calls_and_errors(server_module, monkeypatch):
@@ -724,6 +780,8 @@ class TestQueryUlifRecordsHandler:
         assert tool.input_schema["required"] == ["word"]
         assert "pos" in tool.input_schema["properties"]
         assert "tags" in tool.input_schema["properties"]
+        assert "homonym" in tool.input_schema["properties"]
+        assert tool.input_schema["properties"]["homonym"]["type"] == "integer"
 
 
 # The live-site outage tests run as if no official edition were stored (#9610).
@@ -774,6 +832,30 @@ class TestLiveSourceUnavailable:
         with patch("rag.source_query.slovnyk_me_lookup", return_value=not_found):
             result = _run(server_module.handle_query_slovnyk_me({"word": "жжжнемає", "dict": "vts"}))
         assert "No entry found" in result[0].text
+
+    def test_slovnyk_me_unparseable_boundary_omits_text_with_short_notice(self, server_module):
+        """Defect class: unattributable slovnyk.me page fails to explain why text was omitted (#15186 AC-07)."""
+        unparseable = {
+            "status": "unavailable",
+            "word": "вигаданка",
+            "dict": "vts",
+            "url": "https://slovnyk.me/dict/vts/вигаданка",
+            "http_status": 200,
+            "challenge": False,
+            "reason": "unparseable_page",
+        }
+        with patch("rag.source_query.slovnyk_me_lookup", return_value=unparseable):
+            one = _run(server_module.handle_query_slovnyk_me({"word": "вигаданка", "dict": "vts"}))[0].text
+        assert "boundary between the requested article and extracts" in one
+        assert "unattributed text was omitted" in one
+        assert "No entry found" not in one
+
+        outage = [{"dictionary_slug": "vts", "word": "вигаданка", "error": "unparseable_page"}]
+        with patch("wiki.sources_db.search_slovnyk_me_with_status", return_value=([], outage)):
+            many = _run(server_module.handle_search_slovnyk_me({"query": "вигаданка", "dictionaries": ["vts"]}))[0].text
+        assert "boundary between the requested article and extracts" in many
+        assert "unattributed text was omitted" in many
+        assert "No slovnyk.me results" not in many
 
     def test_search_slovnyk_me_names_the_use_role_of_restricted_rows(self, server_module):
         rows = [
@@ -1118,6 +1200,217 @@ class TestVerifyWordsHandler:
             assert outcome["success"] is False
 
 
+class TestVerifyBadForms:
+    """#15186 follow-up: verify_word and verify_words distinguish VESUM 'bad' forms from unknown words."""
+
+    @staticmethod
+    def _build_vesum_db(path: Path) -> Path:
+        conn = sqlite3.connect(path)
+        conn.executescript(
+            """
+            CREATE TABLE forms_all (
+                id INTEGER PRIMARY KEY,
+                entry_id INTEGER NOT NULL,
+                word_form TEXT NOT NULL,
+                lemma TEXT NOT NULL,
+                pos TEXT NOT NULL,
+                tags TEXT NOT NULL,
+                source_comment TEXT,
+                source_location TEXT NOT NULL,
+                word_form_folded TEXT NOT NULL,
+                lemma_folded TEXT NOT NULL
+            );
+            CREATE TABLE form_markers (
+                form_id INTEGER NOT NULL,
+                marker TEXT NOT NULL,
+                origin TEXT NOT NULL,
+                marker_class TEXT NOT NULL,
+                PRIMARY KEY (form_id, marker, origin)
+            );
+            CREATE VIEW forms AS
+            SELECT word_form, lemma, tags, pos
+            FROM forms_all AS form
+            WHERE NOT EXISTS (
+                SELECT 1 FROM form_markers AS marker
+                WHERE marker.form_id = form.id AND marker.marker IN ('bad', 'obsc', 'subst')
+            );
+            """
+        )
+        rows = [
+            (1, 10, "читай", "читати", "verb", "verb:imperf:impr:s:2", None, "1-1", "читай", "читати"),
+            (2, 20, "Єгіпет", "Єгіпет", "noun", "noun:inanim:m:v_naz:prop:geo:bad", None, "2-1", "єгіпет", "єгіпет"),
+            (3, 20, "Єгіпет", "Єгіпет", "noun", "noun:inanim:m:v_zna:prop:geo:bad", None, "2-2", "єгіпет", "єгіпет"),
+            (4, 30, "Кріт", "Кріт", "noun", "noun:anim:m:v_naz:prop:lname", None, "3-1", "кріт", "кріт"),
+            (5, 31, "Кріт", "Кріт", "noun", "noun:inanim:m:v_naz:prop:geo:bad", None, "3-2", "кріт", "кріт"),
+            (6, 31, "Кріт", "Кріт", "noun", "noun:inanim:m:v_zna:prop:geo:bad", None, "3-3", "кріт", "кріт"),
+            (7, 40, "ІІ", "ІІ", "number", "number:latin:bad", None, "4-1", "іі", "іі"),
+        ]
+        conn.executemany("INSERT INTO forms_all VALUES (?,?,?,?,?,?,?,?,?,?)", rows)
+        conn.executemany(
+            "INSERT INTO form_markers VALUES (?,?,?,?)",
+            [(fid, "bad", "tag", "invalid") for fid in (2, 3, 5, 6, 7)],
+        )
+        conn.commit()
+        conn.close()
+        return path
+
+    @pytest.fixture
+    def vesum_db(self, tmp_path, monkeypatch, server_module):
+        from lu_machinery.storage.topology import ENV_VESUM_DB
+
+        from scripts.verification import vesum
+
+        db_path = self._build_vesum_db(tmp_path / "vesum_bad_fixture.db")
+        monkeypatch.setenv(ENV_VESUM_DB, str(db_path))
+        vesum.close_vesum_conn()
+        monkeypatch.setattr(server_module, "_vesum_source_version", lambda: VESUM_FIXTURE_VERSION)
+        yield db_path
+        vesum.close_vesum_conn()
+
+    def test_bad_only_word_reports_marked_bad_with_lemma_and_tags_in_both_tools(self, server_module, vesum_db):
+        """Defect class: verify_word and verify_words misreport VESUM 'bad'-only forms as NOT FOUND."""
+        one_content, one_outcome = _run(server_module.handle_verify_word({"word": "Єгіпет"}))
+        one_text = one_content[0].text
+        assert "MARKED BAD in VESUM" in one_text
+        assert "NOT FOUND" not in one_text
+        assert "Єгіпет" in one_text
+        assert "noun:inanim:m:v_naz:prop:geo:bad" in one_text
+        assert "noun:inanim:m:v_zna:prop:geo:bad" in one_text
+        assert one_outcome["disposition"] == "not_found"
+        assert one_outcome["success"] is False
+        assert one_outcome["status"] == "empty"
+        assert one_outcome["match_count"] == 0
+        assert one_outcome["hits"] == []
+        assert one_outcome["evidence_identifiers"] == []
+        assert one_outcome["result"]["matches"] == []
+        assert one_outcome["summary_prose"] == one_text
+
+        batch_content, batch_outcome = _run(
+            server_module.handle_verify_words({"words": ["Єгіпет", "читай", "взяйте"]})
+        )
+        batch_text = batch_content[0].text
+        assert "Found: 1/3 | Marked bad: 1 | Not found: 1" in batch_text
+        assert "- **Єгіпет** — MARKED BAD in VESUM" in batch_text
+        assert "noun:inanim:m:v_naz:prop:geo:bad" in batch_text
+        assert "noun:inanim:m:v_zna:prop:geo:bad" in batch_text
+        assert "- **читай** — FOUND" in batch_text
+        assert "- **взяйте** — NOT FOUND" in batch_text
+        assert batch_outcome["disposition"] == "partial"
+        assert batch_outcome["success"] is False
+        assert batch_outcome["result"]["found"] == 1
+        assert batch_outcome["result"]["matches"]["Єгіпет"] == []
+        assert batch_outcome["match_count"] == 1
+        assert batch_outcome["summary_prose"] == batch_text
+
+        # Bad-only form whose POS ('number') exists only in forms_all is still reported as MARKED BAD.
+        num_content, num_outcome = _run(server_module.handle_verify_word({"word": "ІІ", "pos_filter": "number"}))
+        assert "MARKED BAD in VESUM" in num_content[0].text
+        assert "number:latin:bad" in num_content[0].text
+        assert num_outcome["disposition"] == "not_found"
+
+    def test_mixed_good_and_bad_word_stays_found_and_names_bad_analysis(self, server_module, vesum_db):
+        """Defect class: a form with both good and 'bad' analyses loses FOUND status or hides the 'bad' analysis."""
+        one_content, one_outcome = _run(server_module.handle_verify_word({"word": "Кріт"}))
+        one_text = one_content[0].text
+        assert "'Кріт' — matches in VESUM:" in one_text
+        assert "noun:anim:m:v_naz:prop:lname" in one_text
+        assert 'Also marked "bad" in VESUM:' in one_text
+        assert "noun:inanim:m:v_naz:prop:geo:bad" in one_text
+        assert one_outcome["disposition"] == "supported"
+        assert one_outcome["success"] is True
+        assert one_outcome["match_count"] == 1
+        assert len(one_outcome["evidence_identifiers"]) == 1
+        assert one_outcome["summary_prose"] == one_text
+
+        batch_content, batch_outcome = _run(server_module.handle_verify_words({"words": ["Кріт"]}))
+        batch_text = batch_content[0].text
+        assert "Found: 1/1\n" in batch_text
+        assert "- **Кріт** — FOUND" in batch_text
+        assert 'also marked "bad" in VESUM:' in batch_text
+        assert "noun:inanim:m:v_naz:prop:geo:bad" in batch_text
+        assert batch_outcome["disposition"] == "supported"
+        assert batch_outcome["success"] is True
+        assert batch_outcome["match_count"] == 1
+        assert batch_outcome["summary_prose"] == batch_text
+
+    def test_unknown_word_unchanged_and_readers_refuse_bad_word(self, server_module, vesum_db):
+        """Defect class: bad-form reporting alters unknown-word prose or lets downstream readers accept 'bad' forms."""
+        from scripts.review.receipts.outcomes import classify_outcome
+        from scripts.story_checks.check import _answered
+        from scripts.verification import vesum
+
+        # AC-03: unknown word output is unchanged letter for letter.
+        one_unknown, _ = _run(server_module.handle_verify_word({"word": "взяйте"}))
+        assert one_unknown[0].text == (
+            "0 analyses (0 distinct lemmas)\n\n"
+            "'взяйте' — NOT FOUND in VESUM. This word form may not exist in standard Ukrainian."
+        )
+        batch_unknown, _ = _run(server_module.handle_verify_words({"words": ["взяйте"]}))
+        assert batch_unknown[0].text == (
+            "0 analyses (0 distinct lemmas)\n\n"
+            "Batch verification: 1 words\n\n"
+            "Found: 0/1\n\n"
+            "- **взяйте** — NOT FOUND"
+        )
+
+        # AC-05: Python vesum.verify_words still refuses a bad-only word.
+        assert vesum.verify_words(["Єгіпет", "читай"])["Єгіпет"] == []
+        assert len(vesum.verify_words(["Єгіпет", "читай"])["читай"]) == 1
+
+        # AC-05: story_checks._answered refuses bad-only and accepts good/mixed.
+        batch_content, _ = _run(server_module.handle_verify_words({"words": ["Єгіпет", "Кріт", "читай", "взяйте"]}))
+        assert _answered(batch_content[0].text, ["Єгіпет", "Кріт", "читай", "взяйте"], "FOUND") == {"Кріт", "читай"}
+
+        # AC-05: review receipts classify bad-only calls as 0 hits / no_hits.
+        bad_one, _ = _run(server_module.handle_verify_word({"word": "Єгіпет"}))
+        assert classify_outcome("verify_word", "ok", bad_one[0].text, arguments={"word": "Єгіпет"})["hits"] == 0
+        bad_batch, _ = _run(server_module.handle_verify_words({"words": ["Єгіпет"]}))
+        assert classify_outcome("verify_words", "ok", bad_batch[0].text, arguments={"words": ["Єгіпет"]})["hits"] == 0
+        mixed_batch, _ = _run(server_module.handle_verify_words({"words": ["Єгіпет", "читай", "взяйте"]}))
+        assert (
+            classify_outcome("verify_words", "ok", mixed_batch[0].text, arguments={"words": ["Єгіпет", "читай", "взяйте"]})[
+                "hits"
+            ]
+            == 1
+        )
+
+    def test_bad_form_lookup_fails_safe_on_legacy_schema_invalid_pos_and_db_error(
+        self, server_module, tmp_path, monkeypatch, vesum_db
+    ):
+        """Defect class: bad-form lookup breaks on legacy schema, accepts unknown pos_filter, or hides SQLite errors."""
+        from lu_machinery.storage.topology import ENV_VESUM_DB
+
+        from scripts.verification import vesum
+
+        # Unknown pos_filter still fails closed as invalid_input even for a bad-only word.
+        bad_pos_one, bad_pos_one_out = _run(server_module.handle_verify_word({"word": "Єгіпет", "pos_filter": "bogus"}))
+        assert "invalid_input" in bad_pos_one[0].text
+        assert bad_pos_one_out["disposition"] == "invalid_input"
+        bad_pos_batch, bad_pos_batch_out = _run(
+            server_module.handle_verify_words({"words": ["Єгіпет"], "pos_filter": "bogus"})
+        )
+        assert "invalid_input" in bad_pos_batch[0].text
+        assert bad_pos_batch_out["disposition"] == "invalid_input"
+
+        # SQLite failure during bad-form lookup must propagate (not render as NOT FOUND).
+        with patch("scripts.verification.vesum.find_bad_forms", side_effect=sqlite3.OperationalError("locked")):
+            content, is_error, _ = _run(server_module._dispatch_tool_call("verify_word", {"word": "Єгіпет"}))
+            assert is_error is True
+            assert "NOT FOUND" not in content[0].text
+
+        # Legacy forms-only DB (no forms_all/form_markers) fails safe without crashing.
+        legacy_db = tmp_path / "legacy.db"
+        conn = sqlite3.connect(legacy_db)
+        conn.execute("CREATE TABLE forms (word_form TEXT, lemma TEXT, tags TEXT, pos TEXT)")
+        conn.commit()
+        conn.close()
+        monkeypatch.setenv(ENV_VESUM_DB, str(legacy_db))
+        vesum.close_vesum_conn()
+        content, outcome = _run(server_module.handle_verify_word({"word": "Єгіпет"}))
+        assert "NOT FOUND" in content[0].text
+        assert outcome["disposition"] == "not_found"
+
+
 class TestCheckModernFormHandler:
     """CI-visible shape guard for handle_check_modern_form (#8402)."""
 
@@ -1229,6 +1522,58 @@ class TestVerifyStressHandler:
             assert not content[0].text.lstrip().startswith("{")
             assert outcome["disposition"] == "negative"
             assert outcome["success"] is False
+
+    def test_forwards_bound_homonym_and_rejects_invalid_homonym(self, server_module, tmp_path, monkeypatch):
+        """Defect: MCP verify_stress drops the optional homonym selector or accepts invalid homonym values."""
+        version_db = tmp_path / "vesum-fixture.db"
+        version_db.write_bytes(b"homonym-stress-version-fixture")
+        monkeypatch.setattr("scripts.rag.config.VESUM_DB_PATH", version_db)
+        ok_payload = {
+            "input": "дякую",
+            "lookup_key": "дякую",
+            "status": "ok",
+            "stress_source": "ulif",
+            "matches": [{"stressed_form": "дя́кую", "vowel_indices": [1]}],
+            "unresolvable_by_tags": False,
+            "source": {"dictionary": "ukrainian-word-stress (ULIF-derived)", "digest": "a" * 64},
+        }
+        with patch("scripts.verification.stress.verify_stress", return_value=ok_payload) as mock:
+            content, outcome = _run(
+                server_module.handle_verify_stress({"word": "дякую", "lemma": "дякувати", "homonym": 1})
+            )
+            mock.assert_called_once_with("дякую", None, None, "дякувати", homonym=1)
+            assert outcome["success"] is True
+            assert outcome["disposition"] == "supported"
+            assert "дя́кую" in content[0].text
+
+        # homonym without lemma still forwards cleanly and fails closed on invalid input.
+        bad_payload = {
+            "input": "дякую",
+            "lookup_key": "дякую",
+            "status": "invalid_input",
+            "error": "homonym must be a positive integer (>= 1)",
+            "stress_source": None,
+            "matches": [],
+            "unresolvable_by_tags": False,
+            "source": {"dictionary": "ukrainian-word-stress (ULIF-derived)"},
+        }
+        with patch("scripts.verification.stress.verify_stress", return_value=bad_payload) as mock:
+            content, outcome = _run(server_module.handle_verify_stress({"word": "дякую", "homonym": 0}))
+            mock.assert_called_once_with("дякую", None, None, None, homonym=0)
+            assert outcome["success"] is False
+            assert outcome["disposition"] == "invalid_input"
+
+    def test_verify_stresses_forwards_homonym_and_rejects_invalid(self, server_module):
+        """Defect: MCP verify_stresses silently drops homonym or accepts non-positive/boolean homonym."""
+        with patch("scripts.verification.stress.verify_stresses", return_value={"words": [], "source": {}}) as mock:
+            res = _run(server_module.handle_verify_stresses({"words": ["дякую"], "lemma": "дякувати", "homonym": 1}))
+            mock.assert_called_once_with(["дякую"], None, None, "дякувати", homonym=1)
+            assert json.loads(res[0].text) == {"words": [], "source": {}}
+
+        for bad in (0, -2, True, "1"):
+            res = _run(server_module.handle_verify_stresses({"words": ["дякую"], "homonym": bad}))
+            body = json.loads(res[0].text)
+            assert body["status"] == "error" and body["error_code"] == "invalid_input"
 
 
 @pytest.fixture

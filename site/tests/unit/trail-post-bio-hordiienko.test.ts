@@ -34,7 +34,7 @@ function checkReaderText(text: string) {
 test('person 49 cannot drop out between Mazepa and Orlyk or lose either route in llms.txt', async () => {
   expect(original.published).toBe(true);
   const pos = series.order.indexOf(49);
-  expect(series.order.slice(pos - 1, pos + 2)).toEqual([47, 49, 50]);
+  expect(series.order.slice(pos - 1, pos + 2)).toEqual([48, 49, 50]);
   const { entries } = catalog();
   expect(entries[pos - 1].next?.href).toBe('/bio/kost-hordiyenko/');
   expect(entries[pos]).toMatchObject({
@@ -54,7 +54,7 @@ test('person 49 cannot drop out between Mazepa and Orlyk or lose either route in
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '1c9df09bfe491147a862a100de634fcdc0b47f18e235f52db65fe77504b9fca9',
+    'cf0a6874bc3f01b6f639d71ef690f47f02372e4f2c4e850bf96d492fbee26d08',
   );
   const route = markdownPaths().find((item) => item.params.person === slug);
   expect(route?.props.story.person).toBe(49);
@@ -166,15 +166,12 @@ test('missing author, licence or incorrectly scaled WebP breaks an illustration 
   }
 });
 
-test('series pass preserves standardized headings, sourced evidence, clean Ukrainian prose, media recordings, post-story section order, bound word punctuation, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_wording_regression, bio_wikipedia_citation_leak, bio_media_recording_drift, bio_html_post_story_section_order_drift, bio_orphaned_punctuation_after_glossary_word)', async () => {
-  expect(story.visit[0]).toBe('<h3>Куди можна поїхати</h3>');
+test('series pass preserves a neutral place heading, sourced evidence, clean Ukrainian prose, media recordings, post-story section order, bound word punctuation, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_wording_regression, bio_wikipedia_citation_leak, bio_media_recording_drift, bio_html_post_story_section_order_drift, bio_orphaned_punctuation_after_glossary_word)', async () => {
+  expect(story.visit[0]).toBe('<h3>Місця цієї історії</h3>');
   const visitHtml = story.visit.join('\n');
   for (const noteId of ['#ref-note12', '#ref-note13', '#ref-note14', '#ref-note15']) {
     expect(visitHtml).toContain(`href="${noteId}"`);
   }
-
-  const ev2 = story.sources.find((section) => section.id === 'ev2');
-  expect(ev2?.body).toContain('<h3><a href="#family">Люди · Рідні й близькі</a></h3>');
 
   const p30 = paragraphs.find((p) => p.n === 30);
   expect(p30?.evidence).toContain('див. розділ IX праці Оглоблина');
@@ -195,9 +192,14 @@ test('series pass preserves standardized headings, sourced evidence, clean Ukrai
   try {
     const doc = window.document;
     doc.write(html);
+    const peopleHeading = doc.querySelector('#family > summary')?.textContent;
+    expect(peopleHeading).toBe('Сучасники');
+    expect(doc.querySelector('#ev2 h3 a[href="#family"]')?.textContent).toBe(
+      `Люди · ${peopleHeading}`,
+    );
     const visitHeading = doc.querySelector('#now ~ h3');
     expect(visitHeading?.tagName).toBe('H3');
-    expect(visitHeading?.textContent).toBe('Куди можна поїхати');
+    expect(visitHeading?.textContent).toBe('Місця цієї історії');
     const mediaHeading = doc.querySelector('#media');
     expect(mediaHeading?.tagName).toBe('H3');
     const recordings = [...doc.querySelectorAll('a.record')];

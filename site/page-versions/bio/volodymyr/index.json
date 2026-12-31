@@ -1,0 +1,36 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/volodymyr",
+  "selected": {
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Уточнили переказ про Рогніду, можливе розташування міста, непевні дати подій і запису про хрещення та прогалини в літописі.",
+    "sha256": "6899ab5beb3d763b659198e63395c990096f573d64eeb6159b6f1d0a9b07be73",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "a18a770f5dd3c15f9573a6043d4652bbb951a3edabbc91d92e767015c5ce93f9",
+      "inputs_sha256": "9dbc6d34c58c93648436c5d19d640b3b08dd347e2a52ea4720385599059ea3f3"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "556ef965e9fa3ca02fceed40dd8bb2659e110c3da9038c2d6eaa9d5754a87ae8",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Відновили слова літопису, уточнили джерела й додали пояснення до шести слів.",
+      "sha256": "bbe4aac2ebcc6b1da6e0c5538d0fc02ee35301041631c2a74055397324966f40",
+      "proof": {
+        "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+        "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+        "inputs_sha256": "0f9aab97e07daa661df04bbef898e4301e211bf45640d834e06943f77c9af4bc"
+      },
+      "state": "former"
+    }
+  ]
+}

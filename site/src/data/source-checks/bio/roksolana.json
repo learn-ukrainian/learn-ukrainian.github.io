@@ -1,0 +1,1383 @@
+{
+  "page": "bio/roksolana",
+  "checks": [
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1064,
+      "of": 1064,
+      "text": "e8f94f50",
+      "ids": "d85a5760 f47d8a15 b98ca4d8 f112a0c9 f643216c 2f14a0cb 485656b5 bb36e14e 3151c673 c750b945 dde9180e f04adb44 bd7dd5f8 3f0485bc 9216705c 7b97ce7f 9e17ffdf 8200c4ff 94c60e86 2f4cdcfb fba6ebc5 c0f1ed0e 4619f6c4 e0e35ceb bb504c31 dff30b6b e22b3119 b7a73193 30f07be5 1c387d4a 6d348b8a dcf457aa 90017d71 10c73ac6 c6e44a3b af26c79f 8ba8f24b 67a0cf21 2a41d295 b84ec708 b2290cad 36663d6c c6ed7bf1 6e7a2188 14498f01 778a5bbf 92022db4 bc22581b b7353178 ecbdfb19 791ccd88 ff4dbcc5 80951748 936d3db8 3a326bc6 bb1f6ef4 d47b18f0 98c9f1df 4bd6ca6e 5970923f 557e0e8f ba5d6448 acc5497a 3a77f998 d0539523 0ca53402 a4e10ba1 290d5978 6bceff8d a02c1d05 f5f2b443 ae8cb31e abe580c1 d22a9482 264cd211 4867ec86 7a3d0644 da18f037 d3213255 749a2d64 8222f2b9 f5130ff1 29f6b597 77c66820 b8f87162 f74fa211 54652a41 8d218e5d 3275ab77 a23fbb5c 72636bec ea28e30b bc790dd0 e1baf476 118bc990 7aa8e632 41da7a72 0d6d8e55 2f2b9864 086501a7 224c4cc1 93ea14b6 e2c1da4e ea894510 407faae4 1d609ecd 72d352b5 ed6efbdf feb440cb 5a491161 4c277fc9 38f5e470 6206d172 de3e3cb6 18219981 bc480a13 7abfb1f9 848ce759 dbefc6b6 fe52beda 7de68e17 524f59ec 960a5338 18820e35 2dc20f98 741be49d 2cd30795 470dd534 7e92675c 771f7e9a 05abf981 e3f4708b e73bada6 7e07a0f4 0b9951c0 d7283dd4 41582933 f9b2559c 6cb182bd af72d23a cf709966 dd8412f9 7246eeb5 7570e0e8 62af9924 37f8c4e3 9ae66fb4 71c49f79 3119b135 e58a642e 6e033943 79a12013 05657c4e 0e7dff20 d5bb5a4e f851fce1 59f18681 43d62d60 751c25df 8a0462e2 ad8de87f 6d5c5c1d 875658cb 41a696f2 97068ae7 8ca31227 59cbf5fd 6867aa54 b674a01e be3f14d7 ccab8703 b8031ca5 baf08e7f 96b7f79e d34fa7e4 eb5d2791 bcfbfc37 4fb83f2f 604795ea 1844c254 db64a67d e499dfbd b660d173 bc8d2fa0 fb4cd0db 533632d3 eb9c5954 a63846ea 1f17224d c1f28f4e ac7c5266 8123c48f 9631554f b8934433 6f31ca9f 943ea9d6 592f6560 c985900d 2452be77 32513939 7bf053a8 e7eb6575 093eeb1f 6f1382f7 2e70cd52 44f614e1 a29ec489 ef4d869f 804a73b8 fed8bb40 3bf15890 4d935dd6 9a1080de b54577e4 53dc5cfa 07feaf4d 2cc16329 4076f2de 51c9f06c b1448cd5 34f3e710 4f9873bf 0138d3ad d5c37e04 ea844125 6cbd069c 3fa34621 9015ad7c 5c42c478 7288d2cb 7add637f 6dcecc59 525c6fce 05194186 40e2ff95 151e47a3 131d8a40 95b29ba5 6a187457 fb198668 2f1a59a7 30aee7fc 9c291ef3 36bba232 fbca89bf 453311fe 16c6a30c c4acc074 9e15aeb9 60f9eb6b ca99dce3 6569fc7c 31a6ef98 b2da5d4c 583fae61 63c232bc c7cf7bd6 76f34c18 c44ee264 1b00dfd8 b6f76936 275f7d71 5bdb9e4c 862fa363 11c96a9b 295c133c ea09296c e3e4458d c72c0631 0c358f0e e8d1a6b9 1e57c37d 58e5d976 9dcffd64 63441c18 a5eab4d6 f0639c73 20071e54 771f7c6f 969b20ae 6ce1f2ca 6f0dc3ad 6ea75060 50b0d26c 42ca91bc 1a316340 d89865ea cad3ab80 bdafc78d 18eb3b9f 5741733b ed6ef09d 7a7e6c26 313297e2 b4091130 4fb9ad42 d14f814a 35e80008 bff08c5e c10cb990 f669e18b 3126392f 290d35a7 1ee9bc5c ed9d2668 e3a27b71 f6c1893f b0de1cb4 0ef3c497 e0511c3a c685a879 f4ba7f1e f87d2a0b 122d767e 4dc88722 e7ce1723 6df25368 c7e4ddc5 eb40f82d 6fe6b275 ba217e1b 7ca92282 68131a9e 13e7cf69 5c14e35c eb6f01d7 1a2cb801 92b8c92d 49684553 0bad1b19 ab02a0cb febfc6bb 91debcb1 f3e9ac3b 6585158b 3e6acf20 0a7ce35f 60a898e5 1e525e15 77422e9a 836b24a5 f5318d2e 1ed95572 c32dac63 a281bb0e aa04fcef b9c0d89b ec0a29cd 47940e9a 91e4f644 91df3b5e 926bb0ef a3ea93d8 cea619ba ba79a800 5f7b9143 1b257e9b cde5fac4 c259987a 784fbb4a afde76a5 907de9b6 94558bd3 43ea4b42 0957aab3 2350b3a4 1f45b63d 835f41e8 260ded2d 657185eb 49ba262c 5f937366 43361639 b74ce2b8 32ef3441 b2917a44 a8f89f12 23e50e83 52f427e4 45f1eaf8 2fbe6fda 5a214829 a60e0ef9 f74a5baa 2a1f806f 5e45a455 fa1c36ec 9576fc62 b5a856bc e96228a1 7628ac87 f55ccd47 9969f2e9 714725bb 2aeab33d f6fdc391 aa78d5b6 156b86b3 e2411890 3d3fb8df 12791cf6 0be99fcd a419d2ae 65eeb650 318c1e12 b21a0136 5d175570 3020acec b20caadb 4b7d461c 823b9b11 f0a8ef35 995c49be 0da87bad 015dc7c7 2478f775 44d00176 ef090c4f f2071b7e cd180ca7 e51b2c1f 351f4b8f 9a7810f2 e6296652 e06a3670 2eada42b 99da8428 ebb0cb16 0bdb1208 3394169d ffd5a138 fefbdf33 e3fa3b2a eaaa7063 9f70d17e 0a216ebc 5f07887e 89891bba 51f915fd 5a27b595 ecf73151 21c6d87d e30796d3 c454c804 276320fd 3ce32373 2e24a6b9 d5e0cf05 44c9ac4a 0419eb2b ac87362e cf9324d9 fe91a24e 1e042984 0ddd6831 88eb6cbf 80a83835 e69c640f 76580b13 9081e3fd 6754f12e 7ecddcae a029d229 d6cf600d 525fe87b f6a52007 64f310de 37e6aedd 012ce828 5aa9717a ce28be28 b76ba7c6 aea28461 9f40e152 c1ff0af0 ed25841c e3bf113b 109d2d6d 801586fe ed59d73b ce06e093 b541cd00 1eb89dfe ce22f335 ef562d2f c0b82a6c 35c91e11 d0b9881f 029f691c dbbba1b4 303598bc d736714c cd8fc1ec 7cd899b3 44f4b20f cba7d8c5 38d8f4f8 6f9c11bb e0a838bf cd215cb0 96daf741 838ab921 bf64d9e7 ae999581 b20feba3 d89f0d44 82960ca6 09a69975 8c7a3e3f 13e30861 d27ee2bb a5624105 105d143c 13c74942 0fc0bbb0 2ed0a0ca 47ecca1c b61aa8bd 22edb583 fa2d3fd9 5421a107 a00a2f36 688d4c8b 244fae1e d392dd8c e3ec4f44 03f41e9f 4ad0857f 03d41ce4 55a83b55 86540906 a8e3dd26 ed1af476 22eb6a2b 8c42ddbe 0b953443 152e547b 5f3e14e3 dbe1fcc6 b53f3baa 0471610f 9e249993 0db6d5e5 328e53fe b3ed4389 c6cadd5c 279f2b93 124bf34d 05db0c4c e79c0a53 50eeb3bc 1e487a0a bb03d326 4b86c90f 1ad54526 162b0fb4 26f7a1e3 0b441603 735a8544 aa5a285b 6e9ea667 3fa795f6 b31939c4 946d2e99 9b3807e6 714a3841 af3d3a12 500f2592 3fe7aa1a 71fab26b 1a30e294 b3e1aedc 8682db04 3050e058 2e2f152d 6725d626 efa214e0 7147658b 20b01065 8a1aa765 509ac8c0 4fac6858 0aeff75f 37548c7d b68918c3 57500589 2ddfae8c 00e0c776 03178139 97aea87e 81e32cff fb7988f1 9a78c190 e387fbc1 136b44ae bf34fa07 3387da4a 5b3adf22 feefed52 795226b0 5605b67b 977e091c 7d868f7d 068419d9 2cd3fbb1 96fac920 9431f383 da2769e7 1a3476ba 75005d7b 935ab089 1169a132 3573a529 2b8fcfa7 5fcf731d 906a8f23 4d6e4b2a 37be9d8a d85804a2 85761dfa acc9204f bc5a01ea 5e3cef23 754b7c88 ffcde9e6 b552eb4a 48db4e70 3d5538e3 28bf429e 25df1b89 68a3ed01 d4165a8a 4689feb2 822d720a 71d849c2 62c58cb9 a4f9a178 6e882cf3 aa96ae63 47e2ea92 096a8c5c 928a987b d52adda7 bd254d65 cd410f3d 546d7e7e 8f84135d 9b58f4a1 20164fe8 c69dd353 b1b8651e 4a9c414d 0c2f42f2 b0d4f958 4a17bedc 73280e0c 0112fa56 a08eee7c 703ade7c dc436bbf 9b2ad3a4 4edd9bc1 f4ca560c c1328d11 765dd570 f6eece56 15ab47a7 0aa2b84f 243cce4f 57a6650e 79506f4c f4f6b55b cbb64e21 db810f26 cefbdb65 f8e6f9ec 80752a1d 7a934596 9402f8a9 7e2bc413 d7e7db69 43b2e9e0 66567f5b 394390f0 f0c059e7 512ae767 302cc96c a72db61c ab64e932 bbb24c88 c69e39c3 9382d9ee 8aa06cbd cb4e6db2 1d1e1c54 1cc5cdf9 3b12e606 7b760483 ccbbc0c4 2250f4d2 ca593907 bc70cdd6 9bae44ef cf4f5ea6 ab47c268 4d7ce933 37716fef 0799b005 858ed4f2 e4174fe2 33aefc42 af6f0e1b a64fc3b6 ee4e93b2 df7346a8 84159eeb cf4b7011 aa97dc90 82dfc408 a4ced4b2 d3dbad1d 5337da49 fe80bc33 810c34a9 6386f1ea 7dc7647e 9c300b10 45611e5f 8f77e9eb f23996f6 3edd70a5 4e6883fb a602b914 b9ad21cd 14a5c598 f1c08b30 7e6e98ea ba24dbaf 0296fc06 0c50a1d3 ffa32c69 75e9fc50 64886b8d d575064c 523f0db4 d0d24e9c e138b411 5bbc4280 e9572f3e 37a866e7 1ce7f4cb 710000c3 872b35e7 69ca2464 91c4c5ea 668ba406 daab649e 20941dba 15b61624 32b907fc 4a441414 a341b02c 83434c5d 039e2834 35c37e8e ff0c78b0 70af449d 81d51912 9f0af95c fa51edfa 4b17c088 a2d3e8a9 ff332462 fbee3ffb e2a4ec93 61042440 12ba28c4 ce3e9099 78d2a7dc 6bae9486 0e78e8e6 dc726b46 a30ada9a 433a8111 8e91747f 1e87f070 1453b8a8 cf10ef10 9352d093 bf9872b3 9e0427e7 c22bf087 ef32d6be 37e2bfa4 8d3dbc32 0edfe08e e06d9cc7 52d7ef50 4ca666f0 fb301916 0a0a1f62 9ef2db2f 6ec5c2ee 2e340789 05794b60 37899903 f6b0c792 32def123 71e88663 374a6f5f 9971e094 a4085974 14f4f4ff b6ea965e 2ba1400d f361f52a 54bdf871 51c20691 8655a52d 58010fae ee818f65 7c880ade 5726547d 7be912d5 e0cd88c1 8406099d 1c4cf7a3 9cfd0f4e b32f802e 0b43f91f 0a11dd47 4d30b130 58f2a671 1d33b50d 1ac5d6b9 da30c2e1 847fb677 0685db88 b199372b bfe9a7e2 9c9161a2 c2e43836 2251d0e4 4e70c0ab 63e67530 36382ef6 25e1b8fa 7a7a4300 9bc6f35c 5cefe706 6e1061b8 2280ccf0 f3985677 9cb6fe3b 192ba37b bbe2fa88 76ba2a65 3548c0e3 589a351c 7f3b05df a4719367 6febcd02 58d53a48 adca1af0 af6f2f0e 81d72134 3f0d1a78 c589ccfd 4ab60294 83fba5f3 86f711de 578b0766 2979bd26 cb81387e 50841f24 89e6d550 37e03219 975308db c426611c e8ebe152 53f887cc 56ff1335 ea971758 e143c9e0 f3102f6d efef53c0 deadc3ab 6b79b368 03ae47c6 583de2e5 9af790d2 49134afd a5d5b80e d22d8e39 17cd28c7 20ccfbe5 b25181f9 a4c89f85 c5d89c6a 77e5daaf efc2319d b7216c7d b4533a7d 91337538 6066f642 626199b9 02ee3155 91a789a0 06cabdfa 6e5eed38 7d502f0b 94a9fecb da2d76c2 a64473c1 0e3e75e7 28ee6651 da13eeba 3a92b13e 3facd349 aabad274 8cfc1080 dc6ab819 7d137832 cc3298e4 b015df99 24aff165 b967fbee 67bb07d3 023533e0 cace0cd5 23eee8a1 ef3da74d 52c35c98 8c629b87 69cba660 75d8a419 3a45a5f6 76f7f589 a4408852 11a4c8ec a6c00c1e 9cba3ea6 d0184399 b0ac34cd 07715fc8 5afac6a5 c8eaf395 1d099d17 0fcb292b 4b31af8f e016c884 6701e75d 58573045 5f55951a bb0e3724 ee09bc5d f0289a7a 6a09835e 4fe89086 f145de60 4df90f22 805d08c5 6e965c32 f57ac26a 24a22c5a 65927662 21b904df e367af0f 4e17dce5 2abf70da 0ee4b561 28a5754a 2b264bd0 bc86a43a 0717ccef 78bceece 2b1a855a 2f7c5c30 12b5f0f3 8ab669fb fe5467c8 89f94ee3 ec3d59b1 f68c3460 3e9649ef a67c7452 774850bb a3d9bed6 77f6c1a5 00928414 c848dc59 564e9324 6fb93782 8a88325f c854379f 9bc42e61 6272ca3a 969d922e 3ad9d96e 66afcc8e e6274360 94f02d29 a830adff f5f795f7 5141b4d4 8def4012 049d4bc0 34d27b6a 24e275e4 fb2b52de ca38ee90 eaea5097 5170de24 9e34749a 1657705c d07be27b 77fc4067 f4e0c921 630248d2 e0f9ea79 8021b666 e1b12fce d4c3e1b9 e4ece7cd a58c76ac 21d38502 63ec0b79 fa9127c2 320c551d 912378c3 d6251787 745dcb17 1ab03c77 b43bb5e0 f4388952 faa3eaec 6d8306fa 95fe0abc 76716e18 fba982c9 3db302fd 20d0c834 670fc6f4 3f9eddae 595673c7 4fdbee63 b10aa259 0537e162 3b554370 3465b09f 8711c5ef 9e8fa732 2562a2e8 5d5f3f49 16bb267e fa73bc84 f9b3f5e3 2b57c1f1 cf33e83b dc53ff68 31e6c238 095eb851 007a12c3 d172c881",
+      "faults": [
+        {
+          "words": "eafb4c13",
+          "kind": "reference",
+          "said": "«Не думайте, що я прошу тільки для себе», — писала вона.",
+          "why": "The Turkish quotation in Uçtum 1980 literally reads “Ben kendi nefsim için istiyorum sanmayınız” (‘Do not think I am asking for myself’) and contains no word for «тільки» (‘only’).",
+          "settled": "corrected"
+        },
+        {
+          "words": "d3aeedaf",
+          "kind": "reference",
+          "said": "“Do not think I am asking only for myself,” she wrote.",
+          "why": "The Turkish quotation in Uçtum 1980 literally reads “Ben kendi nefsim için istiyorum sanmayınız” (‘Do not think I am asking for myself’) and contains no word for “only”.",
+          "settled": "corrected"
+        },
+        {
+          "words": "18b3c979",
+          "kind": "stronger",
+          "said": "Так Роксолану уявив невідомий український художник ⟨https://commons.wikimedia.org/wiki/File:Roksolana.jpg⟩",
+          "why": "Wikimedia Commons lists only “Unknown artist” (held in Lviv, Ukraine, with a PD-Ukraine licensing tag) and does not state that the painter was Ukrainian («український художник»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "b84895be",
+          "kind": "wrong",
+          "said": "Так Роксолану уявив невідомий український художник ⟨https://commons.wikimedia.org/wiki/File:Roksolana.jpg⟩ · Невідомий художник, кінець XVIII або початок XIX…",
+          "why": "The linked Wikimedia Commons page dates the painting to “16 th century”, not «кінець XVIII або початок XIX століття», and lists “Unknown artist” rather than «український художник».",
+          "settled": "corrected"
+        },
+        {
+          "words": "1bcf73b2",
+          "kind": "reference",
+          "said": "— Не думайте, що я прошу тільки для себе.",
+          "why": "The Turkish quotation in Uçtum 1980 literally means «Не думайте, що я прошу для себе» and does not contain a word for «тільки» (‘only’).",
+          "settled": "corrected"
+        },
+        {
+          "words": "f5616b15",
+          "kind": "reference",
+          "said": "«Ben kendi nefsim için istiyorum sanmayınız» — «Не думайте, що я прошу тільки для себе».",
+          "why": "The Turkish quote matches Uçtum 1980 verbatim, but the Ukrainian translation inserts «тільки» (‘only’), which is absent from “Ben kendi nefsim için istiyorum sanmayınız”.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a587f785",
+          "kind": "stronger",
+          "said": "Він і вірші писав, під ім’ям Мугіббі, тобто Закоханий.",
+          "why": "Uçtum 1980 and Krymsky 1924 state that Suleiman wrote poetry under the pen name Muhibbi, but neither they nor any other attached source on the page give the gloss «тобто Закоханий».",
+          "settled": "corrected"
+        },
+        {
+          "words": "18ed43b7",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "Checked /agy-inputs/0 (lines 40504–40552) and searched the sources MCP server: the attached Wayback copy of islamansiklopedisi.org.tr/hurrem-sultan is corrupted binary (compressed bytes decoded with UTF-8 replacement characters) and unreadable, and the text is not in the sources server.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.» (Балтаджі 1998, с. 498–500)"
+        },
+        {
+          "words": "995cf812",
+          "kind": "uncheckable",
+          "said": "«Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» — «Їй дали ім’я Гюррем, або Гюрремшах, бо мала усміхнене обличчя».",
+          "why": "Checked /agy-inputs/0 (lines 40504–40552) and searched the sources MCP server (search_sources for 'güler yüzlü Hürremşah Baltacı'): the attached copy of islamansiklopedisi.org.tr/hurrem-sultan is corrupted unreadable binary and the quotation is not in the sources server.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "753fc662",
+          "kind": "uncheckable",
+          "said": "Турецька енциклопедія додає, що її міг подарувати Ібрагім або султанова мати Хафса.",
+          "why": "Checked /agy-inputs/0 (lines 40504–40552) and searched the sources MCP server: the attached Wayback copy of the Turkish Encyclopedia of Islam (islamansiklopedisi.org.tr/hurrem-sultan) is corrupted unreadable binary, and the entry is not in the sources server.",
+          "settled": "kept: «Hafsa Sultan veya Makbul İbrâhim Paşa tarafından henüz şehzade olan Kanûnî Sultan Süleyman’a takdim edildi.» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "27f32e80",
+          "kind": "uncheckable",
+          "said": "Турецький дослідник Джахіт Балтаджі пояснює, що за усміхнене обличчя.",
+          "why": "Checked /agy-inputs/0 (lines 40504–40552) and searched the sources MCP server: the attached copy of Cahit Baltacı’s article (islamansiklopedisi.org.tr/hurrem-sultan) is corrupted unreadable binary, and it is not in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "18ed43b7",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "Checked /agy-inputs/0 (lines 40504–40552) and searched the sources MCP server: the attached copy of islamansiklopedisi.org.tr/hurrem-sultan is corrupted unreadable binary, and the article is not in the sources server.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.» (Балтаджі 1998, с. 498–500)"
+        },
+        {
+          "words": "995cf812",
+          "kind": "uncheckable",
+          "said": "«Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» — «Їй дали ім’я Гюррем, або Гюрремшах, бо мала усміхнене обличчя».",
+          "why": "Checked /agy-inputs/0 (lines 40504–40552) and searched the sources MCP server: the attached copy of islamansiklopedisi.org.tr/hurrem-sultan is corrupted unreadable binary, and the quotation is not in the sources server.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "5ed94ef7",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 29 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩.",
+          "why": "Checked /agy-inputs/0 (lines 3–358) and searched the sources MCP server: only the Internet Archive catalog landing page for Alberi Vol. 1 is attached, not the book text, and Alberi Vol. 1 is not in the sources server.",
+          "settled": "kept: «Gli altri sono ancora nel serraglio, nati d’ un’altra madre di Russia» (Альбері, т. 1, с. 29)"
+        },
+        {
+          "words": "8e268e3e",
+          "kind": "uncheckable",
+          "said": "«Gli altri sono ancora nel serraglio, nati d' un'altra madre di Russia» — «Решта ще в сералі, народжені від іншої матері, з Русі».",
+          "why": "Checked /agy-inputs/0 (lines 3–358) and searched the sources MCP server (search_sources for 'Alberi madre di Russia Ludovisi'): the full text of Alberi Vol. 1 is not attached in /agy-inputs/0 (only the Internet Archive metadata page is present) and the quotation is not in the sources server.",
+          "settled": "kept: «Gli altri sono ancora nel serraglio, nati d’ un’altra madre di Russia» (Альбері, т. 1, с. 29)"
+        },
+        {
+          "words": "e7cda5fa",
+          "kind": "uncheckable",
+          "said": "Сам він у гаремі не бував.",
+          "why": "У примітці 20 названо Альбері, т. 1, с. 74–75, але вкладений файл містить лише HTML-сторінку каталогу Internet Archive без тексту книжки; перевірено вкладені джерела й сервер sources — жодне відкрите джерело не твердить окремо, що сам Бернардо Наваджеро не бував у гаремі.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5300dcba",
+          "kind": "uncheckable",
+          "said": "Ось що йому переказали.",
+          "why": "У примітці 20 названо Альбері, т. 1, с. 74–75, але вкладений файл містить лише HTML-сторінку каталогу Internet Archive без тексту книжки; Кримський 1924, с. 190 не зазначає, що історію сварки Наваджеро саме переказали, а на сервері sources цього тексту немає.",
+          "settled": "kept: «e il modo col quale entrò in grazia di sua maestà ho inteso essere stato questo» (Альбері, т. 1, с. 74–75)"
+        },
+        {
+          "words": "b0514d9c",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 74 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «una circassa, madre di Mustafà primogenito» — «чер…",
+          "why": "Джерело Альбері, т. 1 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі міститься лише HTML-сторінка каталогу Internet Archive без тексту книжки; на сервері sources цього видання немає.",
+          "settled": "kept: «una circassa, madre di Mustafà primogenito» (Альбері, т. 1, с. 74–75)"
+        },
+        {
+          "words": "b69652c7",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 75 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩.",
+          "why": "Джерело Альбері, т. 1 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі міститься лише HTML-сторінка каталогу Internet Archive без тексту книжки; на сервері sources цього видання немає.",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "79c3fe89",
+          "kind": "uncheckable",
+          "said": "«Traditora, carne venduta, tu vuoi concorrer meco?»",
+          "why": "Цитоване джерело Альбері, т. 1, с. 75 не вдалося відкрити (у вкладеному файлі лише HTML-сторінка Internet Archive); у Кримського 1924, с. 190 примітка з італійською цитатою має пошкодження OCR («clTraditora, carne venduta, tu truoi concorrer mecolb»), тож точний текст і розділовий знак в Альбері перевірити неможливо.",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "cbbbaaea",
+          "kind": "uncheckable",
+          "said": "— «Зраднице, продане м’ясо, ти хочеш рівнятися зі мною?».",
+          "why": "Переклад цитати з Альбері, т. 1, с. 75, але текст Альбері, т. 1 не вкладено (лише HTML-сторінка каталогу Internet Archive) і його немає на сервері sources.",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "838bfd24",
+          "kind": "uncheckable",
+          "said": "— Зраднице, продане м’ясо, ти хочеш рівнятися зі мною?",
+          "why": "Примітка 21 посилається лише на Альбері, т. 1, с. 75, текст якого не вкладено (лише HTML-сторінка Internet Archive); у Кримського 1924, с. 190 репліка подана інакше й зі знаками оклику («Зраднице! Ти, якесь-там продане мнясо, бажаєш рівнятися зо мною!!»), а італійська цитата в примітці пошкоджена OCR.",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "b69652c7",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 75 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩.",
+          "why": "Джерело Альбері, т. 1 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; на сервері sources його немає.",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "79c3fe89",
+          "kind": "uncheckable",
+          "said": "«Traditora, carne venduta, tu vuoi concorrer meco?»",
+          "why": "Цитоване джерело Альбері, т. 1, с. 75 не вдалося відкрити (у вкладеному файлі лише HTML-сторінка Internet Archive); у Кримського 1924, с. 190 італійська цитата пошкоджена OCR («clTraditora, carne venduta, tu truoi concorrer mecolb»).",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "cbbbaaea",
+          "kind": "uncheckable",
+          "said": "— «Зраднице, продане м’ясо, ти хочеш рівнятися зі мною?».",
+          "why": "Переклад цитати з Альбері, т. 1, с. 75, текст якого не вкладено (лише HTML-сторінка каталогу Internet Archive) і відсутній на сервері sources.",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "b69652c7",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 75 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩.",
+          "why": "Джерело Альбері, т. 1 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; на сервері sources його немає.",
+          "settled": "kept: «le graffiò tutta la faccia e la scapigliò» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "4bfd8c86",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 75 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «essendo carne venduta, ed avendo la faccia tutta g…",
+          "why": "Джерело Альбері, т. 1, с. 75 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; італійської цитати немає в жодному іншому вкладеному джерелі чи на сервері sources.",
+          "settled": "kept: «essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli» (Альбері, т. 1, с. 75) «le graffiò tutta la faccia e la scapigliò» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "e16b94a7",
+          "kind": "uncheckable",
+          "said": "— Я продане м’ясо, лице в мене все подряпане, волосся майже немає.",
+          "why": "Примітка 24 посилається лише на Альбері, т. 1, с. 75, текст якого не вкладено (лише HTML-сторінка Internet Archive); Кримський 1924, с. 190 не вкладає у відповідь Роксолани слів про подряпане лице й майже відсутнє волосся (пише лише «має тепер аж надто непоказний вигляд»).",
+          "settled": "kept: «essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli» (Альбері, т. 1, с. 75) «le graffiò tutta la faccia e la scapigliò» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "4bfd8c86",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 75 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «essendo carne venduta, ed avendo la faccia tutta g…",
+          "why": "Джерело Альбері, т. 1, с. 75 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; цієї італійської цитати немає в інших вкладених джерелах чи на сервері sources.",
+          "settled": "kept: «essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli» (Альбері, т. 1, с. 75) «le graffiò tutta la faccia e la scapigliò» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "adbd265e",
+          "kind": "uncheckable",
+          "said": "Про м’ясо, обличчя й волосся — дослівно за Наваджеро, про «не смію» — за змістом.",
+          "why": "Неможливо перевірити, що саме передано дослівно за Наваджеро, а що за змістом, бо текст Альбері, т. 1, с. 75 не вкладено (лише HTML-сторінка каталогу Internet Archive) і його немає на сервері sources.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b69652c7",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 75 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩.",
+          "why": "Джерело Альбері, т. 1 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; на сервері sources його немає.",
+          "settled": "kept: «Traditora, carne venduta, tu vuoi concorrer meco?» (Альбері, т. 1, с. 75) «essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli» (Альбері, т. 1, с. 75)"
+        },
+        {
+          "words": "64e11171",
+          "kind": "wrong",
+          "said": "Що було далі, видно вже зі звітів. 1526 року Браґадіно писав, що до матері Мустафи султанові байдуже, живе він із Гюррем.",
+          "why": "Речення подає звіт Браґадіно 1526 року як те, «що було далі» після сварки, однак у Браґадіно (Альбері, т. 3, с. 101–102) жодної сварки не згадано (мати дев’ятирічного Мустафи ще живе в сералі), а Кримський 1924, с. 190, навпаки, ставить охолодження султана до матері Мустафи передумовою, що передувала сварці.",
+          "settled": "corrected"
+        },
+        {
+          "words": "aac51aa9",
+          "kind": "uncheckable",
+          "said": "А 1534-го інший венецієць повідомив, що Махідевран у Манісі, у Малій Азії, разом із сином.",
+          "why": "Єрмоленко 2010, с. 7, на яку посилається примітка 26, не згадує жодного венеційського звіту 1534 року; Учтум 1980 лише зазначає, що Даніелло Лудовізі підтвердив перебування Гюльбахар у Манісі 1534 року («Venedik Balyozlarından Daniello Ludovici ... Gülbaharın 1534 de Manisa’da bulunduğunu teyit etmektedir»), не вказуючи, що він повідомляв про Малу Азію й перебування разом із сином; сам звіт Лудовізі в Альбері, т. 1 не вдалося відкрити (вкладено лише HTML-сторінку Internet Archive).",
+          "settled": "corrected"
+        },
+        {
+          "words": "fa7cab04",
+          "kind": "uncheckable",
+          "said": "Абдулла помер малим.",
+          "why": "Єдине джерело в примітці 28 щодо ранньої смерті Абдулли — Балтаджі 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan) — не вдалося відкрити: вкладена копія з Internet Archive пошкоджена (бінарні байти gzip із символами заміни UTF-8); Єрмоленко 2010, с. 3 не пише про смерть Абдулли, і в інших вкладених джерелах чи на сервері sources цього немає.",
+          "settled": "kept: «Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526).» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "18ed43b7",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "Джерело Балтаджі 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan) не вдалося відкрити: вкладений файл містить примітку про відмову сайту та пошкоджений нечитабельний бінарний потік gzip із копії Internet Archive; на сервері sources статті немає.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.» (Балтаджі 1998, с. 498–500)"
+        },
+        {
+          "words": "51f94e51",
+          "kind": "uncheckable",
+          "said": "«Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu.",
+          "why": "Джерело Балтаджі 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan) не вдалося відкрити (пошкоджені бінарні байти у вкладеній копії з Internet Archive); на сервері sources статті немає.",
+          "settled": "kept: «Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526).» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "c2ae1bac",
+          "kind": "uncheckable",
+          "said": "Bunlardan Abdullah küçük yaşta öldü (1526)» — «Мала синів на імена Абдулла, Селім, Баязид і Джихангір.",
+          "why": "Джерело Балтаджі 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan) не вдалося відкрити (пошкоджені бінарні байти у вкладеній копії з Internet Archive); на сервері sources статті немає.",
+          "settled": "kept: «Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526).» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "e23f932a",
+          "kind": "uncheckable",
+          "said": "З них Абдулла помер малим (1526)».",
+          "why": "Джерело Балтаджі 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan) не вдалося відкрити (пошкоджені бінарні байти у вкладеній копії з Internet Archive); на сервері sources статті немає.",
+          "settled": "kept: «Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526).» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "b0514d9c",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 74 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «una circassa, madre di Mustafà primogenito» — «чер…",
+          "why": "Джерело Альбері, т. 1, с. 74 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; на сервері sources цього видання немає.",
+          "settled": "kept: «una circassa, madre di Mustafà primogenito» (Альбері, т. 1, с. 74–75)"
+        },
+        {
+          "words": "64b921d4",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 29 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «che l'ha sposata per moglie al modo loro» — «що вз…",
+          "why": "Джерело Альбері, т. 1, с. 29 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити: у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; цієї італійської цитати немає в інших вкладених джерелах чи на сервері sources.",
+          "settled": "kept: «che l’ha sposata per moglie al modo loro» (Альбері, т. 1, с. 29)"
+        },
+        {
+          "words": "be11d7e5",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 115–116 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «siccome è la fama, non ha voluto dappoi conos…",
+          "why": "Цитоване джерело Альбері, т. 1, с. 115–116 (https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1) не вдалося відкрити напряму (у вкладеному файлі лише HTML-сторінка каталогу Internet Archive без тексту книжки; на сервері sources цього видання немає), хоча ту саму італійську фразу з посиланням на 1: 115–6 наводить Єрмоленко 2010, с. 7, прим. 23.",
+          "settled": "corrected"
+        },
+        {
+          "words": "278b3196",
+          "kind": "uncheckable",
+          "said": "Чи відбулася ця розмова, ми не знаємо.",
+          "why": "Перевірено Єрмоленко 2010, с. 9–10 (PDF с. 26–27), Кримського 1924, с. 188 та решту доданих джерел: жодне з них не розглядає і не стверджує, чи відбулася обіцяна в листі 1526 року розмова та чи відомо про це.",
+          "settled": "kept: «You will hear about it when God willing my meeting with you will be granted to me.» (Єрмоленко, ред. 2010, с. 10) «His sudden execution on March 15, 1536» (Єрмоленко, ред. 2010, с. 9)"
+        },
+        {
+          "words": "4946eb18",
+          "kind": "wrong",
+          "said": "Ще 1545 року Луїджі Бассано записав: «Яничари й увесь двір ненавидять її та її дітей, але султан дуже її любить, тож ніхто не сміє й слова сказати».",
+          "why": "У джерелі 1545 рік — це рік видання книги Бассано в Римі (Roma, 1545), а не рік, коли він зробив цей запис; дати запису джерело не подає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "44fefbe5",
+          "kind": "wrong",
+          "said": "При дворі звикли, що кохана султана — одна жінка, а мати царевича — інша, і живе вона далеко, при синові.",
+          "why": "У джерелі йдеться не про двох різних жінок і не про кожну матір царевича, а про дві послідовні ролі тієї самої наложниці (сексуальну роль фаворитки й постсексуальну роль матері царевича), які розділялися лише тоді, коли син ставав дорослим (близько 16 років) і їхав правити провінцією, а мати супроводжувала його.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f5dd5920",
+          "kind": "wrong",
+          "said": "Згодом біля неї з’явилися медресе, школа, їдальня для бідних і лікарня.",
+          "why": "Джерело пише, що 1538–1539 років Сінан збудував доброчинний комплекс (мечеть, медресе, імарет, початкова школа, фонтан), і лише лікарню позначає як добудовану згодом (added later, 1550–1551), а не медресе, школу та їдальню.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5851f26a",
+          "kind": "uncheckable",
+          "said": "Рік смерті Балтаджі та Єрмоленко подають 1543-й, Тревізано — 1542-й.",
+          "why": "Балтаджі (1543) і Єрмоленко, с. 11 (1543) підтверджені, але в OCR Альбері, т. 1, с. 116 стоїть спотворене «perchè l'anno i54a»; вердикт залежить від однієї цифри — page image needed (PDF с. 73, друкована с. 116).",
+          "settled": "kept: «Şehzade Mehmed’in Manisa’da ölümü üzerine (1543)» (Балтаджі 1998, с. 499) «death of her eldest son Mehmed in 1543» (Єрмоленко, ред. 2010, с. 11) «l’anno 1542, della sua età circa il ventesimo, mancò di questa vita nel suo sangiaccato» (Альбері, т. 1, с. 116)"
+        },
+        {
+          "words": "fda29073",
+          "kind": "uncheckable",
+          "said": "Чи бачила вона Єрусалим сама, джерела не кажуть.",
+          "why": "Перевірено Марома й Цадока 2023, Кримського 1924, Єрмоленко 2010, Балтаджі 1998 та решту доданих джерел: жодне з них не розглядає, чи бувала Гюррем в Єрусалимі, і не твердить, що джерела про це мовчать.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1f646e21",
+          "kind": "uncheckable",
+          "said": "Рік 1549 подано за описом знімка листа.",
+          "why": "Сторінку опису знімка на Вікісховищі не додано до вхідного файлу джерел, а в пісочниці вебсторінки не відкриваються; у тексті Учтума 1980 рік 1549 не зазначено.",
+          "settled": "kept: «Letter of Roxelane to Sigismund Augustus … complementing him for his accession to the throne Date 1549» (Вікісховище, Letter of Roxelane, Description / Date)"
+        },
+        {
+          "words": "27735af4",
+          "kind": "uncheckable",
+          "said": "Та чи хоч одну літеру на ньому вивела сама Гюррем, ми не знаємо.",
+          "why": "Учтум 1980 публікує листи, але взагалі не обговорює питання автографа чи писаря; жодне з доданих джерел не стверджує, що невідомо, чи писала Гюррем хоч літеру власноруч.",
+          "settled": "kept: «Mektupların asılları Varşova’da Archivum Glowne AKT Dawnych’de Türk belgeleri bölümünde mahfuz bulunmaktadır.» (Учтум 1980, с. 711) «Belgelerin arkasında da gönderenlerin mühürleri yer almaktadır.» (Учтум 1980, с. 711–712) «Letter of Roxelane to Sigismund Augustus … complementing him for his accession to the throne Date 1549» (Вікісховище, Letter of Roxelane, Description / Date)"
+        },
+        {
+          "words": "fc1b2d80",
+          "kind": "stronger",
+          "said": "Того самого 1533 року з України вивели понад п’ятдесят тисяч бранців.",
+          "why": "Галенко зазначає, що оцінка «понад 50 000 бранців» зафіксована в польських хроніках (recorded in Polish chronicles as netting more than 50,000 captives), тоді як речення подає цю цифру як безумовний факт без атрибуції хронікам.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b0514d9c",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 74 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «una circassa, madre di Mustafà primogenito» — «чер…",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав, тому сторінку 74 і цитату перевірити неможливо.",
+          "settled": "kept: «una circassa, madre di Mustafà primogenito» (Альбері, т. 1, с. 74–75)"
+        },
+        {
+          "words": "4758c169",
+          "kind": "uncheckable",
+          "said": "До Амасії три з половиною тижні.",
+          "why": "У тексті OCR Кримського (с. 191, PDF с. 201) число спотворене як «треба було тижнів ЗЦа», а першоджерело Наваджеро в Альбері, т. 1, с. 77 не відкривається (немає тексту книжки у вкладеному файлі й у сервері sources); page image needed (Krymsky 1924, p. 191, PDF page 201).",
+          "settled": "kept: «в значно дальшу Амасію, що туди їхати із столиці треба було тижнів 3½» (Кримський 1924, с. 191)"
+        },
+        {
+          "words": "ce9cde3a",
+          "kind": "reference",
+          "said": "Бусбек 1881, с. 118 ⟨https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_118⟩.",
+          "why": "У примітці 68 вказано с. 118 (#Page_118), але там ідеться про завершення страти Мустафи й усунення Рустема, без жодної згадки про прибуття Бусбека 20 січня; про прибуття до Константинополя 20 січня після усунення Рустема Бусбек пише на с. 111 (#Page_111).",
+          "settled": "corrected"
+        },
+        {
+          "words": "28e672c0",
+          "kind": "uncheckable",
+          "said": "Бусбек — що неподалік Амасії, венеційський опис того ж походу — що в Ереглі, а сучасна дослідниця Єрмоленко — що в Алеппо.",
+          "why": "Бусбек (с. 116) та Єрмоленко (с. 12) підтверджуються, але «венеційський опис того ж походу» (Альбері, т. 1, с. 208) не вдалося відкрити: у вкладеному файлі збережено лише вебсторінку каталогу Internet Archive без тексту книжки, а в сервері sources тому 1 Альбері немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5172c7a9",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 208 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «alloggiato di qua da Iconio in un luogo detto Ara…",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "kept: «alloggiato di qua da Iconio in un luogo detto Aracli» (Альбері, т. 1, с. 208)"
+        },
+        {
+          "words": "aa3fbb5d",
+          "kind": "uncheckable",
+          "said": "Араклі — це Ереглі.",
+          "why": "Жодне відкрите джерело у вкладеному файлі чи на сервері sources не подає ототожнення Араклі з Ереглі (слово «Aracli» взагалі відсутнє, бо текст Альбері, т. 1 не приєднано).",
+          "settled": "corrected"
+        },
+        {
+          "words": "8b71de3d",
+          "kind": "uncheckable",
+          "said": "Невідомий на ім’я венецієць, який описав той самий похід, розповідає інакше.",
+          "why": "Текст Альбері, т. 1 не вдалося відкрити (у вкладеному файлі лише вебсторінка Internet Archive, у сервері sources цього тому немає), тому зміст анонімного венеційського опису перевірити неможливо.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9cdd3d25",
+          "kind": "uncheckable",
+          "said": "Між вояками заговорили, що син Мустафи ще живий.",
+          "why": "Текст Альбері, т. 1 не вдалося відкрити (у вкладеному файлі лише вебсторінка Internet Archive, у сервері sources цього тому немає).",
+          "settled": "kept: «i soldati che erano affezionati a sultan Mustafà dicevano, che sebbene fosse morto Mustafà era restato vivo il suo figliuolo» (Альбері, т. 1, с. 256)"
+        },
+        {
+          "words": "88f3a4ab",
+          "kind": "uncheckable",
+          "said": "Тоді хлопчика забрали й задушили.",
+          "why": "Речення переказує епізод з анонімного венеційського опису в Альбері, т. 1, с. 256, текст якого не вдалося відкрити (у вкладеному файлі лише вебсторінка Internet Archive, у сервері sources тому немає).",
+          "settled": "kept: «fece prendere il figliuolo del morto Mustafà, il quale era ivi con la madre del padre, e lo fece strangolare» (Альбері, т. 1, с. 256)"
+        },
+        {
+          "words": "bceda1c2",
+          "kind": "uncheckable",
+          "said": "Наказ дав султан, а про Гюррем там немає ні слова.",
+          "why": "Твердження стосується змісту Альбері, т. 1, с. 256 («там немає ні слова»), але текст тому 1 не вдалося відкрити (у вкладеному файлі лише вебсторінка Internet Archive, у сервері sources тому немає).",
+          "settled": "kept: «il Gran-Signore avesse ordinato la morte del figliuolo di sultan Mustafà» (Альбері, т. 1, с. 256)"
+        },
+        {
+          "words": "fc316633",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 256 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «fece prendere il figliuolo del morto Mustafà, il …",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "kept: «fece prendere il figliuolo del morto Mustafà, il quale era ivi con la madre del padre, e lo fece strangolare» (Альбері, т. 1, с. 256)"
+        },
+        {
+          "words": "fecff09d",
+          "kind": "uncheckable",
+          "said": "Балтаджі не сумнівається, що вона, її дочка й зять зробили чимало.",
+          "why": "У вкладеному файлі сторінка Балтаджі (islamansiklopedisi.org.tr/hurrem-sultan) збережена як пошкоджені бінарні байти стисненої відповіді, які неможливо прочитати чи розпакувати; у сервері sources цієї статті немає.",
+          "settled": "kept: «kızı Mihrimah Sultan ve damadı Rüstem Paşa ile birlikte Hürrem Sultan’ın büyük rolünün bulunduğunda şüphe yoktur» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "18ed43b7",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "У вкладеному файлі текст статті Балтаджі (islamansiklopedisi.org.tr/hurrem-sultan) пошкоджений (нечитабельні бінарні байти стисненої сторінки); у сервері sources цієї статті немає.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.» (Балтаджі 1998, с. 498–500)"
+        },
+        {
+          "words": "55fae2fc",
+          "kind": "uncheckable",
+          "said": "«Hürrem Sultan’ın büyük rolünün bulunduğunda şüphe yoktur» — «немає сумніву, що роль Гюррем Султан була велика».",
+          "why": "Текст статті Балтаджі у вкладеному файлі пошкоджений (нечитабельні бінарні байти), у сервері sources його немає, тому цитату перевірити неможливо.",
+          "settled": "kept: «kızı Mihrimah Sultan ve damadı Rüstem Paşa ile birlikte Hürrem Sultan’ın büyük rolünün bulunduğunda şüphe yoktur» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "1e49f736",
+          "kind": "uncheckable",
+          "said": "Там само названо дочку Міхрімах і зятя Рустема.",
+          "why": "Текст статті Балтаджі у вкладеному файлі пошкоджений (нечитабельні бінарні байти), у сервері sources його немає.",
+          "settled": "kept: «kızı Mihrimah Sultan ve damadı Rüstem Paşa ile birlikte Hürrem Sultan’ın büyük rolünün bulunduğunda şüphe yoktur» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "f43ee40f",
+          "kind": "stronger",
+          "said": "Бусбек недолюблював її, а вироку не виніс.",
+          "why": "Бусбек на с. 115 не говорить про особисту неприязнь («недолюблював її» — домислене почуття), а теза «вироку не виніс» спрощує його текст: у тому самому листі він на с. 119 пише як про факт, що вона «усунула Мустафу зі свого шляху», а на с. 159 — що султана до страти Мустафи схилив її вплив.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a84e3776",
+          "kind": "uncheckable",
+          "said": "Того ж року не стало Джихангіра.",
+          "why": "Єрмоленко (с. 12) пише лише «shortly afterwards» / «soon after Mustafa in Aleppo» без зазначення року, Бусбек (с. 178–179) дати не подає, а Альбері, т. 1, с. 116–117 (Тревізано, де вказано листопад попереднього року) не вдалося відкрити (у вкладеному файлі лише вебсторінка Internet Archive, у сервері sources тому немає).",
+          "settled": "kept: «1553 Prince Mustafa is strangled in Suleiman’s tent» (Єрмоленко, ред. 2010, с. 276) «Jihangir dies shortly after Mustafa» (Єрмоленко, ред. 2010, с. 276)"
+        },
+        {
+          "words": "9f84ee62",
+          "kind": "uncheckable",
+          "said": "За Тревізано, це було в листопаді в Алеппо, де він був із батьком.",
+          "why": "Звіт Тревізано в Альбері, т. 1, с. 116–117 не вдалося відкрити (у вкладеному файлі лише вебсторінка Internet Archive, у сервері sources тому немає).",
+          "settled": "kept: «è mancato di questa vita l’anno passato nel mese di novembre nella città di Aleppo, dove era andato col serenissimo suo padre» (Альбері, т. 1, с. 116–117) «1554 Venetian bailo Domenico Trevisano writes his report of Mustapha’s murder» (Єрмоленко, ред. 2010, с. 276)"
+        },
+        {
+          "words": "201ba802",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 116–117 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩. «è mancato di questa vita l' anno passato nel …",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "kept: «è mancato di questa vita l’anno passato nel mese di novembre nella città di Aleppo, dove era andato col serenissimo suo padre» (Альбері, т. 1, с. 116–117) «1554 Venetian bailo Domenico Trevisano writes his report of Mustapha’s murder» (Єрмоленко, ред. 2010, с. 276)"
+        },
+        {
+          "words": "710b5652",
+          "kind": "uncheckable",
+          "said": "Гюррем просила в листі не страчувати зятя.",
+          "why": "Єдине назване джерело (Балтаджі 1998) у вкладеному файлі пошкоджене (нечитабельні бінарні байти стисненої сторінки), у сервері sources та в інших відкритих джерелах згадки про такий лист Гюррем немає.",
+          "settled": "kept: «Kanûnî’ye gönderdiği bir mektubunda Rüstem Paşa’nın öldürülmemesi ricasında bulunmuştu» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "18ed43b7",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "У вкладеному файлі сторінка Балтаджі (islamansiklopedisi.org.tr/hurrem-sultan) пошкоджена (нечитабельні бінарні байти стисненої сторінки); у сервері sources цієї статті немає.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.» (Балтаджі 1998, с. 498–500)"
+        },
+        {
+          "words": "d62f832f",
+          "kind": "uncheckable",
+          "said": "«Rüstem Paşa’nın öldürülmemesi ricasında bulunmuştu» — «просила не вбивати Рустема-пашу».",
+          "why": "Текст статті Балтаджі у вкладеному файлі пошкоджений (нечитабельні бінарні байти), у сервері sources його немає, тому цитату перевірити неможливо.",
+          "settled": "kept: «Kanûnî’ye gönderdiği bir mektubunda Rüstem Paşa’nın öldürülmemesi ricasında bulunmuştu» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "173cbaab",
+          "kind": "uncheckable",
+          "said": "Про Ахмеда: Балтаджі приписує страту впливові Гюррем, Бусбек наводить три пояснення.",
+          "why": "Три пояснення в Бусбека (с. 189) підтверджуються, але твердження про Балтаджі неможливо перевірити: стаття Балтаджі у вкладеному файлі пошкоджена (нечитабельні бінарні байти) і відсутня в сервері sources.",
+          "settled": "kept: «yine Hürrem Sultan’ın tesiriyle Ahmed Paşa da katledildi» (Балтаджі 1998, с. 499) «Some think he was accused of a secret leaning towards Mustapha» (Бусбек 1881, с. 189) «the wish to restore Roostem to his old position was the one and only reason for putting Achmet to death» (Бусбек 1881, с. 189)"
+        },
+        {
+          "words": "9b264b8e",
+          "kind": "wrong",
+          "said": "Гюррем була із Сулейманом в Едірне, коли занедужала.",
+          "why": "Учтум пише, що Гюррем провела останні роки в хворобах, а в Едірне, де була разом із падишахом, її хвороба загострилася («hastalığı artmış»), а не що вона там уперше занедужала.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d9ff4581",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩. «26 Cemâziyelâhir 965’te (15 Nisan 1558) İstanbul’da öldü» — «26 джумади II 965 …",
+          "why": "У вкладеному файлі стаття Балтаджі (islamansiklopedisi.org.tr/hurrem-sultan) збережена як пошкоджені бінарні байти стисненої сторінки, які неможливо прочитати; у сервері sources її немає.",
+          "settled": "kept: «26 Cemâziyelâhir 965’te (15 Nisan 1558) İstanbul’da öldü» (Балтаджі 1998, с. 500)"
+        },
+        {
+          "words": "ea935f45",
+          "kind": "uncheckable",
+          "said": "День смерті подають по-різному: 15 квітня (Балтаджі, Туранли), 18 квітня (Єрмоленко), кінець місяця (Учтум).",
+          "why": "Дати в Туранли («died on 15 April 1558»), Єрмоленко («April 18, 1558») та Учтума («1558 Nisan sonları») підтверджуються, але Балтаджі 1998 не вдалося відкрити (пошкоджені бінарні байти у вкладеному файлі, відсутність у сервері sources).",
+          "settled": "kept: «26 Cemâziyelâhir 965’te (15 Nisan 1558) İstanbul’da öldü» (Балтаджі 1998, с. 500) «she was born in 1502 or in 1504 in Ukraine and died on 15 April 1558» (Туранли 2022, с. 25, анотація) «She died on April 18, 1558, around the age of 53, of some unknown disease» (Єрмоленко, ред. 2010, с. 15) «1558 Nisan sonları» (Учтум 1980, с. 702)"
+        },
+        {
+          "words": "a760e17c",
+          "kind": "stronger",
+          "said": "Біля мечеті Сулейманіє чоловік збудував їй мавзолей.",
+          "why": "Єрмоленко пише, що Сулейман поховав дружину в купольному мавзолеї біля мечеті Сулейманіє, яку він збудував і призначив місцем власного поховання, але не каже прямо, що саме він збудував їй мавзолей.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1b352f9d",
+          "kind": "uncheckable",
+          "said": "У пізнішому венеційському описі біля мечеті вже дві каплиці.",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8c196f81",
+          "kind": "uncheckable",
+          "said": "В одній гробниця Сулеймана, його одяг і тюрбан.",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "kept: «la sepoltura di sultan Solimano con alcune sue vesti, e il turbante pieno di pennacchi» (Альбері, т. 1, с. 391–392)"
+        },
+        {
+          "words": "812d88be",
+          "kind": "uncheckable",
+          "said": "У другій гробниця Россани, колись його дружини.",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "kept: «Nell’altra vi è il deposito di Rossane, già moglie di lui» (Альбері, т. 1, с. 391–392)"
+        },
+        {
+          "words": "1ab099f5",
+          "kind": "uncheckable",
+          "said": "Альбері, т. 1, с. 391–392 ⟨https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1⟩.",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "kept: «Vicino a questa moschea vi sono due grandi cappelle» (Альбері, т. 1, с. 391–392) «COSTANTINO GARZONI STATO ALL’AMBASCIERIA DI COSTANTINOPOLI NEL 1573.» (Альбері, т. 1, с. 369)"
+        },
+        {
+          "words": "78e74df6",
+          "kind": "uncheckable",
+          "said": "«Nell'altra vi è il deposito di Rossane» — «У другій — гробниця Россани».",
+          "why": "У вкладеному файлі за адресою Альбері, т. 1 збережено лише вебсторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources тексту тому 1 Альбері не дав.",
+          "settled": "kept: «Nell’altra vi è il deposito di Rossane, già moglie di lui» (Альбері, т. 1, с. 391–392)"
+        },
+        {
+          "words": "3d87c267",
+          "kind": "uncheckable",
+          "said": "Россана, Роксалана, Хасекі, Гюррем.",
+          "why": "«Роксалана» (Roxalana), «Хасекі» (hasseki / Haseki) і «Гюррем» (Hurrem / Hürrem) підтверджено в Єрмоленко 2010, с. 2, 6, 271 та Учтум 1980, однак форма «Россана» (від «Rossane» в Альбері, т. 1, с. 391–392, прим. 86) не піддається перевірці: у вхідному файлі для Альбері т. 1 збережено лише вебсторінку Internet Archive без тексту книжки (в Учтума є «Rozanna», у Єрмоленко с. 271 — «Rossa», «Rosselana», «Roxana»).",
+          "settled": "kept: «Nell’altra vi è il deposito di Rossane, già moglie di lui» (Альбері, т. 1, с. 391–392) «The Grand Signior Suleiman has taken to himself as his Empress a slave woman from Russia, called Roxalana» (Єрмоленко, ред. 2010, с. 6) «Osmanlı kaynaklarında ise hemen sadece Haseki Sultan olarak geçer.» (Балтаджі 1998, с. 498–499) «Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "4439c7f7",
+          "kind": "uncheckable",
+          "said": "А в турецькій енциклопедії її батько — священник католицький.",
+          "why": "У вхідному файлі копія https://islamansiklopedisi.org.tr/hurrem-sultan пошкоджена (стиснені двійкові дані, декодовані як UTF-8 із символами заміни) і нечитабельна; на сервері sources цього джерела немає.",
+          "settled": "kept: «fakir bir Katolik papazının kızı» (Балтаджі 1998, с. 498)"
+        },
+        {
+          "words": "d2b0a275",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩. «fakir bir Katolik papazının kızı» — «дочка бідного католицького священника».",
+          "why": "У вхідному файлі копія https://islamansiklopedisi.org.tr/hurrem-sultan пошкоджена (стиснені двійкові дані, декодовані як UTF-8 із символами заміни) і нечитабельна; цитату неможливо звірити.",
+          "settled": "kept: «fakir bir Katolik papazının kızı» (Балтаджі 1998, с. 498)"
+        },
+        {
+          "words": "b6426ce6",
+          "kind": "uncheckable",
+          "said": "Музей Рінґлінґа, SN58 ⟨https://emuseum.ringling.org/objects/24004/portrait-of-a-woman⟩. «it is more likely an idealized representation» — «це радше ідеалізов…",
+          "why": "У вхідному файлі копія https://emuseum.ringling.org/objects/24004/portrait-of-a-woman пошкоджена (двійкові дані, декодовані як UTF-8 із символами заміни) і нечитабельна; на сервері sources цього запису немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f1a250e6",
+          "kind": "stronger",
+          "said": "Запису не має ніхто.",
+          "why": "Жодне з наведених джерел не стверджує категорично, що «запису не має ніхто»; вони лише подають приблизні або дискусійні роки народження.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d03cf244",
+          "kind": "uncheckable",
+          "said": "1538–1539 · Аврет-Базар",
+          "why": "У вхідному файлі відсутні сторінки PDF 28 (с. 11) і 293 (с. 276) книжки Єрмоленко 2010, а копія Балтаджі 1998 (islamansiklopedisi.org.tr/hurrem-sultan) пошкоджена й нечитабельна; в інших доступних джерелах датування 1538–1539 для Аврет-Базару не знайдено.",
+          "settled": "kept: «In 1538– 1539, royal architect Sinan built her a charitable complex at the Avret Pazari» (Єрмоленко, ред. 2010, с. 11) «a mosque, a medrese (university), an imaret (public soup kitchen), an elementary school, a hospital (added later, 1550–1551)» (Єрмоленко, ред. 2010, с. 11)"
+        },
+        {
+          "words": "7e7b5d26",
+          "kind": "uncheckable",
+          "said": "1552 · Єрусалим",
+          "why": "Джерело Маром і Цадок 2023 (https://escholarship.org/uc/item/0cs6f5k5) не додано до вхідного файлу і відсутнє на сервері sources; у Кримського 1924, с. 194 року 1552 немає.",
+          "settled": "kept: «the Jerusalem soup kitchen established by Roxellana … dated 958 AH/1552 CE.» (Маром і Цадок 2023, с. 2, анотація) «Kudüs’te, Mekke ve Medine’de hayır eserleri vardır» (Балтаджі 1998, с. 500)"
+        },
+        {
+          "words": "5db06002",
+          "kind": "uncheckable",
+          "said": "Тут лежить лист 1549 року · Варшава",
+          "why": "Учтум 1980 підтверджує зберігання листів у Варшаві (AGAD: «Mektupların asılları Varşova’da Archivum Glowne AKT Dawnych’de Türk belgeleri bölümünde mahfuz bulunmaktadır»), але не датує лист 1549 роком; сторінку Wikimedia Commons зі знімком листа 1549 року (прим. 52) не додано до вхідного файлу.",
+          "settled": "kept: «Mektupların asılları Varşova’da Archivum Glowne AKT Dawnych’de Türk belgeleri bölümünde mahfuz bulunmaktadır.» (Учтум 1980, с. 711) «Letter of Roxelane to Sigismund Augustus … complementing him for his accession to the throne Date 1549» (Вікісховище, Letter of Roxelane, Description / Date)"
+        },
+        {
+          "words": "4e9bdc59",
+          "kind": "uncheckable",
+          "said": "1553 · Амасія, Ереглі чи Алеппо · Місце приблизне",
+          "why": "Рік 1553, Амасія (Бусбек с. 116) та Ереглі (Бусбек прим. 114) підтверджені, однак третє місце «Алеппо» спирається на Єрмоленко 2010, с. 12 (PDF p. 29, прим. 70), якої немає у вхідному файлі (а для Альбері т. 1 у файлі лише метадані Internet Archive).",
+          "settled": "kept: «1553 Prince Mustafa is strangled in Suleiman’s tent» (Єрмоленко, ред. 2010, с. 276) «He left Amasia, the seat of his government, and went to his father’s camp, which lay at no great distance» (Бусбек 1881, с. 116) «ad Eregli nella Caramania» (Альбері, т. 3, с. 101, прим. 1) «to his military tent in Aleppo» (Єрмоленко, ред. 2010, с. 12)"
+        },
+        {
+          "words": "2ebc9e47",
+          "kind": "stronger",
+          "said": "балачка: Розмова, часто пуста: люди щось кажуть, а чи правда, невідомо. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 позначає значення пустої балаканини як «рідше», а не «часто пуста»; крім того, ані УМІФ, ані СУМ-20 не визначають балачку через «люди щось кажуть, а чи правда, невідомо».",
+          "settled": "corrected"
+        },
+        {
+          "words": "9d144790",
+          "kind": "wrong",
+          "said": "османський: Прикметник до слова «османи». Так звали володарів Туреччини та їхню державу. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 визначає «османи» як давню назву турків — населення Османської імперії, а не «володарів Туреччини та їхню державу».",
+          "settled": "corrected"
+        },
+        {
+          "words": "f38d05fc",
+          "kind": "stronger",
+          "said": "газель: Тут: вірш, зазвичай про кохання. Є й інше слово «газель» — швидка тварина з тонкими ногами. УМІФ",
+          "why": "Назване єдине джерело УМІФ містить лише короткі позначки «(антилопа)» і «(віршова форма)»: воно не каже ані «зазвичай про кохання» (цього немає навіть у СУМ-20), ані «швидка тварина з тонкими ногами» (ця ознака походить із нецитованого тут СУМ-20).",
+          "settled": "corrected"
+        },
+        {
+          "words": "f68cdf01",
+          "kind": "stronger",
+          "said": "набіг: Раптовий напад, щоб пограбувати край і забрати людей. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Ані УМІФ, ані СУМ-20 не містять уточнення «і забрати людей» — джерела говорять лише про раптовий напад, короткочасне вторгнення й спустошення території.",
+          "settled": "corrected"
+        },
+        {
+          "words": "fb262b0f",
+          "kind": "stronger",
+          "said": "гарем: Частина палацу, де жили султанова мати, жінки, діти й служниці. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 визначає гарем як жіноче приміщення у будинку багатого мусульманина (дружини та наложниці) і не згадує султанової матері, дітей і служниць; УМІФ тлумачення не містить.",
+          "settled": "corrected"
+        },
+        {
+          "words": "af56f330",
+          "kind": "stronger",
+          "said": "провінція: Частина великої держави, якою править намісник. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Ані УМІФ, ані СУМ-20 не додають до означення провінції уточнення «якою править намісник».",
+          "settled": "corrected"
+        },
+        {
+          "words": "9c75b8e9",
+          "kind": "stronger",
+          "said": "аспр: Дрібна срібна монета в Османській державі. Словник із творів Івана Франка (slovnyk.me) · Єрмоленко, с. 6",
+          "why": "Жодне з двох названих джерел не зазначає, що аспр був «срібною» монетою.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a94f300a",
+          "kind": "stronger",
+          "said": "візир: Міністр у султана. Великий візир — перша людина після нього. УМІФ",
+          "why": "У єдиному названому джерелі УМІФ подано лише «(урядовець у країнах Сходу)»; значення «міністр» і «великий візир» у наведеному УМІФ відсутні (вони є в нецитованому тут СУМ-20).",
+          "settled": "corrected"
+        },
+        {
+          "words": "6a0440a4",
+          "kind": "stronger",
+          "said": "медресе: Мусульманська школа, де вчили віри й наук. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Обидва словники називають медресе лише духовною / релігійною школою і не додають «й наук».",
+          "settled": "corrected"
+        },
+        {
+          "words": "6e9627f1",
+          "kind": "stronger",
+          "said": "грамота: Тут: важливий документ володаря. Ще «грамота» — вміння читати й писати. УМІФ",
+          "why": "Єдине назване джерело УМІФ подає лише «(документ)» і «(уміння читати й писати)», не додаючи «важливий документ володаря».",
+          "settled": "corrected"
+        },
+        {
+          "words": "be759b59",
+          "kind": "stronger",
+          "said": "муфтій: Учений мусульманин, який тлумачить Коран і відповідає, що дозволено. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 називає муфтія вищою духовною особою в мусульман і тлумачем Корану, не додаючи «учений мусульманин» і «відповідає, що дозволено»; УМІФ тлумачення не містить.",
+          "settled": "corrected"
+        },
+        {
+          "words": "e7e6fe02",
+          "kind": "uncheckable",
+          "said": "1538–1539: Сінан збудував для Гюррем мечеть на Аврет-Базарі.",
+          "why": "У вхідному файлі відсутні сторінки PDF 28 (с. 11) і 293 (с. 276) книжки Єрмоленко 2010, а копія Балтаджі 1998 пошкоджена й нечитабельна; в інших доступних джерелах відомостей про побудову Сінаном мечеті на Аврет-Базарі 1538–1539 років немає.",
+          "settled": "kept: «In 1538– 1539, royal architect Sinan built her a charitable complex at the Avret Pazari» (Єрмоленко, ред. 2010, с. 11) «a mosque, a medrese (university), an imaret (public soup kitchen), an elementary school, a hospital (added later, 1550–1551)» (Єрмоленко, ред. 2010, с. 11)"
+        },
+        {
+          "words": "d271ccf2",
+          "kind": "uncheckable",
+          "said": "1543: У Манісі помер Мегмед.",
+          "why": "Рік смерті Мегмеда 1543 є у Єрмоленко 2010, с. 275 («Hurrem gives birth to her first son Mehmed (d. 1543)»), але місце «у Манісі» спирається на Балтаджі 1998 (копія у вхідному файлі пошкоджена) та Альбері т. 1, с. 116 (текст книжки не додано).",
+          "settled": "corrected"
+        },
+        {
+          "words": "2324c453",
+          "kind": "uncheckable",
+          "said": "1549: Гюррем привітала листом нового польського короля.",
+          "why": "Учтум 1980 підтверджує привітальний лист Гюррем до нового польського короля Сигізмунда II Августа, але не подає 1549 року; за прим. 52 рік узято з опису знімка листа на Wikimedia Commons, якого немає у вхідному файлі.",
+          "settled": "kept: «Letter of Roxelane to Sigismund Augustus … complementing him for his accession to the throne Date 1549» (Вікісховище, Letter of Roxelane, Description / Date) «pederiniz fevt olduktan sonra Padişah olduğunuz istima olundu» (Учтум 1980, с. 712) «Mübarek olsun» (Учтум 1980, с. 712)"
+        },
+        {
+          "words": "712ccbd0",
+          "kind": "uncheckable",
+          "said": "1552: Цим роком датовано грамоту її їдальні в Єрусалимі.",
+          "why": "Джерело Маром і Цадок 2023 (https://escholarship.org/uc/item/0cs6f5k5) не додано до вхідного файлу і відсутнє на сервері sources.",
+          "settled": "kept: «the Jerusalem soup kitchen established by Roxellana … dated 958 AH/1552 CE.» (Маром і Цадок 2023, с. 2, анотація) «Kudüs’te, Mekke ve Medine’de hayır eserleri vardır» (Балтаджі 1998, с. 500)"
+        },
+        {
+          "words": "4ab69e95",
+          "kind": "uncheckable",
+          "said": "1621–1622: Поет Твардовський почув при дворі, що вона родом із Рогатина.",
+          "why": "Сторінок 63 і 131 PDF Єрмоленко 2010 немає в прикріпленому уривку ([71–75, 125–129, 132–136, 291–296]); інші доступні джерела (Радіо Свобода 2008, Наливайко 1998) не містять дат 1621–1622 і не пишуть, що Твардовський почув це при дворі.",
+          "settled": "kept: «Samuel Twardowski, member of the Polish Embassy of Prince Krysztof Zbaraski to Istanbul in 1621–1622» (Єрмоленко, ред. 2010, с. 46) «born in the Ruthenian town of Rohatyn, not far from Lviv, as he was told at the Ottoman court» (Єрмоленко, ред. 2010, с. 46)"
+        },
+        {
+          "words": "c95e90fb",
+          "kind": "uncheckable",
+          "said": "Імен жоден документ не називає.",
+          "why": "Сторінок 63–64 і 131 PDF Єрмоленко немає в прикріпленому уривку, а копія Балтаджі 1998 пошкоджена (бінарні дані). Доступні джерела з примітки 89 (Радіо Свобода 2008, Кримський с. 184, Енциклопедія українознавства) не стверджують, що жоден документ не називає імен батьків, а в хронології Єрмоленко (с. 275, PDF с. 292) навіть указано «Orthodox priest Havrylo and wife Leksandra Lisovsky».",
+          "settled": "corrected"
+        },
+        {
+          "words": "43f186bf",
+          "kind": "uncheckable",
+          "said": "Одні кажуть, що православним, а турецька енциклопедія — що католицьким.",
+          "why": "Копія статті Балтаджі в прикріпленому файлі пошкоджена (нечитабельні бінарні байти стисненого потоку), тому твердження турецької енциклопедії про католицького священника перевірити неможливо; інші відкриті джерела цього не наводять.",
+          "settled": "kept: «Roxolana was a daughter of a humble Orthodox priest (podły pop) from the Ukrainian town of Rohatyn» (Галенко 2010, с. 114) «fakir bir Katolik papazının kızı» (Балтаджі 1998, с. 498)"
+        },
+        {
+          "words": "2a65cf9b",
+          "kind": "uncheckable",
+          "said": "Помер у Манісі, коли мав років двадцять.",
+          "why": "Обидва названі в примітці 50 джерела не відкриваються: Балтаджі 1998 пошкоджено (бінарні дані), а для Альбері сер. 3, т. 1 прикріплено лише сторінку каталогу Internet Archive без тексту книжки. Інші відкриті джерела не вказують ані місця смерті Мегмеда (Маніса), ані віку «років двадцять» (Єрмоленко с. 275–276 дає лише 1521–1543, Бусбек с. 178 — «died while still young»).",
+          "settled": "kept: «Şehzade Mehmed’in Manisa’da ölümü üzerine (1543)» (Балтаджі 1998, с. 499) «l’anno 1542, della sua età circa il ventesimo, mancò di questa vita nel suo sangiaccato» (Альбері, т. 1, с. 116)"
+        },
+        {
+          "words": "d3250197",
+          "kind": "uncheckable",
+          "said": "Лишився з матір’ю в Стамбулі.",
+          "why": "Сторінки 24 PDF Єрмоленко 2010 немає в прикріпленому уривку ([71–75, 125–129, 132–136, 291–296]); Бусбек (с. 178) згадує лише, що звістка про смерть Мустафи дійшла до Джихангіра в Константинополі, але не каже, що він лишився з матір’ю.",
+          "settled": "kept: «Hurrem however remained in the harem with her hunchback son Jihangir» (Єрмоленко, ред. 2010, с. 7) «left Istanbul» (Єрмоленко, ред. 2010, с. 7)"
+        },
+        {
+          "words": "65cb2c1a",
+          "kind": "stronger",
+          "said": "1556–1561. В Україні перекладали й писали Пересопницьке Євангеліє.",
+          "why": "Назване джерело подає роки приблизно — «translated ca 1556–61», а в реченні 1556–1561 наведено без «близько».",
+          "settled": "corrected"
+        },
+        {
+          "words": "3e561350",
+          "kind": "uncheckable",
+          "said": "Рогатин записав поет, який приїхав до Стамбула понад шістдесят років після її смерті.",
+          "why": "Сторінок 63 і 131 PDF Єрмоленко 2010 немає в прикріпленому уривку ([71–75, 125–129, 132–136, 291–296]); доступні джерела (Радіо Свобода 2008, Наливайко 1998) не вказують, що поет приїхав до Стамбула понад шістдесят років після її смерті й там записав Рогатин.",
+          "settled": "kept: «Samuel Twardowski, member of the Polish Embassy of Prince Krysztof Zbaraski to Istanbul in 1621–1622» (Єрмоленко, ред. 2010, с. 46) «born in the Ruthenian town of Rohatyn, not far from Lviv, as he was told at the Ottoman court» (Єрмоленко, ред. 2010, с. 46) «26 Cemâziyelâhir 965’te (15 Nisan 1558) İstanbul’da öldü» (Балтаджі 1998, с. 500)"
+        },
+        {
+          "words": "2762a8c9",
+          "kind": "uncheckable",
+          "said": "Рогатин і Чемерівці назвали поети.",
+          "why": "Сторінок 63, 64 і 131 PDF Єрмоленко 2010 немає в прикріпленому уривку; у жодному відкритому джерелі немає згадки про Чемерівці або про поета Ґославського щодо батьківщини Роксолани (у бібліографії на PDF с. 296 є лише назва його поеми без змісту).",
+          "settled": "kept: «born in the Ruthenian town of Rohatyn, not far from Lviv, as he was told at the Ottoman court» (Єрмоленко, ред. 2010, с. 46) «Była nasza, Podolanka, / Z Czemerowiec rodem.» (Єрмоленко, ред. 2010, с. 47)"
+        },
+        {
+          "words": "670e72cd",
+          "kind": "uncheckable",
+          "said": "У листі вона обіцяє розповісти при зустрічі.",
+          "why": "Сторінки 27 PDF Єрмоленко 2010 немає в прикріпленому уривку ([71–75, 125–129, 132–136, 291–296]); жодне інше прикріплене джерело не наводить цього листа Гюррем про образу від Ібрагіма-паші та обіцянку розповісти при зустрічі.",
+          "settled": "kept: «You will hear about it when God willing my meeting with you will be granted to me.» (Єрмоленко, ред. 2010, с. 10)"
+        },
+        {
+          "words": "28385fe9",
+          "kind": "uncheckable",
+          "said": "Історики сперечаються досі.",
+          "why": "Сторінки 30 PDF Єрмоленко 2010 немає в прикріпленому уривку, а копія Балтаджі 1998 пошкоджена (бінарні дані). Із відкритих істориків Кримський (1924) і Учтум (1980) покладають провину на неї, тому тезу, що історики сперечаються досі, неможливо перевірити за доступними джерелами.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c00ae1c1",
+          "kind": "uncheckable",
+          "said": "Звіти венеційських послів у виданні Еудженіо Альбері «Relazioni degli ambasciatori veneti al Senato»: серія 3, том 3 ⟨https://archive.org/details/s3relazioni…",
+          "why": "Серія 3, том 3 (Флоренція, 1855; Браґадіно 1526, Барбаріґо 1558) підтверджена повним текстом, але для серії 3, тому 1 прикріплено лише каталожну сторінку Internet Archive (метадані підтверджують Флоренцію, 1840, але тексту й змісту тому немає), тому наявність у т. 1 звітів Лудовізі, Наваджеро, Тревізано, невідомого автора 1553 р. і Ґарцоні 1573 р. безпосередньо в джерелі перевірити неможливо.",
+          "settled": "kept: «RELAZIONI DEGLI AMBASCIATORI VENETI AL SENATO … EUGENIO ALBÈRI … FIRENZE … 1855» (Альбері, т. 3, титул) «RELAZIONI DEGLI AMBASCIATORI VENETI AL SENATO … EUGENIO ALBÈRI … FIRENZE … 1840» (Альбері, т. 1, титул) «Relazioni degli ambasciatori veneti al Senato, ser. 3» (Єрмоленко, ред. 2010, с. 2) «Pietro Bragadino (1526), Bernardo Navagero (1553), Domenico Trevisano (1554)» (Єрмоленко, ред. 2010, с. 3) «SOMMARIO DELLA RELAZIONE DI ANTONIO BARBARIGO BAILO A COSTANTINOPOLI LETTA IN SENATO NEL 1558» (Альбері, т. 3, с. 145) «DANIELLO DE’ LUDOVISI A DÌ 3 GIUGNO DEL 1534» (Альбері, т. 1, с. 1) «RELAZIONE ANONIMA DELLA GUERRA DI PERSIA DELL’ANNO 1553» (Альбері, т. 1, с. 191) «COSTANTINO GARZONI STATO ALL’AMBASCIERIA DI COSTANTINOPOLI NEL 1573.» (Альбері, т. 1, с. 369)"
+        },
+        {
+          "words": "574d387c",
+          "kind": "uncheckable",
+          "said": "Галина Єрмоленко (ред.), «Роксолана в європейській літературі, історії та культурі» ⟨https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/…",
+          "why": "У прикріпленому уривку PDF є лише сторінки [71–75, 125–129, 132–136, 291–296]; титульної та вихідних сторінок немає, тож колонтитули підтверджують назву «Roxolana in European Literature, History and Culture» і прізвище «Yermolenko», але не ім’я Галина, роль редакторки «(ред.)» і рік видання 2010.",
+          "settled": "kept: «Roxolana in European Literature, History and Culture Edited by Galina I. Yermolenko» (Єрмоленко, ред., PDF с. 4) «© The editor and contributors 2010» (Єрмоленко, ред., PDF с. 5)"
+        },
+        {
+          "words": "650731b7",
+          "kind": "uncheckable",
+          "said": "Агатангел Кримський, «Історія Туреччини» ⟨https://archive.org/details/KrymskyIstoriiaTurechchyny⟩, Київ, 1924.",
+          "why": "page image needed for page 1 of the PDF: титульна сторінка в OCR-тексті порожня; на с. 2 зазначено «академик Аг. Кримський», на с. 4 — «У Київі, 31 грудня 1923 р.», але точну назву книжки й рік видання 1924 з текстового шару не видно.",
+          "settled": "kept: «Акад. Агатангел Кримський. Історія Туреччини … Київ … Друкарня Української Академії Наук. 1924.» (Кримський 1924, титул) «ще перед тим; як він запанував на султанському престолі (1520)» (Кримський 1924, с. 186)"
+        },
+        {
+          "words": "b116626f",
+          "kind": "uncheckable",
+          "said": "Джахіт Балтаджі, «Гюррем Султан» ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩, Ісламська енциклопедія, Стамбул, 1998.",
+          "why": "Прикріплену копію сторінки islamansiklopedisi.org.tr/hurrem-sultan пошкоджено (нечитабельні бінарні байти); відкрити джерело й перевірити вихідні дані та ім’я Джахіт неможливо.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.» (Балтаджі 1998, с. 498–500)"
+        },
+        {
+          "words": "cae257a4",
+          "kind": "uncheckable",
+          "said": "Турецькою.",
+          "why": "Прикріплену копію сторінки islamansiklopedisi.org.tr/hurrem-sultan пошкоджено (нечитабельні бінарні байти), тому мову самого джерела безпосередньо відкрити й перевірити неможливо.",
+          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "9fa62948",
+          "kind": "uncheckable",
+          "said": "«Портрет жінки» з майстерні Тіціана ⟨https://emuseum.ringling.org/objects/24004/portrait-of-a-woman⟩, Музей Рінґлінґа.",
+          "why": "Прикріплену копію сторінки emuseum.ringling.org/objects/24004/portrait-of-a-woman пошкоджено (нечитабельні бінарні байти стисненого потоку); джерело не відкривається.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d6bf0d51",
+          "kind": "uncheckable",
+          "said": "Англійською.",
+          "why": "Прикріплену копію сторінки emuseum.ringling.org/objects/24004/portrait-of-a-woman пошкоджено (нечитабельні бінарні байти), тому мову сторінки перевірити неможливо.",
+          "settled": "kept: «Portrait of a Woman Artist workshop of Titian» (Музей Рінґлінґа, SN58, Artist) «it is more likely an idealized representation» (Музей Рінґлінґа, SN58, Description)"
+        },
+        {
+          "words": "cf8ff1b6",
+          "kind": "uncheckable",
+          "said": "Рік народження Міхрімах і рік смерті Абдулли — Балтаджі ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "Прикріплену копію статті Балтаджі (islamansiklopedisi.org.tr/hurrem-sultan) пошкоджено (нечитабельні бінарні байти), тому перевірити, чи містить вона рік народження Міхрімах і рік смерті Абдулли, неможливо.",
+          "settled": "kept: «1522’de Kanûnî’den Mihrimah adında bir kızı» (Балтаджі 1998, с. 499) «Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526).» (Балтаджі 1998, с. 499)"
+        },
+        {
+          "words": "9b60f944",
+          "kind": "uncheckable",
+          "said": "Примітки 47, 48, 84.",
+          "why": "У entry.json примітки 47, 48, 84 стосуються будов у Стамбулі; у примітці 47 є додане джерело Балтаджі 1998, але примітки 48 і 84 посилаються лише на Єрмоленко 2010 (с. 11 і 15), якої немає в доданому файлі джерел і на сервері sources.",
+          "settled": "kept: «In 1538– 1539, royal architect Sinan built her a charitable complex at the Avret Pazari» (Єрмоленко, ред. 2010, с. 11) «Later, Sinan built a double bath (hamam) bearing Hurrem’s name» (Єрмоленко, ред. 2010, с. 11) «He buried his wife in a domed mausoleum, close to the Süleymaniye mosque» (Єрмоленко, ред. 2010, с. 15)"
+        },
+        {
+          "words": "f402ffb5",
+          "kind": "uncheckable",
+          "said": "Примітка 51.",
+          "why": "Примітка 51 у entry.json посилається на Маром і Цадок 2023 (с. 2, escholarship.org) та Кримського 1924 (с. 194, archive.org); статті Марома і Цадока немає в доданому файлі джерел, для Кримського додано лише сторінку опису на Internet Archive без тексту книжки, на сервері sources їх немає.",
+          "settled": "kept: «the Jerusalem soup kitchen established by Roxellana … dated 958 AH/1552 CE.» (Маром і Цадок 2023, с. 2, анотація) «Kudüs’te, Mekke ve Medine’de hayır eserleri vardır» (Балтаджі 1998, с. 500)"
+        },
+        {
+          "words": "971a890b",
+          "kind": "uncheckable",
+          "said": "Примітки 20, 31, 68, 78.",
+          "why": "Примітки 68 і 78 посилаються на додані листи Бусбека 1881 (с. 117–118, 187), але примітка 20 посилається лише на Альбері т. 1 (с. 74–75, у доданому файлі є тільки сторінка опису Internet Archive без тексту), а примітка 31 — на Галенка 2010 (с. 112, не додано в input і немає на сервері sources).",
+          "settled": "kept: «e il modo col quale entrò in grazia di sua maestà ho inteso essere stato questo» (Альбері, т. 1, с. 74–75) «two beautiful slave girls from Rus» (Галенко 2010, с. 112) «I arrived at Constantinople on January 20» (Бусбек 1881, с. 111) «he could hear his mother calling to him through a little canvas-covered window» (Бусбек 1881, с. 187)"
+        },
+        {
+          "words": "1595e074",
+          "kind": "uncheckable",
+          "said": "Примітки 40, 42.",
+          "why": "Примітка 40 посилається лише на Єрмоленко 2010 (с. 10), примітка 42 — на Кримського 1924 (с. 188) та Єрмоленко 2010 (с. 9); книжки Єрмоленко немає в доданому файлі джерел, а для Кримського додано лише сторінку опису на Internet Archive без тексту.",
+          "settled": "kept: «You will hear about it when God willing my meeting with you will be granted to me.» (Єрмоленко, ред. 2010, с. 10) «Hurrem’s role in the downfall of Ibrahim is a matter of conjecture.» (Єрмоленко, ред. 2010, с. 9)"
+        },
+        {
+          "words": "5e2d2fc0",
+          "kind": "uncheckable",
+          "said": "Примітка 64.",
+          "why": "Примітка 64 посилається лише на Галенка 2010 (с. 111) і Єрмоленко 2010 (с. 54), яких немає в доданому файлі джерел і на сервері sources.",
+          "settled": "kept: «stipulated special treatment of slaves in the hospital» (Галенко 2010, с. 111)"
+        },
+        {
+          "words": "7a086f44",
+          "kind": "uncheckable",
+          "said": "Береги й річки на картах — Natural Earth ⟨https://www.naturalearthdata.com/downloads/50m-physical-vectors/⟩.",
+          "why": "Сторінка https://www.naturalearthdata.com/downloads/50m-physical-vectors/ не додана в input-файлі джерел, а пісочниця не відкриває вебадреси.",
+          "settled": "kept: «Coastline Includes major islands» (Natural Earth, 1:50m, Coastline) «Rivers, Lake Centerlines Single-line drainages» (Natural Earth, 1:50m, Rivers) «Open Database License (ODbL)» (OpenStreetMap, Copyright)"
+        },
+        {
+          "words": "f4d5c84b",
+          "kind": "uncheckable",
+          "said": "Це сучасні обриси, у XVI столітті вони були трохи інші.",
+          "why": "Для твердження про відмінність обрисів берегів і річок у XVI столітті не названо жодного джерела; сторінка OpenStreetMap про це не пише, Natural Earth не додано, і жодне інше додане джерело цього не згадує.",
+          "settled": "corrected"
+        },
+        {
+          "words": "25c18fcd",
+          "kind": "uncheckable",
+          "said": "Художник її не бачивВидавець Матіо Паґан, близько 1540–1550 ⟨https://commons.wikimedia.org/wiki/File:Mathio_Pagani_001.jpg⟩ · суспільне надбання ⟨https://cre…",
+          "why": "Сторінка File:Mathio_Pagani_001.jpg підтверджує видавця («published by Mathio Pagan»), дату («circa 1540-1550») і суспільне надбання (PDM 1.0), але не каже «Художник її не бачив»; книжка Єрмоленко 2010 (с. 23–24, цитована в примітці 92 щодо портретів) не додана у файл джерел, а запис Музею Рінґлінґа SN58 стосується іншої картини майстерні Тіціана.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7d1d4147",
+          "kind": "uncheckable",
+          "said": "Художник її не бачив ⟨https://commons.wikimedia.org/wiki/File:Mathio_Pagani_001.jpg⟩ · Видавець Матіо Паґан, близько 1540–1550 · суспільне надбання ⟨https://…",
+          "why": "Сторінка File:Mathio_Pagani_001.jpg підтверджує видавця («published by Mathio Pagan»), дату («circa 1540-1550») і суспільне надбання (PDM 1.0), але не каже «Художник її не бачив»; книжка Єрмоленко 2010 (с. 23–24, цитована в примітці 92 щодо портретів) не додана у файл джерел, а запис Музею Рінґлінґа SN58 стосується іншої картини майстерні Тіціана.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c9452af6",
+          "kind": "wrong",
+          "said": "Гравюра: дерева, два невеликі мавзолеї, за ними велика мечеть із мінаретами",
+          "why": "На самому зображенні підписано «Eug. Flandin, del. et lith.», тобто це літографія (плоский друк із каменя), а не гравюра (за СУМ-20 — відбиток із вирізьбленого або витравленого малюнка на дошці чи пластинці). Решта опису (дерева, два невеликі мавзолеї, за ними велика мечеть із мінаретами) відповідає зображенню.",
+          "settled": "corrected"
+        },
+        {
+          "words": "64e7a373",
+          "kind": "uncheckable",
+          "said": "Колишній Аврет-Базар, перша її будова ⟨https://commons.wikimedia.org/wiki/Category:Haseki_Sultan_Mosque⟩.",
+          "why": "Сторінка https://commons.wikimedia.org/wiki/Category:Haseki_Sultan_Mosque подає лише «Haseki Mosque (İstanbul)», «Inception 1539» і не згадує ні Аврет-Базар, ні те, що це «перша її будова»; Балтаджі 1998 називає комплекс найбільшим («en büyük hayır eseri»), а не першим; Єрмоленко 2010 (с. 11, примітка 47) не додана у файл джерел.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f56e2335",
+          "kind": "uncheckable",
+          "said": "Вона — у Стамбулі, з дітьми.",
+          "why": "Учтум 1980 підтверджує, що Сулейман був далеко від Стамбула під час воєн, але не каже, що Гюррем під час цих листів була в Стамбулі «з дітьми»; книжка Єрмоленко 2010 (с. 5), також цитована в цій вправі й у примітці 3, не додана у файл джерел і відсутня на сервері sources.",
+          "settled": "corrected"
+        },
+        {
+          "words": "65540d79",
+          "kind": "uncheckable",
+          "said": "Гюрремдо Сулеймана «ваша відсутність запалила в мені вогонь, що не вгасає» Вона звертається до чоловіка на «ви» і зве його володарем.",
+          "why": "Цитату «ваша відсутність запалила в мені вогонь, що не вгасає» й звертання «володар» взято за книжкою Галини Єрмоленко 2010, с. 5, якої немає в доданому файлі джерел і на сервері sources.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9b658bcc",
+          "kind": "uncheckable",
+          "said": "ваша відсутність запалила в мені вогонь, що не вгасає Лист Гюррем, за книжкою Галини Єрмоленко с. 5; переклад з англійської",
+          "why": "Книжка Галини Єрмоленко 2010 (с. 5) не додана у файл джерел і відсутня на сервері sources.",
+          "settled": "corrected"
+        },
+        {
+          "words": "343b6584",
+          "kind": "uncheckable",
+          "said": "Троє людей відповіли по-різному.",
+          "why": "Із трьох названих авторів у доданому файлі є лише текст Бусбека 1881; Кримський 1924 (с. 194) представлений тільки сторінкою опису на Internet Archive без тексту книжки, а Єрмоленко 2010 (с. 13) не додано зовсім (немає й на сервері sources).",
+          "settled": "kept: «Роксоланине злочинство супроти Мустафи» (Кримський 1924, с. 194) «it is possible that the roles of Hurrem and Rustem in this affair had been greatly exaggerated» (Єрмоленко, ред. 2010, с. 13) «whether the fault lay with Mustapha, who feared this fate for himself, or with Roxolana» (Бусбек 1881, с. 115)"
+        },
+        {
+          "words": "ade0e3c9",
+          "kind": "uncheckable",
+          "said": "Агатангел Кримський1924 «Роксоланине злочинство супроти Мустафи» Історик не сумнівається.",
+          "why": "У доданому файлі джерел для Кримського 1924 (https://archive.org/details/KrymskyIstoriiaTurechchyny) є лише сторінка опису Internet Archive без тексту с. 194; на сервері sources «Історії Туреччини» немає.",
+          "settled": "kept: «Роксоланине злочинство супроти Мустафи» (Кримський 1924, с. 194)"
+        },
+        {
+          "words": "7dedac2d",
+          "kind": "uncheckable",
+          "said": "Для нього це злочин.",
+          "why": "Спирається на Кримського 1924, с. 194, тексту якої немає в доданому файлі джерел (лише метадані Internet Archive) і на сервері sources.",
+          "settled": "kept: «Роксоланине злочинство супроти Мустафи» (Кримський 1924, с. 194)"
+        },
+        {
+          "words": "168808d0",
+          "kind": "uncheckable",
+          "said": "Галина Єрмоленко2010 «можливо, ролі Гюррем і Рустема в цій справі дуже перебільшено» Дослідниця нагадує, що чимало оповідей тримається на плітках.",
+          "why": "Книжка Галини Єрмоленко 2010 (с. 13) не додана у файл джерел і відсутня на сервері sources.",
+          "settled": "kept: «it is possible that the roles of Hurrem and Rustem in this affair had been greatly exaggerated» (Єрмоленко, ред. 2010, с. 13) «many accounts of the Mustafa tragedy were based on unsubstantiated gossip and speculation» (Єрмоленко, ред. 2010, с. 13)"
+        },
+        {
+          "words": "ae0f180c",
+          "kind": "stronger",
+          "said": "Про це не сперечається ніхто.",
+          "why": "Бусбек (і так само Учтум, прим. 51) пише, що страту наказав Сулейман, але жодне з доданих джерел не стверджує, що «про це не сперечається ніхто» (а тексти Кримського 1924, с. 194 і Єрмоленко 2010, с. 13 взагалі не додано).",
+          "settled": "corrected"
+        },
+        {
+          "words": "010f217c",
+          "kind": "uncheckable",
+          "said": "Роксоланине злочинство супроти Мустафи Агатангел Кримський, «Історія Туреччини» с. 194",
+          "why": "Для «Історії Туреччини» А. Кримського (1924, с. 194) у доданому файлі джерел є лише сторінка опису Internet Archive без тексту книжки; на сервері sources цього твору немає.",
+          "settled": "kept: «Роксоланине злочинство супроти Мустафи» (Кримський 1924, с. 194)"
+        },
+        {
+          "words": "5bd4828a",
+          "kind": "uncheckable",
+          "said": "можливо, ролі Гюррем і Рустема в цій справі дуже перебільшено Галина Єрмоленко, «Роксолана в європейській літературі, історії та культурі» с. 13; переклад з …",
+          "why": "Книжка Галини Єрмоленко 2010 (с. 13) не додана у файл джерел і відсутня на сервері sources.",
+          "settled": "kept: «it is possible that the roles of Hurrem and Rustem in this affair had been greatly exaggerated» (Єрмоленко, ред. 2010, с. 13) «many accounts of the Mustafa tragedy were based on unsubstantiated gossip and speculation» (Єрмоленко, ред. 2010, с. 13)"
+        },
+        {
+          "words": "f49333b3",
+          "kind": "wrong",
+          "said": "Рогатин1999 «Настя Лісовська» Ім’я з пізнього переказу.",
+          "why": "Джерела називають «Настю Лісовську» письменницьким домислом або літературним персонажем XIX століття, а не іменем із «пізнього переказу» (усної традиції).",
+          "settled": "corrected"
+        },
+        {
+          "words": "0e004a23",
+          "kind": "uncheckable",
+          "said": "Роксолана Галина Єрмоленко та Олександр Галенко, 2010 с. 272",
+          "why": "Книжка Галини Єрмоленко (і стаття Олександра Галенка) 2010 року, с. 272, не додана у файл джерел і відсутня на сервері sources.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 145,
+      "of": 1069,
+      "text": "5658f760",
+      "ids": "2a8098d0 68eb30cf 56132d49 e88f2dfe 526fd49c 3494a432 8448f270 0d00364f 750b037f f58aa631 6dde2ea5 0b91bae3 2193fa00 1573773d c2b742e1 acc5497a 3a77f998 205c7af7 4648fb85 589198aa fb0a6bf0 525af27c f254d6df 1f21258b 8443f8b4 bfdc7964 ae99f08b a044653d 38f5e470 bc480a13 7abfb1f9 771f7e9a 05abf981 2e782260 c09d9af8 26417b64 d51301c8 be254dcd 43147d64 c9c0ae41 9ae66fb4 3119b135 e58a642e 6e033943 d5bb5a4e 8a0462e2 ad8de87f 41a696f2 0234a4e5 6867aa54 c6a8fa23 73f3f7e7 1efffd13 dd48db6d 4eb847dc a6fad500 26f013bd a63846ea c1f28f4e ac7c5266 8123c48f 9631554f 093eeb1f ca99dce3 db2a0394 9ee689e2 20071e54 f8d9d0ff 62c6d50f 312ef68c 6bd8a6d5 24d6dca5 c82f7d4d 0e5f9d34 4782af79 c348d0bb 071558b3 c57af0bb d426b684 d5f89e7e 37ff8e1a f7114b16 eeb09370 5c551e67 e0030a87 cb52be4a aa04fcef 5aef4d4b 8b3070ac 659e52f4 8c11177a 04f4fd83 493fbd42 9da5805e f53b063a 94558bd3 657185eb 1e9e92c1 401b0cb6 5fafaedb ee3e361d e91f02c8 019587df 6af1dc71 50c4a64e 51b72da3 63cf515f 963aec58 2835bf7c 9f70d17e 90a98491 e50e84bd 12805ab2 affb681f c2d2ebaf 6f4db823 cf4b0b59 2daf0689 7a74bb17 b7387b54 ddcc82cb 222be8bd 801586fe ed59d73b afbb15ae 893d74e7 be545cda d3ad1f64 35c91e11 d736714c cd8fc1ec 7cd899b3 4cf6ec7a 2fc4ba07 6b2ebeff 0f696938 e0a838bf 96daf741 b20feba3 a9a9ec35 105d143c 22edb583 fa2d3fd9 d392dd8c 82c599e4",
+      "faults": [
+        {
+          "words": "a5143c4f",
+          "kind": "stronger",
+          "said": "Далі в тому самому листі він пише, що саме під її впливом султан зважився стратити сина.",
+          "why": "Бусбек на с. 159–160 не стверджує категорично від власного імені, що «саме під її впливом султан зважився стратити сина»; він описує найгірший закид, який могли висунути недоброзичливці Сулеймана («those who were disposed to put the most unfavourable construction on his acts»), і одразу додає посилання на поширену чутку («for it is commonly believed that it was by her philtres and witchcraft...»).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 122,
+      "of": 1069,
+      "text": "5658f760",
+      "ids": "379eb300 23056c95 083d2954 dd79f5dd b2f96530 2cac8c18 0c7e52f3 6dfca94c df81ce69 545c4ff7 1df27000 48a53757 e20d5643 118bcb12 7147658b 20b01065 8a1aa765 509ac8c0 4fac6858 4b1628e9 b68918c3 5b3adf22 2cd3fbb1 85e8f63e da763964 a296abe2 6582567b 1a4fd3d0 cbee22fc b330aa9d 38f03880 c7c5c764 63c1e630 08483cbe 440b9818 89c5fbe1 32620d95 bab7c80d a07bb357 eb697f49 8fe58147 3b9dcb24 1af7cb02 79506f4c f4f6b55b 30fdf0d2 fd73911e db329ec8 039e97a6 f215a1f5 ec7e4b98 17785dd4 c669edd7 cd3a0795 fefbe3a5 3d386016 386e449d 25bc44dc ef83b0f3 ffa32c69 64886b8d 523f0db4 e138b411 20941dba d1a6718b 35c37e8e 6bae9486 37e2bfa4 16844901 981cb9b0 1eaf13cd 07342748 f617336b 68985acc ce2b7263 82286fda 5726547d b32f802e 2ee20b4b b199372b b0ab5d44 94c2ca49 b759487f f3985677 7f3b05df 58d53a48 adca1af0 af6f2f0e e1a7c8dd ea2a0ae2 c05bacfe b271d523 626199b9 6f539e20 9a389367 8f6c836f 1f6304cf b40c3910 b967fbee 023533e0 49ca2641 ef3da74d 6fcab5b7 857194db 76f7f589 11a4c8ec 539eea51 6701e75d 3c151c94 bbab6d17 746ea8ea c3cad595 e165e84d 31c5beaf 9c671e00 edecc2c8 9b6271e7 04943068 53fd6dd0 d4c3e1b9 fa9127c2 b43bb5e0",
+      "faults": [
+        {
+          "words": "65540d79",
+          "kind": "stronger",
+          "said": "Гюрремдо Сулеймана «ваша відсутність запалила в мені вогонь, що не вгасає» Вона звертається до чоловіка на «ви» і зве його володарем.",
+          "why": "Джерело подає лист лише в англійському перекладі («My Lord, your absence...»), де «your» не розрізняє звертання на «ви» і на «ти»; підтверджено звертання «володарем» («My Lord»), але не те, що саме в цьому листі вона звертається до чоловіка на «ви» (в інших листах в Учтума трапляються і множинна форма «buyurdunuz» / «sanmayınız», і однинна «cemalini»).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 82,
+      "of": 1078,
+      "text": "88f56d98",
+      "ids": "e5961e94 e7ac55e8 5922424b 25e9cf33 5d759737 383ef044 c846d3b1 1100d2a6 32842791 e15b63b9 adb47b3c e755fb96 8e05c81b b51b7e9b a260d64c bab9daf4 3b3ff574 3a795246 be7cf0d8 1bba837b c2220deb 23e477c8 d6545c68 f094a4dd c1fbfd00 3b5bb7fa f29754f8 2298ab21 3e326b1c 807b0308 34fa2708 1309b395 fc5f2c4f ab7d3957 e49e44a8 af11c983 58f94045 cde69054 457bf664 8d6c589a 9fdc61d1 a5a24010 1eaeabd6 da18f589 a5867aa1 994d2abf 0bc081c6 022e0a4e bea665fb d5b79f04 b6c5209c d7cebece a743c8e8 3daf5b55 90f552cd 300e703b 86d3ed02 135ff802 aeb9f508 8efcb973 9fb3acae 023f2533 264ce113 11342d77 4789bd0d a657f1fb ce6f8310 bf85b712 771711dc 3609854d d9529dfd ff675045 a27808a9 d8491389 9cf35da6 1e3c4272 80565d90 b5de2713 1eaf9145 76cf67a9 c0fd87a0 d14ecc32",
+      "faults": [
+        {
+          "words": "fa7cab04",
+          "kind": "uncheckable",
+          "said": "Абдулла помер малим.",
+          "why": "The only source cited for Abdullah dying young is Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan), which is not attached and could not be opened; searched all attached sources in hist20-rc2-roksolana.txt and the sources MCP server without finding this statement.",
+          "settled": "kept: Балтаджі 1998, с. 498–500 (с. 499), https://islamansiklopedisi.org.tr/hurrem-sultan — Bunlardan Abdullah küçük yaşta öldü (1526)."
+        },
+        {
+          "words": "18ed43b7",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan and https://cdn2.islamansiklopedisi.org.tr/dosya/18/C18006207.pdf) is not attached and could not be opened; searched hist20-rc2-roksolana.txt and the sources MCP server without finding the encyclopedia article.",
+          "settled": "kept: Балтаджі 1998, с. 498–500 (с. 499), https://islamansiklopedisi.org.tr/hurrem-sultan — Müellif: CAHİT BALTACI; Bu madde TDV İslâm Ansiklopedisi’nin 1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.; Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526)."
+        },
+        {
+          "words": "51f94e51",
+          "kind": "uncheckable",
+          "said": "«Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu.",
+          "why": "Quotes Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan), which is not attached and could not be opened; searched hist20-rc2-roksolana.txt and the sources MCP server without finding this Turkish passage.",
+          "settled": "kept: Балтаджі 1998, с. 498–500 (с. 499), https://islamansiklopedisi.org.tr/hurrem-sultan — Hürrem Sultan’ın 1522’de Kanûnî’den Mihrimah adında bir kızı ile daha sonra arka arkaya Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu."
+        },
+        {
+          "words": "c2ae1bac",
+          "kind": "uncheckable",
+          "said": "Bunlardan Abdullah küçük yaşta öldü (1526)» — «Мала синів на імена Абдулла, Селім, Баязид і Джихангір.",
+          "why": "Quotes Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan), which is not attached and could not be opened; searched hist20-rc2-roksolana.txt and the sources MCP server without finding this Turkish passage.",
+          "settled": "kept: Балтаджі 1998, с. 498–500 (с. 499), https://islamansiklopedisi.org.tr/hurrem-sultan — Hürrem Sultan’ın 1522’de Kanûnî’den Mihrimah adında bir kızı ile daha sonra arka arkaya Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526)."
+        },
+        {
+          "words": "e23f932a",
+          "kind": "uncheckable",
+          "said": "З них Абдулла помер малим (1526)».",
+          "why": "Translates Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan), which is not attached and could not be opened; searched hist20-rc2-roksolana.txt and the sources MCP server without finding this passage.",
+          "settled": "kept: Балтаджі 1998, с. 498–500 (с. 499), https://islamansiklopedisi.org.tr/hurrem-sultan — Bunlardan Abdullah küçük yaşta öldü (1526)."
+        },
+        {
+          "words": "18ed43b7",
+          "kind": "uncheckable",
+          "said": "Балтаджі 1998, с. 498–500 ⟨https://islamansiklopedisi.org.tr/hurrem-sultan⟩.",
+          "why": "Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan and https://cdn2.islamansiklopedisi.org.tr/dosya/18/C18006207.pdf) is not attached and could not be opened; searched hist20-rc2-roksolana.txt and the sources MCP server without finding the encyclopedia article.",
+          "settled": "kept: Балтаджі 1998, с. 498–500 (с. 499), https://islamansiklopedisi.org.tr/hurrem-sultan — Müellif: CAHİT BALTACI; Bu madde TDV İslâm Ansiklopedisi’nin 1998 yılında İstanbul’da basılan 18. cildinde, 498-500 numaralı sayfalarda yer almıştır.; Ancak saltanata aday yapmak istediği oğlu Şehzade Mehmed’in Manisa’da ölümü üzerine (1543)"
+        },
+        {
+          "words": "d851e30c",
+          "kind": "uncheckable",
+          "said": "«Manisa’da ölümü üzerine (1543)» — «коли він помер у Манісі (1543)».",
+          "why": "Quotes Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan), which is not attached and could not be opened; searched hist20-rc2-roksolana.txt and the sources MCP server without finding this Turkish passage.",
+          "settled": "kept: Балтаджі 1998, с. 498–500 (с. 499), https://islamansiklopedisi.org.tr/hurrem-sultan — Ancak saltanata aday yapmak istediği oğlu Şehzade Mehmed’in Manisa’da ölümü üzerine (1543)"
+        },
+        {
+          "words": "5851f26a",
+          "kind": "uncheckable",
+          "said": "Рік смерті Балтаджі та Єрмоленко подають 1543-й, Тревізано — 1542-й.",
+          "why": "Baltacı 1998 (https://islamansiklopedisi.org.tr/hurrem-sultan) is not attached and could not be opened, so Baltacı's date 1543 cannot be verified (Yermolenko 2010 p. 11 gives 1543; Alberi vol. 1 p. 116 PDF p. 73 OCR reads 'l'anno i54a' for Trevisano — page image needed for that digit too).",
+          "settled": "kept: Балтаджі 1998, т. 18, с. 498–500, https://islamansiklopedisi.org.tr/hurrem-sultan ; Єрмоленко 2010, с. 11 (PDF 28), https://api.pageplace.de/preview/DT0400.9781317061182_A26662584/preview-9781317061182_A26662584.pdf#page=28 ; Тревізано 1554, в Альбері, серія 3, т. 1, с. 116 (PDF 73, alberi-p116.jpg), https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1 — Балтаджі: «Ancak saltanata aday yapmak istediği oğlu Şehzade Mehmed’in Manisa’da ölümü üzerine (1543)»; Єрмоленко: «A tragedy that must have tarnished Hurrem’s triumph during this period was the death of her eldest son Mehmed in 1543.»; Тревізано (alberi-p116.jpg): «Di questi figliuoli, il primo fu Mehemet giovine molto grazioso, ed amato dal padre e dalla madre e da tutti quelli che lo conoscevano, sì per la sua bellezza, come per li suoi costumi, essendo per natura umano e liberale; il qual non ebbe grazia da Dio di poter godere la sua felicità, perchè l’anno 1542, della sua età circa il ventesimo, mancò di questa vita nel suo sangiaccato»"
+        },
+        {
+          "words": "7a5aaf36",
+          "kind": "uncheckable",
+          "said": "Дослідження грамоти — Рой Маром і Ран Цадок.",
+          "why": "Marom and Zadok 2023 (https://escholarship.org/uc/item/0cs6f5k5) is not attached in hist20-rc2-roksolana.txt and could not be opened; searched hist20-rc2-roksolana.txt and the sources MCP server without finding it.",
+          "settled": "kept: Маром і Цадок 2023, с. 2 (PDF 1 і 3), https://escholarship.org/uc/item/0cs6f5k5 — Early-Ottoman Palestinian Toponymy: A Linguistic Analysis of the (Micro-)Toponyms in Haseki Sultan’s Endowment Deed (1552) | By Roy Marom and Ran Zadok | As our test case, we used the toponyms recorded in the endowment deed (waqfiya) of the ‘Imāra al-‘Āmira, the Jerusalem soup kitchen established by Roxellana (1502–1558 C.E.), Sultan Suleiman the Magnificent’s favourite wife (Haseki Sultan), dated 958AH/1552 CE."
+        },
+        {
+          "words": "44940bce",
+          "kind": "uncheckable",
+          "said": "Роксолана Олександр Галенко в книжці за редакцією Галини Єрмоленко, 2010 с. 272",
+          "why": "Page 272 (PDF p. 289) of Yermolenko 2010 is outside the attached publisher preview (PDF pp. 3–7 and 18–31 only), and the archive URL (https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf) is not attached; TOC p. vi lists only 'Appendix 2: Names 271' without Halenko's authorship or text of p. 272.",
+          "settled": "kept: Олександр Галенко, «On the Origins of the Name Roxolana», у книжці за ред. Галини Єрмоленко (Roxolana in European Literature, History and Culture, Ashgate, 2010), с. 272 (PDF 289), https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=289 — Roxolana in European Literature, History and Culture | Edited by Galina I. Yermolenko | © The editor and contributors 2010 | 272 | On the Origins of the Name Roxolana | Oleksander Halenko | It was the Habsburg’s ambassador to the Porte, Ogier Ghiselin de Busbecq, who invented the name Roxolana and introduced it to the European audience in his Turcicae epistolae [Turkish Letters]."
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 8,
+      "of": 1078,
+      "text": "88f56d98",
+      "ids": "8e05c81b a260d64c bab9daf4 3b3ff574 3a795246 9fdc61d1 a5a24010 da18f589",
+      "faults": [
+        {
+          "words": "5851f26a",
+          "kind": "uncheckable",
+          "said": "Рік смерті Балтаджі та Єрмоленко подають 1543-й, Тревізано — 1542-й.",
+          "why": "Baltacı 1998 (p. 499) and Yermolenko 2010 (p. 11, PDF p. 28) both confirm 1543, but in Alberi, ser. 3, vol. 1, p. 116 (page 73 of the PDF), the attached OCR text of Trevisano's report reads 'perchè l'anno i54a', misreading the final digit as 'a'; verifying 1542 hangs on that single OCR-misread digit — page image needed (Alberi, ser. 3, vol. 1, printed p. 116, page 73 of the PDF).",
+          "settled": "kept: Балтаджі 1998, т. 18, с. 498–500, https://islamansiklopedisi.org.tr/hurrem-sultan ; Єрмоленко 2010, с. 11 (PDF 28), https://api.pageplace.de/preview/DT0400.9781317061182_A26662584/preview-9781317061182_A26662584.pdf#page=28 ; Тревізано 1554, в Альбері, серія 3, т. 1, с. 116 (PDF 73, alberi-p116.jpg), https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1 — Балтаджі: «Ancak saltanata aday yapmak istediği oğlu Şehzade Mehmed’in Manisa’da ölümü üzerine (1543)»; Єрмоленко: «A tragedy that must have tarnished Hurrem’s triumph during this period was the death of her eldest son Mehmed in 1543.»; Тревізано (alberi-p116.jpg): «Di questi figliuoli, il primo fu Mehemet giovine molto grazioso, ed amato dal padre e dalla madre e da tutti quelli che lo conoscevano, sì per la sua bellezza, come per li suoi costumi, essendo per natura umano e liberale; il qual non ebbe grazia da Dio di poter godere la sua felicità, perchè l’anno 1542, della sua età circa il ventesimo, mancò di questa vita nel suo sangiaccato»"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1078,
+      "text": "88f56d98",
+      "ids": "da18f589 994d2abf c0fd87a0",
+      "faults": []
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1078,
+      "text": "88f56d98",
+      "ids": "52eca1e0 b5275b4c d72f9648 8afb8f88 25be6c2d bc9588c1",
+      "faults": []
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 87,
+      "of": 1078,
+      "text": "88f56d98",
+      "ids": "2a8098d0 68eb30cf 56132d49 e88f2dfe 3494a432 8448f270 0d00364f 750b037f f58aa631 6dde2ea5 0b91bae3 2193fa00 1573773d c2b742e1 4648fb85 589198aa fb0a6bf0 525af27c f254d6df 1f21258b 8443f8b4 bfdc7964 ae99f08b a044653d c09d9af8 26417b64 d51301c8 be254dcd 43147d64 c9c0ae41 0234a4e5 c6a8fa23 73f3f7e7 1efffd13 dd48db6d 4eb847dc a6fad500 26f013bd f8d9d0ff 62c6d50f 312ef68c 6bd8a6d5 24d6dca5 c82f7d4d 0e5f9d34 4782af79 37ff8e1a f7114b16 eeb09370 5c551e67 e0030a87 cb52be4a 5aef4d4b 8b3070ac 659e52f4 8c11177a 04f4fd83 f53b063a 1e9e92c1 401b0cb6 5fafaedb ee3e361d e91f02c8 6af1dc71 50c4a64e 51b72da3 63cf515f 963aec58 2835bf7c 90a98491 e50e84bd 12805ab2 affb681f c2d2ebaf 6f4db823 cf4b0b59 2daf0689 7a74bb17 b7387b54 ddcc82cb 222be8bd afbb15ae 893d74e7 be545cda d3ad1f64 4cf6ec7a 82c599e4",
+      "faults": [
+        {
+          "words": "eaacd4d0",
+          "kind": "uncheckable",
+          "said": "«В харем до Сулеймана I Пишного дісталася Роксолана ще перед тим; як він запанував на султанському престолі (1520)».",
+          "why": "page image needed (page 196 of the PDF): у тексті OCR на с. 186 справді стоїть «ще перед тим; як», однак у цьому ж OCR коми перед сполучниками часто розпізнаються як «;» (пор. «для того; щоб», «вельмож; котрі»); без зображення сторінки неможливо перевірити, чи в друкованому оригіналі кома, чи крапка з комою.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 86,
+      "of": 1078,
+      "text": "88f56d98",
+      "ids": "379eb300 23056c95 083d2954 dd79f5dd b2f96530 2cac8c18 0c7e52f3 6dfca94c df81ce69 545c4ff7 1df27000 48a53757 e20d5643 118bcb12 4b1628e9 85e8f63e da763964 a296abe2 6582567b 1a4fd3d0 cbee22fc b330aa9d 38f03880 c7c5c764 63c1e630 08483cbe 440b9818 89c5fbe1 32620d95 bab7c80d a07bb357 eb697f49 8fe58147 3b9dcb24 1af7cb02 30fdf0d2 fd73911e db329ec8 039e97a6 f215a1f5 ec7e4b98 17785dd4 c669edd7 cd3a0795 fefbe3a5 3d386016 386e449d 25bc44dc ef83b0f3 d1a6718b 16844901 981cb9b0 1eaf13cd 07342748 f617336b 68985acc ce2b7263 82286fda 2ee20b4b b0ab5d44 94c2ca49 b759487f e1a7c8dd ea2a0ae2 c05bacfe b271d523 6f539e20 9a389367 8f6c836f 1f6304cf b40c3910 49ca2641 6fcab5b7 857194db 539eea51 3c151c94 bbab6d17 746ea8ea c3cad595 e165e84d 31c5beaf 9c671e00 edecc2c8 9b6271e7 04943068 53fd6dd0",
+      "faults": [
+        {
+          "words": "0afbd766",
+          "kind": "uncheckable",
+          "said": "Це сучасні обриси.",
+          "why": "У вхідному файлі немає сторінки Natural Earth (https://www.naturalearthdata.com/downloads/50m-physical-vectors/), а сторінка https://www.openstreetmap.org/copyright містить лише умови ліцензії ODbL та перелік учасників і не підтверджує, що на картах цієї сторінки подано саме сучасні обриси.",
+          "settled": "kept: The credit describes the present-day outlines on this page’s own maps. «Береги й річки на картах — Natural Earth. Берег Стамбула — © учасники OpenStreetMap, ліцензія ODbL. Це сучасні обриси.»"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 1078,
+      "text": "ad551808",
+      "ids": "a07e3223 729aa09b",
+      "faults": []
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 47,
+      "of": 1072,
+      "text": "5525dbb6",
+      "ids": "9bde22e4 77dc7cbf faec3cee 41a89222 132d9dbb 7db53229 8587efc1 a66030e5 17784c9d 469c1bfb 9091988d 715c8db5 16d9963e dabce007 a9de74ff 8810ffcd 016a5b5f bd733974 d7a1aca1 866bdd23 f0792c6b 123c00f8 94947cad 2534e996 d6f2ac40 c0d9a79d c1753959 98e9bc25 3355d3be 3ad04dc9 ed022dfe c356a6f8 1e6feb05 bcd73341 5263fde6 f9aba05e 3eb344ae 4a0282da 5d0a3bcc c9b853ad 411e89d9 5cb66974 dec63a88 3eb0d977 6b60f886 488ea097 6e23e54b",
+      "faults": [
+        {
+          "words": "63c6881b",
+          "kind": "stronger",
+          "said": "Два з половиною мільйони — від XV до середини XVII століття, підрахунок Дашкевича.",
+          "why": "Єрмоленко пише «It is believed that... approximately 2.5 million» і посилається на статтю Дашкевича у примітці 86, але не називає це власним підрахунком Дашкевича (і сама праця Дашкевича на сторінці не наведена).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1073,
+      "text": "000420ba",
+      "ids": "c4316594 c8a8d2ac 391effeb 44264d59 baac367b 5b57f3c3",
+      "faults": [
+        {
+          "words": "f79a282a",
+          "kind": "stronger",
+          "said": "За Галенком, Барановський нарахував мільйон бранців з усієї Речі Посполитої.",
+          "why": "Галенко пише, що Барановський «припускав» («assumed») щорічні втрати Речі Посполитої в 20 000 бранців із загальною цифрою, яка за 1474–1694 роки сягала одного мільйона («reaching one million»), а не «нарахував», і не вживає слова «усієї».",
+          "settled": "corrected"
+        },
+        {
+          "words": "ba5f6bf6",
+          "kind": "stronger",
+          "said": "Від XV до середини XVII століття — близько 2,5 мільйона.",
+          "why": "Джерело подає цю цифру із застереженням «It is believed that...» («вважається, що...»), а не як беззастережний факт, і називає проміжок «from the fifteenth century to the first half of the seventeenth century» (до першої половини XVII ст., а не буквально «до середини XVII ст.»).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1073,
+      "text": "9e420c1c",
+      "ids": "46870c4b 89744703 3256e681",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "d85a5760 f47d8a15 b98ca4d8 2a8098d0 f643216c 2f14a0cb 68eb30cf",
+    "title": "bb36e14e",
+    "role": "3151c673",
+    "period": "c750b945",
+    "opening": "dde9180e f04adb44 56132d49 e88f2dfe",
+    "chapters 1": "9216705c e5961e94 e7ac55e8 5922424b 94c60e86 25e9cf33 3494a432 8448f270 0d00364f e0e35ceb bb504c31 dff30b6b e22b3119 b7a73193 30f07be5 1c387d4a 6d348b8a dcf457aa 90017d71 10c73ac6 c6e44a3b af26c79f 8ba8f24b 67a0cf21 2a41d295 b84ec708 b2290cad 36663d6c c6ed7bf1 6e7a2188 14498f01 778a5bbf 750b037f f58aa631 b7353178 6dde2ea5 0b91bae3 2193fa00 1573773d c2b742e1 3a326bc6 bb1f6ef4 d47b18f0 98c9f1df 4bd6ca6e 5970923f 557e0e8f ba5d6448 acc5497a 3a77f998 d0539523 0ca53402",
+    "chapters 2": "a4e10ba1 9bde22e4 6bceff8d a02c1d05 383ef044 c846d3b1 1100d2a6 d22a9482 32842791 e15b63b9 7a3d0644 da18f037 d3213255 749a2d64 8222f2b9 f5130ff1 29f6b597 77c66820 b8f87162 f74fa211 54652a41 77dc7cbf faec3cee 41a89222 132d9dbb 7db53229 46870c4b 89744703 3256e681 41da7a72 4648fb85 589198aa 086501a7 224c4cc1 fb0a6bf0 525af27c f254d6df 1f21258b 8443f8b4 a07e3223 729aa09b a044653d 5a491161 4c277fc9 17784c9d 469c1bfb 9091988d 715c8db5 16d9963e dabce007 a9de74ff 8810ffcd 524f59ec 960a5338 016a5b5f 2dc20f98 741be49d 2cd30795 470dd534 7e92675c 771f7e9a 05abf981 e3f4708b e73bada6 7e07a0f4 0b9951c0",
+    "chapters 3": "d7283dd4 adb47b3c f9b2559c 6cb182bd c09d9af8 26417b64 d51301c8 be254dcd 43147d64 c9c0ae41 9ae66fb4 71c49f79 3119b135 e58a642e 6e033943 79a12013 05657c4e 0e7dff20 d5bb5a4e f851fce1 59f18681 43d62d60 751c25df 8a0462e2 ad8de87f 6d5c5c1d 875658cb 41a696f2 0234a4e5 8ca31227 59cbf5fd 6867aa54 b674a01e c6a8fa23 73f3f7e7 1efffd13 dd48db6d 4eb847dc a6fad500 26f013bd eb5d2791 bcfbfc37 4fb83f2f 604795ea 1844c254 db64a67d e499dfbd b660d173 bc8d2fa0 fb4cd0db 533632d3 e755fb96 8e05c81b b51b7e9b a260d64c bab9daf4 3b3ff574 3a795246 b8934433 6f31ca9f 943ea9d6 592f6560 c985900d be7cf0d8 1bba837b 7bf053a8 e7eb6575 093eeb1f 6f1382f7 2e70cd52 44f614e1 a29ec489",
+    "chapters 4": "ef4d869f c2220deb fed8bb40 3bf15890 4d935dd6 9a1080de b54577e4 53dc5cfa 07feaf4d 2cc16329 4076f2de 51c9f06c b1448cd5 34f3e710 4f9873bf 0138d3ad d5c37e04 ea844125 6cbd069c 3fa34621 9015ad7c 5c42c478 7288d2cb 7add637f 6dcecc59 525c6fce 05194186 40e2ff95 151e47a3 131d8a40 95b29ba5 6a187457 fb198668 2f1a59a7 30aee7fc 9c291ef3 36bba232 fbca89bf 23e477c8 d6545c68 f094a4dd c1fbfd00 3b5bb7fa f29754f8 2298ab21 3e326b1c b2da5d4c 583fae61 63c232bc c7cf7bd6 76f34c18",
+    "chapters 5": "c44ee264 bd733974 b6f76936 275f7d71 5bdb9e4c 862fa363 11c96a9b 295c133c ea09296c e3e4458d c72c0631 0c358f0e e8d1a6b9 1e57c37d 58e5d976 9dcffd64 63441c18 a5eab4d6 f0639c73 20071e54 771f7c6f 969b20ae 6ce1f2ca 6f0dc3ad 6ea75060 50b0d26c 42ca91bc 1a316340 d89865ea cad3ab80 bdafc78d 18eb3b9f 5741733b ed6ef09d 7a7e6c26 313297e2 b4091130 4fb9ad42 d14f814a 35e80008 bff08c5e f8d9d0ff 62c6d50f 3126392f 312ef68c 6bd8a6d5 24d6dca5 c82f7d4d e3a27b71 f6c1893f b0de1cb4 0ef3c497 e0511c3a c685a879 0e5f9d34 4782af79 d7a1aca1 866bdd23 f0792c6b 123c00f8 94947cad 2534e996 d6f2ac40 c0d9a79d",
+    "chapters 6": "c7e4ddc5 cde69054 6fe6b275 37ff8e1a f7114b16 eeb09370 5c551e67 e0030a87 cb52be4a 1a2cb801 92b8c92d 49684553 0bad1b19 ab02a0cb febfc6bb 91debcb1 f3e9ac3b 6585158b 3e6acf20 0a7ce35f 60a898e5 1e525e15 457bf664 8d6c589a f5318d2e 9fdc61d1 a5a24010 1eaeabd6 da18f589 b9c0d89b ec0a29cd 5aef4d4b 8b3070ac 91df3b5e 659e52f4 8c11177a 04f4fd83 a5867aa1 994d2abf",
+    "chapters 7": "1b257e9b c1753959 c259987a 784fbb4a afde76a5 907de9b6 94558bd3 43ea4b42 0957aab3 2350b3a4 1f45b63d 835f41e8 260ded2d 657185eb 49ba262c 5f937366 43361639 b74ce2b8 32ef3441 b2917a44 a8f89f12 23e50e83 52f427e4 45f1eaf8 2fbe6fda 5a214829 a60e0ef9 f74a5baa 2a1f806f 5e45a455 fa1c36ec 9576fc62 b5a856bc e96228a1 7628ac87 f55ccd47 9969f2e9 714725bb 2aeab33d f6fdc391 aa78d5b6 156b86b3 e2411890 3d3fb8df 12791cf6 0be99fcd a419d2ae 65eeb650 318c1e12 b21a0136 5d175570 3020acec b20caadb 1e9e92c1 401b0cb6 f0a8ef35 5fafaedb ee3e361d e91f02c8 2478f775 44d00176 ef090c4f f2071b7e 98e9bc25 3355d3be 3ad04dc9",
+    "chapters 8": "e6296652 ed022dfe 2eada42b 6af1dc71 50c4a64e 51b72da3 63cf515f 963aec58 2835bf7c e3fa3b2a eaaa7063 9f70d17e 0a216ebc 5f07887e 89891bba 51f915fd 5a27b595 ecf73151 21c6d87d e30796d3 c454c804 276320fd 3ce32373 2e24a6b9 d5e0cf05 90a98491 e50e84bd ac87362e cf9324d9 fe91a24e 1e042984 0ddd6831 88eb6cbf 80a83835 e69c640f 76580b13 9081e3fd 44264d59 baac367b bcd73341 5263fde6 f9aba05e 3eb344ae 4a0282da 5b57f3c3 012ce828 5aa9717a ce28be28 b76ba7c6 aea28461 9f40e152 c1ff0af0 ed25841c ddcc82cb 222be8bd 801586fe ed59d73b afbb15ae 893d74e7 be545cda d3ad1f64 ef562d2f c0b82a6c 35c91e11 d0b9881f 029f691c dbbba1b4 303598bc d736714c cd8fc1ec 7cd899b3 44f4b20f 4cf6ec7a 022e0a4e bea665fb d5b79f04 b6c5209c d7cebece e0a838bf cd215cb0 96daf741 838ab921 bf64d9e7 ae999581 b20feba3 d89f0d44 82960ca6 09a69975 8c7a3e3f",
+    "chapters 9": "13e30861 a743c8e8 a5624105 105d143c 13c74942 0fc0bbb0 2ed0a0ca 47ecca1c b61aa8bd 22edb583 fa2d3fd9 5421a107 a00a2f36 688d4c8b 244fae1e d392dd8c e3ec4f44 03f41e9f 4ad0857f 03d41ce4 55a83b55 86540906 a8e3dd26 ed1af476 22eb6a2b 8c42ddbe 0b953443 152e547b 5f3e14e3 dbe1fcc6 b53f3baa 0471610f 9e249993 0db6d5e5 328e53fe b3ed4389 c6cadd5c 279f2b93 124bf34d 05db0c4c e79c0a53 50eeb3bc 1e487a0a bb03d326 4b86c90f 1ad54526 82c599e4 379eb300 23056c95 0b441603 083d2954 dd79f5dd b2f96530 2cac8c18 0c7e52f3 946d2e99 9b3807e6 714a3841 af3d3a12 6dfca94c df81ce69 545c4ff7 1df27000 48a53757 e20d5643 118bcb12 8682db04 3050e058 2e2f152d 6725d626 efa214e0 3daf5b55 90f552cd 8a1aa765 300e703b 86d3ed02",
+    "chapters 10": "0aeff75f c9b853ad b68918c3 57500589 2ddfae8c 00e0c776 03178139 97aea87e 81e32cff fb7988f1 9a78c190 e387fbc1 136b44ae bf34fa07 3387da4a 5b3adf22 feefed52 795226b0 5605b67b 977e091c 7d868f7d 068419d9 2cd3fbb1 96fac920 9431f383 da2769e7 1a3476ba 75005d7b 935ab089 1169a132 3573a529 2b8fcfa7 5fcf731d 906a8f23 4d6e4b2a 37be9d8a d85804a2 85761dfa acc9204f bc5a01ea 85e8f63e da763964 ffcde9e6 a296abe2 6582567b 1a4fd3d0 cbee22fc 25df1b89 68a3ed01 411e89d9 5cb66974 dec63a88 3eb0d977 6b60f886 6e882cf3 440b9818 89c5fbe1 32620d95 bab7c80d a07bb357 eb697f49 546d7e7e 8f84135d 9b58f4a1 20164fe8 c69dd353 b1b8651e 4a9c414d 0c2f42f2 b0d4f958 4a17bedc 73280e0c 0112fa56 a08eee7c 703ade7c dc436bbf",
+    "maps": "9b2ad3a4 4edd9bc1 f4ca560c",
+    "stops": "135ff802 765dd570 488ea097 8fe58147 0aa2b84f 6e23e54b 3b9dcb24 1af7cb02 79506f4c f4f6b55b 30fdf0d2 fd73911e cefbdb65",
+    "glossary": "db329ec8 039e97a6 7a934596 9402f8a9 f215a1f5 d7e7db69 43b2e9e0 66567f5b 394390f0 ec7e4b98 512ae767 17785dd4 a72db61c ab64e932 bbb24c88 c69e39c3 9382d9ee c669edd7 cb4e6db2 1d1e1c54 1cc5cdf9 3b12e606 7b760483 ccbbc0c4 2250f4d2 ca593907 cd3a0795 fefbe3a5 cf4f5ea6 ab47c268 4d7ce933 37716fef 3d386016 858ed4f2 386e449d 25bc44dc af6f0e1b a64fc3b6 ee4e93b2 df7346a8 ef83b0f3 cf4b7011 aa97dc90 82dfc408 a4ced4b2 d3dbad1d 5337da49 fe80bc33 810c34a9 6386f1ea 7dc7647e 9c300b10 45611e5f 8f77e9eb f23996f6 8efcb973 9fb3acae 023f2533",
+    "years": "3edd70a5 4e6883fb 264ce113 11342d77 14a5c598 f1c08b30 7e6e98ea ba24dbaf 0296fc06 0c50a1d3 ffa32c69 75e9fc50 4789bd0d a657f1fb 523f0db4 d0d24e9c e138b411 5bbc4280 e9572f3e 37a866e7 1ce7f4cb 710000c3 872b35e7 69ca2464 91c4c5ea 668ba406 daab649e 20941dba 15b61624 32b907fc 4a441414",
+    "family": "a341b02c d1a6718b 35c37e8e ff0c78b0 70af449d 81d51912 9f0af95c fa51edfa 4b17c088 a2d3e8a9 ff332462 fbee3ffb e2a4ec93 61042440 12ba28c4 ce6f8310 bf85b712 6bae9486 0e78e8e6 dc726b46 a30ada9a 433a8111 8e91747f 1e87f070 1453b8a8 cf10ef10 9352d093 bf9872b3 9e0427e7 c22bf087 ef32d6be 37e2bfa4 8d3dbc32",
+    "world": "0edfe08e e06d9cc7 52d7ef50 4ca666f0 fb301916 0a0a1f62 16844901 6ec5c2ee 2e340789 05794b60 37899903 f6b0c792 981cb9b0 1eaf13cd 71e88663",
+    "witness": "07342748 f617336b 68985acc ce2b7263 b6ea965e 2ba1400d f361f52a 54bdf871 51c20691 8655a52d 58010fae 82286fda 7c880ade 5726547d 7be912d5 e0cd88c1",
+    "unknown": "8406099d 1c4cf7a3 9cfd0f4e b32f802e 2ee20b4b 4d30b130 58f2a671 1d33b50d 1ac5d6b9 771711dc 3609854d 0685db88 b199372b bfe9a7e2 9c9161a2 b0ab5d44 94c2ca49 4e70c0ab 63e67530 36382ef6",
+    "sourceIntro": "25e1b8fa 7a7a4300 9bc6f35c 5cefe706 6e1061b8",
+    "sources": "b759487f f3985677 9cb6fe3b 192ba37b bbe2fa88 76ba2a65 3548c0e3 589a351c 7f3b05df a4719367 6febcd02 58d53a48 adca1af0 af6f2f0e 81d72134 3f0d1a78 e1a7c8dd ea2a0ae2 83fba5f3 86f711de 578b0766 2979bd26 cb81387e c05bacfe b271d523 37e03219 975308db c426611c e8ebe152 53f887cc 56ff1335 ea971758 e143c9e0 f3102f6d efef53c0 deadc3ab 6b79b368 03ae47c6 583de2e5 9af790d2 49134afd a5d5b80e d22d8e39 17cd28c7 20ccfbe5 b25181f9 a4c89f85 c5d89c6a 77e5daaf efc2319d b7216c7d b4533a7d 91337538 6066f642 626199b9 6f539e20 91a789a0 06cabdfa 6e5eed38 7d502f0b 94a9fecb da2d76c2 a64473c1 0e3e75e7 28ee6651 da13eeba 9a389367 8f6c836f 1f6304cf b40c3910 8cfc1080 dc6ab819 7d137832 cc3298e4 b015df99 24aff165 b967fbee 67bb07d3 023533e0 49ca2641 23eee8a1 ef3da74d 52c35c98 8c629b87 6fcab5b7 857194db 3a45a5f6 76f7f589 a4408852 11a4c8ec a6c00c1e 9cba3ea6 d0184399 b0ac34cd 07715fc8 5afac6a5 c8eaf395 1d099d17 0fcb292b 539eea51 e016c884 6701e75d 58573045 3c151c94",
+    "pictures": "bb0e3724 ee09bc5d f0289a7a 6a09835e 4fe89086 bbab6d17 4df90f22 746ea8ea 6e965c32 f57ac26a 24a22c5a 65927662 21b904df e367af0f 4e17dce5 2abf70da 0ee4b561 28a5754a 2b264bd0 bc86a43a 0717ccef 78bceece 2b1a855a 2f7c5c30 12b5f0f3 8ab669fb fe5467c8 89f94ee3 ec3d59b1 c3cad595 3e9649ef a67c7452 774850bb a3d9bed6 77f6c1a5",
+    "visit": "00928414 c848dc59 564e9324 6fb93782 8a88325f e165e84d 31c5beaf 6272ca3a 969d922e 3ad9d96e 66afcc8e e6274360 9c671e00 edecc2c8 f5f795f7 5141b4d4",
+    "sentence": "9b6271e7",
+    "attribution": "049d4bc0 34d27b6a 24e275e4",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 9e34749a 1657705c d07be27b 77fc4067 f4e0c921 630248d2 e0f9ea79 04943068 53fd6dd0 d9529dfd ff675045 a27808a9 d8491389 63ec0b79 9cf35da6 1e3c4272 912378c3 d6251787 745dcb17 1ab03c77 b43bb5e0 f4388952 faa3eaec 6d8306fa 52eca1e0 80565d90 b5de2713 b5275b4c d72f9648 670fc6f4 3f9eddae 595673c7 8afb8f88 b10aa259 0537e162 3b554370 3465b09f 8711c5ef 9e8fa732 1eaf9145 76cf67a9 16bb267e 25be6c2d bc9588c1 2b57c1f1 cf33e83b dc53ff68 31e6c238 095eb851 c0fd87a0 d14ecc32"
+  }
+}

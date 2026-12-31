@@ -134,7 +134,7 @@ The *бандура* is a Ukrainian string instrument. The player plucks the str
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Большакова, «Українська мова», 2 клас, 2019, part 1, p. 94 | A grammar page about the forms of *школа*. Its text has a boy, Артем, who plays football with his friends at the stadium beside the school. | On the page: put *школа* into the right form in five gaps. Our adaptation: ask who plays what, where and with whom. | A stadium beside a school |
+| Большакова, «Українська мова», 2 клас, 2019, part 1, p. 94 | A grammar page about the forms of *школа*. Its text has a boy, Артем, who plays football with his friends at the stadium beside the school. | On the page: put *школа* into the right form in five places in the text. Our adaptation: ask who plays what, where and with whom. | A stadium beside a school |
 | Вашуленко, «Українська мова», 2 клас, 2019, part 1, pp. 133–134 | Four children, each with one sport: swimming, gymnastics, basketball, hurdles | Say what each child likes | Four children, four sports |
 | Заболотний, «Українська мова», 5 клас, 2023, p. 107 [104] | A pronunciation page. An announcement of school Olympic games lists the sports. The class looks for the names in which one consonant changes under the influence of the next. | Read the announcement aloud and say the names of the sports correctly | A poster on a school door |
 | Кравцова, «Українська мова», 4 клас, 2021, part 1, p. 73 | An advertisement praises football. The class says whether it is an advertisement and why. | Think how to interest children in sport | A poster with a ball |
@@ -548,7 +548,7 @@ Patterns: ULP 1-28 and FMU 1-59 (weekend plans), ULP 2-57 (a week), «Добра
 
 ### 6. A fact of Ukrainian life
 
-By law the basic yearly leave in Ukraine is at least 24 calendar days, and 31 for workers under 18. During martial law an employer may limit the leave to 24 days, but workers under 18 keep their 31. Sources: for the numbers, Наровлянський, «Правознавство», 11 клас, 2019, p. 209; for the numbers and martial law, the explanation of the Ministry of Justice, https://www.kmu.gov.ua/news/miniust-roziasniuie-pravo-na-vidpustku-ta-harantii-ioho-realizatsii.
+The statutory minimum for basic annual leave is 24 calendar days per year worked, or 31 for workers under 18. During martial law an employer may limit basic annual leave to 24 days. Workers under 18 retain their 31-day minimum. Sources: Наровлянський, «Правознавство», 11 клас, 2019, p. 209; [Ministry of Justice](https://www.kmu.gov.ua/news/miniust-roziasniuie-pravo-na-vidpustku-ta-harantii-ioho-realizatsii), on Article 6 of the Law on Leave and Constitutional Court decision № 3-р/2026 of 19 May 2026.
 
 ## Lesson 61. Let's meet on Monday
 
@@ -831,9 +831,9 @@ Patterns: «Добра форма» 9.1 and 14.1, ULP 2-61 (fillings), FMU 1-37 
 | --- | --- | --- | --- | --- | --- |
 | лимо́н | noun m | lemon | use | A1 | СУМ-20 |
 | пирі́г | noun m | pie | use | A2 | СУМ-20 |
-| варе́ння | noun n | jam: fruit or berries boiled with sugar | use | B1 | СУМ-20 |
+| варе́ння | noun n | jam: fruit or berries boiled with sugar | use | B1 | СУМ-20 (copy), *варення* |
 | горі́х | noun m | nut | use | A1 | СУМ-20 |
-| вершки́ | noun, usually plural | cream | use | – | СУМ-20 |
+| вершки́ | noun, usually plural | cream | use | – | СУМ-20 (copy), *вершки*, sense 1 |
 | млине́ць | noun m | pancake | use | A2 | СУМ-20 |
 | я́года | noun f | berry | use | A2 | СУМ-20 |
 | приє́мний | adjective | pleasant; nice | use | A1 | СУМ-20 |
@@ -849,8 +849,8 @@ Patterns: «Добра форма» 9.1 and 14.1, ULP 2-61 (fillings), FMU 1-37 
 **Watch**
 
 - *З, із* and *зі* are one word. *Зі мною* is fixed. *Із* helps where consonants meet: *із сиром, із задоволенням*.
-- *Варення* is a dessert of fruit or berries, more rarely vegetables, boiled with sugar or honey (СУМ-20). ULIF says only "a dish". "Home-made" is not part of the meaning. *Джем* is a thick *варення*, like jelly (ВТС).
-- *Вершки* is usually plural. The singular *вершо́к* exists in the same meaning but is rarer (ULIF, СУМ-20). Teach only *вершки*.
+- *Варення* is a dessert of fruit or berries, more rarely vegetables, boiled with sugar or honey (СУМ-20, slovnyk.me copy). ULIF identifies *варе́ння* as a dish and *ва́рення* as an action. *Джем* is a thick *варення*, like jelly (ВТС).
+- *Вершки* is usually plural. The singular *вершо́к* exists in the same meaning but is rarer (ULIF, *вершок*, and the СУМ-20 copy, *вершки*). Teach only *вершки*.
 - *Лід* changes its vowel: *вода́ з льо́дом*. Only to understand.
 
 ### 4. What English speakers get wrong
@@ -871,7 +871,7 @@ Patterns: «Добра форма» 9.1 and 14.1, ULP 2-61 (fillings), FMU 1-37 
 
 *Київське сухе варення* is an old Kyiv sweet: fruit boiled with sugar, dried in the sun and rolled in sugar. In the 19th century the Балабуха family made it famous. Part of their estate still stands in Kyiv, at вулиця Петра Сагайдачного, 27 and 27б. Sources: Паславська, «Унікальні українські речі, що подолали час», 2024, pp. 75–77; Антоніна Ферчук, a study for the Museum of Intellectual Property in Kyiv, pp. 2–3, https://ukrpatent.org/atachs/kyiv-jam-092019-1.pdf.
 
-**The date 1386 is a story, not a proven fact.** The sweet is said to have been ordered from Kyiv for the wedding of Ягайло and Ядвіга in 1386. Паславська gives this as a fact and writes of records from the 14th century, but names none. Ферчук gives it only as the words of a later historian, Микола Закревський. We found no document of the 14th century. If the lesson uses the story, write "people say".
+**The 1386 wedding story.** Паславська (p. 75) says that сухе варення was ordered from Kyiv for the wedding of Ягайло and Ядвіга and mentions written records from the 14th century without identifying them. Ферчук (p. 2) cites the later historian Микола Закревський for the delivery of preserves from Kyiv. **Open question:** which contemporary document, if any, records the order?
 
 ## Lesson 64. Review: a free evening
 
@@ -977,8 +977,8 @@ In the past young people, mostly in the villages, met at *вечорниці*. T
 
 ## Open questions
 
-1. **Recordings.** Nobody has listened to them. Who listens and picks the passages before the lessons are written?
+1. **Recordings.** Open question: which passages should the writer use after listening?
 2. **Commands and perfective verbs.** Lesson 61 has *піти, прийти, зустрітися* and lesson 62 has *написати, прочитати*, but their future forms (*піду, напишу*) are not in unit 7. May the writer keep them to the dictionary form and the command, as these notes do?
 3. ***Домовилися!*** is the usual way to say "Agreed!", but it is a past form and the past starts in lesson 65. May it appear in lesson 61 as a ready phrase to understand?
 4. ***Займатися спортом*** is the ordinary phrase for doing sport, and *займатися* is not in the word list. Should it be added in a later unit?
-5. **Leave.** The number of leave days in lesson 60 is from a 2019 textbook and from an explanation of the Ministry of Justice. I could not open the text of the law. The rule for martial law can change, so please check it before it goes on a page.
+5. **Leave.** Check the current rule before publication. The figures in lesson 60 follow the Ministry of Justice explanation of Article 6 and the Constitutional Court decision of 19 May 2026.

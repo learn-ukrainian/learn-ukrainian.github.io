@@ -97,8 +97,12 @@ def _frozen_vesum_parser(lock: Mapping[str, Any]) -> ModuleType:
     # Dataclasses require their defining module to be registered during loading.
     sys.modules[spec.name] = parser
     spec.loader.exec_module(parser)
-    parser.OPERATOR_ENTRYPOINT_PATH = ROOT / pipeline["operator_entrypoint"]["path"]
-    parser.verify_pipeline_identity(lock)
+    # The release parser hashes this script as part of its identity. Never execute it.
+    parser.OPERATOR_ENTRYPOINT_PATH = ROOT / "archive/evidence/ua-eval-v0.1.1/build_vesum_shadow.py.txt"
+    try:
+        parser.verify_pipeline_identity(lock)
+    except (OSError, parser.VesumReingestError) as exc:
+        raise DispositionError(f"frozen VESUM pipeline identity check failed: {exc}") from exc
     return parser
 
 

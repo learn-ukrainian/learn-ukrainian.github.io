@@ -1,0 +1,19 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/yaroslav",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-30",
+    "change": "Уточнили свідчення про Ярослава та його родину й додали пояснення до давніх слів.",
+    "sha256": "7c5aef1e3455dd9eec043fd7fac31781254c422bfed356b838827b1bad954cc1"
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "2480160064547b77b76b46be812b6380a902b0ca531f6568a90d39bbee65185d",
+      "state": "former"
+    }
+  ]
+}

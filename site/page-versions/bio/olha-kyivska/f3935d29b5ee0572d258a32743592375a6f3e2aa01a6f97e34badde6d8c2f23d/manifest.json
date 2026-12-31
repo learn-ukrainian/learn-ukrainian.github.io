@@ -1,0 +1,27 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/olha-kyivska",
+  "sha256": "f3935d29b5ee0572d258a32743592375a6f3e2aa01a6f97e34badde6d8c2f23d",
+  "files": {
+    "site/src/data/bio/entries/olha-kyivska/entry.json": "456dfd3c889e7eba0e466d0e3a1a2a8d7b277858ee84b3d3b7c975f5d8ce150f",
+    "site/src/data/bio/entries/olha-kyivska/obloha.webp": "773b6fc1ed97ee5cf4b1beb56f0272f051758b4504ceb1bdff0e40c234de8d79",
+    "site/src/data/bio/entries/olha-kyivska/obloha@2x.webp": "846f90ca213b02a848690278bd687401e05367d519de44378515165eed6be932",
+    "site/src/data/bio/entries/olha-kyivska/olha.webp": "d0c21e94f4475d510783f5ac5ee945eeda710ebabe5e9899a1573e3ed0a95789",
+    "site/src/data/bio/entries/olha-kyivska/olha@2x.webp": "ff2ee56c82b516b3857c81e7522a33421db8f1d82ad56e681dbb1f80b0bdee6a",
+    "site/src/data/bio/entries/olha-kyivska/palace.webp": "1505fe914444be9da62556eba5ebacab8b6939871163a4624b0ef0ffba75894c",
+    "site/src/data/bio/entries/olha-kyivska/palace@2x.webp": "623cfe83a34b65179556ee83aee3ae0a92643e3b6be5dfc9eb85b16b87ed8a79",
+    "site/src/data/bio/entries/olha-kyivska/uzh.webp": "ce77e9c4cf6534339ebf99bd9fc6101bf69506c69f2f7605b202362546b6bcfa",
+    "site/src/data/bio/entries/olha-kyivska/uzh@2x.webp": "c3f6eb38967bd7123ad168a645029f58dd8a9036d76ef1d0c63257b4e51fc8b8",
+    "site/src/data/language-checks/bio/olha-kyivska.json": "99a984200b12f2549f33f93cd6ffdbc11ec6057948416b74a8b5eefa9a9250e4",
+    "site/src/data/source-checks/bio/olha-kyivska.json": "0759513f87158d3275664f2032260e6496b06904e3b905ec802ae45914741dc9"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:oq73MHPDwnwiV57AwpzDsYDqhmzFjv7LyYWmvpEMBQM"
+}

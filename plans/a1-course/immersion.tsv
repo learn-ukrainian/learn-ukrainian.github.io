@@ -1,0 +1,7 @@
+# Only the project owner may lower a range, delay a step or drop a step.
+# Approved by the project owner on 2026-12-30.
+first_lesson	last_lesson	words_met_before	minimum	review_minimum	guidance
+10	11	80	47	75	Use Ukrainian for lesson titles, scenes, examples, exercise material, and known labels and commands. Keep Урок, Діалог, Приклад bilingual; keep other headings, exercise instructions, all explanations, lesson topic, and word meanings in English.
+12	17	100	57	75	Use Ukrainian for Урок, Діалог, Приклад and Читайте! Слухайте! from lesson 12, Вправа, Словник, Таблиця, Тема, Завдання from lesson 16, and Повторення from lesson 17. Keep exercise instructions, grammar explanations, lesson topic, word meanings, and mistake reasons in English, with a bilingual self-check in reviews.
+18	26	154	63	75	Use Ukrainian for all main headings and short fixed instructions already practised with English. Keep multi-step or unlearned instructions, Граматика, Вирази, Вимова, grammar explanations, lesson topic, word meanings, and mistake reasons in English, with a bilingual self-check in reviews.
+27	114	256	58	75	Use Ukrainian for Граматика, Вирази, Запам’ятайте! (Вимова from lesson 35), learned table headings, and practised instructions whose words are learned. Keep new grammar explanations brief in English through lesson 114, along with first-time instructions, lesson topic, word meanings, and a bilingual self-check in reviews.

@@ -1,0 +1,24 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/yurii-khmelnytskyi",
+  "selected": {
+    "version": "1.0",
+    "date": "2026-12-27",
+    "change": "Ми показали, як розходяться свідчення про рік полону Юрія Хмельницького.",
+    "sha256": "6cfea1d25bc5a4a6f46233f5549e703e4a7392b802cc91020797ba5a0d330dcb",
+    "proof": {
+      "head": "6b9b02b701b43a8b2b152a593dd316eccfdba6e0",
+      "sha256": "fc0f77f6dbab1f3aba87cdd831eeb07f98ef75760f5e8ac3c1718da7be94d845",
+      "inputs_sha256": "e2a2deacb2d2c694a16890c6e7340c4188706c269083fa8e745ea208996b9feb"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "c1ea17a460495835296120d0cceb6ab8ceebb7f236741ae4432a8a8ce444f9f9",
+      "state": "former"
+    }
+  ]
+}

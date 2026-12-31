@@ -94,3 +94,19 @@ Final Markdown SHA-256 `497fca1845aeb47aeea713cafa2b131ae3aaf25fad4e7c97d36de5a8
 | 134 | Suspilne identifies the founder of Dzyga. The inscription records projects without restricting them to the arts. |
 
 The checker also returned VESUM matches for 286/286 submitted forms from the changed lines. [Reader and language notes](readers.md) cover the full page, including uncertainty outside the marked glossary.
+
+## Draft 1.1 · [#15215](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15215)
+
+The [source register](sources.md) lists the evidence for ГР1–ГР8. Note 43 now identifies all four world events.
+The transcript limits Donii’s role to the action and gives no five-minute limit for the minister.
+The placard and the resolution concern conscription. The autumn date belongs to the Vilnius agreement,
+the spring date to the public demands. Kravchuk’s denial concerns broadcasts.
+
+The museum’s account and the resignation letter can both be true. The eyewitness question moves with
+note 45. Kipiani distinguishes the report of mines from the result of the search. These findings
+supersede the earlier assessments of the election dates and Honchar in the second edition above.
+
+The [passages for notes 7, 22 and 45](sources.md#passages-for-the-draft-comparison) distinguish
+what Donii expected from what happened. The 161 votes concerned adding the demands to the agenda.
+The museum reports the burning of the card. The encyclopedia mentions Honchar’s resignation,
+and the excerpt from his statement gives no account of the card.

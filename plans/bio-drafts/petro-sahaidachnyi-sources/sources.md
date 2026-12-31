@@ -262,7 +262,7 @@
 > «більше 20 тисяч козаків самого вибраного війська» — [Грушевський, т. VII, розд. VI, стор. 9](http://litopys.org.ua/hrushrus/iur70609.htm)
 > «приблизно 30-тисячне запорозьке військо на чолі з гетьманом П. Сагайдачним виступило в бойовий похід» — [Сас 2024, с. 731](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0018284.pdf#page=731)
 
-**50. Факт.** 8 липня 1618 року, у суботу, козаки зненацька вдарили на Лівни. Того самого дня фортеця впала.
+**50. Факт.** 8 липня козаки зненацька вдарили на Лівни, і того самого дня фортеця впала.
 
 > «Суботнього дня 8 липня 1618 р. козаки розпочали штурм міста.» — [Сас 2024, с. 117](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0018284.pdf#page=117)
 > «Вже до години дня 8 липня ця московська фортеця впала.» — [Сас 2024, с. 117](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0018284.pdf#page=117)

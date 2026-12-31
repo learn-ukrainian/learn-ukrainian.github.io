@@ -1,11 +1,10 @@
 import { describe, expect, test } from "vitest";
-import type { Browser } from "@playwright/test";
+import { Window } from "happy-dom";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { CHROME_STRINGS } from "@site/src/lib/i18n/chrome";
 import { formatOrigin } from "@site/src/lib/lexicon/format-origin";
 import wordAtlasCss from "@site/src/styles/word-atlas.css?raw";
-import { launchHardenedChromium } from "../../e2e/support/hardened-browser.mjs";
 import {
   articleAttribution,
   atlasLinkLookupKeys,
@@ -128,7 +127,57 @@ describe("counted stress in Atlas teaching examples", () => {
     expect(example.querySelector("cite a")?.getAttribute("href")).toBe(bookUrl);
   });
 
+  // Defect class: counted-stress correction or book attribution is hidden by CSS or missing from
+  // the complete learner article at phone (390px) or desktop (1440px) widths. Evaluated in happy-dom
+  // with the real word-atlas.css stylesheet instead of cold-launching Chrome in a unit worker.
   test("the complete learner article shows the correction and attribution at phone and desktop widths", async () => {
+    type WindowElement = NonNullable<ReturnType<Window["document"]["querySelector"]>>;
+    type WindowNode = WindowElement["childNodes"][number];
+
+    function isElementHidden(win: Window, el: WindowElement): boolean {
+      if (el.hasAttribute("hidden") || el.getAttribute("aria-hidden") === "true") return true;
+      const style = win.getComputedStyle(el);
+      if (style.display === "none") return true;
+      if (style.visibility === "hidden" || style.visibility === "collapse") return true;
+      if (style.opacity !== "" && Number(style.opacity) === 0) return true;
+      if (style.fontSize === "0px") return true;
+      if (
+        /^rect\(\s*0(?:px)?\s*,\s*0(?:px)?\s*,\s*0(?:px)?\s*,\s*0(?:px)?\s*\)$/i.test(style.clip)
+        || style.clipPath === "inset(50%)"
+      ) {
+        return true;
+      }
+      if ((style.width === "0px" || style.height === "0px") && style.overflow === "hidden") return true;
+      return false;
+    }
+
+    function visibleText(win: Window, root: WindowElement | null): string {
+      if (!root) return "";
+      const parts: string[] = [];
+      const visit = (node: WindowNode) => {
+        if (node.nodeType === 3) {
+          if (node.textContent) parts.push(node.textContent);
+          return;
+        }
+        if (node.nodeType !== 1) return;
+        const el = node as unknown as WindowElement;
+        const tag = el.tagName.toUpperCase();
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEMPLATE") return;
+        if (isElementHidden(win, el)) return;
+        for (const child of Array.from(el.childNodes)) visit(child);
+      };
+      visit(root);
+      return parts.join("").replace(/\s+/g, " ").trim();
+    }
+
+    function isVisibleInWindow(win: Window, el: WindowElement | null): boolean {
+      if (!el || !el.isConnected) return false;
+      for (let current: WindowElement | null = el; current; current = current.parentElement) {
+        if (isElementHidden(win, current)) return false;
+      }
+      return visibleText(win, el).length > 0;
+    }
+
     const replays = archivedExamples.map(({ lemma, original, corrected }) => ({
       url: `http://localhost/lexicon/${encodeURIComponent(lemma)}/`,
       html: `<!doctype html><html lang="uk"><head><meta charset="utf-8">
@@ -137,35 +186,54 @@ describe("counted stress in Atlas teaching examples", () => {
       original,
       corrected,
     }));
-    const browser: Browser = await launchHardenedChromium();
-    try {
-      for (const device of [
-        { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
-        { viewport: { width: 1440, height: 900 } },
-      ]) {
-        const page = await browser.newPage(device);
-        await page.route("**/*", (route) => {
-          const replay = replays.find(({ url }) => url === route.request().url());
-          return replay ? route.fulfill({ contentType: "text/html; charset=utf-8", body: replay.html }) : route.abort();
+
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 1440, height: 900 },
+    ]) {
+      for (const { url, html, original, corrected } of replays) {
+        const win = new Window({
+          url,
+          width: viewport.width,
+          height: viewport.height,
+          settings: {
+            disableCSSFileLoading: true,
+            disableJavaScriptFileLoading: true,
+            disableIframePageLoading: true,
+          },
         });
-        for (const { url, original, corrected } of replays) {
-          await page.goto(url);
-          const example = page.locator("[data-word-atlas] .example-item");
-          expect(await example.count()).toBe(1);
-          expect(await example.locator(".example-uk").isVisible()).toBe(true);
-          expect(await example.locator(".example-uk").innerText()).toBe(corrected);
-          expect(await example.locator(".example-en").innerText()).toBe(original.en);
-          expect(await example.getByText("Наголос виправлено", { exact: false }).isVisible()).toBe(true);
-          expect(await example.getByRole("link", { name: "1000 Most Useful Ukrainian Words" }).isVisible()).toBe(true);
-          expect(await example.innerText()).toContain(original.locator);
-          expect(await example.innerText()).not.toContain(original.uk);
+        try {
+          win.document.write(html);
+          win.document.close();
+          expect(win.matchMedia("(max-width: 720px)").matches).toBe(viewport.width <= 720);
+          const examples = win.document.querySelectorAll("[data-word-atlas] .example-item");
+          expect(examples).toHaveLength(1);
+          const example = examples[0];
+          const exampleUk = example.querySelector(".example-uk");
+          const exampleEn = example.querySelector(".example-en");
+          expect(isVisibleInWindow(win, exampleUk)).toBe(true);
+          expect(visibleText(win, exampleUk)).toBe(corrected);
+          expect(visibleText(win, exampleEn)).toBe(original.en);
+          const correctionNote = Array.from(example.querySelectorAll("*")).find(
+            (el) =>
+              visibleText(win, el).includes("Наголос виправлено")
+              && !Array.from(el.children).some((child) => visibleText(win, child).includes("Наголос виправлено")),
+          ) ?? null;
+          expect(isVisibleInWindow(win, correctionNote)).toBe(true);
+          const bookLinks = Array.from(example.querySelectorAll('a[href], [role="link"]')).filter(
+            (el) => (el.getAttribute("aria-label") ?? visibleText(win, el)).trim() === "1000 Most Useful Ukrainian Words",
+          );
+          expect(bookLinks).toHaveLength(1);
+          expect(isVisibleInWindow(win, bookLinks[0])).toBe(true);
+          const exampleText = visibleText(win, example);
+          expect(exampleText).toContain(original.locator);
+          expect(exampleText).not.toContain(original.uk);
+        } finally {
+          await win.happyDOM.close();
         }
-        await page.close();
       }
-    } finally {
-      await browser.close();
     }
-  }, 30_000);
+  });
 });
 
 describe("formatPos", () => {
@@ -1751,7 +1819,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
     expect(view.heritageBoxes.yellow).toBeUndefined();
     expect(view.statusBadges.map((badge) => badge.label)).not.toContain("Калькове застереження");
     expect(view.styleNotes).toContain(
-      "Запис Атласу подає «бути» як заміну для «являтися» (лише в значенні: to be / constitute). Примітка запису: calque only in copular use. Застереження стосується «являтися», а не цього слова. Витягу з нормативного джерела, який установлював би цю заміну та її обсяг, запис не містить. Посилання запису: avramenko-9, zabolotnyi-9.",
+      "Запис Атласу подає «бути» як заміну для «являтися» (лише в значенні: to be / constitute). Примітка запису: calque only in copular use. Застереження стосується «являтися», а не цього слова. Посилання запису: avramenko-9, zabolotnyi-9.",
     );
     const html = renderWordAtlasArticle(props);
     expect(html).not.toContain('data-severity="yellow"');
@@ -1759,7 +1827,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
   });
 
   // D03: the stored sense split (law vs volcano) must survive on the replacement's page.
-  test("reverse note for чинний keeps the law/volcano distinction and unknown normative support", () => {
+  test("reverse note for чинний keeps the law/volcano distinction without a technical disclaimer", () => {
     const props = heritageEntry("чинний", {
       classification: "standard",
       attestations: [{ source: "VESUM", ref: "чинний", detail: "lemma match (32 forms)" }],
@@ -1779,7 +1847,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
     const notes = view.styleNotes.join(" ");
     expect(notes).toContain("діючий закон → чинний закон");
     expect(notes).toContain("діючий вулкан → активний вулкан");
-    expect(notes).toContain("Витягу з нормативного джерела, який установлював би цю заміну та її обсяг, запис не містить.");
+    expect(notes).not.toContain("Витягу з нормативного джерела, який установлював би цю заміну та її обсяг, запис не містить.");
     expect(notes).not.toContain("рекомендований відповідник");
     expect(view.heritageBoxes.yellow).toBeUndefined();
     const html = renderWordAtlasArticle(props);
@@ -1878,10 +1946,8 @@ describe("usage-label scope on entry pages (#9603)", () => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(Array.from(doc.querySelectorAll(".en-term q")).map((q) => q.textContent)).toEqual(["to switch over ", "to switch"]);
     expect(doc.querySelector(".en-term .atlas-muted")?.textContent).toBe("(примітка Атласу: «Russian calque; standard Ukrainian: перемкнути»; обсяг застереження не встановлено)");
-    // #9603 F3: unresolved alternatives without source proof are Atlas suggestions, never a reference source's.
-    expect(styleNotesHtml(html)).toContain(
-      "<p>Атлас пропонує відповідники, не звірені з джерелом: перемкнути, перемикнути. Перевіреного витягу з джерела запис не містить, тому слово не позначено як русизм або кальку.</p>",
-    );
+    expect(styleNotesHtml(html)).toBe("");
+    expect(html).not.toMatch(/Морфологічна тінь|не звірені з джерелом/u);
     expect(html).not.toContain("Довідкові джерела");
     expect(html).not.toContain("Джерело не визначає");
     // The whole render, including quotations, must not re-expose the raw claim.
@@ -1916,19 +1982,15 @@ describe("usage-label scope on entry pages (#9603)", () => {
     },
   };
 
-  test("виглядати Style Notes qualify the stored note and offer alternatives as Atlas suggestions", () => {
+  test("виглядати keeps sense scope without presenting an unchecked proposal", () => {
     const props = heritageEntry("виглядати", VYHLIADATY_STATUS, { gloss: "to look, to appear" });
     const view = buildWordAtlasArticleView(props.record, "test", "test");
     expect(view.heritageBoxes.usageLabel).toMatchObject({ scope: "sense", authority: [] });
-    expect(view.styleNotes).toEqual([
-      "Примітка Атласу, не підтверджена витягом із джерела: Грінченко/СУМ-20 attest 'look; peer out'; calque only when 'виглядає' replaces 'здається' (= it seems). Атлас пропонує відповідники, не звірені з джерелом: здаватися, видаватися.",
-    ]);
-    const notes = styleNotesHtml(renderWordAtlasArticle(props));
-    expect(notes).toContain("<p>Примітка Атласу, не підтверджена витягом із джерела: Грінченко/СУМ-20 attest");
-    expect(notes).not.toMatch(/<p>Грінченко|Нейтральні відповідники|радить/u);
+    expect(view.styleNotes).toEqual([]);
+    expect(styleNotesHtml(renderWordAtlasArticle(props))).toBe("");
   });
 
-  test("a stored calque_warning.detail is Atlas commentary in Style Notes (no actual DB row carries one)", () => {
+  test("a stored calque_warning.detail alone cannot condemn a lemma", () => {
     const view = buildWordAtlasArticleView(
       heritageEntry("синтетичний", {
         classification: "standard",
@@ -1937,9 +1999,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
       "test",
       "test",
     );
-    expect(view.styleNotes).toEqual([
-      "Примітка Атласу, не підтверджена витягом із джерела: калька з російської в усіх значеннях.",
-    ]);
+    expect(view.styleNotes).toEqual([]);
   });
 
   test("source proof with unresolved scope is attributed to its source, distinct from no proof (бажаючий)", () => {
@@ -1950,10 +2010,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
     const view = buildWordAtlasArticleView(props.record, "test", "test");
     expect(view.heritageBoxes.usageLabel).toMatchObject({ scope: "unresolved", reason: "curated_kind_without_scope" });
     const proof = "Джерело (antonenko-davydovych-yak-my-hovorymo_p099, 11-klas-ukrajinska-mova-avramenko-2019_s0074) радить: охочий.";
-    expect(view.styleNotes).toContain(`Примітка Атласу, не підтверджена витягом із джерела: use охочий. ${proof}`);
-    expect(view.styleNotes).toContain(
-      `${proof} Запис Атласу не встановлює, чи це стосується всього слова, окремого значення чи сполучення, тому слово не позначено як русизм або кальку.`,
-    );
+    expect(view.styleNotes).toEqual([proof]);
     // A sense caution with admitted proof offers only the checked chunk's endorsed form.
     const sense = buildWordAtlasArticleView(
       heritageEntry("являтися", {
@@ -1964,7 +2021,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
       "test",
     );
     expect(sense.styleNotes).toEqual([
-      "Примітка Атласу, не підтверджена витягом із джерела: copular use. Джерело (9-klas-ukrajinska-mova-avramenko-2017_s0159) радить: бути.",
+      "Джерело (9-klas-ukrajinska-mova-avramenko-2017_s0159) радить: бути.",
     ]);
   });
 
@@ -1990,16 +2047,12 @@ describe("usage-label scope on entry pages (#9603)", () => {
     const html = renderWordAtlasArticle(props);
     expect(view.heritageBoxes.usageLabel.authority).toEqual([]);
     expect(html).toContain("а не слова загалом");
-    expect(html).toContain("У цьому вжитку Атлас пропонує (без звірки з джерелом): близько.");
-    expect(styleNotesHtml(html)).toContain(
-      "<p>Примітка Атласу, не підтверджена витягом із джерела: calque only before approximate quantities. Атлас пропонує відповідники, не звірені з джерелом: близько.</p>",
-    );
-    expect(html).toContain("Перевіреного витягу з нормативного джерела запис не містить.");
-    expect(html).toContain("Посилання запису Атласу, не звірені з джерелом: grinchenko, litvinova-7, zabolotnyi-7, ua-gec.");
+    expect(html).not.toMatch(/без звірки|запис не містить|litvinova-7|з джерелом: близько/u);
+    expect(styleNotesHtml(html)).not.toContain("calque only before");
     expect(html).not.toMatch(/Джерело:[^<]*(litvinova|zabolotnyi)/u);
   });
 
-  test("a sense-restricted record without current proof names its references, not an authority (рахувати)", () => {
+  test("a sense-restricted record without current proof keeps unchecked references internal (рахувати)", () => {
     const props = heritageEntry("рахувати", {
       classification: "standard",
       curated_calque: {
@@ -2011,8 +2064,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
       },
     });
     const html = renderWordAtlasArticle(props);
-    expect(html).toContain("Перевіреного витягу з нормативного джерела запис не містить.");
-    expect(html).toContain("Посилання запису Атласу, не звірені з джерелом: grinchenko, grok-3098.");
+    expect(html).not.toMatch(/запис не містить|grok-3098|не звірені/u);
   });
 
   // Round 3: the actual stored records of the four repaired controls.
@@ -2185,7 +2237,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
   });
 
   // D01: the actual stored слідуючий record; the avoid list and the stored note are not authority.
-  test("avoid-listed слідуючий without headword-bound evidence keeps its guidance as qualified notes", () => {
+  test("avoid-list membership alone cannot supply advice or a morphological diagnosis", () => {
     const props = heritageEntry(
       "слідуючий",
       {
@@ -2213,18 +2265,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
     expect(view.heritageBoxes.red).toBeUndefined();
     expect(view.heritageBoxes.usageLabel).toMatchObject({ scope: "unresolved", reason: "no_headword_bound_evidence" });
     expect(view.statusBadges.map((badge) => badge.className)).not.toContain("heritage-warn");
-    const notes = view.styleNotes.join(" ");
-    expect(notes).toContain("Слово внесено до переліку Атласу «суржик, якого слід уникати».");
-    expect(notes).toContain(
-      "Атлас пропонує відповідники, не звірені з джерелом: наступний, черговий, дальший. Перевіреного витягу з джерела запис не містить",
-    );
-    expect(notes).toContain("Примітка Атласу, не підтверджена витягом із джерела: рос. следующий; use наступний for 'next'.");
-    expect(notes).not.toContain("Нейтральні відповідники");
-    expect(notes).toContain(
-      "Посилання запису Атласу, не звірене з джерелом (9-klas-ukrajinska-mova-voron-2017_s0232): следующий — тут: наступний",
-    );
-    expect(notes).not.toContain("Витяг із джерела");
-    expect(notes).toContain("Примітка Атласу, не підтверджена витягом із джерела: У значенні");
+    expect(view.styleNotes).toEqual([]);
     const html = renderWordAtlasArticle(props);
     expect(html).not.toContain('data-severity="red"');
     expect(html).not.toContain("ненормативну");
@@ -2383,7 +2424,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
     });
     const notes = buildWordAtlasArticleView(props.record, "test", "test").styleNotes;
     expect(notes).toContain(
-      "Запис Атласу подає «слово» як заміну для «по словах» (у сполученні). Застереження стосується «по словах», а не цього слова. Витягу з нормативного джерела, який установлював би цю заміну та її обсяг, запис не містить.",
+      "Запис Атласу подає «слово» як заміну для «по словах» (у сполученні). Застереження стосується «по словах», а не цього слова.",
     );
     expect(notes.join(" ")).toContain("як заміну для «словечко» (лише в окремому значенні). Примітка запису: лише в розмові.");
     expect(notes.join(" ")).toContain("як заміну для «слово-калька». Застереження стосується «слово-калька»");
@@ -2407,7 +2448,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
     expect(html).not.toMatch(/радить: брати\./u);
   });
 
-  test("an avoid-listed record with a contextual scope keeps the list as provenance and offers its replacements", () => {
+  test("avoid-list membership does not broaden a contextual caution", () => {
     const props = heritageEntry(
       "рахувати",
       {
@@ -2423,11 +2464,10 @@ describe("usage-label scope on entry pages (#9603)", () => {
       { primary_source: "surzhyk_to_avoid" },
     );
     const notes = buildWordAtlasArticleView(props.record, "test", "test").styleNotes.join(" ");
-    expect(notes).toContain("Слово внесено до переліку Атласу «суржик, якого слід уникати».");
-    expect(notes).toContain("Атлас пропонує відповідники: вважати; чи стосується це всього слова");
+    expect(notes).not.toMatch(/суржик|Атлас пропонує|вважати/u);
   });
 
-  test("unresolved notes skip stored citations without a locator and use the §6 Atlas note", () => {
+  test("unchecked locators and legacy editorial advice stay internal", () => {
     const props = heritageEntry("слідуючий", {
       classification: "russianism",
       is_russianism: true,
@@ -2442,8 +2482,7 @@ describe("usage-label scope on entry pages (#9603)", () => {
     });
     const notes = buildWordAtlasArticleView(props.record, "test", "test").styleNotes;
     expect(notes.join(" ")).not.toContain("без локатора");
-    expect(notes).toContain("Посилання запису Атласу, не звірене з джерелом (voron-9): наступний урок.");
-    expect(notes).toContain("Примітка Атласу, не підтверджена витягом із джерела: Кажіть «наступний».");
+    expect(notes).toEqual([]);
   });
 
   // D06: VESUM attests morphology only.
@@ -2834,7 +2873,7 @@ print(json.dumps(build_new_atlas_entry("fixture phrase", "noun", 'first / second
     }));
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(Array.from(doc.querySelectorAll(".en-term")).map((term) => term.textContent)).toEqual([
-      "first Джерело: невідоме · Книга невідома", "retained Джерело: невідоме · Книга невідома",
+      "first", "retained",
     ]);
     expect(doc.querySelector(".translation-block cite")).toBeNull();
     expect(doc.querySelector(".translation-block a")).toBeNull();
@@ -2846,7 +2885,7 @@ print(json.dumps(build_new_atlas_entry("fixture phrase", "noun", 'first / second
     }));
     const term = new DOMParser().parseFromString(html, "text/html").querySelector(".en-term");
     expect(term?.querySelector("q")).toBeNull();
-    expect(term?.textContent).toBe("примітка Атласу: радять «next»; обсяг застереження не встановлено Джерело: невідоме · Книга невідома");
+    expect(term?.textContent).toBe("примітка Атласу: радять «next»; обсяг застереження не встановлено");
     expect(html).not.toContain("avoid: next");
   });
 });

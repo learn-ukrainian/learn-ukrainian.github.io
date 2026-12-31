@@ -32,6 +32,7 @@ import argparse
 import json
 import re
 import sys
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -62,6 +63,7 @@ if str(PROJECT_ROOT / "scripts") not in sys.path:
 
 from scripts.verification.vesum import (
     InspectionStatus,
+    find_bad_forms,
     inspect_word,
     verify_words,
 )
@@ -187,7 +189,9 @@ def check_word_in_vesum(word: str, db_path: Path | str | None = None) -> bool:
 
     def attested(form: str) -> bool:
         return bool(verify_word(form, db_path=db_path)) or (
-            form.lower() != form and bool(verify_word(form.lower(), db_path=db_path))
+            form[:1].isupper()
+            and not find_bad_forms([form], db_path=db_path).get(form)
+            and bool(verify_word(form.lower(), db_path=db_path))
         )
 
     results = []
@@ -1031,23 +1035,32 @@ def ground_with_sources(
     vesum_db_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Preserve the offline caller's target attestation against VESUM."""
-    # 1. Target morphology check in VESUM
+    from learn_ukrainian_v4_runtime.sources_handlers import lookup_forms
+
     target_clean = target.strip()
     target_tokens = [t.strip(",.?!;:\"'«»") for t in target_clean.split() if t.strip()]
     target_in_vesum = False
     target_status = "UNKNOWN"
     target_analyses: list[dict[str, Any]] = []
 
-    try:
+    used: dict[str, str] = {}
+
+    def verify(forms: list[str]) -> dict[str, list[dict]]:
         if len(target_tokens) == 1:
-            target_analyses = verify_word(target_tokens[0], db_path=vesum_db_path)
-            if target_analyses:
-                target_in_vesum = True
-                target_status = "CLEAN"
-            else:
+            return {form: verify_word(form, db_path=vesum_db_path) for form in forms}
+        return verify_words(forms, db_path=vesum_db_path)
+
+    try:
+        if target_tokens:
+            results, bad, used = lookup_forms(target_tokens, verify, partial(find_bad_forms, db_path=vesum_db_path))
+            target_in_vesum = all(results[t] for t in target_tokens)
+            target_status = "CLEAN" if target_in_vesum else "PARTIAL_OR_NOT_FOUND"
+            target_analyses = [a for t in target_tokens for a in results[t]]
+            if len(target_tokens) == 1 and not target_in_vesum:
                 try:
-                    insp = inspect_word(target_tokens[0], db_path=vesum_db_path)
-                    target_in_vesum = insp.status not in (
+                    token = target_tokens[0]
+                    insp = inspect_word(used.get(token, token), db_path=vesum_db_path)
+                    target_in_vesum = not bad and insp.status not in (
                         InspectionStatus.NOT_FOUND,
                         InspectionStatus.UNAVAILABLE,
                     )
@@ -1056,11 +1069,6 @@ def ground_with_sources(
                 except Exception:
                     target_in_vesum = False
                     target_status = "NOT_FOUND"
-        elif len(target_tokens) > 1:
-            v_res = verify_words(target_tokens, db_path=vesum_db_path)
-            target_in_vesum = all(bool(v_res.get(t)) for t in target_tokens)
-            target_status = "CLEAN" if target_in_vesum else "PARTIAL_OR_NOT_FOUND"
-            target_analyses = [a for t in target_tokens for a in v_res.get(t, [])]
     except Exception as exc:
         target_status = f"ERROR: {exc}"
         target_in_vesum = False  # fail-closed on VESUM exception
@@ -1071,6 +1079,7 @@ def ground_with_sources(
             "in_vesum": target_in_vesum,
             "status": target_status,
             "analyses": target_analyses,
+            **({"lowercase_forms": used} if used else {}),
         },
     }
 
@@ -1147,15 +1156,17 @@ def audit_card_ambiguity(
         # Deterministic offline fallback using Sources/VESUM grounding
         if vesum_db and Path(vesum_db).exists():
             g = ground_with_sources(target=target, vesum_db_path=vesum_db)
-            t_ok = g.get("target", {}).get("in_vesum", False)
+            grounding = g.get("target", {})
+            t_ok = grounding.get("in_vesum", False)
             if not t_ok:
                 verdict = "fail_broken"
-                findings = [f"Target '{target}' not attested in VESUM morphological dictionary"]
+                reason = "marked bad" if grounding.get("status") == "KNOWN_INVALID" else "not attested"
+                findings = [f"Target '{target}' {reason} in VESUM morphological dictionary"]
                 violations.append(
                     {
                         "type": "CARD_BROKEN",
                         "item": cid,
-                        "message": f"Target '{target}' not attested in VESUM",
+                        "message": f"Target '{target}' {reason} in VESUM",
                     }
                 )
             else:
@@ -1163,6 +1174,8 @@ def audit_card_ambiguity(
                 findings = [
                     "Semantic ambiguity validation unavailable offline; morphological attestation verified via VESUM"
                 ]
+            for original, form in grounding.get("lowercase_forms", {}).items():
+                findings.append(f"VESUM used lowercase form '{form}' for '{original}'.")
             model_used = "deterministic-vesum-grounding"
         else:
             verdict = "unverified_offline"

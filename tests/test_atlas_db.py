@@ -412,3 +412,227 @@ def test_enrolled_route_cannot_reactivate_bundled_or_unbound_content(tmp_path, m
     with pytest.raises(ValueError, match="Stage A"):
         atlas_db.migrate_manifest(path, db)
     assert not db.exists()
+
+
+def test_migration_uses_attested_readings_instead_of_checker_gloss(tmp_path):
+    """The release copies an already enriched asset, bypassing enrich_entry."""
+    path = tmp_path / "source.json"
+    db = tmp_path / "fixture.db"
+    marked = [{"form": "просвітителі", "marker": "rare", "label": "множина, знахідний"}]
+    gloss = "enlightener (Russian calque; standard Ukrainian: просвітник)"
+    entry = {
+        "lemma": "просвітитель", "url_slug": "просвітитель", "pos": "noun",
+        "enrichment_version": 2, "gloss": gloss, "calque_warning": {"is_calque": True},
+        "heritage_status": {"classification": "calque", "russian_shadow": True, "vesum_attested": True,
+                            "calque_warning": {"standard_alternatives": ["просвітник"]}},
+        "enrichment": {
+            "meaning": {"definitions": [gloss], "source": "Культура слова"},
+            "translation": {"en": [gloss], "source": "learner_english_gloss"},
+            "literary_attestation": {"text": "просвітниками", "source": "Культура слова"},
+            "morphology": {"source": "VESUM", "marked_forms": marked},
+        },
+    }
+    path.write_text(json.dumps({"entries": [entry]}))
+    atlas_db.migrate_manifest(path, db)
+    with sqlite3.connect(db) as conn:
+        payload = json.loads(conn.execute("SELECT payload_json FROM article_payloads").fetchone()[0])
+        assert conn.execute("SELECT gloss, heritage_classification FROM articles").fetchone() == (
+            payload["gloss"], "standard",
+        )
+    assert json.loads(path.read_text()) == {"entries": [entry]}
+    assert "calque" not in payload["gloss"].lower()
+    assert not payload.get("calque_warning")
+    assert not payload["heritage_status"].get("calque_warning")
+    assert not payload["heritage_status"]["russian_shadow"]
+    block = payload["enrichment"]
+    assert block["morphology"]["marked_forms"] == marked
+    assert len(block["meaning"]["definitions"]) == 2
+    assert block["meaning"]["definitions"][0].startswith("іст.")
+    assert "просвітитель" in block["literary_attestation"]["text"]
+    assert block["literary_attestation"]["chunk_id"] == "5d735322_c0004"
+    assert block["translation"]["source"] == "dmklinger"
+    assert len(block["translation"]["en"]) == 3
+
+
+def test_migration_separates_reviewed_synonyms_from_suggestions_and_comparisons(tmp_path):
+    path = tmp_path / "source.json"
+    db = tmp_path / "fixture.db"
+    entries = []
+    for lemma, source, items in [
+        ("давання", "curated authentic synonyms", ["подача"]),
+        ("сердечний", "curated authentic synonyms", ["щирий"]),
+        ("ряд", "curated standard alternatives", ["низка", "кілька", "чимало"]),
+        ("бронювання", "Ukrajinet WordNet: gated synset → залучення", ["залучення"]),
+        ("промисловість", "Словник синонімів української мови", ["промисловий", "індустрія"]),
+    ]:
+        section = {"items": items, "source": source, "source_urls": ["https://example.test/dict"]}
+        entries.append({
+            "lemma": lemma, "url_slug": lemma, "pos": "adjective" if lemma == "сердечний" else "noun",
+            "enrichment_version": 2, "sections": {"synonyms": section},
+        })
+    section["synsets"] = [{"id": i, "members": [{"lemma": item}]} for i, item in enumerate(items)]
+    path.write_text(json.dumps({"entries": entries}))
+    atlas_db.migrate_manifest(path, db)
+    with sqlite3.connect(db) as conn:
+        sections = {s: json.loads(p).get("sections", {}) for s, p in conn.execute(
+            "SELECT slug, payload_json FROM article_payloads"
+        )}
+    assert "synonyms" not in sections["давання"]
+    assert "synonyms" not in sections["бронювання"]
+    assert sections["ряд"]["synonyms"]["items"] == ["низка"]
+    assert set(sections["сердечний"]["synonyms"]["items"]) == {"щирий", "задушевний"}
+    restored = sections["сердечний"]["synonyms"]
+    assert "https://example.test/dict" in restored["source_urls"]
+    assert "https://lcorp.ulif.org.ua/dictua" in restored["source_urls"]
+    assert "curated authentic synonyms" in restored["source"]
+    assert "Словники України" in restored["source"]
+    assert "→ задушевний" in restored["source"]
+    assert sections["промисловість"]["synonyms"]["items"] == ["індустрія"]
+    assert sections["промисловість"]["synonyms"]["synsets"] == section["synsets"][1:]
+
+
+def test_review_does_not_override_other_senses_or_subsequent_source_revisions():
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = {
+        "lemma": "ряд", "url_slug": "ряд", "pos": "noun", "enrichment_version": 2,
+        "sections": {"synonyms": {"items": ["ланцюг"], "source": "curated standard alternatives"}},
+    }
+    for change in ({"pos": "verb"}, {"lemma": "інше"}, {"enrichment_version": 3}):
+        revised = {**entry, **change}
+        assert project_article(revised) == revised
+
+
+def test_legacy_avoid_gloss_keeps_the_supported_sense_and_citation():
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = {
+        "lemma": "слідуючий", "url_slug": "слідуючий", "pos": "adj", "enrichment_version": 2,
+        "gloss": "avoid: наступний", "primary_source": "surzhyk_to_avoid",
+        "enrichment": {"literary_attestation": {"chunk_id": "fd7ac70f_c0052"}},
+    }
+    projected = project_article(entry)
+    assert projected["gloss"] == "next"
+    note, = projected["sections"]["usage_notes"]["items"]
+    assert "наступний" in note["text"]
+    assert "Глазова" in note["source"] and "218" in note["source"]
+    assert project_article(projected) == projected
+    assert projected["enrichment"] == entry["enrichment"]
+    assert entry["gloss"] == "avoid: наступний"
+
+
+@pytest.mark.parametrize(("lemma", "pos", "terms"), [
+    ("хотя", "particle", ["хоча"]),
+    ("міроприємство", "noun", ["захід"]),
+    ("слідуючий", "adj", ["дальший", "наступний", "черговий"]),
+])
+def test_corrections_and_wrong_sense_are_not_lexical_synonyms(lemma, pos, terms):
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = {
+        "lemma": lemma, "pos": pos, "enrichment_version": 2,
+        "sections": {"synonyms": {"items": terms, "source": "curated standard alternatives"}},
+        "heritage_status": {"curated_calque": {"corrections": terms}},
+    }
+    projected = project_article(entry)
+    assert "synonyms" not in projected["sections"]
+    assert projected["heritage_status"] == entry["heritage_status"]
+
+
+def test_conflicting_parts_of_speech_cannot_certify_a_standard_reading():
+    """ULIF во 45457 is a preposition, 7621 a canton. Neither attests the interjection."""
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = {
+        "lemma": "во", "pos": "interjection", "enrichment_version": 2,
+        "calque_warning": {"is_calque": True},
+        "heritage_status": {"classification": "russianism", "calque_warning": {"standard_alternatives": ["в"]}},
+    }
+    projected = project_article(entry)
+    assert projected["heritage_status"]["classification"] == "unknown"
+    assert not projected["heritage_status"].get("vesum_attested")
+    assert not projected.get("calque_warning")
+
+
+def test_migration_binds_flat_and_grouped_synonyms_to_the_same_senses(tmp_path):
+    path = tmp_path / "source.json"
+    db = tmp_path / "fixture.db"
+    stale = {
+        "source": "renamed", "items": ["будова", "unverified"],
+        "synsets": [{"id": 8, "gloss": {"text": "old"}, "members": [{"lemma": "unverified"}]}],
+    }
+    unrelated = {"items": ["other"], "source": "fixture"}
+    entries = [
+        {"lemma": word, "url_slug": slug, "pos": "noun", "enrichment_version": 3,
+         "sections": {"synonyms": stale, "antonyms": unrelated}}
+        for word, slug in [("будівля", "будівля"), ("в'язниця", "в-язниця"), ("other", "other")]
+    ]
+    path.write_text(json.dumps({"entries": entries}))
+    atlas_db.migrate_manifest(path, db)
+    with sqlite3.connect(db) as conn:
+        sections = {s: json.loads(p)["sections"] for s, p in conn.execute(
+            "SELECT slug, payload_json FROM article_payloads"
+        )}
+        stored = {s: json.loads(p) for s, p in conn.execute(
+            "SELECT slug, payload_json FROM enrichment WHERE section = 'synonyms'"
+        )}
+    assert sections["other"]["synonyms"] == stale
+    assert all(section["antonyms"] == unrelated for section in sections.values())
+    assert "synonyms" not in sections["в-язниця"]
+    assert "в-язниця" not in stored
+    scoped = sections["будівля"]["synonyms"]
+    assert scoped == stored["будівля"]
+    assert scoped["items"] == [m["lemma"] for g in scoped["synsets"] for m in g["members"]] == ["будова"]
+    group, = scoped["synsets"]
+    assert "споруда для житла" in group["gloss"]["text"]
+    assert group["evidence"].startswith("ulif:section:")
+
+
+def test_missing_or_incomplete_synonym_registry_cannot_expose_inherited_links(tmp_path, monkeypatch):
+    from scripts.lexicon import article_evidence
+
+    path = tmp_path / "missing.json"
+    monkeypatch.setattr(article_evidence, "_SENSES", path)
+    entry = {"lemma": "будівля", "url_slug": "будівля", "pos": "noun",
+             "sections": {"synonyms": {"items": ["unverified"], "source": "old"}}}
+    article_evidence._synonym_senses.cache_clear()
+    with pytest.raises(FileNotFoundError):
+        article_evidence.project_article(entry)
+    for malformed in ("{}", "null", "[]"):
+        path.write_text(malformed)
+        with pytest.raises(ValueError):
+            article_evidence.project_article(entry)
+
+
+def test_prior_membership_alone_cannot_restore_an_inherited_synonym():
+    from scripts.lexicon.article_evidence import project_article
+
+    section = {"items": ["висиджування", "отримання"], "source": "Ukrajinet WordNet"}
+    entry = {"lemma": "виведення", "url_slug": "виведення", "pos": "noun",
+             "enrichment_version": 2, "sections": {"synonyms": section}}
+    assert "synonyms" not in project_article(entry)["sections"]
+    assert entry["sections"]["synonyms"] == section
+
+
+def test_inherited_enrichment_and_stress_readings_cannot_bypass_article_scope():
+    from scripts.lexicon.article_evidence import project_article
+
+    stale = {"source": "legacy", "items": ["unverified"]}
+    reading = {"sections": {"synonyms": stale, "antonyms": {"items": ["other"]}}}
+    entry = {"lemma": "будівля", "url_slug": "будівля", "pos": "noun",
+             "enrichment": {"synonyms": stale}, "heteronyms": [reading]}
+    projected = project_article(entry)
+    assert "synonyms" not in projected["enrichment"]
+    assert projected["heteronyms"][0]["sections"] == {"antonyms": {"items": ["other"]}}
+    assert "synonyms" in reading["sections"]
+
+
+def test_withdrawn_synonym_credit_survives_only_for_another_citing_section():
+    from scripts.lexicon.article_evidence import project_article
+
+    stale = {"source": "legacy", "items": ["unverified"]}
+    entry = {"lemma": "будівля", "url_slug": "будівля", "pos": "noun",
+             "sections": {"synonyms": stale}, "enrichment": {"sources": ["legacy", "other"]}}
+    assert project_article(entry)["enrichment"]["sources"] == ["other"]
+    entry["sections"]["antonyms"] = {"source": "legacy", "items": ["other"]}
+    assert project_article(entry)["enrichment"]["sources"] == ["legacy", "other"]

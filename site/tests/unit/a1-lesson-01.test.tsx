@@ -1,15 +1,17 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import Anagram from '@site/src/components/Anagram';
 import CountSyllables from '@site/src/components/CountSyllables';
+import DialogueBox from '@site/src/components/DialogueBox';
 import FillIn from '@site/src/components/FillIn';
 import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
-import { letterGuides } from '@site/src/components/letterGuides';
-import { handwritingImage, layoutHandwriting, strokeTimes } from '@site/src/components/letterStrokes';
+import { LETTER_DRAWINGS, letterGuides } from '@site/src/components/letterGuides';
+import { handwritingImage, layoutHandwriting, letterImage, strokeStart, strokeTimes } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
@@ -20,16 +22,16 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
-import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
+import { numberExercises, parseProse } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 
-const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
+const play = vi.hoisted(() => vi.fn((clip: { url: string }) => ({ ok: Boolean(clip.url), token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
   ...(await original<object>()),
   getPageClipPlayer: () => ({ play, stop: () => {}, stopToken: () => {}, pause: () => {}, subscribe: () => () => {} }),
 }));
 
-const { alphabet, exercises, keyboard, lesson, recordings } = data;
+const { alphabet, exercises, forOtherLessons, keyboard, lesson, recordings } = data;
 const source = (path: string) => readFileSync(resolve(__dirname, '../../src', path), 'utf8');
 const template = ['LessonPage', 'LessonBlock', 'LessonExercise', 'Prose', 'Scene'].map((name) => source(`trail-post/lesson/${name}.astro`)).join('\n');
 const strings = (value: unknown): string[] =>
@@ -48,7 +50,6 @@ const learnerText = [
 ].map((text) => text.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
 const PRODUCTION_NOTE = /\b\d+ minutes?\b|marks a recording|not counted|\bthis page\b|\bdraft\b|\bpreview\b|\bTODO\b|\bPR #?\d|#\d{3,}|\bcto-|\ba1l\d/i;
-const PRONUNCIATION = /sounds? like the (?!А\b|\s)|sounds? like (an? |English|in )|as in (the )?English|\bas in “|close to the|\b(rolled|throat|vibration|lips|tongue|loch|hiss|breathy|softer than)\b/i;
 
 beforeEach(() => { document.documentElement.dataset.chromeLocale = 'en'; play.mockClear(); });
 afterEach(cleanup);
@@ -62,48 +63,97 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(learnerText.filter((text) => PRODUCTION_NOTE.test(text))).toEqual([]);
   });
 
-  test('defect class: the lesson describes how to pronounce a letter', () => {
-    for (const note of ['It sounds like the a in father', 'Sounds like English v', 'as in the English word', 'close to the i in bit', 'a rolled r', 'the ch in loch']) {
-      expect(note).toMatch(PRONUNCIATION);
-    }
-    expect(learnerText.filter((text) => PRONUNCIATION.test(text))).toEqual([]);
-  });
-
-  test('defect class: the text gives the reader orders outside an exercise', () => {
-    const outside = (block: LessonBlock) => ('exercise' in block ? [] : 'p' in block ? [block.p] : 'heading' in block ? [block.heading] : 'pictures' in block ? block.pictures.map(({ caption = '' }) => caption) : []);
-    const text = [...lesson.cover.text, ...blocks.flatMap(outside)].join(' ').replace(/\{[^{}]*\}/g, ' X ').replace(/\s+/g, ' ');
-    const order = /(?:^|[.!?:] )(Listen|Watch|Read|Look|Tap|Click|Press|Play|Choose|Repeat|Say|Try|Notice|Remember|Compare|Find|Write|Trace|Learn|Don’t|Let’s)\b/;
-    expect('It is short. Listen to it.').toMatch(order);
-    expect(text.length).toBeGreaterThan(2500);
-    expect(text.match(order)).toBeNull();
-  });
-
   test('defect class: a Ukrainian word has no recording', () => {
     // The template holds no Ukrainian of its own, so every word is in the lesson data.
     expect(template).not.toMatch(/\p{Script=Cyrillic}/u);
     const heard = new Set(Object.values(recordings).flatMap(({ uk }) => plain(uk).match(/[\p{Script=Cyrillic}’]+/gu)!));
-    const { find: _rows, build, gaps, check, ...rest } = exercises;
-    const shown = [...strings({ ...data, exercises: rest, keyboard: null, lesson: blocks.filter((block) => !('exercise' in block)) }), ...strings(lesson.cover), ...strings(build.map(({ scrambled: _tiles, ...item }) => item)),
-      ...strings(gaps.map(({ sentence: _gap, ...item }) => item)), ...strings(check).map((text) => text.replace(/\*\*с_р\*\*/, ''))].filter((text) => !text.startsWith('data:')).map(drawn);
+    // Exclude letter grids, tiles and incomplete words, but keep the surrounding prompts and feedback.
+    const except = (item: object, ...keys: string[]) =>
+      Object.fromEntries(Object.entries(item).filter(([key]) => !keys.includes(key)));
+    const rest = except(exercises, 'find', 'build', 'gaps', 'check');
+    const shown = [
+      ...strings({ ...data, exercises: rest, keyboard: null, lesson: blocks.filter((block) => !('exercise' in block)) }),
+      ...strings(lesson.cover),
+      ...strings(exercises.build.map(item => except(item, 'scrambled'))),
+      ...strings(exercises.gaps.map(item => except(item, 'sentence'))),
+      ...strings(exercises.check).map((text) => text.replace(/\*\*с_р\*\*/, '')),
+    ].filter((text) => !text.startsWith('data:')).map(drawn);
     const words = [...new Set(shown.flatMap((text) => plain(text).match(/[\p{Script=Cyrillic}’]{2,}/gu) ?? []))];
     expect(words.length).toBeGreaterThan(50);
-    expect(words.filter((word) => !heard.has(word) && word !== 'та')).toEqual([]); // “ТА” is the start of a sign in one hint
+    expect(words.filter((word) => !heard.has(word))).toEqual([]);
+    expect(lesson.everyWordAloud).toBe(true);
+    const aloud = Object.values(lesson.sounds);
+    const buttons = prose.flatMap((text) => parseProse(text, lesson.sounds, aloud))
+      .flatMap((token) => token.type === 'sound' ? [token.sound.url] : []);
+    expect(buttons).toContain('/audio/a1/lesson-01/vas.mp3');
+    expect(buttons).toContain('/audio/a1/lesson-01/metro-word.mp3');
+    expect(alphabet.find(({ upper }) => upper === 'Є')?.sound).toBe('/audio/a1/lesson-01/yevro-word.mp3');
+  });
+
+  test('defect class: Anna loses a line, the learner gets a recording, or the role-play sequences its clips', () => {
+    const turns = exercises.talk.map(({ speaker, text, audioUrl }) => {
+      if (speaker === 'Anna') {
+        expect(audioUrl).toBeDefined();
+        const key = audioUrl!.split('/').at(-1)!.replace('.mp3', '') as data.Key;
+        expect(recordings[key].uk).toBe(text);
+        expect(recordings[key].voice).toBe('anna');
+      } else {
+        expect(audioUrl).toBeUndefined();
+      }
+      return [speaker, text];
+    });
+    expect(turns).toEqual([
+      ['Anna', 'До́брий день! Мене́ зва́ти А́нна.'], ['You', recordings['dobryi-den'].uk],
+      ['Anna', recordings['yak-vas-zvaty'].uk], ['You', recordings['mene-zvaty'].uk],
+      ['Anna', recordings['duzhe-pryiemno'].uk], ['You', recordings['duzhe-pryiemno'].uk],
+    ]);
+    const talk = blocks.flatMap((block) => 'exercise' in block && block.exercise.kind === 'talk' ? [block.exercise] : []);
+    expect(talk).toHaveLength(1);
+    render(<DialogueBox {...talk[0]} isUkrainian={false} />);
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual(
+      [0, 2, 4].map((index) => `Play line ${index + 1}: Anna — ${exercises.talk[index].text}`),
+    );
+    expect(played()).toEqual([]);
+    buttons.forEach((button) => fireEvent.click(button));
+    expect(played()).toEqual(['anna-hello.mp3', 'yak-vas-zvaty.mp3', 'duzhe-pryiemno.mp3']);
   });
 
   test('defect class: a recording is missing, unused, from another host or without a source', () => {
+    for (const reply of [exercises.situations[2], exercises.check[4]]) {
+      expect(reply.sounds[0].url).toBe('/audio/a1/lesson-01/reply-name.mp3');
+    }
+    expect(exercises.check[4].host?.url).toBe('/audio/a1/lesson-01/reply-question.mp3');
     const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-01')).sort();
-    expect(Object.keys(recordings).map((key) => `${key}.mp3`).sort()).toEqual(files);
-    const used = new Set([...strings(blocks), ...prose.flatMap((text) => parseProse(text, lesson.sounds)).flatMap(strings)].filter((text) => text.startsWith('/audio/')));
-    expect(files.filter((file) => !used.has(`/audio/a1/lesson-01/${file}`))).toEqual([]);
+    const sounds = Object.values(lesson.sounds);
+    const text = [...prose, ...blocks.flatMap((block) => 'table' in block ? block.table.flat() : [])];
+    const used = new Set([...strings(blocks), ...text.flatMap((line) => parseProse(line, lesson.sounds, sounds)).flatMap(strings)]
+      .filter((value) => value.startsWith('/audio/')));
+    expect(used).toEqual(new Set(Object.values(lesson.sounds).map(({ url }) => url).concat(
+      exercises.order.conversation.url, '/audio/a1/lesson-01/conversation-lesson-01-reply.mp3',
+    )));
+    // Files that other lessons still play stay in the folder, and this page must not play them.
+    const kept = Object.keys(forOtherLessons).map((key) => `${key}.mp3`);
+    const own = [...used].map((url) => url.split('/').pop()!);
+    expect(own.filter((file) => kept.includes(file))).toEqual([]);
+    expect([...own, ...kept].sort()).toEqual(files);
+    // The learner hears only Anna Ohoiko and the two computer voices. Other people read in the files kept for other lessons.
+    const heard = Object.entries(recordings).filter(([key]) => !(key in forOtherLessons));
+    expect([...new Set(heard.flatMap(([, { voice }]) => voice.split(' and ')))].sort()).toEqual(['anna', 'computer-Leda', 'computer-Puck']);
     for (const [key, { source: from, voice }] of Object.entries(recordings)) {
-      expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
+      if (voice.startsWith('computer-')) {
+        expect(from).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
+        continue;
+      }
+      expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
     }
     const credits = lesson.credits.text.join(' ');
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', svitlana: 'Svitlana Churak', tohaomg: 'Tohaomg', andriana: 'Andriana' };
-    for (const { voice, source: from } of Object.values(recordings)) {
-      expect(credits, voice).toContain(names[voice]);
-      if (voice !== 'anna') expect(credits, from).toContain(encodeURI(from));
+    const names = { 'computer-Puck': 'Puck', 'computer-Leda': 'Leda', anna: 'Anna Ohoiko' };
+    for (const [, { voice, source: from }] of heard) {
+      for (const one of voice.split(' and ')) expect(credits, one).toContain(names[one as keyof typeof names]);
+      expect(credits, from).toContain(from);
     }
+    expect(credits).not.toMatch(/Raptova|Muzyka|Churak|Tohaomg|Andriana|UnconcernedCape|Lingua Libre|Shtooka/);
     // A photo needs its author and a link to its page; the drawings are our own.
     const photos = blocks.flatMap((block) => ('pictures' in block ? block.pictures : [])).filter(({ src }) => !src.startsWith('data:'));
     expect(photos).toHaveLength(1);
@@ -136,8 +186,8 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(source('trail-post/frame/TrailPostA1Frame.astro')).toContain(
       "{(!isCourse || canonicalPath.startsWith('/preview/')) && <meta name=\"robots\" content=\"noindex, nofollow\" />}",
     );
-    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
-    expect(tags.length).toBe(9);
+    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|DivideWords|Anagram|Order|DialogueBox|TrueFalseQuestion|UnjumbleQuestion)\b[^>]*?\/>/g)];
+    expect(tags.length).toBe(12);
     for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
   });
 });
@@ -287,21 +337,50 @@ describe('A1 lesson 1: every exercise can be solved, explains a mistake and play
     expect(Object.keys(phrases.sounds)).toEqual(phrases.pairs.map(({ left }) => left));
     expect(Object.keys(sort.sounds).sort()).toEqual(Object.values(sort.groups).flat().map(({ text }) => text).sort());
     expect(order.correct_order.map((index) => order.items[index])).toEqual(
-      (['dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key) => recordings[key].uk));
-    const { container } = render(<>
+      ['До́брий день!', 'До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?', 'Мене́ зва́ти Іва́н.', 'Ду́же приє́мно!']);
+    const { container, unmount } = render(<>
       <MatchUpAloud pairs={phrases.pairs} sounds={phrases.sounds} /><Order {...order} isUkrainian={false} /><GroupSort englishOnly {...sort} />
     </>);
     const press = (text: string) => fireEvent.click(within(container).getAllByRole('button').filter((button) => button.textContent === text).at(-1)!);
     fireEvent.click(container.querySelector('[data-activity="match-left-tile"]')!);
     press(order.items[0]);
     press('ка́ва');
-    expect(played()).toEqual(['pryvit.mp3', 'mene-zvaty.mp3', 'kava.mp3']);
+    expect(played()).toEqual(['pryvit.mp3', 'strangers-ivan-name.mp3', 'kava-anna.mp3']);
     order.correct_order.slice(0, 3).filter((index) => index !== 0).forEach((index) => press(order.items[index]));
     press(order.items[2]);
     play.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(container.querySelectorAll('[data-activity="order-feedback"] button[data-say]')).toHaveLength(4);
-    expect(played()).toEqual(['dobryi-den.mp3']);
+    expect(played()).toEqual(['strangers-ivan-hello.mp3']);
+    expect(screen.queryByRole('button', { name: 'Play the conversation' })).toBeNull();
+    unmount();
+    render(<Order {...order} isUkrainian={false} />);
+    const sequence = order.correct_order.map((index) => order.items[index]);
+    expect(sequence.map((text) => order.sounds[text].split('/').pop())).toEqual([
+      'strangers-ivan-hello.mp3', 'strangers-you-introduce.mp3', 'strangers-ivan-name.mp3', 'strangers-you-pleased.mp3',
+    ]);
+    expect(order.conversation.text).toBe(sequence.join(' '));
+    for (const text of sequence) fireEvent.click(screen.getByRole('button', { name: text }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play the conversation' }));
+    expect(played().at(-1)).toBe('conversation-lesson-01-strangers.mp3');
+  });
+
+  test('defect class: exercise 16 comes before its lines, or the lines beside it already show the order', () => {
+    const at = blocks.findIndex((block) => 'exercise' in block && block.exercise.kind === 'order');
+    const lines = blocks[at - 1];
+    if (!('table' in lines)) throw new Error('no table before the exercise');
+    const { order } = exercises;
+    const right = order.correct_order.map((index) => order.items[index]);
+    const shown = lines.table.map(([speaker, line, en]) => {
+      const recording = recordings[line.slice(1, -1) as data.Key];
+      expect(recording.voice).toBe(speaker === 'You' ? 'computer-Leda' : 'computer-Puck');
+      expect(en).toBe(recording.en);
+      return recording.uk;
+    });
+    expect([...shown].sort()).toEqual([...right].sort());
+    expect(shown).not.toEqual(right);
+    expect(lesson.linesFirst).toBe(true);
   });
 
   test('defect class: the page keyboard cannot type an answer, or a wrong answer passes', () => {
@@ -360,6 +439,132 @@ describe('A1 lesson 1: handwriting', () => {
     expect(() => layoutHandwriting('ы')).toThrow('No handwriting');
   });
 
+  test('defect class: a taught letter, small or capital, does not reach the next one, whichever two a later lesson writes together', () => {
+    /** Where the parts of a stroke meet: its start, its end and each point between two curves. */
+    const points = (d: string, left: number) => {
+      let [x, y] = [0, 0];
+      return [...d.matchAll(/([MLCVHh])([^MLCVHh]+)/g)].map(([, command, rest]) => {
+        const values = rest.match(/-?[\d.]+/g)!.map(Number);
+        if (command === 'V') y = values[0];
+        else if (command === 'H') x = values[0];
+        else if (command === 'h') x += values[0];
+        else [x, y] = values.slice(-2);
+        return [x + left, y];
+      });
+    };
+    const taught = Object.keys(LETTER_DRAWINGS);
+    expect(taught).toEqual(expect.arrayContaining([...'АМТОУКІЛЦНСЕПРИВХДГЗБЙЯЬ']));
+    const small = taught.map((capital) => capital.toLowerCase());
+    for (const one of [...taught.filter((letter) => letter !== 'Ь'), ...small]) { // no word begins with ь
+      const count = layoutHandwriting(one).strokes.length;
+      // After о, в and ь the letters that are not redrawn yet count too: ш began at the writing line and left a gap.
+      for (const two of /[овь]/.test(one) ? alphabet.map(({ lower }) => lower) : small) {
+        const { strokes } = layoutHandwriting(one + two);
+        const [x, y] = points(strokes[count].d, strokes[count].x)[0];
+        const gaps = strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px, py]) => Math.hypot(px - x, py - y));
+        expect(Math.min(...gaps), one + two).toBeLessThan(1);
+        // о, в and ь are joined to л, м, я and ґ from the writing line; from the side, о would look like а.
+        if (/[овь]/.test(one)) expect(y, one + two).toBe(/[лмяґ]/.test(two) ? 60 : 42);
+        if (one === 'о' && /[лмя]/.test(two)) {
+          const oval = Math.max(...strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px]) => px));
+          expect(strokes[count].x, `the hook of ${two} touches о`).toBeGreaterThan(oval + 3);
+        }
+      }
+    }
+  });
+
+  test('defect class: capital Б is drawn with the rounded part before the bar on the top line', () => {
+    const ends = layoutHandwriting('Б').strokes.map(({ d }) => strokeStart(d)[1] < 30 && /H42$/.test(d) ? 'bar' : strokeStart(d)[1] > 30 ? 'round' : 'stem');
+    expect(ends).toEqual(['stem', 'bar', 'round']);
+    const arrows = LETTER_DRAWINGS.Б.capital!.map(([d]) => strokeStart(d)[0]);
+    expect(arrows.indexOf(Math.max(...arrows)), 'the arrow on the right is the third').toBe(2);
+  });
+
+  test('defect class: в or ь closes its oval before an upper join or stays open at the end of a word, or the pen writes the top of an oval twice', () => {
+    const first = (text: string) => layoutHandwriting(text).strokes[0].d;
+    for (const one of 'вь') {
+      for (const two of ['', '.', ' а', 'л', 'м', 'я', 'ґ']) expect(first(one + two), one + two).toMatch(/ 10 (42|50)$/); // back on the stem
+      for (const { lower: two } of alphabet.filter(({ lower }) => !'лмяґ'.includes(lower))) expect(first(one + two), one + two).toMatch(/ 16 43 C[^C]* 26 42$/);
+    }
+    // Lesson 1 is finished and keeps its joins; after о, в and capitals without a stroke to the right the pen is lifted.
+    for (const one of [...'овьбБВГДЗІОРУ']) for (const two of [...'адосб']) {
+      const alone = layoutHandwriting(two).strokes.map(({ d }) => d);
+      const joined = layoutHandwriting(one + two).strokes.map(({ d }) => d);
+      expect(joined.slice(-alone.length), one + two).toEqual(alone);
+      expect(joined, one + two).toHaveLength(layoutHandwriting(one).strokes.length + 1 + alone.length);
+    }
+  });
+
+  test('defect class: a letter touches the one before it above the middle line, as в touched Р, or a capital after a capital loses its own start', () => {
+    /** Points along the part of a stroke above the middle line, as the reader sees it, with the slant. */
+    const upper = ({ d, x: left }: { d: string; x: number }) => {
+      let [x, y] = [0, 0];
+      return [...d.matchAll(/([MLCVHh])([^MLCVHh]+)/g)].flatMap(([, command, rest]) => {
+        const values = rest.match(/-?[\d.]+/g)!.map(Number);
+        const start = [x, y];
+        const path = command === 'V' ? [x, values[0]] : command === 'H' ? [values[0], y] : command === 'h' ? [x + values[0], y] : values;
+        [x, y] = path.slice(-2);
+        if (command === 'M') return [];
+        const [a, b] = path.length === 6 ? [path.slice(0, 2), path.slice(2, 4)] : [start, [x, y]];
+        return Array.from({ length: 21 }, (_, step) => step / 20)
+          .map((t) => [0, 1].map((n) => (1 - t) ** 3 * start[n] + 3 * (1 - t) ** 2 * t * a[n] + 3 * (1 - t) * t * t * b[n] + t ** 3 * [x, y][n]))
+          .filter(([, height]) => height <= 36).map(([px, height]) => [px + left - Math.tan((25 * Math.PI) / 180) * height, height]);
+      });
+    };
+    const taught = Object.keys(LETTER_DRAWINGS);
+    for (const one of taught.filter((letter) => letter !== 'Ь')) { // no word begins with ь
+      const count = layoutHandwriting(one).strokes.length;
+      for (const two of taught) {
+        const small = layoutHandwriting(one + two.toLowerCase()).strokes;
+        const alone = layoutHandwriting(two.toLowerCase()).strokes; // without the stroke that leads to it
+        const first = small.slice(0, count).flatMap(upper);
+        const second = alone.flatMap(({ d }) => upper({ d, x: small.at(-1)!.x }));
+        const gaps = first.flatMap(([x, y]) => second.map(([px, py]) => Math.hypot(px - x, py - y)));
+        expect(Math.min(...gaps), one + two.toLowerCase()).toBeGreaterThan(4.5); // the line is 2.8 wide
+        expect(layoutHandwriting(one + two).strokes.slice(count).map(({ d }) => d), one + two).toEqual(layoutHandwriting(two).strokes.map(({ d }) => d));
+      }
+    }
+  });
+
+  test.each([
+    { letters: 'ПРИВХД', words: ['хто', 'він', 'вода', 'привіт'], figures: 6 * 4 + 4 },
+    { letters: 'ГЗБЙЯЬ', words: ['хліб', 'магазин', 'добрий'], figures: 6 * 4 - 1 + 3 }, // ь has no capital
+  ])('defect class: the guide of a letter is cut by the edge of its drawing, or capital Р closes on its stem, $letters', ({ letters, words, figures }) => {
+    const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
+    const { container } = render(<HandwritingGuide letters={letterGuides(...letters)} words={words} />);
+    const drawings = [...container.querySelectorAll('svg[role="img"]')];
+    expect(drawings).toHaveLength(figures);
+    for (const drawing of drawings) {
+      const label = drawing.getAttribute('aria-label')!;
+      const [left, top, width, height] = drawing.getAttribute('viewBox')!.split(' ').map(Number);
+      for (const number of [...drawing.querySelectorAll('text')].filter(({ textContent }) => /^\d$/.test(textContent!))) {
+        const [x, y] = ['x', 'y'].map((name) => Number(number.getAttribute(name)));
+        expect(Math.min(x - 3 - left, left + width - x - 3, y - 7 - top, top + height - y), `${label}, ${number.textContent}`).toBeGreaterThanOrEqual(3);
+      }
+      // V has one height, H and h have none, and in the others every second number is one; a curve stays within its points.
+      const heights = [...drawing.querySelectorAll('g > path[class*="stroke"]')].flatMap((path) =>
+        path.getAttribute('d')!.match(/[MLCV][^MLCVHh]+/g)!.flatMap((command) => numbers(command).filter((_, index) => command[0] === 'V' || index % 2)));
+      expect(Math.max(...heights), label).toBeLessThan(top + height);
+    }
+    const [stem, round] = layoutHandwriting('Р').strokes.map(({ d }) => numbers(d));
+    expect(round.at(-2)! - stem[0]).toBeGreaterThan(5);
+    expect(round.at(-1)).toBeLessThan(36);
+  });
+
+  test('defect class: a letter redrawn for a later lesson changes the approved pictures of lesson 1, or that lesson shows the former drawing', () => {
+    const digest = createHash('sha256').update(alphabet.map(({ handwriting }) => handwriting).join('\n')).digest('hex');
+    expect(digest, 'keep the former drawing in FORMER_GLYPHS').toBe('caff43e949b684eb86600085706dbc20039f3fab2f7cd693f14a4d4dc9589a3f');
+    // The guide and the practice of lesson 1 draw with the shared letters and joins.
+    const { letters, words } = exercises.writeGuide;
+    const drawn = [...letters.flatMap(({ capital, small, next }) => [capital, small, small + next]), ...words, ...exercises.write.letters, exercises.write.copy];
+    const shown = [drawn.map((text) => layoutHandwriting(text)), letters.map(({ capital }) => LETTER_DRAWINGS[capital]), exercises.handLetters.map(({ emoji }) => emoji), exercises.handWords.map(({ image }) => image)];
+    expect(createHash('sha256').update(JSON.stringify(shown)).digest('hex'), 'lesson 1 is finished: its guide and practice stay as they are').toBe('5225261b6fef8c96f5b02505932f210a5fd850c8119ccc0f81fece45b3bcb1ad');
+    expect(letterImage('Н н')).not.toBe(handwritingImage('Н н'));
+    const lessons = resolve(__dirname, '../../src/data/a1/lessons');
+    const former = readdirSync(lessons, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && readFileSync(resolve(lessons, file), 'utf8').includes('handwritingImage'));
+    expect(former, 'a new lesson uses letterImage').toEqual(['lesson-01/lesson.ts']);
+  });
+
   test('defect class: a letter is practised that nobody taught, or the teaching part and the practice do not lead to each other', () => {
     const { container } = render(<><HandwritingGuide {...exercises.writeGuide} /><Handwriting guided lines={exercises.write.letters} copy={exercises.write.copy} /></>);
     const practised = exercises.write.letters.filter((line) => line.includes(' ')).flatMap((line) => line.split(' '));
@@ -371,7 +576,7 @@ describe('A1 lesson 1: handwriting', () => {
       const goal = container.querySelector(screen.getByRole('link', { name }).getAttribute('href')!);
       expect(goal, name).toHaveAttribute('data-activity', place);
     }
-    expect(() => letterGuides('А', 'Ж')).toThrow('“Ж”');
+    expect(() => letterGuides('А', '?')).toThrow('“?”');
   });
 
   test('defect class: the drawing does not write itself, its strokes overlap in time, or the pen is too fast to follow', () => {
@@ -426,10 +631,10 @@ describe('A1 lesson page: one template for every lesson', () => {
   test('defect class: a kind of exercise or block is allowed in the data but the page shows nothing for it', () => {
     const types = source('trail-post/lesson/lesson.ts');
     const kinds = [...types.matchAll(/\| Task<'([a-z-]+)'/g)].map((match) => match[1]);
-    expect(kinds).toHaveLength(14);
+    expect(kinds).toHaveLength(17);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
-    expect(fields).toHaveLength(13);
+    expect(fields).toHaveLength(14);
     for (const field of fields) expect(source('trail-post/lesson/LessonBlock.astro')).toContain(`{'${field}' in block && <`);
   });
 

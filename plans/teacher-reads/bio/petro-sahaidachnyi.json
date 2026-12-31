@@ -1,0 +1,24 @@
+{
+  "page": "bio/petro-sahaidachnyi",
+  "fingerprint": "sha256-v2-b64:uFgUYJi5UWzn4Gl6GfVbVHRvp8CTs4YHNbcyTDUga9E",
+  "plan_sha256": "4ad0e65036db1e9d0bca38870ca685739d5193e6dacb52c6c0e98dace5cc8774",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "model": "gemini-4-neon",
+  "date": "2026-12-31",
+  "recordings_checked": false,
+  "could_count": 2,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:uFgUYJi5UWzn4Gl6GfVbVHRvp8CTs4YHNbcyTDUga9E\", \"plan_sha256\": \"4ad0e65036db1e9d0bca38870ca685739d5193e6dacb52c6c0e98dace5cc8774\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"213671ec\", \"issue\": \"Можна уточнити «українських козаків» (у ВТС «черкаси» — «старовинна назва українців, зокрема козаків»), щоб учень не сприйняв цю назву як спільну для всіх козаків, зокрема донських.\", \"quote\": \"Черкасами московити називали козаків.\"}, {\"place\": \"1bb57639\", \"issue\": \"В основному тексті згадано лише «очевидця», а в примітці одразу стоїть «Маслов» без ініціала; для ясності можна написати «очевидець П. Маслов» (як у Саса).\", \"quote\": \"Маслов: «Черкаси піднялися на Аргамацькі ворота по своїх убитих людях».\"}], \"about_plan\": []}",
+  "response_sha256": "13060f646619b970b8612484e2f93116236be5eadd84ccdc14cce612e489575d",
+  "must_count": 0,
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "recorded_at": "2026-12-31T11:51:30Z",
+  "task": [
+    "hist26-rd3-sahaidachnyi"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T07:46:30Z"
+  }
+}

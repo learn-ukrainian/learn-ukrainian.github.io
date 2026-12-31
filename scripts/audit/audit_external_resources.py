@@ -24,17 +24,23 @@ from urllib.parse import urlparse
 import requests
 import yaml
 
+try:
+    import scripts  # binds the product roots for the installed release
+except ModuleNotFoundError:  # run by path: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    import scripts  # noqa: F401  (binds the product roots for the installed release)
+
+from scripts.lib.request_identity import build_user_agent
+
 RESOURCES_FILE = Path(__file__).resolve().parents[2] / "docs" / "resources" / "external_resources.yaml"
 
 # Timeout per request (seconds)
 REQUEST_TIMEOUT = 15
 
 # Identify the audit client and provide a public project contact.
+USER_AGENT = build_user_agent("learn-ukrainian-audit")
 HEADERS = {
-    "User-Agent": (
-        "learn-ukrainian-audit/1.0 "
-        "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-    ),
+    "User-Agent": USER_AGENT,
 }
 
 

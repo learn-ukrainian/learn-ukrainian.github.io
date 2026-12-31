@@ -1,0 +1,18 @@
+{
+  "schema": "link-repairs.v1",
+  "page": "bio/petro-doroshenko",
+  "repairs": [
+    {
+      "date": "2026-12-30",
+      "before_sha256": "96a752940ce98f983066dc18b7e6bcb6aa10c3941cca637e5b96b795876768a3",
+      "after_sha256": "9ad35677c603eced183b9bb902aaccb93fad88bbf4cc907c16057bb5ce83eef6",
+      "links": [
+        {
+          "old": "http://museum.cult.gov.ua/sosnytskyj-krajeznavchyj-muzej-im-yu-s-vynohradskoho/",
+          "new": "https://chernihivregion.travel/places/sosnickij-kraeznavcij-muzej-imeni-u-s-vinogradskogo",
+          "reason": "The old host museum.cult.gov.ua no longer exists; replaced with the live page of the Sosnytsia Local History Museum named after Yu. S. Vynohradskyi on chernihivregion.travel."
+        }
+      ]
+    }
+  ]
+}

@@ -79,6 +79,7 @@ from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
 from lu_machinery.storage.paths import artifact_path
 
+from scripts.lexicon.article_evidence import has_synonym_review, legacy_synonym_review, project_article, scoped_synonyms
 from scripts.lexicon.atlas_wikipedia_intro import atlas_wikipedia_ok_as_intro
 from scripts.lexicon.build_data_manifest import _lemma_key, _slug_for_url
 from scripts.lexicon.build_kaikki_lookup import KAIKKI_SOURCE
@@ -129,6 +130,7 @@ from scripts.lexicon.source_attribution import (
     soviet_citation_learner_violation,
     withhold_legacy_soviet_citations,
 )
+from scripts.lib.request_identity import build_user_agent
 from scripts.mphdict import mphdict_etymology, mphdict_synonyms, mphdict_synonyms_available
 from scripts.verification.vesum import verify_lemma, verify_word
 from scripts.wiki.slovnyk_me import normalize_word, primary_synonym_sense_text
@@ -217,9 +219,11 @@ _SLOVNYK_DELAY_SECONDS = float(os.environ.get("LEXICON_SLOVNYK_DELAY", "0.34"))
 _SLOVNYK_MAX_RETRIES = int(os.environ.get("LEXICON_SLOVNYK_MAX_RETRIES", "5"))
 _SLOVNYK_BACKOFF_BASE_SECONDS = 1.5
 _SLOVNYK_BACKOFF_CAP_SECONDS = 90.0
-_SLOVNYK_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 (noncommercial educational per-lemma lookup; issue #2985; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+_SLOVNYK_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational per-lemma lookup",
+    "issue #2985",
 )
 _STRESS_SOURCE = "ukrainian-word-stress"
 _CEFR_SOURCE = "PULS CEFR"
@@ -274,15 +278,18 @@ _SLOVNYK_UKRENG_SOURCE = BALLA_LABEL
 _GOROH_TRANSLATION_SOURCE = GOROH_LABEL
 _E2U_TRANSLATION_SOURCE = E2U_LABEL
 _E2U_DELAY_SECONDS = float(os.environ.get("LEXICON_E2U_DELAY", "0.34"))
-_E2U_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 (noncommercial educational per-lemma lookup; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+_E2U_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational per-lemma lookup",
 )
 _WIKIDATA_TRANSLATION_SOURCE = WIKIDATA_LABEL
 _WIKIDATA_DELAY_SECONDS = float(os.environ.get("LEXICON_WIKIDATA_DELAY", "0.34"))
-_WIKIDATA_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 (noncommercial educational; Wikidata wbsearch/entity per lemma; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+_WIKIDATA_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational",
+    "Wikidata wbsearch/entity per lemma",
 )
 _SLOVNYK_BASE = "https://slovnyk.me"
 # v3 (#6524 P1): bumped because every schema_version==2 cache file on disk was
@@ -2221,6 +2228,7 @@ def _synonyms_ulif(conn: SQLiteConnection, lemma: str) -> dict[str, Any] | None:
     seen_flat: set[str] = set()
     synset_id = 0
 
+    head_pos = _headword_pos_for_synonyms(lemma)
     for _source_order, payload_json in rows:
         try:
             data = json.loads(payload_json)
@@ -2246,6 +2254,10 @@ def _synonyms_ulif(conn: SQLiteConnection, lemma: str) -> dict[str, Any] | None:
                 norm_term = clean_lemma.replace("’", "'").replace("ʼ", "'").replace("`", "'")
                 if norm_term in excluded:
                     continue
+            # DictUA also indexes paragraphs ending in a lowercase Пор.
+            # cross-reference. Its terms belong to another headword.
+            if head_pos and not _candidate_matches_headword_pos(clean_lemma, head_pos):
+                continue
             if not _vesum_valid_synonym(clean_lemma):
                 continue
 
@@ -2343,6 +2355,7 @@ def _synonyms_slovnyk_sense_groups(
     flat_items: list[str] = []
     seen_flat: set[str] = set()
     synset_id = 0
+    head_pos = _headword_pos_for_synonyms(lemma)
     for para in paragraphs:
         para = re.sub(r"\s+", " ", para).strip()
         if len(para) < 8:
@@ -2374,6 +2387,8 @@ def _synonyms_slovnyk_sense_groups(
                 continue
             seen_members.add(key)
             lemma_form = clean.casefold()
+            if head_pos and not _candidate_matches_headword_pos(lemma_form, head_pos):
+                continue
             excluded = _WRONG_SENSE_SYNONYMS.get(_base_lemma(lemma).casefold())
             if excluded:
                 normalized = lemma_form.replace("’", "'").replace("ʼ", "'").replace("`", "'")
@@ -3605,7 +3620,11 @@ def _merge_slovnyk_warning(status: dict[str, Any], warning: dict[str, Any] | Non
     if not warning:
         return _clear_unsourced_warning(status)
     status = dict(status)
+    # A dictionary hit validates its own suggestions only. Do not copy
+    # checker hints into the list of attested corrections alongside them.
     attestations = list(status.get("attestations") or [])
+    if any(a.get("source") == "lt_replacements" for a in attestations if isinstance(a, dict)):
+        attestations = _clear_unsourced_warning(status)["attestations"]
     existing_alternatives = {
         str(attestation.get("ref"))
         for attestation in attestations
@@ -8294,6 +8313,11 @@ def enrich_entry(
         safe for relation in synonym_relations if (safe := _safe_relation_for_merge(relation)) is not None
     ]
     synonyms = _merge_synonym_relations(synonyms, synonym_relations)
+    if has_synonym_review(entry) or legacy_synonym_review(entry):
+        # The checked registry is available offline. Re-evaluate the union
+        # before preservation so the cache cannot reintroduce a stale pair.
+        synonyms = scoped_synonyms(entry, baseline_sections.get("synonyms"), synonyms)
+        synonyms_gate_ran = True
     _apply_section("synonyms", synonyms, gate_ran=synonyms_gate_ran)
     antonyms = _antonyms_ulif(conn, base, entry_pos=entry_pos)
     if not antonyms and fallback_base:
@@ -8499,6 +8523,10 @@ def enrich_entry(
     if attribution_changed:
         entry.clear()
         entry.update(attributed)
+    if legacy_synonym_review(entry):
+        projected = project_article(entry)
+        entry.clear()
+        entry.update(projected)
     violation = soviet_citation_learner_violation(entry)
     if violation:
         raise ValueError(f"newly enriched entry {lemma!r} has an unflagged СУМ-11 citation: {violation}")
@@ -8759,6 +8787,27 @@ def apply_cached_synsets(manifest: dict[str, Any]) -> int:
     for entry in manifest["entries"]:
         sections = entry.get("sections") or {}
         synonyms = sections.get("synonyms") or {}
+        if legacy_synonym_review(entry):
+            projected = project_article(entry)
+            if projected != entry:
+                scoped = projected["sections"].get("synonyms")
+                if _section_loses_items(synonyms, scoped):
+                    projected.setdefault("gate_provenance", {})["synonyms"] = GATE_REJECTED
+                entry.clear()
+                entry.update(projected)
+                added += 1
+            continue
+        if has_synonym_review(entry):
+            scoped = scoped_synonyms(entry, synonyms)
+            if scoped != (synonyms or None):
+                if scoped:
+                    sections["synonyms"] = scoped
+                else:
+                    sections.pop("synonyms", None)
+                if _section_loses_items(synonyms, scoped):
+                    entry.setdefault("gate_provenance", {})["synonyms"] = GATE_REJECTED
+                added += 1
+            continue
         if synonyms.get("synsets"):
             continue
         lemma = entry["lemma"]

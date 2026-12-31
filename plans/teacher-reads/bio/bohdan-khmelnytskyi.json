@@ -1,0 +1,24 @@
+{
+  "page": "bio/bohdan-khmelnytskyi",
+  "fingerprint": "sha256-v2-b64:vZ52vtxAuX1cZ0zMH1Bb6aQ9s7DbQsKMQ9mKnirTnR4",
+  "plan_sha256": "d4d383d736b2750df1e0052d2b5e25dc5c86b05ffc590a8279db3da84ba9769d",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "model": "gemini-4-neon",
+  "date": "2026-12-31",
+  "recordings_checked": false,
+  "could_count": 0,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:vZ52vtxAuX1cZ0zMH1Bb6aQ9s7DbQsKMQ9mKnirTnR4\", \"plan_sha256\": \"d4d383d736b2750df1e0052d2b5e25dc5c86b05ffc590a8279db3da84ba9769d\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "c8898c6500f3bb494c6e32e88f161235bc06256556a4cca5a366f72d6eab157a",
+  "must_count": 0,
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "recorded_at": "2026-12-31T17:18:58Z",
+  "task": [
+    "hist27-rd3c-khmelnytskyi"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T17:13:46Z"
+  }
+}

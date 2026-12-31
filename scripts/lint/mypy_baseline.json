@@ -1058,16 +1058,6 @@
       "message": "Value of type \"None | tuple[str, float]\" is not indexable"
     },
     {
-      "path": "scripts/audit/bakeoff_aggregate.py",
-      "code": "index",
-      "message": "Value of type \"None | tuple[str, float]\" is not indexable"
-    },
-    {
-      "path": "scripts/audit/bakeoff_aggregate.py",
-      "code": "index",
-      "message": "Value of type \"None | tuple[str, float]\" is not indexable"
-    },
-    {
       "path": "scripts/audit/bakeoff_run.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"str\""
@@ -4025,11 +4015,6 @@
     {
       "path": "scripts/audit/review_plan.py",
       "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"dict[Any, Any]\""
-    },
-    {
-      "path": "scripts/audit/review_plan.py",
-      "code": "no-any-return",
       "message": "Returning Any from function declared to return \"list[str]\""
     },
     {
@@ -6184,11 +6169,6 @@
     },
     {
       "path": "scripts/curriculum/evidence/sources.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"verify_stress\" has incompatible type \"**dict[str, list[str]]\"; expected \"None | str\""
-    },
-    {
-      "path": "scripts/curriculum/evidence/sources.py",
       "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"Any | None\", variable has type \"str\")"
     },
@@ -6196,11 +6176,6 @@
       "path": "scripts/curriculum/evidence/sources.py",
       "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"dict[str, Any]\", target has type \"str\")"
-    },
-    {
-      "path": "scripts/curriculum/evidence/sources.py",
-      "code": "assignment",
-      "message": "Incompatible types in assignment (expression has type \"str\", target has type \"list[str]\")"
     },
     {
       "path": "scripts/curriculum/evidence/sources.py",
@@ -9881,11 +9856,6 @@
       "path": "scripts/lexicon/reconcile_calque_clusters.py",
       "code": "index",
       "message": "Value of type \"None | dict[str, Any]\" is not indexable"
-    },
-    {
-      "path": "scripts/lexicon/reconcile_calque_clusters.py",
-      "code": "operator",
-      "message": "Unsupported operand types for + (\"object\" and \"int\")"
     },
     {
       "path": "scripts/lexicon/reconcile_calque_clusters.py",
@@ -20796,21 +20766,6 @@
       "path": "scripts/wiki/run_chunk_policy_bakeoff.py",
       "code": "var-annotated",
       "message": "Need type annotation for \"period_metrics\""
-    },
-    {
-      "path": "scripts/wiki/slovnyk_me.py",
-      "code": "index",
-      "message": "Invalid index type \"None | str\" for \"dict[str, list[str]]\"; expected type \"str\""
-    },
-    {
-      "path": "scripts/wiki/slovnyk_me.py",
-      "code": "index",
-      "message": "Invalid index type \"None | str\" for \"dict[str, list[str]]\"; expected type \"str\""
-    },
-    {
-      "path": "scripts/wiki/slovnyk_me.py",
-      "code": "index",
-      "message": "Invalid index type \"None | str\" for \"dict[str, list[str]]\"; expected type \"str\""
     },
     {
       "path": "scripts/wiki/slovnyk_me.py",

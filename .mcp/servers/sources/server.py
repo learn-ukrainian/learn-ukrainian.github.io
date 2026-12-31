@@ -478,8 +478,9 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Check if a Ukrainian word form exists in the VESUM morphological dictionary "
                 "(415K lemmas, ~6M inflected forms). Returns lemma, POS, and morphological tags "
-                "for each match. VESUM decides form existence and grammar. An empty result means "
-                "VESUM has no match for that input."
+                "for each match. VESUM decides form existence and grammar. Forms marked 'bad' "
+                "in VESUM are reported as MARKED BAD (not counted as found) with their lemma "
+                "and tags; an empty result means VESUM has no match for that input."
             ),
             inputSchema={
                 "type": "object",
@@ -569,7 +570,8 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Batch-verify multiple Ukrainian word forms against VESUM in a single call. "
                 "Much faster than multiple verify_word calls — one SQL query instead of N round-trips. "
-                "Returns per-word results: found/not-found with lemma, POS, and tags."
+                "Returns per-word results: FOUND, MARKED BAD in VESUM (not counted as found), or NOT FOUND, "
+                "with lemma, POS, and tags."
             ),
             inputSchema={
                 "type": "object",
@@ -729,6 +731,11 @@ async def list_tools() -> list[Tool]:
                         "type": "string",
                         "description": "Optional additional dictionary tags to help disambiguate, comma-separated (e.g. 'Case=Nom,Gender=Masc') — same vocabulary as each match's required_tags.",
                     },
+                    "homonym": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Optional bound ULIF homonym index (>= 1) to filter ULIF stress readings to that homonym; invalid or unmatched homonyms fail closed.",
+                    },
                 },
                 "required": ["word"],
             },
@@ -740,7 +747,7 @@ async def list_tools() -> list[Tool]:
                 "stressed_form, vowel_indices, required_tags, vesum when joined, override_applied) "
                 "and a single source envelope for the whole response. Hard cap: 500 words; a longer "
                 "list is truncated to the first 500 and the response includes a note saying so. "
-                "Optional lemma, pos and tags apply to every word. Each row and reading labels its source; "
+                "Optional lemma, pos, tags and homonym apply to every word. Each row and reading labels its source; "
                 "the source envelope names both dictionary digests."
             ),
             inputSchema={
@@ -759,6 +766,11 @@ async def list_tools() -> list[Tool]:
                     "pos": {
                         "type": "string",
                         "description": "Optional POS applied to every word (e.g. 'NOUN' or 'upos=NOUN').",
+                    },
+                    "homonym": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Optional bound ULIF homonym index (>= 1) applied to every form; invalid or unmatched homonyms fail closed.",
                     },
                 },
                 "required": ["words"],
@@ -2719,8 +2731,6 @@ async def handle_search_text(args: dict):
         return [TextContent(type="text", text=prose)], envelope
 
     lines: list[str] = []
-    if any(isinstance(hit, dict) and hit.get("language") == "ru" for hit in hits):
-        lines.append(RUSSIAN_LITERARY_NOTICE)
     lines.append(f'Found {len(hits)} results for: "{query}"\n')
     for i, hit in enumerate(hits, 1):
         lines.append(f"### Result {i}")
@@ -3223,10 +3233,6 @@ def _sha256_of_file_fresh(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _is_archaic(tags):
-    return v4_handlers._is_archaic(tags)
-
-
 from learn_ukrainian_v4_runtime import sources_handlers as v4_handlers
 
 
@@ -3243,6 +3249,9 @@ class _V4VerificationResources:
         from scripts.verification.vesum import verify_words
 
         return verify_words(*args)
+
+    def find_bad_forms(self, words, pos_filter):
+        return _find_bad_forms_safe(words, pos_filter)
 
     def verify_lemma(self, *args):
         from scripts.verification.vesum import verify_lemma
@@ -3311,12 +3320,19 @@ def _unknown_vesum_pos(args: object, view: str) -> str | None:
     return f"unknown pos_filter {pos_filter!r}"
 
 
-async def _vesum_with_pos_check(tool: str, args: dict, handler: Any):
-    """Run a v4 VESUM handler; a miss under an unknown ``pos_filter`` becomes its invalid_input response."""
-    returned = await handler(args)
+def _find_bad_forms_safe(words: list[str], pos_filter: str | None) -> dict[str, list[dict[str, str]]]:
+    from scripts.verification.vesum import VesumStoreMissing, find_bad_forms
+
+    try:
+        return find_bad_forms(words, pos_filter)
+    except VesumStoreMissing:
+        return {word: [] for word in words}
+
+
+async def _reject_unknown_pos(tool: str, args: dict, returned: Any):
+    """Turn a genuine empty miss under an unknown ``pos_filter`` into its invalid_input response."""
     outcome = returned[1] if isinstance(returned, tuple) and len(returned) == 2 else None
-    # Only a genuine miss: verify_word's not_found, or verify_words with no word found.
-    if not isinstance(outcome, dict) or outcome.get("match_count") != 0:
+    if not isinstance(outcome, dict) or outcome.get("match_count") != 0 or outcome.get("bad_matches"):
         return returned
     if outcome.get("disposition") not in {"not_found", "partial"}:
         return returned
@@ -3329,11 +3345,13 @@ async def _vesum_with_pos_check(tool: str, args: dict, handler: Any):
 
 
 async def handle_verify_word(args: dict):
-    return await _vesum_with_pos_check("verify_word", args, v4_handlers.handle_verify_word)
+    returned = await v4_handlers.handle_verify_word(args)
+    return await _reject_unknown_pos("verify_word", args, returned)
 
 
 async def handle_verify_words(args: dict):
-    return await _vesum_with_pos_check("verify_words", args, v4_handlers.handle_verify_words)
+    returned = await v4_handlers.handle_verify_words(args)
+    return await _reject_unknown_pos("verify_words", args, returned)
 
 
 def _compact_vocabulary_value(value: object, *, max_chars: int | None = None) -> str:
@@ -3420,9 +3438,11 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
     from scripts.verification.check_ru_morph import check_russian_patterns_batch
     from scripts.verification.vesum import verify_words
 
-    vesum_results = await asyncio.to_thread(verify_words, words)
+    vesum_results, bad, used = await asyncio.to_thread(
+        v4_handlers.lookup_forms, words, verify_words, functools.partial(_find_bad_forms_safe, pos_filter=None),
+    )
     lookup_terms = list(
-        dict.fromkeys(_preferred_vocabulary_lookup(word, vesum_results.get(word, [])) for word in words)
+        dict.fromkeys(_preferred_vocabulary_lookup(used.get(word, word), vesum_results[word]) for word in words)
     )
     cefr_results = await asyncio.to_thread(sdb.query_cefr_levels, lookup_terms)
     meanings = await asyncio.to_thread(_vocabulary_meanings, lookup_terms) if include_definitions else {}
@@ -3439,11 +3459,14 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
 
     for word in words:
         matches = vesum_results.get(word, [])
-        lookup_term = _preferred_vocabulary_lookup(word, matches)
+        lookup_term = _preferred_vocabulary_lookup(used.get(word, word), matches)
         cefr_hit = (cefr_results.get(lookup_term) or [{}])[0]
+        attestation = "MARKED BAD" if not matches and word in bad else _format_vocabulary_vesum(matches)
+        if word in used:
+            attestation += f"; used lowercase form '{_compact_vocabulary_value(used[word])}'"
         fields = [
             f"**{_compact_vocabulary_value(word)}**",
-            f"VESUM: {_format_vocabulary_vesum(matches)}",
+            f"VESUM: {attestation}",
             f"CEFR: {_compact_vocabulary_value(cefr_hit.get('level') or 'not listed')}",
             f"Russian-shadow: {_format_vocabulary_shadow(shadow_results.get(word, {}))}",
         ]
@@ -3564,14 +3587,21 @@ async def handle_inspect_lemma(args: dict):
 async def handle_verify_stress(args: dict):
     from scripts.verification.stress import stress_call_summary
 
-    if args.get("lemma") is None:
+    lemma = args.get("lemma") if isinstance(args, dict) else None
+    homonym = args.get("homonym") if isinstance(args, dict) else None
+    if lemma is None and homonym is None:
         content_outcome = await v4_handlers.handle_verify_stress(args)
     else:
         from scripts.verification.stress import verify_stress
 
-        if not isinstance(args.get("word"), str) or not isinstance(args["lemma"], str):
+        if not isinstance(args.get("word"), str) or (lemma is not None and not isinstance(lemma, str)):
             return await v4_handlers.handle_verify_stress({"word": None})
-        payload = await asyncio.to_thread(verify_stress, args["word"], args.get("pos"), args.get("tags"), args["lemma"])
+        if homonym is not None:
+            payload = await asyncio.to_thread(
+                verify_stress, args["word"], args.get("pos"), args.get("tags"), lemma, homonym=homonym
+            )
+        else:
+            payload = await asyncio.to_thread(verify_stress, args["word"], args.get("pos"), args.get("tags"), lemma)
         success = payload["status"] == "ok"
         outcome = {
             "tool": "verify_stress",
@@ -3639,7 +3669,28 @@ async def handle_verify_stresses(args: dict) -> list[TextContent]:
                     ),
                 )
             ]
-    result = await asyncio.to_thread(verify_stresses, words, pos if pos else None, args.get("tags"), args.get("lemma"))
+    homonym = args.get("homonym")
+    if homonym is not None and (isinstance(homonym, bool) or not isinstance(homonym, int) or homonym < 1):
+        return [
+            TextContent(
+                type="text",
+                text=json.dumps(
+                    {
+                        "status": "error",
+                        "error_code": "invalid_input",
+                        "error": "invalid_input: homonym must be a positive integer (>= 1).",
+                    }
+                ),
+            )
+        ]
+    if homonym is not None:
+        result = await asyncio.to_thread(
+            verify_stresses, words, pos if pos else None, args.get("tags"), args.get("lemma"), homonym=homonym
+        )
+    else:
+        result = await asyncio.to_thread(
+            verify_stresses, words, pos if pos else None, args.get("tags"), args.get("lemma")
+        )
     return [TextContent(type="text", text=json.dumps(result, ensure_ascii=False))]
 
 
@@ -4582,12 +4633,17 @@ async def handle_query_slovnyk_me(args: dict) -> list[TextContent]:
             "http_status": result.get("http_status"),
             "challenge": bool(result.get("challenge")),
         }
+        boundary_note = ""
+        if result.get("reason") == "unparseable_page":
+            from wiki.slovnyk_me import UNATTRIBUTABLE_BOUNDARY_NOTE
+
+            boundary_note = f" {UNATTRIBUTABLE_BOUNDARY_NOTE}"
         return [
             TextContent(
                 type="text",
                 text=(
                     f"slovnyk.me/{canonical_slug} ({SLOVNYK_ME_DICTS[canonical_slug]}) is "
-                    f"unavailable for '{word}'{detail}. Treat as unknown, not a negative — "
+                    f"unavailable for '{word}'{detail}.{boundary_note} Treat as unknown, not a negative — "
                     "do not cite this as 'no entry'.\n"
                     f"{json.dumps(payload, ensure_ascii=False)}"
                 ),
@@ -4842,8 +4898,13 @@ _SLOVNYK_USE_ROLE_NOTES = {
 def _slovnyk_outage_note(outages: list[dict]) -> str:
     """One line naming the failed live slovnyk.me lookups (#9005)."""
     failed = sorted({f"{o.get('dictionary_slug', '?')} ({o.get('error', '?')})" for o in outages})
+    boundary_note = ""
+    if any(o.get("error") == "unparseable_page" for o in outages):
+        from wiki.slovnyk_me import UNATTRIBUTABLE_BOUNDARY_NOTE
+
+        boundary_note = f" {UNATTRIBUTABLE_BOUNDARY_NOTE}"
     return (
-        f"slovnyk.me unavailable for {len(failed)} live lookup(s): {', '.join(failed)}. "
+        f"slovnyk.me unavailable for {len(failed)} live lookup(s): {', '.join(failed)}.{boundary_note} "
         "An unavailable source is not a negative result (#9005)."
     )
 

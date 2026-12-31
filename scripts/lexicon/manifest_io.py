@@ -19,6 +19,10 @@ from typing import Any
 
 from lu_machinery.common import github_client
 
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-atlas-manifest-hydrate")
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MANIFEST = ROOT / "site" / "src" / "data" / "lexicon-manifest.json"
 DEFAULT_POINTER = ROOT / "site" / "src" / "data" / "lexicon-manifest.pointer.json"
@@ -298,7 +302,7 @@ def download_release_asset(url: str, *, timeout: int = 60) -> bytes:
             "Accept": "application/gzip, application/octet-stream;q=0.9, */*;q=0.1",
             "Cache-Control": "no-cache",
             "Pragma": "no-cache",
-            "User-Agent": "learn-ukrainian-atlas-manifest-hydrate/1.0",
+            "User-Agent": USER_AGENT,
         },
     )
     with github_client.http_open(request, timeout=timeout) as response:

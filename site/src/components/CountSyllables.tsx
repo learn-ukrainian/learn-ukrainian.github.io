@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
-import SayWord, { AnswerSound, type ItemSound } from './SayWord';
+import { FeedbackSound, Spoken, withRecordings } from './Spoken';
+import SayWord, { type ItemSound } from './SayWord';
 
 interface CountSyllablesItem {
   /**
@@ -59,7 +60,7 @@ interface CountSyllablesProps {
  * Given a word, learner picks the syllable count.
  * Ukrainian textbook exercise pattern (МійКлас Grade 5).
  */
-export default function CountSyllables({ instruction, items, maxCount = 6, isUkrainian: bakedIsUkrainian }: CountSyllablesProps) {
+function CountSyllables({ instruction, items, maxCount = 6, isUkrainian: bakedIsUkrainian }: CountSyllablesProps) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   const headerLabel = isUkrainian ? 'Порахуй склади' : 'Count the Syllables';
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -133,7 +134,7 @@ export default function CountSyllables({ instruction, items, maxCount = 6, isUkr
 
       {instruction && (
         <div className={styles.instruction}>
-          <p>{instruction}</p>
+          <p><Spoken text={instruction} choices={items.map(({ word }) => word)} /></p>
         </div>
       )}
 
@@ -213,10 +214,10 @@ export default function CountSyllables({ instruction, items, maxCount = 6, isUkr
           </p>
           {current.explanation && (
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>
-              {current.explanation}
+              <Spoken text={current.explanation} />
             </p>
           )}
-          <AnswerSound sounds={current.sound} />
+          <FeedbackSound sounds={current.sound} above={[current.explanation]} />
         </div>
       )}
 
@@ -230,3 +231,5 @@ export default function CountSyllables({ instruction, items, maxCount = 6, isUkr
     </div>
   );
 }
+
+export default withRecordings(CountSyllables);

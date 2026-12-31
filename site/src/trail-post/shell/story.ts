@@ -23,6 +23,11 @@ const family = z
     beside: relatives.default([]),
     after: relatives.default([]),
     list: blocks.optional(),
+    heading: text.optional(),
+  })
+  .refine((f) => f.heading === undefined || f.list !== undefined, {
+    message: 'A family heading requires a list',
+    path: ['heading'],
   })
   .refine((f) => Boolean(f.list) !== f.before.length + f.beside.length + f.after.length > 0, {
     message: 'Family needs either tree rows or a list',
@@ -107,6 +112,10 @@ export const storySchema = z.object({
 export type Story = z.infer<typeof storySchema> & {
   next?: { title: string; href: string; body?: string[] };
 };
+
+export function familyHeading(family: Story['family']) {
+  return family.heading ?? (family.list ? 'Рідні й близькі' : 'Рідні');
+}
 
 export function validateReferences(story: Story) {
   const paragraphs = story.chapters.flatMap((c) => c.paragraphs);

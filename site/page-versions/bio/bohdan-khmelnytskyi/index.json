@@ -1,0 +1,48 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/bohdan-khmelnytskyi",
+  "selected": {
+    "version": "1.2",
+    "date": "2026-12-31",
+    "change": "Додали цитату Грушевського, уточнили, що угоди передбачали реєстр на 40 і 20 тисяч козаків, та пояснили слово «господар».",
+    "sha256": "0ae11b7352021e4ef42d9ab5450c55661d49fc7bdd984a5a395316f2b860259f",
+    "proof": {
+      "head": "7976ed7f020a8e38229f968f7cd1e752ee6e9d03",
+      "sha256": "52822a2fa8fd6dd6cc46b78138e26b81f2f3d08406ddac5974a941f9f6b504e0",
+      "inputs_sha256": "f5b35b778cf668f7ea91f2587cace7ed84891ea470b53f4232a92ce1ad37440f"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "3b50cd19370dddb3c053e2b8b024ce11a3c58d177c1c40e63866b2350b45cda7",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили розповідь про визволення Богдана з полону, пояснення слова «осавул» і мовні джерела.",
+      "sha256": "1a88f67995bad043f84610ff14bf575574ea24e75924b7c6e69d56bb28b25819",
+      "proof": {
+        "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
+        "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
+        "inputs_sha256": "d75ad2820e813ad5100745ee8a5955a740ffccdde97f1ac1206e7c75504c519c"
+      },
+      "state": "former"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-31",
+      "change": "Доповнили розповідь про облогу Замостя: гетьман вимагав викупу, погрожував штурмом, а місто обстрілювали з гармат.",
+      "sha256": "391d6e3dab4b859e21087d2a0f86f6f4cbe291185ff21d43083437b39b6f965e",
+      "proof": {
+        "head": "989a2e6a7227ea7139b9251c7780d5b1cd6b970c",
+        "sha256": "7840351889b56fdf3cc5a8f998a723b477e161f5081a2cca3bd65c9f8f777f07",
+        "inputs_sha256": "6cb8025d63544a5a67a478f617f9fa65c5b0fc3538b27fbec35d5dc7d6e334cb"
+      },
+      "state": "former"
+    }
+  ]
+}

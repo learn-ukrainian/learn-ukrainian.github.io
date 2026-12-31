@@ -307,7 +307,7 @@ test('biography text, source links and dictionary indices survive conversion of 
   // From the approved page, in document order, with no whitespace normalization.
   // JSON.stringify([...document.querySelectorAll('.par p')].map(p => p.textContent))
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '9d3a0ae4d985f04e50019579268325ba359e55f52ee7d5d0a87bbf302d41dfd2',
+    'a296a3488e971b03585a80a42d95d2c3503e4fab56edfec5dc709098be59e6dd',
   );
   expect(paragraphs).toHaveLength(88);
   expect(story.glossary).toHaveLength(22);

@@ -1,0 +1,46 @@
+{
+  "page": "a1/lesson-01",
+  "fingerprint": "sha256-v2-b64:7cOndQrgI7PPgwCF76I4hjFW_uHHdmY93JpLGi8Vlfo",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "8f20ab711ba677d566cbc0f5c67bb7643b916cd87c89a959770200e1203e4cde",
+  "model": "gemini-4-neon",
+  "date": "2026-12-29",
+  "recordings_checked": false,
+  "could_count": 6,
+  "about_plan": [
+    "Course-level plan vs. Lesson 1 plan mismatch: The planned-word header lists only six words (ма́ма, та́то, тут, так, приві́т, як), uses the example \"Мама тут. Тато там?\", and states in the Course outline that \"Letter-by-letter teaching begins in lesson 2.\" The Lesson 1 plan actually introduces 34 words in Section 5, teaches stroke-by-stroke handwriting of six letters (А, М, Т, О, У, К), and introduces polite greetings and name exchanges (До́брий день!, Як вас зва́ти?, Мене́ зва́ти …, Ду́же приє́мно!) that the Course outline and Unit 1 source pack assign to Lessons 3–4. Reconciling the course outline and Unit 1 progression with the implemented Lesson 1 would avoid duplication and sequencing drift in Lessons 2–4.",
+    "Grammar target (\"grammar: no articles\"): The Course outline says each teaching lesson opens with a situation before explaining a new point and gives the learner practice using it. In Lesson 1, \"no articles\" is stated in one sentence in Section 1 alongside a second grammar point (no separate word for \"am\" in Я тут), without a preceding situation or any practice/production task. Treating \"no articles\" as a brief preview note rather than a full grammar cycle would match the actual scope of this introductory alphabet lesson."
+  ],
+  "must": [],
+  "sound_sha256": "sha256-b64:TiQ-1tzQ26-7gppugjOBu9Hx7ejWAzMM5km5tPABwlg",
+  "sound_check_run": {
+    "run_id": "dac1244bdc8a472d8a12132393635522",
+    "runner": "lead9-s01b"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:7cOndQrgI7PPgwCF76I4hjFW_uHHdmY93JpLGi8Vlfo\", \"plan_sha256\": \"8f20ab711ba677d566cbc0f5c67bb7643b916cd87c89a959770200e1203e4cde\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Section 3 (The vowels): In \\\"In the last two it's the second vowel — е in Оле́на and и in Іри́на.\\\", the sentence-ending period renders inside the clickable audio pill (\\\"Іри́на.\\\") rather than after it.\", \"Section 2 (All 33 letters, Ч ч card): Isolated handwritten lowercase ч has a long rising entry stroke from near the writing line, making it visually close to м; shortening the entry stroke when the letter stands alone would make the shape clearer.\", \"Section 5 (Words from this lesson): Consider adding Приві́т! (the lesson's opening word) and a short Phrases group for the Section 4 greetings and introductions so the end-of-lesson list covers all active expressions from the page.\", \"Section 6 (Exercise 19, Five questions): The instruction says \\\"Answer the five questions from memory\\\", while Q5 (\\\"How would you reply?\\\") has no written prompt and requires tapping play (and Q2–Q3 also include audio buttons). Adding \\\"tap play where shown\\\" would make the direction exact; in Q3, there is also extra spacing around \\\"вода\\\" before the question mark (\\\"вода  ?\\\").\", \"Section 3 (Stress): Glossing вода́ (\\\"water\\\") beside the stress example would help beginners who skimmed the 33-letter reference cards.\", \"Recordings: Recordings were compared with their words by a separate sound run; I cannot hear them and did not judge them.\"], \"about_plan\": [\"Course-level plan vs. Lesson 1 plan mismatch: The planned-word header lists only six words (ма́ма, та́то, тут, так, приві́т, як), uses the example \\\"Мама тут. Тато там?\\\", and states in the Course outline that \\\"Letter-by-letter teaching begins in lesson 2.\\\" The Lesson 1 plan actually introduces 34 words in Section 5, teaches stroke-by-stroke handwriting of six letters (А, М, Т, О, У, К), and introduces polite greetings and name exchanges (До́брий день!, Як вас зва́ти?, Мене́ зва́ти …, Ду́же приє́мно!) that the Course outline and Unit 1 source pack assign to Lessons 3–4. Reconciling the course outline and Unit 1 progression with the implemented Lesson 1 would avoid duplication and sequencing drift in Lessons 2–4.\", \"Grammar target (\\\"grammar: no articles\\\"): The Course outline says each teaching lesson opens with a situation before explaining a new point and gives the learner practice using it. In Lesson 1, \\\"no articles\\\" is stated in one sentence in Section 1 alongside a second grammar point (no separate word for \\\"am\\\" in Я тут), without a preceding situation or any practice/production task. Treating \\\"no articles\\\" as a brief preview note rather than a full grammar cycle would match the actual scope of this introductory alphabet lesson.\"]}",
+  "response_sha256": "5257b5a7a239af3d304b1347c0d93c0551d175cedc16109219c548eeee6f414f",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14959#issuecomment-8182464524",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14959#issuecomment-8186074043"
+  },
+  "must_count": 0,
+  "writer": "claude-opus-5-6",
+  "editor": "gpt-6.3-astra",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-29T10:29:45Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-25T02:15:51Z",
+    "write": "2026-12-28T10:37:14Z",
+    "edit": "2026-12-28T17:34:16Z",
+    "auto_checks": "2026-12-29T08:56:51Z",
+    "ukrainian_check": "2026-12-29T10:29:11Z",
+    "teacher_read": "2026-12-29T10:29:45Z",
+    "sound": "2026-12-29T12:45:57Z",
+    "final_read": "2026-12-29T12:51:29Z",
+    "publish": "2026-12-29T12:53:56Z"
+  },
+  "task": [
+    "lead9-teach-l01b"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-bohun",
+  "selected": {
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Уточнили примітки й непевні відомості про полонених, втрати, арешт, перебування Богуна на Дінці, присягу, повстання і розстріл.",
+    "sha256": "fda9b4ac08a43db227faf79a3fbcb5cb277b04833319d9925306dd79e82189ba",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "a18a770f5dd3c15f9573a6043d4652bbb951a3edabbc91d92e767015c5ce93f9",
+      "inputs_sha256": "c094f8882e0c62fded3714813bccc18f6d754d57e8d64700168ec351f4f4d637"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "acb931a6161e2522caee0cf8cfa54d220944276183935dc04dcec554d58a2ea4",
+      "state": "former",
+      "bundle_sha256": "a925238e8b67a2c14fc3d4e1fdee3b752396ca7e96dd345026747bab9339edbb"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили перекази свідчень, пояснили давні форми й додали картки слів.",
+      "sha256": "d8af637065c807229cd60d64d0774d31127d58265a06924dc0830299c7d063dd",
+      "proof": {
+        "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+        "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+        "inputs_sha256": "08e81005f8f68e957b7bb47baa7497a5e79db0c6e426e71ac25b7092ccf5939c"
+      },
+      "state": "former"
+    }
+  ]
+}

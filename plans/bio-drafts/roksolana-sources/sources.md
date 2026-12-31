@@ -148,7 +148,7 @@
 **21. Суперечка.** Енциклопедія українознавства ставить полон на 1520 рік. Кримський же писав, що вона потрапила до Сулеймана ще до його сходження на престол того самого року. Турецька енциклопедія відносить полон до часів Селіма I, тобто не пізніше 1520 року, а 14–17 літ дає їй тоді, коли її подарували ще царевичеві Сулейманові.
 
 - «She was captured by Crimean Tatars in 1520 and sold into slavery» — [Енциклопедія українознавства, «Roksoliana», вебсторінка](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CO%5CRoksoliana.htm)
-- «В харем до Сулеймана І Пишного дісталася Роксолана ще перед тим; як він запанував на султанському престолі (1520)» — [Кримський 1924, с. 186](https://archive.org/details/KrymskyIstoriiaTurechchyny)
+- «В харем до Сулеймана І Пишного дісталася Роксолана ще перед тим, як він запанував на султанському престолі (1520)» — [Кримський 1924, с. 186](https://archive.org/details/KrymskyIstoriiaTurechchyny)
 - «On dört-on yedi yaşlarında iken Hafsa Sultan veya Makbul İbrâhim Paşa tarafından henüz şehzade olan Kanûnî Sultan Süleyman’a takdim edildi» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **22. Здогад.** Шлях її невідомий. Єрмоленко лише припускає, що він був таким самим, як у тисяч земляків.
@@ -425,7 +425,7 @@
 - «to his military tent in Aleppo» — [Єрмоленко 2010, с. 12](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=29)
 - «morì strangolato ad Eregli nella Caramania» — [Альбері, т. 3, с. 101](https://archive.org/details/s3relazionidegli03albuoft)
 - «strozzato ad Eregli» — [Альбері, т. 3, с. 134](https://archive.org/details/s3relazionidegli03albuoft)
-- «went to his father’s camp, which lay at no great distance» — [Бусбек 1881, с. 116](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_116)
+- «He left Amasia, the seat of his government, and went to his father’s camp, which lay at no great distance» — [Бусбек 1881, с. 116](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_116)
 
 **80. Суперечка.** Чи винна вона в смерті Мустафи. Кримський говорить про злочин. Балтаджі: сумніву у великій ролі її, Міхрімах і Рустема немає. Єрмоленко: роль могли дуже перебільшити, бо оповіді тримаються на плітках.
 

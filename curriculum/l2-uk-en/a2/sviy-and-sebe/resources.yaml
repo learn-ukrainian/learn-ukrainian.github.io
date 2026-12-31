@@ -2,24 +2,24 @@
   role: article
   source_ref: "docs/resources/external_resources.yaml: a2-sviy-and-sebe"
   url: "https://opentext.ku.edu/dobraforma/chapter/12-1/"
-  notes: "Каталожна опора для повторення узгодження присвійних займенників перед темою свій."
-- title: "Talk Ukrainian: Possessive Pronouns - мій, твій vs свій"
+  notes: "Повторіть, як змінюються слова «мій», «твій», «чий»."
+- title: "Talk Ukrainian: Possessive Pronouns — мій, твій vs свій"
   role: article
   source_ref: "docs/resources/talkukrainian/talkukrainian_db.json: tu-011"
   url: "https://talkukrainian.com/possessive-pronouns/"
-  notes: "Коротка довідка для учнів із прямим контрастом мій, твій і свій."
+  notes: "Порівняйте «мій», «твій» і «свій» у реченнях."
 - title: "ULP: Possessive Pronouns Declension"
   role: article
   source_ref: "docs/resources/ulp-articles-index.yaml: /possessive-pronouns-declension/"
   url: "https://www.ukrainianlessons.com/possessive-pronouns-declension/"
-  notes: "Підтримка для таблиць відмінювання форм, за якими працює свій."
+  notes: "Повторіть відмінки присвійних займенників."
 - title: "ULP: Reflexive Possessive Pronoun"
   role: article
   source_ref: "docs/resources/external_resources.yaml: a1-my-family"
   url: "https://www.ukrainianlessons.com/reflexive-possessive-pronoun/"
-  notes: "Наявна каталогова довідка про те, коли вживати свій."
+  notes: "Дізнайтеся, коли вживати «свій»."
 - title: "ULP: Reflexive Verbs in Ukrainian"
   role: article
   source_ref: "docs/resources/ulp-articles-index.yaml: /reflexive-verbs/"
   url: "https://www.ukrainianlessons.com/reflexive-verbs/"
-  notes: "Фонова підтримка для зв'язку між себе та дієслівними формами на -ся."
+  notes: "Порівняйте займенник «себе» й дієслова на -ся."

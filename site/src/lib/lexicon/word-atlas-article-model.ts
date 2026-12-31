@@ -5,12 +5,9 @@
 
 import { CHROME_STRINGS } from "../i18n/chrome";
 import {
-  atlasNoteDetail,
   displayGloss,
   preserveEsumWitness,
   resolveHeritageBoxes,
-  standardAlternatives,
-  SURZHYK_TO_AVOID_SOURCE,
   usageSourceProof,
   type UsageLabel,
   type UsageSourceProof,
@@ -1323,9 +1320,7 @@ export function buildWordAtlasArticleView(
   const shouldShowEditorialWarning = Boolean(heritageBoxes.red);
   const shouldShowHeritageDefense = Boolean(heritageBoxes.green);
   const styleNotes = buildStyleNotes(heritage, heritageBoxes.usageLabel, {
-    gloss: entry.gloss ?? null,
     headword: entry.lemma,
-    avoidListed: entry.primary_source === SURZHYK_TO_AVOID_SOURCE,
     sourceProof,
   });
   const statusBadges = buildStatusBadges({
@@ -1588,41 +1583,23 @@ function reverseCalqueNote(item: ReverseCalque, headword: string): string {
   const sources = item.source?.length ? ` Посилання запису: ${item.source.join(", ")}.` : "";
   return (
     `Запис Атласу подає «${headword}» як заміну для «${item.calque}»${where}.${contextClause}` +
-    ` Застереження стосується «${item.calque}», а не цього слова.` +
-    ` Витягу з нормативного джерела, який установлював би цю заміну та її обсяг, запис не містить.${sources}`
+    ` Застереження стосується «${item.calque}», а не цього слова.${sources}`
   );
 }
 
-const MAX_EVIDENCE_NOTES = 2;
+type StyleNoteContext = { headword: string; sourceProof: UsageSourceProof | null };
 
-function avoidListNote(usageLabel: UsageLabel, alternatives: string[]): string {
-  const offered =
-    usageLabel.scope !== "unresolved" && alternatives.length > 0
-      ? ` Атлас пропонує відповідники: ${alternatives.join(", ")}; чи стосується це всього слова, окремого значення чи сполучення, запис не визначає.`
-      : "";
-  return `Слово внесено до переліку Атласу «суржик, якого слід уникати». Витягу з джерела, який стосувався б усього слова, запис не містить, тому слово не позначено як ненормативне.${offered}`;
-}
-
-// #9603: alternatives are a source's only with admitted source proof for the headword; otherwise they are Atlas's.
-function alternativesClause(proof: UsageSourceProof | null, alternatives: string[]): string {
-  if (proof?.corrections.length) {
-    const locators = Array.from(new Set([...proof.judgments, ...proof.citations].map((item) => item.locator)));
-    return `Джерело (${locators.join(", ")}) радить: ${proof.corrections.join(", ")}.`;
-  }
-  return alternatives.length > 0 ? `Атлас пропонує відповідники, не звірені з джерелом: ${alternatives.join(", ")}.` : "";
-}
-
-type StyleNoteContext = { gloss: string | null; headword?: string; avoidListed: boolean; sourceProof: UsageSourceProof | null };
-
-function unresolvedNotes(heritage: HeritageStatus | null, usageLabel: UsageLabel, context: StyleNoteContext): string[] {
+function buildStyleNotes(heritage: HeritageStatus | null, usageLabel: UsageLabel, context: StyleNoteContext) {
   const notes: string[] = [];
-  const alternatives = standardAlternatives(heritage, context.gloss);
-  const classLabel = USAGE_CLASS_LABELS_UK[heritage?.classification ?? ""];
-  if (alternatives.length > 0) {
-    // Source proof whose scope the record leaves open differs from no source proof at all.
-    const why = context.sourceProof?.corrections.length ? "Запис Атласу не встановлює, чи це стосується всього слова, окремого значення чи сполучення" : "Перевіреного витягу з джерела запис не містить";
-    notes.push(`${alternativesClause(context.sourceProof, alternatives)} ${why}, тому слово не позначено як русизм або кальку.`);
-  } else if (classLabel && usageLabel.evidence) {
+  // Checker suggestions, raw locators and morphological diagnostics are
+  // review inputs. Only source-bound corrections belong in a public note.
+  const proof = context.sourceProof;
+  if (proof?.corrections.length && heritage?.curated_calque) {
+    const locators = Array.from(new Set([...proof.judgments, ...proof.citations].map((item) => item.locator)));
+    if (locators.length) notes.push(`Джерело (${locators.join(", ")}) радить: ${proof.corrections.join(", ")}.`);
+  }
+  const classLabel = usageLabel.scope === "unresolved" && USAGE_CLASS_LABELS_UK[heritage?.classification ?? ""];
+  if (classLabel && usageLabel.evidence) {
     // A source headword-slot marker that the modern card does not confirm for the whole word.
     notes.push(
       `${usageLabel.authority.join(", ")}: ${asSentence(usageLabel.evidence)} Сучасна тлумачна стаття про це слово не має такої позначки в заголовку або подає кілька значень чи омонімів, тому позначку «${classLabel}» не показано як ознаку всього слова.`,
@@ -1631,44 +1608,6 @@ function unresolvedNotes(heritage: HeritageStatus | null, usageLabel: UsageLabel
     notes.push(
       `Атлас не пов'язав класифікацію «${classLabel}» з позначкою джерела саме для цього слова й цього значення, тому її не показано як ознаку слова.`,
     );
-  }
-  // Citations stored with an old record are provenance, not checked source excerpts.
-  for (const item of (heritage?.curated_calque?.evidence ?? []).slice(0, MAX_EVIDENCE_NOTES)) {
-    const separator = item.indexOf(":");
-    if (separator > 0) {
-      notes.push(
-        `Посилання запису Атласу, не звірене з джерелом (${item.slice(0, separator).trim()}): ${asSentence(item.slice(separator + 1))}`,
-      );
-    }
-  }
-  const atlasNote = atlasNoteDetail(heritage?.curated_calque?.noteUk ?? heritage?.["§6_note"]?.noteUk);
-  if (atlasNote) notes.push(asSentence(atlasNote));
-  return notes;
-}
-
-function buildStyleNotes(heritage: HeritageStatus | null, usageLabel: UsageLabel, context: StyleNoteContext) {
-  const notes: string[] = [];
-  if (heritage?.russian_shadow) {
-    notes.push(
-      "Морфологічна тінь російської форми: перевіряйте відмінювання за VESUM та Правописом 2019.",
-    );
-  }
-  // #9603: stored Atlas prose is commentary, never a source excerpt, in every reader.
-  const detail = atlasNoteDetail(heritage?.calque_warning?.detail);
-  if (detail) notes.push(asSentence(detail));
-  if (heritage?.curated_calque) {
-    const note = atlasNoteDetail(heritage.curated_calque.note);
-    const offered = alternativesClause(context.sourceProof, heritage.curated_calque.corrections);
-    notes.push([note && asSentence(note), offered].filter(Boolean).join(" "));
-  }
-  // #9603: the avoid list is provenance; without bound evidence it stays a note.
-  const boundCondemnation = usageLabel.scope === "lemma" && (usageLabel.code === "rus" || usageLabel.code === "calq");
-  if (context.avoidListed && !boundCondemnation) {
-    notes.push(avoidListNote(usageLabel, standardAlternatives(heritage, context.gloss)));
-  }
-  // Guidance whose scope the record does not establish stays a note.
-  if (usageLabel.scope === "unresolved") {
-    notes.push(...unresolvedNotes(heritage, usageLabel, context));
   }
   for (const item of heritage?.reverse_calques ?? []) {
     notes.push(reverseCalqueNote(item, context.headword ?? ""));

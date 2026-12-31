@@ -1,0 +1,45 @@
+{
+  "page": "a1/lesson-08",
+  "fingerprint": "sha256-v2-b64:gUgMDdLRUe0GA6yQHIhvWmkJaIuiLb3Q7rkyefGck6w",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "ecaff6bec2de3fce612f8c0431b1e3dbc5cf34b8018333adb61e12f51ba75567",
+  "model": "gemini-4-neon",
+  "date": "2026-12-29",
+  "recordings_checked": false,
+  "could_count": 5,
+  "about_plan": [
+    "Words list mismatch: ось (used in Ось я! and Ось так.) is the only Ukrainian word on the page absent from 'Words already taught' (Lessons 1–7) and 'Planned words for Lesson 8' (words.tsv). The page follows the owner's locked dialogues and the Lesson 8 plan (glossing both phrases and adding them to Section 6), so ось should be added to the Lesson 8 word list to keep tracking and scheduled returns in sync.",
+    "Plan internal contradiction: the Order table lists part 6 / Exercise 11 as 'Dictionary and another contributor’s card', whereas the Words and Exercises sections specify '11 After hours — Extra reading of five door signs and a bedtime message by context' (which the page implements). Recordings were checked separately by a sound run and cannot be heard here."
+  ],
+  "must": [],
+  "sound_sha256": "sha256-b64:d4MaNVy2UkaHv6dxntJZbFoHTIBGDmPjKawTcBxo7Mg",
+  "sound_check_run": {
+    "run_id": "ce067266de834f8ba326918113f44cee",
+    "runner": "lead9-s08b"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:gUgMDdLRUe0GA6yQHIhvWmkJaIuiLb3Q7rkyefGck6w\", \"plan_sha256\": \"ecaff6bec2de3fce612f8c0431b1e3dbc5cf34b8018333adb61e12f51ba75567\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Section 2, dialogue: translating «Як писа́ти сло́во «мі́сто»?» as 'How do you write the word “city”?' (instead of 'How do you write “city”?') would let a beginner see where the newly highlighted word сло́во went.\", \"Section 2, mobile layout (page-2.png): the comma after the га́рний кіт audio pill wraps onto the start of the next line (', “a beautiful cat”.'); keeping punctuation attached to the pill would read more cleanly.\", \"Section 3, How М and К are written (page-2.png): on lowercase к, arrow 3 sits slightly to the right of the lower leg so its tip touches the upward exit tail; nudging arrow 3 slightly left onto the downward curve would make the stroke direction clearer at a glance.\", \"Section 6, Words to use (page-5.png): столи́ця and Ки́їв — столи́ця. sit in a separate table after a blank gap below Ось так.; merging столи́ця into the main Words to use list would make the section look unified.\", \"Section 6, More words from this lesson: glossing лі́тера as 'letter (of the alphabet)' instead of bare 'letter' would prevent a learner reviewing the word list alone from confusing it with a postal letter (especially with the envelope illustration in Section 5).\"], \"about_plan\": [\"Words list mismatch: ось (used in Ось я! and Ось так.) is the only Ukrainian word on the page absent from 'Words already taught' (Lessons 1–7) and 'Planned words for Lesson 8' (words.tsv). The page follows the owner's locked dialogues and the Lesson 8 plan (glossing both phrases and adding them to Section 6), so ось should be added to the Lesson 8 word list to keep tracking and scheduled returns in sync.\", \"Plan internal contradiction: the Order table lists part 6 / Exercise 11 as 'Dictionary and another contributor’s card', whereas the Words and Exercises sections specify '11 After hours — Extra reading of five door signs and a bedtime message by context' (which the page implements). Recordings were checked separately by a sound run and cannot be heard here.\"]}",
+  "response_sha256": "86f384b7a668277937634ef8decb34a51516863079319ee8544c0910699a6967",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14968#issuecomment-8182464021",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14968#issuecomment-8186766664"
+  },
+  "must_count": 0,
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-29T10:28:19Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:38:56Z",
+    "write": "2026-12-27T01:58:24Z",
+    "edit": "2026-12-27T02:15:45Z",
+    "teacher_read": "2026-12-29T10:28:19Z",
+    "teacher_repairs": "2026-12-29T10:28:19Z",
+    "teacher_reread": "2026-12-29T10:28:19Z",
+    "ukrainian_check": "2026-12-29T10:29:10Z",
+    "sound": "2026-12-29T13:09:47Z",
+    "auto_checks": "2026-12-29T13:12:21Z",
+    "final_read": "2026-12-29T13:16:39Z",
+    "publish": "2026-12-29T13:17:00Z"
+  }
+}

@@ -1,9 +1,9 @@
 """Check the word list of the A1+ course, or write its readable page.
 
-Read-only: it reads words.tsv, lessons.tsv, standard-exceptions.tsv, the State Standard and the
-local VESUM and Sources databases. Exit 0 means every check passed, 1 means at least one error.
+Read-only: it reads words.tsv, lessons.tsv, standard-exceptions.tsv, standard-points.tsv, the State
+Standard and the local VESUM and Sources databases. Exit 0 means every check passed, 1 means at least one error.
 
-    python check_words.py               check AC-01 to AC-05 and print the counts
+    python check_words.py               check AC-01 to AC-05 and the points of the Standard, print the counts
     python check_words.py --self-test   plant one error of each kind; each must be caught
     python check_words.py --page        write words-by-lesson.md from the tables
 """
@@ -23,6 +23,8 @@ HERE = Path(__file__).resolve().parent
 STANDARD = HERE.parents[1] / "docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt"
 CATALOGUES = (453, 556)  # catalogue A (intentions) and catalogue B (topics)
 LETTERS = ["маотук", "ніесцл", "привхд", "бзгйяь", "юєїчшж", "щфґ'"]  # new letters of lessons 1-6
+A1_PART = ("І. Початковий рівень першого ступеня (А1)", "ІІ. Початковий рівень другого ступеня (А2)")
+POINTS = 231  # points in that part of the Standard
 # first and last unit: (new words a lesson, of them to use)
 BUDGET = {(1, 2): (10, 8), (3, 3): (12, 9), (4, 6): (15, 10), (7, 14): (16.5, 11)}
 # Lesson 1 alone has 6 words, because letter-by-letter teaching starts in lesson 2.
@@ -195,6 +197,30 @@ def check(words: list[dict], lessons: list[dict], exceptions: list[dict], src: S
     return errors
 
 
+def check_points(points: list[dict], lessons: list[dict]) -> list[str]:
+    """The points of the Standard for A1: all there, in its order and word for word, each in a lesson or excused."""
+    ids = collections.Counter(row["point"] for row in points)
+    errors = [f"POINT {point}: listed {count} times" for point, count in ids.items() if count > 1]
+    if len(points) != POINTS:
+        errors.append(f"POINT the table has {len(points)} points; the Standard has {POINTS} for A1")
+    course = {str(row["lesson"]) for row in lessons}
+    # White space and line breaks do not count.
+    text, first, end = ("".join(x.split()) for x in (STANDARD.read_text(encoding="utf-8"), *A1_PART))
+    text, at = text[text.rindex(first) : text.rindex(end)], 0
+    for row in points:
+        name, words = row["point"], "".join(row["words"].split())
+        start = text.find(words, at)
+        if not words or start < 0:
+            errors.append(f"POINT {name}: the Standard does not have these words at this place: {row['words']}")
+        else:
+            at = start + len(words)
+        numbers = [x.strip() for x in row["lessons"].split(",") if x.strip()]
+        errors += [f"POINT {name}: lessons.tsv has no lesson {x}" for x in numbers if x not in course]
+        if not numbers and not row["to_add"].startswith("виняток"):
+            errors.append(f"POINT {name}: no lesson, and to_add gives no reason that begins with виняток")
+    return errors
+
+
 def counts(words: list[dict], lessons: list[dict]) -> str:
     use = [row for row in words if row["status"] == "use"]
     load = collections.Counter(x for row in words for x in row["returns"].split() if x != "A2")
@@ -257,6 +283,25 @@ def self_test(tables: tuple, src: Sources) -> int:
     return missed
 
 
+def self_test_points(points: list[dict], lessons: list[dict]) -> int:
+    """Each planted error must be caught for its own reason."""
+    plants = [
+        ("A1-3.9-02", None, "has 230 points"),
+        ("A1-3.9-02", {"lessons": "29, 115"}, "no lesson 115"),
+        ("A1-3.9-02", {"words": "страва;"}, "does not have these words"),
+        ("A1-3.9-02", {"point": "A1-3.9-03"}, "listed 2 times"),
+        ("A1-3.9-02", {"lessons": ""}, "no reason"),
+    ]
+    base, missed = collections.Counter(check_points(points, lessons)), 0
+    for target, change, reason in plants:
+        rows = [{**row, **(change or {})} if row["point"] == target else row
+                for row in points if change or row["point"] != target]  # fmt: skip
+        new = [e for e in collections.Counter(check_points(rows, lessons)) - base if reason in e]
+        missed += not new
+        print(f"{'caught' if new else 'MISSED'}  POINT  {target} {change or 'removed'}: {new[0] if new else '-'}")
+    return missed
+
+
 def page(words: list[dict], lessons: list[dict]) -> str:
     out = [
         "# The words of the A1+ course, lesson by lesson",
@@ -300,6 +345,7 @@ def main() -> int:
     parser.add_argument("--page", action="store_true", help="write words-by-lesson.md")
     args = parser.parse_args()
     tables = table("words.tsv"), table("lessons.tsv"), table("standard-exceptions.tsv")
+    points = table("standard-points.tsv")
     readable = HERE / "words-by-lesson.md"
     if args.page:
         readable.write_text(page(*tables[:2]), encoding="utf-8")
@@ -309,12 +355,14 @@ def main() -> int:
         args.data = Path(subprocess.check_output(git, text=True).strip()).parent / "data"
     src = Sources(args.data)
     if args.self_test:
-        return 1 if self_test(tables, src) else 0
-    errors = check(*tables, src)
+        return 1 if self_test(tables, src) + self_test_points(points, tables[1]) else 0
+    errors = check(*tables, src) + check_points(points, tables[1])
     if not readable.exists() or readable.read_text(encoding="utf-8") != page(*tables[:2]):
         errors.append("PAGE words-by-lesson.md is out of date; run --page")
     print(counts(*tables[:2]))
-    print("\n".join(errors) or "All checks passed: AC-01 to AC-05.")
+    to_add = sum(bool(row["lessons"]) and row["to_add"] != "-" for row in points)
+    print(f"points of the Standard: {len(points)}; still to add: {to_add}")
+    print("\n".join(errors) or "All checks passed: AC-01 to AC-05 and the points of the Standard.")
     return 1 if errors else 0
 
 

@@ -110,8 +110,8 @@ The Monitor serves this same file at `/api/issues/streams`, so every
 publication is a complete hygiene report. The writer appends the closed-epic and
 milestone warnings that `run_audit` adds, from the same shared helper. If that
 lookup fails, nothing is written. `root_results` is private like the
-membership index: both the route and the Work projection strip every key in
-`PRIVATE_CACHE_KEYS`. A checker's verdict is final before publication, so a
+membership index. The route strips every key in `PRIVATE_CACHE_KEYS`.
+A checker's verdict is final before publication, so a
 deadline or write failure during publication keeps the verdict and records
 `cache_write_error` (`membership_audit_cache_write_timeout` or
 `membership_audit_cache_write_failed`).

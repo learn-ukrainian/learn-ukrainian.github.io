@@ -8,9 +8,8 @@ once, by the name in ``scripts/curriculum/monitor_paths.v1.json`` (field
 
 from __future__ import annotations
 
-import sqlite3
 import sys
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -42,7 +41,6 @@ __all__ = [
     "phase_is_complete",
     "read_status",
     "scan_hramatka_lesson",
-    "search_sources_text",
     "verify_hramatka_words",
     "vesum_form_count",
     "wiki_dir",
@@ -127,9 +125,21 @@ def verify_hramatka_words(
     words: list[str], *, pos_filter: str | None = None, db_path: Path
 ) -> dict[str, list[dict]]:
     """Attest forms using the product dictionary implementation."""
+    from functools import partial
+
+    from learn_ukrainian_v4_runtime.sources_handlers import lookup_forms
+
     from scripts.verification import vesum
 
-    return vesum.verify_words(words, pos_filter=pos_filter, db_path=db_path)
+    matches: dict[str, list[dict]]
+    matches, _, used = lookup_forms(
+        words,
+        partial(vesum.verify_words, pos_filter=pos_filter, db_path=db_path),
+        partial(vesum.find_bad_forms, pos_filter=pos_filter, db_path=db_path),
+    )
+    for word, form in used.items():
+        matches[word] = [{**row, "lowercase_form": form} for row in matches[word]]
+    return matches
 
 
 def vesum_form_count(db_path: Path) -> int:
@@ -138,33 +148,3 @@ def vesum_form_count(db_path: Path) -> int:
 
     conn = vesum.get_vesum_conn(db_path)
     return int(conn.execute("SELECT COUNT(*) FROM forms").fetchone()[0])
-
-
-def _run_sources_query[T](handle: Any, callback: Callable[[], T]) -> T:
-    """Run a lazy RAG query with the Monitor's context-owned read-only handle."""
-    from rag.query import sources_db
-
-    if handle is None or not handle.path.exists():
-        raise FileNotFoundError("data/sources.db not found")
-    connection = handle.connect(read_only=True)
-    connection.row_factory = sqlite3.Row
-    try:
-        with sources_db.using_connection(connection):
-            return callback()
-    finally:
-        connection.close()
-
-
-def search_sources_text(
-    handle: Any, q: str, *, grade: int | None = None, subject: str | None = None,
-    trust_tier: int | None = None, limit: int = 5,
-) -> list[dict[str, Any]]:
-    """Search source text, or preserve the empty result when the corpus is absent."""
-    from rag.query import search_text
-
-    try:
-        return _run_sources_query(
-            handle, lambda: search_text(q, grade=grade, subject=subject, trust_tier=trust_tier, limit=limit)
-        )
-    except FileNotFoundError:
-        return []

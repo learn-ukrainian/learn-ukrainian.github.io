@@ -1,0 +1,24 @@
+{
+  "page": "bio/kost-hordiyenko",
+  "fingerprint": "sha256-v2-b64:FVmbypjCdtAfGucpgh5ubMG4EBrLcnRuwptgU6BFr5k",
+  "plan_sha256": "c1239efd5027060ba61cf6fba0fb0535197147c9a5fff00ba1d9ad6292cc09f6",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "model": "gemini-4-neon",
+  "date": "2026-12-31",
+  "recordings_checked": false,
+  "could_count": 0,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:FVmbypjCdtAfGucpgh5ubMG4EBrLcnRuwptgU6BFr5k\", \"plan_sha256\": \"c1239efd5027060ba61cf6fba0fb0535197147c9a5fff00ba1d9ad6292cc09f6\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "43da2bc90874e4a13555b4ebeeb2acc0a40ba8c4aba6611d72e36128734f637f",
+  "must_count": 0,
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "recorded_at": "2026-12-31T11:51:30Z",
+  "task": [
+    "hist26-rd3-hordiyenko"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T07:46:32Z"
+  }
+}

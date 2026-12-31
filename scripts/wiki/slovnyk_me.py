@@ -11,9 +11,10 @@ import datetime as dt
 import html
 import re
 import sys
+from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import quote
 
 import requests
@@ -22,6 +23,7 @@ try:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 
     from scripts.audit.sum11_sovietization_scan import classify_entry
+    from scripts.lib.request_identity import build_user_agent
 except ModuleNotFoundError as exc:
     # Script execution puts the script directory on sys.path, so the
     # top-level package is absent (exc.name == "scripts"). Any other
@@ -34,12 +36,14 @@ except ModuleNotFoundError as exc:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection  # type: ignore[no-redef]
 
     from audit.sum11_sovietization_scan import classify_entry  # type: ignore[no-redef]
+    from lib.request_identity import build_user_agent  # type: ignore[no-redef]
 
 SLOVNYK_ME_BASE = "https://slovnyk.me"
-DEFAULT_USER_AGENT = (
-    "learn-ukrainian-slovnyk-me/1.0 "
-    "(noncommercial educational verification; issue 1715; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+DEFAULT_USER_AGENT = build_user_agent(
+    "learn-ukrainian-slovnyk-me",
+    "1.0",
+    "noncommercial educational verification",
+    "issue 1715",
 )
 
 # Canonical slugs are taken from https://slovnyk.me/ direct dictionary links.
@@ -213,71 +217,171 @@ CREATE INDEX IF NOT EXISTS idx_slovnyk_me_dialect
 """
 
 _BLOCK_TAGS = {"p", "li", "br", "div", "h1", "h2", "h3", "small"}
-_ARTICLE_SECTION_ALIASES = {
-    "dictionary-acticle": "dictionary-acticle",
-    "dictionary-article": "dictionary-acticle",
-    "dictionary-more": "dictionary-more",
-}
+_SKIP_TAGS = {"script", "style", "noscript", "template", "nav", "aside", "footer"}
+_HEADING_TAGS = {"h2", "h3", "h4"}
+_EXTRACT_HEADINGS = frozenset({"значення в інших словниках"})
+_ARTICLE_SECTION_ALIASES = {"dictionary-acticle": "dictionary-acticle", "dictionary-article": "dictionary-acticle", "dictionary-more": "dictionary-more"}
 _SPACE_RE = re.compile(r"\s+")
 _ACUTE_RE = re.compile("[\u0301\u0300]")
+_ARTICLE_SOURCE_END_RE = re.compile(r"Джерело:[^\n]*?на\s+Slovnyk\.me\b")
+_EXTRACTS_HEADING_RE = re.compile(r"(?:^|\s)Значення в інших словниках(?:\s|$)")
+_ADSBYGOOGLE_RE = re.compile(r"\s*\(adsbygoogle\s*=\s*window\.adsbygoogle[\s\S]*$")
+_RAW_HTML_BOUNDARY_RE = re.compile(r"</?article\b|<section\b", re.IGNORECASE)
+
+UNATTRIBUTABLE_BOUNDARY_NOTE = (
+    "The boundary between the requested article and extracts from other dictionaries "
+    "could not be found on this page, so unattributed text was omitted."
+)
+
+
+class SlovnykBoundaryError(RuntimeError):
+    """Raised when a slovnyk.me page has no attributable article/extract boundary."""
+
+
+@dataclass(frozen=True)
+class SlovnykArticleExtraction:
+    status: Literal["found", "empty", "unattributable"]
+    text: str = ""
+    headword: str = ""
+    title: str = ""
+    meta_description: str = ""
+    reason: str = ""
 
 
 class _SlovnykHTMLParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.title_parts: list[str] = []
-        self.section_parts: dict[str, list[str]] = {
-            "dictionary-acticle": [],
-            "dictionary-more": [],
-        }
+        self.article_parts: list[str] = []
         self.h1_parts: list[str] = []
         self.meta_description = ""
-        self._in_title = False
-        self._in_h1 = False
-        self._in_article = False
-        self._active_section: str | None = None
-
-    def _should_collect(self) -> bool:
-        if self._active_section == "dictionary-acticle":
-            return self._in_article
-        return self._active_section in self.section_parts
+        self._in_title = self._in_h1 = self._in_section = False
+        self._article_opened = self._article_closed = self._compromised = False
+        self._section_depth = self._article_depth = self._skip_depth = 0
+        self._heading_buf: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        attr = {key: value or "" for key, value in attrs}
+        tag = tag.lower()
+        attr = {key.lower(): value or "" for key, value in attrs}
         if tag == "title":
             self._in_title = True
-        if tag == "article" and self._active_section == "dictionary-acticle":
-            self._in_article = True
-        if tag == "h1" and self._active_section == "dictionary-acticle" and self._in_article:
-            self._in_h1 = True
-        attr_id = attr.get("id", "")
-        section_id = _ARTICLE_SECTION_ALIASES.get(attr_id, attr_id)
-        if tag == "section" and section_id in self.section_parts:
-            self._active_section = section_id
-        if tag in _BLOCK_TAGS and self._should_collect():
-            self.section_parts[self._active_section].append("\n")
-        if tag == "meta" and attr.get("name") == "description":
+        elif tag == "meta" and attr.get("name", "").lower() == "description":
             self.meta_description = attr.get("content", "")
+        if tag == "section":
+            section_id = _ARTICLE_SECTION_ALIASES.get(attr.get("id", ""), attr.get("id", ""))
+            if section_id == "dictionary-more" and self._article_depth > 0:
+                self._compromised, self._article_depth, self._in_section, self._section_depth = True, 0, False, 0
+            elif section_id == "dictionary-acticle" and not self._in_section and not self._article_opened:
+                self._in_section, self._section_depth = True, 1
+            elif self._in_section:
+                self._section_depth += 1
+        if tag in _SKIP_TAGS:
+            self._skip_depth += 1
+            return
+        if self._skip_depth > 0:
+            return
+        if tag == "article" and self._in_section and not self._compromised:
+            if self._article_depth == 0 and self._article_closed:
+                self._compromised = True
+            else:
+                self._article_opened = True
+                self._article_depth += 1
+        if self._article_depth > 0:
+            if tag == "h1":
+                self._in_h1 = True
+            if tag in _HEADING_TAGS:
+                self._heading_buf = []
+            if tag in _BLOCK_TAGS:
+                self.article_parts.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
         if tag == "title":
             self._in_title = False
+        if tag in _SKIP_TAGS:
+            self._skip_depth = max(0, self._skip_depth - 1)
+            return
         if tag == "h1":
             self._in_h1 = False
-        if tag == "article" and self._active_section == "dictionary-acticle":
-            self._in_article = False
-        if tag == "section" and self._active_section:
-            self._active_section = None
-        if tag in _BLOCK_TAGS and self._should_collect():
-            self.section_parts[self._active_section].append("\n")
+        if tag in _HEADING_TAGS and self._heading_buf is not None:
+            if _clean_text("".join(self._heading_buf)).casefold() in _EXTRACT_HEADINGS:
+                self._compromised = True
+            self._heading_buf = None
+        if self._article_depth > 0 and self._skip_depth == 0:
+            if tag in _BLOCK_TAGS:
+                self.article_parts.append("\n")
+            if tag == "article":
+                self._article_depth -= 1
+                if self._article_depth == 0:
+                    self._article_closed = True
+        if tag == "section" and self._in_section:
+            self._section_depth -= 1
+            if self._section_depth == 0:
+                if self._article_depth > 0:
+                    self._compromised, self._article_depth = True, 0
+                self._in_section = False
 
     def handle_data(self, data: str) -> None:
         if self._in_title:
             self.title_parts.append(data)
-        if self._should_collect():
-            self.section_parts[self._active_section].append(data)
+        if self._skip_depth > 0 or self._compromised:
+            return
+        if self._article_depth > 0:
+            self.article_parts.append(data)
+            if self._heading_buf is not None:
+                self._heading_buf.append(data)
         if self._in_h1:
             self.h1_parts.append(data)
+
+
+def extract_article_from_html(page_html: str) -> SlovnykArticleExtraction:
+    """Extract only the requested dictionary article inside its explicit HTML boundary."""
+    parser = _SlovnykHTMLParser()
+    parser.feed(page_html)
+    parser.close()
+    title = _clean_text("".join(parser.title_parts))
+    if not (parser._article_opened and parser._article_closed and parser._article_depth == 0 and not parser._compromised):
+        return SlovnykArticleExtraction(status="unattributable", title=title, reason="unparseable_page")
+    text = _clean_text("".join(parser.article_parts))
+    headword = _clean_text("".join(parser.h1_parts))
+    if not text:
+        return SlovnykArticleExtraction(status="empty", headword=headword, title=title)
+    return SlovnykArticleExtraction(
+        status="found", text=text, headword=headword, title=title,
+        meta_description=clean_stored_entry_text(parser.meta_description),
+    )
+
+
+def clean_stored_entry_text(value: str) -> str:
+    """Strip trailing slovnyk.me other-dictionary extracts from stored text on read."""
+    if not value:
+        return ""
+    if _RAW_HTML_BOUNDARY_RE.search(value):
+        extracted = extract_article_from_html(value)
+        return extracted.text if extracted.status == "found" else ""
+    cleaned = value
+    if (m := _ARTICLE_SOURCE_END_RE.search(cleaned)) and cleaned[m.end():].strip():
+        cleaned = cleaned[: m.end()].rstrip()
+    if m := _EXTRACTS_HEADING_RE.search(cleaned):
+        cleaned = cleaned[: m.start()].rstrip()
+    if m := _ADSBYGOOGLE_RE.search(cleaned):
+        cleaned = cleaned[: m.start()].rstrip()
+    return cleaned
+
+
+def clean_stored_entry_row(row: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of a stored slovnyk.me row with trailing extracts cleaned on read."""
+    cleaned = dict(row)
+    orig_text = str(cleaned.get("text") or "")
+    new_text = clean_stored_entry_text(orig_text)
+    if orig_text and new_text != orig_text:
+        cleaned["text"] = new_text
+    if "snippet" in cleaned:
+        orig_snippet = str(cleaned.get("snippet") or "")
+        new_snippet = clean_stored_entry_text(orig_snippet)
+        if orig_snippet and new_snippet != orig_snippet:
+            cleaned["snippet"] = new_snippet or (_truncate(new_text, 500) if new_text else "")
+    return cleaned
 
 
 # Columns added after the first sources.db shipped slovnyk_me_entries.
@@ -390,19 +494,21 @@ def parse_entry_html(
     dict_slug: str,
     url: str,
     max_text_chars: int = 500,
+    raise_on_unattributable: bool = False,
 ) -> dict[str, Any] | None:
     """Parse one direct slovnyk.me dictionary page into a bounded row."""
-    parser = _SlovnykHTMLParser()
-    parser.feed(page_html)
-
-    section_text = _clean_text(" ".join(parser.section_parts["dictionary-acticle"]))
-    if not section_text:
+    extraction = extract_article_from_html(page_html)
+    if extraction.status == "unattributable":
+        if raise_on_unattributable:
+            raise SlovnykBoundaryError(UNATTRIBUTABLE_BOUNDARY_NOTE)
+        return None
+    if extraction.status != "found":
         return None
 
-    headword = _clean_text(" ".join(parser.h1_parts)) or normalize_word(word)
-    title = _clean_text(" ".join(parser.title_parts)) or headword
-    text = _truncate(section_text, max_text_chars)
-    snippet = _truncate(parser.meta_description or section_text, min(max_text_chars, 500))
+    headword = extraction.headword or normalize_word(word)
+    title = extraction.title or headword
+    text = _truncate(extraction.text, max_text_chars)
+    snippet = _truncate(extraction.meta_description or extraction.text, min(max_text_chars, 500))
     is_modern, is_dialect, is_russianism, risk, keywords = _classify_flags(dict_slug, text)
 
     return {
@@ -444,6 +550,7 @@ def fetch_entry(
     user_agent: str = DEFAULT_USER_AGENT,
     timeout: int = 20,
     max_text_chars: int = 500,
+    raise_on_unattributable: bool = False,
 ) -> dict[str, Any] | None:
     """Fetch one direct slovnyk.me dictionary entry.
 
@@ -473,6 +580,7 @@ def fetch_entry(
         dict_slug=canonical_slug,
         url=url,
         max_text_chars=max_text_chars,
+        raise_on_unattributable=raise_on_unattributable,
     )
 
 
@@ -513,7 +621,18 @@ def fetch_entries(
                     user_agent=user_agent,
                     timeout=timeout,
                     max_text_chars=max_text_chars,
+                    raise_on_unattributable=True,
                 )
+            except SlovnykBoundaryError:
+                if outages is not None:
+                    outages.append(
+                        {
+                            "dictionary_slug": canonical_slug,
+                            "word": variant,
+                            "error": "unparseable_page",
+                        }
+                    )
+                row = None
             except requests.RequestException as exc:
                 if outages is not None:
                     status = getattr(getattr(exc, "response", None), "status_code", None)

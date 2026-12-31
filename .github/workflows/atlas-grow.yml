@@ -44,9 +44,23 @@ jobs:
           filter: blob:none
 
       - name: Set up Python
+        id: python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: '.python-version'
+
+      - name: Report VESUM source changes on the first Monday (UTC)
+        if: github.event_name == 'schedule'
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          if (( $(date -u +%-d) <= 7 )); then
+            git clone --quiet --bare --single-branch --branch master --no-tags \
+              https://github.com/brown-uk/dict_uk.git "$RUNNER_TEMP/dict_uk.git"
+            "$PYTHON" scripts/rag/build_vesum_shadow.py --check-upstream "$RUNNER_TEMP/dict_uk.git" \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Check local dictionary data
         id: dictionary_data

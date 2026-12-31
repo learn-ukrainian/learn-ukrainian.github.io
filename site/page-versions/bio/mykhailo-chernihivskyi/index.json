@@ -1,0 +1,24 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/mykhailo-chernihivskyi",
+  "selected": {
+    "version": "1.0",
+    "date": "2026-12-29",
+    "change": "Упорядкували події за роками, пояснили давні слова й уточнили цитати.",
+    "sha256": "e99c0e3f206b8e5c08a5da5dfa2a187689bace8ecc35ccdcdfab2293da541900",
+    "proof": {
+      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+      "inputs_sha256": "13fb9e5cc1d186fc366061c73460d6199504fb3133cb7d55265a967684d8308c"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "53e9a1e95eb4340ed9764a52e548429ad5bce0bb05d62009fd03a0dc9001797d",
+      "state": "former"
+    }
+  ]
+}

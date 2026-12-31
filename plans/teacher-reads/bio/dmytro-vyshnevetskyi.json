@@ -1,0 +1,27 @@
+{
+  "page": "bio/dmytro-vyshnevetskyi",
+  "fingerprint": "sha256-v2-b64:LQEJ2uQKiWHA5PoyEuYdDgHm912mrNOruK3P5Rn6oI0",
+  "plan_sha256": "e584188c49814a1048f7ab7281ec8e1320e670960d60dc89beb3056f8ca61499",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "before_fingerprint": "sha256-v2-b64:MugsHYPtg9r2G2BFhfzHxW-cWiBAcqTIHeaFMPwCHQU",
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T12:03:20Z",
+    "teacher_reread": "2026-12-31T16:53:01Z"
+  },
+  "model": "gemini-4-neon",
+  "date": "2026-12-31",
+  "recordings_checked": false,
+  "could_count": 3,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:MugsHYPtg9r2G2BFhfzHxW-cWiBAcqTIHeaFMPwCHQU\", \"plan_sha256\": \"e584188c49814a1048f7ab7281ec8e1320e670960d60dc89beb3056f8ca61499\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"1 (chapters 1 6, [46b3e69c])\", \"issue\": \"Для милозвучності перед шиплячим «ч» Правопис 2019 (§ 25, п. 2) радить варіант «із» («Михайло із чотирма синами»), як уже написано в пункті 8 на цій самій сторінці — варто уніфікувати.\", \"quote\": \"1512 року Дмитрів дід Михайло з чотирма синами бився з ордою під Вишнівцем.\"}, {\"place\": \"1 (chapters 1 6)\", \"issue\": \"Після заміни «Під Лопушним» на «під Вишнівцем» попереднє речення «Одне з тих сіл звалося Лопушно.» в основному тексті лишилося без видимого зв’язку з наступним (пояснення про «під селом Лопушним» опинилося лише в примітці); зв’язку в абзаці варто згладити.\", \"quote\": \"Одне з тих сіл звалося Лопушно.\"}, {\"place\": \"12 (sources 11 body 3, [bfa1fe7b])\", \"issue\": \"У посиланні на багатотомну «Енциклопедію історії України» варто додати номер тому («т. 4, с. 29»), щоб бібліографічна вказівка була повною і без переходу за посиланням.\", \"quote\": \"Енциклопедія історії України, с. 29\"}], \"about_plan\": []}\n{\"fingerprint\": \"sha256-v2-b64:LQEJ2uQKiWHA5PoyEuYdDgHm912mrNOruK3P5Rn6oI0\", \"plan_sha256\": \"e584188c49814a1048f7ab7281ec8e1320e670960d60dc89beb3056f8ca61499\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "d3a3cfa0acadbb11db6ef73f0d4511c3558484e3dbd64b7e5a687f88bae9d0bf",
+  "must_count": 0,
+  "recorded_at": "2026-12-31T16:57:44Z",
+  "task": [
+    "hist26-rd4b-vyshnevetskyi",
+    "hist27-rd4g-vyshnevetskyi"
+  ]
+}

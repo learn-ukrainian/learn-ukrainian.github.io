@@ -1,0 +1,24 @@
+{
+  "page": "bio/ivan-vyhovskyi",
+  "fingerprint": "sha256-v2-b64:GyYtBfRAfGwEOtHyrLaVVd_VrMGJWC3WJIbCpGAyVzo",
+  "plan_sha256": "bf43a0961b8cec7a5a073a31ecbcccedd0055af468e226c3115ddc86bf75d9e8",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "model": "gemini-4-neon",
+  "date": "2026-12-31",
+  "recordings_checked": false,
+  "could_count": 2,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:GyYtBfRAfGwEOtHyrLaVVd_VrMGJWC3WJIbCpGAyVzo\", \"plan_sha256\": \"bf43a0961b8cec7a5a073a31ecbcccedd0055af468e226c3115ddc86bf75d9e8\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Місце 2: уточнити «У примітці 700 до видання», як у місці 1, щоб учневі було одразу зрозуміло, що це коментар упорядників, а не текст самого Величка.\", \"Місце 3: у тлумаченні «голова воєводства» варто повернути коротке пояснення слова «воєводство» (наприклад, «великої області держави»), щоб пояснення не спиралося на спільнокореневе слово, яке учень рівня B2 може ще не знати.\"]}",
+  "response_sha256": "ea93d3250ebbde4fc52b8cc6c3bb4ecdaf2ed6718b8aa8471cd1157b7b3b9c9c",
+  "must_count": 0,
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "recorded_at": "2026-12-31T11:51:30Z",
+  "task": [
+    "hist26-rd3b-vyhovskyi"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T10:42:12Z"
+  }
+}

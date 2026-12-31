@@ -1,0 +1,24 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/kostiantyn-vasyl-ostrozkyi",
+  "selected": {
+    "version": "1.0",
+    "date": "2026-12-30",
+    "change": "Уточнили джерело відомостей про податки.",
+    "sha256": "5ee542f92f922b0ba381b3c73107aef48897d3a701f2379455e4fae832883ff1",
+    "proof": {
+      "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
+      "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
+      "inputs_sha256": "727fa3d0616cd2ee1949ac6e3db674fe9dcdc863560e1535af609a8746a343ba"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "4d9d4c61d4f67e846a9e8247a8b2c1656c053fa54514f026c455a33030682442",
+      "state": "former"
+    }
+  ]
+}

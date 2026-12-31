@@ -6,7 +6,11 @@ The vocabulary target is about 1,500 words. Learners practise using about 1,000 
 
 Each teaching lesson starts with a situation and an example before explaining a new point. Learners recall earlier words, listen, practise, read and write as the letters become familiar, then use the language to talk about themselves. Extra practice and a lesson dictionary with stress, meaning and audio follow. Learner material stays visible, and the audio and videos play on the page.
 
-In units 1–3, English explains the Ukrainian examples and the main text is 15–40 words. In units 4–6, headings are bilingual and texts grow to 40–70 words. Familiar instructions become Ukrainian in units 7–9 (70–100 words). Units 10–12 use easy Ukrainian explanations with English for new grammar (100–150 words). Units 13–14 use Ukrainian with English support for new words and hard points (150–200 words).
+**How much Ukrainian.** Teach the words in titles, directions and grammar explanations before asking learners to use them on their own. Introduce and practise each with English, use it again with English beside it, then use it alone. Fade the support line by line as learners can do more in Ukrainian.
+
+The share follows from what learners have been taught, in four steps from lesson 10: at least 47% Ukrainian words in lessons 10–11, 57% in 12–17, 63% in 18–26, 58% in 27–114, and 75% in review lessons (17, 26, 36, 46, 55, 64, 74, 83, 93, 100, 107, 111, 114), with no upper limit. The [immersion table](immersion.tsv) holds the step limits, and the full plan stands in [English](immersion-plan.en.md) and [Ukrainian](immersion-plan.uk.md). When the checker reports a share below the lowest limit, the closing reader records the reason and decides whether the page needs changes.
+
+Explanations of new grammar stay in English through lesson 114, and no A1 lesson is wholly in Ukrainian.
 
 ## Unit 1. Letters and first conversations (1–9)
 

@@ -2,14 +2,14 @@
   role: article
   source_ref: "docs/resources/external_resources.yaml: b1-how-to-talk-about-grammar"
   url: "https://www.ukrainianlessons.com/grammar/"
-  notes: "Catalog-backed grammar overview for syntax and case terminology."
+  notes: "Огляд української граматики допоможе повторити назви відмінків і членів речення."
 - title: "ULP: Ukrainian Cases Chart"
   role: article
   source_ref: "docs/resources/ulp-articles-index.yaml: /ukrainian-cases-chart/"
   url: "https://www.ukrainianlessons.com/ukrainian-cases-chart/"
-  notes: "Reference chart for matching case names, questions, and examples."
+  notes: "Зіставте назви відмінків із питаннями та прикладами в таблиці."
 - title: "ULP: Ukrainian Conjunctions Guide"
   role: article
   source_ref: "docs/resources/external_resources.yaml: b1-sentence-structure"
   url: "https://www.ukrainianlessons.com/ukrainian-conjunctions-guide/"
-  notes: "Optional bridge resource for learners who want more sentence-linking examples."
+  notes: "Прочитайте, як сполучники пов’язують частини речення."

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from collections.abc import Callable
 from typing import Any
 
 from mcp.types import TextContent
@@ -32,6 +33,53 @@ def _typed_identifier(namespace: str, typed_result: dict[str, Any]) -> str:
     if not isinstance(version, str) or not HEX64.fullmatch(version):
         raise OperationRefused("Sources version unproved")
     return immutable_evidence_identifier(namespace=namespace, source_version=version, typed_result=typed_result)
+
+
+type FormMatches = dict[str, list[dict]]
+type FormLookup = Callable[[list[str]], FormMatches]
+
+
+def lookup_forms(
+    words: list[str], verify: FormLookup, find_bad: FormLookup | None = None,
+) -> tuple[FormMatches, FormMatches, dict[str, str]]:
+    """Retry initial capitals in one batch. An exact bad reading is evidence, too."""
+    matches = verify(words)
+    bad = find_bad(words) if find_bad else {}
+    candidates = {
+        word: word.lower()
+        for word in words
+        if word[:1].isupper() and not matches.get(word) and not bad.get(word)
+    }
+    missing = [key for key in dict.fromkeys(candidates.values()) if key not in matches]
+    if missing:
+        matches = matches | verify(missing)
+        if find_bad:
+            bad = bad | find_bad(missing)
+
+    used = {word: key for word, key in candidates.items() if matches.get(key) or bad.get(key)}
+    resolved = {word: used.get(word, word) for word in words}
+    return (
+        {word: matches.get(key, []) for word, key in resolved.items()},
+        {word: bad[key] for word, key in resolved.items() if bad.get(key)},
+        used,
+    )
+
+
+def _lookup(words: list[str], pos_filter: str | None, *, single: bool = False):
+    resource = backend()
+
+    def verify(forms):
+        if single:
+            return {form: resource.verify_word(form, pos_filter) for form in forms}
+        return resource.verify_words(forms, pos_filter)
+
+    find_bad = getattr(resource, "find_bad_forms", None)
+    return lookup_forms(words, verify, (lambda forms: find_bad(forms, pos_filter)) if find_bad else None)
+
+
+def _lookup_word(word: str, pos_filter: str | None):
+    matches, bad, used = _lookup([word], pos_filter, single=True)
+    return matches[word], bad.get(word, []), used.get(word)
 
 
 def _is_archaic(tags: str | None) -> bool:
@@ -63,14 +111,15 @@ async def handle_check_modern_form(args: dict):
         enrich_typed_outcome(outcome, query=query, match_count=0, hits=[], summary_prose=prose)
         return [TextContent(type="text", text=prose)], outcome
 
-    verify_word = backend().verify_word
-    matches = await asyncio.to_thread(verify_word, word, None)
+    matches, bad, lowercase = await asyncio.to_thread(_lookup_word, word, None)
+    spelling = {"lowercase_form": lowercase} if lowercase else {}
     if not matches:
         payload = {
             "is_modern_codified": False,
             "has_archaic_form": False,
             "has_only_archaic_form": False,
-            "error": "Word not found in VESUM.",
+            "error": "Word marked bad in VESUM." if bad else "Word not found in VESUM.",
+            **spelling,
         }
         prose = json.dumps(payload, ensure_ascii=False)
         outcome = {
@@ -80,6 +129,8 @@ async def handle_check_modern_form(args: dict):
             "evidence_identifiers": [],
             "result": payload,
         }
+        if bad:
+            outcome["bad_matches"] = bad
         enrich_typed_outcome(outcome, query=query, match_count=0, hits=[], summary_prose=prose)
         return [TextContent(type="text", text=prose)], outcome
 
@@ -94,6 +145,7 @@ async def handle_check_modern_form(args: dict):
         "is_modern_codified": has_modern,
         "has_archaic_form": has_archaic,
         "has_only_archaic_form": has_archaic and not has_modern,
+        **spelling,
     }
     success = has_modern is True
     identifiers = [_typed_identifier("vesum", {"word": word, "matches": matches, "result": payload})] if success else []
@@ -132,6 +184,14 @@ def _vesum_response(outcome: dict, *, query: dict, hits: list[dict], prose: str)
     return [TextContent(type="text", text=prose)], outcome
 
 
+def _analysis_line(match: dict) -> str:
+    tags = match.get("tags") or ""
+    return (
+        f"- **lemma**: {match.get('lemma')}  |  **pos**: {match.get('pos')}  |  "
+        f"**tags**: `{tags}`  |  **is_archaic**: {_is_archaic(tags)}"
+    )
+
+
 async def handle_verify_word(args: dict):
     word = args.get("word")
     pos_filter = args.get("pos_filter")
@@ -141,37 +201,32 @@ async def handle_verify_word(args: dict):
         outcome = {"tool": "verify_word", "disposition": "invalid_input", "success": False, "evidence_identifiers": []}
         return _vesum_response(outcome, query=query, hits=[], prose=prose)
 
-    verify_word = backend().verify_word
-    matches = await asyncio.to_thread(verify_word, word, pos_filter)
+    matches, bad, lowercase = await asyncio.to_thread(_lookup_word, word, pos_filter)
     typed_result = {"word": word, "pos_filter": pos_filter, "matches": matches}
-    if not matches:
-        prose = f"'{word}' — NOT FOUND in VESUM. This word form may not exist in standard Ukrainian."
-        outcome = {
-            "tool": "verify_word",
-            "disposition": "not_found",
-            "success": False,
-            "evidence_identifiers": [],
-            "result": typed_result,
-        }
-        return _vesum_response(outcome, query=query, hits=[], prose=prose)
-
-    identifier = _typed_identifier("vesum", typed_result)
-    lines = [f"'{word}' — matches in VESUM:\n"]
-    for m in matches:
-        tags = m.get("tags") or ""
-        archaic = _is_archaic(tags)
-        lines.append(
-            f"- **lemma**: {m.get('lemma')}  |  **pos**: {m.get('pos')}  |  **tags**: `{tags}`  |  **is_archaic**: {archaic}"
-        )
-    prose = "\n".join(lines)
+    if lowercase:
+        typed_result["lowercase_form"] = lowercase
     outcome = {
         "tool": "verify_word",
-        "disposition": "supported",
-        "success": True,
-        "evidence_identifiers": [identifier],
+        "disposition": "supported" if matches else "not_found",
+        "success": bool(matches),
+        "evidence_identifiers": [_typed_identifier("vesum", typed_result)] if matches else [],
         "result": typed_result,
     }
-    return _vesum_response(outcome, query=query, hits=matches, prose=prose)
+    if not matches and not bad:
+        prose = f"'{word}' — NOT FOUND in VESUM. This word form may not exist in standard Ukrainian."
+        return _vesum_response(outcome, query=query, hits=[], prose=prose)
+
+    if bad:
+        outcome["bad_matches"] = bad
+    label = "matches in VESUM" if matches else "MARKED BAD in VESUM (not counted as found)"
+    lines = [f"'{word}' — {label}:\n"]
+    if lowercase:
+        lines.append(f"Used lowercase form '{lowercase}'.")
+    lines.extend(_analysis_line(m) for m in matches)
+    if matches and bad:
+        lines.extend(["", 'Also marked "bad" in VESUM:'])
+    lines.extend(_analysis_line(m) for m in bad)
+    return _vesum_response(outcome, query=query, hits=matches, prose="\n".join(lines))
 
 
 async def handle_verify_words(args: dict):
@@ -183,9 +238,8 @@ async def handle_verify_words(args: dict):
         outcome = {"tool": "verify_words", "disposition": "invalid_input", "success": False, "evidence_identifiers": []}
         return _vesum_response(outcome, query=query, hits=[], prose=prose)
 
-    verify_words = backend().verify_words
-    results = await asyncio.to_thread(verify_words, words, pos_filter)
-    found = 0
+    results, bad_map, used = await asyncio.to_thread(_lookup, words, pos_filter)
+    found = marked_bad = not_found = 0
     lines = [f"Batch verification: {len(words)} words\n"]
     hit_rows = [
         {**match, "word": word}
@@ -193,16 +247,31 @@ async def handle_verify_words(args: dict):
         for match in results.get(word, [])
     ]
     for word in words:
-        matches = results.get(word, [])
+        matches, bad = results.get(word, []), bad_map.get(word, [])
+        bad_str = ", ".join(f"{m['lemma']} (`{m['tags']}`)" for m in bad[:3]) + (
+            f" (+{len(bad) - 3} more)" if len(bad) > 3 else ""
+        )
         if matches:
             found += 1
             tags_str = ", ".join(f"{m['lemma']}({m['pos']})" for m in matches[:3])
-            lines.append(f"- **{word}** — FOUND ({_analysis_counts(matches)}): {tags_str}")
+            suffix = f'; also marked "bad" in VESUM: {bad_str}' if bad else ""
+            lines.append(f"- **{word}** — FOUND ({_analysis_counts(matches)}): {tags_str}{suffix}")
+        elif bad:
+            marked_bad += 1
+            lines.append(f"- **{word}** — MARKED BAD in VESUM ({_analysis_counts(bad)}): {bad_str}")
         else:
+            not_found += 1
             lines.append(f"- **{word}** — NOT FOUND")
-    lines.insert(1, f"Found: {found}/{len(words)}\n")
+        if word in used:
+            lines[-1] += f"; used lowercase form '{used[word]}'"
+    summary = f"Found: {found}/{len(words)}" + (
+        f" | Marked bad: {marked_bad} | Not found: {not_found}\n" if marked_bad else "\n"
+    )
+    lines.insert(1, summary)
     all_supported = found == len(words)
     typed_result = {"words": words, "pos_filter": pos_filter, "found": found, "total": len(words), "matches": results}
+    if used:
+        typed_result["lowercase_forms"] = used
     identifiers = [_typed_identifier("vesum", typed_result)] if all_supported else []
     prose = "\n".join(lines)
     outcome = {
@@ -212,6 +281,8 @@ async def handle_verify_words(args: dict):
         "evidence_identifiers": identifiers,
         "result": typed_result,
     }
+    if bad_map:
+        outcome.update(bad_matches=bad_map, marked_bad=marked_bad, not_found=not_found)
     return _vesum_response(outcome, query=query, hits=hit_rows, prose=prose)
 
 

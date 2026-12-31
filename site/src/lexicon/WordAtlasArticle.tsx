@@ -51,6 +51,11 @@ export interface WordAtlasArticleProps {
   children?: ReactNode;
 }
 
+function hasCredit(credit: ArticleAttribution): boolean {
+  return Boolean(credit.locator || (credit.kind === "quotation" && credit.title) ||
+    (credit.source?.trim() && credit.source !== CHROME_STRINGS.uk["atlas.sourceUnknown"]));
+}
+
 function Attribution({ credit }: { credit: ArticleAttribution }) {
   return <span className="atlas-muted" lang="uk">Джерело: {credit.source}
     {credit.kind === "quotation" && <> · {credit.title
@@ -533,7 +538,7 @@ function WordAtlasArticleBody({
                 ))}
               </div>
               <div className="ety-note" data-ety-note-output aria-live="polite">{enrichment.etymology.text}</div>
-              <p className="atlas-muted">Джерело: {enrichment.etymology.source}</p>
+              {enrichment.etymology.source?.trim() && <p className="atlas-muted">Джерело: {enrichment.etymology.source}</p>}
             </section>
           ) : null}
 
@@ -576,7 +581,7 @@ function WordAtlasArticleBody({
                   </div>
                 )}
               </div>
-              <p className="atlas-muted">Джерело: {verbPedagogySources}</p>
+              {verbPedagogySources?.trim() && <p className="atlas-muted">Джерело: {verbPedagogySources}</p>}
             </section>
           )}
 
@@ -1298,10 +1303,11 @@ function WordAtlasArticleBody({
                 <blockquote>{enrichment.literary_attestation.text}</blockquote>
                 <div className="source-cite">
                   {enrichment.literary_attestation.source}
-                  {enrichment.literary_attestation.chunk_id && ` · ${enrichment.literary_attestation.chunk_id}`}
+                  {enrichment.literary_attestation.chunk_id && (enrichment.literary_attestation.source
+                    ? ` · ${enrichment.literary_attestation.chunk_id}` : enrichment.literary_attestation.chunk_id)}
                 </div>
               </div>
-              <p className="atlas-muted">Джерело: <code>{enrichment.literary_attestation.source}</code></p>
+              {enrichment.literary_attestation.source?.trim() && <p className="atlas-muted">Джерело: <code>{enrichment.literary_attestation.source}</code></p>}
             </section>
           )}
 
@@ -1375,12 +1381,12 @@ function WordAtlasArticleBody({
                       {quoted ? quotedGlossParts(term, heritageBoxes.usageLabel).map((part, index) =>
                         part.kind === "quotation" ? <q key={index}>{part.text}</q>
                           : <span key={index} className="atlas-muted">{part.text}</span>) : gloss?.text}
-                      {(quoted || Boolean(translation.attributions?.length)) && credits.map((credit, index) => <Fragment key={index}> <Attribution credit={credit} /></Fragment>)}
+                      {(quoted || Boolean(translation.attributions?.length)) && credits.filter(hasCredit).map((credit, index) => <Fragment key={index}> <Attribution credit={credit} /></Fragment>)}
                     </span>;
                   })}
                 </div>
               </div>
-              {translation.source !== "learner_english_gloss" && !translation.attributions?.length &&
+              {(translationSource ?? translation.source)?.trim() && translation.source !== "learner_english_gloss" && !translation.attributions?.length &&
                 <p className="atlas-muted">Джерело: {translationSource ?? translation.source}</p>}
             </section>
           )}
@@ -1395,8 +1401,8 @@ function WordAtlasArticleBody({
                   return <div key={idx} className="example-item">
                     {credit.kind === "quotation" && correctedUk === undefined ? <blockquote>{text}</blockquote> : text}
                     {correctedUk !== undefined && <p className="atlas-muted" lang="uk">Наголос виправлено.</p>}
-                    {credit.kind === "quotation" ? <p><Attribution credit={credit} /></p>
-                      : <p className="atlas-muted">Джерело: {ex.source}{ex.locator ? ` (${ex.locator})` : ""}</p>}
+                    {hasCredit(credit) && (credit.kind === "quotation" ? <p><Attribution credit={credit} /></p>
+                      : <p className="atlas-muted">Джерело: {ex.source}{ex.locator ? ` (${ex.locator})` : ""}</p>)}
                   </div>;
                 })}
               </div>

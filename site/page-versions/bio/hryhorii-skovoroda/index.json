@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/hryhorii-skovoroda",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-31",
+    "change": "Виправили кілька речень у тексті.",
+    "sha256": "70362287ba3c2029bb3a68a80ce2f0428d234f0800a642b15ab05149b17f793e"
+  },
+  "kept": []
+}

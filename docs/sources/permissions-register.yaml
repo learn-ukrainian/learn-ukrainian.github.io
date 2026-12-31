@@ -290,13 +290,15 @@ sources:
   appears_note: 26,743 public payloads carry the VESUM label (atlas.db public-route payloads of the 2026-09-11 manifest,
     published as the atlas-manifest release asset; counted 2026-09-28).
   stored_in:
-  - data/vesum.db (forms_all, form_markers, vesum_build_metadata) from dict_corp_vis.txt.bz2 v6.8.0 (scripts/config/vesum_source.lock.json)
+  - data/vesum.db (forms_all, form_markers, vesum_build_metadata). The candidate is built from dict_uk source
+    with scripts/config/vesum_source.lock.json. The frozen evaluation release retains its own v6.8.0 lock.
   provenance:
     urls:
+    - https://github.com/brown-uk/dict_uk/tree/d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c
     - https://github.com/brown-uk/dict_uk/releases/download/v6.8.0/dict_corp_vis.txt.bz2
-    retrieved: null
-    retrieved_evidence: Retrieval date not recorded; scripts/config/vesum_source.lock.json pins release v6.8.0 (upstream
-      commit bcb5ccd9585a79dbbbb7c8c5e241adcd8a64f824, sha256 e3380378…) instead.
+    retrieved: '2026-12-31'
+    retrieved_evidence: The source lock pins the commit, toolchain and compressed expansion. The v6.8.0 release
+      asset (sha256 e3380378…) is the historical comparison input.
   terms:
     found: true
     licence:
@@ -1780,9 +1782,10 @@ sources:
   permission_status: granted
   permission_note: Operator decision 2026-10-20 admits the dictionary parts (Oho! A1 Словничок; 1000 words; 500
     verbs; ULP lesson-note vocabulary zones) as a database and word-card source. Prose, transcripts, flashcards
-    and audio stay private references. Anna Ohoiko directly confirmed consent to citation display on 2026-10-20
-    after reviewing example citations from her books. The confirmed display rule permits attributed quotations
-    of example sentences and glosses on public learner pages.
+    and audio from these works stay private references (see ulp_public for free recordings). Anna Ohoiko
+    directly confirmed consent to citation display on 2026-10-20 after reviewing example citations from
+    her books. The confirmed display rule permits attributed quotations of example sentences and glosses
+    on public learner pages.
   name: Ukrainian Lessons Podcast notes and Anna Ohoiko's books (private references)
   organisation: Anna Ohoiko (Ukrainian Lessons)
   role: Dictionary-part source for lexdata L1 and for word-card lexical facts; private pedagogy reference otherwise.
@@ -1847,6 +1850,59 @@ sources:
     route: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues
     scope: the Atlas/practice fields carrying this source's label; the same fields in the open dataset export; the
       stored copies listed in stored_in (deleted only with the operator's authorisation).
+  open_questions: []
+- id: ulp_public
+  permission_status: unknown
+  permission_note: >-
+    Course owner decision, 31 December 2026. For A1, use Anna Ohoiko's free public recordings first,
+    ahead of Wikimedia Commons and computer voices. For a single letter, use only her recordings.
+    Written permission from Anna Ohoiko for these recordings is unverified.
+  name: Anna Ohoiko's free public recordings
+  organisation: Anna Ohoiko (Ukrainian Lessons)
+  role: Pronunciation models for A1 lessons.
+  fields_used:
+  - audio
+  - video
+  appears_in:
+  - site
+  appears_note: >-
+    Use sound files that a free public page on ukrainianlessons.com plays or links, excerpts from
+    free podcast episodes and embeds of her public videos. Check that the page offers the recording
+    without payment or sign-in. Keep all purchased material private, including Oho! audio, premium
+    packs, transcripts and flashcards. See ulp_private for the separate rules on quotations.
+  stored_in:
+  - site/public/audio/a1/ (audio clips)
+  - site/src/data/a1/lessons/ (video links and credits)
+  provenance:
+    urls:
+    - https://www.ukrainianlessons.com/ph-essential/
+    - https://www.ukrainianlessons.com/episode3/
+    - https://www.ukrainianlessons.com/ukrainian-alphabet/
+    retrieved: null
+    retrieved_evidence: Example pages checked on 31 December 2026. The lesson records each source page.
+  terms:
+    found: true
+    licence:
+      name: All rights reserved (Anna Ohoiko)
+      spdx: null
+      verbatim_quote: null
+    conditions:
+      share_alike: null
+      non_commercial: null
+    quotes:
+    - id: ulp_public_ip
+      quote: This Agreement does not transfer to you any intellectual property owned by Ogoiko, Anna or third parties,
+        and all rights, titles, and interests in and to such property will remain (as between the parties) solely
+        with Ogoiko, Anna.
+      url: https://www.ukrainianlessons.com/terms-and-conditions/
+      read_on: '2026-12-31'
+    searched: []
+  citation:
+    form: Credit Anna Ohoiko, Ukrainian Lessons, and link to the public page that plays or links each recording.
+    shown_label: Anna Ohoiko, Ukrainian Lessons
+  removal:
+    route: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues
+    scope: The affected lesson clips, video embeds and credits.
   open_questions: []
 - id: zno_nmt
   permission_status: none

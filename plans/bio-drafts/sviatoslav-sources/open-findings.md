@@ -2,7 +2,7 @@
 
 From draft #14273, saved at `2c44de688e0c03336418f33d91acecc9f8ae9655`. [The last review](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14273#issuecomment-8010255926).
 
-These findings are **not corrected** in the pack: the file is an exact copy of the draft.
+These findings are **not corrected** in the pack: they refer to the draft identified above. The later corrections to names, references and C108 leave these two findings in place.
 
 The last column compares the public page as it stood on `main` on 2026-12-24 with the finding. Note numbers are those on the page.
 

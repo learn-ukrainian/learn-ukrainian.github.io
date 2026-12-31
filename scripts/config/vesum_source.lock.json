@@ -1,25 +1,97 @@
 {
-  "schema_version": "vesum-source-lock-v1",
+  "schema_version": "vesum-source-lock-v2",
   "release_asset": {
     "project": "brown-uk/dict_uk",
-    "version": "v6.8.0",
-    "upstream_commit": "bcb5ccd9585a79dbbbb7c8c5e241adcd8a64f824",
-    "url": "https://github.com/brown-uk/dict_uk/releases/download/v6.8.0/dict_corp_vis.txt.bz2",
-    "size_bytes": 18195377,
-    "sha256": "e33803783ac138e6f3af2cf0e9428ba146c0ecfda7f5c41fe83ae00c7af24be9",
+    "version": "git-d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c",
+    "upstream_commit": "d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c",
+    "url": "https://github.com/brown-uk/dict_uk/tree/d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c",
+    "size_bytes": 18497133,
+    "sha256": "5049241fb239da97f973deb9928cd3833a5b78d5032a866e4867ce852b2a3da8",
     "format": "block-structured: an unindented analysis opens a paradigm; indented analyses are its forms; comments are structurally bound within that block",
-    "license": "CC BY-NC-SA 4.0"
+    "license": "CC BY-NC-SA 4.0",
+    "kind": "source-build"
+  },
+  "build": {
+    "jdk": {
+      "distribution": "Temurin",
+      "version": [
+        17,
+        0,
+        21,
+        1
+      ],
+      "build": 2,
+      "platform": "Linux x64"
+    },
+    "gradle": "9.2.1",
+    "groovy": "5.1.5",
+    "bzip2": "1.0.8 -9",
+    "text_sha256": "34411fa9558da528ebd35d4ca183f6236977b51fab1d3fba6178844d3d9b73b4",
+    "artifacts": [
+      {
+        "path": "jdk.tar.gz",
+        "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"
+      },
+      {
+        "path": "gradle.zip",
+        "sha256": "72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f"
+      },
+      {
+        "path": "tools/jars/commons-cli-1.4.jar",
+        "sha256": "fd3c7c9545a9cdb2051d1f9155c4f76b1e4ac5a57304404a6eedb578ffba7328"
+      },
+      {
+        "path": "tools/jars/groovy-4.0.29.jar",
+        "sha256": "16b1259f5404bc43bf066556e043769b1f7570b2ca23fdaf169f12499677e936"
+      },
+      {
+        "path": "tools/jars/groovy-5.1.5.jar",
+        "sha256": "cd64f34689932fc3ca4fb82e6290e31da557b0a511e468208d69657389609192"
+      },
+      {
+        "path": "tools/jars/groovy-cli-picocli-4.0.29.jar",
+        "sha256": "fecfb173be5408350f0dbac4955fdda2ce61863e2fb48b1a2cb23c5021eb4ef5"
+      },
+      {
+        "path": "tools/jars/groovy-cli-picocli-5.1.5.jar",
+        "sha256": "98d1b140845275e1165c8112feefebb618552d523c8b31021c02798d3ec6b950"
+      },
+      {
+        "path": "tools/jars/groovy-swing-4.0.29.jar",
+        "sha256": "2570e15ef0eee7582e6820e0862e9beb7b5d4172c44aa87c61453445249b9707"
+      },
+      {
+        "path": "tools/jars/groovy-swing-5.1.5.jar",
+        "sha256": "125720e19d6b6ab0fc9cf58780a142f6af230fbf78870a95535b1d8fe6ebde62"
+      },
+      {
+        "path": "tools/jars/logback-classic-1.5.18.jar",
+        "sha256": "3e1533d0321f8815eef46750aee0111b41554f9a4644c3c4d2d404744b09f60f"
+      },
+      {
+        "path": "tools/jars/logback-core-1.5.18.jar",
+        "sha256": "85139e7b57b464f8e5e36326dd81317648bed199ccc4f98cd42585f8d7571027"
+      },
+      {
+        "path": "tools/jars/picocli-4.7.7.jar",
+        "sha256": "f86e30fffd10d2b13b8caa8d4b237a7ee61f2ffccf5b1941de718b765d235bf8"
+      },
+      {
+        "path": "tools/jars/slf4j-api-2.0.17.jar",
+        "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+      }
+    ]
   },
   "pipeline": {
     "importer_version": "v2",
     "marker_policy_version": "v1",
     "parser_module": {
       "path": "scripts/rag/vesum_reingest.py",
-      "sha256": "5df55b88a1ed234434a282172ef285a7b5cf0eb6bfbb9e6ee2f85469df257c76"
+      "sha256": "096bae8604cc81da1528caef5afb82b8657dea2b68f4c6c667c3c81f3beb99ef"
     },
     "operator_entrypoint": {
       "path": "scripts/rag/build_vesum_shadow.py",
-      "sha256": "780653661f447727a6498cbde9f9ac0bfd9b78dbfeb241b46ce08ce425c58ced"
+      "sha256": "29658ae8309b4439b1b1e5dee5ef44581eca585ab42fc159d53f2d1f3a5cfbb0"
     },
     "word_identity": {
       "path": "scripts/rag/word_identity.py",
@@ -57,21 +129,21 @@
     }
   ],
   "expected": {
-    "analysis_count": 6970759,
-    "block_count": 442458,
-    "forms_all_count": 6970759,
-    "forms_compatibility_count": 6632807,
+    "analysis_count": 7102050,
+    "forms_all_count": 7102050,
+    "forms_compatibility_count": 6757466,
+    "block_count": 452145,
     "marker_counts": {
-      "alt": 24291,
-      "arch": 122645,
-      "bad": 279483,
+      "alt": 60112,
+      "arch": 153593,
+      "bad": 283988,
       "dialect": 7,
-      "obsc": 9262,
-      "slang": 52583,
-      "subst": 50503,
-      "vulg": 4710
+      "obsc": 9666,
+      "slang": 57746,
+      "subst": 52283,
+      "vulg": 5277
     },
-    "canonical_jsonl_sha256": "53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680",
-    "fixture_manifest_sha256": "87ee0dd73035b002617b8db5af96ac074551ada1814ebef7760ba9c9a6b4d8dc"
+    "canonical_jsonl_sha256": "f1649ad5ed7241b3bb18ef120a83a9e5369f8f6fa87fc61f7ac58d4c90e05e7f",
+    "fixture_manifest_sha256": "219566e2aa4c49f3f89ef06a135364c143916df34e8746c1141296fb37cf6d42"
   }
 }
