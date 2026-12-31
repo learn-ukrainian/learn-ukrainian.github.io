@@ -184,7 +184,7 @@
 | укрі́плення | Споруда для оборони: вал, стіна, частокіл. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | рушни́ця | Вогнепальна зброя з довгим стволом, яку тримають у руках. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | форте́ця | Міцно укріплене місце, готове до довгої оборони. | УМІФ · СУМ-20 (копія slovnyk.me) |
-| калга́ | Старший син хана, його спадкоємець. | ВТС |
+| ка́лга | Командувач війська Кримського ханства й перший спадкоємець престолу. | УМІФ · Енциклопедія історії України |
 | табу́н | Великий гурт коней. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | ча́йка | Тут: довгий козацький човен. | УМІФ |
 | гарма́та | Велика вогнепальна зброя, що стріляє ядрами. | УМІФ · СУМ-20 (копія slovnyk.me) |
@@ -204,7 +204,7 @@
 | бунтівни́к | Той, хто повстав проти влади. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | сейм | З’їзд шляхти, на якому вирішували справи держави. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | шля́хтич | Людина з панського стану, дворянин. | УМІФ · СУМ-20 (копія slovnyk.me) |
-| госпо́дар | Тут: князь, правитель Молдавії. | УМІФ · ВТС |
+| госпо́дар | Тут: правитель Молдавії. У грамоті короля — володар. | УМІФ · ВТС |
 | престо́л | Трон, тут — влада правителя. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | копа́ | Тут: купа сіна, копиця. | УМІФ · ВТС |
 | стіжо́к | Невеликий стіг, висока купа сіна. | УМІФ · ВТС |
@@ -215,3 +215,12 @@
 | проо́браз | Те, з чого потім щось виросло, початковий зразок. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | гайду́к | Тут: вояк двірської варти. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | джу́ра | Зброєносець, молодий помічник козака. | УМІФ · ВТС |
+
+## Draft 1.1 · [#15215](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15215)
+
+The [source collection](../dmytro-vyshnevetskyi-sources/sources.md) gives passages and page numbers for ВШ1–ВШ9.
+The joint force appears in the account and the chronology. The chronicle is the witness for the loss of the castle.
+The scanned translation on printed pages 95 and 97 confirms both the wording about provisions and the pledge.
+The battle account leaves the identity of the village open. The letter of 1561 names a tract.
+The possible cape site remains open. The municipal passport settles today’s designation of Vyshnivets.
+ULIF confirms the stress on both updated cards. The historical definition of the office follows Panashenko.

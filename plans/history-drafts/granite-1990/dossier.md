@@ -75,3 +75,11 @@ Sources `search_text` returned Hlibovska’s Grade 11 Ukrainian history text, **
 | Рада | `рада` | `рада`, feminine nominative noun |
 
 VESUM also returned the proper-name readings for `Олесь`, `Доній`, `Маркіян`, `Іващишин`, `Олег`, `Барков`, `Вахтанг`, `Кіпіані`, `Ростислав`, `Дідух`, `Віталій`, `Масол`, `Андрій`, and `Нестеренко`. These establish the forms. The cited records establish the people’s roles and acts.
+
+## Draft 1.1 · [#15215](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15215)
+
+### Timeline evidence for note 43
+
+Note 43 and the timeline. [«Хмарочос»](https://hmarochos.kiev.ua/partner/rng/) says «Головною рушійною силою стало студентство» and «за допомогою армійських підрозділів». [PBS, April 17 and June 4](https://www.pbs.org/wgbh/frontline/article/timeline-tiananmen-square/) follows the students in Beijing and the assault. [Nobel biography](https://www.nobelprize.org/prizes/peace/1993/mandela/biographical/) says “Mandela was released on February 11, 1990.” [BTA, 11 June 1990](https://www.bta.bg/en/news/archives/908551-june-11-1990-35-years-ago-students-occupy-bulgarian-universities) reports “students started an occupation strike across Bulgaria”. [BNR, July 6](https://old-news.bnr.bg/en/post/100572779/1990-the-time-is-ours) says protesters “forced President Petar Mladenov to hand in his resignation”. The [Nobel committee, 15 October 1990](https://www.nobelprize.org/prizes/peace/1990/press-release/) “decided to award the 1990 Nobel Peace Prize” to Gorbachev.
+
+The [source register](sources.md) also gives the passages for ГР2–ГР8.
