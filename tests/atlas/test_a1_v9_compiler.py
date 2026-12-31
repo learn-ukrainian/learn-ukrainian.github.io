@@ -3100,6 +3100,7 @@ MAKSYM = [
 
 
 def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
+    """Defect class: a common noun, a surname, a place or a name of another gender supplies the forms or the stress of a name."""
     common = _ulif_name(114301, "макси́м", MAN_LABEL, "(кулемет)")
     surname = _ulif_name(114302, "Макси́м", "прізвище")
     name = _ulif_name(114300, "Макси́м", MAN_LABEL, "(ім'я)")
@@ -3164,6 +3165,7 @@ def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
 
 
 def test_two_ulif_entries_of_one_name_need_a_choice_only_when_their_stress_differs():
+    """Defect class: the builder picks one of two names with different stress by itself, or ignores the readers' choice."""
     river = [("v_naz", "Дніпро́"), ("v_rod", "Дніпра́"), ("v_kly", "Дні́пре")]
     city = [*river[:2], ("v_kly", "Дніпре́")]
     entries = [
@@ -3189,7 +3191,8 @@ def test_two_ulif_entries_of_one_name_need_a_choice_only_when_their_stress_diffe
     assert vocative["stress"]["readings"][0]["reading"] == "Дніпре́"
 
 
-def test_plural_only_and_indeclinable_names():
+def test_a_name_form_takes_no_stress_from_the_wrong_case_or_number():
+    """Defect class: a name form borrows ULIF stress from the wrong case or number, although the spelling matches."""
     slots = [("v_naz", "Карпа́ти", "p"), ("v_rod", "Карпа́т", "p"), ("v_dav", "Карпа́там", "p")]
     label = "множинний іменник"
     card = _name_card(
