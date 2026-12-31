@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/roksolana",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-30",
-    "change": "Уточнили свідчення про страту Мустафи, звертання в листах і пояснення трьох слів.",
-    "sha256": "54f38a456ea11f72b0688d7f56dad086f7177dbc24a581b844d0078631b60e47",
-    "proof": {
-      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
-      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
-      "inputs_sha256": "2a9cd5efc74f2c286693eb89a32a7f82cf6f8d0f569d9fb9eb96e7950abf139f"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Уточнили текст і примітки до джерел.",
+    "sha256": "c98199ec4ca0b43442f31861087ea6c5e8bf71204507fa33742a7f683d9c1d26"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "4d44f7b8448cbddd6b8b34bf22c1f03ff96b387d7efa67a4564cf3a2e601a68e",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили свідчення про страту Мустафи, звертання в листах і пояснення трьох слів.",
+      "sha256": "54f38a456ea11f72b0688d7f56dad086f7177dbc24a581b844d0078631b60e47",
+      "proof": {
+        "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+        "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+        "inputs_sha256": "2a9cd5efc74f2c286693eb89a32a7f82cf6f8d0f569d9fb9eb96e7950abf139f"
+      },
       "state": "former"
     }
   ]

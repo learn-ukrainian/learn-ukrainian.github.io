@@ -425,7 +425,7 @@
 - «to his military tent in Aleppo» — [Єрмоленко 2010, с. 12](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=29)
 - «morì strangolato ad Eregli nella Caramania» — [Альбері, т. 3, с. 101](https://archive.org/details/s3relazionidegli03albuoft)
 - «strozzato ad Eregli» — [Альбері, т. 3, с. 134](https://archive.org/details/s3relazionidegli03albuoft)
-- «went to his father’s camp, which lay at no great distance» — [Бусбек 1881, с. 116](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_116)
+- «He left Amasia, the seat of his government, and went to his father’s camp, which lay at no great distance» — [Бусбек 1881, с. 116](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_116)
 
 **80. Суперечка.** Чи винна вона в смерті Мустафи. Кримський говорить про злочин. Балтаджі: сумніву у великій ролі її, Міхрімах і Рустема немає. Єрмоленко: роль могли дуже перебільшити, бо оповіді тримаються на плітках.
 
