@@ -515,7 +515,9 @@ Related: scripts/atlas/english_batch/README.md, #14568.""")
         print(f"{write_sheet(rows, requests, results, controls, sheet, key_path)} answers to judge in {sheet}; key in {key_path}")
         return 0
     verdicts = read_verdicts(args.verdicts) if args.verdicts else None
-    key = json.loads(args.key.read_text(encoding="utf-8")) if args.key else None
+    key = read_json_object(args.key) if args.key else None
+    if key == {}:
+        raise SystemExit(f"{args.key}: missing or not a sheet key")
     print(build_table(requests, results, strays, verdicts, key))
     return 0
 

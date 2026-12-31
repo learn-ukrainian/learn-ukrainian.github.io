@@ -165,13 +165,15 @@ def test_size_200_is_compared_on_the_shared_rows_only(tmp_path):
 
 
 def test_malformed_stored_rows_are_refused_with_their_line(tmp_path):
-    """Defect: a malformed test-set or control line is indexed anyway and fails with a bare traceback."""
+    """Defect: a malformed test-set line, control line or sheet key is indexed anyway and fails with a bare traceback."""
     bad = tmp_path / "rows.jsonl"
     bad.write_text('{"id": "w001", "english": "red", "verdict": "ok"}\n["w002"]\n', encoding="utf-8")
     with pytest.raises(SystemExit, match=r"rows.jsonl:2: needs string fields"):
         probe.read_jsonl(bad, ("id", "english", "verdict"))
     (tmp_path / "record.json").write_text("[1, 2]", encoding="utf-8")
     assert probe.read_json_object(tmp_path / "record.json") == {}
+    with pytest.raises(SystemExit, match="not a sheet key"):
+        probe.main(["table", "--run", "sample", "--answers", str(probe.SAMPLES), "--key", str(tmp_path / "record.json")])
 
 
 def test_blind_sheet_hides_model_and_size_and_checks_the_reader(tmp_path):
