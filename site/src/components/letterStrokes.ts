@@ -4,6 +4,7 @@
  * where the next one starts, so a word is one joined line.
  * Lessons 1–6 teach the forms of the Ukrainian school. Each plan in plans/a1-course/lessons names its source.
  */
+const APOSTROPHE = [17, 'M9 18 C10 23 8 26 5 29'] as const;
 const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   '?': [32, 'M6 22 C6 3 30 4 28 21 C27 32 16 32 16 46', 'M16 59 h.1'],
   '!': [18, 'M9 10 V46', 'M9 59 h.1'],
@@ -73,6 +74,12 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   Ь: [40, 'M4 18 C7 7 15 7 15 18 V44 C15 64 36 63 35 47 C34 34 20 33 15 42'],
   Ю: [70, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M20 34 H34', 'M50 8 C40 8 34 21 34 36 C34 52 39 60 49 60 C58 60 64 48 64 32 C64 17 59 8 50 8'],
   Я: [52, 'M2 53 C2 58 5 60 9 60 C19 60 34 34 38 10 C34 8 31 8 28 8 C18 8 13 14 13 21 C13 29 18 33 24 33 C32 33 37 22 38 10 V53 C38 58 40 60 44 60 C47 60 50 57 52 53'],
+  '—': [46, 'M2 47 H44'],
+  '-': [24, 'M3 47 H21'],
+  ':': [18, 'M9 40 h.1', 'M9 59 h.1'],
+  "'": APOSTROPHE,
+  '’': APOSTROPHE,
+  'ʼ': APOSTROPHE,
 };
 
 /**
@@ -265,7 +272,22 @@ function join(before: string, char: string, own: string, width: number): [lead: 
   return [`M${start} 60 C${start / 2} 60 -4 57 0 53${(LEADS[char] ?? '').replace('M0 53', '')}`, foot[1]];
 }
 
+/** Add accents after the word so they neither break a join nor touch the dots of і and ї. */
+export function stressStrokes(text: string): Stroke[] {
+  return Array.from(text.matchAll(/.\u0301/gu), match => {
+    const prefix = text.slice(0, match.index).replaceAll('\u0301', '');
+    const dotted = /[ії]/.test(match[0]);
+    const x = layoutHandwriting(prefix).width + (dotted ? 1 : 7);
+    return { x, d: dotted ? 'M0 19 L6 10' : 'M0 29 L6 20' };
+  });
+}
+
+/** Only adjacent Ukrainian letters can share a stroke. */
+export const joinsLetters = (left: string, right: string) => /\p{Script=Cyrillic}/u.test(left) && /\p{Script=Cyrillic}/u.test(right);
+
 export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) {
+  const accents = print ? [] : stressStrokes(text);
+  if (accents.length) text = text.replaceAll('\u0301', '');
   let x = print ? 10 : 30;
   let before = ' ';
   let last = 0;
@@ -287,7 +309,7 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
       const glyph = (glyphs === GLYPHS && /[а-яґєії]/.test(next) && !LOW_START.test(next) && OPEN[char]) || glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
       const [width, own, ...rest] = glyph;
-      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, own, last);
+      const [lead, taken] = joinsLetters(before, char) ? join(before, char, own, last) : ['', last];
       x += taken - last;
       const lifted = OVAL.test(char) && (HIGH_END.test(before) || before in FEET);
       // The last two curves of a lead to an oval go over its top and back; a lifted pen does not write them.
@@ -298,6 +320,7 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
     }
     before = char;
   }
+  strokes.push(...accents);
   return { strokes, width: x + (print ? 14 : 4) };
 }
 
