@@ -1,64 +1,21 @@
 {
   "page": "hist/chornobyl-1986",
-  "fingerprint": "sha256-v2-b64:7CT-ZjwKOZW-P4fD6rzTJMhmAj3pJLWe25u_4fVzAmY",
+  "fingerprint": "sha256-v2-b64:2DkkUTF-kB3V3etpGoO4g52OujLIsLujh63r4W4Te-E",
   "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
-  "plan_sha256": "8e7c66c02f11c95903be64953027d20aaab6e4246ea180710616742e243f9b57",
+  "plan_sha256": "990ea9679a72e8d5d18fe51369d13cb62dedb34e82c4240b188e8e2a17add69e",
   "model": "gemini-4-neon",
-  "date": "2026-12-26",
+  "date": "2026-12-31",
   "recordings_checked": false,
-  "could_count": 6,
-  "about_plan": [
-    "The plan says «the numbers in brackets point to the list of sources at the end», whereas the finished page uses unbracketed numbered source notes (1–47) inline beneath each story paragraph and inline links in later sections, with no bibliography at the end. The inline layout works well on mobile, so the plan should be updated to match it."
-  ],
-  "must": [
-    {
-      "place": "Місто, якому було шістнадцять — caption for «Селище Лісове»",
-      "issue": "Violates Український правопис 2019 (§ 24, п. 4, с. 29): after «й, я, ю, є, ї», coordinating conjunctions must be «і» or «та», not «й». Write «станції і Прип’яті» (or «станції та Прип’яті»).",
-      "status": "repaired",
-      "proof": "The caption now reads «станції та Прип’яті» (Правопис 2019, § 24.4).",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "На три дні, paragraph 3",
-      "issue": "Violates Український правопис 2019 (§ 24, п. 4, с. 29): after «ю», the coordinating conjunction must be «і» or «та», not «й». Write «Нову сукню і нове взуття довелося лишити.» (or «та»).",
-      "status": "repaired",
-      "proof": "The passage now reads «Нову сукню і нове взуття» (§ 24.4).",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Корова в чоботях, paragraph 3",
-      "issue": "Violates Український правопис 2019 (§ 24, п. 4, с. 29): after «я», the coordinating conjunction must be «і» or «та», not «й». Write «мили взуття і лише тоді дозволяли знову взутися» (or «та»).",
-      "status": "repaired",
-      "proof": "The sentence now reads «мили взуття і лише тоді» (§ 24.4).",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    }
-  ],
-  "response": "{\"fingerprint\": \"sha256-v2-b64:qIWAUc7c2ez9vUmlOfx3llYksIPrspZECe1vmFxTpbM\", \"plan_sha256\": \"2a1a85e71f4509a944ea6dda195c5360ab789d53d879b3ef11e71d457621b8a5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Місто, якому було шістнадцять — caption for «Селище Лісове»\", \"issue\": \"Violates Український правопис 2019 (§ 24, п. 4, с. 29): after «й, я, ю, є, ї», coordinating conjunctions must be «і» or «та», not «й». Write «станції і Прип’яті» (or «станції та Прип’яті»).\", \"quote\": \"Так жили перші будівельники станції й Прип’яті.\"}, {\"place\": \"На три дні, paragraph 3\", \"issue\": \"Violates Український правопис 2019 (§ 24, п. 4, с. 29): after «ю», the coordinating conjunction must be «і» or «та», not «й». Write «Нову сукню і нове взуття довелося лишити.» (or «та»).\", \"quote\": \"Нову сукню й нове взуття довелося лишити.\"}, {\"place\": \"Корова в чоботях, paragraph 3\", \"issue\": \"Violates Український правопис 2019 (§ 24, п. 4, с. 29): after «я», the coordinating conjunction must be «і» or «та», not «й». Write «мили взуття і лише тоді дозволяли знову взутися» (or «та»).\", \"quote\": \"Перед дорогою кожній дитині мили взуття й лише тоді дозволяли знову взутися.\"}], \"could\": [\"Phone screenshots (page-1.png to page-3.png): 7 of 11 photograph frames render blank (Прип’ять 1983, 27 квітня 1986, Селище Лісове, Прип’ять 27 квітня 1986, Київ Хрещатик, таблички сіл, Славутич 2016). This looks like lazy loading during screenshot capture, so those 7 photos could not be verified visually against captions that ask the reader to find details in them; verify them on a live mobile scroll.\", \"Слова — «Головотя́пство»: attested in УМІФ and СУМ-20 (marked «зневажл.») but absent from ВЕСУМ, appearing here in a verbatim 1986 Soviet party document. Adding a brief register note (that it is a pejorative Soviet-era word from the quote, whereas modern standard Ukrainian prefers «недбальство») would keep learners from adopting it as neutral modern vocabulary.\", \"Що сталося за воротами, paragraph 4: in «Першим на пожежу прибув караул Володимира Правика, який охороняв саму станцію», «який» sits right after «Володимира Правика» (both masculine singular), so it can momentarily read as if Володимир Правик alone guarded the station rather than the watch («караул»); slight rephrasing would remove the ambiguity.\", \"Скільки людей постраждало?, bullet 4: «Першого року таких нарахували 3 259 800.» does not specify whether «першого року» means 1986 or the first year of the state registry; naming the year or writing «на початку обліку» would prevent misunderstanding.\", \"Footer (page-5.png): «Що нового What's new» mixes English into site chrome on an otherwise all-Ukrainian page.\"], \"about_plan\": [\"The plan says «the numbers in brackets point to the list of sources at the end», whereas the finished page uses unbracketed numbered source notes (1–47) inline beneath each story paragraph and inline links in later sections, with no bibliography at the end. The inline layout works well on mobile, so the plan should be updated to match it.\"]}\n{\"fingerprint\": \"sha256-v2-b64:ZogsxgeERzLnqsFOMfI9Yz3WJXhcdV4WZbFLy7ZGpzY\", \"plan_sha256\": \"8e7c66c02f11c95903be64953027d20aaab6e4246ea180710616742e243f9b57\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Корова в чоботях, line 121\", \"issue\": \"«провести двох його онук на вокзалі» is grammatical (locative contrasting with «біля школи»), though «провести» more commonly pairs with direction («на вокзал») and the source interview says «приїхати на вокзал, провести двох онук»; wording such as «прийти на вокзал і провести двох його онук» would read even more naturally.\", \"quote\": \"попросив дозволити родичці провести двох його онук на вокзалі\"}]}\n{\"fingerprint\": \"sha256-v2-b64:7CT-ZjwKOZW-P4fD6rzTJMhmAj3pJLWe25u_4fVzAmY\", \"plan_sha256\": \"8e7c66c02f11c95903be64953027d20aaab6e4246ea180710616742e243f9b57\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n",
-  "response_sha256": "86160c12aeb321e2e5f358d7e51b3aed24310eef8e012ea0b0a42c5d1fa573c0",
-  "must_count": 3,
-  "before_plan": "# Plan of this page and standing decisions of the owner\n\nThe page belongs to a series of true stories for adult readers of Ukrainian at level B2 to C1: a lesson of history. The whole page is in Ukrainian on purpose. A story is told in scenes with people, places and choices, not as a list of dates. Every statement has a source; the numbers in brackets point to the list of sources at the end. The questions after the story are open; they are no quiz.\n\nStanding decisions:\n- The Ukrainian is natural, as an educated Ukrainian writes today: no translated phrases, no Russianisms, no bureaucratic padding. Quotations of old texts keep their wording.\n- Stress marks stand only in the word list. A stress mark there must be right for the form shown.\n- Ukrainian history is told from Ukrainian sources and from the Ukrainian point of view. Russian imperial and Soviet claims are named as such. Uncertain facts are called uncertain on the page.\n- Dates, names and quotations must agree with each other everywhere on the page: story, map, time line, word list, picture captions.\n- Difficult words of the story are explained in the word list; the explanation must fit the sense in this story.\n",
-  "before_fingerprint": "sha256-v2-b64:qIWAUc7c2ez9vUmlOfx3llYksIPrspZECe1vmFxTpbM",
-  "recorded_at": "2026-12-26T23:48:39Z",
-  "step_timestamps": {
-    "teacher_reread": "2026-12-27T01:01:50Z",
-    "final_read": "2026-12-27T03:19:53Z"
-  },
+  "could_count": 3,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:2DkkUTF-kB3V3etpGoO4g52OujLIsLujh63r4W4Te-E\", \"plan_sha256\": \"990ea9679a72e8d5d18fe51369d13cb62dedb34e82c4240b188e8e2a17add69e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"У реченні «Довідка Інституту говорить про тридцять, але називає їх усіх співробітниками станції» форма «про тридцятьох» (або «про тридцять загиблих») природніше поєднувалася б із займенником «їх усіх» одразу після «Ці числа», хоча обидві форми знахідного відмінка («тридцять» і «тридцятьох») нормативні за Правописом 2019 (§ 105).\", \"У примітці 48 фраза «Поранення та опіки — біографічна довідка станції» відповідає формулюванню з наступного абзацу («від поранень та опіків», де вже є примітка 44), тоді як у першому абзаці сказано «від травм» (за «Словом і ділом»); примітку 48 варто узгодити з текстом свого абзацу й уникнути дублювання з приміткою 44.\", \"У першому абзаці («Один загинув на станції, другий того ж ранку помер від травм») зворот «того ж ранку» не має локальної часової прив’язки в попередній частині речення (на відміну від наступного абзацу після «з першої ночі» й «під час вибуху»); уточнення на кшталт «під час вибуху на станції» або «вранці 26 квітня» зробило б зв’язок прозорішим.\"]}",
+  "response_sha256": "feff7b51142b4c4152c9bfbf42634b87796af31bb8bf8fbd4712aee51b0626f9",
+  "must_count": 0,
   "writer": "gpt-6.3-astra",
   "editor": "claude-opus-5-6",
-  "reviewer": "gemini-4-neon",
-  "verdicts": {
-    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14756#issuecomment-8110696139"
-  }
+  "recorded_at": "2026-12-31T03:38:51Z",
+  "task": [
+    "hist25-tea-chorno2"
+  ]
 }
