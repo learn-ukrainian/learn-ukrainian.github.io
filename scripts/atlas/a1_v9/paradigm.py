@@ -190,12 +190,20 @@ class StressContext:
         return self._entry_rows_by_entry
 
     def printed(self, tags: str) -> list[dict[str, Any]]:
-        """Every row the bound ULIF entry prints for this case or person, whatever the form."""
+        """Every row the bound ULIF entry prints for this case or person, whatever the form.
+
+        Rows of the last printed cell are left out: where our copy was cut off, that cell holds half a word.
+        """
         if self.binding.get("state") != "bound":
             return []
         named = {tag for tag in tag_parts(tags) if tag in ("1", "2", "3") or tag.startswith("v_")}
         # «звучачи́» is printed as `pres` alone: a row counts only if it names the case or the person itself.
-        return [row for row in self._slot_rows(None, tags, stressed_only=False) if named <= set(row["tags"])]
+        last = [rows[-1].get("tags") for _, rows in self._load_entries() if rows]
+        return [
+            row
+            for row in self._slot_rows(None, tags, stressed_only=False)
+            if named <= set(row["tags"]) and row["tags"] not in last
+        ]
 
     @staticmethod
     def _filter_rows(
@@ -989,7 +997,8 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
     Returns `{(case, col): {"loc_main": set[str], "loc_po": set[str], "prep_phrases": [(prep, stressed_phrase, bare_word)]}}`.
     Covers locative «на/у Льво́ві, по Льво́ву» / «на/у мо́рі, по мо́рю» and oblique pronoun pairs
     «себе́, до́ себе», «себе́, на се́бе», «мене́, до ме́не», «тебе́, до те́бе».
-    A cell that the table prints empty is `{"empty": True}` (see `ulif_page_rows`).
+    A cell that the table prints empty is `{"empty": True}` (see `ulif_page_rows`), but not in a column without
+    any form: whether the noun has a plural is for `noun_number` to say.
     """
     if not isinstance(page, dict):
         return {}
@@ -1015,6 +1024,7 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
         col_keys = [ULIF_COL_MAP.get(h, "x") for h in hdr0[1:]]
 
     printed = ulif_page_rows(page)
+    live = set()
     out: dict[tuple[str, str], dict[str, Any]] = {}
     for number, row in enumerate(rows[data_start:], start=data_start):
         if not isinstance(row, list) or len(row) < 2:
@@ -1029,6 +1039,8 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
                 if number < len(printed) and idx + 1 < len(printed[number]):
                     out[(case_code, col)] = {"empty": True}
                 continue
+            if VOWELS & set(cell_txt):  # not the «</» that a cut inside a tag leaves
+                live.add(col)
             parts = [p.strip() for p in cell_txt.split(",") if p.strip()]
             loc_main: set[str] = set()
             loc_po: set[str] = set()
@@ -1068,7 +1080,7 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
                     "prep_phrases": prep_phrases,
                     "bare_readings": bare_readings,
                 }
-    return out
+    return {key: info for key, info in out.items() if key[1] in live}
 
 
 def _apply_source_conditions_and_norms(

@@ -108,7 +108,7 @@ def test_page_cut_off_inside_a_cell_leaves_no_empty_person(cut):
 
 def test_other_third_person_or_imperative_in_ulif():
     """Fault: VESUM «боліє» passes under the ULIF entry that prints «боли́ть», or a second person blocks the card."""
-    cells = _verb([("pres:s:3", "звучає"), ("impr:s:2", "звучай")], [*ULIF_VERB, ("impr:s:2", "звучи́")])
+    cells = _verb([("pres:s:3", "звучає"), ("impr:s:2", "звучай")], [("impr:s:2", "звучи́"), *ULIF_VERB])
     omitted = compiler.omit_unverified_variants({"cells": list(cells.values())}, True)
     assert paradigm.blockers(cells["pres:s:3"]) == ["required_stress_unresolved"]
     assert [f["plain"] for f in cells["impr_synthetic:s:2"]["forms"]] == ["звучи"]
@@ -128,6 +128,7 @@ def _noun(
     label="іменник чоловічого роду, істота",
     bad=(),
     page_end=None,
+    printed_end=None,
 ):
     vesum = {("m", c): compiler.plain(f) for c, f in SINGULAR.items()}
     vesum |= {("p", c): compiler.plain(f) for c, f in PLURAL.items()} if vesum_plural else {}
@@ -137,7 +138,9 @@ def _noun(
         for i, ((g, case), form) in enumerate(vesum.items(), start=1)
     ]
     forms += [{**forms[0], "id": 90 + i, "form": f, "tags": f"noun:anim:p:{c}:bad"} for i, (c, f) in enumerate(bad)]
-    printed = [(f"{c}:s", f) for c, f in SINGULAR.items()] + [(f"{c}:p", f) for c, f in printed_plural.items()]
+    printed = [
+        (f"{c}:{n}", col[c]) for c in CASE_TAGS for n, col in (("s", SINGULAR), ("p", printed_plural)) if c in col
+    ][:printed_end]
     labels = dict(paradigm.CASES)
     page = [["відмінок", "однина", "множина"]]
     page += [[labels[c], SINGULAR[c], printed_plural.get(c, "")] for c in CASE_TAGS]
@@ -162,6 +165,20 @@ def test_ulif_form_wins_in_a_free_slot_but_not_in_the_genitive_singular():
     assert paradigm.blockers(cells["p:v_zna"]) == ["required_stress_unresolved"]
     _, cells, _, _ = _noun({("m", "v_rod"): "татона"})
     assert paradigm.blockers(cells["s:v_rod"]) == ["required_stress_unresolved"]
+
+
+def test_word_cut_in_half_at_the_end_of_our_copy_is_not_shown():
+    """Fault: a copy cut inside «та́тах» leaves «та́та», which replaces the VESUM form with a printed stress."""
+    _, cells, omitted, _ = _noun(printed_plural={**PLURAL, "v_mis": "та́та"}, page_end=7, printed_end=12)
+    assert [f["plain"] for f in cells["p:v_mis"]["forms"]] == ["татах"] and omitted == []
+    assert paradigm.blockers(cells["p:v_mis"]) == ["required_stress_unresolved"]
+
+
+def test_empty_plural_column_of_a_cut_copy_is_no_row_of_gaps():
+    """Fault: ULIF has no plural, our copy lost its last row, and the VESUM plural passes as six empty cells."""
+    for column in ({}, {"v_kly": "</"}):  # the second copy is cut inside a tag of its last cell
+        _, cells, _, _ = _noun(printed_plural=column, page_end=None if column else 7, printed_end=7)
+        assert paradigm.blockers(cells["p:v_naz"]) == ["required_stress_unresolved"]
 
 
 def test_noun_case_that_ulif_prints_empty_keeps_the_vesum_form_and_never_a_bad_one():
