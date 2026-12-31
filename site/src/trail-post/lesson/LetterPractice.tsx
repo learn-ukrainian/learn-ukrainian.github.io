@@ -82,8 +82,9 @@ export function Trace({ lines }: { lines: string[] }) {
 }
 
 /** Commas occupy a space in the course stroke layout. Draw the punctuation separately. */
-export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbered, tails }: {
-  text: string; quiz?: boolean; peaks?: boolean; stress?: boolean; highlight?: string; numbered?: boolean; tails?: boolean;
+export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', highlightCapitals, numbered, tails }: {
+  text: string; quiz?: boolean; peaks?: boolean; stress?: boolean; highlight?: string; highlightCapitals?: boolean;
+  numbered?: boolean; tails?: boolean;
 }) {
   const bare = text.replaceAll('\u0301', '').replaceAll(',', ' ');
   const { strokes, width } = layoutHandwriting(bare);
@@ -102,7 +103,7 @@ export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbe
     if (index && joinsLetters(bare[index - 1], bare[index])) joins.add(start);
     if (char === ',') commas.push(prefix.width - 19);
     if (tails && char === 'а') endings.push(strokes[end - 1].x);
-    if (highlight.toLowerCase().includes(char.toLowerCase())) {
+    if (highlightCapitals ? /\p{Lu}/u.test(char) : highlight.toLowerCase().includes(char.toLowerCase())) {
       for (let i = start; i < end; i++) emphasized.add(i);
     }
     start = end;

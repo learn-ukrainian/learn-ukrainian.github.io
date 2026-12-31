@@ -755,6 +755,16 @@ describe('Spoken lesson 1', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  test('capital highlighting distinguishes a capital from the same letter later in the word', () => {
+    const { container } = render(<Joined text={lines.momHere.uk} highlightCapitals />);
+    const strokes = [...container.querySelectorAll('svg g > g > path')];
+    const capital = layoutHandwriting(lines.momHere.uk[0]).strokes.length;
+    expect(strokes.length).toBeGreaterThan(capital);
+    const colour = strokes[0].getAttribute('stroke');
+    expect(strokes.slice(0, capital).every(stroke => stroke.getAttribute('stroke') === colour)).toBe(true);
+    expect(strokes.slice(capital).every(stroke => stroke.getAttribute('stroke') !== colour)).toBe(true);
+  });
+
   test('an intentionally silent word shows its meaning without a control and an unknown recording still fails', () => {
     const [group] = wordList.groups;
     const [item] = group.items;
@@ -768,7 +778,7 @@ describe('Spoken lesson 1', () => {
     expect(() => render(review(item.line))).toThrow(/Missing word list recording/);
   });
 
-  test.each(["'", '’', 'ʼ', ':'])('the %s mark interrupts joins and remains visible when tracing', mark => {
+  test.each(["'", '’', 'ʼ', ':', '-'])('the %s mark interrupts joins and remains visible when tracing', mark => {
     const letter = words.a.uk;
     const text = letter + mark + letter;
     const { container } = render(<><Joined text={text} /><Trace lines={[text]} /></>);
