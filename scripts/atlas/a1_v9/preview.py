@@ -17,7 +17,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from .examples import TOKEN, _words, display_text
+from .examples import WORD, _words, display_text
 from .paradigm import CASES, PAST, PERSONS, tag_parts, transfer_marks
 from .sources import ACUTE, plain
 from .words import normalize_key, parse_plan_word_order
@@ -76,7 +76,6 @@ REASONS = {
     "example_marked_word_meaning_missing": "для слова вище рівня в прикладі ще не вибрано пояснення",
     "example_marked_word_meaning_changed": "пояснення слова вище рівня змінилося у словнику після схвалення рішення",
     "example_tatoeba_not_needed_approved_book": "уже є перевірений приклад із книжки",
-    "example_tatoeba_wrong_sense": "приклад не підтверджено для цього значення",
     "example_tatoeba_whole_sentence_required": "потрібне повне речення з Tatoeba",
     "proper_name_excluded": "власна назва не входить до загальномовного набору карток",
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
@@ -859,12 +858,14 @@ def _example_text_html(text: str, above: dict[str, Any] | None) -> str:
         return f"<blockquote lang='uk'>{escape(text)}</blockquote>"
     marked = "".join(
         f"<mark>{escape(part)}</mark>" if _words(part) == [above["word"]] else escape(part)
-        for part in re.split(f"({TOKEN.pattern})", text)
+        for part in re.split(f"((?:{WORD.pattern}|\u0301)+)", text)
     )
-    gloss = above["gloss"]
+    gloss, note = above["gloss"], ""
+    if pointer := gloss.get("pointer"):
+        note = f"{escape(pointer['text'])} ({escape(SOURCE_NAMES[pointer['source']])}) {escape(pointer['target'])} — "
     return (
         f"<blockquote lang='uk'>{marked}</blockquote><p class='wc-gloss' lang='uk'>{escape(gloss['lemma'])} — "
-        f"{escape(gloss['definition'])} ({escape(SOURCE_NAMES[gloss['source']])})</p>"
+        f"{note}{escape(gloss['definition'])} ({escape(SOURCE_NAMES[gloss['source']])})</p>"
     )
 
 

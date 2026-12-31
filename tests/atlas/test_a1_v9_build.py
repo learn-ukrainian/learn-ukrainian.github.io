@@ -7751,6 +7751,15 @@ def test_selected_div_redirect_puts_explanation_first_holds_unresolved_and_prese
 
     # 3. Intra-article «Див.» (self headword and `у 1 знач.`): no external redirect attached, not held, existing layout preserved.
     assert build.parse_cross_reference("Див. у 1 знач.", "noun") is None
+    # Defect class: a pointer in another wording counts as an explanation, and the card shows only «Вищ. ст. до …».
+    for wording, target in (
+        ("Вищ. ст. до дешевий.", "дешевий"),
+        ("Найвищ. ст. до добрий.", "добрий"),
+        ("Прикм. до схід¹; протилежне західний.", "схід"),
+        ("Підсил. до цей; ось цей.", "цей"),
+    ):
+        parsed = build.parse_cross_reference(wording, "adj")
+        assert parsed is not None and parsed[0] == target
     self_card = copy.deepcopy(base_card)
     self_card["card_id"] = "wc_divself00001"
     self_card["headword"] = "канадка"
@@ -9904,6 +9913,15 @@ def test_tatoeba_decide_replay_rejects_reused_review_and_book_wins_in_either_ord
         assert [e["passage"]["id"] for e in admitted] == [winner] and reasons == [refused]
     shown = preview._example_text_html(admitted[0]["text"], admitted[0]["above_level"])
     assert "<mark>Джмі́ль</mark> побіг" in shown and "джміль — (комаха) (Словники України" in shown
+    for apostrophe in "'’ʼ":  # Defect class: the page explains a word with another apostrophe and does not mark it.
+        shown = preview._example_text_html(
+            f"У під{apostrophe}ї́зді темно.", {"word": "під'їзді", "gloss": admitted[0]["above_level"]["gloss"]}
+        )
+        assert "<mark>під" in shown and "ї́зді</mark> темно" in shown
+    note = {"text": "див. чміль", "source": "sum20_articles", "target": "чміль", "locator": "x"}
+    pointed = {**admitted[0]["above_level"]["gloss"], "pointer": note}
+    shown = preview._example_text_html(admitted[0]["text"], {"word": "джміль", "gloss": pointed})
+    assert "джміль — див. чміль (СУМ-20" in shown and ") чміль — (комаха) (Словники України" in shown
     # A marked sentence is not the readable one that would exclude a second marked sentence.
     readers.sources.execute("INSERT INTO textbooks VALUES(3,'third','1-klas-test','1','Книга','','',?)", (hard,))
     assert replay([marked, {**marked, "at": "textbooks:3 [0:23]"}])[1] == []

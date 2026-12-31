@@ -1330,18 +1330,41 @@ def test_tatoeba_refuses_missing_native_declaration_unknown_or_russian_hop_and_c
     with pytest.raises(sources.Refusal, match="tatoeba_file_malformed"):
         sources.load_tatoeba(path)
     start, end = row["trail"]
+    # Any native contributor, a longer chain and a Ukrainian original are fine.
+    longer = {**row, "id": 11105488, "contributor": "another"}
+    longer["trail"] = [{"id": 11105488, "lang": "ukr"}, {"id": 12, "lang": "epo"}, end]
+    own = {**row, "id": 11105489, "origin": "original", "trail": [{"id": 11105489, "lang": "ukr", "original": True}]}
+    lines = [json.dumps(r) + "\n" for r in (row, longer, own)]
+    path.write_text("".join(lines))
+    assert list(sources.load_tatoeba(path)) == [11105487, 11105488, 11105489]
+    path.write_text("".join(reversed(lines)))
+    with pytest.raises(sources.Refusal, match="tatoeba_not_sorted_by_id"):
+        sources.load_tatoeba(path)
+    unmarked = {k: v for k, v in end.items() if k != "original"}
     for change in (
         {"origin": "unknown"},
+        {"origin": "original"},
         {"contributor": ""},
-        {"contributor": "another"},
+        {"contributor": None},
         {"license": "CC0"},
         {"native_language": None},
+        {"native_language": "rus"},
+        {"trail": []},
+        {"trail": None},
         {"trail": [start]},
+        {"trail": [{**start, "original": True}]},
+        {"trail": [start, unmarked]},
+        {"trail": [start, {**end, "original": False}]},
         {"trail": [start, {**end, "lang": "rus"}]},
+        {"trail": [start, {**end, "lang": "und"}]},
+        {"trail": [start, {**end, "lang": None}]},
         {"trail": [start, {"id": 12, "lang": "rus"}, end]},
         {"trail": [start, {"id": 12}, end]},
+        {"trail": [start, {**start, "lang": "eng"}, end]},
+        {"trail": [{**start, "lang": "bel"}, end]},
         {"trail": [end, start]},
-        {"trail": [start, {**end, "id": 11105354}]},
+        {"trail": [start, "eng"]},
+        {"note": "approved"},
         {"text": row["text"] + " "},
         {"chunk_sha256": "0" * 64},
         {"id": True},
@@ -1349,7 +1372,16 @@ def test_tatoeba_refuses_missing_native_declaration_unknown_or_russian_hop_and_c
         path.write_text(json.dumps({**row, **change}))
         with pytest.raises(sources.Refusal, match="tatoeba_source_mismatch"):
             sources.load_tatoeba(path)
-    for malformed in (b"", b"{}", b"null", b"{", b"\xff", (raw + raw).encode(), b'{"id":1,"id":2}'):
+    for malformed in (
+        b"",
+        b"{}",
+        b"null",
+        b"{",
+        b"\xff",
+        (raw + raw).encode(),
+        (raw + "\n").encode(),
+        b'{"id":1,"id":2}',
+    ):
         path.write_bytes(malformed)
         with pytest.raises(sources.Refusal, match="tatoeba_"):
             sources.load_tatoeba(path)
@@ -1387,8 +1419,13 @@ def test_tatoeba_whole_passage_and_independent_approval_cannot_move_to_another_s
     assert check({**pick, "passage": {**passage, "id": 11105353}})["reason"] == "admission_passage_missing"
     assert check({**pick, "review": {}})["reason"] == "admission_review_missing"
     assert check({**pick, "contributor": {"model": "gpt-6.3-astra"}})["reason"] == "admission_review_not_independent"
-    assert check(card=CARD_ID)["reason"] == "tatoeba_wrong_sense"
-    assert check({**pick, "sense_id": "s2"}, selected={**sense, "sense_id": "s2"})["reason"] == "tatoeba_wrong_sense"
+    # Any card may use a sentence, but only with an approval of its own.
+    other = {**pick, "review": {**pick["review"]}}
+    other["review"]["value_sha256"] = examples.review_value(CARD_ID, text, passage, sense, LINK)
+    assert check(other, card=CARD_ID)["state"] == "admitted"
+    assert check(card=CARD_ID)["reason"] == "admission_review_reopened"
+    moved = check({**pick, "sense_id": "s2"}, selected={**sense, "sense_id": "s2"})
+    assert moved["reason"] == "admission_review_reopened"
     assert check(link="f" * 64)["reason"] == "admission_review_reopened"
     assert check(selected=SENSE)["reason"] == "admission_review_reopened"
     row["native_language"] = None
@@ -1487,6 +1524,54 @@ def _marked(word: str = "джміль", *, recognisable: bool = False, **meaning
             **meaning,
         },
     }
+
+
+POINTERS = {
+    1: ("ДЖМІЛЬ", "ДЖМІЛЬ див. чмі́ль."),
+    2: ("ЧМІЛЬ", f"ЧМІЛЬ, я, ч. {GLOSS}"),
+    3: ("ЧМІЛЬ", "ЧМІЛЬ, я, ч. Те саме, що комаха."),
+    4: ("СТІЛ", f"СТІЛ, а, ч. {GLOSS}"),
+    5: ("ДЖМІЛЬ", "ДЖМІЛЬ, я, ч. Волохатий чміль."),
+}
+
+
+def _place(row_id: int, text: str) -> dict[str, str]:
+    start = POINTERS[row_id][1].index(text)
+    return {
+        "locator": f"sum20_articles:{row_id} [{start}:{start + len(text)}]",
+        "definition_sha256": examples.text_sha256(text),
+    }
+
+
+@pytest.mark.parametrize(
+    ("definition", "pointer", "explained"),
+    [
+        (_place(2, GLOSS), _place(1, "див. чмі́ль."), True),
+        (_place(2, GLOSS), None, False),  # another word, and no article that points there
+        (_place(4, GLOSS), _place(1, "див. чмі́ль."), False),  # not the word the article names
+        (_place(2, GLOSS), _place(5, "Волохатий чміль."), False),  # an article that explains and does not point
+        (_place(2, GLOSS), {**_place(1, "див. чмі́ль."), "definition_sha256": "0" * 64}, False),
+        (_place(1, "див. чмі́ль."), None, False),  # a bare pointer explains nothing
+        (_place(3, "Те саме, що комаха."), _place(1, "див. чмі́ль."), False),  # a pointer to a pointer
+    ],
+)
+def test_marked_word_takes_the_meaning_of_another_word_only_where_its_own_article_points(
+    definition, pointer, explained
+):
+    readers = _FakeReaders(rows={("sum20_articles", n): (n, *row, "") for n, row in POINTERS.items()})
+    meaning = {"lemma": "джміль", **definition, **({"pointer": pointer} if pointer else {})}
+    above = {"word": "джміль", "recognisable": True, "meaning": meaning}
+    assert examples.above_level_flag(above) == above
+    gloss = examples.marked_word_gloss(readers, above)
+    assert (gloss is not None) is explained
+    if explained:
+        assert (gloss["definition"], gloss["pointer"]["text"], gloss["pointer"]["target"]) == (
+            GLOSS,
+            "див. чмі́ль.",
+            "чміль",
+        )
+        for broken in ({}, {"locator": "x"}, {**pointer, "definition_sha256": ""}, "див."):
+            assert examples.above_level_flag({**above, "meaning": {**meaning, "pointer": broken}}) is None
 
 
 def test_level_of_a_marked_word_is_that_of_the_approved_meaning_not_of_a_twin_form():

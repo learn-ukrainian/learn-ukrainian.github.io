@@ -280,6 +280,10 @@ def test_the_word_above_a1_reaches_the_page_with_its_meaning_or_the_card_is_refu
     [shown] = site_export.project_site_card(record, decision_file_sha256="0" * 64)["examples"]
     assert shown["above_level"]["word"] == "джміль"
     assert shown["above_level"]["gloss"]["definition"] == "(комаха)" and shown["above_level"]["gloss"]["source_label"]
+    gloss["pointer"] = {"text": "див. чміль", "source": "sum20_articles", "target": "чміль", "locator": "x"}
+    [shown] = site_export.project_site_card(record, decision_file_sha256="0" * 64)["examples"]
+    assert shown["above_level"]["gloss"]["pointer"]["text"] == "див. чміль"
+    assert "СУМ-20" in shown["above_level"]["gloss"]["pointer"]["source_label"]
     del example["above_level"]["gloss"]
     with pytest.raises(Refusal, match="marked_word_meaning_missing"):
         site_export.project_site_card(record, decision_file_sha256="0" * 64)
