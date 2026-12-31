@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
-      contents: write
+      contents: read
       pull-requests: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,7 +49,8 @@ jobs:
           wheelhouse="${MACHINERY_WHEELHOUSE}"
           python -m pip install --disable-pip-version-check --quiet --no-index --no-deps --require-hashes \
             --find-links "$wheelhouse" -r "${MACHINERY_REQUIREMENT}"
-      - name: Remove eligible remote branches
+      # Keep both triggers read-only until deletion meets the recovery safeguards in rules/core.md P4.
+      - name: Report eligible remote branches
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -62,4 +63,4 @@ jobs:
         run: |
           git remote set-url origin "https://github.com/$REPO.git"
           git remote set-url --push origin "https://github.com/$REPO.git"
-          python -m lu_machinery.hygiene.remote_branch_cleanup --repo "$REPO"
+          python -m lu_machinery.hygiene.remote_branch_cleanup --repo "$REPO" --require-closed-pr --dry-run
