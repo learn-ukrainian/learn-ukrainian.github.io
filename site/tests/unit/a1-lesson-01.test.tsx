@@ -1179,12 +1179,23 @@ describe('Spoken lesson 1', () => {
     expect(takes.map(take => take.url)).toEqual(Array(10).fill('/audio/a1/lesson-01/povtorit.mp3'));
   });
 
+  test('the opening and word list play the existing syllable term with its meaning', () => {
+    render(<Speech files={paths} words={vocabulary}><Greetings /><WordList /></Speech>);
+    const word = recordings.sklad;
+    const prompt = screen.getByRole('button', { name: word.uk });
+    fireEvent.click(prompt);
+    expect(prompt.closest('p')).toHaveTextContent(word.en);
+    const review = screen.getByRole('button', { name: word.uk + ' ' + word.en });
+    fireEvent.click(review);
+    expect(takes.map(take => take.url)).toEqual(Array(2).fill(data.say('sklad').url));
+  });
+
   test('the word list shows meanings immediately and plays the assigned line, including questions and words in context', () => {
     render(<Speech files={paths} words={vocabulary}><WordList /></Speech>);
     const recordings = [
       'pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'marta-back', 'duzhe-pryiemno',
       'mama', 'tato', 'tut', 'tak', 'mama-tut', 'mama-tut-q', 'tak-mama-tut',
-      'tato-tam', 'mak', 'kakao', 'oko-kakao', 'kava-anna', 'family-3', 'read-3',
+      'sklad', 'tato-tam', 'mak', 'kakao', 'oko-kakao', 'kava-anna', 'family-3', 'read-3',
       'yak', 'vas-natural', 'mene', 'zvaty', 'marta-back', 'slukhaite', 'povtorit', 'chytaite', 'pyshit',
     ];
     const entries = wordList.groups.flatMap(group => group.items);
