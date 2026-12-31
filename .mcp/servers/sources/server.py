@@ -478,8 +478,9 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Check if a Ukrainian word form exists in the VESUM morphological dictionary "
                 "(415K lemmas, ~6M inflected forms). Returns lemma, POS, and morphological tags "
-                "for each match. VESUM decides form existence and grammar. An empty result means "
-                "VESUM has no match for that input."
+                "for each match. VESUM decides form existence and grammar. Forms marked 'bad' "
+                "in VESUM are reported as MARKED BAD (not counted as found) with their lemma "
+                "and tags; an empty result means VESUM has no match for that input."
             ),
             inputSchema={
                 "type": "object",
@@ -569,7 +570,8 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Batch-verify multiple Ukrainian word forms against VESUM in a single call. "
                 "Much faster than multiple verify_word calls — one SQL query instead of N round-trips. "
-                "Returns per-word results: found/not-found with lemma, POS, and tags."
+                "Returns per-word results: FOUND, MARKED BAD in VESUM (not counted as found), or NOT FOUND, "
+                "with lemma, POS, and tags."
             ),
             inputSchema={
                 "type": "object",
@@ -3319,11 +3321,18 @@ def _unknown_vesum_pos(args: object, view: str) -> str | None:
     return f"unknown pos_filter {pos_filter!r}"
 
 
-async def _vesum_with_pos_check(tool: str, args: dict, handler: Any):
-    """Run a v4 VESUM handler; a miss under an unknown ``pos_filter`` becomes its invalid_input response."""
-    returned = await handler(args)
+def _find_bad_forms_safe(words: list[str], pos_filter: str | None) -> dict[str, list[dict[str, str]]]:
+    from scripts.verification.vesum import VesumStoreMissing, find_bad_forms
+
+    try:
+        return find_bad_forms(words, pos_filter)
+    except VesumStoreMissing:
+        return {word: [] for word in words}
+
+
+async def _reject_unknown_pos(tool: str, args: dict, returned: Any):
+    """Turn a genuine empty miss under an unknown ``pos_filter`` into its invalid_input response."""
     outcome = returned[1] if isinstance(returned, tuple) and len(returned) == 2 else None
-    # Only a genuine miss: verify_word's not_found, or verify_words with no word found.
     if not isinstance(outcome, dict) or outcome.get("match_count") != 0:
         return returned
     if outcome.get("disposition") not in {"not_found", "partial"}:
@@ -3337,11 +3346,65 @@ async def _vesum_with_pos_check(tool: str, args: dict, handler: Any):
 
 
 async def handle_verify_word(args: dict):
-    return await _vesum_with_pos_check("verify_word", args, v4_handlers.handle_verify_word)
+    returned = await v4_handlers.handle_verify_word(args)
+    content, outcome = returned
+    if outcome.get("disposition") == "invalid_input":
+        return returned
+    word = args["word"]
+    bad = (await asyncio.to_thread(_find_bad_forms_safe, [word], args.get("pos_filter"))).get(word, [])
+    if not bad:
+        return await _reject_unknown_pos("verify_word", args, returned)
+    bullets = [
+        f"- **lemma**: {m['lemma']}  |  **pos**: {m['pos']}  |  **tags**: `{m['tags']}`  |  **is_archaic**: {_is_archaic(m['tags'])}"
+        for m in bad
+    ]
+    if outcome.get("disposition") == "not_found":
+        prose = f"{v4_handlers._analysis_counts([])}\n\n" + "\n".join(
+            [f"'{word}' — MARKED BAD in VESUM (not counted as found):", "", *bullets]
+        )
+    else:
+        prose = "\n".join([content[0].text, "", 'Also marked "bad" in VESUM:', *bullets])
+    outcome["summary_prose"], outcome["bad_matches"] = prose, bad
+    return [TextContent(type="text", text=prose)], outcome
 
 
 async def handle_verify_words(args: dict):
-    return await _vesum_with_pos_check("verify_words", args, v4_handlers.handle_verify_words)
+    returned = await v4_handlers.handle_verify_words(args)
+    _content, outcome = returned
+    if outcome.get("disposition") == "invalid_input":
+        return returned
+    words = args["words"]
+    bad_map = await asyncio.to_thread(_find_bad_forms_safe, words, args.get("pos_filter"))
+    if not any(bad_map.get(word) for word in words):
+        return await _reject_unknown_pos("verify_words", args, returned)
+    results = outcome["result"]["matches"]
+    found = marked_bad = not_found = 0
+    lines = [f"Batch verification: {len(words)} words\n"]
+    for word in words:
+        matches, bad = results.get(word, []), bad_map.get(word, [])
+        bad_str = ", ".join(f"{m['lemma']} (`{m['tags']}`)" for m in bad[:3]) + (
+            f" (+{len(bad) - 3} more)" if len(bad) > 3 else ""
+        )
+        if matches:
+            found += 1
+            tags_str = ", ".join(f"{m['lemma']}({m['pos']})" for m in matches[:3])
+            suffix = f'; also marked "bad" in VESUM: {bad_str}' if bad else ""
+            lines.append(f"- **{word}** — FOUND ({v4_handlers._analysis_counts(matches)}): {tags_str}{suffix}")
+        elif bad:
+            marked_bad += 1
+            lines.append(f"- **{word}** — MARKED BAD in VESUM ({v4_handlers._analysis_counts(bad)}): {bad_str}")
+        else:
+            not_found += 1
+            lines.append(f"- **{word}** — NOT FOUND")
+    summary = f"Found: {found}/{len(words)}" + (
+        f" | Marked bad: {marked_bad} | Not found: {not_found}\n" if marked_bad else "\n"
+    )
+    lines.insert(1, summary)
+    prose = f"{v4_handlers._analysis_counts(outcome['hits'])}\n\n" + "\n".join(lines)
+    outcome["summary_prose"] = prose
+    outcome["bad_matches"] = {word: bad_map[word] for word in dict.fromkeys(words) if bad_map.get(word)}
+    outcome["marked_bad"], outcome["not_found"] = marked_bad, not_found
+    return [TextContent(type="text", text=prose)], outcome
 
 
 def _compact_vocabulary_value(value: object, *, max_chars: int | None = None) -> str:

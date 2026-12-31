@@ -280,6 +280,29 @@ def verify_words(
         return {word: [dict(match) for match in found[_normalize_apostrophes(word)]] for word in words}
 
 
+def find_bad_forms(
+    words: list[str], pos_filter: str | None = None, db_path: str | Path | None = None
+) -> dict[str, list[dict[str, str]]]:
+    """Return VESUM ``forms_all`` analyses marked ``bad`` for each word form."""
+    if not words:
+        return {}
+    normalized = {_normalize_apostrophes(word) for word in words}
+    with get_vesum_connection(db_path) as conn:
+        if not _has_inspection_schema(conn):
+            return {word: [] for word in words}
+        sql = (
+            f"SELECT f.word_form, f.lemma, f.pos, f.tags FROM forms_all f "
+            f"WHERE f.word_form IN ({','.join('?' * len(normalized))}) "
+            "AND EXISTS (SELECT 1 FROM form_markers m WHERE m.form_id = f.id AND m.marker = 'bad')"
+        )
+        params: list[Any] = [*normalized, pos_filter] if pos_filter else list(normalized)
+        rows = conn.execute(sql + (" AND f.pos = ?" if pos_filter else "") + " ORDER BY f.entry_id, f.id", params)
+        found: dict[str, list[dict[str, str]]] = {word: [] for word in normalized}
+        for row in rows:
+            found[row["word_form"]].append({"lemma": row["lemma"], "pos": row["pos"], "tags": row["tags"]})
+        return {word: [dict(m) for m in found[_normalize_apostrophes(word)]] for word in words}
+
+
 def verify_lemma(lemma: str, db_path: str | Path | None = None) -> list[dict]:
     """Get all inflected forms of a lemma.
 
