@@ -1,119 +1,24 @@
 {
   "page": "bio/monomakh",
-  "fingerprint": "sha256-v2-b64:VQhP9TvTAXV_zk_cMmdw55uQUmrNNCKVdhjVgnqNqdM",
+  "fingerprint": "sha256-v2-b64:F4SyO6nCPWPz40Fa4A66llALtwhOmuR48nNAqNIAIpM",
   "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
   "plan_sha256": "d09ba780c802f1e1423fd738c3bf8c793e97dbf37a6409ed641ca0688bd40e9c",
   "model": "gemini-4-neon",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "recordings_checked": false,
-  "could_count": 4,
+  "could_count": 0,
   "about_plan": [],
-  "must": [
-    {
-      "place": "Частина V, заголовок",
-      "issue": "Misleading homonym heading: both ULIF (ма́ти, іменник жіночого роду vs. ма́ти, дієслово недоконаного виду) and PULS CEFR (мати (A1, іменник) and мати (A1, дієслово (недок.))) record identically spelled and stressed homonyms. Without a governing verb or possessive, a learner reads the standalone heading as the infinitive phrase 'How to have children' rather than 'Like a mother [feeds] her children', and the source phrase («нагодує і напоїть, як мати дітей своїх») does not appear until paragraph 44.",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R1). Князь як мати (V, зміст, роки 10) — УМІФ 116337 і 116338, «ма́ти» — «іменник жіночого роду, істота» та «дієслово недоконаного виду». Махновець, с. 150, «нагодує і напоїть, як мати дітей своїх».",
-      "before_count": [
-        2,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Частина X («На санях»), абзац 90",
-      "issue": "Inconsistent declension group and possessive suffix in adjacent sentences, violating Український правопис (2019), § 33, п. 6 (and § 67): hard-group 2nd-declension masculine nouns take -ов-, while soft/mixed-group nouns take -ев-. Across the narrator's text («Ітлара», «Ітларові», «Ітларів»), «Ітлар» is declined in the hard group, yet the next sentence switches to soft-group «Ітларевих» (copied from Makhnovets's soft-stem «Ітларя / Ітларевих»). Standardize to one declension group (e.g., «Ітларових» to match «Ітлара», «Ітларові»).",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R2). перебили «Ітларевих людей», з убивством «Ітларевих людей» (90 і примітка) — Правопис 2019, § 33, п. 6, «суфікс -ов- уживаємо у присвійних прикметниках, утворених від іменників другої відміни чоловічого роду твердої групи». За § 67, ІІ, 1, до неї належить «більшість іменників на -р». УМІФ і ВЕСУМ окремо імені Ітлар не подають. В обох місцях виділено дослівні слова Махновця, с. 460, «І знову Ітларевих людей [наші] перебили». У цитаті на с. 138 збережено «Ітларя». В оповіді послідовно Ітлара, Ітларові.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Рідні й близькі",
-      "issue": "Missing closing comma before the dash, violating Український правопис (2019), § 166, п. 3(б): a comma must precede the dash when it closes a subordinate clause («Княгиня, що померла 1107 року, — Гіта або інша дружина.»).",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R3). що померла 1107 року, — (родина 9) — Правопис 2019, § 166, п. 3б, «кома має закривати ту чи іншу попередню конструкцію». Махновець, с. 161, «преставилася Володимирова княгиня [Гіда]».",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Частина VIII («По гроші й по правду»), абзац 69",
-      "issue": "Unintroduced specialist term without a gloss or word card: neither «Устав» nor «Устав Володимира Мономаха» is named anywhere in paragraphs 67–68 (which mention only «Руська Правда»), ULIF lists two homonyms (уста́в '(правила; статут)' and '(тип письма)'), and PULS CEFR has no entry. A learner cannot tell what capitalized «Устав» refers to or may mistake it for the entire «Руська Правда». Introduce «Устав Володимира Мономаха» in the body text and/or add a stressed word card.",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R4). Якщо слово «устави» спершу означало «постановив», то, на думку Арістова, Устав Володимира Мономаха варто обмежити статтею про відсотки. Картка «уста́в». У примітці 69 «Якщо це так, то безпосередній зміст…» — УМІФ 244786 «правила; статут», інше значення 244787 «тип письма». Арістов, ЕІУ, «Устав Володимира Мономаха», «який \"устави\" (постановив)», «Якщо це так, то безпосередній зміст У.В.М. варто обмежити 53-ю статтею». Юшков, ст. 44–45, «А се оустави Володимир».",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Частина VIII («По гроші й по правду»), абзац 70",
-      "issue": "Unexplained historical legal sense of a false-friend word: in modern Ukrainian learners know «правда» (PULS CEFR: A1, іменник; СУМ-20 mirror sense 1: «Те, що відповідає дійсності; істина») as 'truth', whereas here it means 'justice / fair trial' («справедливість»). Footnote 70 notes «Слово „правда“ означає тут справедливість», but the body text neither glosses it nor gives «правду» a word card, leading a learner to read «Дати йому правду» (and the heading «По гроші й по правду») as 'truth'.",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R5). Дати йому правду, тобто справедливість. (70) — Юшков, ст. 46, «нъ про то не роботѧть ѥго, нъ дати ѥмоу правьдоу». УМІФ 184306 не має тлумачення. СУМ-20, копія slovnyk.me, «правда», 3, «Справедливість; порядок, який ґрунтується на справедливості».",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Після розповіді — Двоє в річці",
-      "issue": "Missing expansion of the abbreviation inside the card: «Новгородський перший літопис» is never named anywhere in «Двоє в річці» (the only chronicle named in the card is «Літопис руський»). A reader opening «Після розповіді» cannot decode «НПЛ» from the card and can misread «цього літопису» as referring back to «Літопис руський». Write «НПЛ — скорочена назва Новгородського першого літопису».",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R6). НПЛ — Новгородський перший літопис. — У картці «Двоє в річці» вже була назва над цитатою. Пояснення тепер можна читати окремо. Вілкул, с. 53, «Новгородський Перший Літопис (далі НПЛ)», с. 54, «НПЛ взагалі не згадує Володимира серед учасників битви».",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Рідні й близькі",
-      "issue": "Inconsistent spelling of the exact same historical emperor on the same page: paragraphs 7–8, «Що про нього розповідають», «Тим часом у світі», and «Джерела» all spell the name «Константин» («Константина IX Мономаха»), whereas «Рідні й близькі» switches to «Костянтина Мономаха». Both forms are in VESUM, while ULIF attests «Костянти́н» (no entry for «Константин») and Український правопис (2019), § 49, п. 9 uses «Костянти́н» («Костянти́н Багряноро́дний»); using both spellings for one person on one page misleads learners about whether they are distinct or which form is standard.",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R7). Константина IX Мономаха (родина 3) — ВЕСУМ verify_words, «Константина» → Константин, «Костянтина» → Костянтин. УМІФ 102979 «Костянти́н». Для цього імператора в усіх місцях збережено форму його біографа. Плахонін, ЕІУ, т. 5, с. 40–41, «КОНСТАНТИН IX Мономах», «родички (за деякими даними — доньки) імператора». Застереження «може, й дочка» лишилося.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Що залишилося невідомим",
-      "issue": "Broken syntactic government: «через Дніпро» modifies the noun «міст» («міст через Дніпро»), not the verb «стояв» («стояти через + Зн. в.» is ungrammatical in Ukrainian; compare paragraph 76: «спорудив міст через Дніпро. Де стояв той міст...»). A learner could infer that «стояти через річку» is valid Ukrainian. Rephrase as «Міст через Дніпро. Де він стояв?».",
-      "status": "repaired",
-      "proof": "ea033aae6bf8 (R8). Міст через Дніпро. Де він стояв? — Махновець, с. 175, «Того ж року Володимир спорудив міст через Дніпро». Пор. абзац 76.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    }
-  ],
-  "response": "{\"fingerprint\": \"sha256-v2-b64:epsPkhnTFhCAbKbhN5mMYuuvw2GsSMTaXTJKoIenBew\", \"plan_sha256\": \"96329fb582dd71ae9141bf5845d9a65c8c5278be19420adef2a2e925d1f83cd0\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Частина V, заголовок\", \"quote\": \"Як мати дітей\", \"issue\": \"Misleading homonym heading: both ULIF (ма́ти, іменник жіночого роду vs. ма́ти, дієслово недоконаного виду) and PULS CEFR (мати (A1, іменник) and мати (A1, дієслово (недок.))) record identically spelled and stressed homonyms. Without a governing verb or possessive, a learner reads the standalone heading as the infinitive phrase 'How to have children' rather than 'Like a mother [feeds] her children', and the source phrase («нагодує і напоїть, як мати дітей своїх») does not appear until paragraph 44.\"}, {\"place\": \"Частина X («На санях»), абзац 90\", \"quote\": \"Про присягу, яку дав Ітларові, — ні. Є тільки рядок про те, як іншим разом, за Голтавом, перебили Ітларевих людей.\", \"issue\": \"Inconsistent declension group and possessive suffix in adjacent sentences, violating Український правопис (2019), § 33, п. 6 (and § 67): hard-group 2nd-declension masculine nouns take -ов-, while soft/mixed-group nouns take -ев-. Across the narrator's text («Ітлара», «Ітларові», «Ітларів»), «Ітлар» is declined in the hard group, yet the next sentence switches to soft-group «Ітларевих» (copied from Makhnovets's soft-stem «Ітларя / Ітларевих»). Standardize to one declension group (e.g., «Ітларових» to match «Ітлара», «Ітларові»).\"}, {\"place\": \"Рідні й близькі\", \"quote\": \"Княгиня, що померла 1107 року — Гіта або інша дружина.\", \"issue\": \"Missing closing comma before the dash, violating Український правопис (2019), § 166, п. 3(б): a comma must precede the dash when it closes a subordinate clause («Княгиня, що померла 1107 року, — Гіта або інша дружина.»).\"}, {\"place\": \"Частина VIII («По гроші й по правду»), абзац 69\", \"quote\": \"Сам Устав він пропонує обмежити статтею про відсотки.\", \"issue\": \"Unintroduced specialist term without a gloss or word card: neither «Устав» nor «Устав Володимира Мономаха» is named anywhere in paragraphs 67–68 (which mention only «Руська Правда»), ULIF lists two homonyms (уста́в '(правила; статут)' and '(тип письма)'), and PULS CEFR has no entry. A learner cannot tell what capitalized «Устав» refers to or may mistake it for the entire «Руська Правда». Introduce «Устав Володимира Мономаха» in the body text and/or add a stressed word card.\"}, {\"place\": \"Частина VIII («По гроші й по правду»), абзац 70\", \"quote\": \"Закон велить інакше: «дати ѥмоу правьдоу». Дати йому правду.\", \"issue\": \"Unexplained historical legal sense of a false-friend word: in modern Ukrainian learners know «правда» (PULS CEFR: A1, іменник; СУМ-20 mirror sense 1: «Те, що відповідає дійсності; істина») as 'truth', whereas here it means 'justice / fair trial' («справедливість»). Footnote 70 notes «Слово „правда“ означає тут справедливість», but the body text neither glosses it nor gives «правду» a word card, leading a learner to read «Дати йому правду» (and the heading «По гроші й по правду») as 'truth'.\"}, {\"place\": \"Після розповіді — Двоє в річці\", \"quote\": \"НПЛ — скорочена назва цього літопису. Мовчання ще не доводить, що князя там не було.\", \"issue\": \"Missing expansion of the abbreviation inside the card: «Новгородський перший літопис» is never named anywhere in «Двоє в річці» (the only chronicle named in the card is «Літопис руський»). A reader opening «Після розповіді» cannot decode «НПЛ» from the card and can misread «цього літопису» as referring back to «Літопис руський». Write «НПЛ — скорочена назва Новгородського першого літопису».\"}, {\"place\": \"Рідні й близькі\", \"quote\": \"Мати — родичка візантійського імператора Костянтина Мономаха, може, й дочка.\", \"issue\": \"Inconsistent spelling of the exact same historical emperor on the same page: paragraphs 7–8, «Що про нього розповідають», «Тим часом у світі», and «Джерела» all spell the name «Константин» («Константина IX Мономаха»), whereas «Рідні й близькі» switches to «Костянтина Мономаха». Both forms are in VESUM, while ULIF attests «Костянти́н» (no entry for «Константин») and Український правопис (2019), § 49, п. 9 uses «Костянти́н» («Костянти́н Багряноро́дний»); using both spellings for one person on one page misleads learners about whether they are distinct or which form is standard.\"}, {\"place\": \"Що залишилося невідомим\", \"quote\": \"Міст. Де він стояв через Дніпро?\", \"issue\": \"Broken syntactic government: «через Дніпро» modifies the noun «міст» («міст через Дніпро»), not the verb «стояв» («стояти через + Зн. в.» is ungrammatical in Ukrainian; compare paragraph 76: «спорудив міст через Дніпро. Де стояв той міст...»). A learner could infer that «стояти через річку» is valid Ukrainian. Rephrase as «Міст через Дніпро. Де він стояв?».\"}], \"could\": [{\"place\": \"Частина VI («Чий кінь»), абзац 54\", \"quote\": \"І знову Володимир переконав дружину.\", \"issue\": \"ULIF records both meanings of «дружи́на» ('wife' and historical 'princely retinue'); because paragraph 53 immediately before this talks about «інша дружина» ('wife'), a learner can momentarily misread «переконав дружину» as 'convinced his wife'. A word card for «дружи́на» or writing «дружинників» / «військо» here avoids the stumble.\"}, {\"place\": \"Джерела — Абзаци оповіді, примітка 65\", \"quote\": \"Чиї були ті двоє, літопис не каже.\", \"issue\": \"Because paragraph 65 calls them «двоє поляків», «Чиї були ті двоє» in the footnote can momentarily sound like a contradiction; wording it as «Хто саме їх підіслав, літопис не каже» makes the distinction immediate.\"}, {\"place\": \"Частина VII («Двічі по князя»), абзац 65; Частина VI («Чий кінь»), абзац 46; «Що залишилося сьогодні»\", \"quote\": \"піде на приступ; сховалися в узвозі; їхню ріллю; Юр’єва божниця\", \"issue\": \"Adding stressed word cards for «при́ступ» (military assault, avoiding confusion with a medical attack), «узві́з», «рілля́», and «божни́ця» would further support intermediate learners alongside the existing cards.\"}, {\"place\": \"Частина IV («Сніданок у Ратибора»), абзац 39\", \"quote\": \"Вілкул дивує «напрочуд покірний» тон, бо до розповіді про перемогу він не пасує.\", \"issue\": \"Because «Вілкул» is an indeclinable feminine surname used as grammatical subject in paragraphs 27 and 44, OVS word order makes «Вілкул» look like the subject at first glance; «Тетяну Вілкул дивує...» or ««Напрочуд покірний» тон дивує Вілкул...» reads smoothly on the first pass.\"}], \"about_plan\": []}\n{\"fingerprint\": \"sha256-v2-b64:VQhP9TvTAXV_zk_cMmdw55uQUmrNNCKVdhjVgnqNqdM\", \"plan_sha256\": \"d09ba780c802f1e1423fd738c3bf8c793e97dbf37a6409ed641ca0688bd40e9c\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
-  "response_sha256": "d32a41ef3603c5ae6d810b22d60af6816caf01f3b58be82e998bc33a54aa53fe",
-  "must_count": 8,
-  "before_plan": "# Plan and standing decisions for `bio/monomakh`\n\n## Biography metadata\n\n- **Role:** Київський князь\n- **Era:** ochre\n\n## scenes.md\n\n# Monomakh: the human scenes in the source pack\n\nRead for the aim of #14271: a rich experience for the student. The list goes through all 205 claims and the twelve scenes in §3 of the [source pack](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/c1f01d20fcc85d282dbcd4974fccab9d6c9e325f/plans/bio-drafts/monomakh-sources/sources.md). Page numbers are those of «Літопис руський» unless another source is named.\n\n## Brought in after the first version of the page\n\n| Who | What happened | Source | Paragraph |\n| --- | --- | --- | --- |\n| Volodymyr and the envoys on the Volga | His kinsmen want him to drive out Vasylko, already blinded, and his brother. He will not break his oath. He sends the envoys off, opens the Psalter at random, and out of those lines grows the «Поучення». | Т-077; p. 454 | 83 |\n| Tuhorkan and Sviatopolk | Sviatopolk helps to beat his own father-in-law, finds him dead the next day and buries him «яко тестя свого і яко ворога». Later Volodymyr marries his son to the dead khan's granddaughter. | Т-056; pp. 140–141, 178 | 36, 50 |\n| Yaroslav Sviatopolkovych | On a Sunday morning, one of three riders, he quarrels with Volodymyr's son under the walls: «То є город мій». Two men wait for him in the gully on his way back. He dies alone among a great army. | Т-131; p. 180 | 65 |\n\nWhy these three: each one finishes something that the story had already begun. The first shows an oath he kept, next to the oath he broke. The second shows enemies who are also family. The third tells what became of the man who would have had Kyiv under the agreement of Liubech.\n\n## Already in the story\n\n| Who | What happened | Source | Paragraph |\n| --- | --- | --- | --- |\n| Volodymyr and Oleh | A father writes to the man in a battle with whom his son fell | Т-058–066; pp. 462–463 | 1–4, 39–40 |\n| Vsevolod, Oleh and Volodymyr | Dinner at the Krasnyi dvir, and the guest's flight | Т-015; pp. 121, 459 | 12–13 |\n| Volodymyr and Ahapit | The monk who would not come, and the vegetables that did (legend) | Т-022, 023; Patericon 27 | 17–18 |\n| The princes on the Stuhna | The quarrel at the ford, the hand in the water | Т-039–045; pp. 133–134 | 22–24, 26–27 |\n| Rostyslav and Hryhorii | The mocked monk and his prophecy (legend) | Т-043; Patericon 28 | 25 |\n| A hundred people from Chernihiv | Women and children pass the Polovtsian ranks, «як вовки» | Т-046–050; p. 460 | 28–30 |\n| Itlar, Kitan and the boy Sviatoslav | The hostage son, the warm house, the hole in the ceiling | Т-051–054; pp. 137–138 | 31–34 |\n| Iziaslav at Murom | «Іди у волость отця свойого» | Т-058, 059; p. 144 | 37 |\n| Vasylko, and the stepmother | The blinding, the tears, and the woman who stops a war | Т-072–074; pp. 150–151 | 42–43 |\n| Volodymyr and the ploughman's horse | The question nobody could answer | Т-082, 089; pp. 157–158, 166 | 46–47, 54 |\n| Belduz | The ransom refused | Т-084; p. 159 | 48 |\n| The people of Sharukan | Priests sing, the townspeople bring fish and wine | Т-090–092; p. 166 | 55 |\n| Yefymiia | A daughter sent home, and a son not recognised | Т-200, 201; p. 170 | 58 |\n| The people of Kyiv | Two embassies and a pogrom between them | Т-104–109; pp. 171–172 | 59–62 |\n| The zakup | A man who goes to look for money or for justice | Т-194–197; «Руська Правда» | 69–71 |\n| The crowd at Vyshhorod | Silver thrown to clear the way, and the lot he lost | Т-118–121; pp. 174–175 | 72–74 |\n| Stavr | The boyar in prison, and the wife in a man's clothes (bylyna) | Т-132, 188; Chyzhevskyi, p. 126 | 79 |\n| The old man on the sleigh | Do not laugh. The aurochs, the boar, the «лютий звір» | Т-139, 140, 153–155; pp. 454, 461 | 82, 87 |\n\n## Left out\n\n| Who | What happened | Source | Why it is not in the story |\n| --- | --- | --- | --- |\n| The boy Volodymyr and the golden belt | Ill, he is touched with the belt that measured the church of the Caves, and is healed (legend) | Т-010; Patericon 4 | It has the same turn as the legend of Ahapit, which is better told and has a refusal in it. |\n| Yaropolk's mother and wife | Volodymyr brings them to Kyiv and takes the goods | Т-020; p. 125 | A good dark scene, but it needs a quarrel and three more names to be understood. Minsk (16) already shows this side of him. |\n| Leon, the husband of Mariia | Two hired men kill him in Derestr | Т-125; p. 176 | The two accounts of who he was cannot be told in a few lines (Т-126, 127). He is in «Рідні й близькі» and «Тим часом у світі». |\n| Abbot Ioan | Monomakh speaks up for a monk whom Sviatopolk has imprisoned (legend) | Т-113; Patericon 31 | One clause in the source, and no scene. |\n| Rostyslav's skull | An arrowhead in a skull found in 1961 | Т-044; p. 134, note | A guess, and it would spoil the scene in the water. |\n| The golden amulet | Lost on a hunt, found in 1821 | Т-189; Voitovych | Given as certain and without proof. The thing itself is in a Russian museum. |\n\n## Pictures, stops and cards\n\nThe page already has twelve pictures and twelve stops, the most that the card allows. The new scenes stand at places that the map shows: Pereiaslav, Berestove by Kyiv. The Volga and the town of Volodymyr are off these maps, and the story names them. One card came in: «псалтир». There are three new dates in «Роки».\n\n\nfact-check.md SHA-256: c367be0e88ba79dcaa392c8cb06c00c5aeb2047daecac603026c39dce08ff9d3\n\n## Standing decisions of the owner (Biographies)\n\n- Written in natural, plain Ukrainian for learners; every hard or archaic word has a stressed word card.\n- Historical claims and quotations come from verified primary and academic Ukrainian sources.\n- Ukrainian historical perspective throughout; never pivot through Russian or imperial framing.\n",
-  "before_fingerprint": "sha256-v2-b64:epsPkhnTFhCAbKbhN5mMYuuvw2GsSMTaXTJKoIenBew",
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:F4SyO6nCPWPz40Fa4A66llALtwhOmuR48nNAqNIAIpM\", \"plan_sha256\": \"d09ba780c802f1e1423fd738c3bf8c793e97dbf37a6409ed641ca0688bd40e9c\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "a65c6365955441508c67b632f3b90172b87bfbded3f938fe9e89e89210cfcbf2",
+  "must_count": 0,
   "writer": "gpt-6.3-astra",
   "editor": "claude-opus-5-6",
-  "recorded_at": "2026-12-29T14:39:52Z",
+  "recorded_at": "2026-12-31T20:05:38Z",
   "step_timestamps": {
-    "teacher_read": "2026-12-29T14:39:52Z",
-    "teacher_repairs": "2026-12-30T02:58:39Z",
-    "source_check": "2026-12-30T12:18:15Z",
-    "teacher_reread": "2026-12-30T12:17:52Z"
+    "teacher_read": "2026-12-31T20:01:10Z"
   },
   "task": [
-    "hist20-teach-monomakh2",
-    "hist20-teach5-monomakh2"
+    "hist27-rd9d-monomakh"
   ]
 }
