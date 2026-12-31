@@ -3,9 +3,9 @@
   "page": "bio/ivan-franko",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "change": "Уточнили текст і примітки до джерел.",
-    "sha256": "7d7bbf7e2dd8fbb1869fd908b7205abccded6ff2449a2acc34ba5b547df71117"
+    "sha256": "ebdd73db62c3698820cf7a2ecbac1867818a8e491cff9c290060f250571942a2"
   },
   "kept": []
 }
