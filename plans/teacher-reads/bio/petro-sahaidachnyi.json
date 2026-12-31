@@ -17,5 +17,8 @@
   "recorded_at": "2026-12-31T11:51:30Z",
   "task": [
     "hist26-rd3-sahaidachnyi"
-  ]
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T07:46:30Z"
+  }
 }

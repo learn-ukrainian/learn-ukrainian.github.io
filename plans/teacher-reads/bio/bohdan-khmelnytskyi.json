@@ -14,8 +14,11 @@
   "must_count": 0,
   "writer": "gpt-6.3-astra",
   "editor": "claude-opus-5-6",
-  "recorded_at": "2026-12-31T11:51:30Z",
+  "recorded_at": "2026-12-31T17:18:58Z",
   "task": [
-    "hist26-rd3b-khmelnytskyi"
-  ]
+    "hist27-rd3c-khmelnytskyi"
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T17:13:46Z"
+  }
 }

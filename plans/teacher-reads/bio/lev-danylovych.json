@@ -17,5 +17,8 @@
   "recorded_at": "2026-12-31T11:51:30Z",
   "task": [
     "hist26-rd3-danylovych"
-  ]
+  ],
+  "step_timestamps": {
+    "teacher_read": "2026-12-31T08:02:55Z"
+  }
 }
