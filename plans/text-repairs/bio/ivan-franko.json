@@ -129,8 +129,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -138,8 +138,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -148,12 +148,12 @@
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "authority": "Олександра Салій, «Слово і Час», 2022, № 4, с. 34: «власти й доси не знають, що лист був до мене» / https://uamoderna.com/images/biblioteka/Hrytsak_Prorok.pdf p. 180",
           "comparison": {
-            "task": "<comparison bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp2-franko",
+            "sha256": "fd87c1602a5dc8196e504a2a3e9e248c22b94be4f7d06e099a810d687236e136"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -161,8 +161,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -171,12 +171,12 @@
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "authority": "Олександра Салій, «Слово і Час», 2022, № 4, с. 34 https://il-journal.com/index.php/journal/article/download/1068/933#page=7",
           "comparison": {
-            "task": "<comparison bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp2-franko",
+            "sha256": "fd87c1602a5dc8196e504a2a3e9e248c22b94be4f7d06e099a810d687236e136"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -184,8 +184,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -193,8 +193,8 @@
           "new": "",
           "point": "9 (ФР2): «Що залишилося невідомим»",
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -207,8 +207,8 @@
             "sha256": "5ae4ea80125374d45056ad3473177a0430743909c2608f4cd3581bc5ccdf78fa"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -221,8 +221,8 @@
             "sha256": "5ae4ea80125374d45056ad3473177a0430743909c2608f4cd3581bc5ccdf78fa"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         },
         {
@@ -235,8 +235,8 @@
             "sha256": "5ae4ea80125374d45056ad3473177a0430743909c2608f4cd3581bc5ccdf78fa"
           },
           "reading": {
-            "task": "<reading bio/ivan-franko>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2-franko",
+            "sha256": "bec75274ce22cfad070508adff6dbf13dd8f16ecd40d9391ce27daa3327aefc2"
           }
         }
       ]
