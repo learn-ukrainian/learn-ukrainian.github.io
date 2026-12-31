@@ -26,7 +26,6 @@ from .paradigm import (
     is_clean,
     make_cell,
     nominal_table,
-    nonstandard,
     notices,
     tag_parts,
     ulif_row_stress,
@@ -1761,13 +1760,9 @@ def _name_sources(
     VESUM must tag the entry as a name (`prop`), so a common noun with a capital is refused, and ULIF must print an
     entry of the same kind, gender and animacy: Ава as a city in Burma gives no stress for Ава as a first name.
     """
-    lemma, entry = selection["text"], selection["entry"]["entry_id"]
-    forms = [f for f in forms if not nonstandard(f["tags"])]
+    lemma = selection["text"]
     require(
-        all(
-            f["entry_id"] == entry and f["lemma"] == lemma and {"noun", "prop"} <= set(tag_parts(f["tags"]))
-            for f in forms
-        ),
+        all(f["lemma"] == lemma and {"noun", "prop"} <= set(tag_parts(f["tags"])) for f in forms),
         "proper_name_vesum_mismatch",
     )
     cite = next((f for f in forms if f["form"] == lemma and "v_naz" in tag_parts(f["tags"])), None)
@@ -1793,9 +1788,7 @@ def _name_sources(
     require(all(p == printed[0] for p in printed), "proper_name_ulif_ambiguous")
     joined, source = tables[0], entries[0]
     citations = [f for f in joined if f["id"] == cite["id"]]
-    require(
-        len(citations) == 1 and citations[0]["ulif"]["stressed"] == source["headword"], "proper_name_citation_missing"
-    )
+    require(citations and citations[0]["ulif"]["stressed"] == source["headword"], "proper_name_citation_missing")
     binding = {
         "state": "bound",
         "ulif_entry_id": source["id"],
@@ -1828,8 +1821,7 @@ def _name_forms(forms: list[dict[str, Any]], ulif: list[dict[str, Any]]) -> list
         exact = [
             u
             for u in ulif
-            if u["form"] == form["form"]
-            and plain(u["stressed"] or "") == form["form"]
+            if plain(u["stressed"] or "") == form["form"]
             and (set(u["tags"]) == slot or ("nv" in parts and not u["tags"]))
         ]
         require(len(exact) <= 1, "proper_name_ulif_ambiguous")

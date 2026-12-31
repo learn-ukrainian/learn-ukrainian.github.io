@@ -168,6 +168,11 @@ def test_a_meaning_that_points_to_another_word_carries_both_meanings_and_both_so
     record["senses"][0]["cross_reference"].update(target="залізниця", via="метрополітен")
     reference = site_export.project_site_card(record, decision_file_sha256="0" * 64)["meaning"]["reference"]
     assert (reference["via"], reference["target"]) == ("метрополітен", "залізниця")
+    # Defect class: the word between is not the one that the printed pointer names.
+    for wrong in ("трамвай", "залізниця", "", None):
+        record["senses"][0]["cross_reference"]["via"] = wrong
+        with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
+            site_export.project_site_card(record, decision_file_sha256="0" * 64)
 
 
 @pytest.mark.parametrize(

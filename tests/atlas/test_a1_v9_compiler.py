@@ -3095,6 +3095,7 @@ MAKSYM = [
     ("v_mis", "Макси́мі"),
     ("v_kly", "Макси́ме"),
     ("v_mis", "Макси́му"),
+    ("v_kly:arch", "Макси́мо"),
 ]
 
 
@@ -3102,7 +3103,9 @@ def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
     common = _ulif_name(114301, "макси́м", MAN_LABEL, "(кулемет)")
     surname = _ulif_name(114302, "Макси́м", "прізвище")
     name = _ulif_name(114300, "Макси́м", MAN_LABEL, "(ім'я)")
-    tables = {114300: _ulif_rows(MAKSYM[:-1])}
+    # ULIF does not print Максиму in the locative. A row without a case belongs to a word without forms.
+    rows = _ulif_rows([*MAKSYM[:-2], ("v_kly", "Макси́мо")])
+    tables = {114300: [*rows, {"id": 99, "form": "Максиму", "stressed": "Макси́му", "tags": []}]}
 
     def compile_one(tags=MAN, entries=(common, surname, name), **changes):
         return _name_card("Максим", tags, MAKSYM, list(entries), tables, **changes)
@@ -3119,9 +3122,8 @@ def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
     assert card["senses"] == [] and card["examples"] == []
     assert build.evaluate_card(card, {}) == (True, [])
     cells = card["paradigm"]["table"]["cells"]["s"]
-    # ULIF does not print Максиму in the locative.
     assert {f["plain"] for f in cells[5]["forms"]} == {"Максимові", "Максимі"}
-    assert cells[6]["forms"][0]["stress"]["readings"][0]["reading"] == "Макси́ме"
+    assert [f["stress"]["readings"][0]["reading"] for f in cells[6]["forms"]] == ["Макси́ме"]
     page = preview.render_card(card, finished=True)
     assert "ім’я (ім&#x27;я)" in page and "vesum:8" in page
     assert "Значення не прив" not in page and "схваленого прикладу" not in page
@@ -3138,6 +3140,20 @@ def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
         with pytest.raises(compiler.Refusal, match=reason):
             compile_one(tags, entries)
         assert preview.reason_text(f"refusal:{reason}") == preview.REASONS[reason]
+    for headword, slots, table in (
+        ("Ма́ксим", MAKSYM, rows),  # another stress than its own table
+        ("Макси́м", MAKSYM[:7], rows),  # no nominative in VESUM
+        ("Макси́м", MAKSYM, rows[:7]),  # none in ULIF
+    ):
+        with pytest.raises(compiler.Refusal, match="proper_name_citation_missing"):
+            _name_card("Максим", MAN, slots, [{**name, "headword": headword}], {114300: table})
+    for change in ({"status": "not_found"}, {"sha256": ""}, {"homonym_checked": False}):
+        with pytest.raises(compiler.Refusal, match="proper_name_ulif_unconfirmed"):
+            compile_one(entries=(common, {**name, **change}))
+    tables[114300].append({**rows[8], "id": 98, "stressed": "Ма́ксима"})  # the same form and case, two stresses
+    with pytest.raises(compiler.Refusal, match="proper_name_ulif_ambiguous"):
+        compile_one()
+    tables[114300].pop()
     # The word on the list is not the headword of the entry it points to.
     with pytest.raises(compiler.Refusal, match="proper_name_vesum_mismatch"):
         compile_one(word="Максима")
@@ -3185,6 +3201,14 @@ def test_plural_only_and_indeclinable_names():
     )
     assert card["grammar"]["number"].startswith("тільки множина")
     assert card["paradigm"]["table"]["cells"]["p"][1]["forms"][0]["stress"]["readings"][0]["reading"] == "Карпа́т"
+    # The same spelling and case in the other number gives neither the form nor its stress.
+    for wrong in (("v_rod", "Карпа́т"), ("v_zna", "Карпа́т", "p")):
+        rows = _ulif_rows([slots[0], wrong, slots[2]])
+        card = _name_card(
+            "Карпати", "noun:inanim:p:CASE:ns:prop:geo", slots, [_ulif_name(1, "Карпа́ти", label)], {1: rows}
+        )
+        assert card["paradigm"]["table"]["cells"]["p"][1]["forms"] == []
+        assert "required_form_unresolved" in card["publication"]["blockers"]
     # ULIF prints no stress for the abbreviation, so the card waits instead of guessing.
     usa = _name_card(
         "США",
