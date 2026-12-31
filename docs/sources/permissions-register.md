@@ -649,7 +649,7 @@ The held edition remains unverified in the holdings record; a 1991 ingest filena
 
 ### Ukrainian Lessons Podcast notes and Anna Ohoiko's books (private references) — `ulp_private`
 
-- **Permission status:** `granted` — Operator decision 2026-10-20 admits the dictionary parts (Oho! A1 Словничок; 1000 words; 500 verbs; ULP lesson-note vocabulary zones) as a database and word-card source. Prose, transcripts, flashcards and audio stay private references. Anna Ohoiko directly confirmed consent to citation display on 2026-10-20 after reviewing example citations from her books. The confirmed display rule permits attributed quotations of example sentences and glosses on public learner pages.
+- **Permission status:** `granted` — Operator decision 2026-10-20 admits the dictionary parts (Oho! A1 Словничок; 1000 words; 500 verbs; ULP lesson-note vocabulary zones) as a database and word-card source. Prose, transcripts, flashcards and audio from these works stay private references (see `ulp_public` for free recordings). Anna Ohoiko directly confirmed consent to citation display on 2026-10-20 after reviewing example citations from her books. The confirmed display rule permits attributed quotations of example sentences and glosses on public learner pages.
 - **Organisation:** Anna Ohoiko (Ukrainian Lessons)
 - **Role:** Dictionary-part source for lexdata L1 and for word-card lexical facts; private pedagogy reference otherwise.
 - **Fields:** headword, grammatical_label, en_gloss, example_sentence, course_usage
@@ -662,6 +662,21 @@ The held edition remains unverified in the holdings record; a 1991 ingest filena
   - «(h) to spam, phish, pharm, pretext, spider, crawl, or scrape» — Listed among prohibited uses of the website (https://www.ukrainianlessons.com/terms-and-conditions/, read 2026-09-27)
 - **Citation:** Mark quoted example sentences and glosses as quotations and display `<authors as published>, «<title>»` beside them, linked to the work where possible; the authors and title come from the work's registry `resource_credit` in `docs/l2-uk-direct/textbook-selection.yaml`. Keep the source locator for each quotation. Visible attribution credits and promotes the authors' work without presenting it as our own teaching content. Anna Ohoiko directly consented to citation display on 2026-10-20 after reviewing example citations from her books. Label shown: `<authors as published>, «<title>»`.
 - **Removal:** [GitHub issue](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues) — the Atlas/practice fields carrying this source's label; the same fields in the open dataset export; the stored copies listed in stored_in (deleted only with the operator's authorisation).
+
+### Anna Ohoiko's free public recordings — `ulp_public`
+
+- **Permission status:** `unknown` — Course owner decision, 31 December 2026. For A1, use Anna Ohoiko's free public recordings first, ahead of Wikimedia Commons and computer voices. For a single letter, use only her recordings. Written permission from Anna Ohoiko for these recordings is unverified.
+- **Organisation:** Anna Ohoiko (Ukrainian Lessons)
+- **Role:** Pronunciation models for A1 lessons.
+- **Fields:** audio, video
+- **Appears in:** site. Use sound files that a free public page on ukrainianlessons.com plays or links, excerpts from free podcast episodes and embeds of her public videos. Check that the page offers the recording without payment or sign-in. Keep all purchased material private, including Oho! audio, premium packs, transcripts and flashcards. See `ulp_private` for the separate rules on quotations.
+- **Stored in:** site/public/audio/a1/ (audio clips); site/src/data/a1/lessons/ (video links and credits)
+- **Where from:** https://www.ukrainianlessons.com/ph-essential/; https://www.ukrainianlessons.com/episode3/; https://www.ukrainianlessons.com/ukrainian-alphabet/ · Example pages checked on 31 December 2026. The lesson records each source page.
+- **Licence as found:** All rights reserved (Anna Ohoiko). Share-alike: not stated. Non-commercial: not stated.
+- **Terms as found:**
+  - «This Agreement does not transfer to you any intellectual property owned by Ogoiko, Anna or third parties, and all rights, titles, and interests in and to such property will remain (as between the parties) solely with Ogoiko, Anna.» (https://www.ukrainianlessons.com/terms-and-conditions/, read 2026-12-31)
+- **Citation:** Credit Anna Ohoiko, Ukrainian Lessons, and link to the public page that plays or links each recording. Label shown: `Anna Ohoiko, Ukrainian Lessons`.
+- **Removal:** [GitHub issue](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues) — The affected lesson clips, video embeds and credits.
 
 ### ЗНО (2010–2021) and НМТ (2022–2025) Ukrainian-language tests with official answer keys — `zno_nmt`
 
