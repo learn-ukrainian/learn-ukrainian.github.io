@@ -15,6 +15,7 @@
   td, th { padding: .2rem .4rem; border-bottom: 1px solid var(--rule); }
   td .word { font-size: 1.22rem; }
   .fixed-photo > figure { position: sticky; top: 3.9rem; align-self: start; z-index: 1; background: var(--paper); }
+  .copy { text-align: center; }
   .read-turn .portrait { width: 2rem; height: 2rem; }
   .read-turn { display: flex; gap: .55rem; margin-block: .2rem; align-items: center; }
   .last-step[aria-pressed=true], #last:has(.last-step[aria-pressed=true]) ol li:last-child { background: var(--gold); color: #201918; }
@@ -30,8 +31,6 @@
   .counter:has(.turn:nth-of-type(2)[data-speaking=true]) .picture:nth-child(2),
   .counter:has(.turn:nth-of-type(n+3)[data-speaking=true]) .picture:last-child { display: block; }
   .parents:has([data-speaking=true]) .finger { animation: point-to-dad .85s step-end forwards; }
-  .narrator { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .turn:has(.narrator) .who { display: none; }
   .match .joined { width: 100%; float: none; }
   .match .joined svg { height: 3.5rem; }
   .captions { grid-template-columns: 1fr 1fr; }

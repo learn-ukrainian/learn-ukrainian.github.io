@@ -365,7 +365,7 @@ describe('Spoken lesson 2', () => {
         act(() => turn.onended?.());
         expect(pauses()).toEqual(customer ? ['false', String(i === 0)] : [String(i === 0), String(i === 1)]);
       }
-      fireEvent.click(screen.getByRole('button', { name: 'Show the model' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Show a sample answer' }));
       expect(container).toHaveTextContent('Це сік?');
       expect(container).toHaveTextContent('You’re welcome!');
       fireEvent.click(screen.getByRole('button', { name: /Play the conversation/ }));
@@ -382,7 +382,7 @@ describe('Spoken lesson 2', () => {
       pause = vi.fn();
     });
     render(<Speech files={paths} sources={paths} words={vocabulary}><Juice /></Speech>);
-    const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
+    const prompts = screen.getAllByRole('button', { name: 'Narrator. Play the prompt' });
     const answers = [1, 1, 1, 1];
     const meanings = ['no', 'juice', 'not', 'cat'];
     expect(prompts).toHaveLength(answers.length);

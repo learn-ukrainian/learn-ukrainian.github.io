@@ -41,7 +41,7 @@ function Head({ who }: { who: Person }) {
 }
 
 export function Portrait({ person }: { person: Person | 'Narrator' }) {
-  return person === 'Narrator' ? <><span className="narrator">Narrator</span><FamilyPortrait person={person} /></> :
+  return person === 'Narrator' ? <FamilyPortrait person={person} /> :
     <svg className={person === 'You' ? 'portrait pupil' : 'portrait'} viewBox="-48 -2 96 96" aria-hidden="true">
       <path d="M-37 95Q-22 60 0 77Q22 60 37 95" fill={looks[person][0]} />
       <Head who={person} />

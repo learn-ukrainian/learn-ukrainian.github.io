@@ -32,7 +32,8 @@ export const words = {
   call: clip('zvaty', 'зва́ти', 'to call'),
   and: clip('a', 'а', 'and, but'),
   cocoa: clip('kakao', 'кака́о', 'cocoa'),
-  tomato: clip('tomat', 'тома́т', 'tomato'),
+  tomato: clip('tomat', 'тома́т', 'tomato (usually помідо́р)'),
+  secondTomato: clip('pomidor', 'помідо́р', 'tomato'),
 };
 const syllables = ['ма', 'та', 'то', 'кі', 'но', 'се', 'ло'].map((uk, i) =>
   clip(['ma', 'ta', 'to', 'ki', 'no', 'se', 'lo'][i], uk, 'syllable'));
@@ -50,7 +51,7 @@ export const maks = speaker('Maks', clip('maks', 'Макс', 'Maks'));
 const olena = speaker('Olena', words.olena);
 const barista = speaker('Barista', clip('barista', 'Працівни́к кав’я́рні', 'Café worker'));
 const partner = speaker('Partner', clip('partner', 'Співрозмо́вник', 'Conversation partner'));
-const narrator = speaker('Narrator', clip('narrator', '', 'Narrator'));
+const narrator = speaker('Narrator', clip('narrator', 'Ди́ктор', 'Narrator'));
 export const learner = speaker('You', clip('uchen', 'У́чень', 'You'));
 export const reading = (line: Clip): Exchange => ({ speaker: narrator, line });
 const people = [nina, maks, olena, barista, partner, learner];
@@ -271,7 +272,7 @@ export const talks = {
 };
 
 const sources: Record<string, string[]> = {
-  '01': ['kit', 'mama', 'tato', 'ni', 'tak', 'tut', 'sik', 'olena', 'vas', 'yak-vas-zvaty',
+  '01': ['pyshit', 'pomidor', 'kit', 'mama', 'tato', 'ni', 'tak', 'tut', 'sik', 'olena', 'vas', 'yak-vas-zvaty',
     'kakao', 'tomat', 'ma', 'ta', 'to', 'mama-tut', 'tato-tam', 'chytaite', 'slukhaite', 'povtoriuite', 'mama-tam', 'tato-tut'],
   '03': ['ne'],
   '04': ['yak'],

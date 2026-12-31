@@ -29,11 +29,19 @@ function LetterCard({ upper, picture }: { upper: string; picture?: Subject }) {
   </div>;
 }
 
+function CopyLetter(props: Parameters<typeof Writing>[0]) {
+  const pair = props.upper + ' ' + props.upper.toLowerCase();
+  return <div>
+    <Writing {...props} />
+    <div lang="uk" className="read copy">{pair}　 {pair}</div>
+  </div>;
+}
+
 function ReadFirst({ talk }: { talk: Talk }) {
   return <>
     <div className="read" lang="uk">{talk.lines.map(({ speaker, line }) =>
       <div key={line.id} className="read-turn">{speaker.portrait} {line.uk}</div>)}</div>
-    <Attempt><Conversation {...talk} show={talk.lines.map((_, i) => i)} /></Attempt>
+    <Attempt label="Show a sample answer"><Conversation {...talk} show={talk.lines.map((_, i) => i)} /></Attempt>
   </>;
 }
 
@@ -62,7 +70,7 @@ function Start() {
           <p>{inline(w.here)} — here<br />{inline(w.there)} — over there</p>
         </div>
       </div>
-      <Cue action="read" />
+      <h3><Cue action="read" /></h3>
       <p>Read both parts aloud. Let your voice rise on the word you’re asking about and fall as you finish the answer.</p>
       <ReadFirst talk={gate} />
       <p>Listen to {inline(l.hereQ)} and {inline(l.thereQ)} in the questions. Did your voice rise too?</p>
@@ -110,14 +118,14 @@ function Cat() {
     <h3><Cue action="write" /> <span lang="uk">І і · Н н</span></h3>
     <p>Watch the pen, trace each shape, then write it yourself.</p>
     <div className="cards">
-      <Writing upper="І" pair="кі" words={['кіт']} />
-      <Writing upper="Н" pair="ні" words={['ні']} />
+      <CopyLetter upper="І" pair="кі" words={['кіт']} />
+      <CopyLetter upper="Н" pair="ні" words={['ні']} />
     </div>
     <Trace lines={['ні', 'кі', 'іт']} />
     <Trace lines={['ні', 'кіт']} />
     <p><b>Watch out:</b> Dot the small <b lang="uk">і</b>, not the capital <b lang="uk">І</b>. Add the dot after finishing the word.</p>
     <p>Cover the words. Write <i>no</i> and <i>cat</i> from memory.</p>
-    <Attempt><div className="row"><Joined text={w.no.uk} /><Joined text={w.cat.uk} /></div><Trace lines={['ні', 'кіт']} /></Attempt>
+    <Attempt label="Show a sample answer"><div className="row"><Joined text={w.no.uk} /><Joined text={w.cat.uk} /></div><Trace lines={['ні', 'кіт']} /></Attempt>
     <p>Check the dot and the joins on either side of <b lang="uk">і</b> in {inline(w.cat)}.</p>
   </section>;
 }
@@ -167,15 +175,15 @@ export function Juice() {
     <Conversation {...t.short} />
     <h3><Cue action="write" /> <span lang="uk">Е е · С с</span></h3>
     <div className="cards">
-      <Writing upper="Е" pair="не" words={['не']} />
-      <Writing upper="С" pair="сі" words={['сік']} />
+      <CopyLetter upper="Е" pair="не" words={['не']} />
+      <CopyLetter upper="С" pair="сі" words={['сік']} />
     </div>
     <Trace lines={['не', 'сі', 'ік', 'Сі']} />
     <Trace lines={['не', 'ні', 'сік']} />
     <p><b>Watch out:</b> Keep <b lang="uk">с</b> open. Give <b lang="uk">е</b> a visible loop.</p>
     <p>Write the sentences in joined handwriting.</p>
     <p className="read">{read(l.juiceHere)}<br />{read(l.catNotHere)}</p>
-    <Attempt><Joined text={l.juiceHere.uk} /><Joined text={l.catNotHere.uk} /><Trace lines={[l.juiceHere.uk, l.catNotHere.uk]} /></Attempt>
+    <Attempt label="Show a sample answer"><Joined text={l.juiceHere.uk} /><Joined text={l.catNotHere.uk} /><Trace lines={[l.juiceHere.uk, l.catNotHere.uk]} /></Attempt>
     <p>Are {inline(w.not)} and {inline(w.here)} separate words?</p>
   </section>;
 }
@@ -232,7 +240,7 @@ export function Guess() {
     </div>
     <p>Answer aloud. If the guess is wrong, say so.</p>
     <RolePlay talk={t.guess} onReply={index => { if (index === 4) reveal(true); }} />
-    <Attempt><Conversation {...t.guess} show={[0, 1, 2, 3, 4, 5]} /></Attempt>
+    <Attempt label="Show a sample answer"><Conversation {...t.guess} show={[0, 1, 2, 3, 4, 5]} /></Attempt>
     <p>{inline(l.shortNo)} is enough for the second picture.</p>
     <p>Did you use {inline(w.no)} to answer and {inline(w.not)} to correct the guess?</p>
   </>;
@@ -277,13 +285,13 @@ function This() {
     <h3><Cue action="listen" /> {inline(t.cups.lines[0].line)}</h3>
     <Guess />
     <h3><Cue action="write" /> <span lang="uk">Ц ц</span></h3>
-    <Writing upper="Ц" pair="це" words={['Це', 'це']} />
+    <CopyLetter upper="Ц" pair="це" words={['Це', 'це']} />
     <Trace lines={['Це', 'це']} />
     <Trace lines={[l.cat.uk]} />
     <p><b>Watch out:</b> The loop below <b lang="uk">ц</b> is much shorter than the one below <b lang="uk">у</b>.</p>
     <p>Trace the first sentence. Write the second on your own.</p>
     <p className="read">{read(l.cat)}<br />{read(l.notJuice)}</p>
-    <Attempt><Joined text={l.cat.uk} highlight="Ц" /><Joined text={l.notJuice.uk} highlight="Ц" /></Attempt>
+    <Attempt label="Show a sample answer"><Joined text={l.cat.uk} highlight="Ц" /><Joined text={l.notJuice.uk} highlight="Ц" /></Attempt>
     <p>Check the little loop and the space after {inline(w.this, 'Це')}.</p>
   </section>;
 }
@@ -300,7 +308,7 @@ function Names() {
     <Reader clips={[l.name]} pause />
     <p>Now she’s asking you. Answer with your own name.</p>
     <RolePlay talk={t.yourName} picture={() => <Meet pupil />} />
-    <Attempt><Conversation {...t.yourName} show={[0, 1]} /></Attempt>
+    <Attempt label="Show a sample answer"><Conversation {...t.yourName} show={[0, 1]} /></Attempt>
     <p>Did you finish the sentence with your name?</p>
   </section>;
 }
@@ -325,12 +333,12 @@ function Olena() {
     <p>Read across each row. Then listen and compare.</p>
     <table className="read" lang="uk"><tbody>{blends.map(line =>
       <tr key={line.id}>{line.uk.split(' — ').map((part, i) => <td key={i}>{part}</td>)}</tr>)}</tbody></table>
-    <Attempt><Reader clips={blends} pause /></Attempt>
+    <Attempt label="Show correct answers"><Reader clips={blends} pause /></Attempt>
     <p>In {inline(w.mum)} and {inline(w.dad)}, the first syllable stands out. In {inline(w.cinema)} and {inline(w.village)}, it’s the last.</p>
     <Cue action="repeat" />
     <Reader clips={[l.mumDad, l.cinemaVillage, l.village, l.cinema]} pause />
     <h3><Cue action="write" /> <span lang="uk">Л л</span></h3>
-    <Writing upper="Л" pair="ле" words={['Олена', 'село']} />
+    <CopyLetter upper="Л" pair="ле" words={['Олена', 'село']} />
     <Trace lines={['ле', 'ел', 'ло']} />
     <Trace lines={['Ол', 'ле', 'на']} />
     <Trace lines={['се', 'ен']} />
@@ -340,7 +348,7 @@ function Olena() {
     <p>Stress marks are reading aids. You normally leave them out when writing Ukrainian by hand.</p>
     <p>Copy the sentence once. Cover it and write it again.</p>
     <p className="read">{read(l.olena)}</p>
-    <Attempt><Joined text={l.olena.uk} stress highlight="л" /><Trace lines={['Ол', 'ле', 'ен', 'на', plain(l.olena)]} /></Attempt>
+    <Attempt label="Show a sample answer"><Joined text={l.olena.uk} stress highlight="л" /><Trace lines={['Ол', 'ле', 'ен', 'на', plain(l.olena)]} /></Attempt>
     <p>Check the capital <b lang="uk">О</b> and the joins in <b lang="uk">ле</b> and <b lang="uk">на</b>.</p>
   </section>;
 }
@@ -395,7 +403,7 @@ export function Sounds() {
     <h3><Cue action="read" /> <Cue action="repeat" /></h3>
     <p>Try these pairs aloud before you listen. Then repeat any pair you’d like to practise.</p>
     <ol className="read">{pairs.map(pair => <li key={pair.id}>{read(pair)}</li>)}</ol>
-    <Attempt><Reader clips={pairs} pause /></Attempt>
+    <Attempt label="Show correct answers"><Reader clips={pairs} pause /></Attempt>
     <p>Check the hard consonants before <b lang="uk">е</b> and the final stress in {inline(l.villageCinema)}.</p>
   </section>;
 }
@@ -455,7 +463,7 @@ function Contrast() {
     <p>{inline(t.phone.lines[6].line)} — What about Mum?</p>
     <p>Ask about the second photo.</p>
     <RolePlay talk={t.askPhoto} picture={index => <Album second={index >= 2} covered={index < 2} />} />
-    <Attempt><Conversation {...t.askPhoto} show={[0, 1, 2]} /></Attempt>
+    <Attempt label="Show a sample answer"><Conversation {...t.askPhoto} show={[0, 1, 2]} /></Attempt>
     <p>Did your question invite him to name the next person?</p>
   </section>;
 }
@@ -486,7 +494,7 @@ function Handwritten() {
     <p>Write a caption for each picture on paper. Use joined handwriting.</p>
     <ol><li>This is a cat.</li><li>This isn’t juice.</li><li>Mum’s here, but Dad’s over there.</li></ol>
     <p>Try all three before opening the model.</p>
-    <Attempt><ol>{[l.cat, l.notJuice, l.places].map(line => <li key={line.id}>
+    <Attempt label="Show a sample answer"><ol>{[l.cat, l.notJuice, l.places].map(line => <li key={line.id}>
       <Joined text={line.uk} /><Reader clips={[line]} /><Trace lines={plain(line).replace(/[,.]/g, '').split(' ')} />
     </li>)}</ol></Attempt>
     <p>Check your joins, the dot over <b lang="uk">і</b>, the spaces around {inline(w.not)}, and the comma before {inline(w.and)}.</p>
@@ -496,7 +504,7 @@ function Handwritten() {
 function Twelve() {
   const words: [Subject, string, Clip][] = [
     ['Cat', 'ткі', w.cat], ['Juice', 'ікс', w.juice], ['Village', 'осле', w.village], ['Cinema', 'ноік', w.cinema],
-    ['Poppy', 'кам', { ...w.poppy, en: 'a poppy' }], ['Tomato', 'татом', { ...w.tomato, en: 'a tomato' }],
+    ['Poppy', 'кам', { ...w.poppy, en: 'a poppy' }], ['Tomato', 'татом', w.tomato],
   ];
   const photos: [Subject, Subject, Clip][] = [
     ['Mom', 'Dad', l.parents], ['Olena', 'Cat', l.olenaAndCat], ['Village', 'Poppy', l.villagePoppy], ['Juice', 'Cocoa', l.drinks],
@@ -517,7 +525,7 @@ function Twelve() {
       <div className="cards places"><Photo of={left} /><Photo of={right} /></div>
       <div className="read">{read(caption)}</div>
     </li>)}</ol>
-    <Attempt><Reader clips={photos.map(([, , caption]) => caption)} /></Attempt>
+    <Attempt label="Show correct answers"><Reader clips={photos.map(([, , caption]) => caption)} /></Attempt>
     <p>Did you keep <b lang="uk">ц</b> hard in {inline(w.this)} and stress the last vowel in {inline(w.village)}?</p>
     <Handwritten />
   </section>;
@@ -527,7 +535,7 @@ export function Counter({ customer }: { customer: boolean }) {
   const talk = customer ? t.customer : t.serve;
   return <>
     <RolePlay talk={talk} picture={index => <Cafe role={customer ? 'customer' : 'server'} hand={index >= (customer ? 2 : 1)} />} />
-    <Attempt><Conversation {...talk} show={[0, 1, 2, 3]} /></Attempt>
+    <Attempt label="Show a sample answer"><Conversation {...talk} show={[0, 1, 2, 3]} /></Attempt>
   </>;
 }
 
@@ -583,7 +591,7 @@ export function LastPicture() {
       <li>Say where the woman and the cat are in <b>one sentence</b> using {inline(w.and)}.</li>
     </ol>
     <RolePlay talk={t.bench} picture={index => <Bench focus={Math.floor(index / 2)} />} lastStep={<>5. <span lang="uk">{w.and.uk}</span></>} />
-    <Attempt>
+    <Attempt label="Show a sample answer">
       <Conversation {...t.bench} show={[0, 1, 2, 3, 4, 5, 6, 7]} introduce={[t.bench.lines[0].speaker]} />
       <Turn exchange={{ speaker: learner, line: l.yourSentence }} />
       <p>Other possible answers:</p>
@@ -619,7 +627,7 @@ function Review() {
         {[l.name, t.yourName.lines[1].line, w.thanks, l.welcome].map(line => <div key={line.id}>{inline(line)}</div>)}
         <h3>To recognise</h3>
         <table><tbody>{[w.village, w.cinema, w.poppy, w.cocoa, w.tomato, w.summer, w.price].map(word => <tr key={word.id}>
-          <td>{inline(word)}</td><td>{word.en}</td>
+          <td>{inline(word)}</td><td>{word === w.tomato ? <>tomato (usually {inline(w.secondTomato)})</> : word.en}</td>
         </tr>)}</tbody></table>
       </div>
     </div>
