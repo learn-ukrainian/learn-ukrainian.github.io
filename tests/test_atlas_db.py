@@ -598,9 +598,10 @@ def test_missing_or_incomplete_synonym_registry_cannot_expose_inherited_links(tm
     article_evidence._synonym_senses.cache_clear()
     with pytest.raises(FileNotFoundError):
         article_evidence.project_article(entry)
-    path.write_text("{}")
-    with pytest.raises(ValueError):
-        article_evidence.project_article(entry)
+    for malformed in ("{}", "null", "[]"):
+        path.write_text(malformed)
+        with pytest.raises(ValueError):
+            article_evidence.project_article(entry)
 
 
 def test_prior_membership_alone_cannot_restore_an_inherited_synonym():
@@ -624,3 +625,14 @@ def test_inherited_enrichment_and_stress_readings_cannot_bypass_article_scope():
     assert "synonyms" not in projected["enrichment"]
     assert projected["heteronyms"][0]["sections"] == {"antonyms": {"items": ["other"]}}
     assert "synonyms" in reading["sections"]
+
+
+def test_withdrawn_synonym_credit_survives_only_for_another_citing_section():
+    from scripts.lexicon.article_evidence import project_article
+
+    stale = {"source": "legacy", "items": ["unverified"]}
+    entry = {"lemma": "будівля", "url_slug": "будівля", "pos": "noun",
+             "sections": {"synonyms": stale}, "enrichment": {"sources": ["legacy", "other"]}}
+    assert project_article(entry)["enrichment"]["sources"] == ["other"]
+    entry["sections"]["antonyms"] = {"source": "legacy", "items": ["other"]}
+    assert project_article(entry)["enrichment"]["sources"] == ["legacy", "other"]

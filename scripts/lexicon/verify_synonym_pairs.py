@@ -57,7 +57,7 @@ def article_groups(
     proofs = []
     for entry_id, row in indexed:
         matches = [uid for uid, peer in other if peer["text"] == row["text"]]
-        group = group_from_payload(row)
+        group = group_from_payload(row, for_display=True)
         if (len(matches) != 1 or not group or not group.members
                 or sum(peer["text"] == row["text"] for _, peer in indexed) != 1):
             continue
@@ -144,6 +144,8 @@ def _article_senses(entries: list[dict[str, Any]], client: Sources) -> dict[str,
     for start in range(0, len(words), 30):
         chunk = words[start:start + 30]
         result = json.loads(client.call("query_ulif_records", {"words": chunk, "detail": "full"}))
+        if not isinstance(result, dict) or not isinstance(result.get("records"), list):
+            raise ValueError("Invalid ULIF response")
         if not result["local_copy"]["complete"] or [r["word"] for r in result["records"]] != chunk:
             raise ValueError("Incomplete ULIF lookup")
         for record in result["records"]:
@@ -248,7 +250,10 @@ Related: scripts/lexicon/article_evidence.py, registry/lexicon/article-synonym-s
     args = parser.parse_args()
 
     if args.article_senses:
-        entries = json.loads(args.manifest.read_text(encoding="utf-8"))["entries"]
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        if not isinstance(manifest, dict) or not isinstance(manifest.get("entries"), list):
+            raise ValueError("Invalid Atlas manifest")
+        entries = manifest["entries"]
         evidence = _article_senses(entries, Sources())
         rows = [f"  {json.dumps(slug, ensure_ascii=False)}: {json.dumps(proofs, ensure_ascii=False)}"
                 for slug, proofs in evidence.items()]

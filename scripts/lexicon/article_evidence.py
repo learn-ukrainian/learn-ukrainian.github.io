@@ -39,6 +39,10 @@ def check_synonym_cohort(rows: Mapping[str, object]) -> None:
 @cache
 def _synonym_senses() -> dict[str, list[dict[str, Any]]]:
     rows: dict[str, list[dict[str, Any]]] = json.loads(_SENSES.read_text(encoding="utf-8"))
+    if not isinstance(rows, dict) or not all(
+        isinstance(group, list) and all(isinstance(row, dict) for row in group) for group in rows.values()
+    ):
+        raise ValueError("Invalid Atlas synonym registry")
     check_synonym_cohort(rows)
     return rows
 
@@ -188,10 +192,19 @@ def project_article(entry: dict[str, Any]) -> dict[str, Any]:
             entry = {**entry, "heteronyms": readings}
     if reviewed and "synonyms" in sections:
         sections = dict(sections)
-        scoped = scoped_synonyms(entry, sections.pop("synonyms"))
+        previous = sections.pop("synonyms") or {}
+        scoped = scoped_synonyms(entry, previous)
         if scoped:
             sections["synonyms"] = scoped
         entry = {**entry, "sections": sections}
+        # Older enrichment copies section credits into the article footer.
+        # Remove only the obsolete credit, never one used by a surviving source.
+        credit = previous.get("source")
+        block = entry.get("enrichment") or {}
+        if credit and credit in (block.get("sources") or []):
+            witnesses = [*sections.values(), *block.values(), *(block.get("definition_cards") or [])]
+            if not any(isinstance(w, dict) and w.get("source") == credit for w in witnesses):
+                entry["enrichment"] = {**block, "sources": [s for s in block["sources"] if s != credit]}
     if not slug or entry.get("lemma") != slug.replace("-", " ") or entry.get("enrichment_version") not in (2, None):
         return entry
     evidence = _evidence()

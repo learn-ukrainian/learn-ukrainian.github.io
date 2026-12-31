@@ -915,3 +915,26 @@ def test_article_mirror_and_vts_cannot_promote_an_example_as_a_definition():
         assert proof["ref"].startswith(ref + ":")
         assert not definition_senses("друг", "товариш", prefix + "Опис. Приклад; товариш.")
         assert not definition_senses("друг", "товариш", prefix + "Опис; товариш людини.")
+
+
+def test_article_variant_labels_end_at_their_brackets_but_outer_labels_are_shared():
+    from scripts.lexicon.verify_synonym_pairs import article_groups
+
+    rows = [
+        ("ледь", "ледве", "<b>ЛЕ́ДВЕ</b> <b>[ЛЕ́ДВИ</b> <i>діал.</i><b>]</b> "
+         "<b>[ЛЕ́ДВІ</b> <i>діал.</i><b>]</b> <i>присл.</i> (з великими зусиллями), <b>ЛЕДЬ</b>.",
+         "з великими зусиллями · ледве — присл."),
+        ("напевно", "певно", "<b>НАПЕ́ВНО</b> <b>[НАПЕ́ВНЕ]</b> (fixture), "
+         "<b>ПЕ́ВНО</b> <b>[ПЕ́ВНЕ</b> <i>рідше</i><b>]</b>.", "fixture"),
+    ]
+    for head, term, html, expected in rows:
+        proof, = article_groups(head, term, [_article_reading(head, html, 1)], [_article_reading(term, html, 2)])
+        assert proof["sense"] == expected
+        # The article display repair must not broaden practice-card admission.
+        assert UlifSynonymGroups.from_payloads([payload_from_row_html(html)]).core_pair(head, term) is None
+
+    from scripts.practice.ulif_synonym_groups import parse_group_members
+
+    main, variant, other, _ = parse_group_members(rows[0][2], for_display=True)
+    assert main.labels == ("присл.",)
+    assert variant.labels == other.labels == ("діал.", "присл.")
