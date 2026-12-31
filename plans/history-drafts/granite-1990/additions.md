@@ -69,3 +69,17 @@ The table follows the [evidence by number](sources.md). The specialist supplied 
 | Note | Revised passage |
 | --- | --- |
 | 7 | [Акцію дозволили.](https://hmarochos.kiev.ua/partner/rng/) |
+
+### Transcript pagination in draft 1.1
+
+| Mark | Note | Revised citation |
+| --- | --- | --- |
+| РН10 | 7 | [Стенограма 15 жовтня, с. 74](https://static.rada.gov.ua/zakon/skl1/BUL12/151090_13.htm) |
+| РН11 | 24 | [Стенограма 15 жовтня, засідання 13, с. 74–75](https://static.rada.gov.ua/zakon/skl1/BUL12/151090_13.htm) |
+| РН12 | 35 | [Стенограма 23 жовтня, засідання 19, с. 4 і 6–8](https://static.rada.gov.ua/zakon/skl1/BUL12/231090_19.htm) |
+
+The page numbers above supersede these earlier locators, preserved in the research notes.
+
+- [Sources](sources.md) · “15 October transcript, p. 73”, `[Sitting 13][oct15], pp. 73–75`, “Sitting 13, pp. 73–75” and `[Sitting 19][oct23], pp. 6–7`
+- [Fact check](fact-check.md) · “Sitting 13, pp. 73–75, and the Institute calendar.”
+- [Dossier](dossier.md) · “The transcript’s printed p. 7 records **254 in favour**.”
