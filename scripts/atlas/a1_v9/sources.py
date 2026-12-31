@@ -21,6 +21,11 @@ from lu_machinery.lib.readonly_sqlite import open_readonly
 from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 TATOEBA_FILE = "registry/atlas/a1-v9/tatoeba.jsonl"
+TATOEBA_FIELDS = frozenset(
+    {"id", "text", "chunk_sha256", "contributor", "native_language", "license", "origin", "trail"}
+)
+# Russian, and the ISO 639-3 codes that say "unknown", "several", "uncoded" or "no language".
+TATOEBA_REFUSED_LANGS = frozenset({"rus", "und", "mul", "mis", "zxx"})
 ACUTE = "́"
 DISPLAY_SOURCES = ("ulif", "override")
 ANNA_SOURCE = "anna-ohoiko-500-verbs"
@@ -51,26 +56,36 @@ def text_sha256(text: str) -> str:
 
 
 def checked_tatoeba(row: dict[str, Any]) -> bool:
-    """Only the reviewed direct translation. Unknown or intermediate hops are out of scope."""
-    expected = {
-        "id": 11105487,
-        "chunk_sha256": "340b81f39caa29263a368d2c59988e92715f7b45288e98cedee905231d136aa3",
-        "contributor": "deniko",
-        "native_language": "ukr",
-        "license": "CC BY 2.0 FR",
-        "origin": "translation",
-        "trail": [{"id": 11105487, "lang": "ukr"}, {"id": 11105353, "lang": "eng", "original": True}],
-    }
-    text = row.get("text")
+    """A sentence of a native Ukrainian contributor whose whole chain of translation is known, without Russian.
+
+    `trail` runs from the sentence to the original: `[{id, lang}, ..., {id, lang, original: true}]`.
+    """
+    trail = row.get("trail")
+    if set(row) != TATOEBA_FIELDS or not isinstance(trail, list) or not all(isinstance(hop, dict) for hop in trail):
+        return False
+    text, who, ids = row["text"], row["contributor"], [hop.get("id") for hop in trail]
+    langs = [hop["lang"] if isinstance(hop.get("lang"), str) else "" for hop in trail]
     return (
-        isinstance(text, str)
-        and text_sha256(text) == expected["chunk_sha256"]
-        and canonical({k: v for k, v in row.items() if k != "text"}) == canonical(expected)
+        all(type(n) is int and n > 0 for n in [row["id"], *ids])
+        and ids[:1] == [row["id"]]
+        and len(set(ids)) == len(ids)
+        and all(set(hop) == {"id", "lang"} for hop in trail[:-1])
+        and set(trail[-1]) == {"id", "lang", "original"}
+        and trail[-1]["original"] is True
+        and langs[0] == "ukr"
+        and all(re.fullmatch(r"[a-z]{3,4}", lang) and lang not in TATOEBA_REFUSED_LANGS for lang in langs)
+        and row["origin"] == ("translation" if len(trail) > 1 else "original")
+        and row["native_language"] == "ukr"
+        and row["license"] == "CC BY 2.0 FR"
+        and isinstance(who, str)
+        and who.strip() == who != ""
+        and isinstance(text, str)
+        and text_sha256(text) == row["chunk_sha256"]
     )
 
 
 def load_tatoeba(path: Path) -> dict[int, dict[str, Any]]:
-    """Read the selected sentence offline. A missing source cannot back an approval."""
+    """Read the selected sentences offline, in the order of their numbers. One bad row stops the build."""
     if not path.exists():
         return {}
 
@@ -79,17 +94,20 @@ def load_tatoeba(path: Path) -> dict[int, dict[str, Any]]:
         require(len(fields) == len(pairs), "tatoeba_duplicate_field")
         return fields
 
+    rows: dict[int, dict[str, Any]] = {}
     try:
         with path.open(encoding="utf-8", newline="\n") as stream:
-            line = stream.readline()
-            require(line and not stream.readline(), "tatoeba_unexpected_row_count")
-        row = json.loads(line, object_pairs_hook=unique_fields)
-        require(isinstance(row, dict) and checked_tatoeba(row), "tatoeba_source_mismatch")
+            for line in stream:
+                row = json.loads(line, object_pairs_hook=unique_fields)
+                require(isinstance(row, dict) and checked_tatoeba(row), "tatoeba_source_mismatch")
+                require(row["id"] > max(rows, default=0), "tatoeba_not_sorted_by_id")
+                rows[row["id"]] = {"table": "tatoeba", **row}
     except Refusal:
         raise
     except (ValueError, RecursionError) as exc:
         raise Refusal("tatoeba_file_malformed") from exc
-    return {row["id"]: {"table": "tatoeba", **row}}
+    require(rows, "tatoeba_file_empty")
+    return rows
 
 
 def plain(text: str) -> str:

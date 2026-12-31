@@ -445,7 +445,10 @@ def _project_marked_word(above: dict[str, Any]) -> dict[str, Any]:
     gloss = above.get("gloss") or {}
     label = SOURCE_NAMES.get(str(gloss.get("source")))
     require(gloss.get("definition") and label, "marked_word_meaning_missing")
-    return {"word": above["word"], "gloss": {**gloss, "source_label": label}}
+    out = {**gloss, "source_label": label}
+    if pointer := gloss.get("pointer"):
+        out["pointer"] = {**pointer, "source_label": SOURCE_NAMES[pointer["source"]]}
+    return {"word": above["word"], "gloss": out}
 
 
 def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> dict[str, Any]:

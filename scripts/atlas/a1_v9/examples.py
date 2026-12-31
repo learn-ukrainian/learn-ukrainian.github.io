@@ -779,18 +779,26 @@ def _words_to_know(readers: Any, text: str, forms: set[str]) -> list[str]:
 
 
 def above_level_flag(raw: Any) -> dict[str, Any] | None:
-    """The recorded one word above the level, `{word, recognisable[, meaning]}`, or None when malformed."""
+    """The recorded one word above the level, `{word, recognisable[, meaning]}`, or None when malformed.
+
+    `meaning` is `{lemma, locator, definition_sha256[, pointer]}`. Where the article of the word only points to
+    another word («див. прилітати»), `pointer` is the place of that note and `locator` lies in the other article.
+    """
     if not isinstance(raw, dict) or not set(raw) <= {"word", "recognisable", "meaning"}:
         return None
     word, meaning = raw.get("word"), raw.get("meaning")
     if not isinstance(word, str) or _words(word) != [word] or type(raw.get("recognisable")) is not bool:
         return None
-    if meaning is not None and not (
-        isinstance(meaning, dict)
-        and set(meaning) == {"lemma", "locator", "definition_sha256"}
-        and all(isinstance(v, str) and v for v in meaning.values())
-    ):
-        return None
+    if meaning is not None:
+        if not isinstance(meaning, dict):
+            return None
+        place = {"locator", "definition_sha256"}
+        pointer = meaning.get("pointer", dict.fromkeys(place, "-"))
+        named = {k: v for k, v in meaning.items() if k != "pointer"}
+        if not isinstance(pointer, dict) or set(pointer) != place or set(named) != {"lemma", *place}:
+            return None
+        if not all(isinstance(v, str) and v for v in [*named.values(), *pointer.values()]):
+            return None
     return {k: v for k, v in raw.items() if v is not None}
 
 
@@ -811,15 +819,11 @@ def level_problem(readers: Any, words: list[str], above: dict[str, Any] | None =
     return None
 
 
-def marked_word_gloss(readers: Any, above: dict[str, Any]) -> dict[str, Any] | None:
-    """The approved meaning of the marked word, read from УМІФ, СУМ-20 or ВТС as they stand today."""
+def _printed(readers: Any, lemma: str, place: dict[str, str]) -> tuple[str, str] | None:
+    """`(source, text)` that УМІФ, СУМ-20 or ВТС print at `place` in an article of `lemma`, if unchanged."""
     from .decisions import parse_at
 
-    meaning = above["meaning"]
-    lemma, locator = meaning["lemma"], meaning["locator"]
-    if lemma not in {r["lemma"] for r in readers.analyses(above["word"]) if is_clean(r["tags"])}:
-        return None
-    source, text = ULIF_GLOSS, ""
+    locator, source, text = place["locator"], ULIF_GLOSS, ""
     if locator.startswith(f"{ULIF_GLOSS}:"):
         for entry in readers.ulif_entries(lemma):
             if locator == f"{ULIF_GLOSS}:{entry['id']} sense_gloss" and entry["status"] == "ok":
@@ -829,9 +833,38 @@ def marked_word_gloss(readers: Any, above: dict[str, Any]) -> dict[str, Any] | N
         row = passage_row(readers, row_id, source)
         if row and in_example_corpus(row) and _words(row.get("headword") or row.get("word") or "") == [lemma]:
             text = row["text"][start:end]
-    if not text or text_sha256(text) != meaning["definition_sha256"]:
+    return (source, text) if text and text_sha256(text) == place["definition_sha256"] else None
+
+
+def marked_word_gloss(readers: Any, above: dict[str, Any]) -> dict[str, Any] | None:
+    """The approved meaning of the marked word as the dictionaries print it today, or None.
+
+    Another word explains it only where its own article points there; a note that only points explains nothing.
+    """
+    from .build import parse_cross_reference_detail
+
+    meaning = above["meaning"]
+    lemma = head = meaning["lemma"]
+    if lemma not in {r["lemma"] for r in readers.analyses(above["word"]) if is_clean(r["tags"])}:
         return None
-    return {"lemma": lemma, "definition": text, "definition_locator": locator, "source": source}
+    pointer = None
+    if "pointer" in meaning:
+        note = _printed(readers, lemma, meaning["pointer"])
+        target = parse_cross_reference_detail(note[1], None) if note else None
+        if note is None or target is None:
+            return None
+        head = target["target"]
+        pointer = {"source": note[0], "text": note[1], "locator": meaning["pointer"]["locator"], "target": head}
+    found = _printed(readers, head, meaning)
+    if found is None or parse_cross_reference_detail(found[1], None):
+        return None
+    return {
+        "lemma": lemma,
+        "definition": found[1],
+        "definition_locator": meaning["locator"],
+        "source": found[0],
+        **({"pointer": pointer} if pointer else {}),
+    }
 
 
 def _vesum_known(readers: Any, text: str) -> bool:
@@ -1253,8 +1286,6 @@ def admit(
     if table == "tatoeba":
         if has_approved_book:
             return pending("tatoeba_not_needed_approved_book")
-        if card_id != "wc_taa4wktn255b" or admission["sense_id"] != "s1":
-            return pending("tatoeba_wrong_sense")
         if admission.get("pair") or span != [0, len(row["text"])] or any(type(x) is not int for x in span):
             return pending("tatoeba_whole_sentence_required")
         problem = sentence_problem(readers, text, forms, require_vesum_all=True, above=above)
