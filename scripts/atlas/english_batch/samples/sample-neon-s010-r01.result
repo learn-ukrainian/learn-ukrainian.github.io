@@ -1,0 +1,14 @@
+Checked the uncertain rows with query_ulif and query_sum20.
+
+w001 | по́ле | field | sphere | sure
+w002 | крило́ | sail | windmill sail | sure
+w003 | на́віть | even |  | sure
+w005 | черво́ний | red |  | sure
+w006 | сир | cheese | cottage cheese | sure
+w007 | рух | emotion | impulse | not sure
+w007 | рух | movement |  | sure
+w008 | ву́лиця | street |  | sure
+w009 | адже́ | after all |  | sure
+w010 | сі́м'я | seed | seeds | sure
+
+changes: "none"
