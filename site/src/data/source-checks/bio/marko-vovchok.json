@@ -835,6 +835,20 @@
       "text": "d5deff39",
       "ids": "fbe2fed4 e10ae3e7 e88684a8 b211821f bdebe33e 848ebeb1 16741c90 9fd2cda4 812afd59 8034bbc3 3e54b272 678ee751 b6ff6f3f 61d883a0 e9ede32f 67cdf049 1236d4bf f3341311 210014d1 08274680",
       "faults": []
+    },
+    {
+      "page": "bio/marko-vovchok",
+      "date": "2026-12-31",
+      "checker": "claude-opus-5-6",
+      "wrote": [
+        "gpt-6-3-astra",
+        "gemini-4-neon"
+      ],
+      "read": 1,
+      "of": 853,
+      "text": "f86bb426",
+      "ids": "c8b3f090",
+      "faults": []
     }
   ],
   "sentences": {
@@ -856,7 +870,7 @@
     "stops": "a491f802 24280407 8ba9203e 6e786ed1 b2ab392f 24275d1b 8b5d166c 4f7b2408 d90745d9 09d99951 0e4cc8ce 29e87870 7c5fb083 3f5fc64c 725cd691 f03e9044 30619824 3b691cec ead33e16 cd61ed44",
     "maps": "5a2a2e3b c6b7d4b1",
     "glossary": "cdfd5dd0 599a5293 cd975d3f 095c074e 1918ee25 39438c33 f22ea0ef 3916e3d2 a690f587 43b6ae53 83b545fa b6632dd0 fc23a041 55ac80d9 22604946 21e7fbb6 f575f0fd 2bcdd9e1 836fd645 50e40414 0204076c 28adc5a9 d848e091 2f8ec0f7 b3605436 2ba1fb96 4230b6ae ca99799b 57cc4b98 c675d9d4 2593e509 e63b6c1d 8e1b8ccd 4f7e0ff9 a7031f2c 33c7257e de2e5f60 1496c926 90ca62fc e872d561 d12e495b a04084a5 436faf89 c177ed02 e4d6aa96 1ac2ab3c e5a39f4a b35347ca 0fdf8cdc c25a6cb5 4752dafb 854ac609 c70e553c 795afbff 466831fb 3a63096f 13b5f168 3eaf4af1 3439aa9b af572be5",
-    "years": "232df176 e91c6c83 2f81f5ca 2c3631d0 49bef50b 877ec147 23bd6497 10661625 c9270222 24dafd2d 26b8a467 ada18dea 5cc7904b 5978316e 052648d0 081c76bf 330291da 5c6ae268 5bba1f77 bcb2eb99 c0f7ec7f 312fbec5 21b803d0 dd6ae10f 08274680 e0e6201e 488f992b 1cd5dc09 b87e3a8d c98fcc7e 22173d3d 9245a0f4 2462119d d022ff2e a3b5bead",
+    "years": "232df176 e91c6c83 2f81f5ca 2c3631d0 49bef50b 877ec147 23bd6497 10661625 c9270222 24dafd2d 26b8a467 ada18dea 5cc7904b 5978316e 052648d0 081c76bf 330291da 5c6ae268 5bba1f77 bcb2eb99 c0f7ec7f 312fbec5 21b803d0 dd6ae10f 08274680 c8b3f090 e0e6201e 488f992b 1cd5dc09 b87e3a8d c98fcc7e 22173d3d 9245a0f4 2462119d d022ff2e a3b5bead",
     "family": "dcdc05fb 51942a7e edf4a6d0 cc08f98a 35351bfd 604a7a06 addce935 ff303585 7a07acfc a21e905e e5abf1e9 e84664ab",
     "afterword": "4bcc2c45 3db6fa77 ca7ce0a2 e2aa5f18 fe0b8c43 78189ecc 6e8b8a81 cb5f4ec6 96417106 a170ddfd 3f13f3c5 2220f159 ecbeba6c b6e73310",
     "world": "37c3409d 38e8e0ac 0d1baf93 253ba3dd 9d70ed7e b04386f2 ed9c1028 3a8bf731 42c1dd02",
