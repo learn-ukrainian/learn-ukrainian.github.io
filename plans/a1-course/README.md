@@ -9,7 +9,12 @@ It is a draft until the independent Ukrainian review approves it. The findings o
 | `words.tsv` | One row a word: where it is new, where it returns, meaning, stress, level, sources, doubts. |
 | `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review, and what it teaches. |
 | `standard-exceptions.tsv` | Words of the State Standard's lists that are not in the course, each with the reason. |
-| `check_words.py` | Checks the list. `--self-test` plants errors that must be caught. `--page` writes the page. |
+| `standard-points.tsv` | The 231 points of the State Standard for A1, in its order: the words of the point, the lessons that carry it, and what is still to add. |
+| `check_words.py` | Checks the list and the points. `--self-test` plants errors that must be caught. `--page` writes the page. |
+
+A text in `to_add` means that this point has to go into the lesson of its row, and into any other lesson the text
+names, when that lesson is written or next corrected. Where the text begins with `виняток`, no lesson needs the point.
+A minus sign means nothing is left to add.
 
 ## How the words were chosen
 
