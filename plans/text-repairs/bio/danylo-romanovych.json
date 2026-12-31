@@ -152,7 +152,7 @@
     {
       "date": "2026-12-31",
       "before_sha256": "f00f35e2b6e2c5b22be687d15214e7a1cab63d64bec7d0f04602dd9cb321d4b0",
-      "after_sha256": "13655d8f1be3342fd178f6db846e83827f2e0e4f96180c07df25e1487391e3cb",
+      "after_sha256": "fbebcde2b22c808d1152d14ae82b4499ba42bf86d2b1e9cc4ea061662aa0cc95",
       "sentences": [
         {
           "old": "Посланець вимагав видати обох Романовичів і прийняти князем Святослава, брата Володимира Ігоревича.",
@@ -160,8 +160,8 @@
           "point": "34 (ДР1): The name of prince Володимир, five places",
           "authority": "Український правопис, 2019, § 32, п. 11, примітка, с. 41–42: «І́горьович»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -174,8 +174,8 @@
           "point": "35 (ДР2): Names of two churches",
           "authority": "Український правопис, 2019, § 53, 7 (81–83), «у назвах монастирів, церков, ікон»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -188,8 +188,8 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -202,8 +202,8 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -216,8 +216,8 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -226,9 +226,9 @@
         },
         {
           "old": "Не визначено діагнозу, точного дня й місця смерті, останніх слів Данила чи місця його останків у сучасній будівлі храму.",
-          "new": "Не визначено діагнозу, точного дня і місця смерті, останніх слів Данила чи місця його останків у сучасній будівлі храму.",
+          "new": "У літописі й у Грушевського не вказано діагнозу, точного дня й місця смерті Данила. Останніх слів короля не наведено.",
           "point": "36 (ДР3): Ten places with «й»",
-          "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
+          "authority": "Літопис руський, Махновець, с. 425 · https://izbornyk.org.ua/litop/lit25.htm / Грушевський, «Історія України-Руси», т. III, розд. I, стор. 5 · https://izbornyk.org.ua/hrushrus/iur30105.htm",
           "comparison": {
             "task": "<comparison bio/danylo-romanovych>",
             "sha256": "<digest>"
@@ -244,8 +244,8 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -258,8 +258,8 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -272,8 +272,8 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
@@ -286,8 +286,8 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Український правопис, 2019, § 24, 4 (28–29), «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp-danylo",
+            "sha256": "f5dcfb63047d0ca01335159b30c0fe8924711ec223fed22da531fb068ca0bfcc"
           },
           "reading": {
             "task": "<reading bio/danylo-romanovych>",
