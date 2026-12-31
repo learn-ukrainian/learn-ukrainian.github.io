@@ -27,7 +27,7 @@
       },
       {
         "path": "scripts/lexicon/article_evidence.py",
-        "sha256": "339141a4864f33e5ad8339bcba34e8dc08426e729ad5e20b29a1ffd36fcea9ee"
+        "sha256": "c96a82c892030b4bc943334b51ec08686153825fa15afbd98ae1f66644690dfc"
       },
       {
         "path": "scripts/lexicon/assess_kaikki_fillability.py",

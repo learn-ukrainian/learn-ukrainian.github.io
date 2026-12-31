@@ -193,6 +193,13 @@ def _review_legacy_claims(entry: dict[str, Any], row: dict[str, Any]) -> dict[st
     block = dict(entry.get("enrichment") or {})
     previous = sections.get("synonyms") or block.get("synonyms")
     entry = {**entry, "enrichment": block, "sections": sections}
+
+    def witnesses() -> set[str]:
+        fields = [*sections.values(), *block.values(), *block.get("definition_cards", []), *block.get("examples", [])]
+        return {part for field in fields if isinstance(field, dict)
+                for part in (field.get("source") or "").split(" + ") if part}
+
+    obsolete = witnesses() | {row["source"]}
     block.pop("synonyms", None)
     section = scoped_synonyms(entry, previous)
     if section:
@@ -202,12 +209,10 @@ def _review_legacy_claims(entry: dict[str, Any], row: dict[str, Any]) -> dict[st
 
     # Old footer arrays contain composite credits from an even earlier
     # manifest. A restored term now has a new source, not a corpus verdict.
-    obsolete = {row["source"]}
     if word in {"кримчанин", "переключити"} and "Russian calque" in (entry.get("gloss") or ""):
         entry["gloss"] = entry["gloss"].partition(" (Russian calque")[0]
-        for field in ("meaning", "definition_cards", "etymology", "cefr", "literary_attestation"):
+        for field in ("meaning", "definition_cards", "etymology", "cefr", "literary_attestation", "translation"):
             block.pop(field, None)
-        block["translation"] = {"en": [entry["gloss"]], "source": "learner_english_gloss"}
         obsolete.update({"Культура слова", "Антоненко-Давидович", "UA-GEC"})
         if word == "кримчанин":
             block["meaning"] = {"source": "ВТС, кримчани", "definitions": ["Мешканець Криму."]}
@@ -234,7 +239,11 @@ def _review_legacy_claims(entry: dict[str, Any], row: dict[str, Any]) -> dict[st
             }
         if entry.get("gloss") == "vacuum cleaner (authentic Ukrainian term)":
             entry["gloss"] = "vacuum cleaner"
-            block["translation"] = {"en": [entry["gloss"]], "source": "learner_english_gloss"}
+        # This marker implies an Ohoiko quotation in the reader. These
+        # textbook rows only supply an English gloss, without an attribution.
+        translation = block.get("translation") or {}
+        if translation.get("source") == "learner_english_gloss" and not translation.get("attributions"):
+            block.pop("translation")
         block.pop("meaning")
         block["definition_cards"] = [c for c in block.get("definition_cards", []) if c.get("id") != "sum20"]
         locator = "6-klas-tekhnolohiyi-bilenko-2023_s0202"
@@ -259,21 +268,18 @@ def _review_legacy_claims(entry: dict[str, Any], row: dict[str, Any]) -> dict[st
             block.pop("cefr")
         translation = block.get("translation") or {}
         if any("name of the letter" in text for text in translation.get("en", [])):
-            obsolete.add(translation.get("source"))
-            block["translation"] = {"en": ["word", "speech"], "source": "learner_english_gloss"}
+            block.pop("translation")
     elif word == "стрілок":
         # The genitive plural of стрілка is not the rare animate headword.
         for field in ("meaning", "translation"):
             source = (block.get(field) or {}).get("source", "")
             if source.endswith("(base form стрілка)"):
-                obsolete.add(source)
                 block.pop(field)
         cards = []
         for card in block.get("definition_cards", []):
             if card.get("id") == "grinchenko" and any("«стрілка»" in d for d in card["definitions"]):
-                obsolete.add(card.get("source"))
-            else:
-                cards.append(card)
+                continue
+            cards.append(card)
         block["definition_cards"] = cards
         block["meaning"] = {"source": "СУМ-20 (копія)", "definitions": ["рідко. Те саме, що стрілець."]}
         entry["gloss"] = "рідко. Те саме, що стрілець."
@@ -291,14 +297,13 @@ def _review_legacy_claims(entry: dict[str, Any], row: dict[str, Any]) -> dict[st
             "attestations": [a for a in status.get("attestations", []) if a.get("source") != "standard_alternative"],
         }
 
-    witnesses = [*sections.values(), *block.values(), *block.get("definition_cards", [])]
-    obsolete.difference_update(w.get("source") for w in witnesses if isinstance(w, dict))
+    obsolete.difference_update(witnesses())
     credits = []
     for credit in block.get("sources", []):
         clauses = [
             clause for clause in credit.split(" + ") if clause not in obsolete
             and (not clause.startswith("relation_pairs/synonym_verdicts:") or " → " not in clause
-                 or _key(clause.split(" → ")[-1]) in row["prior"])
+                 or _key(clause.split(" → ")[-1].removesuffix(" (reciprocal)")) in row["prior"])
         ]
         if clauses:
             credits.append(" + ".join(clauses))

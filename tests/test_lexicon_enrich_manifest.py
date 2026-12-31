@@ -8402,3 +8402,43 @@ def test_withdrawn_definition_is_not_a_heritage_witness():
     witness = {"source": "textbook", "ref": "6-klas-tekhnolohiyi-bilenko-2023_s0202"}
     entry["heritage_status"] = {"attestations": [witness, {"source": "sum20", "ref": "СУМ-20"}]}
     assert project_article(entry)["heritage_status"]["attestations"] == [witness]
+
+
+def test_edited_glosses_do_not_become_ohoiko_quotations():
+    from scripts.lexicon.article_evidence import project_article
+
+    for word, pos, gloss in (
+        ("глагол", "noun", "archaic: word, speech"),
+        ("кримчанин", "noun", "Crimean (Russian calque)"),
+        ("переключити", "verb", "to switch over (Russian calque)"),
+        ("порохотяг", "noun", "vacuum cleaner (authentic Ukrainian term)"),
+        ("пилотяг", "noun", "vacuum cleaner, dust extractor"),
+        ("пилосмок", "noun", "vacuum cleaner; dust extractor"),
+    ):
+        marker = "learner_english_gloss"
+        entry = _legacy_article(word, pos, [], meaning={"source": "СУМ-20 / ВТС"}, sources=[marker],
+                                translation={"en": ["name of the letter" if word == "глагол" else gloss],
+                                             "source": marker})
+        entry["gloss"] = gloss
+        article = project_article(entry)
+        assert article["gloss"] == gloss.partition(" (")[0]
+        assert "translation" not in article["enrichment"]
+        assert marker not in article["enrichment"]["sources"]
+
+
+def test_footer_retires_only_unwitnessed_sources_after_field_replacement():
+    from scripts.lexicon.article_evidence import project_article
+
+    for word, pos in (("кримчанин", "noun"), ("переключити", "verb"), ("пилотяг", "noun"), ("стрілок", "noun")):
+        level = "MESU Textbook / PULS CEFR"
+        entry = _legacy_article(word, pos, [], "old synonyms", meaning={"source": "СУМ-20 / ВТС"},
+                                cefr={"source": level}, definition_cards=[{"id": "sum20", "source": "old card"}],
+                                sources=["old synonyms + shared", "old card", level, "СУМ-20 / ВТС"],
+                                morphology={"source": "shared + VESUM"})
+        entry["gloss"] = "example (Russian calque)"
+        assert project_article(entry)["enrichment"]["sources"] == (
+            ["shared", "old card", level] if word == "стрілок" else ["shared"]
+        )
+    credit = "relation_pairs/synonym_verdicts: corpus relation pair → ділянка (reciprocal)"
+    entry = _legacy_article("сфера", "noun", ["ділянка"], sources=[credit])
+    assert project_article(entry)["enrichment"]["sources"] == [credit]
