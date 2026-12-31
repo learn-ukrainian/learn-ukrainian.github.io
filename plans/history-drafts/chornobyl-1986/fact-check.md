@@ -34,6 +34,7 @@ None of them is printed, so none had to be guessed. The lesson marks stress only
 | How many people marched | «Вечірній Київ», quoted by Ukraїner and the Institute: over 120,000. The Institute: two thousand from each of ten districts. | Open question |
 | Who insisted on the parade | Halyna Menzheres names Gorbachev from hearsay | Open question |
 | Early deaths | «Слово і діло»: 31. Institute: 30. | Both, in the count |
+| When and of what Володимир Шашенок died | Institute, historical note: «Удень 26 квітня від опромінення помер наладник Володимир Шашенок.» Director, document 1: «Один (прізвище не встановлено) о 06:00 помер у медсанчастині». Людмила Ігнатенко: «О десятій рано помер оператор Шишенок». Plant: wounds and burns. | «того ж ранку», «від травм», note 48. The disagreement is not decided here. |
 | «Three days» | Not in the recording. The Institute writes that people were told so, and Anna Shynkarenko remembers it. Neither says that it was on the radio. | Open question |
 | How many people lived in Prypiat | The Institute: 44,500 taken out and 5,000 who stayed, together 49,500. The plant: 47,500 before the accident. | Both, note 19 |
 | Date of the Khreshchatyk photograph | The agency's catalogue: 1 May 1986. The street is almost empty. | Doubted in the caption |
@@ -43,6 +44,22 @@ None of them is printed, so none had to be guessed. The lesson marks stress only
 - Whether anything else was read out on the radio of Prypiat. The one recording was transcribed by a speech model (faster-whisper, small) from its first to its last second. No person has listened to it for this lesson.
 - Honchar's diary, the 1996 collection of documents and Shcherbak's book were read in the passages that the Institute and the historians print, not in the volumes.
 - Whether the museum in Kyiv is open to visitors now. The page tells the reader to ask.
+
+## Two sentences in the count · 30 and 31 December 2026
+
+Section «Скільки людей постраждало?», second point. The words of both sentences are a Ukrainian specialist's. Claude Opus 5.6 put them in, wrote note 48 and opened the sources on 30 December 2026. On 31 December 2026 the specialist's last words went in: «серед яких» instead of three closed groups, «Ці числа подає» instead of «Так підсумовує», and «прізвище («Шишенок»)» instead of «ім’я» in notes 44 and 48. An independent reader compared exactly these words with the sources (hist25-src2-chorno) and found no fault.
+
+| Source | Exact words |
+| --- | --- |
+| [«Слово і діло»](https://www.slovoidilo.ua/2026/04/24/infografika/suspilstvo/kilkist-postrazhdalyx-vnaslidok-avariyi-chaes-40-rokiv-zmenshylasya-2-miljony) | «безпосередньо під час вибуху й пожежі на станції загинув один її працівник, один – у результаті численних травм від обвалу перекриття» · «Ще 29 ліквідаторів, серед яких працівники АЕС, пожежники та військовослужбовці, померли в лікарнях від опіків та гострої променевої хвороби протягом двох тижнів після аварії.» |
+| [Institute][uinp], director's record, document 1 | «Один (прізвище не встановлено) о 06:00 помер у медсанчастині» |
+| [Institute][uinp], memories of Людмила Ігнатенко | «О десятій рано помер оператор Шишенок» (the surname is spelled so there, and there is no first name) |
+| [Plant's profile of Шашенок][heroes] | «В результаті руйнування будівельних конструкцій під час вибуху він отримав чисельні поранення та опіки, від яких помер.» |
+| [Institute][uinp], historical note | «Під завалами загинув старший оператор реакторного цеху Валерій Ходемчук. Удень 26 квітня від опромінення помер наладник Володимир Шашенок.» |
+| [Institute][uinp], figures and dates | «30 співробітників АЕС загинули внаслідок вибуху або гострої променевої хвороби протягом кількох місяців з моменту аварії.» |
+
+- **The sources disagree about the second death.** The Institute's note says by day and from radiation. The director's record says 06:00, Людмила Ігнатенко says ten in the morning, and the plant's profile and «Слово і діло» name injuries. This check does not decide between them.
+- **«Слово і діло» gives no time of day.** The next sentence therefore says «Ці числа подає «Слово і діло»»: the source is credited with the numbers only. Its text gives 1, 1 and 29; the sum of 31 is ours.
 
 # Checks of the first text
 
