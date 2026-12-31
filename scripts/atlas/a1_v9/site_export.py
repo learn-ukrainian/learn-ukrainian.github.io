@@ -128,7 +128,7 @@ def _valid_cross_reference(sense: dict[str, Any], own_pos: str | None) -> None:
         isinstance(ref, dict)
         and ref.get("status") == "resolved"
         and printed is not None
-        and ref.get("target") == printed["target"]
+        and ref.get("via", ref.get("target")) == printed["target"]
         and _nonempty_str(ref.get("definition"))
         and ref.get("definition_sha256") == text_sha256(ref["definition"])
         and isinstance(ref.get("source"), str)
@@ -170,6 +170,8 @@ def _stress_openly_unattested(cell: dict[str, Any], stress: Any) -> bool:
 def validate_finished_card_sources(record: dict[str, Any]) -> None:
     """Refuse any finished card whose forms, stress, meaning, example, or decision lacks a verified source."""
     require(isinstance(record, dict), "card_malformed")
+    # The page has no form yet for a card without a meaning and an example.
+    require(record.get("card_kind") != "name", "name_card_not_on_the_page_yet")
     pub = record.get("publication") or {}
     require(
         pub.get("status") == "ready" and not pub.get("blockers") and not pub.get("holds"),
@@ -432,6 +434,7 @@ def _project_reference(sense: dict[str, Any]) -> dict[str, Any] | None:
         return None
     return {
         "target": ref["target"],
+        **({"via": ref["via"]} if "via" in ref else {}),
         "number": ref.get("sense_number"),
         "definition": ref["definition"],
         "definition_locator": ref["definition_locator"],
