@@ -1,36 +1,40 @@
 # A1 lesson 1 · Plan for the next edition
 
-This plan for the next edition was agreed on 31 December 2026. Learners get a first look at all 33 letters. They see the whole alphabet once and learn six letters that day. They read А, М, Т, О, У and К, say their sounds and write them by hand.
+This plan for the next edition was agreed on 31 December 2026. Learners work through one lesson over four evenings.
 
-Each author decides how to structure the lesson. The headings describe what to teach and leave the order open. The four-line dialogue about Dad and Mum is one example of a conversation learners can read aloud on their own.
+1. Meet somebody and take part in a conversation by ear.
+2. See the whole alphabet and learn the first six letters.
+3. Read a first conversation aloud independently.
+4. Practise handwriting with the six letters and a first sentence.
 
 For the next edition, this replaces the sentence in [Unit 1 of the outline](../../outline.md) that says letter-by-letter teaching begins in lesson 2. Lessons 2 to 6 keep their letter groups. Together with the six in lesson 1, they cover all 33 letters exactly once.
 
-When the next edition goes public, update the outline and [the lesson plan](plan.md) together with the teacher records for all ten public lessons. Each record includes the outline, and the first also includes the lesson plan.
+When the next edition goes public, update the outline, [the lesson plan](plan.md) and [the word list](../../words.tsv) together with the teacher records for all ten public lessons. Each record includes the outline and its own lesson plan. See the notes for [lesson 4](../lesson-04/next-edition.md) and [lesson 5](../lesson-05/next-edition.md).
 
 ## Lesson 1 · Hello!
 
-An English-speaking adult beginning Ukrainian learns to meet somebody, read a first conversation and write a first sentence by hand. The learner studies alone, on a phone, with no previous knowledge of Ukrainian or Cyrillic.
-
-The headings below describe what the lesson teaches. Their order on this page carries no suggestion about the order of teaching. Each author decides how to bring these subjects together and when the learner first speaks.
+An English-speaking adult beginning Ukrainian learns to greet someone by day or in the evening, exchange names, ask to hear a name again and say goodbye. They read a first conversation and write a first sentence by hand. The learner studies alone, on a phone, with no previous knowledge of Ukrainian or Cyrillic.
 
 ### Meeting someone
 
 The learner hears and takes part in a conversation to which they can contribute something of their own — their name.
 
-Five expressions belong to this lesson.
+The learner picks up eight expressions by ear on the first evening.
 
 | Ukrainian | Meaning and use |
 |---|---|
 | Приві́т! | Hi! An informal greeting among friends and family. |
 | До́брий день! | Hello! A polite daytime greeting. |
+| До́брий ве́чір! | Good evening! A polite greeting for the evening. |
 | Як вас зва́ти? | What's your name? A polite way to ask. |
 | Мене́ зва́ти … | My name is … |
+| Ще раз, будь ла́ска | Once more, please. Ask someone to repeat a name you missed. |
 | Ду́же приє́мно! | Nice to meet you! |
+| До поба́чення! | Goodbye! A polite farewell at the end of a conversation. |
 
-Both greetings can be returned in the same words. In the question about a name, **як** means *how* and **вас** refers politely to one person or to several people. The connection between asking what someone is called and saying what you are called helps explain the two expressions. **А як вас зва́ти?** returns the question.
+All three greetings and the farewell can be returned in the same words. In the question about a name, **як** means *how* and **вас** refers politely to one person or to several people. The connection between asking what someone is called and saying what you are called helps explain the two expressions. **А як вас зва́ти?** returns the question.
 
-The learner understands the intentions behind these expressions, chooses a greeting appropriate to the relationship and time of day, and sustains a whole exchange of introductions. This is spoken Ukrainian, learnt by ear.
+The learner chooses a greeting to suit the person and the time of day. If they miss a name, they ask to hear it again, listen for the answer and carry on with the introduction. They end the exchange by saying goodbye.
 
 ### Ukrainian and its alphabet
 
@@ -38,7 +42,7 @@ Ukrainian is the state language of Ukraine. Some Ukrainian words will already so
 
 The Ukrainian alphabet has 33 Cyrillic letters. The learner sees the whole alphabet once, in print and handwriting, with uppercase and lowercase forms. Some shapes are familiar from English and some are misleading. This first acquaintance carries no expectation of memorising the alphabet.
 
-Six letters belong to the learner today.
+The learner studies six letters on the second evening.
 
 | Letters | Words they make |
 |---|---|
@@ -74,7 +78,7 @@ The author may write another. The learner can understand the exchange and read i
 ### Vocabulary
 
 - **Read, say and write:** ма́ма, та́то, тут, так.
-- **Understand and use by ear:** приві́т, як and the expressions of introduction above.
+- **Understand and use by ear:** приві́т, як and all eight expressions above, including **До́брий ве́чір!**, **До поба́чення!** and **Ще раз, будь ла́ска**. The learner says each expression as a whole before they can read its words.
 - **Understand in context:** там and а, including the sense of *what about …?* in a question. Lesson 2 develops their independent use.
 - **Encounter as examples:** other words chosen to illuminate Ukrainian sounds, spelling, meaning and everyday life. These do not become an additional vocabulary assignment.
 
@@ -82,8 +86,10 @@ The learner has the beginnings of a personal dictionary, with Ukrainian, meaning
 
 ### What the learner takes into Lesson 2
 
-The learner can greet a friend, return a polite daytime greeting, ask a stranger's name, give their own and say they are pleased to meet them.
+The learner can greet a friend, give and return a polite greeting by day or in the evening, ask a stranger's name and give their own. They can ask to hear a name again, say they are pleased to meet someone and say goodbye.
 
 They can read, say and write **А М Т О У К** in both cases, recognise print and joined handwriting, and copy short sentences about who is here or there. They can distinguish **а, о, у**, hear word stress, distinguish statements from questions and answer a simple question.
 
-They have seen the remaining 27 letters. Lesson 2 begins their systematic study with **І Н Е С Ц Л**. It develops identification, agreement and disagreement, correction and contrast, and introduces thanks and the polite reply by ear.
+They have seen the remaining 27 letters. Lesson 2 begins their systematic study with **І Н Е С Ц Л**. It develops identification, agreement and disagreement, correction and contrast. The learner already knows **будь ла́ска** as *please* in the request to hear something again. In lesson 2 they learn to thank someone and to reply with the same words, now meaning *you're welcome*.
+
+In [lesson 10](../lesson-10/plan.md), the learner reads **ве́чір** and chooses among morning, daytime and evening greetings. The evening greeting is familiar by ear.
