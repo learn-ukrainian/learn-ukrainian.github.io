@@ -77,7 +77,7 @@ CASES: dict[str, tuple[dict[str, Any], list[dict[str, Any]], tuple[str, str, str
         [settle("sense_merge", [ws(2), ws(3)], MERGED, D, into=ws(2))],
         ("s1", "s2", "s2"),
     ),
-    "one text twice": (read(A, B, B, C), [], ("s1", "two_candidates", "s4")),
+    "one text twice": (read(A, B, B, D, C), [], ("s1", "two_candidates", "s5")),
     "moved row": (read(A, B, C, row=9), [], ("s1", "s2", "s3")),
     "moved row, changed neighbour": (read(A, D, C, row=9), [], ("s1", "changed_or_split", "s3")),
     "same article, new unnumbered homonym": (read(A, B, C, printed=printed(articles=2)), [], ("s1", "s2", "s3")),
@@ -96,8 +96,8 @@ CASES: dict[str, tuple[dict[str, Any], list[dict[str, Any]], tuple[str, str, str
         [],
         ("headword_changed",) * 3,
     ),
-    "changed partition": (read(A, B, C, **HOMONYM), [], ("partition_changed",) * 3),
-    "other dictionary": (read(A, B, C, source="slovnyk_me_entries"), [], ("dictionary_changed",) * 3),
+    "changed partition": (read(A, B, C, D, **HOMONYM), [], ("partition_changed",) * 3),
+    "other dictionary": (read(A, B, C, D, source="slovnyk_me_entries"), [], ("dictionary_changed",) * 3),
 }
 
 
@@ -120,6 +120,9 @@ def test_references_across_two_readings(case: str) -> None:
         for old, new in zip(registry["cards"][CARD["card_id"]], after["cards"][CARD["card_id"]], strict=False):
             assert new["sense_id"] == old["sense_id"] and new["readings"][:1] == old["readings"]
         assert after["events"][:3] == registry["events"]
+        # A new number is given only when every known meaning was found, or for a recorded split.
+        minted = len(after["cards"][CARD["card_id"]]) - 3
+        assert minted == {"inserted": 1, "split, recorded": 2}.get(case, 0)
     assert built[0] == built[1]
 
     card = {"card_id": CARD["card_id"]}
@@ -195,6 +198,44 @@ def test_decision_without_proof_or_on_another_meaning_is_refused() -> None:
         allocate(registry, second, settle("sense_rebind", [ws(2)], second, D, evidence=""))
     with pytest.raises(Refusal, match="sense_decision_takes_another_meaning"):
         allocate(registry, second, settle("sense_rebind", [ws(2)], second, A))
+    twice = settle("sense_split", [ws(2)], second, D)
+    with pytest.raises(Refusal, match="sense_decision_repeats_a_text"):
+        allocate(registry, second, {**twice, "to": twice["to"] * 2})
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        {"state": "active", "split_into": [ws(2), ws(3)]},
+        {"state": "split", "split_into": [ws(2), ws(2)]},
+        {"state": "split", "merged_into": ws(2)},
+        {"state": "redirected", "split_into": [ws(2)]},
+        {"state": "redirected", "merged_into": ws(9)},
+        {"readings": "text"},
+    ],
+)
+def test_registry_with_an_impossible_history_is_refused(damage: dict[str, Any]) -> None:
+    """Defect class: a hand-edited row sends old references to a wrong or missing successor, or to none."""
+    registry = allocate(EMPTY, read(A, B, C))
+    sense_identity.check(registry)
+    registry["cards"][CARD["card_id"]][0] |= damage
+    with pytest.raises(Refusal, match=r"sense_lineage|sense_row_malformed"):
+        sense_identity.check(registry)
+    with pytest.raises(Refusal, match="sense_registry_schema"):
+        sense_identity.check({**EMPTY, "events": {}})
+
+
+@pytest.mark.parametrize("decisions_text", ["{", '{"kind": "sense_split"}', '[{"from": []}]'])
+def test_command_refuses_a_malformed_decisions_file(
+    decisions_text: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a mistyped decisions file ends in a traceback instead of the documented refusal."""
+    cards, decided = tmp_path / "cards.jsonl", tmp_path / "decisions.json"
+    cards.write_text(json.dumps(CARD))
+    decided.write_text(decisions_text)
+    arguments = ["--cards", str(cards), "--card", CARD["card_id"], "--decisions", str(decided)]
+    assert sense_identity.main(arguments) == 2
+    assert "refused: input_malformed" in capsys.readouterr().err
 
 
 def decide(record: dict[str, Any], text: str, printed: str) -> tuple[dict[str, Any], str | None]:

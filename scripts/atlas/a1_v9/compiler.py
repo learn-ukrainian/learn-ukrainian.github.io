@@ -1173,7 +1173,7 @@ def dictionary_block(
         block["source_note"] = source_note
         block["source_label"] = f"{block['source_label']} ({source_note})"
         block["header"]["source_note"] = source_note
-    block["printed"] = printed_article(readers, target or lemma, source, part)
+    block["printed"] = printed_article(readers, redirect["to"] if redirect else lemma, source, part)
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
     block["aspect_heads"] = dic.aspect_heads(
         source, (h_start, h_end), default_head=part.get("head") or source.get("headword")

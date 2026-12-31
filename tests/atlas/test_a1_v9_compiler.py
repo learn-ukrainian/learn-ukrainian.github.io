@@ -948,8 +948,11 @@ def test_partition_redirects_and_substantivized_adjectives_resolve_or_hold_hones
     assert u_blk["state"] == "bound" and u_blk["partition"] == "В²"
     tse_blk = compiler.dictionary_block(readers, "це", "pron", [])
     assert tse_blk["state"] == "bound" and tse_blk["id"] == 12476
+    # The printed headword and its homonyms are counted among the target's articles, not the redirecting word's.
+    assert tse_blk["printed"] == {"head": "цей", "homonym": None, "articles": 1}
     lysh_blk = compiler.dictionary_block(readers, "лиш", "part", [])
     assert lysh_blk["state"] == "bound" and lysh_blk["partition"] == "ЛИШЕ́¹"
+    assert lysh_blk["printed"] == {"head": "лише́", "homonym": 1, "articles": 2}
     y_blk = compiler.dictionary_block(readers, "й", "conj", [])
     assert y_blk["state"] == "bound" and y_blk["id"] == 163231
     # VTS typo «ж II див. же II» points to a conj, so «ж» (part) stays held as POS mismatch.

@@ -53,18 +53,19 @@ def load(root: Path) -> dict[str, Any] | None:
 
 
 def check(registry: dict[str, Any]) -> None:
-    require(registry["schema_version"] == SCHEMA, "sense_registry_schema")
+    require(registry["schema_version"] == SCHEMA and isinstance(registry["events"], list), "sense_registry_schema")
     seen: set[str] = set()
     for card_id, rows in registry["cards"].items():
         own = {row["sense_id"] for row in rows}
         require(len(own) == len(rows) and not own & seen, f"sense_id_repeated:{card_id}")
         seen |= own
         for row in rows:
-            successors = [*row.get("split_into", []), *filter(None, [row.get("merged_into")])]
-            expected = {"active": (0, 0), "retired": (0, 0), "redirected": (1, 1), "split": (2, len(rows))}
-            low, high = expected[row["state"]]
-            require(SENSE_ID.fullmatch(row["sense_id"]) and row["readings"], f"sense_row_malformed:{card_id}")
-            require(low <= len(successors) <= high and set(successors) <= own, f"sense_lineage:{card_id}")
+            parts, whole = row.get("split_into", []), row.get("merged_into")
+            lineage = {"active": not parts and not whole, "split": len(set(parts)) > 1 and not whole}
+            lineage |= {"retired": lineage["active"], "redirected": bool(whole) and not parts}
+            readings = isinstance(row["readings"], list) and row["readings"]
+            require(SENSE_ID.fullmatch(row["sense_id"]) and readings, f"sense_row_malformed:{card_id}")
+            require(lineage[row["state"]] and {*parts, whole or row["sense_id"]} <= own, f"sense_lineage:{card_id}")
 
 
 def meanings(record: dict[str, Any]) -> list[dict[str, Any]]:
@@ -117,7 +118,6 @@ def compare(
     latest = {row["sense_id"]: row["readings"][-1] for row in rows if row["state"] == "active"}
     earlier = {reading["definition_sha256"] for row in rows for reading in row["readings"]}
     new_texts = Counter(unit["definition_sha256"] for unit in units)
-    gone = {ws for ws, old in latest.items() if old["definition_sha256"] not in new_texts}
     out: list[tuple[str | None, str | None]] = []
     for unit in units:
         text = unit["definition_sha256"]
@@ -136,10 +136,15 @@ def compare(
         elif text in earlier:
             reason = "text_of_an_earlier_reading"
         else:
-            # Beside a text that disappeared, a new text may be its correction, a part of it or a merger.
-            reason = "changed_or_split" if gone else UNALLOCATED
+            reason = UNALLOCATED
         out.append((None, reason) if reason else (same_text[0], None))
     found = {ws for ws, _ in out}
+    if missing := latest.keys() - found:
+        # A new text gets a number only when every known meaning was found. Beside a text that disappeared it may be
+        # a correction, a part or a merger of it; beside a held one it may come from the wrong article.
+        gone = any(latest[ws]["definition_sha256"] not in new_texts for ws in missing)
+        beside = "changed_or_split" if gone else "beside_a_held_meaning"
+        out = [(ws, beside if reason == UNALLOCATED else reason) for ws, reason in out]
     held = {unit["definition_sha256"]: reason for unit, (_, reason) in zip(units, out, strict=True)}
     unproven = any(reason == "changed_or_split" for _, reason in out)
     lost = {
@@ -259,6 +264,7 @@ def update(
             f"sense_decision_does_not_fit_reading:{card_id}",
         )
         texts = {unit["definition_sha256"] for unit in targets}
+        require(len(texts) == len(targets) and None not in texts, f"sense_decision_repeats_a_text:{card_id}")
         others = [r for r in rows if r["state"] == "active" and r["sense_id"] not in sources]
         require(
             not any(r["readings"][-1]["definition_sha256"] in texts for r in others),
@@ -327,8 +333,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.write and after != before:
             write(ROOT / REGISTRY, after)
         return 0
-    except Refusal as refusal:
-        print(f"refused: {refusal}", file=sys.stderr)
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        # `Refusal` is a ValueError with a typed reason; the rest is a cards or decisions file of another shape.
+        print(f"refused: {exc if isinstance(exc, Refusal) else 'input_malformed'}", file=sys.stderr)
         return 2
 
 
