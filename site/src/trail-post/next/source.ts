@@ -9,19 +9,29 @@ export const pages = lines.flatMap((s, i) =>
 );
 export const evenings = [1, 409, 657, 861, 1060];
 export const eveningOf = (start: number) => evenings.findLastIndex((i) => start >= i);
-export type Clip = { id: string; spoken: string; voice: string; source: string };
+export type Clip = {
+  id: string;
+  spoken: string;
+  voice: string;
+  source: string;
+  start?: string;
+  end?: string;
+};
 export const cues: Record<number, Clip[]> = {};
 const words = new Map<string, Clip>();
 function key(text: string) {
   return text.toLowerCase().replace(/[…!.]/g, '').trim();
 }
 for (const row of recordings.trim().split(/\r?\n/).slice(1)) {
-  const [n, spoken, id, voice, source] = row.split('\t');
-  const clip = { id, spoken, voice, source };
+  const [n, spoken, id, voice, source, start, end] = row.split('\t');
+  const clip = { id, spoken, voice, source, start, end };
   (cues[Number(n)] ??= []).push(clip);
   // Only use context-free readings for incidental prose, never a scene or a character.
   if (
-    (!id.startsWith('l1-') && ![74, 167, 349].includes(+n)) ||
+    (!id.startsWith('l1-') &&
+      !id.startsWith('conversation-') &&
+      !id.startsWith('video-') &&
+      ![74, 167, 349].includes(+n)) ||
     [248, 258, 316, 618, 619, 726, 754, 776, 1115, 364, 366].includes(+n)
   )
     words.set(key(spoken), clip);

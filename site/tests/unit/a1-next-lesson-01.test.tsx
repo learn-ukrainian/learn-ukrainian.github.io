@@ -9,6 +9,7 @@ afterEach(() => {
   cleanup();
   localStorage.clear();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 function open(files: Record<string, string> = {}) {
@@ -156,4 +157,87 @@ it('withholds the play cue from all picture and sign choices until a correct ans
       expect(question.querySelector('.response .listen')).toBeTruthy();
     }
   }
+});
+
+it('opens a private letter video only on request, and stops it on another sound or second touch', () => {
+  vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(true);
+  const { visit } = open();
+  visit(467);
+  expect(document.querySelector('iframe')).toBeNull();
+  const letter = find('#line-477 button');
+  fireEvent.click(letter);
+  const frame = document.querySelector('iframe');
+  expect(frame?.src).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/Ez95H4ibuJo\?/);
+  fireEvent.click(letter);
+  expect(document.querySelector('iframe')).toBeNull();
+  fireEvent.click(letter);
+  fireEvent.click(find('#line-471 button'));
+  expect(document.querySelector('iframe')).toBeNull();
+});
+
+it('explains an offline video without requesting a remote frame', () => {
+  vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false);
+  const { visit } = open();
+  visit(587);
+  const letter = all('#line-591 button').at(-1)!;
+  fireEvent.click(letter);
+  expect(find('#line-591').textContent).toContain('internet');
+  expect(document.querySelector('iframe')).toBeNull();
+  fireEvent.click(letter);
+  expect(find('#line-591').textContent).not.toContain('internet');
+});
+
+it('uses the same two vowel models for comparison, question, help and dictionary', () => {
+  expect([cues[597][0].id, cues[598][0].id]).toEqual(['kit', 'kyt']);
+  expect(cues[636][0].id).toBe(cues[1111][0].id);
+  expect(cues[639].slice(0, 2).map((c) => c.id)).toEqual([cues[1110][0].id, cues[1111][0].id]);
+});
+
+it('keeps Saturday silent until the whole scene is requested, then remembers the six individual voices', () => {
+  const calls: string[] = [];
+  vi.stubGlobal(
+    'Audio',
+    class {
+      constructor(readonly src: string) {}
+      async play() {
+        calls.push(this.src);
+      }
+      pause() {}
+    },
+  );
+  const files = Object.fromEntries(
+    [
+      'conversation-l1-saturday',
+      ...Array.from({ length: 6 }, (_, i) => 'l1-saturday-0' + (i + 1)),
+    ].map((id) => [id, id]),
+  );
+  const { visit } = open(files);
+  visit(800);
+  expect(find('#line-808 button')).toBeNull();
+  fireEvent.click(find('#line-837 button'));
+  expect(calls).toEqual(['conversation-l1-saturday']);
+  visit(839);
+  visit(800);
+  for (let n = 808; n <= 813; n++) fireEvent.click(find('#line-' + n + ' button'));
+  expect(calls).toEqual(Object.keys(files));
+});
+
+it('offers help reading both signs before either recording gives the answer', () => {
+  const { visit } = open();
+  visit(839);
+  for (const n of [845, 849]) {
+    expect(find('[data-line="' + (n + 1) + '"]')).toBeTruthy();
+    expect(find('[data-line="' + (n + 2) + '"]')).toBeNull();
+  }
+  for (const n of [845, 849]) {
+    fireEvent.click(find('[data-line="' + n + '"]').closest('button')!);
+    expect(find('[data-line="' + (n + 2) + '"]')).toBeTruthy();
+  }
+});
+
+it('reads the handwritten note without naming the drink in the picture description', () => {
+  const { visit, view } = open();
+  visit(956);
+  expect(view.queryByRole('img', { name: /cocoa/i })).toBeNull();
+  expect(view.getByRole('img', { name: /Какао тут.*Тато/ })).toBeTruthy();
 });

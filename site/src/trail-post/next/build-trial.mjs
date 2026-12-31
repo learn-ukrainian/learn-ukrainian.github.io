@@ -15,10 +15,11 @@ const files = {};
 const missing = [];
 for (const row of read('sound/recordings.tsv').trim().split(/\r?\n/).slice(1)) {
   const [line, spoken, id, , source] = row.split('\t');
-  if (files[id]) continue;
+  if (files[id] || id.startsWith('video-')) continue;
   const path = resolve(data, 'sound', id + '.mp3');
   if (!existsSync(path)) {
-    if (!id.startsWith('l1-') && !id.startsWith('video-')) throw Error('Missing recording ' + id);
+    if (!id.startsWith('l1-') && !id.startsWith('conversation-'))
+      throw Error('Missing recording ' + id);
     missing.push([line, spoken, id, source].join('\t'));
     continue;
   }

@@ -29,6 +29,10 @@ export function Recordings({ files, children }: { files: Player['files']; childr
     function next(index: number) {
       if (generation.current !== turn) return;
       const clip = clips[index];
+      if (clip?.id.startsWith('video-')) {
+        setActive(clip.id);
+        return;
+      }
       if (!clip || !files[clip.id]) {
         setActive(undefined);
         if (!clip) ended?.();
@@ -73,10 +77,51 @@ export function Play({
   sequence?: Clip[];
   label?: string;
 }) {
-  const { play, active, files } = usePlayer();
+  const { play, active, files, stop } = usePlayer();
+  const video = clip.id.startsWith('video-');
   const ready = !!files[clip.id];
   const playing = active === clip.id;
   const name = label ?? (!children ? 'Listen' : undefined);
+  if (video) {
+    const params = new URLSearchParams({ autoplay: '1', playsinline: '1' });
+    if (clip.start) params.set('start', clip.start);
+    if (clip.end) params.set('end', clip.end);
+    return (
+      <>
+        <button
+          type="button"
+          className="listen"
+          aria-expanded={playing}
+          title={clip.voice + ' · Video'}
+          onClick={() => (playing ? stop() : play([clip]))}
+        >
+          <span className="triangle" data-ui="" aria-hidden="true">
+            ▶
+          </span>
+          {children}
+        </button>
+        {playing && (
+          <span className="letter-video" data-ui="">
+            {navigator.onLine ? (
+              <>
+                <iframe
+                  title={clip.voice + ' · Letter video'}
+                  src={'https://www.youtube-nocookie.com/embed/' + clip.id.slice(6) + '?' + params}
+                  allow="autoplay; fullscreen"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+                <a target="_blank" rel="noreferrer" href={clip.source}>
+                  Video · {clip.voice} ↗
+                </a>
+              </>
+            ) : (
+              <span role="status">This video needs an internet connection.</span>
+            )}
+          </span>
+        )}
+      </>
+    );
+  }
   if (inline && !ready) return <b>{children}</b>;
   return (
     <button

@@ -62,7 +62,7 @@ function prose(text: string, silent: boolean): ReactNode {
   });
 }
 
-function format(text: string, n: number, silent = false) {
+function format(text: string, silent = false) {
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i, chunks) => {
     const punct = chunks[i + 1]?.match(/^[.,!?;:]/)?.[0];
     if (part.startsWith('**'))
@@ -109,19 +109,19 @@ export function Text({
         </Play>
       </span>
     );
-  if ([17, 19, 469].includes(n)) return <span data-line={n}>{format(text, n, silent)}</span>;
+  if ([17, 19, 469].includes(n)) return <span data-line={n}>{format(text, silent)}</span>;
   const parts: ReactNode[] = [];
   let index = 0;
   let end = 0;
   const tokens =
     /\[Picture: [^\]]+\]|\*\*[^*]+\*\* ▶(?! \*\*)|▶(?: \*\*[^*]+\*\*| \*[^*]+\*| \(plays [^)]+\))?/g;
   if (n === 397) text = title(n).replace(/(\*\*[^*]+\*\*)/g, '▶ $1');
-  else if ((n >= 90 && n <= 98) || (n >= 391 && n <= 399))
+  else if ((n >= 90 && n <= 98) || (n >= 391 && n <= 399) || (!silent && n >= 808 && n <= 813))
     text = text.replaceAll('**', '').replace(/^(He: |She: |— )(.*)$/, '$1▶ **$2**');
   for (const match of text.matchAll(tokens)) {
     const token = match[0];
     const pos = match.index!;
-    parts.push(<Fragment key={'p' + pos}>{format(text.slice(end, pos), n, silent)}</Fragment>);
+    parts.push(<Fragment key={'p' + pos}>{format(text.slice(end, pos), silent)}</Fragment>);
     end = pos + token.length;
     if (token.startsWith('[')) {
       parts.push(<Picture key={pos} n={n} />);
@@ -160,7 +160,7 @@ export function Text({
   return (
     <span data-line={n}>
       {parts}
-      {format(text.slice(end), n, silent)}
+      {format(text.slice(end), silent)}
     </span>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { lines, cues, shuffled } from './source';
-import { Picture, Text, Line } from './Reading';
+import { Picture, Line } from './Reading';
 import { usePlayer } from './Speech';
 import { useStep } from './place';
 import { Spelling } from './Letters';

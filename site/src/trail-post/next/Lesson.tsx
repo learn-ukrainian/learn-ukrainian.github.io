@@ -38,7 +38,9 @@ function Reader() {
   const [, refresh] = useState(0);
   const [noStorage, warn] = useState(false);
   const { stop, message, files } = usePlayer();
-  const pending = Object.values(cues).some((group) => group.some((clip) => !files[clip.id]));
+  const pending = Object.values(cues).some((group) =>
+    group.some((clip) => !clip.id.startsWith('video-') && !files[clip.id]),
+  );
   const panel = useRef<HTMLElement>(null);
   const target = useRef<number>(undefined);
   const current = place.reference ?? place.page;

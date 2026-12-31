@@ -42,12 +42,14 @@ export function Reveal({
   children,
   play,
   line,
+  hint,
   label,
 }: {
   n: number;
   children?: ReactNode;
   play?: number;
   line?: number;
+  hint?: ReactNode;
   label?: string;
 }) {
   const [open, set] = useStep(n);
@@ -67,6 +69,7 @@ export function Reveal({
         {line ? <Text n={line} silent /> : button}
         {open ? ' ✓' : ''}
       </button>
+      {hint}
       {open > 0 && <div aria-live="polite">{children}</div>}
     </div>
   );

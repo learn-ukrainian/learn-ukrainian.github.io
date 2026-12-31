@@ -1,5 +1,5 @@
 import { Handwriting, WritingLines, HandNote } from '../../data/a1/next/lesson-01/hand';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type ReactNode, useEffect } from 'react';
 import { lines, cues } from './source';
 import { Line, Picture, Text } from './Reading';
 import { Directory, Spelling } from './Letters';
@@ -14,7 +14,18 @@ import {
   Recall,
   Dictation,
 } from './Conversation';
-import { useBook } from './place';
+import { useBook, useStep } from './place';
+import { usePlayer } from './Speech';
+
+// The first reading is unaided. Only the full recording unlocks the parts.
+function Saturday() {
+  const { active } = usePlayer();
+  const [unlocked, unlock] = useStep(837);
+  useEffect(() => {
+    if (!unlocked && active === cues[837][0].id) unlock(1);
+  }, [active, unlocked, unlock]);
+  return plain(808, 813, !unlocked);
+}
 
 function plain(first: number, last: number, silent = false) {
   return Array.from({ length: last - first + 1 }, (_, i) => (
@@ -98,8 +109,7 @@ function Credits() {
 
 function Sign({ n }: { n: number }) {
   return (
-    <Reveal n={n} line={n} play={n + 2}>
-      <Line n={n + 1} />
+    <Reveal n={n} line={n} play={n + 2} hint={<Line n={n + 1} silent />}>
       <Line n={n + 2} text={stripDirection(n + 2)} />
     </Reveal>
   );
@@ -294,7 +304,7 @@ export function Page({ from, until }: { from: number; until: number }) {
         );
         break;
       case 808:
-        put(plain(808, 813, true), 813);
+        put(<Saturday />, 813);
         break;
       case 845:
       case 849:
@@ -307,8 +317,16 @@ export function Page({ from, until }: { from: number; until: number }) {
         break;
       case 960:
         put(
-          <div className="note" data-line={962}>
-            <HandNote message={lines[962].slice(1, -1)} signature={lines[963].slice(1, -1)} />
+          <div
+            className="note"
+            data-line={962}
+            role="img"
+            lang="uk"
+            aria-label={lines[962].slice(1, -1) + ' ' + lines[963].slice(1, -1)}
+          >
+            <div aria-hidden="true">
+              <HandNote message={lines[962].slice(1, -1)} signature={lines[963].slice(1, -1)} />
+            </div>
           </div>,
           963,
         );
