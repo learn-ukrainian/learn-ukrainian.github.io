@@ -124,8 +124,10 @@ The closing reader records a reason when the share falls below the lowest limit.
 
 ## Computer voices
 
-Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
-When no suitable human recording serves, use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation).
+Look first for a recording by Anna Ohoiko, then on Wikimedia Commons, and use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation) only if neither has a suitable recording.
+For the sound of a single letter, use only Anna Ohoiko’s recordings.
+Keep each phrase in one unbroken take and trim silence only at the start and end.
+
 In lessons 1–9, give each person one voice and one model for the whole lesson. Use both for every conversation and single line, including the part marked “You”.
 From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. A new voice has an empty `reference` until the first lesson with it lands; that lesson fills it. Leave a choice open until the listening test settles it.
 Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
@@ -165,7 +167,7 @@ Read the scene to identify the speaker. If the line needs a particular delivery,
 short cue after the opening sentence, such as “Greet a friend you’re delighted to see”
 or “Ask with a hint of surprise.” Finish with the shared instruction below.
 
-> Speak natural standard Ukrainian, clearly and a little slowly for beginners. Keep the marked stress. Let questions rise on the word in focus and statements fall. Pause briefly between sentences. Say only the supplied text.
+> Speak natural standard Ukrainian clearly, at the pace of a friendly everyday conversation. Keep the marked stress. Let questions rise on the word in focus and statements fall. Keep pauses between sentences short and natural. Say only the supplied text.
 
 Follow the [ordering instructions](../../docs/runbooks/computer-voice.md#2-order-a-whole-conversation) to prepare the scene or `lines.json`.
 Use the [listening checklist](../../docs/runbooks/computer-voice.md#4-check-each-take) before installation. Keep the lesson’s spelling, stress marks and punctuation
