@@ -8,14 +8,17 @@
  *   admitted example attribution, or stressed paradigm forms when rendered.
  * - The loader silently renders a card whose meaning source, example provenance,
  *   stress evidence, VESUM form IDs, ULIF entry, or cross-family decision was stripped.
+ * - Of two cards with one spelling, one hides the other, has no lasting address, or stops the build (#15283).
  */
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { Window } from 'happy-dom';
 import { describe, expect, test } from 'vitest';
 import A1WordCardPage from '../lexicon/a1/[slug].astro';
 import {
   A1V9SiteCardError,
   a1V9StaticPaths,
   loadA1V9SiteCards,
+  type A1V9SpellingPage,
   validateA1V9SiteCard,
   type A1V9SiteCard,
 } from '../../lib/lexicon/a1-v9-cards';
@@ -128,5 +131,86 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     mutate(copy);
     expect(() => validateA1V9SiteCard(copy)).toThrow(A1V9SiteCardError);
     expect(() => validateA1V9SiteCard(copy)).toThrow(expectedCode);
+  });
+});
+
+describe('A1 v9 page of a spelling with several words (#15283)', () => {
+  // Fixture: two approved words of one spelling. No two real cards of one spelling are finished yet.
+  const make = (card_id: string, slug: string, pos_label: string, lesson: number) => {
+    const card = structuredClone(loadA1V9SiteCards()[0]!);
+    Object.assign(card, { card_id, slug, headword: slug, display_headword: slug, lesson });
+    card.grammar.pos_label = pos_label;
+    Object.assign(card.meaning, { definition: `${slug}, ${pos_label}`, qualifier: '' });
+    return card;
+  };
+  const control = loadA1V9SiteCards()[0]!;
+  const cards = [
+    make('wc_zcbh1yxrx2hd', 'так', 'частка', 2),
+    make('wc_tdpr4c96sg4p', 'так', 'прислівник', 2),
+    make('wc_medpnn5g4x38', 'та', 'сполучник', 20),
+    make('wc_hqegd3tewbkh', 'той', 'займенник', 20),
+    make('wc_qp5msqsb9fzq', 'друг', 'іменник', 38),
+    control,
+  ];
+  const linked_forms = [
+    { card_id: 'wc_r77bd1r6a8t2', slug: 'та', word: 'та', target_card_id: 'wc_hqegd3tewbkh' },
+    { card_id: 'wc_026n2mjexcaz', slug: 'друга', word: 'друга', target_card_id: 'wc_qp5msqsb9fzq' },
+  ];
+  const doc = { schema: 'a1-v9-site-cards.v1', cards, linked_forms };
+
+  const render = async (page: A1V9SpellingPage) => {
+    const container = await AstroContainer.create({ astroConfig: { site: 'https://learn-ukrainian.github.io' } });
+    const html = await container.renderToString(A1WordCardPage as never, {
+      props: { page },
+      request: new Request(`https://learn-ukrainian.github.io/lexicon/a1/${page.slug}/`),
+    });
+    return new (new Window().DOMParser)().parseFromString(html, 'text/html');
+  };
+  const pageOf = (slug: string, source: unknown = doc) =>
+    a1V9StaticPaths(source).find((entry) => entry.params.slug === slug)!.props.page;
+
+  test('one address shows both words, each under its own anchor and reachable from the top', async () => {
+    expect(a1V9StaticPaths(doc).map((entry) => entry.params.slug)).toEqual(['бачити', 'друг', 'друга', 'та', 'так', 'той']);
+    const dom = await render(pageOf('так'));
+    for (const [id, definition] of [
+      ['wc_tdpr4c96sg4p', 'так, прислівник'],
+      ['wc_zcbh1yxrx2hd', 'так, частка'],
+    ]) {
+      const entry = dom.getElementById(`entry-${id}`)!;
+      expect(entry.querySelector('[data-meaning-definition]')!.textContent!.trim()).toBe(definition);
+      expect(entry.querySelector('[data-forms-section] table')).not.toBeNull();
+      expect(dom.querySelector(`a[href="#entry-${id}"]`)).not.toBeNull();
+    }
+    expect(dom.querySelectorAll('h1')).toHaveLength(1);
+    const ids = [...dom.querySelectorAll('[id]')].map((element) => element.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test('a linked form leads to its card, beside another word or alone', async () => {
+    const shared = await render(pageOf('та'));
+    expect(shared.querySelectorAll('article[data-a1-word-card]')).toHaveLength(1);
+    expect(shared.querySelector('a[href="/lexicon/a1/той/#entry-wc_hqegd3tewbkh"]')).not.toBeNull();
+    const alone = await render(pageOf('друга'));
+    expect(alone.querySelectorAll('article[data-a1-word-card]')).toHaveLength(0);
+    expect(alone.querySelector('a[href="/lexicon/a1/друг/#entry-wc_qp5msqsb9fzq"]')).not.toBeNull();
+  });
+
+  test('a single card keeps its heading and gets its anchor', async () => {
+    expect(pageOf('бачити')).toEqual(a1V9StaticPaths()[0]!.props.page);
+    const dom = await render(pageOf('бачити'));
+    expect(dom.querySelector('h1')!.textContent).toBe('ба́чити');
+    expect(dom.getElementById(`entry-${control.card_id}`)).not.toBeNull();
+  });
+
+  test('the order of the document does not matter', () => {
+    const reversed = { ...doc, cards: [...cards].reverse(), linked_forms: [...linked_forms].reverse() };
+    expect(JSON.stringify(a1V9StaticPaths(reversed))).toBe(JSON.stringify(a1V9StaticPaths(doc)));
+  });
+
+  test.each([
+    ['the same card twice', { ...doc, cards: [...cards, cards[0]] }, 'duplicate_card_id'],
+    ['a linked form without its card', { ...doc, cards: [control] }, 'linked_form_target_missing'],
+  ])('refuses %s', (_label, broken, code) => {
+    expect(() => a1V9StaticPaths(broken)).toThrow(code);
   });
 });

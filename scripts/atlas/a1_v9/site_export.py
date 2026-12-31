@@ -4,6 +4,8 @@ Each exported card is rebuilt from `registry/atlas/a1-v9/words.json`, committed 
 `registry/atlas/a1-v9/decisions/*.json`, and the in-process VESUM/ULIF/Sources readers.
 Export fails closed (`Refusal`) whenever any required field — VESUM forms, ULIF stress,
 named dictionary meaning source (#14025), or admitted example provenance — loses its source.
+
+Several cards may share one `slug`: the page is the spelling, the card is `#entry-<card_id>` (identity.md §0).
 """
 
 from __future__ import annotations
@@ -11,8 +13,11 @@ from __future__ import annotations
 import hashlib
 import json
 import tempfile
+from collections import Counter
 from pathlib import Path
 from typing import Any
+
+from lu_machinery.common.scratch import ensure_scratch_root
 
 from scripts.curriculum.evidence.lock import atomic_write
 
@@ -32,7 +37,7 @@ from .preview import (
     sense_government_text,
 )
 from .sources import Refusal, require, text_sha256
-from .words import normalize_key
+from .words import WORDS_FILE, normalize_key
 
 SITE_CARDS_SCHEMA = "a1-v9-site-cards.v1"
 SITE_CARDS_FILE = "site/src/data/a1-v9-word-cards.json"
@@ -488,6 +493,25 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
     }
 
 
+def _repeated_linked_forms(rows: list[dict[str, Any]], card_ids: set[str]) -> list[dict[str, str]]:
+    """List the linked forms of exported cards whose spelling stands more than once in the word list.
+
+    A form with a spelling of its own (`бачу`) gets no address here: that would publish new pages.
+    """
+    spellings = Counter(normalize_key(str(row["word"])) for row in rows)
+    forms = [
+        {
+            "card_id": str(row["card_id"]),
+            "slug": normalize_key(str(row["word"])),
+            "word": str(row["word"]),
+            "target_card_id": str(row["form_of"]),
+        }
+        for row in rows
+        if row.get("form_of") in card_ids and spellings[normalize_key(str(row["word"]))] > 1
+    ]
+    return sorted(forms, key=lambda form: form["card_id"])
+
+
 def export_site_cards(
     root: Path,
     readers: Any,
@@ -515,7 +539,7 @@ def export_site_cards(
         ]
         require(bool(target_ids), "selected_decision_missing")
 
-    with tempfile.TemporaryDirectory(prefix="a1-v9-site-export-") as td:
+    with tempfile.TemporaryDirectory(prefix="a1-v9-site-export-", dir=ensure_scratch_root()) as td:
         tmp_out = Path(td)
         summary = build_course(
             root,
@@ -534,15 +558,12 @@ def export_site_cards(
         ]
 
     by_id = {card["card_id"]: card for card in compiled}
+    require(len(by_id) == len(compiled), "duplicate_card_id")
     projected: list[dict[str, Any]] = []
-    seen_slugs: set[str] = set()
     for cid in target_ids:
         require(cid in by_id, f"decided_card_missing:{cid}")
         dec = decisions_by_card[cid]
-        card_out = project_site_card(by_id[cid], decision_file_sha256=str(dec["_file_sha256"]))
-        require(card_out["slug"] not in seen_slugs, f"duplicate_site_slug:{card_out['slug']}")
-        seen_slugs.add(card_out["slug"])
-        projected.append(card_out)
+        projected.append(project_site_card(by_id[cid], decision_file_sha256=str(dec["_file_sha256"])))
 
     used_files = sorted({c["provenance"]["decision"]["source_file"] for c in projected})
     doc: dict[str, Any] = {
@@ -551,6 +572,10 @@ def export_site_cards(
         "decision_files": used_files,
         "cards": projected,
     }
+    word_rows = json.loads((words_path or (root / WORDS_FILE)).read_text(encoding="utf-8"))["rows"]
+    linked_forms = _repeated_linked_forms(word_rows, set(target_ids))
+    if linked_forms:
+        doc["linked_forms"] = linked_forms
     payload = (json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
     target = out_path or (root / SITE_CARDS_FILE)
     if check:
