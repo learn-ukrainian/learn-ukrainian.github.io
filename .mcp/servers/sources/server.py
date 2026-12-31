@@ -3233,10 +3233,6 @@ def _sha256_of_file_fresh(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _is_archaic(tags):
-    return v4_handlers._is_archaic(tags)
-
-
 from learn_ukrainian_v4_runtime import sources_handlers as v4_handlers
 
 
@@ -3253,6 +3249,9 @@ class _V4VerificationResources:
         from scripts.verification.vesum import verify_words
 
         return verify_words(*args)
+
+    def find_bad_forms(self, words, pos_filter):
+        return _find_bad_forms_safe(words, pos_filter)
 
     def verify_lemma(self, *args):
         from scripts.verification.vesum import verify_lemma
@@ -3333,7 +3332,7 @@ def _find_bad_forms_safe(words: list[str], pos_filter: str | None) -> dict[str, 
 async def _reject_unknown_pos(tool: str, args: dict, returned: Any):
     """Turn a genuine empty miss under an unknown ``pos_filter`` into its invalid_input response."""
     outcome = returned[1] if isinstance(returned, tuple) and len(returned) == 2 else None
-    if not isinstance(outcome, dict) or outcome.get("match_count") != 0:
+    if not isinstance(outcome, dict) or outcome.get("match_count") != 0 or outcome.get("bad_matches"):
         return returned
     if outcome.get("disposition") not in {"not_found", "partial"}:
         return returned
@@ -3347,64 +3346,12 @@ async def _reject_unknown_pos(tool: str, args: dict, returned: Any):
 
 async def handle_verify_word(args: dict):
     returned = await v4_handlers.handle_verify_word(args)
-    content, outcome = returned
-    if outcome.get("disposition") == "invalid_input":
-        return returned
-    word = args["word"]
-    bad = (await asyncio.to_thread(_find_bad_forms_safe, [word], args.get("pos_filter"))).get(word, [])
-    if not bad:
-        return await _reject_unknown_pos("verify_word", args, returned)
-    bullets = [
-        f"- **lemma**: {m['lemma']}  |  **pos**: {m['pos']}  |  **tags**: `{m['tags']}`  |  **is_archaic**: {_is_archaic(m['tags'])}"
-        for m in bad
-    ]
-    if outcome.get("disposition") == "not_found":
-        prose = f"{v4_handlers._analysis_counts([])}\n\n" + "\n".join(
-            [f"'{word}' — MARKED BAD in VESUM (not counted as found):", "", *bullets]
-        )
-    else:
-        prose = "\n".join([content[0].text, "", 'Also marked "bad" in VESUM:', *bullets])
-    outcome["summary_prose"], outcome["bad_matches"] = prose, bad
-    return [TextContent(type="text", text=prose)], outcome
+    return await _reject_unknown_pos("verify_word", args, returned)
 
 
 async def handle_verify_words(args: dict):
     returned = await v4_handlers.handle_verify_words(args)
-    _content, outcome = returned
-    if outcome.get("disposition") == "invalid_input":
-        return returned
-    words = args["words"]
-    bad_map = await asyncio.to_thread(_find_bad_forms_safe, words, args.get("pos_filter"))
-    if not any(bad_map.get(word) for word in words):
-        return await _reject_unknown_pos("verify_words", args, returned)
-    results = outcome["result"]["matches"]
-    found = marked_bad = not_found = 0
-    lines = [f"Batch verification: {len(words)} words\n"]
-    for word in words:
-        matches, bad = results.get(word, []), bad_map.get(word, [])
-        bad_str = ", ".join(f"{m['lemma']} (`{m['tags']}`)" for m in bad[:3]) + (
-            f" (+{len(bad) - 3} more)" if len(bad) > 3 else ""
-        )
-        if matches:
-            found += 1
-            tags_str = ", ".join(f"{m['lemma']}({m['pos']})" for m in matches[:3])
-            suffix = f'; also marked "bad" in VESUM: {bad_str}' if bad else ""
-            lines.append(f"- **{word}** — FOUND ({v4_handlers._analysis_counts(matches)}): {tags_str}{suffix}")
-        elif bad:
-            marked_bad += 1
-            lines.append(f"- **{word}** — MARKED BAD in VESUM ({v4_handlers._analysis_counts(bad)}): {bad_str}")
-        else:
-            not_found += 1
-            lines.append(f"- **{word}** — NOT FOUND")
-    summary = f"Found: {found}/{len(words)}" + (
-        f" | Marked bad: {marked_bad} | Not found: {not_found}\n" if marked_bad else "\n"
-    )
-    lines.insert(1, summary)
-    prose = f"{v4_handlers._analysis_counts(outcome['hits'])}\n\n" + "\n".join(lines)
-    outcome["summary_prose"] = prose
-    outcome["bad_matches"] = {word: bad_map[word] for word in dict.fromkeys(words) if bad_map.get(word)}
-    outcome["marked_bad"], outcome["not_found"] = marked_bad, not_found
-    return [TextContent(type="text", text=prose)], outcome
+    return await _reject_unknown_pos("verify_words", args, returned)
 
 
 def _compact_vocabulary_value(value: object, *, max_chars: int | None = None) -> str:
@@ -3491,9 +3438,11 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
     from scripts.verification.check_ru_morph import check_russian_patterns_batch
     from scripts.verification.vesum import verify_words
 
-    vesum_results = await asyncio.to_thread(verify_words, words)
+    vesum_results, bad, used = await asyncio.to_thread(
+        v4_handlers.lookup_forms, words, verify_words, functools.partial(_find_bad_forms_safe, pos_filter=None),
+    )
     lookup_terms = list(
-        dict.fromkeys(_preferred_vocabulary_lookup(word, vesum_results.get(word, [])) for word in words)
+        dict.fromkeys(_preferred_vocabulary_lookup(used.get(word, word), vesum_results[word]) for word in words)
     )
     cefr_results = await asyncio.to_thread(sdb.query_cefr_levels, lookup_terms)
     meanings = await asyncio.to_thread(_vocabulary_meanings, lookup_terms) if include_definitions else {}
@@ -3510,11 +3459,14 @@ async def handle_vet_vocabulary(args: dict) -> list[TextContent]:
 
     for word in words:
         matches = vesum_results.get(word, [])
-        lookup_term = _preferred_vocabulary_lookup(word, matches)
+        lookup_term = _preferred_vocabulary_lookup(used.get(word, word), matches)
         cefr_hit = (cefr_results.get(lookup_term) or [{}])[0]
+        attestation = "MARKED BAD" if not matches and word in bad else _format_vocabulary_vesum(matches)
+        if word in used:
+            attestation += f"; used lowercase form '{_compact_vocabulary_value(used[word])}'"
         fields = [
             f"**{_compact_vocabulary_value(word)}**",
-            f"VESUM: {_format_vocabulary_vesum(matches)}",
+            f"VESUM: {attestation}",
             f"CEFR: {_compact_vocabulary_value(cefr_hit.get('level') or 'not listed')}",
             f"Russian-shadow: {_format_vocabulary_shadow(shadow_results.get(word, {}))}",
         ]
