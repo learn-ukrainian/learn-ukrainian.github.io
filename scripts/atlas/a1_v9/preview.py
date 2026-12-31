@@ -17,7 +17,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from .examples import display_text
+from .examples import TOKEN, _words, display_text
 from .paradigm import CASES, PAST, PERSONS, tag_parts, transfer_marks
 from .sources import ACUTE, plain
 from .words import normalize_key, parse_plan_word_order
@@ -70,6 +70,11 @@ REASONS = {
     "several_dictionary_entries": "у ВЕСУМ кілька словникових статей для цього слова, потрібне уточнення",
     "phrase_no_vesum_entry": "це вислів без окремої словникової статті ВЕСУМ",
     "proper_name_no_vesum_entry": "власна назва без прив'язаної статті ВЕСУМ",
+    "example_above_level_not_needed": "є перевірене речення без слів вище рівня",
+    "example_above_level_word_mismatch": "слово вище рівня в прикладі не відповідає вказаному в рішенні",
+    "example_above_level_too_hard": "слово вище рівня в прикладі не належить до B1 і не позначене як упізнаване",
+    "example_marked_word_meaning_missing": "для слова вище рівня в прикладі ще не вибрано пояснення",
+    "example_marked_word_meaning_changed": "пояснення слова вище рівня змінилося у словнику після схвалення рішення",
     "example_tatoeba_not_needed_approved_book": "уже є перевірений приклад із книжки",
     "example_tatoeba_wrong_sense": "приклад не підтверджено для цього значення",
     "example_tatoeba_whole_sentence_required": "потрібне повне речення з Tatoeba",
@@ -848,6 +853,21 @@ def _collect_cell_audit_notes(paradigm: dict[str, Any]) -> tuple[list[str], list
     return unresolved_notes, disagreement_notes
 
 
+def _example_text_html(text: str, above: dict[str, Any] | None) -> str:
+    """The sentence; a word above A1 is marked and explained under it."""
+    if not above:
+        return f"<blockquote lang='uk'>{escape(text)}</blockquote>"
+    marked = "".join(
+        f"<mark>{escape(part)}</mark>" if _words(part) == [above["word"]] else escape(part)
+        for part in re.split(f"({TOKEN.pattern})", text)
+    )
+    gloss = above["gloss"]
+    return (
+        f"<blockquote lang='uk'>{marked}</blockquote><p class='wc-gloss' lang='uk'>{escape(gloss['lemma'])} — "
+        f"{escape(gloss['definition'])} ({escape(SOURCE_NAMES[gloss['source']])})</p>"
+    )
+
+
 def _sense_item_html(sense: dict[str, Any]) -> str:
     qualifier = f"<em class='wc-gov'>{escape(sense['qualifier'])}</em> " if sense.get("qualifier") else ""
     num = sense.get("number")
@@ -1146,7 +1166,8 @@ def render_card(
                 url = f"https://tatoeba.org/uk/sentences/show/{int(example['passage']['id'])}"
                 credit = f"<a href='{url}'>{credit}</a>"
             blocks.append(
-                f"<blockquote lang='uk'>{escape(shown_text)}</blockquote><p class='wc-credits'>{credit}{lit_note}</p>"
+                f"{_example_text_html(shown_text, example.get('above_level'))}"
+                f"<p class='wc-credits'>{credit}{lit_note}</p>"
             )
             audit_examples.append(f"<li>Приклад: {escape(audit_src)}; перевірив другий читач.</li>")
         examples_html = f"<h3>{heading}</h3>" + "".join(blocks)

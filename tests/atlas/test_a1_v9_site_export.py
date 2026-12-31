@@ -269,3 +269,17 @@ def test_the_impersonal_form_of_a_chosen_homonym_keeps_the_stress_that_ulif_prin
     matched = StressContext._filter_rows(rows, "дано", "verb:perf:impers")
     assert [row["id"] for row in matched] == [907391]
     assert StressContext._filter_rows(rows, "дано", "verb:perf:past:n") == []
+
+
+def test_the_word_above_a1_reaches_the_page_with_its_meaning_or_the_card_is_refused() -> None:
+    """Defect class: the page shows a sentence with a word above A1 and does not say so."""
+    record = _valid_word_card_v3()
+    [example] = [ex for ex in record["examples"] if ex["state"] == "admitted"]
+    gloss = {"lemma": "джміль", "definition": "(комаха)", "definition_locator": "x", "source": "ulif_dictua_entries"}
+    example["above_level"] = {"word": "джміль", "recognisable": False, "gloss": gloss}
+    [shown] = site_export.project_site_card(record, decision_file_sha256="0" * 64)["examples"]
+    assert shown["above_level"]["word"] == "джміль"
+    assert shown["above_level"]["gloss"]["definition"] == "(комаха)" and shown["above_level"]["gloss"]["source_label"]
+    del example["above_level"]["gloss"]
+    with pytest.raises(Refusal, match="marked_word_meaning_missing"):
+        site_export.project_site_card(record, decision_file_sha256="0" * 64)

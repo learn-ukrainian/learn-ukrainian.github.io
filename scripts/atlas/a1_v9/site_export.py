@@ -440,6 +440,14 @@ def _project_reference(sense: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def _project_marked_word(above: dict[str, Any]) -> dict[str, Any]:
+    """The one word above A1 in an example, with the dictionary meaning the page has to show beside it."""
+    gloss = above.get("gloss") or {}
+    label = SOURCE_NAMES.get(str(gloss.get("source")))
+    require(gloss.get("definition") and label, "marked_word_meaning_missing")
+    return {"word": above["word"], "gloss": {**gloss, "source_label": label}}
+
+
 def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> dict[str, Any]:
     """Validate all sources on a finished `word-card.v3` record and project one site-ready card."""
     validate_finished_card_sources(record)
@@ -470,6 +478,7 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
     projected_examples = [
         {
             "text": display_text(ex["text"]),
+            **({"above_level": _project_marked_word(ex["above_level"])} if ex.get("above_level") else {}),
             "sense_id": ex["sense_id"],
             "source_label": _human_example_source(ex),
             "attribution": ex["attribution"],

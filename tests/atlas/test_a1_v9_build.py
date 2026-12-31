@@ -2781,9 +2781,7 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
 
     curriculum = {"levels": {"a1-v1": {"modules": [f"mod-{i}" for i in range(1, 56)]}}}
     (tmp_path / "curriculum/l2-uk-en/curriculum.yaml").write_text(yaml.safe_dump(curriculum))
-    (tmp_path / words.PLACEMENT).write_text(
-        json.dumps({"modules": {1: [1], 4: [4], 7: [7], 9: [9]}, "first_use": {}})
-    )
+    (tmp_path / words.PLACEMENT).write_text(json.dumps({"modules": {1: [1], 4: [4], 7: [7], 9: [9]}, "first_use": {}}))
     (tmp_path / words.ORDER).write_text("{}")
     (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(
         yaml.safe_dump(
@@ -9883,6 +9881,38 @@ def test_tatoeba_decide_replay_rejects_reused_review_and_book_wins_in_either_ord
     assert admitted[0]["review"]["value_sha256"] == examples.review_value(
         cid, book, admitted[0]["passage"], sense, link
     )
+    # One marked word above A1: after a readable book, before Tatoeba, and only as both readers named it.
+    hard, gloss = "Джмі́ль побіг під стіл.", "(комаха)"
+    readers.sources.execute("INSERT INTO textbooks VALUES(2,'second','1-klas-test','1','Книга','','',?)", (hard,))
+    readers.puls_level = lambda lemma: "B1" if lemma == "джміль" else "A1"
+    readers.ulif_entries = lambda lemma: [{"id": 5, "status": "ok", "gloss": gloss}] if lemma == "джміль" else []
+    meaning = {
+        "lemma": "джміль",
+        "locator": "ulif_dictua_entries:5 sense_gloss",
+        "definition_sha256": sources.text_sha256(gloss),
+    }
+    flag = {"word": "джміль", "recognisable": False, "meaning": meaning}
+    marked = {"at": "textbooks:2 [0:23]", "text": hard, "chunk_sha256": sources.text_sha256(hard), "above_level": flag}
+    for order, winner, refused in (
+        ([marked, printed], 1, "example_above_level_not_needed"),
+        ([printed, marked], 1, "example_above_level_not_needed"),
+        ([marked, ex], 2, "example_tatoeba_not_needed_approved_book"),
+        ([ex, marked], 2, "example_tatoeba_not_needed_approved_book"),
+    ):
+        assert replay(order)[1] == []
+        admitted, reasons = apply()
+        assert [e["passage"]["id"] for e in admitted] == [winner] and reasons == [refused]
+    shown = preview._example_text_html(admitted[0]["text"], admitted[0]["above_level"])
+    assert "<mark>Джмі́ль</mark> побіг" in shown and "джміль — (комаха) (Словники України" in shown
+    # A marked sentence is not the readable one that would exclude a second marked sentence.
+    readers.sources.execute("INSERT INTO textbooks VALUES(3,'third','1-klas-test','1','Книга','','',?)", (hard,))
+    assert replay([marked, {**marked, "at": "textbooks:3 [0:23]"}])[1] == []
+    assert [e["passage"]["id"] for e in apply()[0]] == [2, 3]
+    for other in (None, {**flag, "recognisable": True}, {**flag, "meaning": {**meaning, "locator": "x"}}):
+        card, skipped = replay([marked], example_change={"above_level": other})
+        assert skipped == ["example_above_level_not_approved"] and not card["examples"]
+    readers.puls_level = lambda lemma: "A1"
+    assert replay([ex])[1] == []
     source["text"] += " "
     assert apply() == ([], ["decision_passage_changed"])
     source["text"] = book
