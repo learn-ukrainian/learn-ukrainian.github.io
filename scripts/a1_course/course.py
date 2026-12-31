@@ -6,10 +6,11 @@ import importlib.util
 import re
 from collections.abc import Callable
 from functools import cache
+from pathlib import Path
 from types import ModuleType
 
 from scripts.a1_course.immersion import COURSE as COURSE
-from scripts.a1_course.immersion import LAST_LEGACY_IMMERSION_LESSON
+from scripts.a1_course.immersion import uses_legacy_immersion
 from scripts.a1_course.page import CYRILLIC, Fault, Page, letter_cards, plain
 from scripts.a1_course.text import unit_faults
 
@@ -49,7 +50,7 @@ def course_faults(
     without a recording (``sound.printed_only``): a letter card with such a word has no sound."""
     topics = teaching(row)
     faults = unit_faults(page, row["unit"])
-    localized_title = page.lesson > LAST_LEGACY_IMMERSION_LESSON and CYRILLIC.search(page.title)
+    localized_title = not uses_legacy_immersion(page.lesson, root=page.root, edition=page.edition) and CYRILLIC.search(page.title)
     if not localized_title and _same(page.title) != _same(row["title"]):
         faults.append(Fault(page.lesson, "title", f"is “{page.title}”, but the outline says “{row['title']}”"))
     numbers = [
@@ -120,13 +121,15 @@ def teaching(row: dict) -> dict[str, str]:
     return topics
 
 
-def teacher_questions(row: dict, lessons: list[dict]) -> str:
+def teacher_questions(
+    row: dict, lessons: list[dict], *, root: Path | None = None, edition: str | None = None
+) -> str:
     """Give the reader the sequence of grammar points and the questions that apply to this lesson."""
     topics = teaching(row)
     # The learner reads the first words of the alphabet before their lesson in the word table, with a picture or a gloss.
     glossed = " A word shown with its meaning is not a fault here." if "letters" in topics else ""
     language_question = ""
-    if int(row["lesson"]) <= LAST_LEGACY_IMMERSION_LESSON:
+    if uses_legacy_immersion(int(row["lesson"]), root=root, edition=edition):
         language_question = " Does the language of explanations and directions suit the unit?"
     questions = [
         f"## What this lesson teaches — {row['teaches']}",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
 import unicodedata
 from copy import copy
@@ -12,10 +13,53 @@ from typing import Any
 
 from scripts.a1_course.page import BLOCKS, Page, plain
 
-COURSE = Path(__file__).resolve().parents[2] / "plans/a1-course"
+ROOT = Path(__file__).resolve().parents[2]
+COURSE = ROOT / "plans/a1-course"
 FIRST_IMMERSION_LESSON = 10
-# Published packets and checks keep the previous policy until those lessons are revised.
+# Published editions below 2.0 keep the previous policy until those lessons are revised.
 LAST_LEGACY_IMMERSION_LESSON = 10
+EDITION_RE = re.compile(r"0\.9|(?:draft of )?([1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
+
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate field")
+    return obj
+
+
+def _read_edition_version(lesson: int, root: Path) -> str:
+    page_name = f"a1/lesson-{lesson:02d}"
+    rel = Path("site/page-versions") / page_name / "index.json"
+    path = root / rel
+    if path.is_symlink() or path.resolve(strict=True) != root.resolve() / rel:
+        raise ValueError("linked path")
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+    if not isinstance(data, dict) or data.get("schema") != "page-versions.v1":
+        raise ValueError("invalid schema")
+    if data.get("page") != page_name:
+        raise ValueError(f"names page {data.get('page')!r}")
+    version = data["selected"].get("version") if isinstance(data.get("selected"), dict) else None
+    if not isinstance(version, str) or not EDITION_RE.fullmatch(version):
+        raise ValueError(f"invalid version {version!r}")
+    return version
+
+
+def uses_legacy_immersion(
+    lesson: int, *, root: Path | None = None, edition: str | None = None, errors: list[str] | None = None
+) -> bool:
+    """Return True when legacy rules hold (lessons 1–10 below edition 2.0, or unreadable edition)."""
+    if lesson > LAST_LEGACY_IMMERSION_LESSON:
+        return False
+    try:
+        version = edition if edition is not None else _read_edition_version(lesson, ROOT if root is None else root)
+        if not (match := EDITION_RE.fullmatch(version)):
+            raise ValueError(f"invalid version {version!r}")
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        if errors is not None:
+            errors.append(f"could not read edition record for a1/lesson-{lesson:02d}: {exc}")
+        return True
+    return int(match.group(1) or 0) < 2
 
 
 EXPECTED_IMMERSION_HEADER = [
@@ -80,12 +124,21 @@ def immersion_steps(course: Path = COURSE) -> list[ImmersionStep]:
     return steps
 
 
-def immersion_step(lesson: int, words_met: int, course: Path = COURSE) -> ImmersionStep:
+def immersion_step_for(lesson: int, words_met: int, course: Path = COURSE) -> ImmersionStep | None:
     steps = immersion_steps(course)
+    if lesson < steps[0].first_lesson:
+        return None
     # A unit review has already met the next unit's vocabulary count.
     return next(
         (step for step in reversed(steps) if lesson >= step.first_lesson and words_met >= step.words_met), steps[0]
     )
+
+
+def immersion_step(lesson: int, words_met: int, course: Path = COURSE) -> ImmersionStep:
+    step = immersion_step_for(lesson, words_met, course)
+    if step is None:
+        raise ValueError(f"immersion.tsv has no step for lesson {lesson}")
+    return step
 
 
 def lesson_kind(lesson: int, course: Path = COURSE) -> str:
@@ -138,11 +191,15 @@ def immersion_line(
     ukrainian, latin = word_counts(page)
     share = 100 * ukrainian / (ukrainian + latin) if ukrainian + latin else 0.0
     message = f"lesson {page.lesson}: {share:.1f}% Ukrainian words ({ukrainian:,} Ukrainian, {latin:,} English)"
-    if page.lesson < FIRST_IMMERSION_LESSON:
+    if page.lesson < FIRST_IMMERSION_LESSON and uses_legacy_immersion(
+        page.lesson, root=page.root, edition=page.edition
+    ):
+        return message
+    words_met = sum(row["lesson"] < page.lesson for row in words)
+    step = immersion_step_for(page.lesson, words_met, course)
+    if step is None:
         return message
     resolved_kind = lesson_kind(page.lesson, course) if kind is None else kind
-    words_met = sum(row["lesson"] < page.lesson for row in words)
-    step = immersion_step(page.lesson, words_met, course)
     minimum = step.limit(resolved_kind)
     step_label = f"{step.lessons}, review" if resolved_kind == "review" else step.lessons
     message += f"; {words_met:,} words met before; step {step_label} ({step.share(resolved_kind)})"

@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 from typing import Any
 
-from scripts.a1_course.immersion import LAST_LEGACY_IMMERSION_LESSON
+from scripts.a1_course.immersion import uses_legacy_immersion
 from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Exercise, Fault, Page, letter_cards, plain, strings
 from scripts.a1_course.text import ENGLISH_UNTIL_UNIT
 
@@ -421,7 +421,7 @@ def _guide_faults(page: Page) -> Iterator[Fault]:
 def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False) -> list[Fault]:
     """Check each exercise and count each one using a sentence row once, however many lines it has."""
 
-    legacy_english = page.lesson <= LAST_LEGACY_IMMERSION_LESSON and unit <= ENGLISH_UNTIL_UNIT
+    legacy_english = uses_legacy_immersion(page.lesson, root=page.root, edition=page.edition) and unit <= ENGLISH_UNTIL_UNIT
     words_of = {card["lower"]: card.get("key_word") or "" for card in letter_cards(page)}
     sentences = quiet.sentences if isinstance(quiet, PrintedOnly) else frozenset()
     in_print = 0
