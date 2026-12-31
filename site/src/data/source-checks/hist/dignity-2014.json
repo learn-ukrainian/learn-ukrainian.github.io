@@ -323,6 +323,20 @@
       "text": "0e6a0e6c",
       "ids": "eda38592 62327da5 f23dc7cd 6a7555b7 b2dee17d 39d2e747 6b8a98ca dfe22b89",
       "faults": []
+    },
+    {
+      "page": "hist/dignity-2014",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 594,
+      "text": "8734857a",
+      "ids": "69950168",
+      "faults": []
     }
   ],
   "sentences": {
@@ -345,7 +359,7 @@
     "sections 11": "6db4a4aa 669568de 0e5b69a8 b25403ca 0d2de139 3db844ba 74405094 181b10ba 50647d3f 023cf185 c3022eee 4f2f0834 75847652 164af4e4 d0d9116d ea0a3620 5796d74a ca5d1a12 5c35e462 91062c71 5a9838f6 50b4eff4 444e22a8 dce09e62 c391c302 51795e47 20a14a92 8e96d045 3b9e84ce 0b2f10de ec51aa9d c7778d08 5e3598bf de21680f 230c5651 c4f71a4f db6584b1 2793927b 9f7ea0c7 5a2e11b2 17d136b6 4412108c c210f31e 6b7b90f9 e91c9e7c c5433c67 4f99787f 5811fbd1 feb9126f",
     "sections 12": "31156183 e0d9f489 fa1a4115 e4415db9 dad67f45 8a8fb8e0 4cad7bc3 baa3d936 6b10cf75 602b929e 407f3dcf 1d0b1ef5 136b85eb 998c5695 646c2537 1285b08e e8618c6f eb50e8fd 02bacdcd 501acfcc a30c581e 029fed11 ee0f4d21 bb48d323 d360c9b1 cdbf21fa 713fe7af 25468cf3 43a89417 17529e70 a8d7208b ea96f8e5",
     "sections 13": "347e70a5 568866a9 d35a4294 b234e8d0 6ace58fb 09576e28 b796113e a9b7ce19 34669ca7 7f4f6a26 f00c5059 c61230ae d002111b",
-    "sections 14": "3ea120d7 7c52fcaa 95564a43 c87aea45 e64b2680 33be2e79 a51bcc18 504f8ea6 9a7fffd8 3a8d0e91 d5032c68 94f9c802 7976c006 c90ee207",
+    "sections 14": "69950168 7c52fcaa 95564a43 c87aea45 e64b2680 33be2e79 a51bcc18 504f8ea6 9a7fffd8 3a8d0e91 d5032c68 94f9c802 7976c006 c90ee207",
     "sections 15": "a5fee130 80d7b619 a0d922eb ddc72abe 54f6ba5a 9d81408e ed09354f c55dada1 aabb366a c252844a fef7171d ab6c1b39 103564ff 16da2645 5a8f44b8 c7c1d4e8 366d429c 84782ec6 3b5494a9 a38546cb 5af31b8e 0de51b5d 9cf14f81 7a0dbbee a5853083 3e156d1a 68a89e9f da18e976 6f783834 2f29cdee d612b31e dca1b405 62c9bfaf 758cc3db",
     "sections 16": "30757d08 5f13f9de e8f9fd36 a110a09d 132c3747 435e6d13 2ea337cf 3dcc87e2 a005664a 8acfb0d7 2776af38 bae5bb63 9f3db457 67bc0659 ed976625 b9e0867c 9a827935 17e9dbbc a4449689 920c6f81 06c44b42 e2a015ff 3e636c7c 50225f19",
     "sections 17": "4702530d a87284b5 e7ddcff0 c7ee1c05 bd939ca3 5ec952af bb94a054 48d18ac4 aeafda6a e50fbb48 c69b3c8b a1b5316a",

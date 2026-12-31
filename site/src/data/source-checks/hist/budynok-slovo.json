@@ -540,6 +540,20 @@
       "of": 646,
       "text": "87837839",
       "faults": []
+    },
+    {
+      "page": "hist/budynok-slovo",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 646,
+      "text": "2586398b",
+      "ids": "366dd10b",
+      "faults": []
     }
   ],
   "sentences": {
@@ -561,7 +575,7 @@
     "sections 10": "1946bb04 ec1acbc6 34969e52 8736153f 75b133d7 595493e2 2e58f2cc 8ecbb86b df0c2066 58090c16 fd3821ce b0eebc59 df089ac5 f9197a72 289901d6 8575638d 7fe0171d f2938b4c a4b79e3c c4911076 480526ac 21ef9f9b 513832e2 dc5cb12d 2bd8d966 e5e52287 c309afc3 d2e6f4c8 9caf1e25 f5f02aaf 8eefdc0b 38cbf586 5b5ba413 7af5b937 980a7d7d 37300f6b dfe3b829 3de52a55 c9a60967 6dfc49ea 8a517dac",
     "sections 11": "76755420 ff67e013 b751cbe5 d1151ab6 99f15f46 6a162a2c 3d3a066b 61fdd277 27da6f99 2dfc000c 04215d2c 88533b45 ac355785 b641debb 70058ddc 0ea5c1b3 6eaa7ad2 cd317a41 629523f2 966c31e3 676745c8 7b19f554 f02cb168 bfc2d3fc 71ea7fb7 cbc8429d 3a1e14b2 5e5ef963 8319f09e f6ff5904 b407c2fc c1b122f6",
     "sections 12": "bd5ce4e5 4971644b bc79df3d fd330505 32c22ec9 f1afdfa6 8f26ef50 6c173d9d 49c4dc61 fcdbb852 cd2fd6ce afa2ad43 28d712ba 04734647 7020a0e0 34b40ee3 88bf7d65 2e367539 30f2215f 8ea353d3 08fc4c4f 288c773d f6ff9eaf 0687211c 9ed1a937 c31a026e 4e52c6bd 5e938469",
-    "sections 13": "6516bde6 a8feae52 7cd8765c b6dc7614 253f817a 32ea04ad a14a094e f9b683b3 ee21564c 677d0fde 96c00ca5 228b69c3 2e01b260 cb3f2ce6 2f0e573f",
+    "sections 13": "366dd10b a8feae52 7cd8765c b6dc7614 253f817a 32ea04ad a14a094e f9b683b3 ee21564c 677d0fde 96c00ca5 228b69c3 2e01b260 cb3f2ce6 2f0e573f",
     "sections 14": "c9c1ac8b a40ad436 ab79c28b 24a48815 119f5a62 37bb00ee 064bd3f1 2724327c 1e74b612 095397d1 7183ead8 c1155743 f5f3993b 81cd33d3 c90f3d22 8bdd47fa b1ccd735 3fb0de94 eacd9d35 2f74a518 d84e9abc",
     "sections 15": "94bfb837 f2b1f98d 981ef249 bd593d35 4b555582 31df46ec 257e9036 8e05d6e0 9512ca4b 186b1378 370abb63 04373e83 ed9ed733 b5612695 8099d48e 14f5c418 2b4e23da ac0d4459 cf1ef16d 5cd66a0a a37e7699 1d8999f7 9ade52ec 03453a3a 4aa1ea07 88895820 e972d3d8 a42fc933 c5becf11 c50297a7 8b3eb9f4 3eac57e8 cb512465 3bf17fc5 09e0a301 b2b676ec",
     "sections 16": "60325ba5 766cbce8 f4e438c8 8a72c08d 4e8445f3 683adb4a b81de3fd 0f8174b3 319deb46 09bdbf3d ad4119f5 be5ce6e5 6f6adfd9 bf5d60e5 9f69d745 6a2d8ce4 e245eba8 115db95a 6d1ab80c 938044df c97cb70f 3411c205 cc1240b9 edf29ba1 aaf21aad 0cdb5217 e684c42c 222a1188 eff510e5 b21b72d8 55f68214 f8aafbba 72f7c409 e4ee7b2b",
