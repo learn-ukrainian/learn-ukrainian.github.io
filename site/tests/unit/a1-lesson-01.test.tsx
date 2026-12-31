@@ -159,10 +159,26 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(own.filter((file) => kept.includes(file))).toEqual([]);
     // Keep the published edition's sound set intact. Each additional file must have
     // both a trial reference and a record in the lesson's register.
-    const register = readFileSync(resolve(__dirname, '../../../plans/a1-course/lessons/lesson-01/recordings.tsv'), 'utf8');
-    const trial = Object.values(paths).filter(url => url.startsWith('/audio/a1/lesson-01/') &&
-      !own.includes(url.split('/').pop()!) && !kept.includes(url.split('/').pop()!) && register.includes(url.slice(1) + '\t'));
-    expect([...own, ...kept, ...trial.map(url => url.split('/').pop()!)].sort()).toEqual(files);
+    const trial = Object.entries(paths).filter(([, url]) => url.startsWith('/audio/a1/lesson-01/') &&
+      !own.includes(url.split('/').pop()!) && !kept.includes(url.split('/').pop()!));
+    const directory = resolve(__dirname, '../../../plans/a1-course/lessons/lesson-01');
+    const voices = readFileSync(resolve(directory, 'voices.tsv'), 'utf8').trimEnd().split('\n').map(line => line.split('\t'));
+    const takes = readFileSync(resolve(directory, 'recordings.tsv'), 'utf8').trimEnd().split('\n').map(line => line.split('\t'));
+    for (const [id, url] of trial) {
+      const row = voices.find(([key]) => key === id);
+      expect(row, id).toBeDefined();
+      if (row?.[2] === 'Anna Ohoiko') {
+        expect(row[3], id).toMatch(/^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/);
+      } else if (row?.[3]?.startsWith('https://commons.wikimedia.org/wiki/File:')) {
+        expect(row[2], id).toBeTruthy();
+        expect(row[6], id).toMatch(/^https:\/\/creativecommons\.org\/licenses\/by/);
+      } else {
+        expect(row?.[2], id).toMatch(/^computer-/);
+        const data = readFileSync(resolve(__dirname, '../../public' + url));
+        expect(takes.find(([file]) => file === url.slice(1))?.[1], id).toBe(createHash('sha256').update(data).digest('hex'));
+      }
+    }
+    expect([...own, ...kept, ...trial.map(([, url]) => url.split('/').pop()!)].sort()).toEqual(files);
     // The learner hears only Anna Ohoiko and the two computer voices. Other people read in the files kept for other lessons.
     const heard = Object.entries(recordings).filter(([key]) => !(key in forOtherLessons));
     expect([...new Set(heard.flatMap(([, { voice }]) => voice.split(' and ')))].sort()).toEqual(['anna', 'computer-Leda', 'computer-Puck']);
@@ -926,6 +942,22 @@ describe('Spoken lesson 1', () => {
     fireEvent.click(screen.getByRole('button', { name: letter.word.uk }));
     expect(container.querySelector('iframe')).toBeNull();
     expect(takes.at(-1)!.url).toBe(paths.mama);
+  });
+
+  test.each([
+    ['А', words.a, lines.aYes, 'anna-a'],
+    ['О', words.o, lines.oDad, 'anna-o'],
+    ['У', words.u, lines.uHere, 'anna-u'],
+  ] as const)('the %s card, hidden question and drill all play the same isolated vowel by Anna Ohoiko', (upper, vowel, drill, file) => {
+    render(<Speech files={paths} words={vocabulary}>
+      <Card letter={letters.find(letter => letter.upper === upper)!} />
+      <Question number={1} heard={reading(vowel)} options={['а', 'о', 'у']} answer={'аоу'.indexOf(vowel.uk)} />
+      <Turn exchange={reading(drill)} />
+    </Speech>);
+    fireEvent.click(screen.getByRole('button', { name: 'Play ' + vowel.uk }));
+    fireEvent.click(screen.getByRole('button', { name: 'Narrator. Play the prompt' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play ' + drill.uk }));
+    expect(takes.map(take => take.url)).toEqual(Array(3).fill('/audio/a1/lesson-01/' + file + '.mp3'));
   });
 
   test('the optional soft-sign card plays a word containing the softened consonant and the handwritten prompt hides its spelling', () => {

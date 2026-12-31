@@ -140,7 +140,7 @@ function Names() {
     <ol><li>Ask his name.</li><li>After his answer, say you're pleased to meet him and introduce yourself.</li></ol>
     <p>Speak when 🎙️ lights up.</p>
     <Speaking learnerFirst firstGap="…?" prompts={[introduce.lines[1]]} gaps={['… …']} learner={learner} />
-    <Attempt label="I’ve replied · Show the model"><Conversation {...introduce} show={[0, 1, 2]} /></Attempt>
+    <Attempt><Conversation {...introduce} show={[0, 1, 2]} /></Attempt>
     <p>Did you start with {inline(w.how)} and give your own name instead of {inline(w.marta)}?</p>
   </section>;
 }
@@ -320,7 +320,7 @@ function Stress() {
     <div className="read" lang="uk"><p>тома́т　кака́о</p><p>кака́о　тома́т</p></div>
     <Attempt><Reader model clips={[l.food, l.reverseFood]} /></Attempt>
     <p>Did you hear two beats in {inline(w.tomato)} and three in {inline(w.cocoa)}?</p>
-    <p>You'll also hear another word for tomato. Just listen to it for now.</p>
+    <p>You can already read {inline(w.tomato)}. People usually say {inline(w.secondTomato)}. Just listen.</p>
     <Turn exchange={reading(w.secondTomato)} />
   </section>;
 }
@@ -378,7 +378,7 @@ function Location() {
       <Garden phone />
       <Speaking prompts={[phone.lines[0], phone.lines[2]]} gaps={['…', '…']} learner={learner} />
     </div>
-    <Attempt label="I’ve replied · Show the model"><Conversation {...phone} show={[0, 1, 2, 3]} /></Attempt>
+    <Attempt><Conversation {...phone} show={[0, 1, 2, 3]} /></Attempt>
     <p>{inline(w.yes, 'Так!')} works too. Can you give both full answers?</p>
   </section>;
 }
@@ -436,7 +436,7 @@ function YourTurn() {
       <Indoors solo />
       <Speaking prompts={[yours.lines[0], yours.lines[2], yours.lines[4]]} gaps={['…', '… …?', '…']} learner={learner} />
     </div>
-    <Attempt label="I’ve replied · Show the model">
+    <Attempt>
       <Conversation {...yours} show={[0, 1, 2, 3, 4, 5]} />
       <p>You can also ask {inline(l.askName)} without {inline(w.and, 'А')}.</p>
       <p>Check your three turns:</p>
@@ -446,7 +446,7 @@ function YourTurn() {
     <h3><Cue action="listen" heading /> · <Badge person={learner} /></h3>
     <p>One last greeting. This time it's your friend.</p>
     <Speaking prompts={[wave.lines[0]]} gaps={['…']} learner={learner} />
-    <Attempt label="I’ve replied · Show the model">
+    <Attempt>
       <Conversation {...wave} show={[0, 1]} />
     </Attempt>
     <p>You can now greet a friend, meet someone new, read a conversation and write your first Ukrainian sentences.</p>
@@ -471,14 +471,26 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
           <details>
             <summary>Recordings and videos</summary>
             <p>Letter videos and recordings by <a href="https://www.ukrainianlessons.com/">Anna Ohoiko</a>.</p>
+            <p>The everyday word for tomato comes from
+              <a href="https://www.ukrainianlessons.com/vocabulary-fruits-and-vegetables/"> Fruits and Vegetables</a> by Anna Ohoiko,
+              © Ukrainian Lessons. <a href="https://www.ukrainianlessons.com/terms-and-conditions/">Terms of use</a></p>
+            <p>Isolated vowels by Anna Ohoiko, Ukrainian Lessons Podcast</p>
+            <ul>
+              <li>{inline(w.a)} · <a href="https://www.ukrainianlessons.com/episode5/">Episode 5</a> (246.425–246.920 s)</li>
+              <li>{inline(w.o)} · <a href="https://www.ukrainianlessons.com/episode67/">Season 2, episode 67</a> (773.735–774.105 s)</li>
+              <li>{inline(w.u)} · <a href="https://www.ukrainianlessons.com/episode22/">Episode 22</a> (531.230–531.610 s)</li>
+            </ul>
             <p>Recordings from the Shtooka Project, converted to MP3 for the course.
               Halia Raptova and Nicolas Vion recorded
               <a href="https://commons.wikimedia.org/wiki/File:Uk-ґудзик.ogg"> button</a>,
-              <a href="https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg"> magazine</a> and
+              <a href="https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg"> magazine</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Uk-варіант.ogg"> option</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Uk-відвідувач.ogg"> visitor</a> and
               <a href="https://commons.wikimedia.org/wiki/File:Uk-мак.ogg"> poppy</a>.
               Zhenia Muzyka and Nicolas Vion recorded <a href="https://commons.wikimedia.org/wiki/File:Uk-Іван.ogg">Ivan</a>.
-              All four recordings are available on Wikimedia Commons under <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
-            <p>Tohaomg recorded <a href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav">Kyiv</a> for Lingua Libre.
+              All six recordings are available on Wikimedia Commons under <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
+            <p>Tohaomg recorded <a href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav">Kyiv</a> and
+              <a href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Марта.wav"> Marta</a> for Lingua Libre.
               Converted to MP3 from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
             <p>The computer-made voices are Achernar, Puck, Leda, Achird and Autonoe
               from <a href="https://ai.google.dev/gemini-api/docs/speech-generation">Google Gemini</a>.</p>

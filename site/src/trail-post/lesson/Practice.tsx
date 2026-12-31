@@ -97,10 +97,14 @@ export function BuildWord({ number, prompt, tiles, answer }: { number: number; p
 }
 
 /** Mount the model only after an attempt, including for assistive technology. */
-export function Attempt({ children, label = 'Show the model' }: { children: ReactNode; label?: string }) {
+export function Attempt({ children, answers = false, label }: {
+  children: ReactNode; answers?: boolean; label?: string;
+}) {
+  const showLabel = label ?? (answers ? 'Show correct answers' : 'Show a sample answer');
+  const hideLabel = answers ? 'Hide correct answers' : 'Hide sample answer';
   const [open, setOpen] = useState(false);
   return <div className="attempt">
-    <button type="button" className="action" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide the model' : label}</button>
+    <button type="button" className="action" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? hideLabel : showLabel}</button>
     {open && <div className="model">{children}</div>}
   </div>;
 }
