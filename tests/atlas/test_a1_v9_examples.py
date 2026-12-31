@@ -386,6 +386,16 @@ def test_rule2_sentence_word_bounds_and_noise_filters():
     assert examples.sentence_problem(readers, "Тепла УкрАЇНА чекає нас.", {"чекає"}) == "sentence_mixed_or_gapped"
 
 
+@pytest.mark.parametrize("hidden", ["", "\u00ad", "\ue088", "\u200b", "\x85"])
+def test_hidden_scan_characters_are_refused_from_a_book_and_from_a_dictionary(hidden: str):
+    """Defect class: a soft hyphen or a private-use character of a scan reaches the learner's page unseen."""
+    readers, text = _FakeReaders(), f"Тепла во{hidden}да тече швидко."
+    row = {"text": f"ВОДА. {text} (І. Франко).", "table": "sum20_articles"}
+    expected = "sentence_mixed_or_gapped" if hidden else None
+    assert examples.sentence_problem(readers, text, {"вода", "да"}) == expected
+    assert examples._dictionary_check(readers, row, text, 6, 6 + len(text), {"вода", "да"})[0] == expected
+
+
 def test_rule3_dictionary_tables_admit_authored_literal_quotes_and_label_mirror():
     """Defect class: valid СУМ-20 / mirror / ВТС authored quotations refused, or mirror/work labels lost."""
     quote = "Чиста вода тече в річці"
@@ -1392,3 +1402,119 @@ def test_name_examples_require_the_capitalized_target_and_do_not_excuse_unknown_
         assert examples.sentence_problem(readers, text.lower(), {form}) is not None
         assert examples.sentence_problem(readers, text, {"Львову"}) == "sentence_without_lexeme_form"
     assert examples.sentence_problem(readers, "Макси́м у свої́й кімна́ті.", {"кімнаті"}) == "sentence_not_a1_readable"
+
+
+VESUM_NAMES = {
+    "Києві": [{"lemma": "Київ", "tags": "noun:inanim:m:v_mis:prop:geo"}],
+    "києві": [],
+    "Мері": [{"lemma": "Мері", "tags": "noun:anim:f:v_naz:nv:prop:fname"}],
+    "мері": [{"lemma": "мер", "tags": "noun:anim:m:v_mis"}],
+    "Риби": [{"lemma": "Риби", "tags": "noun:inanim:p:v_naz:prop:geo"}],
+    "риби": [{"lemma": "риба", "tags": "noun:inanim:p:v_naz"}],
+    "Віри": [{"lemma": "Віра", "tags": "noun:anim:f:v_rod:prop:fname"}],
+    "віри": [{"lemma": "віра", "tags": "noun:inanim:f:v_rod"}],
+    "Егон": [],
+    "егон": [],
+    "Українець": [],
+    "кг": [{"lemma": "кг", "tags": "noun:inanim:m:v_naz:nv:abbr"}],
+    "ц": [{"lemma": "ц", "tags": "noun:inanim:m:v_naz:nv:abbr"}],
+}
+
+
+@pytest.mark.parametrize(
+    ("sentence", "readable"),
+    [
+        ("Ми купили хліб у Києві.", True),
+        ("Мері купила хліб.", True),  # мер stands only in an oblique case; Мері is the name's own form
+        ("Пан Егон купив хліб.", True),  # VESUM has the word in neither case
+        ("Ми купили 2 кг хліба.", True),
+        ("Ми купили 2 ц хліба.", False),  # a sign outside the closed list
+        ("Риби купили хліб.", False),  # an ordinary word with a capital only because it opens the sentence
+        ("Віри купили хліб.", False),
+        ("Мама сказала: «Риби купили хліб».", False),
+        ("Тут Українець купив хліб.", False),  # an ordinary word written with a capital
+        ("Егон купив хліб.", False),  # an unknown word at the start may be a damaged one
+    ],
+)
+def test_names_and_measure_signs_are_known_words_but_an_ordinary_word_is_not_a_name(sentence: str, readable: bool):
+    hard = {"мер": "C1", "риба": "C1", "віра": "C1", "українець": "B1", "егон": "C1", "ц": "C1"}
+    readers = _FakeReaders(vesum=VESUM_NAMES, puls=hard)
+    words = examples._words_to_know(readers, sentence, {"хліб", "хліба"})
+    assert (examples.level_problem(readers, words) is None) is readable
+
+
+def test_unknown_capitalised_word_stays_refused_in_a_learner_book_that_can_be_damaged():
+    readers = _FakeReaders(vesum=VESUM_NAMES)
+    assert examples.sentence_problem(readers, "Пан Егон купив хліб.", {"хліб"}) is None
+    assert (
+        examples.sentence_problem(readers, "Пан Егон купив хліб.", {"хліб"}, require_vesum_all=True)
+        == "sentence_unknown_vesum_word"
+    )
+
+
+ARTICLE = "ДЖМІЛЬ, я, ч. Комаха родини бджолиних."
+GLOSS = "Комаха родини бджолиних."
+
+
+def _marked(word: str = "джміль", *, recognisable: bool = False, **meaning: str) -> dict[str, Any]:
+    start = ARTICLE.index(GLOSS)
+    return {
+        "word": word,
+        "recognisable": recognisable,
+        "meaning": {
+            "lemma": "джміль",
+            "locator": f"sum20_articles:7 [{start}:{start + len(GLOSS)}]",
+            "definition_sha256": examples.text_sha256(GLOSS),
+            **meaning,
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    ("sentence", "level", "above", "reason"),
+    [
+        ("У хаті сидить джміль.", "B1", _marked(), None),
+        ("У хаті сидить джміль.", "C1", _marked(recognisable=True), None),
+        ("У хаті сидить джміль.", "C1", _marked(), "above_level_too_hard"),
+        ("У хаті сидить джміль.", "B1", None, "sentence_not_a1_readable"),
+        ("У хаті сидить старезний джміль.", "B1", _marked(), "above_level_word_mismatch"),
+        ("У хаті сидить стіл.", "B1", _marked(), "above_level_word_mismatch"),
+        ("У хаті сидить джміль.", "B1", _marked("старезний"), "above_level_word_mismatch"),
+        ("У хаті сидить джміль.", "B1", {"word": "джміль"}, "above_level_malformed"),
+        (
+            "У хаті сидить джміль.",
+            "B1",
+            {"word": "джміль", "recognisable": False},
+            "marked_word_meaning_missing",
+        ),
+        ("У хаті сидить джміль.", "B1", _marked(definition_sha256="0" * 64), "marked_word_meaning_changed"),
+        ("У хаті сидить джміль.", "B1", _marked(lemma="стіл"), "marked_word_meaning_changed"),
+        ("У хаті сидить джміль.", "B1", _marked(locator="sum20_articles:8 [14:38]"), "marked_word_meaning_changed"),
+    ],
+)
+def test_exactly_one_marked_word_above_a1_with_its_dictionary_meaning(sentence, level, above, reason):
+    readers = _FakeReaders(
+        rows={
+            ("textbooks", 1): _textbook_row(1, sentence),
+            ("sum20_articles", 7): (7, "ДЖМІЛЬ", ARTICLE, ""),
+            ("sum20_articles", 8): (8, "СТІЛ", ARTICLE, ""),
+        },
+        puls={"джміль": level, "старезний": "B1"},
+    )
+    passage = _textbook_passage(1, sentence, sentence)
+    pick = _approved_pick(sentence, passage)
+    if above is not None:
+        pick["above_level"] = above
+        pick["review"]["value_sha256"] = examples.review_value(CARD_ID, sentence, passage, SENSE, LINK, above)
+    got = examples.admit(readers, pick, CARD_ID, [SENSE], {"хаті"}, LINK)
+    assert got["reason"] == reason
+    if reason is None:
+        assert got["above_level"]["gloss"]["definition"] == GLOSS
+        beside = examples.admit(readers, pick, CARD_ID, [SENSE], {"хаті"}, LINK, has_readable_first=True)
+        assert beside["reason"] == "above_level_not_needed"
+        # The approval covers the marked word: it cannot be added to, or taken from, an approved sentence.
+        other = {**pick, "above_level": _marked(recognisable=not above["recognisable"])}
+        if level == "B1":
+            assert examples.admit(readers, other, CARD_ID, [SENSE], {"хаті"}, LINK)["reason"] == (
+                "admission_review_reopened"
+            )

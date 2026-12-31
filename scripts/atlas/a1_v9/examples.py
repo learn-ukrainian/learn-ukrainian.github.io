@@ -36,11 +36,12 @@ from __future__ import annotations
 
 import itertools
 import re
+import unicodedata
 from typing import Any
 
 from scripts.audit.llm_reviewer_dispatch import catalog_claude_reviewer
 
-from .paradigm import NONSTD, is_clean, tag_parts
+from .paradigm import NONSTD, is_clean, nonstandard, tag_parts
 from .sources import checked_tatoeba, digest, text_sha256
 
 ADMISSIONS = "registry/atlas/a1-v9/example-admissions.json"
@@ -92,6 +93,8 @@ UKRAINIAN_REVIEWERS = {
     _CLAUDE_REVIEWER: "anthropic",
 }
 FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
+MEASURE_SIGNS = frozenset({"г", "кг", "л", "мл", "см", "м", "км", "грн"})
+ULIF_GLOSS = "ulif_dictua_entries"
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
 SHA256_HEX = re.compile(r"[0-9a-f]{64}")
 
@@ -729,16 +732,103 @@ def a1_readable(readers: Any, words: list[str]) -> bool:
     return True
 
 
-def _vesum_known(readers: Any, words: list[str]) -> bool:
-    """Every word has at least one VESUM analysis (catches cut-short words like `проєк`, `клієн`)."""
-    return all(bool(readers.analyses(word)) for word in words)
+def _is_name(readers: Any, written: str, *, opens: bool) -> bool:
+    """A name: VESUM prints the capitalised spelling with a `prop` tag, or knows the word in neither case.
+
+    Where any word takes a capital (`opens`), an ordinary reading of the spelling wins («Віра», «Риби»),
+    unless it is only an oblique noun form while the name stands in its citation form («Київ» / кий).
+    """
+    lower = written.lower()
+    if written == lower:
+        return False
+    capital, ordinary = readers.analyses(written), [r for r in readers.analyses(lower) if is_clean(r["tags"])]
+    names = [r for r in capital if "prop" in tag_parts(r["tags"]) and not nonstandard(r["tags"])]
+    if not opens:
+        return bool(names) or not (capital or readers.analyses(lower))
+    if not ordinary:
+        return bool(names)
+    oblique = all(
+        tag_parts(r["tags"])[0] == "noun" and not {"pron", "v_naz"} & set(tag_parts(r["tags"])) for r in ordinary
+    )
+    return oblique and any(r["lemma"] == written for r in names)
 
 
-def _standard_spelling(readers: Any, words: list[str], forms: set[str]) -> bool:
+def _words_to_know(readers: Any, text: str, forms: set[str]) -> list[str]:
+    """The words the reader must know: all but the card's own forms, measure signs and names."""
+    plain_text = text.replace("\u0301", "")
+    out = []
+    for m in WORD.finditer(plain_text):
+        [written] = _written(m[0])
+        before = plain_text[: m.start()].rstrip(" —–-")
+        opens = not before or before[-1] in '.!?:«"“„'
+        if {written, written.lower()} & forms or written in MEASURE_SIGNS or _is_name(readers, written, opens=opens):
+            continue
+        out.append(written.lower())
+    return out
+
+
+def above_level_flag(raw: Any) -> dict[str, Any] | None:
+    """The recorded one word above the level, `{word, recognisable[, meaning]}`, or None when malformed."""
+    if not isinstance(raw, dict) or not set(raw) <= {"word", "recognisable", "meaning"}:
+        return None
+    word, meaning = raw.get("word"), raw.get("meaning")
+    if not isinstance(word, str) or _words(word) != [word] or type(raw.get("recognisable")) is not bool:
+        return None
+    if meaning is not None and not (
+        isinstance(meaning, dict)
+        and set(meaning) == {"lemma", "locator", "definition_sha256"}
+        and all(isinstance(v, str) and v for v in meaning.values())
+    ):
+        return None
+    return {k: v for k, v in raw.items() if v is not None}
+
+
+def level_problem(readers: Any, words: list[str], above: dict[str, Any] | None = None) -> str | None:
+    """Why `words` are too hard for A1, or None. `above` names the one word both readers let through."""
+    unknown = [w for w in words if not a1_readable(readers, [w])]
+    if above is None:
+        return "sentence_not_a1_readable" if unknown else None
+    if unknown != [above["word"]]:
+        return "above_level_word_mismatch"
+    lemmas = {r["lemma"] for r in readers.analyses(unknown[0]) if is_clean(r["tags"])}
+    if not lemmas:
+        return "sentence_not_standard_ukrainian"
+    if not above["recognisable"] and "B1" not in {readers.puls_level(lemma) for lemma in lemmas}:
+        return "above_level_too_hard"
+    return None
+
+
+def marked_word_gloss(readers: Any, above: dict[str, Any]) -> dict[str, Any] | None:
+    """The approved meaning of the marked word, read from УМІФ, СУМ-20 or ВТС as they stand today."""
+    from .decisions import parse_at
+
+    meaning = above["meaning"]
+    lemma, locator = meaning["lemma"], meaning["locator"]
+    if lemma not in {r["lemma"] for r in readers.analyses(above["word"]) if is_clean(r["tags"])}:
+        return None
+    source, text = ULIF_GLOSS, ""
+    if locator.startswith(f"{ULIF_GLOSS}:"):
+        for entry in readers.ulif_entries(lemma):
+            if locator == f"{ULIF_GLOSS}:{entry['id']} sense_gloss" and entry["status"] == "ok":
+                text = entry["gloss"]
+    elif (parsed := parse_at(locator)) and parsed[0] in DICT_TABLES:
+        source, row_id, (start, end) = parsed
+        row = passage_row(readers, row_id, source)
+        if row and in_example_corpus(row) and _words(row.get("headword") or row.get("word") or "") == [lemma]:
+            text = row["text"][start:end]
+    if not text or text_sha256(text) != meaning["definition_sha256"]:
+        return None
+    return {"lemma": lemma, "definition": text, "definition_locator": locator, "source": source}
+
+
+def _vesum_known(readers: Any, text: str) -> bool:
+    """VESUM has every word as written or in lower case (catches cut-short words like `проєк`, `клієн`)."""
+    return all(readers.analyses(word) or readers.analyses(word.lower()) for word in _written(text))
+
+
+def _standard_spelling(readers: Any, words: list[str]) -> bool:
     """Every word has a modern standard VESUM reading (no archaic, dialectal or nonstandard tag)."""
     for word in words:
-        if word in forms:
-            continue
         rows = readers.analyses(word)
         if not any(not (set(tag_parts(r["tags"])) & NONSTD) for r in rows):
             return False
@@ -802,14 +892,22 @@ def at_sentence_boundaries(chunk: str, start: int, end: int, *, learner_book: bo
     return not after or after[0] == "\n" or after[0] in '—–―-«"' or after[0].isupper()
 
 
+def _written(text: str) -> list[str]:
+    return [w.replace("’", "'").replace("ʼ", "'") for w in WORD.findall(text.replace("\u0301", ""))]
+
+
 def _words(text: str, forms: set[str] | None = None) -> list[str]:
     # Proper-name targets carry their source case. Other tokens keep the ordinary vocabulary checks.
-    written = [w.replace("’", "'").replace("ʼ", "'") for w in WORD.findall(text.replace("\u0301", ""))]
-    return [w if forms and w in forms else w.lower() for w in written]
+    return [w if forms and w in forms else w.lower() for w in _written(text)]
 
 
 def _wrap_problem(readers: Any, text: str) -> str | None:
-    """Validate single-paragraph printed line wraps; reject blank lines, two speakers, or verse."""
+    """Validate single-paragraph printed line wraps; reject blank lines, two speakers, or verse.
+
+    A control, format or private-use character left by a scan (a soft hyphen in «де|які») is refused too.
+    """
+    if any(unicodedata.category(c).startswith("C") for c in text.replace("\n", "")):
+        return "sentence_mixed_or_gapped"
     if "\n" not in text:
         return None
     if text.count("\n") > 2 or re.search(r"\n[ \t]*\n", text):
@@ -843,6 +941,7 @@ def sentence_problem(
     require_vesum_all: bool = False,
     allow_non_dialogue_question: bool = False,
     learner_book: bool = False,
+    above: dict[str, Any] | None = None,
 ) -> str | None:
     """Why a sentence cannot be an example, or None. `chunk`/`start` locate its position."""
     wrap_err = _wrap_problem(readers, text)
@@ -863,12 +962,14 @@ def sentence_problem(
         return "sentence_too_long"
     if not set(words) & forms:
         return "sentence_without_lexeme_form"
-    if require_vesum_all and not _vesum_known(readers, words):
+    if require_vesum_all and not _vesum_known(readers, normalized):
         return "sentence_unknown_vesum_word"
+    to_know = _words_to_know(readers, normalized, forms)
     if require_a1:
-        if not a1_readable(readers, [w for w in words if w not in forms]):
-            return "sentence_not_a1_readable"
-    elif not _standard_spelling(readers, words, forms):
+        level = level_problem(readers, to_know, above)
+        if level:
+            return level
+    elif not _standard_spelling(readers, to_know):
         return "sentence_not_standard_ukrainian"
     if chunk is not None and start is not None:
         if not at_sentence_boundaries(chunk, start, start + len(text), learner_book=learner_book):
@@ -964,10 +1065,10 @@ def _dictionary_check(
         return "sentence_too_long", author, work, False
     if not set(words) & forms:
         return "sentence_without_lexeme_form", author, work, False
-    if not _standard_spelling(readers, words, forms):
+    to_know = _words_to_know(readers, normalized, forms)
+    if not _standard_spelling(readers, to_know):
         return "sentence_not_standard_ukrainian", author, work, False
-    is_a1 = a1_readable(readers, [w for w in words if w not in forms])
-    return None, author, work, is_a1
+    return None, author, work, a1_readable(readers, to_know)
 
 
 # ---------------------------------------------------------------------- Candidates & admission
@@ -1045,11 +1146,20 @@ def meaning_form_link(identity: dict[str, Any]) -> str:
     )
 
 
-def review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[str, Any], link: str) -> str:
+def review_value(
+    card_id: str,
+    text: str,
+    passage: dict[str, Any],
+    sense: dict[str, Any],
+    link: str,
+    above_level: dict[str, Any] | None = None,
+) -> str:
     """The digest an independent review approves: example, passage, card, sense and the meaning-to-forms
-    link together (design §6.A.5: an example depends on its sense and on the meaning-to-forms link)."""
+    link together (design §6.A.5: an example depends on its sense and on the meaning-to-forms link).
+    The word above the level joins only when there is one, so earlier approvals keep their digest."""
     return digest(
         {
+            **({"above_level": above_level} if above_level is not None else {}),
             "card_id": card_id,
             "meaning_form_link_sha256": link,
             "text": text,
@@ -1119,6 +1229,13 @@ def admit(
     dict_author: str | None = None
     dict_work: str | None = None
     literature_second = False
+    above: dict[str, Any] | None = None
+    if admission.get("above_level") is not None:
+        above = above_level_flag(admission["above_level"])
+        if above is None:
+            return pending("above_level_malformed")
+        if has_readable_first:
+            return pending("above_level_not_needed")
 
     if table == "tatoeba":
         if has_approved_book:
@@ -1127,7 +1244,7 @@ def admit(
             return pending("tatoeba_wrong_sense")
         if admission.get("pair") or span != [0, len(row["text"])] or any(type(x) is not int for x in span):
             return pending("tatoeba_whole_sentence_required")
-        problem = sentence_problem(readers, text, forms, require_vesum_all=True)
+        problem = sentence_problem(readers, text, forms, require_vesum_all=True, above=above)
         if problem:
             return pending(problem)
     elif table == "textbooks":
@@ -1146,6 +1263,7 @@ def admit(
             start=start,
             require_vesum_all=is_learner_book,
             learner_book=is_learner_book,
+            above=above,
         )
         if problem:
             return pending(problem)
@@ -1153,10 +1271,6 @@ def admit(
         problem, dict_author, dict_work, is_a1 = _dictionary_check(readers, row, text, start, end, forms)
         if problem:
             return pending(problem)
-        if not is_a1:
-            if not has_readable_first:
-                return pending("literature_example_requires_readable_first")
-            literature_second = True
     else:
         # literary_texts (modern prose/fable with named Ukrainian author and work).
         if _has_verse_break(readers, text):
@@ -1166,15 +1280,27 @@ def admit(
         )
         if problem:
             return pending(problem)
-        words = _words(text, forms)
-        if not a1_readable(readers, [w for w in words if w not in forms]):
+        is_a1 = a1_readable(readers, _words_to_know(readers, display_text(text), forms))
+    if table not in ("textbooks", "tatoeba"):
+        if above is not None:
+            problem = level_problem(readers, _words_to_know(readers, display_text(text), forms), above)
+            if problem:
+                return pending(problem)
+        elif not is_a1:
             if not has_readable_first:
                 return pending("literature_example_requires_readable_first")
             literature_second = True
+    gloss = None
+    if above is not None:
+        if "meaning" not in above:
+            return pending("marked_word_meaning_missing")
+        gloss = marked_word_gloss(readers, above)
+        if gloss is None:
+            return pending("marked_word_meaning_changed")
 
     if sense is None or not sense["definition"]:
         return pending("admission_sense_missing")
-    value = review_value(card_id, text, passage, sense, link)
+    value = review_value(card_id, text, passage, sense, link, above)
     review = admission.get("review") or {}
     contributor = admission.get("contributor") or {}
     contributor_model = str(contributor.get("model") or "").strip()
@@ -1227,6 +1353,8 @@ def admit(
     elif table == "literary_texts":
         out["author"] = row["author"].strip()
         out["work"] = row["work"].strip()
+    if above is not None:
+        out["above_level"] = {**above, "gloss": gloss}
     if literature_second:
         out["label"] = "literature"
     return out
