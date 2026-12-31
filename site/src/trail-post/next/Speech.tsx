@@ -102,21 +102,21 @@ export function Play({
         </button>
         {playing && (
           <span className="letter-video" data-ui="">
-            {navigator.onLine ? (
-              <>
-                <iframe
-                  title={clip.voice + ' · Letter video'}
-                  src={'https://www.youtube-nocookie.com/embed/' + clip.id.slice(6) + '?' + params}
-                  allow="autoplay; fullscreen"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-                <a target="_blank" rel="noreferrer" href={clip.source}>
-                  Video · {clip.voice} ↗
-                </a>
-              </>
-            ) : (
+            {!navigator.onLine ? (
               <span role="status">This video needs an internet connection.</span>
+            ) : location.protocol === 'file:' ? (
+              <span role="status">Open this video on YouTube. </span>
+            ) : (
+              <iframe
+                title={clip.voice + ' · Letter video'}
+                src={'https://www.youtube-nocookie.com/embed/' + clip.id.slice(6) + '?' + params}
+                allow="autoplay; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             )}
+            <a target="_blank" rel="noreferrer" href={clip.source}>
+              Video · {clip.voice} ↗
+            </a>
           </span>
         )}
       </>

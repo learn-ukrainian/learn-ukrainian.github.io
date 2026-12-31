@@ -241,3 +241,19 @@ it('reads the handwritten note without naming the drink in the picture descripti
   expect(view.queryByRole('img', { name: /cocoa/i })).toBeNull();
   expect(view.getByRole('img', { name: /Какао тут.*Тато/ })).toBeTruthy();
 });
+
+it('offers the original video link without a broken embedded player when opened from disk', () => {
+  vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(true);
+  vi.stubGlobal('location', { protocol: 'file:' });
+  const { visit } = open();
+  visit(467);
+  const letter = find('#line-477 button');
+  expect(find('#line-477 a')).toBeNull();
+  fireEvent.click(letter);
+  expect(find('iframe')).toBeNull();
+  expect(find('#line-477 a').getAttribute('href')).toBe(
+    'https://www.youtube.com/watch?v=Ez95H4ibuJo',
+  );
+  fireEvent.click(letter);
+  expect(find('#line-477 a')).toBeNull();
+});
