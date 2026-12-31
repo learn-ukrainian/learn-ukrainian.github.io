@@ -1,0 +1,229 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "Це вхід?",
+     "en": "Is this the entrance?",
+     "line": "Це вхід?",
+     "picture": ""
+    },
+    {
+     "uk": "Ні, це ви́хід.",
+     "en": "No, it's the exit.",
+     "line": "Ні, це ви́хід.",
+     "picture": ""
+    },
+    {
+     "uk": "Вхід там.",
+     "en": "The entrance is over there.",
+     "line": "Вхід там.",
+     "picture": ""
+    },
+    {
+     "uk": "Де вхід?",
+     "en": "Where's the entrance?",
+     "line": "Де вхід?",
+     "picture": ""
+    },
+    {
+     "uk": "Де ви́хід?",
+     "en": "Where's the exit?",
+     "line": "Де ви́хід?",
+     "picture": ""
+    },
+    {
+     "uk": "Де метро́?",
+     "en": "Where's the subway?",
+     "line": "Де метро́?",
+     "picture": ""
+    },
+    {
+     "uk": "Де туале́т?",
+     "en": "Where's the restroom?",
+     "line": "Де туале́т?",
+     "picture": ""
+    },
+    {
+     "uk": "Туале́т там.",
+     "en": "The restroom is over there.",
+     "line": "Туале́т там.",
+     "picture": "The door at the end of the hall"
+    },
+    {
+     "uk": "Тут відчи́нено?",
+     "en": "Is it open here?",
+     "line": "Тут відчи́нено?",
+     "picture": ""
+    },
+    {
+     "uk": "Ні, зачи́нено.",
+     "en": "No, it's closed.",
+     "line": "Ні, зачи́нено.",
+     "picture": ""
+    },
+    {
+     "uk": "Відчи́нено?",
+     "en": "Is it open?",
+     "line": "Відчи́нено?",
+     "picture": ""
+    },
+    {
+     "uk": "Так, відчи́нено.",
+     "en": "Yes, it's open.",
+     "line": "Так, відчи́нено.",
+     "picture": ""
+    },
+    {
+     "uk": "Зачи́нено?",
+     "en": "Is it closed?",
+     "line": "Зачи́нено?",
+     "picture": ""
+    },
+    {
+     "uk": "Відчи́нено!",
+     "en": "It's open! (happy)",
+     "line": "Відчи́нено!",
+     "picture": "Marta looking relieved"
+    },
+    {
+     "uk": "Зачи́нено!",
+     "en": "It's closed! (disappointed)",
+     "line": "Зачи́нено!",
+     "picture": ""
+    },
+    {
+     "uk": "Ви́хід там.",
+     "en": "The exit is over there.",
+     "line": "Ви́хід там.",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "вхід",
+     "en": "entrance",
+     "line": "Вхід.",
+     "picture": "The person going into the building"
+    },
+    {
+     "uk": "ви́хід",
+     "en": "exit",
+     "line": "Ви́хід.",
+     "picture": "The person leaving the building"
+    },
+    {
+     "uk": "метро́",
+     "en": "metro / subway",
+     "line": "Метро́.",
+     "picture": "The train at the underground platform"
+    },
+    {
+     "uk": "туале́т",
+     "en": "toilet / restroom",
+     "line": "Туале́т.",
+     "picture": "The door with the restroom symbols"
+    },
+    {
+     "uk": "рестора́н",
+     "en": "restaurant",
+     "line": "Рестора́н.",
+     "picture": "The tables and the waiter"
+    },
+    {
+     "uk": "відчи́нено",
+     "en": "open",
+     "line": "Відчи́нено.",
+     "picture": "The shop serving customers"
+    },
+    {
+     "uk": "зачи́нено",
+     "en": "closed",
+     "line": "Зачи́нено.",
+     "picture": "The shop with the shutters down"
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "Ува́га!",
+     "en": "Attention!",
+     "line": "Ува́га! Не кури́ти!",
+     "picture": ""
+    },
+    {
+     "uk": "Не кури́ти!",
+     "en": "No smoking!",
+     "line": "Ува́га! Не кури́ти!",
+     "picture": "The crossed-out cigarette"
+    },
+    {
+     "uk": "Не пали́ти!",
+     "en": "No smoking!",
+     "line": "Не пали́ти!",
+     "picture": "The same crossed-out cigarette"
+    }
+   ]
+  },
+  {
+   "title": "Words in our conversation",
+   "items": [
+    {
+     "uk": "де",
+     "en": "where",
+     "line": "Де вхід?",
+     "picture": ""
+    },
+    {
+     "uk": "кури́ти",
+     "en": "to smoke",
+     "line": "Ува́га! Не кури́ти!",
+     "picture": ""
+    },
+    {
+     "uk": "пали́ти",
+     "en": "to smoke (on these signs)",
+     "line": "Не пали́ти!",
+     "picture": ""
+    },
+    {
+     "uk": "не",
+     "en": "don't (on a warning sign)",
+     "line": "Не пали́ти!",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "Instructions I understand",
+   "items": [
+    {
+     "uk": "Ви́беріть.",
+     "en": "Choose.",
+     "line": "",
+     "picture": ""
+    },
+    {
+     "uk": "Запита́йте.",
+     "en": "Ask a question.",
+     "line": "",
+     "picture": ""
+    },
+    {
+     "uk": "Відповіда́йте.",
+     "en": "Answer.",
+     "line": "",
+     "picture": ""
+    }
+   ]
+  }
+ ]
+}
