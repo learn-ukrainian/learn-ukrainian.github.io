@@ -13,8 +13,6 @@ const ALLOWED_DICTIONARY_TABLES = new Set([
   'sum20_mirror_articles',
   'slovnyk_me_entries',
 ]);
-/** Forms after a preposition («до ме́не»), printed by the source that the rule names. */
-const PREPOSITIONAL_RULES = new Set(['ulif_prepositional_variant', 'pravopys_2019_109']);
 /** ULIF does not print this slot: an optional form is shown unmarked with a note, a required one is refused. */
 export const A1_V9_STRESS_NOT_ATTESTED = 'unresolved:ulif_slot_omitted';
 const SHA256_RE = /^[0-9a-f]{64}$/;
@@ -215,8 +213,9 @@ function isSha256(value: unknown): value is string {
   return typeof value === 'string' && SHA256_RE.test(value);
 }
 
+/** A form after a preposition («до ме́не»), as ULIF prints it beside the bare form. */
 export const isA1V9PrepositionalForm = (item: A1V9FormItem) =>
-  item.origin === 'synthesized' && PREPOSITIONAL_RULES.has(item.rule ?? '') && isNonEmptyString(item.condition);
+  item.origin === 'synthesized' && item.rule === 'ulif_prepositional_variant' && isNonEmptyString(item.condition);
 
 /** Validate that one exported A1 v9 card retains verified sources for every field. */
 export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {

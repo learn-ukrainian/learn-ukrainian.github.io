@@ -43,9 +43,6 @@ from .words import WORDS_FILE, normalize_key
 SITE_CARDS_SCHEMA = "a1-v9-site-cards.v1"
 SITE_CARDS_FILE = "site/src/data/a1-v9-word-cards.json"
 ALLOWED_DICTIONARY_SOURCES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
-# Forms after a preposition (`до ме́не`) stand in an attested cell; each rule names the source that prints them.
-PREPOSITIONAL_RULE_EVIDENCE = {"ulif_prepositional_variant": "ulif_forms:", "pravopys_2019_109": "pravopys_2019_109"}
-
 STRESS_NOT_ATTESTED = "unresolved:ulif_slot_omitted"
 
 
@@ -144,16 +141,18 @@ def _valid_cross_reference(sense: dict[str, Any], own_pos: str | None) -> None:
 
 
 def _is_sourced_prepositional_form(form: dict[str, Any], forms: list[dict[str, Any]]) -> bool:
-    """`до ме́не` beside VESUM's `мене`: the rule, its own evidence and the VESUM form must all be there."""
-    needed = PREPOSITIONAL_RULE_EVIDENCE.get(str(form.get("rule") or ""))
-    readings = (form.get("stress") or {}).get("readings") or []
+    """`до ме́не` beside VESUM's `мене`: the rule, the ULIF row and the VESUM form must all be there."""
+    stress = form.get("stress") or {}
+    # Правопис prints `до се́бе`, ULIF `до́ себе`: the page has no place for both, so the card waits.
+    require(not stress.get("source_disagreement"), "form_stress_sources_disagree")
+    readings = stress.get("readings") or []
     base = str(form["plain"]).rsplit(" ", 1)[-1]
     return bool(
         form.get("origin") == "synthesized"
-        and needed
+        and form.get("rule") == "ulif_prepositional_variant"
         and _nonempty_str(form.get("condition"))
         and readings
-        and all(any(str(ev).startswith(needed) for ev in reading.get("evidence") or []) for reading in readings)
+        and all(any(str(ev).startswith("ulif_forms:") for ev in reading.get("evidence") or []) for reading in readings)
         and any(other.get("origin") == "vesum" and other.get("plain") == base for other in forms)
     )
 

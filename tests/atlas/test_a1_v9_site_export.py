@@ -230,6 +230,14 @@ def test_a_form_after_a_preposition_needs_its_rule_and_its_evidence(change: dict
         site_export.validate_finished_card_sources(record)
 
 
+def test_a_form_whose_stress_the_sources_dispute_is_refused() -> None:
+    """Defect class: `себе` reaches the page with «до се́бе» alone, although ULIF prints «до́ себе»."""
+    record = _pronoun()
+    _cell(record)["forms"][1]["stress"]["source_disagreement"] = {"ulif_readings": ["до́ себе"]}
+    with pytest.raises(Refusal, match="form_stress_sources_disagree"):
+        site_export.validate_finished_card_sources(record)
+
+
 def test_only_an_optional_form_may_stand_without_an_attested_stress() -> None:
     """Defect class: `почитано` refuses the whole card, gets a guessed stress or loses its mark as unattested,
     or a required form passes without a stress."""

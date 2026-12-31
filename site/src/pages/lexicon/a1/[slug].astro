@@ -56,15 +56,11 @@ function meaningSources({ meaning }: A1V9SiteCard): string {
 
 function formsSourceText(card: A1V9SiteCard): string {
   const cells = card.forms.tables.flatMap((table) => table.rows.flatMap((row) => row.cells));
-  const prepositional = cells.flatMap((cell) => cell.forms).filter(isA1V9PrepositionalForm);
   const parts = ['ВЕСУМ (Великий електронний словник української мови)'];
   if (cells.some((cell) => cell.state === 'synthesized')) {
     parts.push('складені й аналітичні форми — за Українським правописом (2019)');
   }
-  if (prepositional.length > 0) {
-    const byPravopys = prepositional.some((form) => form.rule === 'pravopys_2019_109');
-    parts.push(`форми з прийменником — за ${byPravopys ? 'Українським правописом (2019)' : 'УМІФ'}`);
-  }
+  if (cells.some((cell) => cell.forms.some(isA1V9PrepositionalForm))) parts.push('форми з прийменником — за УМІФ');
   return parts.join('; ');
 }
 
