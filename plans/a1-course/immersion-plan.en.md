@@ -24,7 +24,7 @@ No part of a lesson switches to Ukrainian just because the level is ending.
 - **English is visible on the page of every lesson until the end of the level.** In a regular lesson, the topic, the explanation of new material and the word meanings are in English. In a review, the same page has a self-check in both languages.
 - **The share does not have to grow.** The limit in stage 4 is lower than in stage 3, because Anna Ohoiko's own share is also lower in this stretch.
 - **The word list with translations is included** when the program calculates the share.
-- **If the program shows that the share is too small,** the author first shortens the English explanation. Then the author adds a line to the scene or a sentence to an exercise. The explanation itself does not disappear.
+- **If the program shows that the share is too small,** the author adds a line to the scene or a sentence to an exercise. If an explanation is wrong or sounds awkward, the author replaces it with a better one so the learner never goes without an explanation.
 - **A phrase can be given before its grammar.** It is then translated as a whole, without breaking down its forms (versions of a word).
 
 ### Review
