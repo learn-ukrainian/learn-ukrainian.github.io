@@ -1,0 +1,224 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "Що це?",
+     "en": "What's this?",
+     "line": "Що це?",
+     "picture": "The bowl of soup in the menu"
+    },
+    {
+     "uk": "Це борщ.",
+     "en": "It's borshch.",
+     "line": "Це борщ.",
+     "picture": "The bowl of red borshch"
+    },
+    {
+     "uk": "Хто це?",
+     "en": "Who’s this?",
+     "line": "Хто це?",
+     "picture": "The portrait and the cat"
+    },
+    {
+     "uk": "Ще?",
+     "en": "More?",
+     "line": "Ще?",
+     "picture": "The jug above the nearly empty glass"
+    },
+    {
+     "uk": "Так, будь ла́ска!",
+     "en": "Yes, please!",
+     "line": "Так, будь ла́ска!",
+     "picture": "The outstretched glass"
+    },
+    {
+     "uk": "Ні, дя́кую!",
+     "en": "No, thank you!",
+     "line": "Ні, дя́кую!",
+     "picture": "The hand covering the glass"
+    },
+    {
+     "uk": "Ще, будь ла́ска!",
+     "en": "More, please!",
+     "line": "Ще, будь ла́ска!",
+     "picture": "The empty glass and the jug"
+    },
+    {
+     "uk": "Це фо́то.",
+     "en": "It's a photo.",
+     "line": "Це фо́то.",
+     "picture": "The paper photo"
+    },
+    {
+     "uk": "Де кафе́?",
+     "en": "Where's the café?",
+     "line": "Де кафе́?",
+     "picture": ""
+    },
+    {
+     "uk": "Кафе́ там.",
+     "en": "The café's over there.",
+     "line": "Кафе́ там.",
+     "picture": "The café in the street photo"
+    },
+    {
+     "uk": "Повторі́ть, будь ла́ска!",
+     "en": "Please say that again. (polite)",
+     "line": "Повторі́ть, будь ла́ска!",
+     "picture": ""
+    },
+    {
+     "uk": "Ду́же дя́кую!",
+     "en": "Thank you very much!",
+     "line": "Ду́же дя́кую!",
+     "picture": ""
+    },
+    {
+     "uk": "Добра́ніч!",
+     "en": "Good night! (at bedtime or when parting for the night)",
+     "line": "Добра́ніч!",
+     "picture": "The friends ending their bedtime video call"
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "що",
+     "en": "what",
+     "line": "Що.",
+     "picture": ""
+    },
+    {
+     "uk": "борщ",
+     "en": "borshch, a traditional Ukrainian beetroot soup",
+     "line": "Борщ.",
+     "picture": "The bowl of red soup with sour cream"
+    },
+    {
+     "uk": "хто",
+     "en": "who (also for animals)",
+     "line": "Хто це?",
+     "picture": ""
+    },
+    {
+     "uk": "ще",
+     "en": "more",
+     "line": "Ще?",
+     "picture": "The jug of juice"
+    },
+    {
+     "uk": "фо́то",
+     "en": "photo",
+     "line": "Фо́то.",
+     "picture": "The paper photo"
+    },
+    {
+     "uk": "телефо́н",
+     "en": "phone",
+     "line": "Телефо́н.",
+     "picture": "The mobile phone"
+    },
+    {
+     "uk": "кафе́",
+     "en": "café",
+     "line": "Кафе́.",
+     "picture": "The café with tables and cups"
+    },
+    {
+     "uk": "ім’я́",
+     "en": "name, first name",
+     "line": "Ім’я́.",
+     "picture": "The name card"
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "сло́во",
+     "en": "word",
+     "line": "Сло́во.",
+     "picture": ""
+    },
+    {
+     "uk": "ґа́нок",
+     "en": "porch, the platform at the entrance to a house",
+     "line": "Ґа́нок.",
+     "picture": "The porch of the house"
+    },
+    {
+     "uk": "алфа́віт",
+     "en": "alphabet (also алфаві́т)",
+     "line": "Алфа́віт.",
+     "picture": "The chart of all 33 letters"
+    },
+    {
+     "uk": "лі́тера",
+     "en": "letter",
+     "line": "Лі́тера.",
+     "picture": "One box in the alphabet chart"
+    },
+    {
+     "uk": "звук",
+     "en": "sound",
+     "line": "Звук.",
+     "picture": ""
+    },
+    {
+     "uk": "А хто ще?",
+     "en": "And who else?",
+     "line": "А хто ще?",
+     "picture": "The contact list on the phone"
+    },
+    {
+     "uk": "джем",
+     "en": "jam",
+     "line": "Джем.",
+     "picture": "The open jar of fruit jam"
+    },
+    {
+     "uk": "дзвін",
+     "en": "bell",
+     "line": "Дзвін.",
+     "picture": "The large metal bell"
+    },
+    {
+     "uk": "ґу́дзик",
+     "en": "button on clothing",
+     "line": "Ґу́дзик.",
+     "picture": "The four-hole button on the coat sleeve"
+    },
+    {
+     "uk": "м’яч",
+     "en": "ball",
+     "line": "М’яч.",
+     "picture": "The ball beside the cat"
+    },
+    {
+     "uk": "Письмо́ від руки́",
+     "en": "handwriting",
+     "line": "",
+     "picture": "The handwritten photo captions"
+    }
+   ]
+  },
+  {
+   "title": "Words in our conversation",
+   "items": [
+    {
+     "uk": "ще",
+     "en": "else (in “who else?”)",
+     "line": "А хто ще?",
+     "picture": ""
+    }
+   ]
+  }
+ ]
+}

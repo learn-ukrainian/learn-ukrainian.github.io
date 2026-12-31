@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { letterRows, stressChoices } from '@site/src/data/a1/lessons/lesson-06/practice';
 import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-06/lesson';
 import { findPhrases, recordingOf } from '@site/src/components/phrases';
 import { parseProse, soundsForEveryText, type LessonExercise } from '@site/src/trail-post/lesson/lesson';
@@ -142,5 +143,22 @@ describe('The magazine picture index', () => {
     expect(models).toEqual(task(5, 'picture-to-letter').items!.map(i => i.answer.toUpperCase() + ' ' + i.answer));
     expect(practice.lines).toEqual(expect.arrayContaining([...models, ...before.guide.words]));
     expect(practice.lines.at(-1)).toBe(practice.copy);
+  });
+});
+
+describe('The new lesson 6 practice', () => {
+  test('each row can be solved with the supplied tiles in Ukrainian alphabetical order', () => {
+    const alphabet = new Intl.Collator('uk');
+    for (const [tiles, answer] of letterRows) {
+      expect([...tiles].sort(alphabet.compare).join('')).toBe(answer);
+    }
+  });
+
+  test('only the stressed occurrence of a repeated vowel is accepted, even when the word ends in punctuation', () => {
+    for (const [text, position] of [['фо́то', 1], ['Добра́ніч!', 4], ['ім’я́', 3], ['телефо́н', 5]] as const) {
+      const row = stressChoices(text);
+      expect(row.map(o => o.letter).join('')).toBe(plain(text).replace('!', ''));
+      expect(row.flatMap((o, i) => o.vowel && o.stressed ? [i] : [])).toEqual([position]);
+    }
   });
 });
