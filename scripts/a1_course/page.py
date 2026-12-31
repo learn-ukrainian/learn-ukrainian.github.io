@@ -143,18 +143,26 @@ def _practice_blocks(main: Tag) -> set[int]:
             continue
         following = tag.find_next_sibling()
         previous = tag.find_previous_sibling()
-        # A multi-step prompt can introduce a single task. Stop at the next heading or layout boundary.
-        while following and following.name in ("p", "ol", "ul") and not (
-            following.css.match(task) or following.select_one(task)
-        ):
+        # Bridge at most two prompt steps, and only to a practice widget, never to an inline illustration.
+        widget = (
+            "fieldset.question, .pen, .attempt, .trace, .alphabet, .blank-card, .dictation, .dialogue, "
+            ".speak-pause, button.sound.action"
+        )
+        target = task
+        for _ in range(2):
+            if not following or following.name not in ("p", "ol", "ul"):
+                break
+            if following.css.match(target) or following.select_one(target):
+                break
             following = following.find_next_sibling()
+            target = widget
         context = tag.find_parent(class_="beside") or tag.find_parent("header")
         if (
             tag.select_one(task)
             or tag.css.match(".cards > li:has([lang=uk])")
             or (context and context.select_one(".picture, .turn, .blank-card"))
             or (following and following.name not in (*HEADINGS, "section", "article")
-                and (following.css.match(task) or following.select_one(task)))
+                and (following.css.match(target) or following.select_one(target)))
             or (previous and previous.css.match(".cue, .joins, .reader, .attempt, .dictation, .gallery, .read, .matches"))
             or (previous and previous.css.match(".beside, div.cards, p") and previous.select_one("button.sound.word"))
             or tag.find_parent(class_=["turn", "speaking", "attempt", "pen", "joins", "reader", "trace",
@@ -170,10 +178,15 @@ def _practice_blocks(main: Tag) -> set[int]:
     for control in main.select("nav, button"):
         block = control if control.name == "nav" else control.find_parent(BLOCKS)
         # Only a row of controls, not prose that happens to contain one.
-        if (block and block.name in ("nav", "div", "figure", "li", "summary")
+        if (block and block.name in ("nav", "div", "figure", "li", "summary", "article", "section")
                 and not any(t.strip() for t in block.find_all(string=True, recursive=False))):
             blocks.add(id(block))
     return blocks
+
+
+def spoken_line(tag: Tag) -> str:
+    """The displayed exchange, excluding speaker, hints and translation."""
+    return _clean((tag.select_one(".phrase") or tag).get_text())
 
 
 def _control_label(tag: Tag, label: str) -> str:
@@ -240,8 +253,7 @@ def read_page(path: Path, lesson: int, *, root: Path | None = None, edition: str
         in_passage = passage is not None and (tag is passage or any(parent is passage for parent in tag.parents))
         if in_passage and page.native and page.passage is not None and not inside and tag.css.match(".turn .line"):
             # Count the displayed exchange once, excluding the speaker, button labels and translation.
-            phrase = tag.select_one(".phrase") or tag
-            page.passage.append(_clean(phrase.get_text()))
+            page.passage.append(spoken_line(tag))
         for name in LABELS:
             if label := _clean(str(tag.get(name) or "")):
                 key = _control_label(tag, label) if page.native and name == "aria-label" else ""

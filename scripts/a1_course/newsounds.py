@@ -153,14 +153,15 @@ def _cast_sources(folder: Path) -> dict[str, recordings.Row]:
         register = recordings.read_register(folder / recordings.REGISTER)
     except (OSError, ValueError, csv.Error):
         return {}  # checked_register and check report the unreadable file
-    counts = Counter(row.get("file") for row in rows)
+    counts = Counter((row.get("file") or "").strip() for row in rows)
     found = {}
     for row in rows:
-        name, voice, text, source = (row.get(k) or "" for k in ("file", "speaker", "text", "original"))
+        name, voice, text, source = ((row.get(k) or "").strip() for k in ("file", "speaker", "text", "original"))
         if not name or counts[name] != 1 or not voice or not text:
             continue
         take = register.get(f"audio/a1/{folder.name}/{name}.mp3", {})
-        if (source in {"none exists", "wrong stress", "unclear vowel"} and sound.google_voices(voice)
+        reason = (row.get("reason") or source).strip().lower()
+        if (reason in {"none exists", "wrong stress", "unclear vowel"} and sound.google_voices(voice)
                 and take.get("model", "").startswith("gemini-") and _voice(take.get("voice", "")) == _voice(voice)):
             source = sound.GEMINI
         if ((source == sound.GEMINI and sound.google_voices(voice))

@@ -327,3 +327,71 @@ def test_a_divided_word_is_heard_only_when_its_button_has_the_right_take(tmp_pat
 
     assert not check("Ма́-ма")
     assert check("Ма́-та")
+
+
+def test_a_separate_cast_reason_needs_a_matching_registered_take(tmp_path: Path) -> None:
+    folder = tmp_path / "lesson-02"
+    folder.mkdir()
+    (folder / "voices.tsv").write_text(
+        "file\ttext\tspeaker\treason\toriginal\nnew\tМа́ма\tcomputer-Leda\t None Exists \tNo suitable human take.\n"
+    )
+    address = "audio/a1/lesson-02/new.mp3"
+    page = lesson(tmp_path, f'<button data-say="/{address}">Ма́ма</button>')
+
+    def check(voice: str) -> set[str]:
+        take = {"file": address, "voice": voice, "model": "gemini-tts", "way": "list"}
+        (folder / "recordings.tsv").write_bytes(newsounds.recordings.register_bytes([take]))
+        about = newsounds.practice_sources(page, {}, tmp_path, tmp_path, tmp_path)
+        return newsounds.practice_reasons(page, about, folder / "voices.tsv")
+
+    assert check("Leda") == {"new"}
+    assert not check("Puck")
+
+
+def test_dialogue_uses_the_whole_line_and_checks_the_same_speaker_across_continuations(tmp_path: Path) -> None:
+    from scripts.a1_course import conversation
+
+    body = ('<h2>At home</h2><div class="dialogue"><button class="conversation" data-say="/whole.mp3"></button>'
+            '<div class="turn"><button class="sound face" data-say="/first.mp3"></button>'
+            '<button class="sound who"><span lang="uk">Ні́на</span> · Nina</button>'
+            '<span class="line"><span class="phrase"><button data-say="/word.mp3">Ма́ма</button> тут.</span>'
+            '<small>Mum is here.</small></span></div>'
+            '<div class="turn"><button class="sound face" data-say="/second.mp3"></button>'
+            '<span class="line">Та́то там.</span></div></div>')
+    page = lesson(tmp_path, body)
+    whole: dict[str, list[sound.Turn]] = {}
+    talks = list(sound.conversations(page, by_playback=True, whole_files=whole))
+    assert talks and talks[0][1] == whole["/whole.mp3"]
+    assert [(t.speaker, t.text, t.addresses) for t in talks[0][1]] == [
+        ("Nina", "Ма́ма тут.", ("/first.mp3",)), ("Nina", "Та́то там.", ("/second.mp3",))
+    ]
+    about = {"first": {"uk": "Ма́ма тут.", "voice": "anna"}, "second": {"uk": "Та́то там.", "voice": "anna"}}
+    assert not conversation.all_faults(page, about, tmp_path)
+    about["second"]["voice"] = "halia"
+    assert any(rule == "voice" for rule, _, _ in conversation.all_faults(page, about, tmp_path))
+    silent = lesson(tmp_path, body.replace('data-say="/first.mp3"', 'disabled'))
+    assert any(rule == "silent" for rule, _, _ in conversation.all_faults(silent, about, tmp_path))
+
+
+def test_a_later_illustration_cannot_turn_unrelated_prose_into_an_exercise(tmp_path: Path) -> None:
+    prefix = '<p>Choose your answer.</p><p>Here is a short prompt.</p>'
+    assert not text.text_faults(lesson(tmp_path, prefix + QUESTION), 1)
+    assert text.text_faults(lesson(tmp_path, prefix + '<p>A story.</p><p>More prose.</p><svg class="picture"></svg>'), 1)
+
+
+def test_a_role_play_can_follow_its_steps_but_an_unrelated_picture_cannot(tmp_path: Path) -> None:
+    intro = '<p>Try the conversation.</p><p>First listen.</p><ol><li>Say hello.</li></ol>'
+    role = '<div class="speaking"><div class="speak-pause"><button class="sound face"></button></div></div>'
+    assert not text.text_faults(lesson(tmp_path, intro + role), 1)
+    assert text.text_faults(lesson(tmp_path, intro + '<svg class="picture"></svg>'), 1)
+
+
+def test_a_dictation_prompt_can_introduce_a_play_all_control(tmp_path: Path) -> None:
+    intro = '<p>Write every line.</p><p>You will hear each twice.</p>'
+    assert not text.text_faults(lesson(tmp_path, intro + '<button class="sound action">Play all</button>'), 1)
+    assert text.text_faults(lesson(tmp_path, intro + '<button class="sound word">Ма́ма</button>'), 1)
+
+
+def test_a_recall_question_is_not_a_command_to_memorise(tmp_path: Path) -> None:
+    assert not text.text_faults(lesson(tmp_path, '<p>Remember the pairs?</p>'), 1)
+    assert text.text_faults(lesson(tmp_path, '<p>Remember the pairs? Write every word.</p>'), 1)

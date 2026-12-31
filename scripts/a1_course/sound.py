@@ -27,7 +27,7 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
-from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain, read_page
+from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain, read_page, spoken_line
 from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
@@ -204,6 +204,26 @@ def conversations(
         label = name(cell.get_text())
         return bool(re.search("[A-Za-z]", label)) and not CYRILLIC.search(label)
 
+    if page.native:
+        for dialogue in page.soup.select("main .dialogue"):
+            turns = []
+            who = ""
+            for row in dialogue.select(":scope > .turn"):
+                if speaker := row.select_one(".who"):
+                    who = name((speaker.select_one("[lang=uk]") or speaker).get_text().split("·")[0])
+                # The portrait plays the complete line. A disabled portrait is silent even if drills play.
+                face = row.select_one(".sound.face")
+                buttons = [face] if face else row.select(".line button[data-say]")
+                urls = tuple(dict.fromkeys(str(b["data-say"]) for b in buttons if b.get("data-say")))
+                text = " ".join(spoken_line(line) for line in row.select(".line"))
+                turns.append(Turn(who, text, urls, row))
+            if turns:
+                whole_button = dialogue.select_one(":scope > .conversation[data-say]")
+                if whole_files is not None and whole_button:
+                    whole_files.setdefault(str(whole_button["data-say"]), []).extend(turns)
+                heading = dialogue.find_previous(HEADINGS)
+                yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
+
     for part in page.components:
         if part.name == "DialogueBox" and not (by_playback and part.props.get("conversation") is False):
             role_play = part.props.get("conversation") is False
@@ -266,7 +286,7 @@ def _lone_words(page: Page) -> set[str]:
     said, by_cell = {text for text, _ in turns}, {id(cell): {text} for text, cell in turns if cell}
     # Each use with the turns that it may repeat: a button in a table only the turn of its own cell.
     uses = [
-        (address, label, by_cell.get(id(button.find_parent("td")), set()))
+        (address, label, by_cell.get(id(button.find_parent(class_="turn") if page.native else button.find_parent("td")), set()))
         for button, address, label in _buttons(page)
     ]
     uses += [(*use, said if part.name in ANSWERS else set()) for part in page.components for use in _played(part.props)]

@@ -73,7 +73,8 @@ def _line_faults(line: Line, legacy_english: bool, title: str, native: bool = Fa
     if found := BEAT.search(line.text):
         yield f"calls a syllable a beat, “{found[0]}”: {_described(line)}"
     may_order = line.in_exercise or line.text == title or line.activity
-    if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(line.text)):
+    orders = re.sub(r"^Remember (?:the|those|this|that) [^.!?]+\?", "?", line.text) if native else line.text
+    if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(orders)):
         yield f"gives an order outside an exercise: “{found[1][:90]}”"
     is_direction = line.kind == "heading" or (line.kind == "label" and line.key != "spoken-sample") or line.key in DIRECTIONS
     only_ukrainian = CYRILLIC.search(line.text) and not re.search("[A-Za-z]", line.text)
