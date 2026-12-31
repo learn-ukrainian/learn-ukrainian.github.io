@@ -4,8 +4,12 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import DivideWords from '@site/src/components/DivideWords';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
+import { layoutHandwriting } from '@site/src/components/letterStrokes';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords from '@site/src/components/TypeWords';
+import { AnimalChoice, Choose, Countdown, DrinkNote, Match, Note, NumberOrder } from '@site/src/data/a1/lessons/lesson-03/Exercises';
+import { l, paths, scenes, vocabulary, w } from '@site/src/data/a1/lessons/lesson-03/sounds';
+import { Speech } from '@site/src/trail-post/lesson/Speech';
 import { exercises, keyboard, lesson, own, recordings } from '@site/src/data/a1/lessons/lesson-03/lesson';
 import { parseProse } from '@site/src/trail-post/lesson/lesson';
 
@@ -114,5 +118,139 @@ describe('A1 lesson 3: handwriting', () => {
     for (const letter of letters) {
       expect(screen.getByRole('img', { name: `${letter === letter.toLowerCase() ? 'small' : 'capital'} ${letter} in handwriting` })).toBeInTheDocument();
     }
+  });
+});
+
+test('the handwritten greeting and question keep their punctuation as separate pen strokes', () => {
+  for (const word of ['Привіт', 'Ти тут']) {
+    const bare = layoutHandwriting(word);
+    const question = layoutHandwriting(word + '?');
+    const greeting = layoutHandwriting(word + '!');
+    for (const line of [question, greeting]) {
+      expect(line.strokes.slice(0, -2)).toEqual(bare.strokes);
+      expect(line.strokes.at(-1)?.d).toMatch(/h\.1$/);
+      expect(line.width).toBeGreaterThan(bare.width);
+    }
+    expect(question.strokes.at(-2)?.d).not.toEqual(greeting.strokes.at(-2)?.d);
+  }
+});
+
+describe('A1 lesson 3 spoken trial', () => {
+  const listen = vi.fn();
+  beforeEach(() => {
+    listen.mockClear();
+    vi.stubGlobal('Audio', class {
+      constructor(private readonly url: string) {}
+      play = async () => { listen(this.url); };
+      pause = vi.fn();
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  test('the cat and whale can be identified by ear without seeing a transcript or submitting on play', () => {
+    const { container } = render(<Speech files={paths} sources={paths} words={vocabulary}>
+      <AnimalChoice number={1} clip={w.kyt} />
+    </Speech>);
+    fireEvent.click(screen.getByRole('button', { name: /Play the prompt/ }));
+    expect(listen).toHaveBeenCalledWith(paths.kyt);
+    expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}|\.mp3/u);
+    expect(screen.queryByRole('status')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Cat' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(screen.getByRole('status')).toHaveTextContent(w.kyt.uk);
+    fireEvent.click(screen.getByRole('button', { name: 'Whale' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+  });
+
+  test('number tiles cannot be reused and resetting a wrong countdown allows a spoken correction', () => {
+    render(<Speech files={paths} words={vocabulary}><NumberOrder reverse /></Speech>);
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+    press(w.dva.uk);
+    expect(screen.getByRole('button', { name: w.dva.uk })).toBeDisabled();
+    press(w.try.uk);
+    press(w.odyn.uk);
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    press('Reset');
+    expect(screen.queryByRole('status')).toBeNull();
+    for (const clip of [w.try,w.dva,w.odyn]) press(clip.uk);
+    const feedback = screen.getByRole('status');
+    expect(feedback).toHaveTextContent('Correct');
+    fireEvent.click(within(feedback).getByRole('button', { name: /^Play / }));
+    expect(listen).toHaveBeenCalledWith(paths.reverse);
+  });
+
+  test('a mismatched reply stays available and all five pairs must be solved before the whole dialogue plays', () => {
+    render(<Speech files={paths} words={vocabulary}><Match /></Speech>);
+    const buttons = screen.getAllByRole('button');
+    fireEvent.click(buttons[0]);
+    fireEvent.click(buttons[1]);
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(buttons[1]).toBeEnabled();
+    for (const [i,answer] of [2,0,4,1,3].entries()) {
+      expect(screen.queryByRole('button', { name: /Play the conversation/ })).toBeNull();
+      fireEvent.click(buttons[2*i]);
+      fireEvent.click(buttons[2*answer+1]);
+      expect(buttons[2*i]).toBeDisabled();
+      expect(buttons[2*answer+1]).toBeDisabled();
+    }
+    fireEvent.click(screen.getByRole('button', { name: /Play the conversation/ }));
+    expect(listen).toHaveBeenCalledWith(paths[scenes.match.take.id]);
+  });
+
+  test('asking about a portrait precedes the choice, and only the answer reveals its spoken question', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Choose rows={[[l.khtoTse, [l.tseOlena,l.tseRoman], 0]]} askFirst />
+    </Speech>);
+    expect(container.textContent).not.toContain(l.tseRoman.uk);
+    fireEvent.click(screen.getByRole('button', { name: /asked/ }));
+    expect(container.textContent).not.toContain(l.khtoTse.uk);
+    fireEvent.click(screen.getByRole('button', { name: l.tseRoman.uk }));
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    fireEvent.click(screen.getByRole('button', { name: 'Play ' + l.khtoTse.uk }));
+    expect(listen).toHaveBeenCalledWith(paths[l.khtoTse.id]);
+  });
+
+  test('the camera choice waits for both number rows, accepts only the countdown and clears on reset', () => {
+    render(<Speech files={paths} words={vocabulary}><Countdown /></Speech>);
+    const [rise,fall] = screen.getAllByRole('group');
+    const order = (row: HTMLElement, clips: typeof w.try[]) => {
+      for (const clip of clips) fireEvent.click(within(row).getByRole('button', { name: clip.uk }));
+    };
+    order(rise, [w.odyn,w.dva,w.try]);
+    expect(screen.queryByRole('button', { name: 'Photograph with row 1' })).toBeNull();
+    order(fall, [w.try,w.dva,w.odyn]);
+    fireEvent.click(screen.getByRole('button', { name: 'Photograph with row 1' }));
+    expect(screen.getByText('Try again')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Photograph with row 2' }));
+    expect(screen.getByText('✓ Correct 📷')).toBeVisible();
+    fireEvent.click(within(fall).getByRole('button', { name: 'Reset' }));
+    expect(screen.queryByText('✓ Correct 📷')).toBeNull();
+  });
+
+  test('the drink note stays handwritten and silent until a picture is chosen', () => {
+    const { container } = render(<Speech files={paths} sources={paths} words={vocabulary}><DrinkNote /></Speech>);
+    expect(container.innerHTML).not.toContain(l.drinks.uk);
+    expect(container.querySelector('[data-say]')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Water nearby/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(container).toHaveTextContent(l.drinks.uk);
+    fireEvent.click(screen.getByRole('button', { name: /Coffee nearby/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+    fireEvent.click(screen.getByRole('button', { name: 'Play ' + l.drinks.uk }));
+    expect(listen).toHaveBeenCalledWith(paths[l.drinks.id]);
+  });
+
+  test('the handwritten note has neither a transcript nor a reading until every question has been attempted', () => {
+    const { container } = render(<Speech files={paths} sources={paths} words={vocabulary}><Note /></Speech>);
+    const questions = screen.getAllByRole('group');
+    expect(questions).toHaveLength(4);
+    expect(container.querySelector('[data-say]')).toBeNull();
+    for (const question of questions) {
+      expect(container.innerHTML).not.toContain(l.noteParents.uk);
+      fireEvent.click(within(question).getAllByRole('button')[0]);
+    }
+    expect(container).toHaveTextContent(l.noteParents.uk);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Play the recording' })[1]);
+    expect(listen).toHaveBeenCalledWith(paths[l.noteParents.id]);
   });
 });

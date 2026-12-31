@@ -5,6 +5,8 @@
  * Lessons 1–6 teach the forms of the Ukrainian school. Each plan in plans/a1-course/lessons names its source.
  */
 const GLYPHS: Record<string, readonly [number, ...string[]]> = {
+  '?': [32, 'M6 22 C6 3 30 4 28 21 C27 32 16 32 16 46', 'M16 59 h.1'],
+  '!': [18, 'M9 10 V46', 'M9 59 h.1'],
   а: [38, 'M24 41 C23 37 20 36 17 36 C11 36 8 42 8 49 C8 56 11 60 15 60 C20 60 24 51 26 36 V53 C26 58 28 60 31 60 C34 60 36 57 38 53'],
   м: [48, 'M0 53 C0 58 2 60 6 60 C11 60 15 49 18 36 V53 C18 58 20 60 23 60 C28 60 31 49 34 36 V53 C34 58 36 60 39 60 C43 60 45 57 48 53'],
   т: [56, 'M10 36 V60 V50 C12 42 16 36 21 36 C25 36 26 39 26 43 V60 V50 C28 42 32 36 37 36 C41 36 42 39 42 43 V53 C42 58 44 60 47 60 C51 60 53 57 56 53'],

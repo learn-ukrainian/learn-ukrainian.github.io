@@ -1,0 +1,173 @@
+/* The park scenes and compact exercise groups use the shared lesson palette. */
+.park .cameo .portrait { width: 96px; height: 96px; background: transparent; border-radius: 0; }
+.park .Marta [fill="#bf4027"] { fill: #197758; }
+.park .Friend [fill="#245d94"] { fill: #808990; }
+.park .Second .portrait { background: #874333; }
+.park .duo, .park .strip, .park .items, .park .reading-grid, .park .ear {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; margin-block: .6rem;
+}
+.park .strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.park .items { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.park :is(.duo,.strip,.items,.ear,.reading-grid,.beside) > * { min-width: 0; }
+.park .name-grid > div, .park .beats { display: flex; align-items: center; gap: .5rem; }
+.park .beats { justify-content: space-around; }
+.park .name-grid .picture { width: 3.5rem; }
+.park .portraits .picture, .park .ask .picture { max-width: 6rem; margin: auto; }
+.park .items .picture, .park .letter-cards figure .picture { max-width: 9rem; margin: auto; }
+.park .letter-cards { grid-template-columns: 2fr 1fr; align-items: center; }
+.park .letter-cards figure { margin: 0; width: 100%; }
+.park .reading-item > .picture { float: right; width: 4.7rem; margin: 1.25rem .4rem .3rem .6rem; }
+.park .reading-item:has(> .picture) fieldset { margin-right: 5.3rem; }
+.park .ear .question, .park .reading-item .question { margin: 0; }
+.park .ear legend { font-size: .9rem; }
+.park .ear .question:has(.feedback) { grid-column: 1 / -1; }
+.park .ear .animals .choice { padding: .12rem; width: 4.55rem; }
+.park .ear .animals .picture { border-radius: .45rem; }
+.park .ear .animals .options { justify-content: space-evenly; }
+.park .places-table { display: grid; align-items: stretch; grid-template-columns: 7rem 1fr; gap: .45rem; }
+.park .places-table .miniatures { grid-row: 1; padding-top: 3.5rem; display: grid; grid-template-rows: repeat(6,1fr); align-items: center; }
+.park .places-table .dialogue { min-width: 0; }
+.park .places-table .picture { border-radius: .45rem; }
+.park .beside > .picture, .park section > figure > .picture { max-width: 26rem; margin: .55rem auto; }
+.park .pair-grid > div { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-block: .4rem; }
+.park .pair-grid button { text-align: left; }
+.park .pair-grid button[aria-pressed=true] { color: var(--surface); background: var(--accent); }
+.park .pair-grid button[data-wrong=true] { border-color: var(--brick); color: var(--brick); }
+.park .paper { background: #fff; padding: .6rem; border-radius: .6rem; }
+.park .paper .joined { margin: 0; }
+.park .paper .joined svg { height: 3.6rem; }
+.park .paper .joined figcaption { color: #12305c; }
+.park .strip .word, .park .items .word { font-size: 1.15rem; }
+.park .strip .ask .row { gap: .25rem; }
+.park .strip .ask .picture { height: 6rem; }
+.park .strip .ask .turn { padding: 0; }
+.park .strip .ask .face { font-size: 0; }
+.park .strip .ask .portrait { width: 2.6rem; height: 2.6rem; }
+.park .beats .timed { gap: .2rem; }
+.park .timed { justify-content: space-evenly; }
+.park .timed figure { margin: .2rem; }
+.park .timed b { color: var(--accent); font-size: 1.6rem; }
+.park .timed .word { font-size: 1.25rem; }
+.park .order .row { gap: .25rem; }
+.park .reader { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; }
+.park .reader > .turn { width: fit-content; max-width: 100%; }
+.park .turn { gap: .44rem; padding-block: .2rem; }
+.park .turn .portrait { width: 2.6rem; height: 2.6rem; display: block; }
+.park .reader .word, .park .dialogue .word { font-size: 1.16rem; }
+.park .face .triangle { left: 1.55rem; }
+.park .face { min-width: 44px; min-height: 44px; }
+.park .turn .face .cameo .portrait { width: 96px; height: 96px; }
+.park .dialogue { padding-block: .45rem; }
+.park .places-table .turn { padding: .05rem; }
+.park .places-table .turn .portrait { width: 2.35rem; height: 2.35rem; }
+.park .places-table .word { font-size: 1.07rem; }
+.park .name-grid > .line { width: fit-content; }
+.park .question .turn .face:only-child .portrait { height: 2.25rem; width: 2.25rem; }
+.park .question .turn .face:only-child .triangle { left: 1.34rem; }
+.park .question .turn .face:only-child { min-width: 44px; min-height: 44px; }
+.park .letter-cards figure .picture { height: 6rem; width: 100%; }
+@media (max-width: 809px) {
+  .park .ear, .park .reading-grid { grid-template-columns: minmax(0,1fr); gap: .3rem; }
+  .park .items { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .park .letter-cards { position: relative; display: block; }
+  .park .items figure { display: flex; align-items: center; gap: .35rem; margin: 0; }
+  .park .items .picture { width: 3.65rem; margin: 0; }
+  .park .items .word { font-size: 1.1rem; }
+  .park .ear .question:not(:has(.feedback)) { padding: .3rem; position: relative; }
+  .park .ear .question:not(:has(.feedback)) legend { float: left; padding: 0 .25rem 0 0; line-height: 44px; }
+  .park .ear.short .question:not(:has(.feedback)) legend { font-size: .8rem; padding-right: .18rem; }
+  .park .ear.short .question:not(:has(.feedback)) { padding: .24rem .12rem; }
+  .park .ear.short .question:not(:has(.feedback)) .options { gap: .12rem; }
+  .park .ear .question .option { padding: 0; }
+  .park .reading-item .choice, .park .ear .choice { font-size: 1.1rem; min-width: 44px; }
+  .park .reading-item .options { gap: .15rem; }
+  .park .reading-item .option { padding: .15rem 0; }
+  .park .reading-item .feedback { clear: both; }
+  .park .read { font-size: 1.24rem; }
+  .park .duo .turn { gap: .25rem; }
+  .park .duo .turn .word { font-size: 1.1rem; }
+  .park .duo .turn .portrait { width: 2.5rem; height: 2.5rem; }
+  .park .ear.short {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .park .ear .question:not(:has(.feedback)) .options { gap: .2rem; }
+  .park .ear .question:not(:has(.feedback)) .prompt { float: left; line-height: 44px; margin-right: .4rem; }
+  .park .ear .question:not(:has(.feedback)) > .turn { margin-right: .16rem; }
+  .park .reader { gap: .15rem .65rem; }
+  .park .reader .turn { padding: 0; gap: .25rem; }
+  .park .reader .turn small.pause { margin-left: .3rem; font-size: .73rem; }
+  .park .dialogue .turn { padding-block: .1rem; }
+  .park .reading-item .choice { padding: .24rem .35rem; }
+  .park .reading-item .option { gap: .15rem; }
+  .park .reading-item .question { padding: .28rem .4rem; }
+  .park .reading-item .question:not(:has(.feedback)) legend { float: left; padding: 0 .3rem 0 0; }
+  .park .reading-item .question:not(:has(.feedback)) .prompt { margin: 0; }
+  .park .reading-item .question .options { clear: left; }
+  .park #read .beside { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: .6rem; }
+  .park #read .beside .read { font-size: 1.1rem; }
+  .park #read .beside .duo { gap: .1rem; }
+  .park #read .beside .picture { border-radius: .45rem; }
+  .park #read .beside h3 { margin: .15rem 0; }
+  .park .portraits { text-align: center; }
+  .park .portraits figure { margin-block: .2rem; }
+  .park .orders .choice { padding: .25rem .4rem; }
+  .park .pen .trace [data-handwriting] svg { height: 4.5rem; }
+  .park .beside > .picture, .park section > figure > .picture, .park .beside > figure > .picture { max-width: 18rem; margin-block: .3rem; }
+  .park .duo .line .word { font-size: 1.13rem; }
+  .park .duo.read, .park .read { line-height: 1.35; }
+  .park .read p { margin-block: .15rem; }
+  .park .ask .picture { height: 5.5rem; }
+  .park .letter-cards .card { display: grid; grid-template-columns: auto minmax(0,1fr) 4.5rem; gap: .2rem; padding: .45rem; }
+  .park .letter-cards .forms { gap: .3rem; }
+  .park .letter-cards figure { position: absolute; width: 4.5rem; top: .7rem; right: .3rem; }
+  .park .letter-cards figure .picture { height: 4rem; }
+  .park .letter-cards .word { font-size: 1.06rem; }
+  .park .letter-cards .row { margin: 0; }
+  .park .letter-cards .forms b { font-size: 1.6rem; }
+  .park .letter-cards .forms img { height: 2.7rem; }
+  .park .letter-cards .phrase { gap: .1rem; justify-content: center; }
+  .park .letter-cards .forms small { font-size: .73rem; }
+  .park .letter-cards .listen { width: 32px; }
+  .park .reader .turn .word { font-size: 1.09rem; }
+  .park .joins .row { margin-block: .38rem; }
+  .park .joins button { padding: .2rem .38rem; font-size: .94rem; }
+}
+.park .mic { border: 2px solid #df7715; border-radius: .65rem; }
+.park .town .ask { text-align: center; }
+.park .town .ask .picture { height: 6rem; width: 100%; max-width: 13rem; }
+.park .town .ask .row { justify-content: center; }
+.park .camera .picture { width: 7rem; margin-inline: auto; }
+.park .reading-item:has(> .picture) { display: flow-root; }
+.park .reading-item:has(.feedback) .question { margin-right: 0; clear: both; }
+.park .reading-item:has(.feedback) .picture { margin-top: .2rem; }
+.park .reading-item > .row { justify-content: center; }
+.park .name-grid > div { gap: .3rem; flex-wrap: wrap; }
+.park .name-grid > div small { display: block; }
+.park .choice .picture { width: 100%; }
+.park .sample > figure { display: flex; align-items: center; gap: .55rem; }
+.park .sample .picture { width: 4.5rem; }
+.park .practice > summary { color: var(--accent); font-weight: 650; }
+.park .practice[open] > summary { background: var(--pale); }
+@media (max-width: 809px) {
+  .park main :is(p,h1,h2,h3,.cards,.reader,.row,.attempt,.question,details,figure) { margin-block: .35rem; }
+  .park .reading-item .question { margin: 0; }
+  .park .question .turn > .face:only-child .portrait { height: 2rem; width: 2rem; }
+  .park .dialogue { padding-block: .35rem; }
+  .park .dialogue .turn { padding-block: .05rem; }
+  .park .reader .turn small.pause { display: inline-block; }
+  .park .reading-item > .picture { margin-top: .5rem; }
+  .park .reading-item > .row { gap: .26rem; }
+  .park .ear .question { margin: 0; }
+  .park .name-grid > div { gap: .2rem; }
+  .park .name-grid .picture { width: 2.85rem; }
+  .park .duo, .park .strip, .park .reading-grid, .park .ear { margin-block: .38rem; }
+  .park .beside > .picture, .park .beside > figure > .picture { max-width: 16rem; }
+  .park .town .ask .picture { height: 5.2rem; }
+}
+
+.park header:not(:has(.turn:first-of-type[data-speaking=true])) .photo-arrow { display: none; }
+.park .paper .row { gap: .25rem; }
+.park .paper .row .joined svg, .park .paper .timed:has(> div + div) .joined svg { height: 2.85rem; }
+.park .paper .timed { gap: .3rem; }
+.park .paper .timed > div { min-width: 0; }
+.park .animals .word:not([aria-pressed=true]) mark { color: inherit; background: transparent; }
