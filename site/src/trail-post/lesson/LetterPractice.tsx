@@ -2,8 +2,9 @@ import { useState } from 'react';
 import HandwritingGuide from '../../components/HandwritingGuide';
 import Handwriting from '../../components/Handwriting';
 import { letterGuides } from '../../components/letterGuides';
-import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting, letterImage, strokeStart } from '../../components/letterStrokes';
+import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting, letterImage, stressStrokes, strokeStart } from '../../components/letterStrokes';
 import { Line, VowelVideo, type Clip } from './Speech';
+export { BlankPad } from '../../components/Handwriting';
 
 export interface Letter {
   upper: string;
@@ -15,7 +16,7 @@ export interface Letter {
   today: boolean;
 }
 
-export function Card({ letter }: { letter: Letter }) {
+export function Card({ letter, hideMeaning = false }: { letter: Letter; hideMeaning?: boolean }) {
   const { upper, lower, word, video, sound } = letter;
   const print = upper + ' ' + lower;
   return <div className="card">
@@ -25,7 +26,7 @@ export function Card({ letter }: { letter: Letter }) {
     </div>
     <div className="row">
       {sound && !letter.segment && <Line clip={sound} />}
-      <Line clip={word} mark={lower} />
+      <Line clip={word} mark={lower} help={hideMeaning ? 'repeat' : 'first'} />
     </div>
     {letter.segment && <VowelVideo videoId={video} {...letter.segment} />}
     <a target="_blank" rel="noreferrer" href={`https://www.youtube.com/watch?v=${video}`}>▷ Anna Ohoiko · <span lang="uk">{print}</span> ↗</a>
@@ -59,7 +60,7 @@ export function Writing({ upper, pair, words }: { upper: string; pair: string; w
       {open && <HandwritingGuide letters={letters} words={words} />}
     </details>
     <div className="trace">
-      {[upper, guide.small].map((item, index) => <div key={item}>
+      {(guide.capitalText ? [upper, guide.small] : [guide.small]).map((item, index) => <div key={item}>
         <p lang="uk">{item}　{item}</p>
         <Handwriting lines={[item]} guided={open && !index} copy={trying ? item : undefined} />
       </div>)}
@@ -88,7 +89,7 @@ export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbe
   const { strokes, width } = layoutHandwriting(bare);
   const joins = new Set<number>();
   const emphasized = new Set<number>();
-  const accents: number[] = [];
+  const accents = stress ? stressStrokes(text.replaceAll(',', ' ')) : [];
   const commas: number[] = [];
   const endings: number[] = [];
   // A lead into an oval can add a separate stroke. Count the drawn prefix for each letter.
@@ -98,7 +99,7 @@ export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbe
     if (char === '\u0301') continue;
     const prefix = layoutHandwriting(bare.slice(0, index + 1));
     const end = prefix.strokes.length;
-    if (index && !/[ .]/.test(bare[index - 1] + bare[index])) joins.add(start);
+    if (index && !/[ .!?—]/.test(bare[index - 1] + bare[index])) joins.add(start);
     if (char === ',') commas.push(prefix.width - 19);
     if (tails && char === 'а') endings.push(strokes[end - 1].x);
     if (highlight.toLowerCase().includes(char.toLowerCase())) {
@@ -106,12 +107,6 @@ export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbe
     }
     start = end;
     index++;
-  }
-  if (stress) {
-    for (const match of text.matchAll(/.\u0301/gu)) {
-      const prefix = text.slice(0, match.index).replaceAll('\u0301', '').replaceAll(',', ' ');
-      accents.push(layoutHandwriting(prefix).width + 7);
-    }
   }
   return <figure className="joined">
     {!quiz && <figcaption lang="uk">{text}</figcaption>}
@@ -123,7 +118,7 @@ export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbe
           {!quiz && joins.has(i) && <circle cx={strokeStart(d)[0]} cy={strokeStart(d)[1]} r="5" stroke="#be4022" strokeWidth="1.6" />}
         </g>)}
         {commas.map(x => <path key={x} d={`M${x} 57q1 6 -4 9`} stroke="#12305c" strokeWidth="3" />)}
-        {accents.map(x => <path key={x} d={`M${x} 29l6 -9`} stroke="#a12f1c" strokeWidth="2.5" />)}
+        {accents.map(({ x, d }) => <path key={x} d={d} transform={`translate(${x} 0)`} stroke="#a12f1c" strokeWidth="2.5" />)}
         {endings.map(x => <path key={x} d="M26 36V53C26 58 28 60 31 60C34 60 36 57 38 53"
           transform={`translate(${x} 0)`} stroke="#b03822" strokeWidth="3.3" />)}
         {numbered && strokes.slice(0, 3).map(({ d, x }, i) => <text key={i} x={x + strokeStart(d)[0] - 3}

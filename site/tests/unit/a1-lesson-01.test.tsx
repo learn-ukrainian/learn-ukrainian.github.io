@@ -28,7 +28,7 @@ import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-p
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 import { Conversation, Line, Speaking, Speech, Timed, Turn } from '@site/src/trail-post/lesson/Speech';
 import { BuildWord, Question, SetWithKey } from '@site/src/trail-post/lesson/Practice';
-import { Alphabet, Card, Joined } from '@site/src/trail-post/lesson/LetterPractice';
+import { Alphabet, BlankPad, Card, Joined, Trace, Writing } from '@site/src/trail-post/lesson/LetterPractice';
 import { learner, letters, lines, martaAsk, mates, meeting, oleh, paths, reading, vocabulary, words, yours } from '@site/src/data/a1/lessons/lesson-01/sounds';
 
 const play = vi.hoisted(() => vi.fn((clip: { url: string }) => ({ ok: Boolean(clip.url), token: 1 })));
@@ -753,6 +753,67 @@ describe('Spoken lesson 1', () => {
     vi.stubGlobal('Audio', Take);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  test('the blank dictation pad accepts and clears ink without giving a model or transcript', () => {
+    const { container } = render(<BlankPad />);
+    const line = screen.getByRole('img');
+    expect(container.innerHTML).not.toMatch(/\p{Script=Cyrillic}/u);
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    const clear = screen.getByRole('button', { name: 'Clear' });
+    const count = line.querySelectorAll('path').length;
+    expect(clear).toBeDisabled();
+    fireEvent.pointerDown(line, { pointerId: 3, isPrimary: true, button: 0, clientX: 4, clientY: 6 });
+    fireEvent.pointerMove(line, { pointerId: 3, clientX: 12, clientY: 9 });
+    expect(line.querySelectorAll('path')).toHaveLength(count + 1);
+    fireEvent.click(clear);
+    expect(line.querySelectorAll('path')).toHaveLength(count);
+  });
+
+  test('shared handwriting offers just the small soft sign for practice', () => {
+    const sign = letters.find(letter => letter.upper === 'Ь')!;
+    const pair = sign.word.uk.slice(-2);
+    const { container } = render(<Writing upper={sign.upper} pair={pair} words={[sign.word.uk]} />);
+    expect(container.textContent).not.toContain(sign.upper);
+    expect(screen.getAllByRole('img')).toHaveLength(1);
+    expect(screen.getByRole('img')).toHaveAccessibleName('Joined handwriting to trace: ' + sign.lower);
+  });
+
+  test('shared handwriting leaves punctuation separate from the letter joins', () => {
+    for (const mark of ['!', '?', '—']) {
+      const term = words.mom.uk;
+      const { container, unmount } = render(<Joined text={term + mark} />);
+      const drawing = screen.getByRole('img');
+      const strokes = layoutHandwriting(term.replaceAll('\u0301', '')).strokes.length;
+      expect(drawing.querySelectorAll('g > g > path').length).toBeGreaterThan(strokes);
+      expect(container.querySelectorAll('circle')).toHaveLength(3);
+      unmount();
+    }
+  });
+
+  test('shared handwriting places the stress stroke above both dots', () => {
+    const letter = letters.find(item => item.upper === 'Ї')!.lower;
+    const { container } = render(<Joined text={letter + '\u0301'} stress />);
+    const dots = layoutHandwriting(letter).strokes.slice(-2).map(s => strokeStart(s.d)[1]);
+    const accent = container.querySelector('svg > g > path')!;
+    expect(strokeStart(accent.getAttribute('d')!)[1]).toBeLessThan(Math.min(...dots) - 3);
+  });
+
+  test('shared handwriting can trace a stressed question without losing any strokes', () => {
+    const text = lines.askMom.uk;
+    render(<Trace lines={[text]} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Watch ' + text }));
+    const pad = screen.getByRole('img', { name: 'Joined handwriting to trace: ' + text });
+    expect(pad.querySelectorAll('path[pathLength]')).toHaveLength(layoutHandwriting(text.replaceAll('\u0301', '')).strokes.length + 1);
+  });
+
+  test('shared picture clues can wait for playback to reveal their meaning', () => {
+    const letter = letters.find(item => item.upper === 'А')!;
+    render(<Speech files={paths} words={vocabulary}><Card letter={letter} hideMeaning /></Speech>);
+    expect(screen.queryByText(letter.word.en)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: letter.word.uk }));
+    expect(screen.getByText(letter.word.en)).toBeVisible();
+    expect(takes.at(-1)!.url).toBe(paths.mama);
+  });
 
   test('the word list shows meanings immediately and plays the assigned line, including questions and words in context', () => {
     render(<Speech files={paths} words={vocabulary}><WordList /></Speech>);
