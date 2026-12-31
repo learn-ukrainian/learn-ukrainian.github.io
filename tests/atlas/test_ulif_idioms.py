@@ -27,10 +27,10 @@ from scripts.atlas.ulif_idioms.extract import (
     UlifFirstEntryText,
     UlifIdiomLink,
     UlifPhraseologyCorpus,
-    UlifWordEntry,
+    load_ulif_word_entries,
     normalize_idiom_key,
     parse_phraseology_page_html,
-    resolve_homonym_links,
+    place_links,
 )
 from scripts.atlas.ulif_idioms.fetch import (
     LEDGER_FILENAME,
@@ -140,34 +140,74 @@ def test_parse_phraseology_page_html_extracts_all_options_and_pcl() -> None:
     assert pcl == "би\u0301ти ключе\u0301м. Виявлятися сильно."
 
 
-def test_resolve_homonym_links_disambiguates_by_stress_and_marks_ambiguous() -> None:
-    """Defect class: homonym links silently drop one reading or fail to mark unresolved ambiguity."""
-    homonyms = {
-        "викликати": [
-            UlifWordEntry("викликати", 1, "викликати#1", "ви\u0301кликати", "дієслово доконаного виду", ""),
-            UlifWordEntry("викликати", 2, "викликати#2", "виклика\u0301ти", "дієслово недоконаного виду", ""),
-        ],
-        "ключ": [
-            UlifWordEntry("ключ", 1, "ключ#1", "ключ", "іменник", "(знаряддя)"),
-            UlifWordEntry("ключ", 2, "ключ#2", "ключ", "іменник", "(джерело)"),
-        ],
-    }
-    raw_links = [
-        # Clearly stressed as виклика́ти (#2)
-        UlifIdiomLink("викликати", 1, "викликати#1", 1, "виклика\u0301ти вого\u0301нь на се\u0301бе", normalize_idiom_key("викликати вогонь на себе")),
-        UlifIdiomLink("викликати", 2, "викликати#2", 1, "виклика\u0301ти вого\u0301нь на се\u0301бе", normalize_idiom_key("викликати вогонь на себе")),
-        # Identical spelling and stress across both ключ homonyms -> must keep both and mark ambiguous
-        UlifIdiomLink("ключ", 1, "ключ#1", 1, "би\u0301ти ключе\u0301м", normalize_idiom_key("бити ключем")),
-        UlifIdiomLink("ключ", 2, "ключ#2", 1, "би\u0301ти ключе\u0301м", normalize_idiom_key("бити ключем")),
+def _add_word_forms(sources_db: Path, vesum_db: Path, entries: dict[str, str], vesum: str) -> None:
+    """Store ULIF entries as ``{"замок#2": "за\u0301мок за\u0301мки"}`` (headword first) and VESUM lemmas with one form."""
+    with sqlite3.connect(sources_db) as conn:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS ulif_dictua_entries (
+                id INTEGER PRIMARY KEY, normalized_query TEXT, homonym_index INTEGER,
+                canonical_headword TEXT, grammatical_label TEXT, sense_gloss TEXT
+            );
+            CREATE TABLE ulif_forms (entry_id INTEGER, form_unstressed TEXT, form_stressed TEXT);
+            """
+        )
+        for entry_id, (key, forms) in enumerate(entries.items(), start=1):
+            spelling, homonym = key.split("#")
+            row = (entry_id, spelling, int(homonym), forms.split()[0], "", "")
+            conn.execute("INSERT INTO ulif_dictua_entries VALUES (?, ?, ?, ?, ?, ?)", row)
+            rows = [(entry_id, form.replace("\u0301", ""), form) for form in forms.split()]
+            conn.executemany("INSERT INTO ulif_forms VALUES (?, ?, ?)", rows)
+    with sqlite3.connect(vesum_db) as conn:
+        conn.execute("CREATE TABLE forms_all (word_form TEXT, lemma_folded TEXT)")
+        conn.executemany("INSERT INTO forms_all VALUES (?, ?)", [(lemma, lemma) for lemma in vesum.split()])
+
+
+def test_place_links_compares_the_stress_of_all_forms_and_never_moves_a_link(tmp_path: Path) -> None:
+    """Defect class: a link goes on the card of a homonym or of another word that owns the form in the idiom."""
+    stores = (tmp_path / "sources.db", tmp_path / "vesum.db")
+    _add_word_forms(
+        *stores,
+        {
+            "доходити#1": "дохо\u0301дити дохо\u0301дить",
+            "доходити#2": "доходи\u0301ти дохо\u0301дить",
+            "замок#2": "за\u0301мок за\u0301мки",
+            "замок#3": "замо\u0301к замки\u0301 замко\u0301м",
+            "розсипатися#1": "розси\u0301патися",
+            "розсипатися#2": "розси\u0301патися",
+            "розсипатися#4": "розсипа\u0301тися",
+            "викликати#1": "ви\u0301кликати",
+            "викликати#2": "виклика\u0301ти",
+            "голова#1": "голова\u0301 го\u0301ловами",
+            "голови#1": "Го\u0301лови Го\u0301ловами",
+            "цінити#1": "ціни\u0301ти ціни\u0301",
+            "ціна#1": "ціна\u0301 ціни\u0301 ці\u0301ни",
+            "вона#1": "вона\u0301 її\u0301",
+            "перекидом#1": "пере\u0301кидом",
+        },
+        "доходити замок розсипатися викликати голова голови цінити ціна вона",
+    )
+    expected = [
+        ("доходити#2", "дохо\u0301дити до вух", "several_entries"),
+        ("замок#2", "будува\u0301ти пові\u0301тря\u0301ні за\u0301мки", None),
+        ("замок#3", "держа\u0301ти під замко\u0301м", None),
+        ("розсипатися#1", "розси\u0301патися горо\u0301хом", "several_entries"),
+        ("розсипатися#4", "розсипа\u0301тися горо\u0301хом", None),
+        ("викликати#1", "ви\u0301кликати вого\u0301нь на се\u0301бе", None),
+        ("викликати#2", "виклика\u0301ти вого\u0301нь на се\u0301бе", None),
+        ("цінити#1", "і ціни\u0301 нема\u0301", "form_of_another_word"),
+        ("голова#1", "над го\u0301ловами", None),
+        ("вона#1", "неха\u0301й воно\u0301 гори\u0301ть", "word_not_in_idiom"),
+        ("перекидом#1", "аж світ заверті\u0301вся пере\u0301кидом", "word_not_in_vesum"),
     ]
-    resolved, stats = resolve_homonym_links(raw_links, homonyms_by_spelling=homonyms)
-    assert stats["resolved_by_reading"] == 1
-    assert stats["ambiguous_kept_both"] == 2
-    by_sp = {lk.entry_key: lk for lk in resolved}
-    assert "викликати#2" in by_sp and "викликати#1" not in by_sp
-    assert by_sp["викликати#2"].homonym_ambiguous is False
-    assert by_sp["ключ#1"].homonym_ambiguous is True
-    assert by_sp["ключ#2"].homonym_ambiguous is True
+    raw_links = [
+        UlifIdiomLink(key[:-2], int(key[-1]), key, order, idiom, normalize_idiom_key(idiom))
+        for order, (key, idiom, _reason) in enumerate(expected, start=1)
+    ]
+    _, homonyms = load_ulif_word_entries(stores[0])
+    placed = place_links(raw_links, homonyms_by_spelling=homonyms, sources_db=stores[0], vesum_db=stores[1])
+    assert [(lk.entry_key, lk.option_value, lk.wait_reason) for lk in placed] == expected
+    assert all((lk.place == "card") == (lk.wait_reason is None) for lk in placed)
 
 
 def test_expand_headword_formula_handles_brackets_parens_slashes_and_valency() -> None:
@@ -250,7 +290,7 @@ def test_match_all_ulif_idioms_refuses_unverified_proof() -> None:
 
 
 def test_prove_and_match_cascades_exact_formula_euphony_ulif_first_and_open() -> None:
-    """Defect class: variant matching skips formula/euphony/ULIF-saved tiers or misclassifies open items."""
+    """Defect class: 2003 text replaces a saved ULIF text, or variant matching skips a tier or misclassifies open items."""
     text_2003 = (
         "[аж] за (поза) ву\u0301хами лящи\u0301ть, жарт. "
         "Жадібно, з великим апетитом. Їсть, аж за вухами лящить (З газети)."
@@ -306,8 +346,10 @@ def test_prove_and_match_cascades_exact_formula_euphony_ulif_first_and_open() ->
     assert proof.verified is True
     assert proof.same_work_count == 1
     records, tiers = match_all_ulif_idioms(corpus, fraz, proof=proof)
-    assert records["аж за вухами лящить"].match_tier == "1_exact_2003_word"
+    assert records["аж за вухами лящить"].match_tier == "8_ulif_saved_first_entry"
+    assert records["аж за вухами лящить"].source_id == records["аж за вухами лящить"].articles[0].source_id == ULIF_SOURCE_ID
     assert records["аж поза вухами лящить"].match_tier == "4_formula_variant"
+    assert records["аж поза вухами лящить"].source_id == FRAZ_2003_SOURCE_ID
     assert records["тільки в уліф"].match_tier == "8_ulif_saved_first_entry"
     assert records["тільки в уліф"].source_id == ULIF_SOURCE_ID
     assert records["зовсім невідомий"].match_tier == "open"
@@ -477,8 +519,9 @@ def test_fetch_open_idioms_enforces_rate_limit_cap_resumability_and_403_stop(tmp
 
 
 def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path: Path) -> None:
-    """Defect class: end-to-end builder drops open targets, misorders idioms, or breaks SHA-256 manifest."""
+    """Defect class: builder drops open targets or links, misorders idioms, puts a doubtful text on a card, or breaks the manifest."""
     sources_db = tmp_path / "sources.db"
+    vesum_db = tmp_path / "vesum.db"
     raw_cache_db = tmp_path / "ulif_raw.sqlite"
     ledger_db = tmp_path / "ledger.sqlite"
     fetch_state_dir = tmp_path / "fetch_state"
@@ -488,15 +531,10 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
     scon = sqlite3.connect(sources_db)
     scon.executescript(
         """
-        CREATE TABLE ulif_dictua_entries (
-            id INTEGER PRIMARY KEY, normalized_query TEXT, homonym_index INTEGER,
-            canonical_headword TEXT, grammatical_label TEXT, sense_gloss TEXT
-        );
         CREATE TABLE frazeolohichnyi (
             id INTEGER PRIMARY KEY, word TEXT, definition TEXT, text TEXT, source TEXT
         );
         CREATE VIRTUAL TABLE literary_fts USING fts5(title, text, tokenize='unicode61');
-        INSERT INTO ulif_dictua_entries VALUES (1, 'рука', 1, 'рука́', 'іменник жіночого роду', '');
         INSERT INTO literary_fts(title, text) VALUES ('a', 'У нього золоті руки, каже кожен.');
         INSERT INTO literary_fts(title, text) VALUES ('b', 'Золоті руки творять дива.');
         INSERT INTO literary_fts(title, text) VALUES ('c', 'Тримав інструмент під рукою.');
@@ -521,17 +559,24 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
             ),
         ],
     )
+    scon.execute(
+        "INSERT INTO frazeolohichnyi VALUES (3, 'держати в руках', ?, '', '')",
+        ("держ[']а[/']ти (трим[']а[/']ти) в рук[']а[/']х. Утримувати в залежності.",),
+    )
     scon.commit()
     scon.close()
+    _add_word_forms(sources_db, vesum_db, {"рука#1": "рука\u0301 руко\u0301ю ру\u0301ки рука\u0301х"}, "рука")
 
     # Seed ULIF raw cache + ledger
     page_html = (
         '<div class="p_cl"><p><b>під руко\u0301ю.</b> Зовсім близько. Усе було під рукою (М. Стельмах).</p></div>'
         '<select id="ContentPlaceHolder1_phras_lb" name="ctl00$ContentPlaceHolder1$phras_lb">'
         '<option value="під руко\u0301ю">під руко\u0301ю</option>'
+        '<option value="трима\u0301ти в рука\u0301х">трима\u0301ти в рука\u0301х</option>'
+        '<option value="золоті\u0301 ру\u0301ки">золоті\u0301 ру\u0301ки </option>'
         '<option value="золоті\u0301 ру\u0301ки">золоті\u0301 ру\u0301ки</option>'
         '<option value="рідкі\u0301сна рука\u0301">рідкі\u0301сна рука\u0301</option>'
-        '<option value="ще відкри\u0301тий">ще відкри\u0301тий</option>'
+        '<option value="відкри\u0301та рука\u0301">відкри\u0301та рука\u0301</option>'
         "</select>"
     ).encode("utf-8")
     page_sha = hashlib.sha256(page_html).hexdigest()
@@ -557,13 +602,14 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
 
     # Verify build_open_fetch_list orders targets cleanly
     open_list = build_open_fetch_list(
-        {"ще відкритий": ("ще відкри\u0301тий", "open")},
-        [UlifIdiomLink("рука", 1, "рука#1", 4, "ще відкри\u0301тий", "ще відкритий")],
+        {"відкрита рука": ("відкри\u0301та рука\u0301", "open")},
+        [UlifIdiomLink("рука", 1, "рука#1", 4, "відкри\u0301та рука\u0301", "відкрита рука")],
     )
     assert len(open_list) == 1 and open_list[0].spelling == "рука"
 
     summary = build_idioms_dataset(
         sources_db=sources_db,
+        vesum_db=vesum_db,
         raw_cache_db=raw_cache_db,
         ledger_db=ledger_db,
         output_dir=out_dir,
@@ -571,8 +617,8 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
         proof_sample_size=1,
         min_proof_sample_size=1,
     )
-    assert summary["counts"]["distinct_ulif_idioms"] == 4
-    assert summary["counts"]["resolved_idioms"] == 3
+    assert summary["counts"]["distinct_ulif_idioms"] == 5
+    assert summary["counts"]["resolved_idioms"] == 4
     assert summary["counts"]["open_idioms"] == 1
     assert summary["counts"]["match_tiers"]["9_ulif_fetched"] == 1
 
@@ -587,7 +633,15 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
     assert ruka_idioms[0]["corpus_chunks"] == 2
     assert ruka_idioms[1]["corpus_chunks"] == 1
     assert len(data["open_idioms"]) == 1
-    assert data["open_idioms"][0]["idiom_key"] == "ще відкритий"
+    assert data["open_idioms"][0]["idiom_key"] == "відкрита рука"
+    # Every link answers, also the doubled one, and the word list shows the same answer once
+    waiting = {"відкрита рука": "no_text", "тримати в руках": "doubtful_text"}
+    links = [link for idiom in data["idioms"].values() for link in idiom["words"]]
+    assert len(links) == 6 and data["counts"]["links_for_card"] == 4
+    for item in [*links, *ruka_idioms]:
+        reason = waiting.get(item["idiom_key"])
+        assert (item["place"], item["wait_reason"]) == ("wait" if reason else "card", reason)
+    assert len(ruka_idioms) == 5
 
 
 def test_parse_idiom_article_handles_sense_grammar_ending_in_i_t_in() -> None:
@@ -735,15 +789,14 @@ def test_fetch_open_idioms_stops_on_retry_storm_and_avoids_stale_first_option_sh
 def test_build_fails_on_missing_raw_pages_and_enforces_min_proof_sample_size(tmp_path: Path) -> None:
     """Defect class (F6, F8): missing raw bodies are silently omitted or sub-200 proof sample passes default gate."""
     sources_db = tmp_path / "sources.db"
+    vesum_db = tmp_path / "vesum.db"
     raw_cache_db = tmp_path / "ulif_raw.sqlite"
     ledger_db = tmp_path / "ledger.sqlite"
 
     scon = sqlite3.connect(sources_db)
     scon.executescript(
         """
-        CREATE TABLE ulif_dictua_entries (id INTEGER PRIMARY KEY, normalized_query TEXT, homonym_index INTEGER, canonical_headword TEXT, grammatical_label TEXT, sense_gloss TEXT);
         CREATE TABLE frazeolohichnyi (id INTEGER PRIMARY KEY, word TEXT, definition TEXT, text TEXT, source TEXT);
-        INSERT INTO ulif_dictua_entries VALUES (1, 'рука', 1, 'рука́', 'іменник', '');
         """
     )
     scon.execute(
@@ -752,6 +805,7 @@ def test_build_fails_on_missing_raw_pages_and_enforces_min_proof_sample_size(tmp
     )
     scon.commit()
     scon.close()
+    _add_word_forms(sources_db, vesum_db, {"рука#1": "рука\u0301 руко\u0301ю"}, "рука")
 
     page_html = (
         '<div class="p_cl"><p><b>під руко\u0301ю.</b> Близько.</p></div>'
@@ -771,6 +825,7 @@ def test_build_fails_on_missing_raw_pages_and_enforces_min_proof_sample_size(tmp
     with pytest.raises(RuntimeError, match="missing or empty raw ULIF phraseology pages"):
         build_idioms_dataset(
             sources_db=sources_db,
+            vesum_db=vesum_db,
             raw_cache_db=raw_cache_db,
             ledger_db=ledger_db,
             output_dir=tmp_path / "out_fail",
@@ -782,6 +837,7 @@ def test_build_fails_on_missing_raw_pages_and_enforces_min_proof_sample_size(tmp
     with pytest.raises(RuntimeError, match="equivalence proof failed"):
         build_idioms_dataset(
             sources_db=sources_db,
+            vesum_db=vesum_db,
             raw_cache_db=raw_cache_db,
             ledger_db=ledger_db,
             output_dir=tmp_path / "out_f8",
@@ -792,6 +848,7 @@ def test_build_fails_on_missing_raw_pages_and_enforces_min_proof_sample_size(tmp
     # With allow_missing_raw=True and explicit min_proof_sample_size=1, missing page is explicitly reported
     summary = build_idioms_dataset(
         sources_db=sources_db,
+        vesum_db=vesum_db,
         raw_cache_db=raw_cache_db,
         ledger_db=ledger_db,
         output_dir=tmp_path / "out_ok",

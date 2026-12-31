@@ -7,18 +7,10 @@ Reads:
   verified/decompressed via ``scripts.lexicon.ulif_raw_cache``)
 - ``data/sources.db`` (``ulif_dictua_entries`` for homonym metadata)
 
-Implements Requirement 4 (word ownership and homonyms):
-- Each idiom belongs to the word(s) ULIF links it to in ``phras_lb``.
-- ULIF's ledger already ties each phraseology page to ``(spelling, homonym_index)``.
-- Where multiple homonyms share a spelling:
-  1. If ULIF places the idiom on a single homonym page AND only that homonym's reading
-     (or no other homonym) fits, keep ULIF's own ``spelling#homonym_index`` link.
-  2. If ULIF places the SAME idiom on multiple homonym pages of the same spelling
-     (e.g. aspect-stress pairs ``ви́кликати`` vs ``виклика́ти``) OR a spelling has
-     multiple homonyms with distinct stressed/POS readings and the idiom's stressed
-     form/text shows which reading is used, resolve by the reading where the text
-     clearly shows it; otherwise keep the idiom at both homonyms and mark it
-     ``homonym_ambiguous=True`` with an explicit ``homonym_note``.
+Implements Requirement 4 (word ownership and homonyms). ULIF opens each phraseology page
+from one numbered entry, so ``spelling#homonym_index`` says which entry a link belongs to.
+``place_links`` then tests that link against the stressed forms of all entries and answers
+``card``, or ``wait`` with the reason. It never moves a link to another entry.
 """
 
 from __future__ import annotations
@@ -27,7 +19,8 @@ import collections
 import html
 import re
 import unicodedata
-from dataclasses import dataclass, field
+from collections.abc import Iterator
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +34,12 @@ _OPTION_RE = re.compile(r"<option([^>]*)>(.*?)</option>", re.DOTALL | re.IGNOREC
 _PCL_DIV_RE = re.compile(r"""<div[^>]*class=["']p_cl["'][^>]*>(.*?)</div>""", re.DOTALL | re.IGNORECASE)
 _MULTI_SPACE_RE = re.compile(r"\s+")
 _MULTI_ACUTE_RE = re.compile(r"\u0301+")
+_WORD_RE = re.compile(r"[а-яіїєґ'\u0301-]+")
+_VOWELS = frozenset("аеєиіїоуюя")
+_SQL_BATCH = 900
+
+StressedWord = tuple[str, frozenset[int]]
+FormStresses = dict[str, set[frozenset[int]]]
 
 
 def normalize_idiom_key(name: str) -> str:
@@ -65,6 +64,7 @@ class UlifWordEntry:
     canonical_headword: str
     grammatical_label: str
     sense_gloss: str
+    entry_id: int = 0
 
 
 @dataclass(frozen=True)
@@ -75,9 +75,8 @@ class UlifIdiomLink:
     option_order: int
     option_value: str
     idiom_key: str
-    homonym_ambiguous: bool = False
-    homonym_resolution: str = "ulif_direct"
-    homonym_note: str = ""
+    place: str = "wait"
+    wait_reason: str | None = "not_checked"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -87,9 +86,8 @@ class UlifIdiomLink:
             "option_order": self.option_order,
             "option_value": self.option_value,
             "idiom_key": self.idiom_key,
-            "homonym_ambiguous": self.homonym_ambiguous,
-            "homonym_resolution": self.homonym_resolution,
-            "homonym_note": self.homonym_note,
+            "place": self.place,
+            "wait_reason": self.wait_reason,
         }
 
 
@@ -140,7 +138,7 @@ def load_ulif_word_entries(sources_db: Path) -> tuple[dict[str, UlifWordEntry], 
     conn = open_readonly(sources_db)
     try:
         rows = conn.execute(
-            "SELECT normalized_query, homonym_index, canonical_headword, grammatical_label, sense_gloss "
+            "SELECT normalized_query, homonym_index, canonical_headword, grammatical_label, sense_gloss, id "
             "FROM ulif_dictua_entries ORDER BY normalized_query, homonym_index"
         ).fetchall()
     finally:
@@ -148,7 +146,7 @@ def load_ulif_word_entries(sources_db: Path) -> tuple[dict[str, UlifWordEntry], 
 
     by_key: dict[str, UlifWordEntry] = {}
     by_spelling: dict[str, list[UlifWordEntry]] = collections.defaultdict(list)
-    for sp, hi, head, gram, gloss in rows:
+    for sp, hi, head, gram, gloss, entry_id in rows:
         key = f"{sp}#{hi}"
         entry = UlifWordEntry(
             spelling=str(sp),
@@ -157,6 +155,7 @@ def load_ulif_word_entries(sources_db: Path) -> tuple[dict[str, UlifWordEntry], 
             canonical_headword=str(head or ""),
             grammatical_label=str(gram or ""),
             sense_gloss=str(gloss or ""),
+            entry_id=int(entry_id),
         )
         by_key[key] = entry
         by_spelling[entry.spelling].append(entry)
@@ -262,180 +261,128 @@ def extract_ulif_phraseology(
     )
 
 
-def _stressed_tokens(text: str) -> set[str]:
-    """Return lowercase stressed word tokens from *text* (retaining U+0301)."""
-    normalized = unicodedata.normalize("NFC", text).replace("’", "'").replace("ʼ", "'")
-    normalized = _MULTI_ACUTE_RE.sub(ACUTE, normalized)
-    return {tok.lower() for tok in re.findall(r"[а-яіїєґА-ЯІЇЄҐ'\u0301-]+", normalized) if tok}
+def _lower_stressed(text: str) -> str:
+    text = unicodedata.normalize("NFC", text).replace("’", "'").replace("ʼ", "'").lower()
+    return _MULTI_ACUTE_RE.sub(ACUTE, text)
 
 
-def _match_homonym_by_stress(
-    idiom_text: str,
-    candidate_entries: list[UlifWordEntry],
-) -> UlifWordEntry | None:
-    """If *candidate_entries* have distinct stressed headwords and *idiom_text* contains
-    exclusively one of them, return that homonym entry; otherwise return None.
-    """
-    stressed_heads: dict[str, list[UlifWordEntry]] = collections.defaultdict(list)
-    for entry in candidate_entries:
-        head = _MULTI_ACUTE_RE.sub(ACUTE, unicodedata.normalize("NFC", entry.canonical_headword)).strip().lower()
-        if head and ACUTE in head:
-            stressed_heads[head].append(entry)
-    if len(stressed_heads) < 2:
-        return None
-
-    tokens = _stressed_tokens(idiom_text)
-    matched_entries: list[UlifWordEntry] = []
-    for head, entries in stressed_heads.items():
-        if head in tokens:
-            matched_entries.extend(entries)
-    if len(matched_entries) == 1:
-        return matched_entries[0]
-    return None
+def _split_stress(word: str) -> StressedWord:
+    """Return the plain word and its stressed positions; a one-vowel word tells nothing by its stress."""
+    plain, stressed = "", set()
+    for char in word:
+        if char == ACUTE:
+            stressed.add(len(plain) - 1)
+        else:
+            plain += char
+    return plain, frozenset(stressed if sum(c in _VOWELS for c in plain) > 1 else ())
 
 
-def resolve_homonym_links(
+def _idiom_words(idiom: str) -> set[StressedWord]:
+    """Words of an idiom with their stress; a hyphenated word counts whole and in its parts."""
+    found = _WORD_RE.findall(_lower_stressed(idiom))
+    parts = {part.strip("'-") for word in found for part in (word, *word.split("-"))}
+    return {_split_stress(part) for part in parts if part}
+
+
+def _fit(words: set[StressedWord], forms: FormStresses) -> int:
+    """2: a word is a form with agreeing (or unknown) stress; 1: only the letters agree; 0: no form."""
+    best = 0
+    for plain, stressed in words:
+        for form_stressed in forms.get(plain, ()):
+            if not stressed or not form_stressed or stressed & form_stressed:
+                return 2
+            best = 1
+    return best
+
+
+def _select_in(conn: Any, sql: str, values: list[Any]) -> Iterator[Any]:
+    for start in range(0, len(values), _SQL_BATCH):
+        batch = values[start : start + _SQL_BATCH]
+        yield from conn.execute(sql.format(",".join("?" * len(batch))), batch)
+
+
+def place_links(
     raw_links: list[UlifIdiomLink],
     *,
     homonyms_by_spelling: dict[str, list[UlifWordEntry]],
-    idiom_texts_by_key: dict[str, str] | None = None,
-) -> tuple[list[UlifIdiomLink], dict[str, int]]:
-    """Disambiguate homonym word links per Requirement 4.
+    sources_db: Path,
+    vesum_db: Path,
+) -> list[UlifIdiomLink]:
+    """Answer ``card`` or ``wait`` for every link. The first reason that applies is stored:
 
-    Rules:
-    1. Start from ULIF's own ``(spelling, homonym_index)`` links.
-    2. When the same ``(spelling, idiom_key)`` appears on multiple homonym pages of the
-       same spelling (e.g. stress-differentiated aspect pairs like ``ви́кликати`` vs
-       ``виклика́ти``):
-       - Inspect the stressed ``option_value`` and (if available) cleaned article headword
-         text.
-       - If the stressed form uniquely identifies one homonym's stressed headword, assign
-         the idiom to that homonym (``homonym_resolution="resolved_by_reading"``).
-       - Otherwise keep the idiom at every homonym page ULIF linked it to, and mark each
-         link ``homonym_ambiguous=True`` (``homonym_resolution="ambiguous_kept_both"``).
-    3. When a spelling has only one phraseology page in ULIF, keep ULIF's direct link
-       (``homonym_resolution="ulif_direct"``). If the spelling also has other homonyms in
-       ``ulif_dictua_entries`` with a DIFFERENT stressed headword and the idiom's stressed
-       text exclusively matches one of those other homonyms (never ULIF's page headword),
-       mark it ``homonym_ambiguous=True`` with ``homonym_resolution="ulif_direct_cross_reading"``
-       without silently severing ULIF's link.
+    - ``word_not_in_vesum``: the linked word is no VESUM lemma.
+    - ``several_entries``: the forms or their stress fit a homonym better than the linked entry,
+      or ULIF prints the idiom under several homonyms and the forms do not decide.
+    - ``word_not_in_idiom``: no form of the linked word stands in the idiom.
+    - ``form_of_another_word``: every form that supports the link also belongs to another word
+      with the same stress («і ціни́ нема́» under «цінити»: also a form of «ціна»).
     """
-    texts = idiom_texts_by_key or {}
-    grouped: dict[tuple[str, str], list[UlifIdiomLink]] = collections.defaultdict(list)
+    spellings = sorted({link.spelling for link in raw_links})
+    words_of = {name: _idiom_words(name) for name in {link.option_value for link in raw_links}}
+    entry_ids = [e.entry_id for sp in spellings for e in homonyms_by_spelling.get(sp, [])]
+    forms: dict[int, FormStresses] = collections.defaultdict(lambda: collections.defaultdict(set))
+    owners: dict[str, set[tuple[str, frozenset[int]]]] = collections.defaultdict(set)
+    vesum_forms: dict[str, set[str]] = collections.defaultdict(set)
+
+    conn = open_readonly(sources_db)
+    try:
+        for entry_id, form in _select_in(
+            conn, "SELECT entry_id, form_stressed FROM ulif_forms WHERE entry_id IN ({})", entry_ids
+        ):
+            for word in _lower_stressed(form).split():
+                plain, stressed = _split_stress(word)
+                forms[entry_id][plain].add(stressed)
+        # Names are stored with a capital letter, so they do not count as owners of a common word.
+        for spelling, form in _select_in(
+            conn,
+            "SELECT e.normalized_query, f.form_stressed FROM ulif_forms f "
+            "JOIN ulif_dictua_entries e ON e.id = f.entry_id WHERE f.form_unstressed IN ({})",
+            sorted({plain for words in words_of.values() for plain, _ in words}),
+        ):
+            plain, stressed = _split_stress(_lower_stressed(form))
+            owners[plain].add((spelling, stressed))
+    finally:
+        conn.close()
+    conn = open_readonly(vesum_db)
+    try:
+        for lemma, form in _select_in(
+            conn, "SELECT lemma_folded, word_form FROM forms_all WHERE lemma_folded IN ({})", spellings
+        ):
+            vesum_forms[lemma].add(form.lower())
+    finally:
+        conn.close()
+
+    pages: dict[tuple[str, str], set[int]] = collections.defaultdict(set)
     for link in raw_links:
-        grouped[(link.spelling, link.idiom_key)].append(link)
+        pages[link.spelling, link.idiom_key].add(link.homonym_index)
 
-    resolved: list[UlifIdiomLink] = []
-    stats: dict[str, int] = collections.Counter()
-
-    for (spelling, idiom_key), raw_group in grouped.items():
-        # Deduplicate stress-variant <option> rows that sit on the SAME homonym page
-        # (e.g. "і ма́ти не впізна́є" and "і ма́ти не впізнає́" both on мати#1).
-        by_homonym: dict[int, UlifIdiomLink] = {}
-        for lk in raw_group:
-            if lk.homonym_index not in by_homonym:
-                by_homonym[lk.homonym_index] = lk
-        links = [by_homonym[hi] for hi in sorted(by_homonym)]
-
-        all_homonyms = homonyms_by_spelling.get(spelling, [])
-        if len(links) == 1:
-            link = links[0]
-            # Check if spelling has multiple homonyms with distinct stress and text points elsewhere
-            if len(all_homonyms) > 1:
-                probe_text = f"{link.option_value} {texts.get(idiom_key, '')[:160]}"
-                by_stress = _match_homonym_by_stress(probe_text, all_homonyms)
-                if by_stress is not None and by_stress.homonym_index != link.homonym_index:
-                    resolved.append(
-                        UlifIdiomLink(
-                            spelling=link.spelling,
-                            homonym_index=link.homonym_index,
-                            entry_key=link.entry_key,
-                            option_order=link.option_order,
-                            option_value=link.option_value,
-                            idiom_key=link.idiom_key,
-                            homonym_ambiguous=True,
-                            homonym_resolution="ulif_direct_cross_reading",
-                            homonym_note=(
-                                f"ULIF linked to {link.entry_key}, but stressed reading matches "
-                                f"{by_stress.entry_key} ({by_stress.canonical_headword}); kept ULIF link and marked."
-                            ),
-                        )
-                    )
-                    stats["ulif_direct_cross_reading"] += 1
-                    continue
-            resolved.append(link)
-            stats["ulif_direct"] += 1
-            continue
-
-        # Multiple ULIF homonym pages carry the same idiom for this spelling!
-        candidate_indices = {lk.homonym_index for lk in links}
-        candidates = [e for e in all_homonyms if e.homonym_index in candidate_indices]
-        probe_text = " ".join(lk.option_value for lk in links)
-        article_head = texts.get(idiom_key, "")[:160]
-        # Prefer the option_value stress first (it reflects the specific ULIF link), then article headword.
-        chosen = _match_homonym_by_stress(probe_text, candidates)
-        if chosen is None and article_head:
-            chosen = _match_homonym_by_stress(article_head, candidates)
-
-        # Also check if each homonym page itself had a DIFFERENT stressed option_value
-        # (e.g. page #1 has "ви́кликати..." and page #2 has "виклика́ти...")
-        per_page_matches: list[UlifIdiomLink] = []
-        if chosen is None:
-            for lk in links:
-                m = _match_homonym_by_stress(lk.option_value, candidates)
-                if m is not None and m.homonym_index == lk.homonym_index:
-                    per_page_matches.append(lk)
-
-        if chosen is not None:
-            winner = next((lk for lk in links if lk.homonym_index == chosen.homonym_index), links[0])
-            resolved.append(
-                UlifIdiomLink(
-                    spelling=winner.spelling,
-                    homonym_index=winner.homonym_index,
-                    entry_key=winner.entry_key,
-                    option_order=winner.option_order,
-                    option_value=winner.option_value,
-                    idiom_key=winner.idiom_key,
-                    homonym_ambiguous=False,
-                    homonym_resolution="resolved_by_reading",
-                    homonym_note=f"Disambiguated among {sorted(candidate_indices)} by stressed reading {chosen.canonical_headword}.",
-                )
+    def wait_reason(link: UlifIdiomLink) -> str | None:
+        words = words_of[link.option_value]
+        entries = homonyms_by_spelling.get(link.spelling, [])
+        own = next((forms[e.entry_id] for e in entries if e.homonym_index == link.homonym_index), {})
+        fit = _fit(words, own)
+        others = [forms[e.entry_id] for e in entries if e.homonym_index != link.homonym_index]
+        other_fit = max((_fit(words, other) for other in others), default=0)
+        if not vesum_forms[link.spelling]:
+            return "word_not_in_vesum"
+        printed_twice = len(pages[link.spelling, link.idiom_key]) > 1
+        if (printed_twice and not fit == 2 > other_fit) or (own and other_fit > fit):
+            return "several_entries"
+        if not fit and not any(plain in vesum_forms[link.spelling] for plain, _ in words):
+            return "word_not_in_idiom"
+        support = [word for word in words if _fit({word}, own)]
+        if support and all(
+            any(
+                spelling != link.spelling and (not stressed or not alien or stressed & alien)
+                for spelling, alien in owners[plain]
             )
-            stats["resolved_by_reading"] += 1
-        elif len(per_page_matches) == 1:
-            winner = per_page_matches[0]
-            resolved.append(
-                UlifIdiomLink(
-                    spelling=winner.spelling,
-                    homonym_index=winner.homonym_index,
-                    entry_key=winner.entry_key,
-                    option_order=winner.option_order,
-                    option_value=winner.option_value,
-                    idiom_key=winner.idiom_key,
-                    homonym_ambiguous=False,
-                    homonym_resolution="resolved_by_reading",
-                    homonym_note=f"Disambiguated among {sorted(candidate_indices)} by per-page stressed option.",
-                )
-            )
-            stats["resolved_by_reading"] += 1
-        else:
-            # Ambiguous (or both readings genuinely used, e.g. aspect pair in the same entry): keep both and mark!
-            joined_keys = ", ".join(sorted(lk.entry_key for lk in links))
-            for lk in links:
-                resolved.append(
-                    UlifIdiomLink(
-                        spelling=lk.spelling,
-                        homonym_index=lk.homonym_index,
-                        entry_key=lk.entry_key,
-                        option_order=lk.option_order,
-                        option_value=lk.option_value,
-                        idiom_key=lk.idiom_key,
-                        homonym_ambiguous=True,
-                        homonym_resolution="ambiguous_kept_both",
-                        homonym_note=f"Present on multiple homonym pages ({joined_keys}); reading not uniquely one homonym.",
-                    )
-                )
-            stats["ambiguous_kept_both"] += len(links)
+            for plain, stressed in support
+        ):
+            return "form_of_another_word"
+        return None
 
-    resolved.sort(key=lambda lk: (lk.spelling, lk.homonym_index, lk.option_order, lk.idiom_key))
-    return resolved, dict(stats)
+    placed: list[UlifIdiomLink] = []
+    for link in raw_links:
+        reason = wait_reason(link)
+        placed.append(replace(link, place="wait" if reason else "card", wait_reason=reason))
+    return placed
