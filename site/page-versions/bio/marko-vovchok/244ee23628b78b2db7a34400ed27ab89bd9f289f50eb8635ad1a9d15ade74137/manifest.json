@@ -1,0 +1,43 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/marko-vovchok",
+  "sha256": "244ee23628b78b2db7a34400ed27ab89bd9f289f50eb8635ad1a9d15ade74137",
+  "files": {
+    "plans/bio-drafts/marko-vovchok/additions.md": "3cd071a7452c0762d30c37f90c8e3ed9726c54f0efdcc63761876ca280a24336",
+    "plans/bio-drafts/marko-vovchok/changes.md": "5514baf81040a0c6d7d7794b3184428f6af632b30af8c775be657495a07a6047",
+    "plans/bio-drafts/marko-vovchok/draft.md": "84d9f02e73938659c34c9380b1b22236bd80424bb6784e84599113d78b75e050",
+    "plans/bio-drafts/marko-vovchok/fact-check.md": "74fbcf05c5466621725b4c27fc6700120b30bbaefd06daacdd5eef85840ce80b",
+    "plans/bio-drafts/marko-vovchok/scenes.md": "f0a23c393704df9c040940befe69d2ecc3425392225b80dc90d09006bb45e170",
+    "plans/bio-drafts/marko-vovchok-sources/sources.md": "63c443d0b4026ceee97c59bfb091096ae961353c1deec46cfddb912d4133fff0",
+    "plans/teacher-reads/bio/marko-vovchok.json": "9c875a7213a29d9374144a58aa9efcd785cfa2b150426396463267b71bfbef97",
+    "plans/teacher-reads/live-checks/bio/marko-vovchok.json": "89b91d1875f2cb51e1eddce2d0c8cc0b28e7fa487897cb636fa11db5ce969829",
+    "site/src/data/bio/entries/marko-vovchok/bohuslav.webp": "b721b24cb9ba7b9bcc80cf5dde6a018675ce8164014ece8e3364af941d32edf9",
+    "site/src/data/bio/entries/marko-vovchok/bohuslav@2x.webp": "973cc7735f5708170df0ab5402b72d724259d7e98d4481ed1a216decdecf46f0",
+    "site/src/data/bio/entries/marko-vovchok/entry.json": "f49792bf470209262a9b32bc1945d1cf18492856313e694e158f06ab39d14a40",
+    "site/src/data/bio/entries/marko-vovchok/instytutka.webp": "29f0d4826bd5e35a2685fd5d94f76c9c3494af54c37e58aa6eaf0412781214ef",
+    "site/src/data/bio/entries/marko-vovchok/instytutka@2x.webp": "d269ad1fa24d18a7fb1b59d3808f4a5d8af9fbbd3ea9df9c56799715b8eb3024",
+    "site/src/data/bio/entries/marko-vovchok/khokhitva.webp": "49d683130b2c6999a0f69aad1b23f6abf9e3813154ef854eccb2b3d0112ad08e",
+    "site/src/data/bio/entries/marko-vovchok/khokhitva@2x.webp": "a5a0475bd7734addc4334a97f4e144a03460c84d616b9a1508d8c3bda5287bba",
+    "site/src/data/bio/entries/marko-vovchok/maroussia.webp": "be9ca2790fd07a8dec28ac2031094d3ec2c1ac45cc9409dda92140321e3c6e4c",
+    "site/src/data/bio/entries/marko-vovchok/maroussia@2x.webp": "794384df5e690b09593b238575c91654f5ac1920f025bd5c77785e007886fd99",
+    "site/src/data/bio/entries/marko-vovchok/mohyla.webp": "e1012cf26404f73aead4a4355317bc220c73260c3ecc9a6b5c2101c48067bf3f",
+    "site/src/data/bio/entries/marko-vovchok/mohyla@2x.webp": "5cb8cda31bcab7d4c63e293b7fc63cb01c571579b697d150c1ca98fb3c48e85c",
+    "site/src/data/bio/entries/marko-vovchok/moloda.webp": "8712b70b67a8b000d571f94a2d498c605da6d2ec1efafb26649869ce80b9931c",
+    "site/src/data/bio/entries/marko-vovchok/moloda@2x.webp": "90c1206baf3ede65bfe6dea8faf251e652de453c36f8864d36cf6ac9ed57eb1f",
+    "site/src/data/bio/entries/marko-vovchok/nemyriv.webp": "d1a3d2ece6d546ee50a2b07e997eb1953467af985889dbf8581d20b81db2ffc9",
+    "site/src/data/bio/entries/marko-vovchok/nemyriv@2x.webp": "71e468c234ff2ef2cefd6ba1f569cc2aadb8c70bc95f527cb54bf6438b5da6cb",
+    "site/src/data/bio/entries/marko-vovchok/vovchok.webp": "b2fa3a35ae53fd918b1e96b62f1a9deb63d9341bbcc9fd8006646f4e006edcb7",
+    "site/src/data/bio/entries/marko-vovchok/vovchok@2x.webp": "12183fdf40e689c744fa5372448342810b7dab0bf65c58217d53fbfc024a811b",
+    "site/src/data/language-checks/bio/marko-vovchok.json": "33c3699b46cb902fdf23e1ffd8d40095660d1e81f8b0905c99c0367782c9dd1e",
+    "site/src/data/source-checks/bio/marko-vovchok.json": "bb2335349fd077ac023f2e7a736509bd65ebae12468a9753cddeea3906ba25eb"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "4868e1879d7ecae99c387e675ccefaac8cba5fa21810bedd8f1a6662907c9031",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": null
+}
