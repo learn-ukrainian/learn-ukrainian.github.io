@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/dignity-2014",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Перейменували розділ про питання, які досі лишаються без відповіді.",
-    "sha256": "19feb562244cba585a5775bfa0e367ea6e24a0849524e1c109e6fb0aa271b456"
+    "sha256": "19feb562244cba585a5775bfa0e367ea6e24a0849524e1c109e6fb0aa271b456",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "7f81f6ba011ca5693446ac1a5d3bdc0ed4e67da3f4fe51f7256ea0424e68275b",
+      "inputs_sha256": "78f921bd7b66b1436fc5604e0ac817fea716f03eac74ebc2e442d27e614cef5a"
+    }
   },
   "kept": [
     {

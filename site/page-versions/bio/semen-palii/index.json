@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/semen-palii",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили дати, припущення про прізвище й зв’язки Палія та відомості про Тобольськ, скоротили виклад боїв і згадку про чернецтво.",
-    "sha256": "03c68610b6ba7610cfdd34794834a4d427c8379d2f09b5906b8b5cac90b3a73a"
+    "sha256": "03c68610b6ba7610cfdd34794834a4d427c8379d2f09b5906b8b5cac90b3a73a",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "bd11e11b731146f4204ef99020f780bca05bdcbfeb4485d389c5e0e44576473e"
+    }
   },
   "kept": [
     {

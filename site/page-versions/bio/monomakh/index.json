@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/monomakh",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили припущення про рід матері й час весілля, згадки про Гіту й розлучення, прибрали деталі про суперників, Сальницю й сіль.",
-    "sha256": "a7e9e4fb58c0b7787835ec4e1c39cb98951d364f19900ed785f99400143eccc1"
+    "sha256": "a7e9e4fb58c0b7787835ec4e1c39cb98951d364f19900ed785f99400143eccc1",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "5d38c348a5aaf81f7c4372247eea5db68ea8e3317710b6b106b79031b92989dd"
+    }
   },
   "kept": [
     {
