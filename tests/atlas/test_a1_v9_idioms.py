@@ -1,4 +1,4 @@
-"""Idioms of the A1 v9 cards (#14568): which links reach a card, and that each idiom is stored once."""
+"""Idioms of the A1 v9 cards (#14568): which links reach a card, and that one article is one stored idiom."""
 
 from __future__ import annotations
 
@@ -31,13 +31,18 @@ ENTRIES = {
 }
 
 
-def _article(sense: str, note: str = "", formula: str = "", text: str = "") -> dict[str, Any]:
-    senses = [{"number": None, "grammar_note": "", "sense": sense, "sub_variants": []}] if sense else []
+def _article(
+    sense: str, note: str = "", formula: str = "", text: str = "", number: int | None = None
+) -> dict[str, Any]:
+    senses = [{"number": number, "grammar_note": "", "sense": sense, "sub_variants": []}] if sense else []
     return {"headword_formula": formula, "grammar_note": note, "senses": senses, "clean_text": text}
 
 
 def _build(links: list[tuple[str, str, str | None]], article: dict[str, Any] | None = None) -> dict[str, Any]:
-    """An idiom build of (ULIF entry, idiom, wait reason) in the order of the build; `article` is that of the last."""
+    """An idiom build of (ULIF entry, idiom, wait reason) in the order of the build; `article` is that of the last.
+
+    Every other idiom has an article text of its own.
+    """
     words: dict[str, Any] = {}
     by_spelling = defaultdict(list)
     for key, headword, _forms in ENTRIES.values():
@@ -60,7 +65,8 @@ def _build(links: list[tuple[str, str, str | None]], article: dict[str, Any] | N
             "idiom_key": text,
             "display_name": text,
             "source_id": ULIF_SOURCE_ID,
-            "articles": [_article("Значення.")],
+            "corpus_chunks": 0,
+            "articles": [_article("Значення.", text=f"{text}. Значення.")],
         }
         for _entry, text, _why in links
     }
@@ -94,12 +100,17 @@ def readers() -> Any:
 
 
 def _attach(tmp_path: Path, readers: Any, build: dict[str, Any], *entry_ids: int) -> tuple[dict[str, Any], list[Any]]:
-    """Return the idioms document and, for the card of each entry, the idioms it names."""
+    """Return the idioms document and, for the card of each entry, the idioms it names by their variants there."""
     path = tmp_path / "ulif_idioms.json"
     path.write_text(json.dumps(build, ensure_ascii=False), encoding="utf-8")
     cards: list[dict[str, Any]] = [{"provenance": {"ulif_entries": [{"ulif_entry_id": i}]}} for i in entry_ids]
     doc = attach_idioms(cards, readers, path)
-    return doc, [[(link["key"], link["entry"]) for link in card.get("idioms", [])] for card in cards]
+
+    def named(link: dict[str, str]) -> tuple[str, str]:
+        variants = [v["text"] for v in doc["idioms"][link["key"]]["variants"] if link["entry"] in v["entries"]]
+        return "; ".join(variants), link["entry"]
+
+    return doc, [[named(link) for link in card.get("idioms", [])] for card in cards]
 
 
 def test_a_card_takes_only_the_proven_idioms_of_its_own_entry(tmp_path: Path, readers: Any) -> None:
@@ -113,11 +124,13 @@ def test_a_card_takes_only_the_proven_idioms_of_its_own_entry(tmp_path: Path, re
     ]
     doc, idioms = _attach(tmp_path, readers, _build(links, _article("")), CASTLE, EYE)
     assert idioms == [[("будува́ти пові́тря́ні за́мки", "замок#2")], []]
-    assert set(doc["idioms"]) == {"будува́ти пові́тря́ні за́мки"}
+    assert len(doc["idioms"]) == 1
     assert doc["counts"] == {
         "cards_with_idioms": 1,
         "links_placed": 1,
         "links_waiting": {"entry_has_no_card": 1, "form_of_another_word": 1, "no_meaning": 1},
+        "idioms": 1,
+        "variants": 1,
     }
 
 
@@ -137,6 +150,55 @@ def test_an_idiom_of_two_words_is_one_record_and_the_order_is_that_of_the_build(
     doc, idioms = _attach(tmp_path, readers, build, HEAD, EYE)
     assert idioms == [[("на го́лову", "голова#1"), (shared, "голова#1")], [(shared, "око#1")]]
     assert len(doc["idioms"]) == 2
+
+
+def test_variants_are_one_idiom_only_by_the_identical_article_of_one_source(tmp_path: Path, readers: Any) -> None:
+    """Defect class: a variant stands as a second idiom, is lost, or shows on the card of a word it does not lead to;
+    or idioms with the same meaning but another article or another source are joined."""
+    rare, used, other, elsewhere = "над голова́ми", "над голово́ю", "на го́лову", "в го́лову"
+    links: list[tuple[str, str, str | None]] = [("голова#1", text, None) for text in (rare, other, elsewhere)]
+    build = _build([*links, ("око#1", used, None), ("око#1", rare, None)])
+    article = build["idioms"][rare]["articles"]
+    build["idioms"][used] |= {"corpus_chunks": 7, "articles": article}
+    build["idioms"][elsewhere] |= {"source_id": FRAZ_2003_SOURCE_ID, "articles": article}
+    doc, idioms = _attach(tmp_path, readers, build, HEAD, EYE)
+    assert idioms == [
+        [(rare, "голова#1"), (other, "голова#1"), (elsewhere, "голова#1")],
+        [(f"{used}; {rare}", "око#1")],
+    ]
+    assert (doc["counts"]["idioms"], doc["counts"]["variants"], doc["counts"]["links_placed"]) == (3, 4, 5)
+    [shared] = [record["variants"] for record in doc["idioms"].values() if len(record["variants"]) == 2]
+    assert shared == [{"text": used, "entries": ["око#1"]}, {"text": rare, "entries": ["голова#1", "око#1"]}]
+
+
+@pytest.mark.parametrize(
+    ("sense", "number", "waits"),
+    [
+        ("Повністю, цілком, весь.", 1, True),
+        ("ирати кого-небудь.", None, True),
+        (" Повністю, цілком, весь.", None, True),
+        ("Говорити дотепно, влучно. взя́ти на зубо́к.— Який я вам Тихін Оверкович?", None, True),
+        ("Зовсім нічого. “Ти хоч трошки по-нашому кумекаєш?”", None, True),
+        ("Він математики ні в зуб не знає (Леся Українка)", None, True),
+        ("Не годиться, не можна. [Саня:] Гаразд, гаразд", None, True),
+        ("Угодний Богу (про лірників і т. ін.).. У народі кобзарів називали Божими людьми", None, True),
+        ("Вступати в боротьбу. ви́ступити на прю.Впустить в Полтаву військо?", None, True),
+        ("Повністю, цілком, весь.", None, False),
+        ("[Не] підходити один одному (перев. про характери і т. ін.).", None, False),
+        ("Чому, з якої причини?", None, False),
+        ("Ставати іншим — зібраним, цілеспрямованим, діяльним.", None, False),
+        ("З ким-небудь (про нещастя, лихо і т. ін.). над голова́ми.", None, False),
+    ],
+)
+def test_a_wrongly_cut_meaning_waits(sense: str, number: int | None, waits: bool, tmp_path: Path, readers: Any) -> None:
+    """Defect class: the page prints a cut article or an example as the meaning, or a sound meaning is held back.
+
+    The last case ends with a variant of the idiom: that is left to the repair in the idiom build.
+    """
+    links: list[tuple[str, str, str | None]] = [("голова#1", "на го́лову", None)]
+    doc, idioms = _attach(tmp_path, readers, _build(links, _article(sense, number=number)), HEAD)
+    assert doc["counts"]["links_waiting"] == ({"meaning_damaged": 1} if waits else {})
+    assert len(idioms[0]) == (0 if waits else 1)
 
 
 @pytest.mark.parametrize(
@@ -178,8 +240,8 @@ def test_the_export_writes_both_files_and_never_drops_idioms_silently(
     words_path = tmp_path / "words.json"
     site_export.export_site_cards(tmp_path, readers, out, words_path=words_path, idioms_build=build_path)
     after = json.loads(out.read_text(encoding="utf-8"))
-    assert after["cards"][0].pop("idioms") == [{"key": "ба́чити дале́ко", "entry": "бачити#1"}]
+    [key] = json.loads((tmp_path / SITE_IDIOMS_NAME).read_text(encoding="utf-8"))["idioms"]
+    assert after["cards"][0].pop("idioms") == [{"key": key, "entry": "бачити#1"}]
     assert after == before
-    assert json.loads((tmp_path / SITE_IDIOMS_NAME).read_text(encoding="utf-8"))["idioms"]
     with pytest.raises(Refusal, match="site_export_idioms_build_required"):
         site_export.export_site_cards(tmp_path, readers, out, words_path=words_path)

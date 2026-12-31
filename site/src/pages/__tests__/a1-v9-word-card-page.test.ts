@@ -300,7 +300,11 @@ describe('A1 v9 page of a spelling with several words (#15283)', () => {
 describe('idioms on a card (#14568)', () => {
   const source = { label: 'Словники України (УМІФ НАН України)', citation: '«Словники України online»' };
   const idiom = (n: number, marks: string[] = []) => ({
-    text: `ідіома ${n}`,
+    variants: [
+      { text: `ідіома ${n}`, entries: ['бачити#1'] },
+      { text: `чужа ${n}`, entries: ['око#1'] },
+      ...Array.from({ length: n === 2 ? 11 : 1 }, (_, v) => ({ text: `варіант ${n}-${v}`, entries: ['бачити#1'] })),
+    ],
     articles: [{ note: 'зневажл.', senses: [{ number: null, note: '', text: `Значення ${n}.` }] }],
     marks,
     source: 'ulif',
@@ -335,6 +339,15 @@ describe('idioms on a card (#14568)', () => {
     expect(dom.querySelector('[data-sources-section]')!.textContent).toContain(source.citation);
   });
 
+  test('prints the variants of this card in one entry, the first ten and their number', async () => {
+    const [few, many] = [...(await render(['k0', 'k2'])).querySelectorAll('[data-idiom] .a1-word-card__definition')];
+    expect(few!.querySelector('strong')!.textContent).toBe('ідіома 0; варіант 0-0');
+    expect(few!.textContent).not.toContain('…');
+    const shown = many!.querySelector('strong')!.textContent!.split('; ');
+    expect(shown).toEqual(['ідіома 2', ...Array.from({ length: 9 }, (_, v) => `варіант 2-${v}`)]);
+    expect(many!.textContent).toContain('… (12)');
+  });
+
   test('a card without an idiom to show has no idioms section', async () => {
     for (const names of [[], ['k1']]) expect((await render(names)).querySelector('[data-idioms-section]')).toBeNull();
   });
@@ -343,6 +356,7 @@ describe('idioms on a card (#14568)', () => {
     ['the idioms document', () => undefined, 'idioms_doc_missing'],
     ['the idiom', () => ({ ...idiomsDoc(), idioms: {} }), 'idiom_meaning_missing'],
     ['its meaning', () => ({ ...idiomsDoc(), idioms: { k0: { ...idiom(0), articles: [] } } }), 'idiom_meaning_missing'],
+    ['a variant of its own', () => ({ ...idiomsDoc(), idioms: { k0: { ...idiom(0), variants: [] } } }), 'idiom_variant_missing'],
     ['its source', () => ({ ...idiomsDoc(), sources: {} }), 'idiom_source_missing'],
   ])('stops the build when a card names an idiom without %s', (_label, doc, code) => {
     // `null` stands for a missing file: `undefined` would select the default document.

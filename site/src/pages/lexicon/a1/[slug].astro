@@ -269,7 +269,8 @@ function formatCell(cell: A1V9TableCell): string {
           {idioms.shown.map((idiom) => (
             <li data-idiom={idiom.key}>
               <p class="a1-word-card__definition">
-                <strong>{idiom.text}</strong>
+                <strong>{idiom.variants.join('; ')}</strong>
+                {idiom.variantTotal > idiom.variants.length && ` … (${idiom.variantTotal})`}
                 {idiom.articles.map((article) => (
                   <>
                     {article.note && <span class="a1-word-card__qualifier"> {article.note}</span>}

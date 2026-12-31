@@ -12,8 +12,9 @@ const [rawIdioms] = Object.values(
 
 export const A1_V9_SITE_CARDS_SCHEMA = 'a1-v9-site-cards.v1';
 export const A1_V9_SITE_IDIOMS_SCHEMA = 'a1-v9-site-idioms.v1';
-/** A card may have hundreds of idioms: the page shows the first ones and the number of all. */
+/** A card may have hundreds of idioms, an idiom a hundred variants: the page shows the first ones and the number. */
 const IDIOMS_SHOWN = 10;
+const VARIANTS_SHOWN = 10;
 export const A1_V9_ROUTE_PREFIX = '/lexicon/a1/';
 
 const ALLOWED_DICTIONARY_TABLES = new Set([
@@ -176,9 +177,10 @@ export interface A1V9SiteCard {
   idioms?: Array<{ key: string; entry: string }>;
 }
 
-/** One idiom, stored once however many cards name it. */
+/** One idiom: every variant to which its dictionary gives the same article. Stored once however many cards name it. */
 export interface A1V9Idiom {
-  text: string;
+  /** The most used first, each with the ULIF entries of the cards it belongs to. */
+  variants: Array<{ text: string; entries: string[] }>;
   articles: Array<{ note: string; senses: Array<{ number: number | null; note: string; text: string }> }>;
   /** «вульг.», «лайл.» or «грубо», where the dictionary prints it. Such an idiom is counted but not shown. */
   marks: string[];
@@ -193,7 +195,15 @@ export interface A1V9IdiomsDoc {
 
 export interface A1V9CardIdioms {
   total: number;
-  shown: Array<Omit<A1V9Idiom, 'source'> & { key: string; source: { label: string; citation: string } }>;
+  shown: Array<
+    Omit<A1V9Idiom, 'source' | 'variants'> & {
+      key: string;
+      /** The first variants that belong to this card, and how many there are. */
+      variants: string[];
+      variantTotal: number;
+      source: { label: string; citation: string };
+    }
+  >;
 }
 
 export interface A1V9SiteCardsDoc {
@@ -449,19 +459,20 @@ export function loadA1V9SiteCards(rawDoc: unknown = rawSiteCards): A1V9SiteCard[
 function resolveIdioms(card: A1V9SiteCard, rawDoc: unknown): A1V9CardIdioms {
   const doc = rawDoc as A1V9IdiomsDoc | undefined;
   assertCondition(doc?.schema === A1_V9_SITE_IDIOMS_SCHEMA, 'idioms_doc_missing');
-  const all = card.idioms!.map(({ key }) => {
+  const all = card.idioms!.map(({ key, entry }) => {
     const idiom = doc.idioms[key];
     const source = doc.sources[idiom?.source ?? ''];
     assertCondition(
       idiom &&
-        isNonEmptyString(idiom.text) &&
         Array.isArray(idiom.marks) &&
         idiom.articles?.length > 0 &&
         idiom.articles.every(({ senses }) => senses?.length > 0 && senses.every(({ text }) => isNonEmptyString(text))),
       `idiom_meaning_missing:${key}`,
     );
     assertCondition(isNonEmptyString(source?.label) && isNonEmptyString(source.citation), `idiom_source_missing:${key}`);
-    return { ...idiom, key, source };
+    const variants = (idiom.variants ?? []).filter(({ entries }) => entries.includes(entry)).map(({ text }) => text);
+    assertCondition(variants.length > 0 && variants.every(isNonEmptyString), `idiom_variant_missing:${key}`);
+    return { ...idiom, key, source, variants: variants.slice(0, VARIANTS_SHOWN), variantTotal: variants.length };
   });
   return { total: all.length, shown: all.filter(({ marks }) => marks.length === 0).slice(0, IDIOMS_SHOWN) };
 }

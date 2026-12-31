@@ -1,9 +1,9 @@
 """Give each exported A1 v9 card the idioms of its own ULIF entry (#14568).
 
 Reads the build of `scripts.atlas.ulif_idioms` (`ulif_idioms.json`). A card takes only the links marked `card`
-under the numbered ULIF entry that the card names, never by spelling. The idiom stands once in its own file;
-every card of its words names it by key. A link that cannot be placed is counted under its reason and never
-holds a card back.
+under the numbered ULIF entry that the card names, never by spelling. All variants with one dictionary article are
+one idiom. It stands once in its own file; every card of its words names it by key. A link that cannot be placed is
+counted under its reason and never holds a card back.
 """
 
 from __future__ import annotations
@@ -28,6 +28,13 @@ SOURCE_LABELS = {
     ULIF_SOURCE_ID: SOURCE_NAMES["ulif_dictua_entries"],
     FRAZ_2003_SOURCE_ID: "Словник фразеологізмів української мови (2003)",
 }
+# The dictionaries begin a meaning with a capital letter: «Дуже швидко», «[Не] підходити один одному».
+MEANING_START = re.compile(r"\[?[А-ЯІЇЄҐ]")
+# An example that the build left inside a meaning: quotation marks, two full stops, speech after a dash, a speaker
+# «[Саня:]», an author «(Леся Українка)», or a sentence that follows without a space.
+QUOTATION = re.compile(
+    r"[“”„]|\.\.|[.!?…,]\s?[—–]|^[—–]|\[[^\]]*:\]|\([А-ЯІЇЄҐ][^()]*\)|[а-яіїєґ\u0301][.!?…][А-ЯІЇЄҐ]"
+)
 
 
 def _coarse_marks(article: dict[str, Any]) -> set[str]:
@@ -49,25 +56,42 @@ def _printed(text: str, end: str = "") -> str:
     return text.replace("--", "—") + end if text else ""
 
 
-def _project_idiom(idiom: dict[str, Any]) -> dict[str, Any] | None:
-    """One idiom for the page, or None when it has no meaning."""
-    articles = [
-        {
-            "note": _printed(article["grammar_note"], "."),
-            "senses": [
-                {"number": s["number"], "note": _printed(s["grammar_note"], "."), "text": _printed(s["sense"])}
-                for s in article["senses"]
-                if s["sense"].strip()
-            ],
-        }
-        for article in idiom["articles"]
-    ]
-    if not articles or not all(article["senses"] for article in articles):
-        return None
+def _senses(article: dict[str, Any]) -> list[dict[str, Any]]:
+    return [sense for sense in article["senses"] if sense["sense"].strip()]
+
+
+def _withheld(idiom: dict[str, Any]) -> str | None:
+    """Why the meaning may not be printed: there is none, or the build cut it wrongly out of the article."""
+    articles = [_senses(article) for article in idiom["articles"]]
+    if not articles or not all(articles):
+        return "no_meaning"
+    for senses in articles:
+        lone_number = len(senses) == 1 and senses[0]["number"] is not None
+        if lone_number or any(not MEANING_START.match(s["sense"]) or QUOTATION.search(s["sense"]) for s in senses):
+            return "meaning_damaged"
+    return None
+
+
+def _record_id(idiom: dict[str, Any]) -> str:
+    """Variants are one idiom only when the same source gives them the identical article."""
+    article = json.dumps([idiom["source_id"], *(a["clean_text"] for a in idiom["articles"])], ensure_ascii=False)
+    return hashlib.sha256(article.encode()).hexdigest()[:16]
+
+
+def _project_article(idiom: dict[str, Any]) -> dict[str, Any]:
+    """What the page prints of the article that all variants of an idiom share."""
     require(idiom["source_id"] in SOURCE_LABELS, f"idiom_source_unknown:{idiom['idiom_key']}")
     return {
-        "text": idiom["display_name"],
-        "articles": articles,
+        "articles": [
+            {
+                "note": _printed(article["grammar_note"], "."),
+                "senses": [
+                    {"number": s["number"], "note": _printed(s["grammar_note"], "."), "text": _printed(s["sense"])}
+                    for s in _senses(article)
+                ],
+            }
+            for article in idiom["articles"]
+        ],
         "marks": sorted(set().union(*(_coarse_marks(article) for article in idiom["articles"]))),
         "source": idiom["source_id"],
     }
@@ -122,6 +146,7 @@ def attach_idioms(cards: list[dict[str, Any]], readers: Any, build_path: Path) -
     owned = {key for _spelling, key in entry_of.values()}
     placed: dict[str, list[str]] = defaultdict(list)
     idioms: dict[str, dict[str, Any]] = {}
+    variants: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     waiting: Counter[str] = Counter()
     spellings = sorted({spelling for spelling, _key in entry_of.values()})
     for key in (key for spelling in spellings for key in build["words_by_spelling"].get(spelling, [])):
@@ -129,26 +154,33 @@ def attach_idioms(cards: list[dict[str, Any]], readers: Any, build_path: Path) -
         undecided = _undecided_by_form(readers, word) if key in owned else set()
         for link in word["idioms"]:
             idiom_key = link["idiom_key"]
-            record = _project_idiom(build["idioms"][idiom_key])
+            idiom = build["idioms"][idiom_key]
             if key not in owned:
                 reason = "entry_has_no_card"
             elif link["place"] != "card":
                 reason = str(link["wait_reason"])
-            elif record is None:
-                reason = "no_meaning"
+            elif withheld := _withheld(idiom):
+                reason = withheld
             elif idiom_key in undecided:
                 reason = "homonym_undecided"
             else:
-                idioms[idiom_key] = record
-                placed[key].append(idiom_key)
+                record_id = _record_id(idiom)
+                if record_id not in idioms:
+                    idioms[record_id] = _project_article(idiom)
+                variant = {"text": idiom["display_name"], "entries": [], "uses": idiom["corpus_chunks"]}
+                variants[record_id].setdefault(idiom_key, variant)["entries"].append(key)
+                placed[key].append(record_id)
                 continue
             waiting[reason] += 1
 
+    for record_id, record in idioms.items():
+        by_use = sorted(variants[record_id].values(), key=lambda variant: (-variant.pop("uses"), variant["text"]))
+        record["variants"] = by_use
     for card in cards:
-        # The build lists the idioms of an entry by how often our texts use them.
+        # The build lists the variants of an entry by how often our texts use them, so the first one ranks the idiom.
         entries = [entry_of[entry["ulif_entry_id"]][1] for entry in card["provenance"]["ulif_entries"]]
-        if links := {idiom_key: key for key in entries for idiom_key in placed.get(key, [])}:
-            card["idioms"] = [{"key": idiom_key, "entry": key} for idiom_key, key in links.items()]
+        if links := {record_id: key for key in entries for record_id in placed.get(key, [])}:
+            card["idioms"] = [{"key": record_id, "entry": key} for record_id, key in links.items()]
     return {
         "schema": SITE_IDIOMS_SCHEMA,
         "build": {"schema": BUILD_SCHEMA, "sha256": hashlib.sha256(raw).hexdigest()},
@@ -159,6 +191,8 @@ def attach_idioms(cards: list[dict[str, Any]], readers: Any, build_path: Path) -
             "cards_with_idioms": sum("idioms" in card for card in cards),
             "links_placed": sum(map(len, placed.values())),
             "links_waiting": dict(sorted(waiting.items())),
+            "idioms": len(idioms),
+            "variants": sum(map(len, variants.values())),
         },
         "idioms": idioms,
     }
