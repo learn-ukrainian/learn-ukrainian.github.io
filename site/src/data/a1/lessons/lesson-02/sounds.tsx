@@ -5,6 +5,8 @@ import { Portrait } from './Illustrations';
 
 const clip = (id: string, uk: string, en: string): Clip => ({ id, uk, en });
 export const words = {
+  hatch: clip('liuk', 'люк', 'hatch'),
+  bow: clip('luk', 'лук', 'bow'),
   cat: clip('kit', 'кіт', 'cat'),
   mum: clip('mama', 'ма́ма', 'Mum'),
   dad: clip('tato', 'та́то', 'Dad'),
@@ -43,15 +45,15 @@ export const commands = {
 
 const speaker = (person: Parameters<typeof Portrait>[0]['person'], label: Clip): Speaker =>
   ({ label, portrait: <Portrait person={person} /> });
-const woman = speaker('Woman', clip('zhinka', 'Жі́нка', 'Woman'));
-const man = speaker('Man', clip('cholovik', 'Чолові́к', 'Man'));
+export const nina = speaker('Nina', clip('nina', 'Ні́на', 'Nina'));
+export const maks = speaker('Maks', clip('maks', 'Макс', 'Maks'));
 const olena = speaker('Olena', words.olena);
 const barista = speaker('Barista', clip('barista', 'Працівни́к кав’я́рні', 'Café worker'));
 const partner = speaker('Partner', clip('partner', 'Співрозмо́вник', 'Conversation partner'));
-const narrator = speaker('Narrator', clip('dyktor', 'Ди́ктор', 'Narrator'));
+const narrator = speaker('Narrator', clip('narrator', '', 'Narrator'));
 export const learner = speaker('You', clip('uchen', 'У́чень', 'You'));
 export const reading = (line: Clip): Exchange => ({ speaker: narrator, line });
-const people = [woman, man, olena, barista, partner, narrator, learner];
+const people = [nina, maks, olena, barista, partner, learner];
 export const vocabulary = [...Object.values(words), ...syllables, ...people.map(person => person.label)];
 
 const examples: Record<string, Clip> = {
@@ -68,18 +70,30 @@ const expression = (line: Clip, meaning = line.en): Clip => {
   return { ...line, readings: { будь: phrase, ласка: phrase } };
 };
 export const lines = {
+  hereQ: clip('tut-q', 'тут?', 'here?'),
+  thereQ: clip('tam-q', 'там?', 'over there?'),
+  catHereQ: clip('kit-tut-q', 'Кіт тут?', 'Is the cat here?'),
+  yesCatHere: clip('tak-kit-tut', 'Так, кіт тут.', 'Yes, the cat’s here.'),
+  noDadThere: clip('ni-tato-tam', 'Ні, та́то там.', 'No, Dad’s over there.'),
+  catAway: clip('cat-away', 'Ні, кіт не тут. Кіт там.', 'No, the cat isn’t here. It’s over there.'),
+  listenKey: clip('listen-key', 'ні — сік — не — кіт', 'no — juice — not — cat'),
+  shortNo: clip('not-juice', 'Ні, це не сік.', 'No, this isn’t juice.'),
+  maksParents: clip('maks-parents', 'Це ма́ма, а це та́то.', 'This is Mum, and this is Dad.'),
+  negate: clip('negate', 'не …, а …', 'not …, but …'),
+  noJuiceCocoa: clip('no-juice-cocoa', 'Ні, це не сік, а кака́о.', 'No, it’s not juice, it’s cocoa.'),
+  softN: clip('soft-n', 'Кіт не тут. — Ні, кіт там.', 'The cat isn’t here. — No, the cat’s over there.'),
+  softTs: clip('soft-ts', 'ціна́ — Це сік.', 'price — This is juice.'),
+  softS: clip('soft-s', 'село́ — Сік тут.', 'village — The juice is here.'),
+  softL: clip('soft-l', 'люк — лук', 'hatch — bow'),
+  noCatThere: clip('ni-kit-tam', 'Ні, кіт там.', 'No, the cat’s over there.'),
+  stressKey: clip('stress-key', 'кіно́ — Оле́на — село́ — лі́то', 'cinema — Olena — village — summer'),
+  priceMum: clip('price-mum', 'ціна́ — ма́ма', 'price — Mum'),
   welcome: expression(welcome),
   name: clip('yak-vas-zvaty', 'Як вас зва́ти?', 'What’s your name?'),
   mumHere: clip('mama-tut', 'Ма́ма тут.', 'Mum’s here.'),
   dadThere: clip('tato-tam', 'Та́то там.', 'Dad’s over there.'),
   mumThere: clip('mama-tam', 'Ма́ма там.', 'Mum’s over there.'),
   dadHere: clip('tato-tut', 'Та́то тут.', 'Dad’s here.'),
-  mumThereQ: clip('mama-tam-q', 'Ма́ма там?', 'Is Mum over there?'),
-  yesMum: clip('yes-mom', 'Так. Ма́ма тут.', 'Yes. Mum’s here.'),
-  noCat: clip('no-cat', 'Ні. Кіт там.', 'No. The cat’s over there.'),
-  yesDad: clip('yes-dad', 'Так. Та́то там.', 'Yes. Dad’s over there.'),
-  noMum: clip('no-mom', 'Ні. Ма́ма тут.', 'No. Mum’s here.'),
-  yesCat: clip('yes-cat', 'Так. Кіт там.', 'Yes. The cat’s over there.'),
   yesQ: clip('yes-q', 'Так?', 'Yes?'),
   noQ: clip('no-q', 'Ні?', 'No?'),
   yesNo: clip('tak-ni', 'так — ні', 'yes — no'),
@@ -90,9 +104,6 @@ export const lines = {
   juiceHere: clip('sik-tut', 'Сік тут.', 'The juice is here.'),
   catThere: clip('kit-tam', 'Кіт там.', 'The cat’s over there.'),
   notHere: clip('not-here', 'Ні, не тут.', 'No, not here.'),
-  noJuiceThere: clip('no-juice-there', 'Ні, сік там.', 'No, the juice is over there.'),
-  noCatHere: clip('no-cat-here', 'Ні, кіт тут.', 'No, the cat’s here.'),
-  yesJuiceThere: clip('yes-juice-there', 'Так, сік там.', 'Yes, the juice is over there.'),
   cat: clip('tse-kit', 'Це кіт.', 'This is a cat.'),
   juice: clip('tse-sik', 'Це сік.', 'This is juice.'),
   mum: clip('tse-mama', 'Це ма́ма.', 'This is Mum.'),
@@ -121,7 +132,6 @@ export const lines = {
   hard: clip('hard', 'не — це — село́ — Оле́на', 'not — this — village — Olena'),
   soft: clip('soft', 'ні — ціна́ — лі́то — сік', 'no — price — summer — juice'),
   catCinema: clip('kit-kino', 'кіт — кіно́', 'cat — cinema'),
-  summerVillage: clip('lito-selo', 'лі́то — село́', 'summer — village'),
   priceThis: clip('tsina-tse', 'ціна́ — це', 'price — this'),
   olenaSummer: clip('olena-lito', 'Оле́на — лі́то', 'Olena — summer'),
   juiceVillage: clip('sik-selo', 'сік — село́', 'juice — village'),
@@ -138,15 +148,20 @@ export const lines = {
   olenaAndCat: clip('olena-and-cat', 'Це Оле́на, а це кіт.', 'This is Olena, and this is a cat.'),
   reversePlaces: clip('reverse-places', 'Та́то тут, а ма́ма там.', 'Dad’s here, but Mum’s over there.'),
   catOlena: clip('cat-olena', 'Кіт тут, а Оле́на там.', 'The cat’s here, but Olena’s over there.'),
-  notCocoa: clip('not-cocoa', 'Ні, це не кака́о, а сік.', 'No, it’s not cocoa, it’s juice.'),
   notOlena: clip('not-olena', 'Ні, це не Оле́на, а ма́ма.', 'No, it’s not Olena, it’s Mum.'),
-  cocoaQ: clip('cocoa-q', 'Це кака́о?', 'Is this cocoa?'),
   correction: clip('correction', 'Це не сік, а кака́о.', 'It’s not juice, it’s cocoa.'),
   catDad: clip('cat-dad', 'Кіт тут, а та́то там.', 'The cat’s here, but Dad’s over there.'),
   yourSentence: clip('your-sentence', 'Оле́на тут, а кіт там.', 'Olena’s here, but the cat’s over there.'),
   yourCorrection: clip('your-correction', 'Ні, це не ма́ма, а Оле́на.', 'No, it’s not Mum, it’s Olena.'),
   yourReverse: clip('your-reverse', 'Кіт там, а Оле́на тут.', 'The cat’s over there, but Olena’s here.'),
 };
+
+export const placeOptions = [
+  [clip('place-option-1', 'Ні, кіт не тут.', 'No, the cat isn’t here.'), clip('place-option-2', 'Ні, кіт не там.', 'No, the cat isn’t over there.')],
+  [clip('place-option-3', 'Ні, сік не тут.', 'No, the juice isn’t here.'), clip('place-option-4', 'Ні, сік не там.', 'No, the juice isn’t over there.')],
+  [clip('place-option-5', 'Ні, та́то не там.', 'No, Dad isn’t over there.'), clip('place-option-6', 'Ні, та́то не тут.', 'No, Dad isn’t here.')],
+  [clip('place-option-7', 'Ні, ма́ма не там.', 'No, Mum isn’t over there.'), clip('place-option-8', 'Ні, ма́ма не тут.', 'No, Mum isn’t here.')],
+];
 
 function conversation(name: string, turns: [Speaker, string, string][], starts: number[] = []) {
   const take = clip('conversation-lesson-02-' + name, turns.map(([, uk]) => uk).join(' '), name);
@@ -175,38 +190,65 @@ const counter = (name: string, visitor: Speaker, server: Speaker) => conversatio
 ]);
 export const talks = {
   chair: conversation('chair', [
-    [woman, 'Це кіт?', 'Is that a cat?'], [man, 'Так, це кіт!', 'Yes, it’s a cat!'],
+    [nina, 'Це кіт?', 'Is that a cat?'], [maks, 'Так, це кіт!', 'Yes, it’s a cat!'],
   ]),
   gate: conversation('gate', [
-    [woman, 'Ма́ма тут?', 'Is Mum here?'], [man, 'Так, ма́ма тут.', 'Yes, Mum’s here.'],
-    [woman, 'Та́то там?', 'Is Dad over there?'], [man, 'Так, та́то там.', 'Yes, Dad’s over there.'],
+    [nina, 'Ма́ма тут?', 'Is Mum here?'], [maks, 'Так, ма́ма тут.', 'Yes, Mum’s here.'],
+    [nina, 'Та́то там?', 'Is Dad over there?'], [maks, 'Так, та́то там.', 'Yes, Dad’s over there.'],
   ]),
   garden: conversation('garden', [
-    [woman, ...catHere], [man, 'Так, кіт тут.', 'Yes, the cat’s here.'],
-    [woman, 'Та́то тут?', 'Is Dad here?'], [man, 'Ні, та́то там.', 'No, Dad’s over there.'],
+    [nina, ...catHere], [maks, 'Так, кіт тут.', 'Yes, the cat’s here.'],
+    [nina, 'Та́то тут?', 'Is Dad here?'], [maks, 'Ні, та́то там.', 'No, Dad’s over there.'],
   ]),
-  away: conversation('away', [[woman, ...catHere], [man, ...catAway]]),
-  window: conversation('window', [
-    [woman, 'Сік тут?', 'Is the juice here?'], [man, 'Так, сік тут.', 'Yes, the juice is here.'],
-    [woman, ...catHere], [man, 'Ні, кіт не тут.', 'No, the cat isn’t here.'],
-    [woman, ...catThere], [man, ...yesThere],
-    [woman, 'Сік там?', 'Is the juice over there?'], [man, 'Ні, сік тут.', 'No, the juice is here.'],
+  away: conversation('away', [[nina, ...catHere], [maks, ...catAway]]),
+  positions: conversation('positions', [
+    [nina, 'Ма́ма тут?', 'Is Mum here?'], [maks, 'Так. Ма́ма тут.', 'Yes. Mum’s here.'],
+    [nina, ...catHere], [maks, 'Ні. Кіт там.', 'No. The cat’s over there.'],
+    [nina, 'Та́то там?', 'Is Dad over there?'], [maks, 'Так. Та́то там.', 'Yes. Dad’s over there.'],
+    [nina, 'Ма́ма там?', 'Is Mum over there?'], [maks, 'Ні. Ма́ма тут.', 'No. Mum’s here.'],
+    [nina, ...catThere], [maks, 'Так. Кіт там.', 'Yes. The cat’s over there.'],
+  ]),
+  mixed: conversation('mixed', [
+    [nina, ...catHere], [maks, ...catAway],
+    [nina, 'Сік там?', 'Is the juice over there?'], [maks, 'Ні, сік не там. Сік тут.', 'No, the juice isn’t over there. It’s here.'],
+    [nina, 'Та́то тут?', 'Is Dad here?'], [maks, 'Ні, та́то не тут. Та́то там.', 'No, Dad isn’t here. He’s over there.'],
+    [nina, 'Ма́ма там?', 'Is Mum over there?'], [maks, 'Ні, ма́ма не там. Ма́ма тут.', 'No, Mum isn’t over there. She’s here.'],
+  ]),
+  short: conversation('short', [
+    [nina, 'Сік тут?', 'Is the juice here?'], [maks, 'Так, сік тут.', 'Yes, the juice is here.'],
+    [nina, ...catThere], [maks, ...yesThere],
+    [nina, 'Сік там?', 'Is the juice over there?'], [maks, 'Ні, сік тут.', 'No, the juice is here.'],
+  ]),
+  yourName: conversation('your-name', [
+    [olena, lines.name.uk, lines.name.en], [learner, 'Мене́ зва́ти …', 'My name is …'],
+  ]),
+  fix: conversation('fix', [
+    [nina, ...juiceQuestion], [maks, lines.noJuiceCocoa.uk, lines.noJuiceCocoa.en],
+    [nina, 'Це ма́ма?', 'Is this Mum?'], [maks, lines.yourCorrection.uk, lines.yourCorrection.en],
+    [nina, 'Це кака́о?', 'Is this cocoa?'], [maks, 'Ні, це не кака́о, а сік.', 'No, it’s not cocoa, it’s juice.'],
+  ]),
+  askPhoto: conversation('ask-photo', [
+    [maks, lines.mum.uk, lines.mum.en], [learner, 'А це?', 'And this?'], [maks, lines.dad.uk, lines.dad.en],
+  ]),
+  extra: conversation('extra', [
+    [nina, 'Сік тут?', 'Is the juice here?'], [maks, 'Ні, сік там.', 'No, the juice is over there.'],
+    [nina, ...catThere], [maks, 'Ні, кіт тут.', 'No, the cat’s here.'],
   ]),
   cups: conversation('cups', [
-    [woman, ...juiceQuestion], [man, ...yesJuice], [woman, ...juiceQuestion], [man, ...noJuice],
+    [nina, ...juiceQuestion], [maks, ...yesJuice], [nina, ...juiceQuestion], [maks, ...noJuice],
   ]),
   guess: conversation('guess', [
-    [woman, ...juiceQuestion], [learner, ...yesJuice], [woman, ...juiceQuestion], [learner, ...noJuice],
-    [woman, ...juiceQuestion], [learner, 'Ні, це не сік. Це кіт!', 'No, this isn’t juice. It’s a cat!'],
+    [nina, ...juiceQuestion], [learner, ...yesJuice], [nina, ...juiceQuestion], [learner, ...noJuice],
+    [nina, ...juiceQuestion], [learner, 'Ні, це не сік. Це кіт!', 'No, this isn’t juice. It’s a cat!'],
   ]),
   name: conversation('name', [
-    [man, lines.name.uk, lines.name.en], [olena, 'Мене́ зва́ти Оле́на.', 'My name is Olena.'],
+    [maks, lines.name.uk, lines.name.en], [olena, 'Мене́ зва́ти Оле́на.', 'My name is Olena.'],
   ]),
   correct: conversation('correct', [
-    [woman, ...juiceQuestion], [man, 'Ні, це не сік, а кака́о.', 'No, it’s not juice, it’s cocoa.'],
+    [nina, ...juiceQuestion], [maks, 'Ні, це не сік, а кака́о.', 'No, it’s not juice, it’s cocoa.'],
   ]),
   album: conversation('album', [
-    [man, lines.mum.uk, lines.mum.en], [olena, 'А це?', 'And this?'], [man, lines.dad.uk, lines.dad.en],
+    [maks, lines.mum.uk, lines.mum.en], [olena, 'А це?', 'And this?'], [maks, lines.dad.uk, lines.dad.en],
   ]),
   thanks: conversation('thanks', [[olena, ...thanks], [barista, ...reply]]),
   cafe: counter('cafe', olena, barista),
@@ -222,27 +264,21 @@ export const talks = {
     [partner, ...catHere], [learner, ...catAway], [partner, ...catThere], [learner, ...yesThere],
   ]),
   phone: conversation('phone', [
-    [woman, 'Це Оле́на?', 'Is this Olena?'], [man, 'Так, це Оле́на.', 'Yes, this is Olena.'],
-    [woman, ...juiceQuestion], [man, ...noJuice], [woman, ...catHere], [man, 'Ні, кіт там.', 'No, the cat’s over there.'],
-    [woman, 'А ма́ма?', 'What about Mum?'], [man, lines.places.uk, lines.places.en],
+    [nina, 'Це Оле́на?', 'Is this Olena?'], [maks, 'Так, це Оле́на.', 'Yes, this is Olena.'],
+    [nina, ...juiceQuestion], [maks, ...noJuice], [nina, ...catHere], [maks, 'Ні, кіт там.', 'No, the cat’s over there.'],
+    [nina, 'А ма́ма?', 'What about Mum?'], [maks, lines.places.uk, lines.places.en],
   ]),
 };
 
 const sources: Record<string, string[]> = {
-  '01': ['kit', 'mama', 'tato', 'ni', 'tak', 'tut', 'sik', 'olena', 'vowel-i', 'vowel-e', 'vas', 'yak-vas-zvaty',
-    'dyktor', 'kakao', 'tomat', 'ma', 'ta', 'to', 'mama-tut', 'tato-tam', 'chytaite', 'slukhaite', 'povtoriuite', 'mama-tam', 'tato-tut'],
+  '01': ['kit', 'mama', 'tato', 'ni', 'tak', 'tut', 'sik', 'olena', 'vas', 'yak-vas-zvaty',
+    'kakao', 'tomat', 'ma', 'ta', 'to', 'mama-tut', 'tato-tam', 'chytaite', 'slukhaite', 'povtoriuite', 'mama-tam', 'tato-tut'],
   '03': ['ne'],
   '04': ['yak'],
-  '05': ['cholovik'],
-  '06': ['zhinka'],
-  '08': ['mene', 'zvaty', 'a'],
+  '08': ['mene', 'zvaty'],
 };
 const reused = Object.fromEntries(Object.entries(sources).flatMap(([number, ids]) => ids.map(id => [id, number])));
-const all = [...vocabulary, ...Object.values(commands), ...Object.values(lines),
+const all = [...vocabulary, ...placeOptions.flat(), ...Object.values(commands), ...Object.values(lines),
   ...Object.values(talks).flatMap(({ take, lines }) => [take, ...lines.map(item => item.line)])];
 export const paths = Object.fromEntries(all.map(({ id }) => [id, `/audio/a1/lesson-${reused[id] ?? '02'}/${id}.mp3`]));
-// The preview can use an existing reading of the same words while a speaker’s cut is pending.
-export const readings = Object.fromEntries(Object.values(talks).flatMap(talk => talk.lines.flatMap(({ line }) => {
-  const match = [words.thanks, welcome, lines.name].find(phrase => phrase.uk === line.uk && phrase.en === line.en);
-  return match ? [[line.id, match.id]] : [];
-})));
+export const readings = {};
