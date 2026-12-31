@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import dictionary as dic
+from . import sense_identity
 from .examples import ADMISSIONS, admit, meaning_form_link
 from .paradigm import (
     AuxForms,
@@ -2475,6 +2476,9 @@ def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, An
                 )
         except Refusal as refusal:
             raise Refusal(f"{word_id}:{refusal}") from refusal
+    sense_registry = sense_identity.load(root)
+    for record in out:
+        sense_identity.attach(sense_registry, record)
     compiled = {record["card_id"] for record in out}
     stray = sorted(set(admissions) - compiled)
     require(not stray, "admission_for_unknown_card:" + ",".join(stray))

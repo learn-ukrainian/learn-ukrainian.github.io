@@ -16,6 +16,7 @@ from typing import Any
 
 from scripts.curriculum.evidence.lock import atomic_write
 
+from . import sense_identity
 from .decisions import (
     DECISIONS_DIR,
     apply_decision,
@@ -1296,6 +1297,7 @@ def build_course(
         if row.get("entry") is not None:
             selection_ids.setdefault(row["word"], row["card_id"])
 
+    sense_registry = sense_identity.load(root)
     get_aux = make_aux_loader(readers)
     reserved_ids = set(known_card_ids)
     minted_ids: dict[tuple[int, str], str] = {}
@@ -1407,6 +1409,7 @@ def build_course(
                 sense["government_sha256"] = core_government_digest(record.get("dictionary_header"), sense)
             record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
             resolve_cross_references(record, readers)
+            sense_identity.attach(sense_registry, record)
             if record.get("card_kind") == "name":
                 own_forms = {
                     form["plain"]
