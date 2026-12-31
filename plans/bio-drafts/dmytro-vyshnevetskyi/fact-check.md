@@ -184,7 +184,7 @@
 | укрі́плення | Споруда для оборони: вал, стіна, частокіл. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | рушни́ця | Вогнепальна зброя з довгим стволом, яку тримають у руках. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | форте́ця | Міцно укріплене місце, готове до довгої оборони. | УМІФ · СУМ-20 (копія slovnyk.me) |
-| ка́лга | Командувач війська Кримського ханства й перший спадкоємець престолу. | УМІФ · Енциклопедія історії України |
+| калга́ | Командувач війська Кримського ханства й перший спадкоємець престолу. | ВТС · Енциклопедія історії України |
 | табу́н | Великий гурт коней. | УМІФ · СУМ-20 (копія slovnyk.me) |
 | ча́йка | Тут: довгий козацький човен. | УМІФ |
 | гарма́та | Велика вогнепальна зброя, що стріляє ядрами. | УМІФ · СУМ-20 (копія slovnyk.me) |
@@ -223,4 +223,4 @@ The joint force appears in the account and the chronology. The chronicle is the 
 The scanned translation on printed pages 95 and 97 confirms both the wording about provisions and the pledge.
 The battle account leaves the identity of the village open. The letter of 1561 names a tract.
 The possible cape site remains open. The municipal passport settles today’s designation of Vyshnivets.
-ULIF confirms the stress on both updated cards. The historical definition of the office follows Panashenko.
+ULIF gives the stress for «господар». ВТС gives the stress for the historical title «калга». The historical definition of the office follows Panashenko.
