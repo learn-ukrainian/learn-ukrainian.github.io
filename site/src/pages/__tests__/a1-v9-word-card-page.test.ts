@@ -297,7 +297,7 @@ describe('A1 v9 page of a spelling with several words (#15283)', () => {
   });
 });
 
-describe('idioms on a card (#14573)', () => {
+describe('idioms on a card (#14568)', () => {
   const source = { label: 'Словники України (УМІФ НАН України)', citation: '«Словники України online»' };
   const idiom = (n: number, marks: string[] = []) => ({
     text: `ідіома ${n}`,

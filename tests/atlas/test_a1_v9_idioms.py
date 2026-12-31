@@ -1,4 +1,4 @@
-"""Idioms of the A1 v9 cards (#14573): which links reach a card, and that each idiom is stored once."""
+"""Idioms of the A1 v9 cards (#14568): which links reach a card, and that each idiom is stored once."""
 
 from __future__ import annotations
 

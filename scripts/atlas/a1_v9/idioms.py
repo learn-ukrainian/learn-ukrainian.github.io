@@ -1,4 +1,4 @@
-"""Give each exported A1 v9 card the idioms of its own ULIF entry (#14573).
+"""Give each exported A1 v9 card the idioms of its own ULIF entry (#14568).
 
 Reads the build of `scripts.atlas.ulif_idioms` (`ulif_idioms.json`). A card takes only the links marked `card`
 under the numbered ULIF entry that the card names, never by spelling. The idiom stands once in its own file;
