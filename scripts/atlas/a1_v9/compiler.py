@@ -29,6 +29,7 @@ from .paradigm import (
     nonstandard,
     notices,
     tag_parts,
+    ulif_plural_cells,
     ulif_row_stress,
     verb_aspect,
     verb_column,
@@ -1452,13 +1453,8 @@ def noun_number(
             for row in table["cells"]["p"]
         ]
         return "pluralia_tantum", restrictions
-    has_plural_only_sense = any(sense.get("plural_only") for sense in (block.get("senses") or []))
-    ulif_no_plural = (
-        not has_plural_only_sense
-        and readers is not None
-        and lemma is not None
-        and ulif_page_has_no_plural(readers, binding, lemma)
-    )
+    # A sense marked «тільки мн.» elsewhere in the article does not touch the number of this ULIF entry.
+    ulif_no_plural = readers is not None and lemma is not None and ulif_page_has_no_plural(readers, binding, lemma)
     if "p" in keys:
         if ulif_no_plural and "s" in keys:
             table["columns"] = [c for c in table["columns"] if c["key"] != "p"]
@@ -1468,6 +1464,12 @@ def noun_number(
             if unshown:
                 table["unshown_plural"] = unshown
             return "ulif_no_plural", restrictions
+        return "both", restrictions
+    plural = ulif_plural_cells(readers, binding, forms) if "s" in keys else []
+    if plural:
+        # ULIF comes first for the table: «лю́ті» stands in the entry of the month, not in the VESUM entry.
+        table["columns"].append({"key": "p", "label": "множина"})
+        table["cells"]["p"] = plural
         return "both", restrictions
     rule = number_restriction(block)
     restrictions = rule["restrictions"]
