@@ -286,8 +286,8 @@
   flex: 1; display: flex; align-items: center; gap: .55rem; text-align: left;
   min-height: 44px; padding: .18rem 0; font-size: 1.14rem; font-weight: 650; line-height: 1.28;
 }
-.learning .review-word [lang] { flex-shrink: 0; max-width: 62%; text-decoration: underline dotted var(--gold) 2px; text-underline-offset: .23em; }
-.learning .review-word:is(:hover,[aria-pressed=true]) { color: var(--brick); background: var(--pale); }
+.learning button.review-word [lang] { flex-shrink: 0; max-width: 62%; text-decoration: underline dotted var(--gold) 2px; text-underline-offset: .23em; }
+.learning button.review-word:is(:hover,[aria-pressed=true]) { color: var(--brick); background: var(--pale); }
 .learning .review-word small { line-height: 1.25; }
 .learning .thumbnail { flex: 0 0 2.85rem; text-align: center; font-size: 1.45rem; }
 .learning .thumbnail .picture { border-radius: .35rem; }

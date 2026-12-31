@@ -23,6 +23,7 @@ import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
 import { WordList } from '@site/src/data/a1/lessons/lesson-01/WordList';
+import { MyWords } from '@site/src/trail-post/lesson/MyWords';
 import wordList from '@site/src/data/a1/lessons/lesson-01/words-1.json';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
@@ -753,6 +754,19 @@ describe('Spoken lesson 1', () => {
     vi.stubGlobal('Audio', Take);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  test('an intentionally silent word shows its meaning without a control and an unknown recording still fails', () => {
+    const [group] = wordList.groups;
+    const [item] = group.items;
+    const review = (line: string) => <Speech files={paths} words={vocabulary}>
+      <MyWords list={{ ...wordList, groups: [{ ...group, items: [{ ...item, line, picture: '' }] }] }} recordings={[]} />
+    </Speech>;
+    render(review(''));
+    expect(screen.getByText(item.uk)).toBeVisible();
+    expect(screen.getByText(item.en)).toBeVisible();
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(() => render(review(item.line))).toThrow(/Missing word list recording/);
+  });
 
   test.each(["'", '’', 'ʼ', ':'])('the %s mark interrupts joins and remains visible when tracing', mark => {
     const letter = words.a.uk;
