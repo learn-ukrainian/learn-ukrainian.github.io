@@ -46,7 +46,12 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.course import teacher_questions, teaching
-from scripts.a1_course.immersion import CLOSING_QUESTIONS, LAST_LEGACY_IMMERSION_LESSON, immersion_step
+from scripts.a1_course.immersion import (
+    CLOSING_QUESTIONS,
+    FIRST_IMMERSION_LESSON,
+    immersion_step_for,
+    uses_legacy_immersion,
+)
 from scripts.a1_course.sound import named_listener
 
 # Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
@@ -1294,7 +1299,7 @@ LEGACY_A1_OUTLINE_PARAGRAPH = (
 )
 
 
-def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None) -> str:
+def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None, edition: str | None = None) -> str:
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
         return extra_plan.read_text(encoding="utf-8")
@@ -1322,12 +1327,16 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
             if not current:
                 raise ValueError(f"lessons.tsv has no lesson {num}, so nothing says what {page} teaches")
             row = current[0]
+            edition_errors: list[str] = []
+            legacy = uses_legacy_immersion(num, root=root, edition=edition, errors=edition_errors)
+            for edition_err in edition_errors:
+                print(f"{page}: {edition_err}; using legacy rules", file=sys.stderr)
             sections.append(
                 f"## Lesson in the course\n\n"
                 f"- Lesson {num} (Unit {row.get('unit')}: {row.get('unit_title')}): "
                 f"**{row.get('title')}** — example: {row.get('example')}"
             )
-            sections.append(teacher_questions(row, lessons_rows))
+            sections.append(teacher_questions(row, lessons_rows, root=root, edition=edition))
             if prior:
                 sections.append(
                     "## Taught before\n\n"
@@ -1350,21 +1359,24 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                     "## Words already taught\n\n"
                     + "\n".join(f"- Lesson {n}: {', '.join(found)}" for n, found in sorted(met.items()))
                 )
-            if num <= LAST_LEGACY_IMMERSION_LESSON:
+            if legacy:
                 immersion = "- Directions are in English in units 1–6; Ukrainian share rises later.\n"
             else:
-                if not met:
+                if not met and num > 1:
                     raise ValueError(f"words.tsv has no prior words for {page}")
                 words_met = sum(len(found) for found in met.values())
                 kind = row["kind"]
-                step = immersion_step(num, words_met, course_dir)
-                step_label = f"{step.lessons}, review" if kind == "review" else step.lessons
+                step = immersion_step_for(num, words_met, course_dir)
                 questions = "\n".join(f"  {n}. {question}" for n, question in enumerate(CLOSING_QUESTIONS, 1))
+                step_line = (
+                    f"- Immersion step: no step set yet for lessons 1–{FIRST_IMMERSION_LESSON - 1} in immersion.tsv ({words_met:,} words met before).\n"
+                    if step is None
+                    else f"- Immersion step {f'{step.lessons}, review' if kind == 'review' else step.lessons} ({words_met:,} words met before; lowest limit {step.limit(kind)}% Ukrainian words, no upper limit). {step.guidance}\n"
+                )
                 immersion = (
                     "- For title words, directions and grammar words, first teach and practise with English. "
                     "Then use them with English beside them. Finally, use them alone.\n"
-                    f"- Immersion step {step_label} ({words_met:,} words met before; lowest limit {step.limit(kind)}% Ukrainian words, no upper limit). "
-                    f"{step.guidance}\n"
+                    f"{step_line}"
                     "- Explanations of new grammar stay in English through lesson 114; no A1 lesson is wholly in Ukrainian. "
                     "Record a reason when the share falls below the lowest limit.\n"
                     "- Closing reader: each yes stops release. Mark the line.\n"
@@ -1386,7 +1398,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 sections.append(f"## Lesson plan\n\n{excerpt}\n\nFull plan SHA-256: {sha256_bytes(raw)}")
             edit_notes = course_dir / "lessons" / f"lesson-{nn}" / "edit-notes.md"
             if (
-                num > LAST_LEGACY_IMMERSION_LESSON
+                not legacy
                 and edit_notes.is_file()
                 and (counts := re.search(
                     r"(?m)^English edit word counts: [0-9]+(?:,[0-9]{3})* before, [0-9]+(?:,[0-9]{3})* after\.$",
@@ -1402,7 +1414,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 if path.is_file():
                     content = path.read_text(encoding="utf-8")
                     if title == "Course outline":
-                        paragraph = LEGACY_A1_OUTLINE_PARAGRAPH + "\n\n" if num <= LAST_LEGACY_IMMERSION_LESSON else ""
+                        paragraph = LEGACY_A1_OUTLINE_PARAGRAPH + "\n\n" if legacy else ""
                         content = re.sub(
                             r"(?ms)^\*\*How much Ukrainian\.\*\* .+?(?=^## )",
                             paragraph,
@@ -3506,6 +3518,7 @@ def _fewer(phrase: str, counts: list[int], text: str | None, rendered: str | Non
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
     originals: dict[str, tuple[str, str]] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
+    edition: str | None = None, extra_plan: Path | None = None,
 ) -> list[str]:
     """Bind every reading to its inputs and the last reading to the current page."""
     response = record.get("response")
@@ -3514,7 +3527,7 @@ def _check_answers(
     try:
         answers = _read_answers(response)
         pin = (root / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
-        plan_sha = sha256_bytes(build_plan_packet(page, root=root).encode())
+        plan_sha = sha256_bytes(build_plan_packet(page, root=root, extra_plan=extra_plan, edition=edition).encode())
         first_plan = plan_sha
         if "before_plan" in record:
             packet = record["before_plan"]

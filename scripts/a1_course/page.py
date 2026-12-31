@@ -75,6 +75,8 @@ class Page:
     meanings: dict[str, str] = field(
         default_factory=dict
     )  # what the lesson presents as new, outside the exercises: word -> English
+    root: Path | None = None
+    edition: str | None = None
 
 
 def plain(text: str) -> str:
@@ -117,9 +119,9 @@ def _own_text(block: Tag) -> str:
     return _clean("".join(texts))
 
 
-def read_page(path: Path, lesson: int) -> Page:
+def read_page(path: Path, lesson: int, *, root: Path | None = None, edition: str | None = None) -> Page:
     soup = BeautifulSoup(path.read_text(encoding="utf-8"), "lxml")
-    page = Page(lesson, path, soup)
+    page = Page(lesson, path, soup, root=root, edition=edition)
     main = soup.find("main")
     if not isinstance(main, Tag):
         return page

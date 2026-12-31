@@ -1,10 +1,19 @@
+import json
 import re
 from pathlib import Path
 
 import pytest
 
 from scripts.a1_course import check, course
-from scripts.a1_course.immersion import immersion_line, immersion_step, immersion_steps, word_counts
+from scripts.a1_course.immersion import (
+    immersion_line,
+    immersion_step,
+    immersion_step_for,
+    immersion_steps,
+    uses_legacy_immersion,
+    word_counts,
+)
+from scripts.a1_course.page import read_page
 from tests.a1_course.test_check import island
 from tests.a1_course.test_teaching import page_at
 
@@ -141,3 +150,112 @@ def test_immersion_command_prints_curve_with_review_limit_and_no_upper_cap(
     words = course.tables().table("words.tsv")
     direct = immersion_line(page_at(tmp_path, 17, "<p>ми я ви тут там дім one two three four</p>"), words)
     assert "step 12–17, review (at least 75%)" in direct and "NOTE: below the lower limit" in direct
+
+
+@pytest.mark.parametrize(
+    ("version", "expected_legacy"),
+    [
+        ("0.9", True),
+        ("1.0", True),
+        ("1.2", True),
+        ("1.3", True),
+        ("draft of 1.3", True),
+        ("draft of 2.0", False),
+        ("2.0", False),
+        ("2.1", False),
+        ("draft of 3.0", False),
+    ],
+)
+def test_uses_legacy_immersion_selects_rules_by_edition_threshold(
+    tmp_path: Path, version: str, expected_legacy: bool
+) -> None:
+    """Defect class: edition 2.0+ or draft of 2.0+ stays on legacy rules, or editions below 2.0 escape them."""
+    idx = tmp_path / "site/page-versions/a1/lesson-01/index.json"
+    idx.parent.mkdir(parents=True)
+    idx.write_text(
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": "a1/lesson-01",
+            "selected": {"version": version, "date": "2026-12-31", "change": "Test.", "sha256": "a" * 64},
+            "kept": [],
+        }),
+        encoding="utf-8",
+    )
+    errors: list[str] = []
+    assert uses_legacy_immersion(1, root=tmp_path, errors=errors) is expected_legacy
+    assert errors == []
+    assert uses_legacy_immersion(1, edition=version, errors=errors) is expected_legacy
+    assert errors == []
+    # Lessons 11+ never use legacy rules and never require an edition file.
+    assert uses_legacy_immersion(11, root=tmp_path, errors=errors) is False
+    assert errors == []
+
+
+@pytest.mark.parametrize(
+    "case", ["missing", "invalid-json", "wrong-schema", "wrong-page", "bad-version", "huge-version", "symlink"]
+)
+def test_uses_legacy_immersion_fails_closed_on_unreadable_edition_record(tmp_path: Path, case: str) -> None:
+    """Defect class: a missing, broken, wrong-page or linked edition file silently grants new rules."""
+    idx = tmp_path / "site/page-versions/a1/lesson-01/index.json"
+    if case != "missing":
+        idx.parent.mkdir(parents=True)
+    if case == "invalid-json":
+        idx.write_text("{broken", encoding="utf-8")
+    elif case == "wrong-schema":
+        idx.write_text(
+            json.dumps({"schema": "other.v1", "page": "a1/lesson-01", "selected": {"version": "2.0"}, "kept": []}),
+            encoding="utf-8",
+        )
+    elif case == "wrong-page":
+        idx.write_text(
+            json.dumps({"schema": "page-versions.v1", "page": "a1/lesson-10", "selected": {"version": "2.0"}, "kept": []}),
+            encoding="utf-8",
+        )
+    elif case == "bad-version":
+        idx.write_text(
+            json.dumps({"schema": "page-versions.v1", "page": "a1/lesson-01", "selected": {"version": "2.0-beta"}, "kept": []}),
+            encoding="utf-8",
+        )
+    elif case == "huge-version":
+        idx.write_text(
+            json.dumps({"schema": "page-versions.v1", "page": "a1/lesson-01", "selected": {"version": "9" * 5000 + ".0"}, "kept": []}),
+            encoding="utf-8",
+        )
+    elif case == "symlink":
+        target = tmp_path / "other.json"
+        target.write_text(
+            json.dumps({"schema": "page-versions.v1", "page": "a1/lesson-01", "selected": {"version": "2.0"}, "kept": []}),
+            encoding="utf-8",
+        )
+        idx.symlink_to(target)
+
+    errors: list[str] = []
+    assert uses_legacy_immersion(1, root=tmp_path, errors=errors) is True
+    assert len(errors) == 1 and "could not read" in errors[0]
+
+
+def test_immersion_step_fails_closed_below_first_row_and_adopts_future_1_to_9_rows(tmp_path: Path) -> None:
+    """Defect class: lessons 1–9 silently get step 10–11, or ignore rows for lessons 1–9 once added to immersion.tsv."""
+    assert immersion_step_for(1, 0) is None
+    assert immersion_step_for(9, 80) is None
+    with pytest.raises(ValueError, match="no step for lesson 1"):
+        immersion_step(1, 0)
+    assert immersion_step(10, 80).first_lesson == 10
+
+    # When immersion.tsv adds a row covering lessons 1–9, both immersion_step_for and immersion_line use it for edition 2.0+.
+    for name in ("lessons.tsv", "immersion.tsv"):
+        (tmp_path / name).write_bytes((course.COURSE / name).read_bytes())
+    tsv = (tmp_path / "immersion.tsv").read_text(encoding="utf-8").splitlines()
+    row_1_9 = "1\t9\t0\t20\t35\tUse Ukrainian for greetings."
+    (tmp_path / "immersion.tsv").write_text("\n".join([*tsv[:3], row_1_9, *tsv[3:]]) + "\n", encoding="utf-8")
+
+    step = immersion_step_for(1, 0, tmp_path)
+    assert step is not None and step.first_lesson == 1 and step.minimum == 20
+
+    words = course.tables().table("words.tsv")
+    html = tmp_path / "lesson-01.html"
+    html.write_text("<main><p>ми один два three four five six seven eight nine</p></main>", encoding="utf-8")
+    line_new = immersion_line(read_page(html, 1, edition="draft of 2.0"), words, course=tmp_path)
+    assert "step 1–9 (at least 20%)" in line_new
+    line_old = immersion_line(read_page(html, 1, edition="1.2"), words, course=tmp_path)
+    assert "step 1–9" not in line_old

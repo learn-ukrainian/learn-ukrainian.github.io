@@ -1708,6 +1708,118 @@ def test_check_keeps_the_ten_public_readings_bound_to_their_packets(
     assert "cannot verify teacher reading" not in output
 
 
+def test_plan_packet_selects_rules_by_edition_and_uses_new_immersion_rows(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: edition 2.0 of lessons 1–10 crashes or gets legacy/wrong-step rules, or ignores future 1–9 rows."""
+    course_dir = tmp_path / tr.A1_COURSE_DIR_REL
+    course_dir.mkdir(parents=True)
+    for name in ("lessons.tsv", "words.tsv", "immersion.tsv", "outline.md"):
+        (course_dir / name).write_bytes((tr.ROOT / tr.A1_COURSE_DIR_REL / name).read_bytes())
+    notes = course_dir / "lessons/lesson-01/edit-notes.md"
+    notes.parent.mkdir(parents=True)
+    notes.write_text("English edit word counts: 600 before, 420 after.\n", encoding="utf-8")
+
+    def set_edition(lesson: int, version: str, *, page_name: str | None = None) -> None:
+        idx = tmp_path / f"site/page-versions/a1/lesson-{lesson:02d}/index.json"
+        idx.parent.mkdir(parents=True, exist_ok=True)
+        idx.write_text(
+            json.dumps({
+                "schema": "page-versions.v1",
+                "page": page_name or f"a1/lesson-{lesson:02d}",
+                "selected": {"version": version, "date": "2026-12-31", "change": "Test.", "sha256": "a" * 64},
+                "kept": [],
+            }),
+            encoding="utf-8",
+        )
+
+    # Lesson 1 as draft of 2.0: new rules, no crash on 0 prior words, explicit no-step-set-yet line.
+    set_edition(1, "draft of 2.0")
+    pkt_new = tr.build_plan_packet("a1/lesson-01", root=tmp_path)
+    assert "Does the language of explanations and directions suit the unit?" not in pkt_new
+    assert "Directions are in English in units 1–6" not in pkt_new
+    assert tr.LEGACY_A1_OUTLINE_PARAGRAPH not in pkt_new
+    assert "English edit word counts: 600 before, 420 after." in pkt_new
+    assert "no step set yet" in pkt_new and "0 words met before" in pkt_new
+    assert "Immersion step 10–11" not in pkt_new
+    assert "Closing reader: each yes stops release." in pkt_new
+
+    # As soon as immersion.tsv has a row for lessons 1–9, lesson 1 draft of 2.0 uses it instead of "no step set yet".
+    tsv = (course_dir / "immersion.tsv").read_text(encoding="utf-8").splitlines()
+    row_1_9 = "1\t9\t0\t20\t35\tUse Ukrainian for first greetings and known labels."
+    (course_dir / "immersion.tsv").write_text("\n".join([*tsv[:3], row_1_9, *tsv[3:]]) + "\n", encoding="utf-8")
+    pkt_with_row = tr.build_plan_packet("a1/lesson-01", root=tmp_path)
+    assert "no step set yet" not in pkt_with_row
+    assert "Immersion step 1–9 (0 words met before; lowest limit 20% Ukrainian words, no upper limit)." in pkt_with_row
+    assert "Use Ukrainian for first greetings and known labels." in pkt_with_row
+
+    # Lesson 10 as draft of 2.0 uses existing step 10–11 (47%).
+    set_edition(10, "draft of 2.0")
+    pkt_10 = tr.build_plan_packet("a1/lesson-10", root=tmp_path)
+    assert "Immersion step 10–11 (80 words met before; lowest limit 47% Ukrainian words, no upper limit)." in pkt_10
+    assert "Does the language of explanations and directions suit the unit?" not in pkt_10
+
+    # Broken/wrong-page index falls back to legacy rules and warns on stderr.
+    set_edition(1, "2.0", page_name="a1/lesson-02")
+    pkt_broken = tr.build_plan_packet("a1/lesson-01", root=tmp_path)
+    assert "Directions are in English in units 1–6" in pkt_broken
+    assert tr.LEGACY_A1_OUTLINE_PARAGRAPH in pkt_broken
+    assert "could not read" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("kept_version", ["1.0", "1.1"])
+def test_kept_editions_1_0_and_1_1_of_lesson_1_stay_valid_under_edition_2_0(tmp_path: Path, kept_version: str) -> None:
+    """Defect class: teacher_read judges a kept edition by today's 2.0 edition instead of the kept edition's own number."""
+    course_dir = tmp_path / tr.A1_COURSE_DIR_REL
+    (course_dir / "sources").mkdir(parents=True)
+    for name in ("lessons.tsv", "words.tsv", "immersion.tsv", "outline.md", "sources/unit-01.md"):
+        (course_dir / name).write_bytes((tr.ROOT / tr.A1_COURSE_DIR_REL / name).read_bytes())
+    (tmp_path / "docs/workflow").mkdir(parents=True)
+    tutor_sha = (tr.ROOT / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
+    (tmp_path / "docs/workflow/tutor.sha256").write_text(tutor_sha + "\n", encoding="ascii")
+
+    kept_plan = tmp_path / f"kept-lesson-01-{kept_version}.md"
+    kept_plan.write_text("# A1 lesson 1: Hello!\n\nKept edition plan.\n", encoding="utf-8")
+
+    fixed_kept = [
+        {"version": "1.0", "date": "2026-12-27", "change": "First edition.", "sha256": "1" * 64, "state": "former"},
+        {"version": "1.1", "date": "2026-12-27", "change": "Second edition.", "sha256": "2" * 64, "state": "former"},
+    ]
+    entry = next(item for item in fixed_kept if item["version"] == kept_version)
+    other_kept = [item for item in fixed_kept if item["version"] != kept_version]
+
+    idx_path = tmp_path / "site/page-versions/a1/lesson-01/index.json"
+    idx_path.parent.mkdir(parents=True)
+    switched = {
+        "schema": "page-versions.v1",
+        "page": "a1/lesson-01",
+        "selected": {k: v for k, v in entry.items() if k != "state"},
+        "kept": [
+            *other_kept,
+            {"version": "2.0", "date": "2026-12-31", "change": "New edition.", "sha256": "b" * 64, "state": "former"},
+        ],
+    }
+    idx_path.write_text(json.dumps(switched), encoding="utf-8")
+    expected_packet = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=kept_plan)
+    expected_sha = tr.sha256_bytes(expected_packet.encode("utf-8"))
+    answer = {"fingerprint": "c" * 64, "tutor_sha256": tutor_sha, "plan_sha256": expected_sha, "must": []}
+    rec = {**answer, "response": json.dumps(answer), "must_count": 0}
+
+    upgraded = {
+        "schema": "page-versions.v1",
+        "page": "a1/lesson-01",
+        "selected": {"version": "2.0", "date": "2026-12-31", "change": "New edition.", "sha256": "b" * 64},
+        "kept": fixed_kept,
+    }
+    idx_path.write_text(json.dumps(upgraded), encoding="utf-8")
+    packet_2_0 = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=kept_plan)
+    assert packet_2_0 != expected_packet
+    packet_kept = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=kept_plan, edition=kept_version)
+    assert packet_kept == expected_packet
+    assert tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=kept_plan, edition=kept_version) == []
+    assert any("plan_sha256" in f for f in tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=kept_plan))
+
+
 @pytest.mark.parametrize("teaches", ["", "poetry", "grammar", "review", None])
 def test_a_lesson_without_a_known_kind_is_refused(teaches: str | None, tmp_path: Path) -> None:
     """Defect class: an empty or misspelt kind silently drops the checks and the questions of the lesson."""

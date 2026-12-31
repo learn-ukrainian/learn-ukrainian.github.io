@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from scripts.a1_course.immersion import FIRST_IMMERSION_LESSON, LAST_LEGACY_IMMERSION_LESSON
+from scripts.a1_course.immersion import FIRST_IMMERSION_LESSON, uses_legacy_immersion
 from scripts.a1_course.page import CYRILLIC, Fault, Line, Page, plain
 from scripts.audit.check_lesson_text import scan_text
 from scripts.audit.cleaners import calculate_immersion
@@ -75,7 +75,7 @@ def _surface(text: str) -> list[dict[str, Any]]:
 
 
 def text_faults(page: Page, unit: int) -> list[Fault]:
-    legacy_english = page.lesson <= LAST_LEGACY_IMMERSION_LESSON and unit <= ENGLISH_UNTIL_UNIT
+    legacy_english = uses_legacy_immersion(page.lesson, root=page.root, edition=page.edition) and unit <= ENGLISH_UNTIL_UNIT
     faults = [
         Fault(page.lesson, line.place, reason)
         for line in page.lines
@@ -98,9 +98,10 @@ def text_faults(page: Page, unit: int) -> list[Fault]:
 
 def unit_faults(page: Page, unit: int) -> list[Fault]:
     """Keep the original checks for published editions and a passage minimum for new editions."""
-    faults = []
-    legacy = page.lesson <= LAST_LEGACY_IMMERSION_LESSON
-    if page.lesson < FIRST_IMMERSION_LESSON:
+    edition_errors: list[str] = []
+    legacy = uses_legacy_immersion(page.lesson, root=page.root, edition=page.edition, errors=edition_errors)
+    faults = [Fault(page.lesson, "edition", err) for err in edition_errors]
+    if legacy and page.lesson < FIRST_IMMERSION_LESSON:
         prose = " ".join(line.text for line in page.lines if line.kind in ("text", "heading") and not line.in_exercise)
         minimum, maximum = get_immersion_range("a1", page.lesson)
         print(f"lesson {page.lesson}: {calculate_immersion(prose):.1f}% Ukrainian in prose (advice: {minimum}–{maximum}%)")
