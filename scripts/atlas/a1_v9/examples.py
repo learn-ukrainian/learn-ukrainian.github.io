@@ -732,11 +732,13 @@ def a1_readable(readers: Any, words: list[str]) -> bool:
     return True
 
 
-def _is_name(readers: Any, written: str, *, opens: bool) -> bool:
+def _is_name(readers: Any, written: str, *, opens: bool, number: bool = False, then: str = "") -> bool:
     """A name: VESUM prints the capitalised spelling with a `prop` tag, or knows the word in neither case.
 
+    A word VESUM does not know is no name after a number («800 Н») or in capitals only.
     Where any word takes a capital (`opens`), an ordinary reading of the spelling wins («Віра», «Риби»),
-    unless it is only an oblique noun form while the name stands in its citation form («Київ» / кий).
+    unless it is only an oblique noun form while the name stands in its citation form («Київ» / кий),
+    or a first name in its citation form stands before the next name in the nominative («Мері Кей»).
     """
     lower = written.lower()
     if written == lower:
@@ -744,9 +746,14 @@ def _is_name(readers: Any, written: str, *, opens: bool) -> bool:
     capital, ordinary = readers.analyses(written), [r for r in readers.analyses(lower) if is_clean(r["tags"])]
     names = [r for r in capital if "prop" in tag_parts(r["tags"]) and not nonstandard(r["tags"])]
     if not opens:
-        return bool(names) or not (capital or readers.analyses(lower))
+        unknown = not (capital or readers.analyses(lower))
+        return bool(names) or (unknown and not number and written[1:].islower())
     if not ordinary:
         return bool(names)
+    if then[:1].isupper() and any(r["lemma"] == written and "fname" in tag_parts(r["tags"]) for r in names):
+        following = readers.analyses(then)
+        if not following or any({"prop", "v_naz"} <= set(tag_parts(r["tags"])) for r in following):
+            return True
     oblique = all(
         tag_parts(r["tags"])[0] == "noun" and not {"pron", "v_naz"} & set(tag_parts(r["tags"])) for r in ordinary
     )
@@ -761,7 +768,11 @@ def _words_to_know(readers: Any, text: str, forms: set[str]) -> list[str]:
         [written] = _written(m[0])
         before = plain_text[: m.start()].rstrip(" —–-")
         opens = not before or before[-1] in '.!?:«"“„'
-        if {written, written.lower()} & forms or written in MEASURE_SIGNS or _is_name(readers, written, opens=opens):
+        after = WORD.match(plain_text, m.end() + 1) if plain_text[m.end() : m.end() + 1] == " " else None
+        then = _written(after[0])[0] if after else ""
+        if {written, written.lower()} & forms or written in MEASURE_SIGNS:
+            continue
+        if _is_name(readers, written, opens=opens, number=before[-1:].isdigit(), then=then):
             continue
         out.append(written.lower())
     return out
@@ -793,7 +804,9 @@ def level_problem(readers: Any, words: list[str], above: dict[str, Any] | None =
     lemmas = {r["lemma"] for r in readers.analyses(unknown[0]) if is_clean(r["tags"])}
     if not lemmas:
         return "sentence_not_standard_ukrainian"
-    if not above["recognisable"] and "B1" not in {readers.puls_level(lemma) for lemma in lemmas}:
+    # The level belongs to the word whose meaning was approved: «діє» is діяти (B2) there, not дія (B1).
+    approved = lemmas & {above.get("meaning", {}).get("lemma")} or lemmas
+    if not above["recognisable"] and "B1" not in {readers.puls_level(lemma) for lemma in approved}:
         return "above_level_too_hard"
     return None
 

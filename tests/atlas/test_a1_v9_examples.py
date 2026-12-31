@@ -1408,7 +1408,19 @@ VESUM_NAMES = {
     "Києві": [{"lemma": "Київ", "tags": "noun:inanim:m:v_mis:prop:geo"}],
     "києві": [],
     "Мері": [{"lemma": "Мері", "tags": "noun:anim:f:v_naz:nv:prop:fname"}],
-    "мері": [{"lemma": "мер", "tags": "noun:anim:m:v_mis"}],
+    "мері": [{"lemma": "мер", "tags": "noun:anim:m:v_mis"}, {"lemma": "меря", "tags": "noun:anim:p:v_naz:xp1"}],
+    "Кей": [{"lemma": "Кей", "tags": "noun:anim:f:v_naz:nv:prop:fname"}],
+    "Франка": [{"lemma": "Франко", "tags": "noun:anim:m:v_rod:prop:lname"}],
+    "Роман": [{"lemma": "Роман", "tags": "noun:anim:m:v_naz:prop:fname"}],
+    "роман": [{"lemma": "роман", "tags": "noun:inanim:m:v_naz"}],
+    "Адамі": [{"lemma": "Адамі", "tags": "noun:anim:m:v_naz:nv:prop:lname"}],
+    "адамі": [{"lemma": "адам", "tags": "noun:inanim:m:v_mis"}],
+    "Н": [],
+    "н": [],
+    "НЯМ": [],
+    "Гц": [],
+    "гц": [],
+    "ням": [],
     "Риби": [{"lemma": "Риби", "tags": "noun:inanim:p:v_naz:prop:geo"}],
     "риби": [{"lemma": "риба", "tags": "noun:inanim:p:v_naz"}],
     "Віри": [{"lemma": "Віра", "tags": "noun:anim:f:v_rod:prop:fname"}],
@@ -1425,10 +1437,16 @@ VESUM_NAMES = {
     ("sentence", "readable"),
     [
         ("Ми купили хліб у Києві.", True),
-        ("Мері купила хліб.", True),  # мер stands only in an oblique case; Мері is the name's own form
+        ("Адамі купила хліб.", True),  # адам stands only in an oblique case; Адамі is the name's own form
+        ("Мері Кей купила хліб.", True),  # меря has a nominative, but the next name settles it
+        ("Мері купила хліб.", False),
+        ("Роман Франка купили.", False),  # a book by Франко, not a person: the next name is not a nominative
         ("Пан Егон купив хліб.", True),  # VESUM has the word in neither case
         ("Ми купили 2 кг хліба.", True),
         ("Ми купили 2 ц хліба.", False),  # a sign outside the closed list
+        ("Ми купили 800 Н хліба.", False),  # the same, unknown to VESUM in either case
+        ("Ми купили 800 Гц хліба.", False),
+        ("Ми купили НЯМ хліба.", False),
         ("Риби купили хліб.", False),  # an ordinary word with a capital only because it opens the sentence
         ("Віри купили хліб.", False),
         ("Мама сказала: «Риби купили хліб».", False),
@@ -1438,6 +1456,7 @@ VESUM_NAMES = {
 )
 def test_names_and_measure_signs_are_known_words_but_an_ordinary_word_is_not_a_name(sentence: str, readable: bool):
     hard = {"мер": "C1", "риба": "C1", "віра": "C1", "українець": "B1", "егон": "C1", "ц": "C1"}
+    hard |= dict.fromkeys(("меря", "адам", "роман", "н", "гц", "ням"), "B2")
     readers = _FakeReaders(vesum=VESUM_NAMES, puls=hard)
     words = examples._words_to_know(readers, sentence, {"хліб", "хліба"})
     assert (examples.level_problem(readers, words) is None) is readable
@@ -1468,6 +1487,15 @@ def _marked(word: str = "джміль", *, recognisable: bool = False, **meaning
             **meaning,
         },
     }
+
+
+def test_level_of_a_marked_word_is_that_of_the_approved_meaning_not_of_a_twin_form():
+    """Defect class: «діє» passes as дія (B1) although the readers approved діяти (B2)."""
+    twins = [{"lemma": "дія", "tags": "noun:inanim:f:v_dav"}, {"lemma": "діяти", "tags": "verb:imperf:pres:s:3"}]
+    readers = _FakeReaders(vesum={"діє": twins}, puls={"діє": "B2", "дія": "B1", "діяти": "B2"})
+    assert examples.level_problem(readers, ["діє"], _marked("діє", lemma="діяти")) == "above_level_too_hard"
+    assert examples.level_problem(readers, ["діє"], _marked("діє", lemma="дія")) is None
+    assert examples.level_problem(readers, ["діє"], _marked("діє", lemma="діяти", recognisable=True)) is None
 
 
 @pytest.mark.parametrize(
