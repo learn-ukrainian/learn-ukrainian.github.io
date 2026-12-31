@@ -509,3 +509,20 @@ These rows supersede the corresponding passages above. The links to the editions
 | Чиї це голоси | Слуга Конєцпольського — абзац 51. | ІУР VIII, с. 186 and paragraph 51 | «реляція служебника Конєцпольского» |
 | Де він учився | називають учителів Львівського братства | [Encyclopedia of Ukraine, «Mohyla, Petro», opening paragraph](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CM%5CO%5CMohylaPetro.htm) and Правопис 2019, § 23.1.1, с. 25–28 | «He was tutored by teachers of the Lviv Dormition Brotherhood School» · «Наш учитель» |
 | Berestove, image 4 | каменю та цегли | [Photograph by Alexey laa, 2019](https://commons.wikimedia.org/wiki/File:Saviour_at_Berestove_exterior_after_restoration_in_2019.jpg), left wall, and Правопис 2019, § 24.4, с. 29 | «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та» |
+
+## Draft 1.1
+
+These changes supersede the corresponding lines of the earlier comparisons above. Paragraph and note numbers refer to [the draft](draft.md). Claim numbers refer to the [source pack](../petro-mohyla-sources/sources.md).
+
+| Place | Earlier wording | Draft wording | Claims |
+| --- | --- | --- | --- |
+| 7 | Чи так воно було, невідомо. | Removed | 3, 6, 7, 8, 9 |
+| 8 | Де Петро народився, теж невідомо, чи в Молдавії, чи в Польщі. | Де народився Петро? У Молдавії чи в Польщі? | 1, 2, 13, 14 |
+| 8 | Одні називають Львівську братську школу, інші Францію. | Може, у Львівській братській школі, а може, у Франції. | 1, 2, 13, 14 |
+| 8 | Документів про Львів немає, а про Францію історики сперечаються. | Removed | 1, 2, 13, 14 |
+| 9 | І знову без подробиць. | Removed | 16, 17, 18, 19 |
+| 9 | Про це згадують похвала на його честь і пізніші польські дослідники родоводів. | Removed | 16, 17, 18, 19 |
+| 14 | Грушевський вважав правдоподібним, що посвятили його аж на Різдво. | Може, його посвятили аж на Різдво. | 23 |
+| 14 | А за Шевченком, він постригся ще 1625 року. | А може, він постригся ще 1625 року. | 23 |
+| 65 | Хто його написав, сам Могила чи перший ректор його колегії Ісая Трофимович, історики відповідають по-різному. | Хто його написав? Сам Могила, перший ректор його колегії Ісая Трофимович чи обидва? | 130, 131 |
+| 79 | Енциклопедія називає 1 січня 1647 року, а козацький літописець Самійло Величко — вечір перед тим. | Це було 1 січня 1647 року, а може, ще напередодні ввечері. | 158 |
