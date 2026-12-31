@@ -4,6 +4,7 @@ Each exported card is rebuilt from `registry/atlas/a1-v9/words.json`, committed 
 `registry/atlas/a1-v9/decisions/*.json`, and the in-process VESUM/ULIF/Sources readers.
 Export fails closed (`Refusal`) whenever any required field — VESUM forms, ULIF stress,
 named dictionary meaning source (#14025), or admitted example provenance — loses its source.
+A refused card is left out and listed under `refused` with its reason; it never stops the other cards.
 
 Several cards may share one `slug`: the page is the spelling, the card is `#entry-<card_id>` (identity.md §0).
 """
@@ -21,7 +22,7 @@ from lu_machinery.common.scratch import ensure_scratch_root
 
 from scripts.curriculum.evidence.lock import atomic_write
 
-from .build import build_course
+from .build import build_course, parse_cross_reference_detail
 from .decisions import DECISIONS_DIR, load_decisions
 from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, display_text
 from .preview import (
@@ -42,6 +43,7 @@ from .words import WORDS_FILE, normalize_key
 SITE_CARDS_SCHEMA = "a1-v9-site-cards.v1"
 SITE_CARDS_FILE = "site/src/data/a1-v9-word-cards.json"
 ALLOWED_DICTIONARY_SOURCES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
+STRESS_NOT_ATTESTED = "unresolved:ulif_slot_omitted"
 
 
 def _nonempty_str(value: Any) -> bool:
@@ -116,6 +118,55 @@ def _extract_ulif_entries(ulif: Any) -> list[dict[str, Any]]:
     return out
 
 
+def _valid_cross_reference(sense: dict[str, Any], own_pos: str | None) -> None:
+    """Require the word that the printed definition names, with the definition and the source of its own article."""
+    ref = sense.get("cross_reference")
+    if ref is None:
+        return
+    printed = parse_cross_reference_detail(str(sense["definition"]), own_pos)
+    require(
+        isinstance(ref, dict)
+        and ref.get("status") == "resolved"
+        and printed is not None
+        and ref.get("target") == printed["target"]
+        and _nonempty_str(ref.get("definition"))
+        and ref.get("definition_sha256") == text_sha256(ref["definition"])
+        and isinstance(ref.get("source"), str)
+        and ref["source"] in ALLOWED_DICTIONARY_SOURCES
+        and isinstance(ref.get("id"), int)
+        and ref["id"] > 0
+        and str(ref.get("definition_locator") or "").startswith(f"{ref['source']}:{ref['id']} ["),
+        "cross_reference_sense_not_projected",
+    )
+
+
+def _is_sourced_prepositional_form(form: dict[str, Any], forms: list[dict[str, Any]]) -> bool:
+    """`до ме́не` beside VESUM's `мене`: the rule, the ULIF row and the VESUM form must all be there."""
+    stress = form.get("stress") or {}
+    # Правопис prints `до се́бе`, ULIF `до́ себе`: the page has no place for both, so the card waits.
+    require(not stress.get("source_disagreement"), "form_stress_sources_disagree")
+    readings = stress.get("readings") or []
+    base = str(form["plain"]).rsplit(" ", 1)[-1]
+    return bool(
+        form.get("origin") == "synthesized"
+        and form.get("rule") == "ulif_prepositional_variant"
+        and _nonempty_str(form.get("condition"))
+        and readings
+        and all(any(str(ev).startswith("ulif_forms:") for ev in reading.get("evidence") or []) for reading in readings)
+        and any(other.get("origin") == "vesum" and other.get("plain") == base for other in forms)
+    )
+
+
+def _stress_openly_unattested(cell: dict[str, Any], stress: Any) -> bool:
+    """An OPTIONAL form whose slot ULIF does not print: shown unmarked with a note (design-v9 §7.6 and §7.8)."""
+    return (
+        cell.get("obligation") == "optional"
+        and isinstance(stress, dict)
+        and stress.get("state") == STRESS_NOT_ATTESTED
+        and not stress.get("readings")
+    )
+
+
 def validate_finished_card_sources(record: dict[str, Any]) -> None:
     """Refuse any finished card whose forms, stress, meaning, example, or decision lacks a verified source."""
     require(isinstance(record, dict), "card_malformed")
@@ -165,7 +216,7 @@ def validate_finished_card_sources(record: dict[str, Any]) -> None:
     require(chosen_sense is not None and _nonempty_str(chosen_sense.get("definition")), "meaning_sense_missing")
     assert chosen_sense is not None
     require(_nonempty_str(chosen_sense.get("definition_locator")), "meaning_locator_missing")
-    require(chosen_sense.get("cross_reference") is None, "cross_reference_sense_not_projected")
+    _valid_cross_reference(chosen_sense, (record.get("grammar") or {}).get("pos"))
 
     decision = views_a1.get("decision") or {}
     picked = decision.get("picked_by") or {}
@@ -230,12 +281,14 @@ def validate_finished_card_sources(record: dict[str, Any]) -> None:
             if state == "attested":
                 attested_count += 1
                 require(
-                    origin == "vesum" and isinstance(form.get("vesum_form_id"), int) and form["vesum_form_id"] > 0,
+                    (origin == "vesum" and isinstance(form.get("vesum_form_id"), int) and form["vesum_form_id"] > 0)
+                    or _is_sourced_prepositional_form(form, forms),
                     "forms_source_missing",
                 )
             else:
                 require(origin == "synthesized" and _nonempty_str(form.get("rule")), "forms_source_missing")
-            _valid_stress_object(form.get("stress"), field_prefix="form")
+            if not _stress_openly_unattested(cell, form.get("stress")):
+                _valid_stress_object(form.get("stress"), field_prefix="form")
     if paradigm.get("profile") in ("verb_paired", "nominal"):
         require(attested_count > 0, "forms_source_missing")
 
@@ -269,7 +322,10 @@ def _project_cell(cell: dict[str, Any] | None) -> dict[str, Any]:
         if form.get("condition"):
             item["condition"] = str(form["condition"])
         out_forms.append(item)
-    return {"state": state, "forms": out_forms}
+    out: dict[str, Any] = {"state": state, "forms": out_forms}
+    if any(form["stress_state"] == STRESS_NOT_ATTESTED for form in out_forms):
+        out["obligation"] = str(cell["obligation"])
+    return out
 
 
 def _project_table(
@@ -370,6 +426,20 @@ def _project_paradigm_tables(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
     return tables
 
 
+def _project_reference(sense: dict[str, Any]) -> dict[str, Any] | None:
+    ref = sense.get("cross_reference")
+    if ref is None:
+        return None
+    return {
+        "target": ref["target"],
+        "number": ref.get("sense_number"),
+        "definition": ref["definition"],
+        "definition_locator": ref["definition_locator"],
+        "definition_sha256": ref["definition_sha256"],
+        "source": {"table": ref["source"], "label": _human_source_label(ref["source"]), "id": int(ref["id"])},
+    }
+
+
 def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> dict[str, Any]:
     """Validate all sources on a finished `word-card.v3` record and project one site-ready card."""
     validate_finished_card_sources(record)
@@ -422,12 +492,12 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
     ]
 
     grammar = record["grammar"]
+    reference = _project_reference(chosen)
     return {
         "card_id": record["card_id"],
         "slug": normalize_key(record["headword"]),
         "headword": record["headword"],
         "display_headword": display_headword,
-        "cefr": "A1",
         "lesson": views_a1.get("lesson"),
         "grammar": {
             "pos": grammar.get("pos"),
@@ -463,6 +533,7 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
                 "partition": str(dictionary.get("partition") or "article"),
             },
             "other_senses": other_senses,
+            **({"reference": reference} if reference else {}),
         },
         "examples": projected_examples,
         "forms": {
@@ -522,7 +593,11 @@ def export_site_cards(
     decisions_dir: Path | None = None,
     check: bool = False,
 ) -> dict[str, Any]:
-    """Rebuild every decided A1 word card from `root` and export (or `--check`) `site-cards.json`."""
+    """Rebuild every decided A1 word card from `root` and export (or `--check`) `site-cards.json`.
+
+    A card that is not finished or lacks a source goes to `refused`. The export itself fails when a card
+    named in `words` is refused, or when no card is left.
+    """
     d_dir = decisions_dir or (root / DECISIONS_DIR)
     decisions_by_card, _decision_files = load_decisions(d_dir)
     require(bool(decisions_by_card), "no_committed_decisions")
@@ -541,7 +616,7 @@ def export_site_cards(
 
     with tempfile.TemporaryDirectory(prefix="a1-v9-site-export-", dir=ensure_scratch_root()) as td:
         tmp_out = Path(td)
-        summary = build_course(
+        build_course(
             root,
             readers,
             tmp_out,
@@ -549,21 +624,31 @@ def export_site_cards(
             words_path=words_path,
             decisions_dir=d_dir,
         )
-        require(
-            summary["finished"] == len(target_ids) and summary["waiting"] == 0,
-            f"decided_card_not_finished:finished={summary['finished']}:expected={len(target_ids)}",
+        compiled, waiting = (
+            [json.loads(line) for line in (tmp_out / name).read_text(encoding="utf-8").split("\n") if line]
+            for name in ("cards.jsonl", "waiting.jsonl")
         )
-        compiled = [
-            json.loads(line) for line in (tmp_out / "cards.jsonl").read_text(encoding="utf-8").split("\n") if line
-        ]
 
     by_id = {card["card_id"]: card for card in compiled}
     require(len(by_id) == len(compiled), "duplicate_card_id")
+    waiting_reasons = {row["card_id"]: ",".join(row["reasons"]) for row in waiting}
     projected: list[dict[str, Any]] = []
+    refused: list[dict[str, str]] = []
     for cid in target_ids:
-        require(cid in by_id, f"decided_card_missing:{cid}")
         dec = decisions_by_card[cid]
-        projected.append(project_site_card(by_id[cid], decision_file_sha256=str(dec["_file_sha256"])))
+        try:
+            require(cid not in waiting_reasons, f"decided_card_not_finished:{waiting_reasons.get(cid)}")
+            require(cid in by_id, "decided_card_missing")
+            projected.append(project_site_card(by_id[cid], decision_file_sha256=str(dec["_file_sha256"])))
+        except Refusal as refusal:
+            reason = str(refusal)
+        except (AttributeError, KeyError, TypeError, ValueError) as error:  # a malformed record is one bad card
+            reason = f"error:{type(error).__name__}:{error}"
+        else:
+            continue
+        refused.append({"card_id": cid, "word": str(dec.get("word") or ""), "reason": reason})
+    require(not (words and refused), "selected_card_refused:" + json.dumps(refused, ensure_ascii=False))
+    require(bool(projected), "no_card_exported:" + json.dumps(refused, ensure_ascii=False))
 
     used_files = sorted({c["provenance"]["decision"]["source_file"] for c in projected})
     doc: dict[str, Any] = {
@@ -571,9 +656,10 @@ def export_site_cards(
         "decisions_dir": DECISIONS_DIR,
         "decision_files": used_files,
         "cards": projected,
+        "refused": refused,
     }
     word_rows = json.loads((words_path or (root / WORDS_FILE)).read_text(encoding="utf-8"))["rows"]
-    linked_forms = _repeated_linked_forms(word_rows, set(target_ids))
+    linked_forms = _repeated_linked_forms(word_rows, {card["card_id"] for card in projected})
     if linked_forms:
         doc["linked_forms"] = linked_forms
     payload = (json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")

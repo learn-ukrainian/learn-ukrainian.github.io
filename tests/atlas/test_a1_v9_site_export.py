@@ -1,15 +1,17 @@
-"""One page for a spelling, one card for a word: `site-export` with cards that look alike (#15283)."""
+"""`site-export`: cards that look alike (#15283), and cards that lack a source (#11943)."""
 
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from scripts.atlas.a1_v9 import site_export
-from scripts.atlas.a1_v9.sources import Refusal
+from scripts.atlas.a1_v9.paradigm import StressContext
+from scripts.atlas.a1_v9.sources import Refusal, text_sha256
 from tests.atlas.test_a1_v9_exemplar_rebuild import _valid_word_card_v3
 
 ADVERB, PARTICLE, CONTROL = "wc_tdpr4c96sg4p", "wc_zcbh1yxrx2hd", "wc_ypzn1h33by3s"
@@ -27,23 +29,37 @@ ROWS: list[dict[str, Any]] = [
 
 
 def _export(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, card_ids: list[str], rows: list[dict[str, Any]] = ROWS
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    card_ids: list[str],
+    rows: list[dict[str, Any]] = ROWS,
+    *,
+    edits: dict[str, Callable[[dict[str, Any]], None]] | None = None,
+    waiting: dict[str, list[str]] | None = None,
+    words: list[str] | None = None,
 ) -> bytes:
     """Run the exporter over approved fixture records that `build_course` hands over in `card_ids` order."""
     records = [{**_valid_word_card_v3(), "card_id": card_id, "headword": WORDS[card_id]} for card_id in card_ids]
+    for record in records:
+        (edits or {}).get(record["card_id"], lambda _record: None)(record)
 
-    def build(_root: Path, _readers: Any, out_dir: Path, **_kwargs: Any) -> dict[str, int]:
-        lines = [json.dumps(record, ensure_ascii=False) + "\n" for record in records]
-        (out_dir / "cards.jsonl").write_text("".join(lines), encoding="utf-8")
-        return {"finished": len(set(card_ids)), "waiting": 0}
+    def build(_root: Path, _readers: Any, out_dir: Path, **_kwargs: Any) -> None:
+        held = [{"card_id": card_id, "reasons": reasons} for card_id, reasons in (waiting or {}).items()]
+        for name, items in (("cards.jsonl", records), ("waiting.jsonl", held)):
+            lines = [json.dumps(item, ensure_ascii=False) + "\n" for item in items]
+            (out_dir / name).write_text("".join(lines), encoding="utf-8")
 
     decisions = {card_id: {"word": WORDS[card_id], "_file_sha256": "0" * 64} for card_id in card_ids}
     monkeypatch.setattr(site_export, "build_course", build)
     monkeypatch.setattr(site_export, "load_decisions", lambda _dir: (decisions, []))
     words_path, out_path = tmp_path / "words.json", tmp_path / "site-cards.json"
     words_path.write_text(json.dumps({"rows": rows}, ensure_ascii=False), encoding="utf-8")
-    site_export.export_site_cards(tmp_path, None, out_path, words_path=words_path)
+    site_export.export_site_cards(tmp_path, None, out_path, words_path=words_path, words=words)
     return out_path.read_bytes()
+
+
+def _lose_ulif(record: dict[str, Any]) -> None:
+    record["identity"]["ulif"] = {}
 
 
 def test_two_approved_cards_of_one_spelling_are_both_exported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -79,3 +95,177 @@ def test_a_linked_form_of_a_shared_spelling_points_to_its_exported_card(
     assert [(form["slug"], form["target_card_id"]) for form in doc["linked_forms"]] == [("друга", FRIEND), ("та", THAT)]
     assert len(doc["cards"]) == 4
     assert "linked_forms" not in json.loads(_export(tmp_path, monkeypatch, [CONTROL]))
+
+
+def test_a_card_without_its_source_is_listed_and_the_others_do_not_change(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: one refused, unfinished or malformed card stops the export, vanishes without a word,
+    changes another card, or keeps a linked form that then leads nowhere."""
+    alone = json.loads(_export(tmp_path, monkeypatch, [CONTROL]))
+    doc = json.loads(
+        _export(
+            tmp_path,
+            monkeypatch,
+            [CONJUNCTION, THAT, FRIEND, CONTROL],
+            edits={THAT: _lose_ulif, CONJUNCTION: lambda record: record.pop("grammar")},
+            waiting={FRIEND: ["example_unavailable"]},
+        )
+    )
+    assert doc["cards"] == alone["cards"]
+    assert "linked_forms" not in doc
+    assert {item["card_id"]: (item["word"], item["reason"]) for item in doc["refused"]} == {
+        CONJUNCTION: ("та", "error:KeyError:'grammar'"),
+        THAT: ("той", "ulif_source_missing"),
+        FRIEND: ("друг", "decided_card_not_finished:example_unavailable"),
+    }
+    assert alone["refused"] == []
+
+
+@pytest.mark.parametrize(
+    ("words", "code"), [(["той"], "selected_card_refused.*ulif_source_missing"), (None, "no_card_exported")]
+)
+def test_a_named_card_or_an_empty_document_still_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, words: list[str] | None, code: str
+) -> None:
+    """Defect class: `--word` reports success for a refused card, or a document without cards is written."""
+    with pytest.raises(Refusal, match=code):
+        _export(tmp_path, monkeypatch, [THAT], edits={THAT: _lose_ulif}, words=words)
+    assert not (tmp_path / "site-cards.json").exists()
+
+
+def _metro() -> dict[str, Any]:
+    """`метро` as compiled: СУМ-20 (mirror) prints only the word it stands for."""
+    record = _valid_word_card_v3()
+    meaning = (
+        "Міська електрична залізниця, що проходить під землею в тунелях, а на поверхні по мостах-естакадах "
+        "або по спеціально відведених ділянках вулиці."
+    )
+    record["senses"][0]["definition"] = "Те саме, що метрополіте́н."
+    record["senses"][0]["cross_reference"] = {
+        "status": "resolved",
+        "target": "метрополітен",
+        "sense_number": 1,
+        "definition": meaning,
+        "definition_locator": "sum20_mirror_articles:54300 [34:177]",
+        "definition_sha256": text_sha256(meaning),
+        "source": "sum20_mirror_articles",
+        "id": 54300,
+    }
+    return record
+
+
+def test_a_meaning_that_points_to_another_word_carries_both_meanings_and_both_sources() -> None:
+    """Defect class: the page shows only «Те саме, що …», or shows the found meaning as if it were the printed one."""
+    meaning = site_export.project_site_card(_metro(), decision_file_sha256="0" * 64)["meaning"]
+    assert meaning["definition"] == "Те саме, що метрополіте́н."
+    assert meaning["source"]["id"] == 5703
+    reference = meaning["reference"]
+    assert (reference["target"], reference["source"]["id"]) == ("метрополітен", 54300)
+    assert reference["definition"].startswith("Міська електрична залізниця")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"status": "missing"},
+        {"target": "трамвай"},
+        {"definition": "Інше тлумачення."},
+        {"source": "sum11", "definition_locator": "sum11:54300 [34:177]"},
+        {"id": None},
+        {"definition_locator": "sum20_mirror_articles:1 [34:177]"},
+    ],
+    ids=lambda change: next(iter(change)),
+)
+def test_a_reference_without_its_own_source_is_refused(change: dict[str, Any]) -> None:
+    """Defect class: the found meaning belongs to another word, was changed, or has no article of its own."""
+    record = _metro()
+    record["senses"][0]["cross_reference"].update(change)
+    with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
+        site_export.validate_finished_card_sources(record)
+
+
+def _cell(record: dict[str, Any]) -> dict[str, Any]:
+    return record["paradigm"]["own_columns"][0]["sections"]["inf"][0]
+
+
+def _pronoun() -> dict[str, Any]:
+    """`я` as compiled: ULIF prints «до ме́не» beside the bare `мене́` of the same cell."""
+    record = _valid_word_card_v3()
+    bare = {"state": "marked", "readings": [{"reading": "мене́", "evidence": ["ulif_forms:4351972"]}]}
+    after = {"state": "marked", "readings": [{"reading": "до ме́не", "evidence": ["ulif_forms:4351973"]}]}
+    _cell(record)["forms"] = [
+        {"origin": "vesum", "plain": "мене", "vesum_form_id": 6863509, "stress": bare},
+        {
+            "origin": "synthesized",
+            "plain": "до мене",
+            "vesum_form_id": None,
+            "rule": "ulif_prepositional_variant",
+            "condition": "з прийменником",
+            "stress": after,
+        },
+    ]
+    return record
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {},
+        {"rule": "guessed"},
+        {"condition": None},
+        {"plain": "до тебе"},
+        {"stress": {"state": "marked", "readings": [{"reading": "до ме́не", "evidence": ["ulif_paradigm"]}]}},
+    ],
+    ids=["sourced", "unknown_rule", "no_condition", "other_word", "no_ulif_row"],
+)
+def test_a_form_after_a_preposition_needs_its_rule_and_its_evidence(change: dict[str, Any]) -> None:
+    """Defect class: a sourced «до ме́не» refuses the whole pronoun, or an unsourced one passes with it."""
+    record = _pronoun()
+    _cell(record)["forms"][1].update(change)
+    if not change:
+        site_export.validate_finished_card_sources(record)
+        return
+    with pytest.raises(Refusal, match="forms_source_missing"):
+        site_export.validate_finished_card_sources(record)
+
+
+def test_a_form_whose_stress_the_sources_dispute_is_refused() -> None:
+    """Defect class: `себе` reaches the page with «до се́бе» alone, although ULIF prints «до́ себе»."""
+    record = _pronoun()
+    _cell(record)["forms"][1]["stress"]["source_disagreement"] = {"ulif_readings": ["до́ себе"]}
+    with pytest.raises(Refusal, match="form_stress_sources_disagree"):
+        site_export.validate_finished_card_sources(record)
+
+
+def test_only_an_optional_form_may_stand_without_an_attested_stress() -> None:
+    """Defect class: `почитано` refuses the whole card, gets a guessed stress or loses its mark as unattested,
+    or a required form passes without a stress."""
+    record = _valid_word_card_v3()
+    cell = _cell(record)
+    form = {"origin": "vesum", "plain": "почитано", "vesum_form_id": 1}
+    cell.update(obligation="optional", forms=[{**form, "stress": {"state": "unresolved:ulif_slot_omitted"}}])
+    tables = site_export.project_site_card(record, decision_file_sha256="0" * 64)["forms"]["tables"]
+    shown = tables[0]["rows"][0]["cells"][0]
+    assert (shown["obligation"], shown["forms"][0]["display"]) == ("optional", "почитано")
+    assert (shown["forms"][0]["stress_state"], shown["forms"][0]["stress_evidence"]) == (
+        "unresolved:ulif_slot_omitted",
+        [],
+    )
+    for obligation, state in (
+        ("required", "unresolved:ulif_slot_omitted"),
+        ("conditional_required", "unresolved:ulif_slot_omitted"),
+        ("optional", "unresolved:dictionary_stress_conflict"),
+    ):
+        cell.update(obligation=obligation, forms=[{**form, "stress": {"state": state}}])
+        with pytest.raises(Refusal, match="form_stress_source_missing"):
+            site_export.validate_finished_card_sources(record)
+
+
+def test_the_impersonal_form_of_a_chosen_homonym_keeps_the_stress_that_ulif_prints() -> None:
+    """Defect class: `да́но` counts as unattested, because ULIF files it under past tense and VESUM does not."""
+
+    rows = [{"id": 907391, "form": "дано", "stressed": "да́но", "tags": ["past", "impers"], "variant": 1}]
+    matched = StressContext._filter_rows(rows, "дано", "verb:perf:impers")
+    assert [row["id"] for row in matched] == [907391]
+    assert StressContext._filter_rows(rows, "дано", "verb:perf:past:n") == []

@@ -10,9 +10,11 @@
 import CourseLayout from '../../../layouts/CourseLayout.astro';
 import {
   A1_V9_ROUTE_PREFIX,
+  A1_V9_STRESS_NOT_ATTESTED,
   a1V9EntryAnchor,
   a1V9EntryPath,
   a1V9StaticPaths,
+  isA1V9PrepositionalForm,
   type A1V9SiteCard,
   type A1V9SpellingPage,
   type A1V9TableCell,
@@ -29,9 +31,8 @@ interface Props {
 const { page } = Astro.props;
 const pagePath = `${A1_V9_ROUTE_PREFIX}${page.slug}/`;
 const single = page.cards.length === 1 && page.linkedForms.length === 0;
-const cefr = (page.cards[0] ?? page.linkedForms[0]!.target).cefr;
 
-const pageTitle = `${single ? page.cards[0]!.display_headword : page.slug} — картка слова ${cefr}`;
+const pageTitle = `${single ? page.cards[0]!.display_headword : page.slug} — картка слова`;
 const pageDescription = [
   ...page.cards.map((card) => `${card.display_headword}: ${card.meaning.definition} (${card.meaning.source.label})`),
   ...page.linkedForms.map(({ word, target }) => `${word} — форма слова «${target.display_headword}»`),
@@ -49,6 +50,20 @@ function grammarParts(card: A1V9SiteCard): string[] {
   ].filter((part): part is string => Boolean(part && part.trim()));
 }
 
+function meaningSources({ meaning }: A1V9SiteCard): string {
+  return [...new Set([meaning.source.label, ...(meaning.reference ? [meaning.reference.source.label] : [])])].join('; ');
+}
+
+function formsSourceText(card: A1V9SiteCard): string {
+  const cells = card.forms.tables.flatMap((table) => table.rows.flatMap((row) => row.cells));
+  const parts = ['ВЕСУМ (Великий електронний словник української мови)'];
+  if (cells.some((cell) => cell.state === 'synthesized')) {
+    parts.push('складені й аналітичні форми — за Українським правописом (2019)');
+  }
+  if (cells.some((cell) => cell.forms.some(isA1V9PrepositionalForm))) parts.push('форми з прийменником — за УМІФ');
+  return parts.join('; ');
+}
+
 const views = page.cards.map((card) => ({
   card,
   headingId: (name: string) => `card-${name}-heading${single ? '' : `-${card.card_id}`}`,
@@ -58,11 +73,7 @@ const views = page.cards.map((card) => ({
     card.stress.source_label === 'УМІФ'
       ? 'УМІФ (Словники України, УМІФ НАН України)'
       : card.stress.source_label,
-  formsSourceText: card.forms.tables.some((table) =>
-    table.rows.some((row) => row.cells.some((cell) => cell.state === 'synthesized')),
-  )
-    ? 'ВЕСУМ (Великий електронний словник української мови); складені й аналітичні форми — за Українським правописом (2019)'
-    : 'ВЕСУМ (Великий електронний словник української мови)',
+  formsSourceText: formsSourceText(card),
 }));
 
 function formatCell(cell: A1V9TableCell): string {
@@ -71,7 +82,8 @@ function formatCell(cell: A1V9TableCell): string {
   return cell.forms
     .map((form, idx) => {
       const cond = form.condition ? ` (${form.condition})` : '';
-      return idx === 0 ? `${form.display}${cond}` : `або ${form.display}${cond}`;
+      const note = form.stress_state === A1_V9_STRESS_NOT_ATTESTED ? ' (наголос не засвідчено)' : '';
+      return `${idx === 0 ? '' : 'або '}${form.display}${cond}${note}`;
     })
     .join('\n');
 }
@@ -88,8 +100,6 @@ function formatCell(cell: A1V9TableCell): string {
   <div class="a1-word-page" lang="uk" data-a1-spelling={page.slug}>
     <nav class="a1-word-card__crumb" aria-label="Навігація Лексикону">
       <a href="/lexicon/">Атлас слів</a>
-      <span aria-hidden="true">/</span>
-      <span>{cefr}</span>
     </nav>
 
     {!single && (
@@ -114,13 +124,11 @@ function formatCell(cell: A1V9TableCell): string {
     id={a1V9EntryAnchor(card)}
     data-a1-word-card={card.card_id}
     data-headword={card.headword}
-    data-cefr={card.cefr}
   >
     <header class="a1-word-card__header">
       <CardHeading class="a1-word-card__headword">{card.display_headword}</CardHeading>
       <p class="a1-word-card__meta" data-grammar-meta>
-        {[...grammarParts(card), card.cefr].join(' · ')}
-        {card.lesson !== null && ` · Урок ${card.lesson}`}
+        {grammarParts(card).join(' · ')}
       </p>
     </header>
 
@@ -138,6 +146,16 @@ function formatCell(cell: A1V9TableCell): string {
       <p class="a1-word-card__source" data-meaning-source>
         Джерело: <strong>{card.meaning.source.label}</strong>
       </p>
+      {card.meaning.reference && (
+        <div class="a1-word-card__reference" data-meaning-reference>
+          <p class="a1-word-card__definition">
+            <strong>{card.meaning.reference.target}</strong> — {card.meaning.reference.definition}
+          </p>
+          <p class="a1-word-card__source">
+            Джерело: <strong>{card.meaning.reference.source.label}</strong>
+          </p>
+        </div>
+      )}
 
       {card.meaning.other_senses.length > 0 && (
         <details class="a1-word-card__details">
@@ -248,7 +266,7 @@ function formatCell(cell: A1V9TableCell): string {
       <dl class="a1-word-card__source-list">
         <div>
           <dt>Тлумачення</dt>
-          <dd>{card.meaning.source.label}</dd>
+          <dd>{meaningSources(card)}</dd>
         </div>
         <div>
           <dt>Форми слова</dt>
@@ -350,6 +368,10 @@ function formatCell(cell: A1V9TableCell): string {
     color: var(--lu-text-muted, #4b5563);
   }
 
+  .a1-word-card__reference {
+    margin-top: 0.9rem;
+  }
+
   .a1-word-card__example {
     margin: 0 0 1rem;
     padding: 0.9rem 1.1rem;
@@ -371,6 +393,8 @@ function formatCell(cell: A1V9TableCell): string {
 
   .a1-word-card__tables {
     display: grid;
+    /* A wide table scrolls in its own frame instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
 

@@ -8,6 +8,8 @@
  *   admitted example attribution, or stressed paradigm forms when rendered.
  * - The loader silently renders a card whose meaning source, example provenance,
  *   stress evidence, VESUM form IDs, ULIF entry, or cross-family decision was stripped.
+ * - A level or lesson number stands on the page; a pointed-to meaning, a form after a preposition or an
+ *   unattested stress is shown without its source or note.
  * - Of two cards with one spelling, one hides the other, has no lasting address, or stops the build (#15283).
  */
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
@@ -22,6 +24,25 @@ import {
   validateA1V9SiteCard,
   type A1V9SiteCard,
 } from '../../lib/lexicon/a1-v9-cards';
+
+// Values as the real export writes them for «кафе» and «я».
+const reference = {
+  target: "кав'ярня",
+  number: 1,
+  definition: 'Невеличкий ресторан, де подають відвідувачам каву, чай, закуски тощо; кафе.',
+  definition_locator: 'slovnyk_me_entries:195015 [26:101]',
+  definition_sha256: 'b104611a3a4a7e91bc0fe12be19b40ee5b24fdc51f13ea48fdd36745305302cd',
+  source: { table: 'slovnyk_me_entries', label: 'Великий тлумачний словник (ВТС)', id: 195015 },
+};
+const prepositional = {
+  plain: 'до мене',
+  display: 'до ме́не',
+  origin: 'synthesized' as const,
+  rule: 'ulif_prepositional_variant',
+  condition: 'з прийменником',
+  stress_state: 'marked',
+  stress_evidence: ['ulif_forms:4351973'],
+};
 
 describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
   test('renders the committed exemplar card with all sourced fields visible', async () => {
@@ -52,6 +73,43 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     expect(html).toContain('УМІФ');
     expect(html).toContain('2.1.');
     expect(html).toContain('3.');
+  });
+
+  test('shows a pointed-to meaning with its source, and marks a stress that is not attested', async () => {
+    const card = structuredClone(loadA1V9SiteCards()[0]!);
+    Object.assign(card.meaning, { definition: 'Те саме, що кав\'я́рня.', reference });
+    const cell = card.forms.tables[0]!.rows[0]!.cells[0]!;
+    const [form] = cell.forms;
+    cell.obligation = 'optional';
+    cell.forms = [
+      { ...form!, display: 'почитано', stress_state: 'unresolved:ulif_slot_omitted', stress_evidence: [] },
+      { ...prepositional },
+    ];
+    const container = await AstroContainer.create({ astroConfig: { site: 'https://learn-ukrainian.github.io' } });
+    const html = await container.renderToString(A1WordCardPage as never, {
+      props: a1V9StaticPaths({ schema: 'a1-v9-site-cards.v1', cards: [card] })[0]!.props,
+      request: new Request('https://learn-ukrainian.github.io/lexicon/a1/бачити/'),
+    });
+    const dom = new (new Window().DOMParser)().parseFromString(html, 'text/html');
+    const meaning = dom.querySelector('[data-meaning-section]')!;
+    expect(meaning.querySelector('[data-meaning-definition]')!.textContent).toContain('Те саме, що кав\'я́рня.');
+    expect(meaning.querySelector('[data-meaning-source]')!.textContent).toContain('СУМ-20 (дзеркало)');
+    expect(meaning.querySelector('[data-meaning-reference]')!.textContent).toMatch(/кав'ярня.*Невеличкий ресторан.*ВТС/s);
+    const shown = dom.querySelector('[data-paradigm-table] td')!.textContent!;
+    expect(shown).toMatch(/почитано \(наголос не засвідчено\)\s+або до ме́не \(з прийменником\)/);
+    expect(dom.querySelectorAll('[data-forms-section]')[0]!.textContent!.match(/не засвідчено/g)).toHaveLength(1);
+    expect(dom.querySelector('[data-sources-section]')!.textContent).toMatch(/ВТС.*форми з прийменником — за УМІФ/s);
+  });
+
+  test('names no level and no lesson', async () => {
+    const container = await AstroContainer.create({ astroConfig: { site: 'https://learn-ukrainian.github.io' } });
+    const html = await container.renderToString(A1WordCardPage as never, {
+      props: a1V9StaticPaths()[0]!.props,
+      request: new Request('https://learn-ukrainian.github.io/lexicon/a1/бачити/'),
+    });
+    const dom = new (new Window().DOMParser)().parseFromString(html, 'text/html');
+    expect(dom.querySelector('title')!.textContent).not.toMatch(/A1|А1/);
+    expect(dom.querySelector('.a1-word-page')!.textContent).not.toMatch(/A1|А1|Урок/);
   });
 
   test.each([
@@ -110,6 +168,29 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
         card.forms.tables[0]!.rows[0]!.cells[0]!.forms[0]!.stress_evidence = [];
       },
       'form_stress_source_missing',
+    ],
+    [
+      'a required form without an attested stress',
+      (card: A1V9SiteCard) => {
+        const cell = card.forms.tables[0]!.rows[0]!.cells[0]!;
+        cell.obligation = 'required';
+        Object.assign(cell.forms[0]!, { stress_state: 'unresolved:ulif_slot_omitted', stress_evidence: [] });
+      },
+      'form_stress_source_missing',
+    ],
+    [
+      'a form after a preposition under an unknown rule',
+      (card: A1V9SiteCard) => {
+        card.forms.tables[0]!.rows[0]!.cells[0]!.forms.push({ ...prepositional, rule: 'guessed' });
+      },
+      'forms_source_missing',
+    ],
+    [
+      'a pointed-to meaning without its article',
+      (card: A1V9SiteCard) => {
+        card.meaning.reference = { ...reference, source: { ...reference.source, id: 0 } };
+      },
+      'meaning_reference_source_missing',
     ],
     [
       'missing ULIF identity entry',
