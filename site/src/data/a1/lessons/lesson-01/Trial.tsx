@@ -38,7 +38,7 @@ function Reader({ clips, model = false, pauses = false }: { clips: Clip[]; model
 
 const gap = <><Badge person={learner} /> …</>;
 
-function Greetings() {
+export function Greetings() {
   return <>
     <header id="hello">
       <div>
@@ -70,13 +70,18 @@ function Greetings() {
       <p>You can return either greeting with the same words.</p>
       <h3><Badge person={learner} />: {inline(w.hi)} / {inline(w.hello)}</h3>
       <p>Listen to both greetings. Choose one and say it aloud.</p>
-      <div className="cards">
-        <div><Pharmacy /><Question number={1} prompt="It's noon. You've never met the pharmacist."
-          options={[w.hi, w.hello]} answer={1} byEar explanation="A polite greeting for a stranger." /></div>
-        <div><Cinema /><Question number={2} prompt="It's evening. You're meeting your friend."
-          options={[w.hello, w.hi]} answer={1} byEar explanation="Fine with a friend in the evening, too." /></div>
-      </div>
-      <Reader clips={[w.hi, w.hello]} />
+      <SetWithKey count={2} model={<ol>
+        <li><Line clip={w.hello} /><div>A polite greeting for a stranger.</div></li>
+        <li><Line clip={w.hi} /><div>Fine with a friend in the evening, too.</div></li>
+      </ol>}>
+        <div className="cards">
+          <div><Pharmacy /><Question number={1} prompt="It's noon. You've never met the pharmacist."
+            options={[w.hi, w.hello]} answer={1} byEar answerInKey /></div>
+          <div><Cinema /><Question number={2} prompt="It's evening. You're meeting your friend."
+            options={[w.hello, w.hi]} answer={1} byEar answerInKey /></div>
+        </div>
+        <Reader clips={[w.hi, w.hello]} />
+      </SetWithKey>
     </section>
   </>;
 }
@@ -129,7 +134,7 @@ function Names() {
     <Cue action="listen" />
     <div id="main-text"><Conversation {...meeting} split={{ index: 2, first: martaName.line, second: l.back }} /></div>
     <Cue action="repeat" />
-    <Turn exchange={{ speaker: marta, line: l.back }} help="repeat" reply={gap} />
+    <Turn exchange={{ speaker: marta, line: l.back }} help="repeat" pause />
     <h3><Cue action="listen" heading /></h3>
     <p>What comes next? Listen to Marta and both replies. Choose one.</p>
     <Question number={1} heard={meeting.lines[0]} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={0}

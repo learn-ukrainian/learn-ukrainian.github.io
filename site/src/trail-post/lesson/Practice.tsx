@@ -25,6 +25,8 @@ interface QuestionProps {
   answer: number;
   /** A reading question must not give away its words before the first attempt. */
   byEar?: boolean;
+  /** Mark the correct choice locally when the complete answer follows the set. */
+  answerInKey?: boolean;
   reply?: Speaker;
   optionLabel?: Clip;
   handwritten?: ReactNode;
@@ -38,7 +40,7 @@ interface QuestionProps {
 }
 
 export function Question({ number, prompt, heard, options, answer, byEar, reply, handwritten, solution,
-  explanation, focus, pattern, example, previews, compare, optionLabel }: QuestionProps) {
+  explanation, focus, pattern, example, previews, compare, optionLabel, answerInKey }: QuestionProps) {
   const [picked, choose] = useState<number>();
   const stop = useStop();
   const attempted = useContext(Attempts);
@@ -69,8 +71,9 @@ export function Question({ number, prompt, heard, options, answer, byEar, reply,
         return <div key={i} className="option" data-result={result(i)}>
           {previews?.[i] && <Play clip={previews[i]} styleName="listen" label={'Preview ' + text} />}
           <button type="button" className="choice" aria-pressed={i === picked}
-            aria-label={supported ? `Choose ${name}` : undefined} onClick={() => pick(i)}>
-            {supported ? <>{i === picked ? '●' : '○'} Choose{reply && ` ${i + 1}`}</> : <span lang={/[а-яієїґ]/i.test(text) ? 'uk' : undefined}>{text}</span>}
+            aria-label={supported ? `Choose ${name}` : undefined}
+            aria-description={answerInKey && result(i) === 'right' ? 'Correct answer' : undefined} onClick={() => pick(i)}>
+            {supported ? <>{answerInKey && result(i) === 'right' ? '✓' : i === picked ? '●' : '○'} Choose{reply && ` ${i + 1}`}</> : <span lang={/[а-яієїґ]/i.test(text) ? 'uk' : undefined}>{text}</span>}
           </button>
           {supported && (reply && !done ?
             <Turn exchange={{ speaker: reply, line: option }} hidden scope={scope} listenLabel={`Reply ${i + 1}`} /> :
@@ -83,11 +86,11 @@ export function Question({ number, prompt, heard, options, answer, byEar, reply,
       <button type="button" className="retry" onClick={() => { stop?.(); choose(undefined); attempted(number, false); }}>
         <span aria-hidden="true">↻ </span><span>{answer === picked ? 'Retry' : 'Try again'}</span>
       </button>
-      <div>{optionLabel ? <><Line clip={optionLabel} help="known" /> {answer + 1}.</> : 'Answer'} {typeof correct === 'string' ?
+      {!answerInKey && <div>{optionLabel ? <><Line clip={optionLabel} help="known" /> {answer + 1}.</> : 'Answer'} {typeof correct === 'string' ?
         <>{solution && <><Line clip={solution} help="repeat" mark={pattern ? 'stress' : undefined} /> {pattern} — </>}
           {previews?.[answer] ? <Line clip={previews[answer]} /> : correct}
           {solution && <> — {solution.en}</>}{example && <> — <Line clip={example} /></>}</> :
-        reply ? <Turn exchange={{ speaker: reply, line: correct }} /> : <Line clip={correct} focus={focus} />}</div>
+        reply ? <Turn exchange={{ speaker: reply, line: correct }} /> : <Line clip={correct} focus={focus} />}</div>}
       {explanation && <p>{explanation}</p>}
       {compare && answer !== picked && <Play clip={compare} styleName="action" stopContent="■ Stop">▶ Compare . / ?</Play>}
     </div>}

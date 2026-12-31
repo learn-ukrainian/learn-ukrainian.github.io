@@ -22,6 +22,7 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
+import { Greetings } from '@site/src/data/a1/lessons/lesson-01/Trial';
 import { WordList } from '@site/src/data/a1/lessons/lesson-01/WordList';
 import { MyWords } from '@site/src/trail-post/lesson/MyWords';
 import wordList from '@site/src/data/a1/lessons/lesson-01/words-1.json';
@@ -756,6 +757,26 @@ describe('Spoken lesson 1', () => {
     vi.stubGlobal('Audio', Take);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  test('the greeting key follows both situations and replays the answers in order after both attempts', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}><Greetings /></Speech>);
+    const questions = container.querySelectorAll('fieldset');
+    const choose = (i: number) => fireEvent.click(within(questions[i]).getByRole('button', { name: 'Choose ' + words.hello.uk }));
+    choose(0);
+    expect(within(questions[0]).getByRole('status')).toHaveTextContent('Correct');
+    expect(screen.queryByText(/A polite greeting for a stranger/)).toBeNull();
+    choose(1);
+    expect(within(questions[1]).getByRole('status')).toHaveTextContent('Try again');
+    const key = screen.getByText(/A polite greeting for a stranger/).closest('ol')!;
+    expect(questions[1].compareDocumentPosition(key) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const answers = within(key).getAllByRole('listitem');
+    for (const [i, clip] of [words.hello, words.hi].entries()) {
+      fireEvent.click(within(answers[i]).getByRole('button', { name: 'Play ' + clip.uk }));
+      expect(takes.at(-1)!.url).toBe(paths[clip.id]);
+    }
+    fireEvent.click(within(questions[1]).getByRole('button', { name: /Try again/ }));
+    expect(key).not.toBeInTheDocument();
+  });
 
   test('a word gloss keeps the meaning of the whole line available', () => {
     render(<Speech files={paths} words={vocabulary}><Line clip={lines.pleased} help="repeat" /></Speech>);
