@@ -938,3 +938,30 @@ def test_article_variant_labels_end_at_their_brackets_but_outer_labels_are_share
     main, variant, other, _ = parse_group_members(rows[0][2], for_display=True)
     assert main.labels == ("присл.",)
     assert variant.labels == other.labels == ("діал.", "присл.")
+
+
+def test_reviewed_cluster_keeps_its_own_scope_without_admitting_other_members():
+    from scripts.lexicon.article_evidence import project_article
+
+    for word, pos, term, scopes in (
+        ("пауза", "noun", "перерва", ["мові", "між уроками"]),
+        ("зіпсований", "adj", "несправний", ["поламався"]),
+        ("вовна", "noun", "шерсть", ["овець", "пряжа"]),
+    ):
+        entry = {"lemma": word, "url_slug": word, "pos": pos,
+                 "sections": {"synonyms": {"items": [term, "інше"]}}}
+        section = project_article(entry)["sections"]["synonyms"]
+        assert section["items"] == [term]
+        assert [group["members"][0]["lemma"] for group in section["synsets"]] == [term] * len(scopes)
+        for group, scope in zip(section["synsets"], scopes, strict=True):
+            assert scope in group["gloss"]["text"]
+
+
+def test_article_groups_coalesce_equal_contexts_but_keep_distinct_senses_of_one_word():
+    from scripts.lexicon.article_evidence import scoped_synonyms
+
+    section = scoped_synonyms({"lemma": "смуга", "url_slug": "смуга", "pos": "noun"},
+                              {"items": ["період", "пасмуга", "смужка"]})
+    assert [[m["lemma"] for m in g["members"]] for g in section["synsets"]] == [
+        ["період"], ["пасмуга", "смужка"], ["смужка"],
+    ]

@@ -40,6 +40,16 @@ from scripts.lexicon.source_attribution import VTS_ACADEMIC_LABEL
 from scripts.lexicon.source_heteronyms import Sources
 from scripts.practice.ulif_synonym_groups import group_from_payload, plain
 
+# Outside the opening cluster, a trailing qualification can belong to
+# several members or just one. Only the individually read groups below
+# authorize applying it to this member. A changed group needs a fresh read.
+_REVIEWED_CLUSTERS = {
+    ("5183af4948d28c60", "зіпсований", "несправний"): "який поламався",
+    ("a0bc04ef738339d4", "пауза", "перерва"): "перев. у мові, звучанні",
+    ("e60460d3bdb98356", "пауза", "перерва"): "між уроками",
+    ("fab7807181abe6ee", "вовна", "шерсть"): "перев. у овець, кіз",
+}
+
 
 def article_groups(
     head: str, term: str, heads: list[dict[str, Any]], targets: list[dict[str, Any]],
@@ -65,13 +75,17 @@ def article_groups(
         if not lead.note or lead.lemma not in (head, term) or lead.perfective:
             continue
         partner = term if lead.lemma == head else head
-        members = [m for m in group.members if m.lemma == partner and not m.cluster and not m.perfective]
-        if len(members) != 1 or members[0].note:
+        scope = _REVIEWED_CLUSTERS.get((group.group_id, head, term))
+        members = [m for m in group.members if m.lemma == partner and not m.perfective
+                   and (not m.cluster or scope)]
+        if len(members) != 1 or (members[0].note and not scope):
+            continue
+        if scope and not any(m.cluster == members[0].cluster and m.note == scope for m in group.members):
             continue
         # Labels belong to the word they follow, even for the reverse direction.
         labels = [f"{m.lemma} — {', '.join(m.labels)}" for m in (lead, members[0]) if m.labels]
         proofs.append({
-            "sense": " · ".join([lead.note, *labels]), "ref": f"ulif:section:{row['section_id']}",
+            "sense": " · ".join(filter(None, [lead.note, scope, *labels])), "ref": f"ulif:section:{row['section_id']}",
             "entries": [entry_id, matches[0]], "group": group.group_id,
         })
     return proofs
