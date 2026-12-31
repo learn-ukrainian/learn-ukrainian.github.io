@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/mykhailo-chernihivskyi",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили згадки про прихід до влади, присягу, допомогу й дівчинку, дату виїзду й версію Грушевського про порядок поїздок до хана.",
-    "sha256": "69076de2869a5d3f812428fb38576ce71b719462c8b6d25484e031ee452c1937"
+    "sha256": "69076de2869a5d3f812428fb38576ce71b719462c8b6d25484e031ee452c1937",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "44094a836195276b68da7e13d470ee7ea91aa9cd406b51b6634e970b79a7b4bf"
+    }
   },
   "kept": [
     {

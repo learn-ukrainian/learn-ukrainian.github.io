@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/meletii-smotrytskyi",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили опис списку «Бесід», примітки про напис і унію, непевні дані про академію і чернецтво та скоротили виклад.",
-    "sha256": "e12bb9928e0eb8a26d4cbff35c03d847c56fd8465f741324400540b1e3eeec2c"
+    "sha256": "e12bb9928e0eb8a26d4cbff35c03d847c56fd8465f741324400540b1e3eeec2c",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "5dd08fbb3e74bb6244649105031c243eec93def118a1e47800672f7df10c9406"
+    }
   },
   "kept": [
     {

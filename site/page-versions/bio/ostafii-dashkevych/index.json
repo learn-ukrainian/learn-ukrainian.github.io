@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/ostafii-dashkevych",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Спростили виклад, зокрема припущення про старосту й заручника, та уточнили згадки про посланців, розвідку, загін і смерть.",
-    "sha256": "3b253632a4db0f0fc29678e52793d778fabeca29300381851ba3e63224de39ac"
+    "sha256": "3b253632a4db0f0fc29678e52793d778fabeca29300381851ba3e63224de39ac",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "f7eca41c7806212141279122a0aa6c2e132ed6257a80844afd03e58ae1a3f808"
+    }
   },
   "kept": [
     {

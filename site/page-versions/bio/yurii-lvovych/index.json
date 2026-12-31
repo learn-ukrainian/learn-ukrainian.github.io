@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/yurii-lvovych",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Прибрали частину дат і згадку про поховання, уточнили, коли міг відокремитися Холм, куди рушив Петро й що відомо про титул.",
-    "sha256": "cd9774b79d7969469fe7f19a9068aeec3f894cdab64d2657a82e3a2a2b519bd2"
+    "sha256": "cd9774b79d7969469fe7f19a9068aeec3f894cdab64d2657a82e3a2a2b519bd2",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "eef735917c6cba9dc274428adb4144d221952b9a611d082a838e0c3ed7bfd03f",
+      "inputs_sha256": "641c9859d2178b00aed96e59e63c2fa9abc8ee6788ad4c762ca0ba1906f86544"
+    }
   },
   "kept": [
     {

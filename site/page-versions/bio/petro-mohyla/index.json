@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/petro-mohyla",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Спростили виклад, уточнили джерела й версії про народження, навчання, співавторство й дату смерті Могили, подали місяць поховання.",
-    "sha256": "3141d995576a1c819b887593771c40a2653b015420afde0d094db60e7b309c88"
+    "sha256": "3141d995576a1c819b887593771c40a2653b015420afde0d094db60e7b309c88",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "33fbe570b362bc102dda0606c48bd10a3f4dab9c0172612cceeba82917869d3a"
+    }
   },
   "kept": [
     {

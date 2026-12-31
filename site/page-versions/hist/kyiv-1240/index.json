@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/kyiv-1240",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Перейменували розділ про питання, які досі лишаються без відповіді.",
-    "sha256": "0f7a699bb0e550a1e013ce3f9bc9903d38e73f1c32b6386ca89d566fdad7eb51"
+    "sha256": "0f7a699bb0e550a1e013ce3f9bc9903d38e73f1c32b6386ca89d566fdad7eb51",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "7f81f6ba011ca5693446ac1a5d3bdc0ed4e67da3f4fe51f7256ea0424e68275b",
+      "inputs_sha256": "6acc0fcdb9aebd03a8d0d181f3d7493aca3a8fcf9fa8cfec480eff7ed278c35e"
+    }
   },
   "kept": [
     {

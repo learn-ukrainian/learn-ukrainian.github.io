@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/kruty-1918",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Перейменували розділ про питання, які досі лишаються без відповіді.",
-    "sha256": "e15b10d760a2cc9d8a2d5bc328253cad57f834f68c4eaacc7df3dc621cc2840a"
+    "sha256": "e15b10d760a2cc9d8a2d5bc328253cad57f834f68c4eaacc7df3dc621cc2840a",
+    "proof": {
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "7f81f6ba011ca5693446ac1a5d3bdc0ed4e67da3f4fe51f7256ea0424e68275b",
+      "inputs_sha256": "4d5e4c6d107157ec22f928906a058a4b4bb50ce4b6f0163f77a15dacc40b6cf4"
+    }
   },
   "kept": [
     {
