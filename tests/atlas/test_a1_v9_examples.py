@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import sqlite3
 from typing import Any
 
 import pytest
 
-from scripts.atlas.a1_v9 import examples
+from scripts.atlas.a1_v9 import examples, sources
 
 CARD_ID = "wc_py0epqn7swtw"
 LINK = "1" * 64
@@ -1631,3 +1632,62 @@ def test_exactly_one_marked_word_above_a1_with_its_dictionary_meaning(sentence, 
             assert examples.admit(readers, other, CARD_ID, [SENSE], {"хаті"}, LINK)["reason"] == (
                 "admission_review_reopened"
             )
+
+
+@pytest.fixture
+def puls_reader() -> sources.SourceReaders:
+    """Real lookup over rows spelled exactly as the downloaded PULS table stores them."""
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE puls_cefr (word TEXT, level TEXT)")
+    conn.executemany(
+        "INSERT INTO puls_cefr VALUES (?, ?)",
+        [
+            ("вже, уже", "A1"),
+            ("іти, йти", "A1"),
+            ("і, й", "B1"),
+            ("і, й", "A1"),
+            ("п&#39;ять", "A1"),
+            ("Привіт!", "A1"),
+            ("люкс", "A2"),
+            ("Люкс!", "A1"),
+            ("ітися, йтися", "A1"),
+            ("йтися", "B1"),
+            ("перед тим, як", "B1"),
+            ("камера схову", "B1"),
+            ("рука", "B1"),
+            ("рука", "A1"),
+            ("рука", "B2"),
+            ("Європа", "A1"),
+        ],
+    )
+    reader = sources.SourceReaders.__new__(sources.SourceReaders)
+    reader.sources = conn
+    return reader
+
+
+@pytest.mark.parametrize(
+    ("word", "level"),
+    [
+        *((word, "A1") for word in ("вже", "уже", "іти", "йти", "й", "п'ять", "п’ять", "пʼять", "привіт")),
+        # A word with its own row keeps that level; several own rows still give the lowest one.
+        ("йтися", "B1"),
+        ("люкс", "A2"),
+        ("рука", "A1"),
+        ("Європа", "A1"),
+        ("камера схову", "B1"),
+        # Only inside a phrase, or only the beginning of a variant: no level.
+        *((word, None) for word in ("камера", "схову", "як", "перед", "перед тим", "вж", "йт", "п", "європа")),
+    ],
+)
+def test_puls_level_reads_stored_spellings(puls_reader: sources.SourceReaders, word: str, level: str | None) -> None:
+    """Defect class: a word stored as a variant, with a coded apostrophe or with its mark has no level,
+    or a word gets a level that PULS does not print for it."""
+    assert puls_reader.puls_level(word) == level
+
+
+def test_sentence_with_variant_and_apostrophe_words_is_readable(puls_reader: sources.SourceReaders) -> None:
+    """Defect class: an A1 sentence is refused because PULS stores its words as variants or in code."""
+    readers = _FakeReaders()
+    readers.puls_level = puls_reader.puls_level  # type: ignore[method-assign]
+    assert examples.a1_readable(readers, ["вже", "п'ять"])
+    assert not examples.a1_readable(readers, ["вже", "камера"])
