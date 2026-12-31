@@ -368,10 +368,10 @@ def place_links(
         printed_twice = len(pages[link.spelling, link.idiom_key]) > 1
         if (printed_twice and not fit == 2 > other_fit) or (own and other_fit > fit):
             return "several_entries"
-        if not fit and not any(plain in vesum_forms[link.spelling] for plain, _ in words):
+        support = [word for word in words if _fit({word}, own) or word[0] in vesum_forms[link.spelling]]
+        if not support:
             return "word_not_in_idiom"
-        support = [word for word in words if _fit({word}, own)]
-        if support and all(
+        if all(
             any(
                 spelling != link.spelling and (not stressed or not alien or stressed & alien)
                 for spelling, alien in owners[plain]

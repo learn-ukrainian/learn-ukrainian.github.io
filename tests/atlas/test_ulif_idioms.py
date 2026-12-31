@@ -141,7 +141,7 @@ def test_parse_phraseology_page_html_extracts_all_options_and_pcl() -> None:
 
 
 def _add_word_forms(sources_db: Path, vesum_db: Path, entries: dict[str, str], vesum: str) -> None:
-    """Store ULIF entries as ``{"замок#2": "за\u0301мок за\u0301мки"}`` (headword first) and VESUM lemmas with one form."""
+    """Store ULIF entries as ``{"замок#2": "за\u0301мок за\u0301мки"}`` (headword first) and VESUM as ``lemma`` or ``lemma=form``."""
     with sqlite3.connect(sources_db) as conn:
         conn.executescript(
             """
@@ -160,7 +160,8 @@ def _add_word_forms(sources_db: Path, vesum_db: Path, entries: dict[str, str], v
             conn.executemany("INSERT INTO ulif_forms VALUES (?, ?, ?)", rows)
     with sqlite3.connect(vesum_db) as conn:
         conn.execute("CREATE TABLE forms_all (word_form TEXT, lemma_folded TEXT)")
-        conn.executemany("INSERT INTO forms_all VALUES (?, ?)", [(lemma, lemma) for lemma in vesum.split()])
+        rows = [(form or lemma, lemma) for lemma, _, form in (item.partition("=") for item in vesum.split())]
+        conn.executemany("INSERT INTO forms_all VALUES (?, ?)", rows)
 
 
 def test_place_links_compares_the_stress_of_all_forms_and_never_moves_a_link(tmp_path: Path) -> None:
@@ -182,10 +183,12 @@ def test_place_links_compares_the_stress_of_all_forms_and_never_moves_a_link(tmp
             "голови#1": "Го\u0301лови Го\u0301ловами",
             "цінити#1": "ціни\u0301ти ціни\u0301",
             "ціна#1": "ціна\u0301 ціни\u0301 ці\u0301ни",
+            "чути#1": "чу\u0301ти",
+            "чуть#1": "чуть",
             "вона#1": "вона\u0301 її\u0301",
             "перекидом#1": "пере\u0301кидом",
         },
-        "доходити замок розсипатися викликати голова голови цінити ціна вона",
+        "доходити замок розсипатися викликати голова голови цінити ціна чути=чуть вона",
     )
     expected = [
         ("доходити#2", "дохо\u0301дити до вух", "several_entries"),
@@ -196,6 +199,7 @@ def test_place_links_compares_the_stress_of_all_forms_and_never_moves_a_link(tmp
         ("викликати#1", "ви\u0301кликати вого\u0301нь на се\u0301бе", None),
         ("викликати#2", "виклика\u0301ти вого\u0301нь на се\u0301бе", None),
         ("цінити#1", "і ціни\u0301 нема\u0301", "form_of_another_word"),
+        ("чути#1", "чуть світ", "form_of_another_word"),  # ULIF lacks this form of «чути», VESUM has it
         ("голова#1", "над го\u0301ловами", None),
         ("вона#1", "неха\u0301й воно\u0301 гори\u0301ть", "word_not_in_idiom"),
         ("перекидом#1", "аж світ заверті\u0301вся пере\u0301кидом", "word_not_in_vesum"),
