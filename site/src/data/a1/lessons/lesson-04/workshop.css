@@ -1,0 +1,88 @@
+/* Keep the lesson-one figures and dress them for the workshop. */
+.visitor-Marta [fill="#bf4027"] { fill: #f0ad28; }
+.visitor-Marta [stroke="#bf4027"] { stroke: #f0ad28; }
+.visitor-Danylo [fill="#be571c"] { fill: #323952; }
+.visitor-Danylo [stroke="#be571c"] { stroke: #323952; }
+.workshop .snapshot { width: min(8.5rem, 100%); margin-inline: auto; }
+.workshop .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+.workshop .gallery li:has(.shop-sign)::before { position: static; display: block; margin: auto; }
+.workshop .shop-sign {
+  margin-top: .35rem; padding-block: .6rem; border: 4px double #ffe2a8; background: #22584f;
+  color: #fff1d2; font-weight: 800; border-radius: .4rem; text-align: center;
+}
+.workshop .strip, .workshop .examples, .workshop .contrast {
+  display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: .5rem;
+}
+.workshop .strip > div { display: grid; justify-items: center; text-align: center; font-size: 1.4rem; }
+.workshop .strip .word { font-size: 1.12rem; }
+.workshop .contrast { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+.workshop .contrast > div { padding: .3rem .6rem; background: var(--surface); border-radius: .6rem; }
+.workshop .examples > div:has([data-speaking=true]) .picture { outline: 4px solid var(--gold); }
+.workshop .examples .turn { gap: .25rem; }
+.workshop .examples .turn .word { font-size: 1.12rem; }
+.workshop .examples .portrait { width: 2rem; height: 2rem; }
+.workshop .series > button, .workshop .series > div > button { margin: .25rem .25rem .25rem 0; }
+.workshop .puzzle .picture { max-width: 9rem; }
+.workshop .stress { font-size: 1.45rem; }
+.workshop .stress button { margin-inline: .12rem; color: var(--accent); }
+.workshop .stress [data-result=right], .workshop .note [aria-pressed=true] { background: var(--accent); color: var(--paper); }
+.workshop .stress [data-result=wrong] { outline: 2px dashed var(--brick); }
+.workshop .strong-beat { font-size: 1.8rem; color: var(--brick); }
+.workshop .speak-pause .pause { flex: 1 1 auto; }
+.workshop .speak-pause .turn { flex: 0 0 auto; }
+.workshop table { text-align: left; width: 100%; table-layout: fixed; }
+.workshop td, .workshop th { border-bottom: 1px solid var(--rule); padding: .32rem; }
+.workshop table .word { font-size: 1.06rem; }
+.workshop .timed { text-align: center; }
+.workshop .timed div { min-width: 2.3rem; }
+.workshop .letter-strip { justify-content: space-around; gap: .15rem; }
+.workshop .letter-strip .joined svg { height: min(3rem,10vw); }
+.workshop .letter-strip figcaption { font-size: 1.05rem; }
+.workshop .script > div { display: flex; align-items: center; font: italic 2rem serif; color: #12305c; background: white; }
+.workshop .script figure { margin: 0; }
+.workshop .script svg { max-height: 4rem; }
+.workshop .blank [data-handwriting] svg { background: white; height: 6rem; }
+.workshop .dictation, .workshop .notebook { padding-left: 1.6rem; }
+.workshop .dictation { list-style: none; padding: 0; }
+.workshop .dictation .face { font-size: 0; }
+.workshop .dictation .face > span:first-child { font-size: 1.35rem; }
+
+.workshop .thumbnail figure { width: 100%; margin: 0; }
+.workshop .thumbnail b { font-size: .9rem; }
+.workshop .writing > details { display: inline-block; vertical-align: middle; max-width: 100%; }
+.workshop .writing > details[open] { display: block; }
+.workshop .writing summary { white-space: normal; }
+.workshop .reader .face, .workshop .turn .face { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
+@media (max-width: 800px) {
+  .workshop .examples { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+  .workshop .examples > div:last-child:nth-child(odd) { grid-column: span 2; display: flex; align-items: center; gap: 1rem; }
+  .workshop .examples > div:last-child:nth-child(odd) figure { width: 49%; }
+  .workshop .letter-cards + .snapshot { max-width: 7rem; }
+  .workshop .shop-sign { font-size: .94rem; }
+  .workshop .strip .listen { display: none; }
+}
+.workshop dialog {
+  background: var(--paper); color: var(--text); width: min(94vw, 35rem); max-height: 90dvh;
+  border: 1px solid var(--rule); border-radius: 1rem; padding: 1rem; overscroll-behavior: contain;
+}
+.workshop dialog::backdrop { background: var(--paper); }
+.workshop dialog > .row:first-child { flex-wrap: nowrap; justify-content: space-between; }
+.workshop .action { margin-block: .35rem; text-align: left; }
+.workshop .series [hidden] { display: none; }
+
+.workshop .units { display: grid; grid-template-columns: repeat(4, 1fr); flex: 1; }
+.workshop .units span { padding: .2rem; }
+.workshop .units span + span { border-left: 1px solid var(--rule); }
+.workshop .units span:nth-child(3):last-child { grid-column: span 2; }
+.workshop .question .face > span:first-child { font-size: 1.15rem; }
+.workshop .key figure { display: inline-block; vertical-align: middle; width: 7rem; margin-right: .4rem; }
+.workshop .key .word { font-size: 1rem; }
+.workshop .key { padding-left: 1.5rem; }
+.workshop .compare.read .word { font-size: 1.3rem; }
+.workshop dialog .beside { display: block; }
+.workshop dialog .builder .tiles button { min-width: 2.5rem; }
+.workshop .stress { white-space: nowrap; }
+.workshop .puzzle > figure { width: min(100%, 10rem); margin: auto; }
+.workshop .puzzle .snapshot { width: min(100%, 7rem); }
+.workshop dialog .reference > :first-child { top: 0; }
+.workshop .trace { grid-template-columns: 1fr; }

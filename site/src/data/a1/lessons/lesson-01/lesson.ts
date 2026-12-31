@@ -1,3 +1,4 @@
+import { alphabetRows } from './alphabet';
 import type { FillInQuestionProps } from '../../../../components/FillIn';
 import { letterGuides } from '../../../../components/letterGuides';
 import { handwritingImage } from '../../../../components/letterStrokes';
@@ -168,19 +169,6 @@ export const vowels = ([
 ] as [string, Key, Key[]][]).map(([letter, alone, words]) => ({ letter, alone: say(alone), words: cards(...words) }));
 
 /* ---------- The alphabet: print, hand, one word, Anna Ohoiko's video ---------- */
-const alphabetRows: [upper: string, lower: string, word: Key, video: string][] = [
-  ['А', 'а', 'apteka', 'hvB3VpcR3ZE'], ['Б', 'б', 'bank', 'V1hxBE_JbGg'], ['В', 'в', 'voda', 'aFcvYfvQ2X4'],
-  ['Г', 'г', 'hotel', 'gVnclpSI0DU'], ['Ґ', 'ґ', 'gudzyk-leda', 'gNjHqjTW9WQ'], ['Д', 'д', 'de', 'g4Bh-lqzd48'],
-  ['Е', 'е', 'ekzamen', 'KFlsroBW0dk'], ['Є', 'є', 'yevro-word', 'O0bwRyyBQSc'], ['Ж', 'ж', 'zhurnal-leda', 'dIrGVcqPwqM'],
-  ['З', 'з', 'zebra', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan-leda', 'Z9TH0H4ShGo'],
-  ['Ї', 'ї', 'kyiv-leda', 'UcjdjQXhAY8'], ['Й', 'й', 'muzei', 'aq0cjB90s3w'], ['К', 'к', 'kava-anna', 'J7sGEI4-xJo'],
-  ['Л', 'л', 'lymon', 'v6-3Xg52Buk'], ['М', 'м', 'mama', 'Ez95H4ibuJo'], ['Н', 'н', 'ni', 'vNUfiKHPYaU'],
-  ['О', 'о', 'olha-leda', 'gJFxRIPRZbI'], ['П', 'п', 'pryvit', 'JksSjjxyW5Y'], ['Р', 'р', 'restoran', 'fMGsQ5KPQgg'],
-  ['С', 'с', 'sup-anna', '7UsFBgSL91E'], ['Т', 'т', 'taksi', 'm-jcLR_gK0k'], ['У', 'у', 'ukraina', 'VB1O6PmtYRU'],
-  ['Ф', 'ф', 'futbol', 'haHRsFFZRQI'], ['Х', 'х', 'khto', 'vpr58zJSJKc'], ['Ц', 'ц', 'tsentr', 'u44eCjR2Oz8'],
-  ['Ч', 'ч', 'chai', 'UsJkbdsY2RA'], ['Ш', 'ш', 'shkola', '1D-6MIw3OXY'], ['Щ', 'щ', 'borshch', 'QmBLieIuf6Q'],
-  ['Ь', 'ь', 'den', 'cJlal8XKBxo'], ['Ю', 'ю', 'menyu', '9JdIBYCTWGw'], ['Я', 'я', 'ya', 'yhSAf41LX8I'],
-];
 export const alphabet = alphabetRows.map(([upper, lower, word, video]) => ({
   upper, lower, video, handwriting: handwritingImage(upper === 'Ь' ? lower : `${upper} ${lower}`), // no word begins with ь, so its handwritten form is only small
   key_word: recordings[word].uk, note: recordings[word].en, sound: url(word),

@@ -1,0 +1,219 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "До́брий день!",
+     "en": "Hello! (polite, during the day)",
+     "line": "До́брий день!",
+     "picture": "The visitor and the organiser at registration"
+    },
+    {
+     "uk": "Я …",
+     "en": "I’m …",
+     "line": "Я Ма́рта.",
+     "picture": "Marta pointing to herself"
+    },
+    {
+     "uk": "Я тут!",
+     "en": "I’m here!",
+     "line": "Я тут!",
+     "picture": "Roman raising his hand"
+    },
+    {
+     "uk": "Де магази́н?",
+     "en": "Where’s the shop?",
+     "line": "Де магази́н?",
+     "picture": "The shop across the street"
+    },
+    {
+     "uk": "Магази́н там.",
+     "en": "The shop is over there.",
+     "line": "Магази́н там.",
+     "picture": "The friend pointing across the street"
+    },
+    {
+     "uk": "Де хліб?",
+     "en": "Where’s the bread?",
+     "line": "Де хліб?",
+     "picture": "The bread shelf"
+    },
+    {
+     "uk": "Хліб тут.",
+     "en": "The bread is here.",
+     "line": "Хліб тут.",
+     "picture": "The bread beside the speaker"
+    },
+    {
+     "uk": "До́бре!",
+     "en": "Fine! / Good!",
+     "line": "До́бре!",
+     "picture": "The two friends smiling"
+    },
+    {
+     "uk": "До поба́чення!",
+     "en": "Goodbye!",
+     "line": "До поба́чення!",
+     "picture": "The visitor waving to the organiser"
+    },
+    {
+     "uk": "Бува́й!",
+     "en": "Bye! (to one friend)",
+     "line": "Бува́й!",
+     "picture": "The two friends waving goodbye"
+    },
+    {
+     "uk": "Дя́кую!",
+     "en": "Thank you!",
+     "line": "Дя́кую! До поба́чення!",
+     "picture": ""
+    },
+    {
+     "uk": "Це я.",
+     "en": "That’s me.",
+     "line": "Це я.",
+     "picture": "The arrow pointing to you in the group photo"
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "хліб",
+     "en": "bread",
+     "line": "Хліб.",
+     "picture": "The loaf of bread"
+    },
+    {
+     "uk": "сік",
+     "en": "juice",
+     "line": "Сік.",
+     "picture": "The carton of juice"
+    },
+    {
+     "uk": "до́брий",
+     "en": "good",
+     "line": "До́брий.",
+     "picture": ""
+    },
+    {
+     "uk": "день",
+     "en": "day",
+     "line": "День.",
+     "picture": "The sunny street"
+    },
+    {
+     "uk": "я",
+     "en": "I",
+     "line": "я",
+     "picture": "The person pointing to themselves"
+    },
+    {
+     "uk": "друг",
+     "en": "a male friend",
+     "line": "Друг.",
+     "picture": "The friend in the checked shirt"
+    },
+    {
+     "uk": "магази́н",
+     "en": "shop, store",
+     "line": "Магази́н.",
+     "picture": "The shop sign across the street"
+    },
+    {
+     "uk": "Він до́брий друг.",
+     "en": "He’s a good friend.",
+     "line": "Це Оле́г. Він до́брий друг.",
+     "picture": "The friend in the checked shirt"
+    },
+    {
+     "uk": "дру́зі",
+     "en": "friends",
+     "line": "Дру́зі.",
+     "picture": "The two friends with their cameras"
+    },
+    {
+     "uk": "і",
+     "en": "and",
+     "line": "Хліб і сік.",
+     "picture": "The bread and juice together"
+    },
+    {
+     "uk": "Хліб і сік.",
+     "en": "Bread and juice.",
+     "line": "Хліб і сік.",
+     "picture": "The loaf and carton on the table"
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "сіль",
+     "en": "salt",
+     "line": "Сіль.",
+     "picture": "The clear salt shaker"
+    },
+    {
+     "uk": "звук",
+     "en": "sound",
+     "line": "Звук.",
+     "picture": "The speaker with a sound wave"
+    },
+    {
+     "uk": "лі́тера",
+     "en": "letter",
+     "line": "Це лі́тера.",
+     "picture": "The card with the printed letter Б"
+    },
+    {
+     "uk": "сло́во",
+     "en": "word",
+     "line": "Лі́тера. Звук. Сло́во.",
+     "picture": "The card with хліб"
+    },
+    {
+     "uk": "Лі́тера чи звук?",
+     "en": "Letter or sound?",
+     "line": "Лі́тера чи звук?",
+     "picture": "The letter card and the speaker"
+    },
+    {
+     "uk": "по́друга",
+     "en": "a female friend",
+     "line": "Це по́друга.",
+     "picture": "The photo of Marta’s friend"
+    },
+    {
+     "uk": "Хліб чи сік?",
+     "en": "Bread or juice?",
+     "line": "Хліб чи сік?",
+     "picture": "The two photos of food and drink"
+    },
+    {
+     "uk": "Як спра́ви?",
+     "en": "How are things? / How are you?",
+     "line": "Як спра́ви?",
+     "picture": "The friends meeting outside the workshop"
+    },
+    {
+     "uk": "А ти як?",
+     "en": "And you? (informal)",
+     "line": "До́бре! А ти як?",
+     "picture": ""
+    },
+    {
+     "uk": "спра́ви",
+     "en": "things, as in “How are things?”",
+     "line": "Спра́ви.",
+     "picture": ""
+    }
+   ]
+  }
+ ]
+}

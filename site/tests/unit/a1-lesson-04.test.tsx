@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -9,6 +9,9 @@ import { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords from '@site/src/components/TypeWords';
 import { UnjumbleQuestion } from '@site/src/components/Unjumble';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Trial from "@site/src/data/a1/lessons/lesson-04/Trial";
+import { c, paths, samples, talks } from '@site/src/data/a1/lessons/lesson-04/sounds';
+import list from '@site/src/data/a1/lessons/lesson-04/words.json';
 import { exercises, keyboard, lesson, recordings } from '@site/src/data/a1/lessons/lesson-04/lesson';
 import { parseProse, soundsForEveryText } from '@site/src/trail-post/lesson/lesson';
 import { soundsForBlock } from '@site/src/trail-post/lesson/texts';
@@ -227,5 +230,154 @@ describe('A1 lesson 4: handwriting', () => {
         expect(Math.min(x - 3 - left, left + width - x - 3, y - 7 - top, top + height - y), `${name}, ${number.textContent}`).toBeGreaterThanOrEqual(3);
       }
     }
+  });
+});
+
+describe('From hello to goodbye', () => {
+  test('the menu, headings and progress use a single part order through the word list and lead to the next course entry', () => {
+    const root = page();
+    const menu = root.querySelectorAll<HTMLOptionElement>('nav option[value]:not([disabled])');
+    const headings = root.querySelectorAll('article h1, article h2');
+    expect(headings).toHaveLength(menu.length);
+    menu.forEach(({ value, textContent }, i) => {
+      expect(headings[i].closest('[id]')?.id).toBe(value);
+      expect(headings[i].textContent).toMatch(new RegExp('^' + (i + 1) + '[.] '));
+      expect(textContent).toMatch(new RegExp('^' + (i + 1) + '[.] '));
+    });
+    expect(root.querySelector('nav progress')).toHaveAttribute('max', String(menu.length));
+    const course = readFileSync(resolve('../plans/a1-course/lessons.tsv'), 'utf8');
+    const title = course.split('\n').find((row) => row.startsWith('5\t'))!.split('\t')[5];
+    expect(within(root).getByRole('link', { name: 'Lesson 5 — ' + title + ' →' })).toHaveAttribute(
+      'href',
+      'https://learn-ukrainian.github.io/a1/lesson-05/',
+    );
+  });
+
+  test('covering the worked pairs leaves the exercise available and stops the examples receiving focus', () => {
+    const pairs = page().querySelector<HTMLElement>('#pairs')!;
+    const button = within(pairs).getByText('Hide words');
+    const examples = pairs.querySelector('.contrast')!;
+    fireEvent.click(button);
+    expect(examples.closest('[inert]')).not.toBeNull();
+    expect(pairs.querySelector('dialog')!.closest('[inert]')).toBeNull();
+    fireEvent.click(within(pairs).getByText('Show words'));
+    expect(examples.closest('[inert]')).toBeNull();
+  });
+
+  test('the repeat command plays its current take and no joined clips remain in the trial', () => {
+    const root = page();
+    const commands = Array.from(root.querySelectorAll<HTMLElement>('.cue [data-say]')).filter((el) => el.closest('.cue')?.textContent?.includes('🔁'));
+    expect(commands.length).toBeGreaterThan(0);
+    for (const command of commands) expect(command.dataset.say).toBe('/audio/a1/lesson-01/povtorit.mp3');
+    expect(Object.values(paths).join(' ')).not.toMatch(/lesson-03\/(tse-kit|vin-tam|khto-tse)\.mp3/);
+  });
+
+  const page = () => render(<Trial files={paths} sources={paths} />).container;
+  const active = (root: Element) => root.querySelector<HTMLElement>('.series > div:not([hidden])')!;
+  const next = (item: HTMLElement) => fireEvent.click(within(item).getByText(/^Next ·/));
+  const answer = (item: Element, right: number) => {
+    const choices = item.querySelectorAll('button.choice');
+    expect(item.querySelector('[role=status]')).toBeNull();
+    fireEvent.click(choices[(right + 1) % choices.length]);
+    expect(item.querySelector('[role=status]')).toHaveTextContent('Try again');
+    fireEvent.click(item.querySelectorAll('button.choice')[right]);
+    expect(item.querySelector('[role=status]')).toHaveTextContent('✓ Correct');
+  };
+
+  test('the photo, sign, soft sign and rhythm keys accept the author’s answers after a wrong choice', () => {
+    const root = page();
+    for (const id of ['photos', 'shop']) {
+      const fieldsets = root.querySelectorAll('#' + id + ' fieldset');
+      [2, 0, 1].forEach((key, i) => answer(fieldsets[i], key));
+    }
+    answer(root.querySelector('#labels fieldset')!, 0);
+    answer(root.querySelector('#goodbye fieldset')!, 2);
+  });
+
+  test('each listening, conjunction, reply and location item advances only after a choice and permits correction', () => {
+    const root = page();
+    for (const [id, keys] of Object.entries({
+      pairs: [1, 0, 1, 1, 1, 0, 1, 1],
+      friends: [0, 1, 0, 1, 0, 1],
+      how: [1, 0, 1, 0, 1, 2],
+      goodbye: [1, 0, 0, 1, 1],
+      extra: [0, 1, 1, 1, 0, 0, 1],
+    })) {
+      keys.forEach((key, i) => {
+        const item = active(root.querySelector('#' + id)!);
+        expect(within(item).queryByText(/^Next ·/)).toBeNull();
+        if (id === 'pairs' || id === 'goodbye') expect(item.querySelector('[data-say]')).toBeNull();
+        answer(item, key);
+        if (i + 1 < keys.length) next(item);
+      });
+    }
+  });
+
+  test('the third picture waits for the first puzzle and a wrong spelling can be reset and rebuilt', () => {
+    const door = page().querySelector('#door')!;
+    expect(door.querySelector('[aria-label="The first word is covered."]')).toBeNull();
+    ['день', 'хліб', 'добрий'].forEach((text, i) => {
+      const item = active(door);
+      expect(item.textContent).not.toContain('\u0301');
+      const tiles = Array.from(item.querySelectorAll<HTMLButtonElement>('.tiles button'));
+      tiles.forEach((tile) => fireEvent.click(tile));
+      expect(item.querySelector('.feedback')).toHaveTextContent('Try again');
+      fireEvent.click(within(item).getByText('Reset'));
+      for (const letter of text) fireEvent.click(tiles.find((tile) => tile.textContent === letter)!);
+      expect(item.querySelector('.feedback')).toHaveTextContent('✓ Correct');
+      if (i !== 2) next(item);
+    });
+  });
+
+  test('stress stays hidden until the attempt and only the second word of the final question accepts taps', () => {
+    const section = page().querySelector<HTMLElement>('#stress')!;
+    ['и', 'о', 'у', 'і', 'о', 'і', 'а'].forEach((vowel, i) => {
+      const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('.stress button'));
+      expect(section.querySelector('.stress')).not.toHaveTextContent('\u0301');
+      if (i === 6) expect(buttons.map((b) => b.textContent)).toEqual(['а', 'и']);
+      fireEvent.click(buttons.find((button) => button.textContent !== vowel)!);
+      expect(section.querySelector('[role=status]')).toHaveTextContent('Try again');
+      fireEvent.click(buttons.find((button) => button.textContent === vowel)!);
+      expect(section.querySelector('[role=status]')).toHaveTextContent('✓ Correct');
+      if (i < 6) next(section);
+    });
+  });
+
+  test('the reader has no name button, and hidden dialogue, dictation and final writing prompts give away no answer', () => {
+    const root = page();
+    const reader = root.querySelector('header .turn')!;
+    expect(reader).toHaveTextContent('Narrator');
+    expect(reader.querySelector('button.who')).toBeNull();
+    const dictation = root.querySelector('.dictation')!;
+    expect(dictation.querySelectorAll('[aria-label="Blank writing line"]')).toHaveLength(5);
+    expect(dictation.innerHTML).not.toMatch(/[а-яіїєґ]|data-say=/iu);
+    const event = root.querySelector<HTMLElement>('#event')!;
+    fireEvent.click(within(event).getByText('Start'));
+    expect(event.textContent).not.toContain(c.hello.uk);
+    expect(event.querySelector('[data-whole]')).toBeNull();
+    for (let turn = 0; turn < 6; turn++) fireEvent.click(within(event).getByText('Next'));
+    fireEvent.click(within(event).getByText('Show a sample answer'));
+    expect(event.querySelectorAll('[data-whole]')).toHaveLength(3);
+    fireEvent.click(within(event).getByText('Write from memory'));
+    expect(event.innerHTML).not.toContain(talks.event.lines[1].line.uk);
+    expect(within(event).getByLabelText('Blank writing line')).toBeInTheDocument();
+  });
+
+  test('all word list entries retain the author’s order and play the specified words in context', () => {
+    const review = page().querySelectorAll<HTMLButtonElement>('#words button');
+    const entries = list.groups.flatMap((group) => group.items);
+    const key = (uk: string) => uk.toLowerCase().replace(/\.$/, '');
+    const clips = [
+      ...Object.values(c),
+      ...Object.values(samples).map((t) => t.line),
+      ...Object.values(talks).flatMap((talk) => talk.lines.map((turn) => turn.line)),
+    ];
+    expect(review).toHaveLength(entries.length);
+    entries.forEach(({ uk, en, line }, i) => {
+      expect(review[i].querySelector(':scope > [lang=uk]')?.textContent).toBe(uk);
+      expect(review[i].querySelector('small')?.textContent).toBe(en);
+      const matching = clips.filter((clip) => key(clip.uk) === key(line));
+      expect(matching.map((clip) => paths[clip.id])).toContain(review[i].dataset.say);
+    });
   });
 });
