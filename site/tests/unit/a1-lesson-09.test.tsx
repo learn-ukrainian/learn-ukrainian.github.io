@@ -1,6 +1,10 @@
+import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import Quiz from '@site/src/components/Quiz';
+import Trial from '@site/src/data/a1/lessons/lesson-09/Trial';
+import { paths, recordings as meetupRecordings } from '@site/src/data/a1/lessons/lesson-09/sounds';
+import list from '@site/src/data/a1/lessons/lesson-09/words-9.json';
 import { exercises, lesson, recordings } from '@site/src/data/a1/lessons/lesson-09/lesson';
 import { pointing, street, wall } from '@site/src/data/a1/lessons/lesson-09/pictures';
 
@@ -108,4 +112,84 @@ test('an answer that is a line of a scene cannot play only a part, or play it in
     ['До́брий день!', 'Leda'], ['Мене́ зва́ти Марі́я.', 'Leda'], ['Ду́же дя́кую!', 'Leda'], ['Будь ла́ска.', 'Leda'], ['До поба́чення!', 'Leda'],
   ]);
   expect(exercises.slips[3].sounds[0].text).toBe('мої́ дру́зі');
+});
+
+test('the meetup accepts each keyed choice after a wrong attempt and holds back the matched photos until all three attempts', () => {
+  const { container } = render(<Trial files={paths} />);
+  const answers = [
+    'Фо́то Б.', 'Оде́са.', 'Рома́н.', 'В', 'А', 'Г', 'Б',
+    'Вели́кий магази́н.', 'Мале́нький рестора́н.', 'Жі́нка і чолові́к. Шко́ла.', 'Мак', 'ґу́дзик', 'кіно́.',
+    'До́бре! Дя́кую!', 'Я тут!', 'До́брий день! Як вас зва́ти?', 'Приві́т! Як тебе́ зва́ти?',
+    'Та́то тут.', 'Ма́ма тут?', 'Та́то тут?', 'Ма́ма тут.',
+    'Хто це?', 'Що це?', 'Де хліб?', 'Це сік?', 'Де він?',
+    'Вхід тут.', 'Ви́хід там.', 'Туале́т там.', 'Так, відчи́нено.', 'Так, зачи́нено.', 'No smoking.',
+    'До поба́чення!', 'Добра́ніч!', 'Приві́т! Ду́же до́бре!',
+  ];
+  const questions = container.querySelectorAll<HTMLElement>('fieldset:not(.stress)');
+  expect(questions).toHaveLength(answers.length);
+  const caption = () => container.querySelector('#cities [aria-label^="Play Я Рома́н."]');
+  questions.forEach((question, i) => {
+    const choices = () => Array.from(question.querySelectorAll<HTMLButtonElement>('.choice'));
+    const key = choices().findIndex(button => button.textContent === answers[i]);
+    expect(key, answers[i]).toBeGreaterThanOrEqual(0);
+    if (i < 3) expect(caption()).toBeNull();
+    fireEvent.click(choices()[(key + 1) % choices().length]);
+    expect(within(question).getByRole('status')).toHaveTextContent('Try again');
+    if (i === 2) expect(caption()).toBeEnabled();
+    fireEvent.click(choices()[key]);
+    expect(within(question).getByRole('status')).toHaveTextContent('Correct');
+  });
+});
+
+test('each stress caption hides its accent until a vowel is tried and accepts the right vowel on a retry', () => {
+  const { container } = render(<Trial files={paths} />);
+  const quiz = container.querySelector<HTMLElement>('.stress')!;
+  const keys = ['Кіно́ — о, 2.', 'Чолові́к — і, 3.', 'Мале́нький — е, 2.', 'Телефо́н — о, 3.', 'Столи́ця — и, 2.'];
+  keys.forEach((key, index) => {
+    expect(quiz.querySelector('mark')).not.toHaveTextContent('\u0301');
+    expect(within(quiz).queryByRole('status')).toBeNull();
+    fireEvent.click(quiz.querySelector('mark button')!);
+    expect(within(quiz).getByRole('status')).toHaveTextContent('Try again');
+    expect(within(quiz).getByRole('status')).toHaveTextContent(key);
+    fireEvent.click(within(quiz).getByRole('button', { name: key.split(' — ')[1].slice(0, -1) }));
+    expect(within(quiz).getByRole('status')).toHaveTextContent('Correct');
+    if (index < keys.length - 1) fireEvent.click(within(quiz).getByRole('button', { name: /Next/ }));
+  });
+});
+
+test('the two visitors stay anonymous until their own model opens, with a learner pause before either greeting', () => {
+  const { container } = render(<Trial files={paths} sources={paths} />);
+  const desk = container.querySelector<HTMLElement>('#desk')!;
+  const models = within(desk).getAllByRole('button', { name: /Show a sample/ });
+  const prompts = desk.querySelectorAll('.prompts');
+  expect(prompts).toHaveLength(2);
+  prompts.forEach(group => {
+    expect(group.querySelector('.pause[data-ready=true]')).toBeInTheDocument();
+    expect(group.querySelector('.face[data-say]')).toBeNull();
+  });
+  expect(desk).not.toHaveTextContent(/Андрі́й|Марі́я/);
+  fireEvent.click(models[0]);
+  expect(desk).toHaveTextContent('Андрі́й');
+  expect(desk).not.toHaveTextContent('Марі́я');
+  fireEvent.click(models[1]);
+  expect(desk).toHaveTextContent('Марі́я');
+});
+
+test('the word list plays each assigned line, leaves silent entries alone and keeps narrator labels out of the controls', () => {
+  const { container } = render(<Trial files={paths} sources={paths} />);
+  const intro = container.querySelector<HTMLElement>('#welcome')!;
+  expect(within(intro).getAllByText('Narrator')).toHaveLength(4);
+  expect(intro).not.toHaveTextContent(/Ди́?ктор/);
+  const words = list.groups.flatMap(group => group.items);
+  const entries = container.querySelectorAll('#words li');
+  expect(entries).toHaveLength(words.length);
+  entries.forEach((entry, i) => {
+    const button = entry.querySelector('button');
+    if (!words[i].line) expect(button).toBeNull();
+    else {
+      expect(button).toBeEnabled();
+      const clip = meetupRecordings.find(recording => paths[recording.id] === button?.getAttribute('data-say'));
+      expect(clip?.uk).toBe(words[i].line);
+    }
+  });
 });

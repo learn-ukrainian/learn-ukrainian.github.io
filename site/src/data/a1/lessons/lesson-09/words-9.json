@@ -1,0 +1,213 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "До́брий день!",
+     "en": "Hello! (polite, during the day)",
+     "line": "До́брий день!",
+     "picture": "Olena at the welcome desk"
+    },
+    {
+     "uk": "Мене́ зва́ти …",
+     "en": "My name is …",
+     "line": "Мене́ зва́ти Е́мма.",
+     "picture": "The blank name card"
+    },
+    {
+     "uk": "Як вас зва́ти?",
+     "en": "What’s your name? (polite)",
+     "line": "Як вас зва́ти?",
+     "picture": ""
+    },
+    {
+     "uk": "Ду́же приє́мно!",
+     "en": "Nice to meet you!",
+     "line": "Ду́же приє́мно!",
+     "picture": ""
+    },
+    {
+     "uk": "Повторі́ть, будь ла́ска!",
+     "en": "Please say that again. (polite)",
+     "line": "Повторі́ть, будь ла́ска!",
+     "picture": ""
+    },
+    {
+     "uk": "Дя́кую!",
+     "en": "Thank you!",
+     "line": "Дя́кую!",
+     "picture": ""
+    },
+    {
+     "uk": "Будь ла́ска!",
+     "en": "You’re welcome! (after thanks)",
+     "line": "Будь ла́ска!",
+     "picture": ""
+    },
+    {
+     "uk": "Повтори́, будь ла́ска!",
+     "en": "Please say that again. (to a friend)",
+     "line": "",
+     "picture": ""
+    },
+    {
+     "uk": "Ду́же дя́кую!",
+     "en": "Thank you very much!",
+     "line": "Ду́же дя́кую!",
+     "picture": ""
+    },
+    {
+     "uk": "Я живу́ в Ки́єві.",
+     "en": "I live in Kyiv.",
+     "line": "Що тут писа́ти? Ду́же дя́кую! Я живу́ в Ки́єві. Повторі́ть, будь ла́ска!",
+     "picture": "The photo of Kyiv"
+    },
+    {
+     "uk": "Це моє́ фо́то.",
+     "en": "This is my photo.",
+     "line": "Я Рома́н. Моє́ мі́сто — Оде́са. Це моє́ фо́то. Це мо́ре.",
+     "picture": "The seaside photo"
+    },
+    {
+     "uk": "Що це?",
+     "en": "What’s this?",
+     "line": "Що це?",
+     "picture": ""
+    },
+    {
+     "uk": "Приві́т!",
+     "en": "Hi! (with friends)",
+     "line": "Приві́т!",
+     "picture": "Roman waving across the room"
+    },
+    {
+     "uk": "Хто це?",
+     "en": "Who’s this?",
+     "line": "Хто це?",
+     "picture": "The friends on Roman’s phone"
+    },
+    {
+     "uk": "Це мій друг.",
+     "en": "This is my friend.",
+     "line": "Це мій друг.",
+     "picture": "Roman showing you his friend"
+    },
+    {
+     "uk": "Як тебе́ зва́ти?",
+     "en": "What’s your name? (informal)",
+     "line": "Як тебе́ зва́ти?",
+     "picture": ""
+    },
+    {
+     "uk": "Це ма́ма.",
+     "en": "This is Mom.",
+     "line": "Це ма́ма.",
+     "picture": "Mom on Marta’s phone"
+    },
+    {
+     "uk": "Це та́то.",
+     "en": "This is Dad.",
+     "line": "Це та́то.",
+     "picture": "Dad on Marta’s phone"
+    },
+    {
+     "uk": "До поба́чення!",
+     "en": "Goodbye!",
+     "line": "До поба́чення!",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "ім’я́",
+     "en": "name, first name",
+     "line": "Ім’я́ і мі́сто.",
+     "picture": "The first line of the card"
+    },
+    {
+     "uk": "мі́сто",
+     "en": "city or town",
+     "line": "Мі́сто. Ки́їв.",
+     "picture": "The city on the second line of the card"
+    },
+    {
+     "uk": "моє́",
+     "en": "my",
+     "line": "Це моє́ мі́сто. Моє́ мі́сто — Ло́ндон.",
+     "picture": ""
+    },
+    {
+     "uk": "фо́то",
+     "en": "photo",
+     "line": "Я Рома́н. Моє́ мі́сто — Оде́са. Це моє́ фо́то. Це мо́ре.",
+     "picture": "The seaside photo"
+    },
+    {
+     "uk": "оди́н",
+     "en": "one",
+     "line": "Оди́н. Два. Три.",
+     "picture": "Photo 1"
+    },
+    {
+     "uk": "два",
+     "en": "two",
+     "line": "Оди́н. Два. Три.",
+     "picture": "Photo 2"
+    },
+    {
+     "uk": "три",
+     "en": "three",
+     "line": "Оди́н. Два. Три.",
+     "picture": "Photo 3"
+    },
+    {
+     "uk": "мій",
+     "en": "my",
+     "line": "Це мій кіт.",
+     "picture": ""
+    },
+    {
+     "uk": "дру́зі",
+     "en": "friends",
+     "line": "Це Оле́г. Рома́н і Оле́г — дру́зі.",
+     "picture": "The two friends together"
+    },
+    {
+     "uk": "ні",
+     "en": "no",
+     "line": "Ні, дя́кую!",
+     "picture": ""
+    },
+    {
+     "uk": "так",
+     "en": "yes",
+     "line": "Так, ма́ма тут.",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "дя́кувати",
+     "en": "to thank",
+     "line": "Жи́ти. Писа́ти. Повтори́ти. Дя́кувати.",
+     "picture": ""
+    },
+    {
+     "uk": "А ти?",
+     "en": "And you?",
+     "line": "",
+     "picture": ""
+    }
+   ]
+  }
+ ]
+}
