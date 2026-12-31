@@ -3,9 +3,9 @@
   "page": "bio/ivan-sirko",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "f2bae4410fcc6933a9135f91836f9e032ebd743fced6beaccd8e95ceb61937cf"
+    "date": "2026-12-31",
+    "change": "Виправили кілька речень у тексті.",
+    "sha256": "248977c55c87de0e4f74bce798feee08dd24dadbc5a388b0e68c202539669649"
   },
   "kept": []
 }

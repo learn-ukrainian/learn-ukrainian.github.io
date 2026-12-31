@@ -3,9 +3,9 @@
   "page": "bio/hryhorii-skovoroda",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-29",
-    "change": "Оновили посилання на сторінку про Коврай.",
-    "sha256": "75f5c01223ec60b3f2bc574c82b6f5b1cadac506e473e9cdb23875c0618c0823"
+    "date": "2026-12-31",
+    "change": "Виправили кілька речень у тексті.",
+    "sha256": "70362287ba3c2029bb3a68a80ce2f0428d234f0800a642b15ab05149b17f793e"
   },
   "kept": []
 }
