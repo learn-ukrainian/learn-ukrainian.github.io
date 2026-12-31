@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/petro-sahaidachnyi",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-28",
-    "change": "Уточнили кілька речень за джерелами, виправили мовні помилки й додали пояснення вісімнадцяти давніх слів.",
-    "sha256": "799800a57fd04b7220d4d0940517358047f55c86ffd2dff80a27bfa8f10ede4e",
-    "proof": {
-      "head": "7f2e779dec4e2dd5ab6b1d87d2232c4e379e03b0",
-      "sha256": "7ebbe523ba12c30a94eb0916fd13bdcba0af5e14df44ffa2033c1e1dc7696d3e",
-      "inputs_sha256": "362c26f7ba08249ad45a724be274540a45be4e106967177ebed46046eabc7d77"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Вилучили назву дня тижня з розповіді про напад козаків на Лівни 8 липня.",
+    "sha256": "c9217a60ac29d96f5b24e85607fdbb9f99a2bb2fbad2562279c4f01ef8084a77"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "497b696606c2eb0f4150b8f8b1fb89972df22a083110c76ae2ec8bb4c85f40f4",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-28",
+      "change": "Уточнили кілька речень за джерелами, виправили мовні помилки й додали пояснення вісімнадцяти давніх слів.",
+      "sha256": "799800a57fd04b7220d4d0940517358047f55c86ffd2dff80a27bfa8f10ede4e",
+      "proof": {
+        "head": "7f2e779dec4e2dd5ab6b1d87d2232c4e379e03b0",
+        "sha256": "7ebbe523ba12c30a94eb0916fd13bdcba0af5e14df44ffa2033c1e1dc7696d3e",
+        "inputs_sha256": "362c26f7ba08249ad45a724be274540a45be4e106967177ebed46046eabc7d77"
+      },
       "state": "former"
     }
   ]

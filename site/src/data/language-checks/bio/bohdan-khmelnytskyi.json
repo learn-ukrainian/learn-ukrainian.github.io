@@ -1,9 +1,10 @@
 {
- "sha256": "4561c37afeb3d674ff79b1e1c52c8b85f4eaee2bf67c0d351544c8c228387a78",
+ "sha256": "e08cb5a89854ad44c5691c1680dd4fc7a021c451487f0e61b2f4d3791fe9da87",
  "not in VESUM": {
   "броїте": { "ULIF": false, "marked wrong": false },
   "кн": { "ULIF": false, "marked wrong": false },
-  "королевята": { "ULIF": false, "marked wrong": false }
+  "королевята": { "ULIF": false, "marked wrong": false },
+  "розд": { "ULIF": false, "marked wrong": false }
  },
  "stress": {
   "балка": [ "ба́лка" ],

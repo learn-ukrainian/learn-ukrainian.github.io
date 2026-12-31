@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/bohdan-khmelnytskyi",
   "selected": {
-    "version": "1.1",
+    "version": "draft of 1.2",
     "date": "2026-12-31",
-    "change": "Доповнили розповідь про облогу Замостя: гетьман вимагав викупу, погрожував штурмом, а місто обстрілювали з гармат.",
-    "sha256": "391d6e3dab4b859e21087d2a0f86f6f4cbe291185ff21d43083437b39b6f965e",
-    "proof": {
-      "head": "989a2e6a7227ea7139b9251c7780d5b1cd6b970c",
-      "sha256": "7840351889b56fdf3cc5a8f998a723b477e161f5081a2cca3bd65c9f8f777f07",
-      "inputs_sha256": "6cb8025d63544a5a67a478f617f9fa65c5b0fc3538b27fbec35d5dc7d6e334cb"
-    }
+    "change": "Додали цитату Грушевського, уточнили, що угоди передбачали реєстр на 40 і 20 тисяч козаків, та пояснили слово «господар».",
+    "sha256": "0ae11b7352021e4ef42d9ab5450c55661d49fc7bdd984a5a395316f2b860259f"
   },
   "kept": [
     {
@@ -29,6 +24,18 @@
         "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
         "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
         "inputs_sha256": "d75ad2820e813ad5100745ee8a5955a740ffccdde97f1ac1206e7c75504c519c"
+      },
+      "state": "former"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-31",
+      "change": "Доповнили розповідь про облогу Замостя: гетьман вимагав викупу, погрожував штурмом, а місто обстрілювали з гармат.",
+      "sha256": "391d6e3dab4b859e21087d2a0f86f6f4cbe291185ff21d43083437b39b6f965e",
+      "proof": {
+        "head": "989a2e6a7227ea7139b9251c7780d5b1cd6b970c",
+        "sha256": "7840351889b56fdf3cc5a8f998a723b477e161f5081a2cca3bd65c9f8f777f07",
+        "inputs_sha256": "6cb8025d63544a5a67a478f617f9fa65c5b0fc3538b27fbec35d5dc7d6e334cb"
       },
       "state": "former"
     }

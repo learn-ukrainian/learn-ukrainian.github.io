@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/ivan-vyhovskyi",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-29",
-    "change": "Уточнили, як полковники врятували писаря і що відомо про місце його поховання.",
-    "sha256": "18bbddb56bdbe0a0675375361ed3b8659899ab5d453dcb9e80d8f6c6201b0a51",
-    "proof": {
-      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
-      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
-      "inputs_sha256": "30bb7d5815e9373f9c45c9d9e2de7b0cb6a875597cea2cdade9b977cabbfdb89"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Зіставили дати обрання Виговського в Чигирині, зазначили, яку вважають хибною, і пояснили слова «воєвода» та «старшина».",
+    "sha256": "71093f4123aab152ae1e1c0f087a18f301b665778de9df5aaa76b9ffe2bc3355"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "6da8b3524fde197bd1b74acdc76cf5afa0ba025486d894ff240ba4bfe9da6d10",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Уточнили, як полковники врятували писаря і що відомо про місце його поховання.",
+      "sha256": "18bbddb56bdbe0a0675375361ed3b8659899ab5d453dcb9e80d8f6c6201b0a51",
+      "proof": {
+        "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+        "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+        "inputs_sha256": "30bb7d5815e9373f9c45c9d9e2de7b0cb6a875597cea2cdade9b977cabbfdb89"
+      },
       "state": "former"
     }
   ]
