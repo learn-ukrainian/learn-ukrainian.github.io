@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Progress } from '../../../../trail-post/lesson/Progress';
+import { Opening, Part, Progress, Subheading } from '../../../../trail-post/lesson/Progress';
 import { Badge, Conversation, Line, Speech, Turn, directions, type AudioFiles, type Clip } from '../../../../trail-post/lesson/Speech';
-import { Attempt, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
+import { Attempt, CoverWords, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
 import { Card, Joined, Trace, Writing } from '../../../../trail-post/lesson/LetterPractice';
 import { alphabetRows } from '../lesson-01/alphabet';
 import { commands, lines as l, marta, reading, roman, spoken, talks, vocabulary, w } from './sounds';
 import { Jam, Juice, Location, Lunch, Menu, Photo, Tile } from './CafeArt';
-import { AlphabetChart, Ask, Dictation, HearLetter, Order, Reader, Respond, Script, Situations, Stress, capital, inline, quiet, word } from './Exercises';
+import { AlphabetChart, Ask, ContactOrder, Dictation, HearLetter, Order, Reader, Respond, Script, Situations, Stress, capital, inline, quiet, word } from './Exercises';
 import { Album, ConversationPractice, GoodNight, Meetup } from './Meetup';
 import { letterRows } from './practice';
 import { WordList } from './WordList';
@@ -27,39 +27,33 @@ function LetterCard({ upper, item }: { upper: string; item: 'soup' | 'photo' | '
 
 function AtTheCafe() {
   return <>
-    <header id="start">
-      <div>
-        <h1>6. <Line clip={l.whatThis} help="repeat" /></h1>
-        <p>Three more letters and you’ll know the whole Ukrainian alphabet!</p>
-        <p>Today you’ll ask what something is, discover how two letters can make one sound, and learn what an apostrophe does. Then you’ll read a handwritten photo album and say good night.</p>
-        <p>Have a pen and lined paper ready.</p>
-      </div>
-      <figure><Lunch /><figcaption>You’re at a café with two friends: <Badge person={marta} first /> and <Badge person={roman} first />.</figcaption></figure>
-    </header>
+    <Opening id="start" title={inline(l.whatThis)} picture={
+      <figure><Lunch /><figcaption className="friends"><Badge person={marta} first /><Badge person={roman} first /></figcaption></figure>
+    }>
+      <p>{inline(l.whatThis)} — What's this?</p>
+    </Opening>
     <Turn exchange={talks.menu.lines[0]} help="repeat" />
-    <p>{inline(l.whatThis)} — What's this?</p>
-    <p>Listen for now. You’ll be able to read that first letter in a moment.</p>
-    <section id="soup">
-      <h2>1. Щ щ</h2>
+    <p>{inline(w.what, capital(w.what))} means “what” and {inline(w.this)} means “this”. There’s no separate word for “is” in this question.</p>
+    <Part id="soup" title="Щ щ">
       <LetterCard upper="Щ" item="soup" />
       <Cue action="listen" />
       <Reader rows={[[word(w.school), word(w.man), word(w.what)], l.schoolManWhat, twice(w.soup)]} />
-      <p><b>Щ</b> represents two sounds: the first sound in {inline(w.school)} followed immediately by the first sound in {inline(w.man)}.</p>
+      <p>Say the <b>ш</b> at the start of {inline(w.school)}. Go straight into the <b>ч</b> at the start of {inline(w.man)}. The letter <b>щ</b> stands for both sounds together.</p>
       <p><b lang="uk">щ → ш + ч</b></p>
-      <p>One letter, two sounds.</p>
       <Cue action="repeat" />
       <Reader rows={[twice(w.what), twice(w.soup)]} repeat />
       <p>Keep both sounds at the end of {inline(w.soup)}. Don’t add a vowel after them.</p>
-      <h3>{inline(l.whatSoup)}</h3>
-      <div className="beside">
+      <Subheading>{inline(l.whatSoup)}</Subheading>
+      <div className="reference beside">
         <figure><Menu /></figure>
         <div><Cue action="listen" /><Conversation {...talks.menu} /></div>
       </div>
       <p>{inline(l.whatThis)} — What's this?<br />{inline(l.thisSoup)} — It's borshch.</p>
+      <p>When {inline(w.marta)} points to the bread, she shortens her question to {inline(l.andThis)} — And this?</p>
       {readRepeat}
       <Reader rows={[[l.whatThis, l.thisSoup], [l.whatThis, l.thisBread]]} repeat />
-      <p>Now you can read the title of this lesson yourself!</p>
-    </section>
+      <p>The same two sounds come at the beginning of {inline(w.what)} and at the end of {inline(w.soup)}.</p>
+    </Part>
   </>;
 }
 
@@ -68,19 +62,17 @@ function WhoOrWhat() {
     ['bread', false, 1, l.whatBread], ['roman', false, 0, l.whoRoman], ['cat', true, 1, l.whoCat],
     ['juice', true, 0, l.whatJuice], ['soup', false, 1, l.whatSoup], ['marta', true, 1, l.whoMarta],
   ] as const;
-  return <section id="who">
-    <h2>2. {inline(l.whoWhat)}</h2>
+  return <Part id="who" title={inline(l.whoWhat)}>
     <div className="triptych">{(['marta', 'cat', 'soup'] as const).map((item, i) => <figure key={item}>
       <Tile item={item} /><Turn exchange={reading([l.whoMarta, l.whoCat, l.whatSoup][i])} help="repeat" />
     </figure>)}</div>
     <p>Use {inline(w.who)} for a person or animal and {inline(w.what)} for a thing.</p>
     {readRepeat}
     <Reader rows={[[l.whoThis, l.whatThis], [l.isCat, l.thisCat], [l.isSoup, l.thisSoup]]} repeat />
-    <p>Notice the difference:</p>
-    <ul><li>{inline(l.whatThis)} — What's this?</li><li>{inline(l.isSoup)} — Is this borshch?</li></ul>
-    <h3>{inline(l.chooseQuestion)}</h3>
+    <ul><li>To find out what something is, ask {inline(l.whatThis)} — What's this?</li><li>To check a guess, ask {inline(l.isSoup)} — Is this borshch?</li></ul>
+    <Subheading>{inline(l.chooseQuestion)}</Subheading>
     <p>Choose the question for each picture. Say it aloud before checking.</p>
-    <Situations>{questions.map(([item, reversed, answer, model], i) => <div key={item} className="pick-picture">
+    <Situations>{questions.map(([item, reversed, answer, model], i) => <div key={item} className="reference pick-picture">
       <SetWithKey count={1} model={<Reader rows={[model]} repeat />}>
         <Tile item={item} />
         <Question number={i + 1} options={reversed ? [l.whatThis, l.whoThis] : [l.whoThis, l.whatThis]} answer={answer} byEar />
@@ -107,45 +99,45 @@ function WhoOrWhat() {
       <div className="copies"><Script text="Ш Щ　Ш Щ　Щ Щ" /><Script text="ш щ　ш щ　щ щ" /></div>
       <Trace lines={['Що', 'що', 'рщ', 'борщ']} />
       <Cue action="write" />
-      <div className="copies">{['Що　що　що', 'борщ　борщ', l.whatThis.uk, l.thisSoup.uk].map(text => <Script key={text} text={text} />)}</div>
+      <CoverWords cover="Hide words" uncover="Show words">
+        <div className="copies">{['Що　що　що', 'борщ　борщ', l.whatThis.uk, l.thisSoup.uk].map(text => <Script key={text} text={text} />)}</div>
+      </CoverWords>
       <p>Cover the examples. Write the question and answer once more.</p>
       <p>__________?　__________.</p>
       <Attempt><Reader rows={[l.whatThis, l.thisSoup]} /></Attempt>
-      <p>Check both sizes of <b>щ</b>. Can you distinguish them from <b>ш</b> by the little loop?</p>
+      <p>Check your <b>Щ</b> and <b>щ</b>. Both need a little loop below the line to distinguish them from <b>Ш</b> and <b>ш</b>.</p>
     </details>
-  </section>;
+  </Part>;
 }
 
 function MoreJuice() {
-  return <section id="more">
-    <h2>3. {inline(l.moreQ)}</h2>
+  return <Part id="more" title={inline(l.moreQ)}>
     <Cue action="listen" />
     <Situations>{(['offer', 'pour', 'decline', 'request'] as const).map(scene => <div key={scene}>
-      <div className="beside"><figure><Juice scene={scene} /></figure><Conversation {...talks[scene]} /></div>
-      {scene === 'pour' && <><p>{inline(l.moreQ)} — More?</p><p>Now the glass is full.</p></>}
+      <div className="reference beside"><figure><Juice scene={scene} /></figure><Conversation {...talks[scene]} /></div>
+      {scene === 'pour' && <><p>{inline(l.moreQ)} — More?</p><p>Listen to how {inline(w.marta)} politely declines an offer, then asks for more.</p></>}
     </div>)}</Situations>
     <p>{inline(l.morePlease)} — More, please!</p>
     <Cue action="repeat" />
     <Reader rows={[[l.whatQ, l.moreQ], l.whatThis, l.morePlease, l.yesPlease, l.noThanks]} repeat />
-    <h3>Your turn</h3>
-    <p>Speak during each pause. In the first picture, you speak first.</p>
+    <Subheading>Your turn</Subheading>
+    <p>Speak in each pause. You start the first exchange.</p>
     <Situations>
-      <div><p>1. Offer {inline(w.roman)} more juice. __________</p>
-        <Ask before={<Juice scene="youOffer" />} reply={spoken(roman, l.romanYes)} sample={l.youMore} /></div>
-      <div><p>2. Accept {inline(w.marta)}’s offer. __________</p><Juice scene="accept" />
+      <div className="reference"><Juice scene="youOffer" /><p>1. Offer {inline(w.roman)} more juice. __________</p>
+        <Ask before={null} reply={spoken(roman, l.romanYes)} sample={l.youMore} /></div>
+      <div className="reference"><Juice scene="accept" /><p>2. Accept {inline(w.marta)}’s offer. __________</p>
         <Respond hidden prompt={spoken(marta, l.martaMore)} answers={[l.youYes, l.youRequest]} /></div>
-      <div><p>3. Decline politely. __________</p><Juice scene="refuse" />
+      <div className="reference"><Juice scene="refuse" /><p>3. Decline politely. __________</p>
         <Respond hidden prompt={spoken(marta, l.martaMore)} answers={[l.youNo]} /></div>
     </Situations>
     <p>Did your offer sound like a question? Did you pronounce both sounds in <b>щ</b>?</p>
-  </section>;
+  </Part>;
 }
 
 function Photos() {
   const objects = ['photo', 'phone', 'cafe'] as const;
   return <>
-    <section id="photo">
-      <h2>4. Ф ф</h2>
+    <Part id="photo" title="Ф ф">
       <LetterCard upper="Ф" item="photo" />
       <div className="triptych">{objects.map(item => <figure key={item}><Tile item={item} />{inline(w[item])}</figure>)}</div>
       <Repeat />
@@ -177,35 +169,32 @@ function Photos() {
         <Cue action="write" /><Script text={l.photoPhone.uk} />
         <p>Check the two ovals. In this handwriting model, only the lowercase <b>ф</b> extends below the line.</p>
       </details>
-    </section>
-    <section id="where">
-      <h2>5. {inline(l.wherePhone)}</h2>
-      <div className="beside">
+    </Part>
+    <Part id="where" title={inline(l.wherePhone)}>
+      <div className="reference beside">
         <figure><Location scene="find" /></figure>
         <div><Cue action="listen" /><Conversation {...talks.find} /></div>
       </div>
       <Cue action="read" /><Reader rows={[l.nearFar, l.cafeLocation]} />
-      <div className="beside"><figure><Location scene="terrace" /></figure><Conversation {...talks.terrace} /></div>
+      <div className="reference beside"><figure><Location scene="terrace" /></figure><Conversation {...talks.terrace} /></div>
       <p>{inline(l.whereThis)} — Where is this?</p>
-      <h3>{inline(l.hereThere)}</h3>
-      <div className="beside"><figure><Location scene="seat" /></figure>
+      <Subheading>{inline(l.hereThere)}</Subheading>
+      <div className="reference beside"><figure><Location scene="seat" /></figure>
         <div>
-          <p>Look from your seat. Answer {inline(w.marta)} aloud.</p>
+          <p>The picture shows the view from your seat at the café. Answer {inline(w.marta)}’s questions aloud.</p>
           <Situations>{[l.askPhone, l.askPhoto, l.askSoup, l.askSchool].map((line, i) =>
             <Respond key={line.id} prompt={spoken(marta, line)} answers={[[l.youPhone, l.youThere], [l.youPhoto, l.youHere], [l.youSoup], [l.youSchool, l.youThere]][i]} />)}
           </Situations>
         </div>
       </div>
       <p>Use {inline(w.here)} for what’s near you, {inline(w.there)} for what’s farther away.</p>
-    </section>
+    </Part>
   </>;
 }
 
 function Porch() {
   const pair = [word(w.hanna), word(w.porch)];
-  return <section id="porch">
-    <h2>6. Ґ ґ</h2>
-    <p>One last letter!</p>
+  return <Part id="porch" title="Ґ ґ">
     <LetterCard upper="Ґ" item="porch" />
     <p><b>Ґ</b> and <b>Г</b> are different letters. Notice the little upward turn on printed <b>Ґ</b>.</p>
     <div className="row compare contrast">{(['hanna', 'porch'] as const).map(item =>
@@ -214,7 +203,7 @@ function Porch() {
     <Cue action="listen" /><Reader rows={[pair, l.hannaPorch, l.thisHanna]} />
     <p>Listen to the beginnings. <b>Г</b> has a continuous, breathy sound. <b>Ґ</b> begins with a brief stop and release.</p>
     <Cue action="repeat" /><Reader rows={[pair, [word(w.porch), l.thisPorch]]} repeat />
-    <h3>Г чи Ґ?</h3>
+    <Subheading>Г чи Ґ?</Subheading>
     <p>Чи — or.</p>
     <p>Listen and choose the first letter.</p>
     <HearLetter number={1} clip={w.porch} options={['Г', 'Ґ']} answer={1} />
@@ -244,39 +233,40 @@ function Porch() {
       <Cue action="write" />
       <div className="copies"><Script text="Г Ґ　Г Ґ　Ґ Ґ" /><Script text="г ґ　г ґ　ґ ґ" /></div>
       <Trace lines={['Ґа', 'ґа', 'ґу', 'Ґанок', 'ґанок']} />
-      <div className="copies"><Script text="Ґа　ґа　ґу" /><Script text="Ґа́нок　ґа́нок" /></div>
+      <CoverWords cover="Hide words" uncover="Show words">
+        <div className="copies"><Script text="Ґа　ґа　ґу" /><Script text="Ґа́нок　ґа́нок" /></div>
+      </CoverWords>
       <p>Cover the models. Write both forms from memory.</p>
       <p>__________　__________</p>
       <Attempt><Joined text="Ґ ґ" /></Attempt>
       <p>Can you distinguish both of your letters from <b>Г г</b>?</p>
     </details>
-  </section>;
+  </Part>;
 }
 
 function Alphabet() {
-  return <section id="alphabet">
-    <h2>7. {inline(w.alphabet, capital(w.alphabet))}</h2>
+  return <Part id="alphabet" title={inline(w.alphabet, capital(w.alphabet))}>
     <Reader rows={[twice(w.alphabet), l.fourWords]} />
     <p>{inline(w.alphabet, capital(w.alphabet))} — alphabet.</p>
-    <p>You’ve done it. You can now read and write all <b>33 Ukrainian letters</b>.</p>
+    <p>Here are all <b>33 Ukrainian letters</b> in print and handwriting. The three in colour are <b>Ґ</b>, <b>Ф</b> and <b>Щ</b>.</p>
     <AlphabetChart />
-    <p>Notice these neighbours:</p>
+    <p>Read these groups in alphabetical order.</p>
     <ul className="neighbours" lang="uk">{['Г → Ґ → Д', 'Е → Є → Ж', 'И → І → Ї → Й', 'У → Ф → Х', 'Ш → Щ → Ь → Ю → Я'].map(row => <li key={row}>{row}</li>)}</ul>
-    <h3>Put the letters in order</h3>
+    <Subheading>Put the letters in order</Subheading>
     <p>Use the alphabet above for the first row. Then try without it.</p>
     <div className="cards">
       {letterRows.slice(0, 3).map(([letters, answer], i) =>
         <Order key={letters} number={i + 1} letters={letters} answer={answer} />)}
     </div>
-    <h3>{inline(l.names)}</h3>
+    <Subheading>{inline(l.names)}</Subheading>
     <p>{inline(l.whoElse)} — And who else?</p>
     <p>Put the names in alphabetical order, as in a contact list. Look at the first letter of each name.</p>
-    <Order />
+    <ContactOrder />
     <details><summary>More practice</summary>
       <div className="cards">{letterRows.slice(3).map(([letters, answer], i) =>
         <Order key={letters} number={i + 1} letters={letters} answer={answer} />)}</div>
     </details>
-  </section>;
+  </Part>;
 }
 
 function Sounds() {
@@ -286,33 +276,32 @@ function Sounds() {
     [w.bell, ['з', 'дз'], 1], [w.button, ['дж', 'дз'], 1], [w.phone, ['ф', 'х'], 0],
   ];
   const pair = <button type="button" className="choice" onClick={() => setExtra(!extra)} aria-expanded={extra}>дж</button>;
-  return <section id="sounds">
-    <h2>8. {inline(l.combinations)}</h2>
-    <p>You know all the letters. Now listen to what happens when two of them work together.</p>
-    <h3>дж</h3>
-    <div className="beside">
+  return <Part id="sounds" title={inline(l.combinations)}>
+    <p>In {inline(w.soup)}, one letter represents two sounds. In {inline(w.jam)} and {inline(w.bell)}, two letters represent one sound.</p>
+    <Subheading>дж</Subheading>
+    <div className="reference beside">
       <figure><Jam /><Line clip={w.jam} mark="дж" help="known" /> — jam</figure>
       <div><Cue action="listen" /><Reader rows={[twice(w.jam), l.thisJam, l.breadJam]} /></div>
     </div>
     <p>In {inline(w.jam)}, the letters <b>дж</b> make one sound. Don’t pause between them.</p>
     <Cue action="repeat" /><Reader rows={[[word(w.jam), l.thisJam]]} repeat />
-    <h3>дз</h3>
-    <div className="beside">
+    <Subheading>дз</Subheading>
+    <div className="reference beside">
       <figure><Tile item="bell" /><Line clip={w.bell} mark="дз" help="known" /> — bell</figure>
       <Reader rows={[twice(w.bell), [word(w.sound), word(w.bell)]]} />
     </div>
     <p>In {inline(w.bell)}, <b>дз</b> also makes one sound.</p>
-    <div className="beside">
+    <div className="reference beside">
       <figure className="button-word"><Photo scene="sleeve" /><Line clip={w.button} mark="ґдз" help="known" /> — button on clothing</figure>
       <div><Repeat /><Reader rows={[[word(w.porch), word(w.button)], [word(w.bell), word(w.button)], l.bellButton, [l.thisButton, l.thisJam]]} repeat /></div>
     </div>
-    <p>You’ve heard <b>дз</b> at the beginning of one word and inside another.</p>
+    <p>Listen for <b>дз</b> at the beginning of {inline(w.bell)} and in the middle of {inline(w.button)}.</p>
     <table><thead><tr><th>{inline(w.word, capital(w.word))}</th><th>Listen for</th></tr></thead>
       <tbody>{[w.jam, w.bell, w.button].map((clip, i) => <tr key={clip.id} className={i === 2 ? 'button-word' : ''}>
         <td><Line clip={clip} mark={['дж', 'дз', 'ґдз'][i]} help="known" /></td><td>{[pair, 'дз', 'ґ, дз'][i]}</td>
       </tr>)}</tbody>
     </table>
-    <h3>{inline(l.letterSound)}</h3>
+    <Subheading>{inline(l.letterSound)}</Subheading>
     <p>{inline(w.letter, capital(w.letter))} — letter. {inline(w.sound, capital(w.sound))} — sound.</p>
     <table><thead><tr><th>{inline(w.word, capital(w.word))}</th><th>Letters highlighted</th><th>Sounds they represent</th></tr></thead>
       <tbody>{[w.soup, w.jam, w.bell].map((clip, i) => <tr key={clip.id}>
@@ -321,25 +310,23 @@ function Sounds() {
     </table>
     <Reader rows={[[word(w.one), word(w.two)], [word(w.two), word(w.one)]]} repeat />
     <div className="row"><button type="button" className="choice" aria-expanded={extra} onClick={() => setExtra(!extra)}>ж</button>{pair}</div>
-    {extra && <div className="note"><Reader rows={[[word(w.heat), word(w.jam)]]} repeat /><p>{inline(w.heat, capital(w.heat))} — heat.</p></div>}
+    {extra && <div className="note"><Reader rows={[[word(w.womanDrill), word(w.jam)]]} repeat /><p>{inline(w.woman, capital(w.woman))} — woman.</p></div>}
     <details className="pen-lesson"><summary>✍️ {w.write.uk} дж, дз</summary>
       <Trace lines={['дж', 'дз', 'джем', 'дзвін', 'ґудзик']} />
       <div className="copies"><Script text="дж　дз　дж　дз" /><Script text="джем　дзвін" /><Script text="ґу́дзик　Ґу́дзик" /></div>
       <p>In these words, each letter pair makes one sound.</p>
     </details>
-    <h3><Cue action="listen" /></h3>
-    <p>Which letter or combination do you hear? Choose the beginning in 1–5 and the highlighted sound position inside the word in 6–7.</p>
+    <Subheading><Cue action="listen" /></Subheading>
+    <p>Choose the letter or pair of letters that matches what you hear. In 1–5, listen to the beginning of the word. In 6–7, listen to the middle.</p>
     <Situations>{items.map(([clip, options, answer], i) => <div key={clip.id}>
       <HearLetter number={i + 1} clip={clip} options={options} answer={answer} middle={i >= 5} />
     </div>)}</Situations>
-  </section>;
+  </Part>;
 }
 
 function Names() {
-  const [covered, cover] = useState(false);
-  return <section id="name">
-    <div hidden={covered}>
-      <h2>9. {inline(w.name, capital(w.name))}</h2>
+  return <Part id="name" title={inline(w.name, capital(w.name))}>
+    <CoverWords cover="Hide words" uncover="Show words">
       <div className="cards">{(['marta', 'roman'] as const).map(name =>
         <div className="id-card" key={name}><Tile item={name} />
           <span lang="uk">Ім<mark>’</mark>я́: {w[name].uk}</span>
@@ -347,7 +334,7 @@ function Names() {
       <Cue action="listen" /><Reader rows={[word(w.name), l.nameMarta, l.nameRoman]} />
       <p>{inline(w.name, capital(w.name))} — name, first name.</p>
       <p>The mark <b>’</b> is an apostrophe.</p>
-      <p>In {inline(w.name)}, the <b>м</b> stays hard. The <b>я</b> after the apostrophe represents <b>й + а</b>, just as it does at the beginning of {inline(w.i)}.</p>
+      <p>In {inline(w.name)}, the <b>м</b> stays hard. After the apostrophe, <b>я</b> represents <b>й + а</b>, as in the word {inline(w.i)} (“I”).</p>
       <div className="spelling" lang="uk"><span>і<u>м</u><mark>’</mark>я<em>́</em></span><span>↙　↘</span><span>й　 а</span></div>
       <p>The apostrophe has no sound of its own. Don’t insert a pause.</p>
       <figure className="row compare"><Tile item="ball" /><b lang="uk">і<mark>м’я́</mark>　<mark>м’я</mark>ч</b> — ball</figure>
@@ -364,41 +351,36 @@ function Names() {
         <Cue action="write" />
         <div className="copies"><Script text="ім’я́　ім’я́" /><Script text={l.nameMarta.uk} /><Script text="м’яч　м’яч" /><Script text={l.thisBall.uk} /></div>
       </details>
-      <h3>{inline(l.fields)}</h3>
-    </div>
+      <Subheading>{inline(l.fields)}</Subheading>
+    </CoverWords>
     <p>Cover the examples. Say the two missing labels, then write them by hand.</p>
-    <button className="action" type="button" onClick={() => { cover(!covered); document.getElementById('name')?.scrollIntoView(); }}>{covered ? 'Show the examples' : 'Cover the examples'}</button>
-    {covered && <div className="card">
+    <div className="card">
       <p>1. __________: <b lang="uk">{w.marta.uk}</b></p>
       <div className="row">2. __________: <div className="print"><Tile item="marta" /></div></div>
       <Attempt><Reader rows={[l.nameMarta, word(w.photo), [word(w.name), word(w.photo)]]} />
         <p>Check the apostrophe in the first label and the two ovals in the capital letter of the second.</p>
       </Attempt>
-    </div>}
-    <h3>{inline(w.and, capital(w.and))} {inline(w.where)} ’, дж {inline(w.plus)} дз?</h3>
+    </div>
+    <Subheading>{inline(w.and, capital(w.and))} {inline(w.where)} ’, дж {inline(w.plus)} дз?</Subheading>
     <p>Where do they go in the alphabet?</p>
     <p>The apostrophe isn’t a letter. <b>Дж</b> and <b>дз</b> are combinations of letters. None of the three has a separate place in the alphabet.</p>
     <AlphabetChart compact /><div className="row read" lang="uk">дж　дз　’</div>
-    <p>All 33 letters are still there.</p>
-  </section>;
+  </Part>;
 }
 
 function ListenAndWrite() {
-  return <section id="dictation">
-    <h2>10. <Cue action="listen" /> <Cue action="write" /></h2>
-    <Repeat />
+  return <Part id="dictation" title={<><Cue action="listen" /> <Cue action="write" /></>}>
+    <Subheading><Cue action="listen" /> <Cue action="repeat" /></Subheading>
     <p>Listen, tap the stressed vowel and repeat the word.</p>
     <Situations>{[w.phone, w.name, w.button, w.cafe, w.photo, w.porch].map((clip, i) =>
       <Stress key={clip.id} clip={clip} number={i + 1} />)}</Situations>
     <Cue action="listen" /><Reader rows={[[word(w.alphabet), word(w.altStress)]]} />
     <p>Both stresses are correct. In this lesson, you’ll usually hear {inline(w.alphabet)}.</p>
-    <h3><Cue action="write" /></h3>
-    <p>Now put your phone or computer where you can hear it without seeing the screen. Write each line by hand.</p>
-    <p>You’ll hear it twice.</p>
+    <Subheading><Cue action="write" /></Subheading>
+    <p>Write each line by hand without looking at the screen. Each line plays twice.</p>
     <Dictation />
     <p>Check your capital letters, joins and punctuation. Stress marks are optional in your handwriting. Apostrophes are not.</p>
-    <p>Keep one more line free in your notebook. You’ll use it at the very end.</p>
-  </section>;
+  </Part>;
 }
 
 const parts = {
@@ -414,12 +396,13 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
   return <div data-trail-post="" data-theme={night ? 'dark' : 'light'} className="learning">
     <Speech files={{ ...files, ...gaps }} sources={sources} words={vocabulary}>
       <main data-a1-lesson="6">
-        <Progress lesson={6} parts={parts} night={night} toggle={() => setNight(!night)} />
-        <article id="main-text">
-          <AtTheCafe /><WhoOrWhat /><MoreJuice /><Photos /><Porch /><Alphabet /><Sounds /><Names /><ListenAndWrite />
-          <Meetup /><Album /><ConversationPractice /><GoodNight last={last} setLast={setLast} />
-          {!last && <WordList />}
-        </article>
+        <Progress lesson={6} parts={parts} night={night} toggle={() => setNight(!night)}>
+          <article>
+            <AtTheCafe /><WhoOrWhat /><MoreJuice /><Photos /><Porch /><Alphabet /><Sounds /><Names /><ListenAndWrite />
+            <Meetup /><Album /><ConversationPractice /><GoodNight last={last} setLast={setLast} />
+            <div className="ending" aria-hidden={last} inert={last}><WordList /></div>
+          </article>
+        </Progress>
       </main>
     </Speech>
   </div>;

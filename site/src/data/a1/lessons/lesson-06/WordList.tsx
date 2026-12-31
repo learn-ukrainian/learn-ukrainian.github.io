@@ -1,3 +1,4 @@
+import { LessonEnd } from '../../../../trail-post/lesson/Progress';
 import { MyWords } from '../../../../trail-post/lesson/MyWords';
 import { Joined } from '../../../../trail-post/lesson/LetterPractice';
 import { Juice, Night, Photo, Tile } from './CafeArt';
@@ -39,8 +40,10 @@ export function WordList() {
       <details>
         <summary>Recordings and videos</summary>
         <p>Letter videos and recordings by <a href="https://www.ukrainianlessons.com/">Anna Ohoiko, Ukrainian Lessons</a>.
+          {' '}<a href="https://www.ukrainianlessons.com/episode5/">Episode 5</a> (246.425–246.920 s).
           {' '}<a href="https://www.ukrainianlessons.com/terms-and-conditions/">Terms of use</a></p>
         <p>Recordings from the Shtooka Project, converted to MP3 for the course. Halia Raptova and Nicolas Vion recorded
+          {' '}<a href="https://commons.wikimedia.org/wiki/File:Uk-і.ogg">{w.plus.uk}</a>,
           {' '}<a href="https://commons.wikimedia.org/wiki/File:Uk-ґудзик.ogg">button</a>,
           {' '}<a href="https://commons.wikimedia.org/wiki/File:Uk-кафе.ogg">café</a>,
           {' '}<a href="https://commons.wikimedia.org/wiki/File:Uk-ще.ogg">more</a> and
@@ -54,6 +57,7 @@ export function WordList() {
         <p>The computer-made voices are Achernar, Achird, Puck and Leda from
           {' '}<a href="https://ai.google.dev/gemini-api/docs/speech-generation">Google Gemini</a>.</p>
       </details>
+      <LessonEnd message="End of lesson 6." nextLesson={7} nextLabel="Lesson 7 — Read the signs →" />
     </footer>
   </>;
 }

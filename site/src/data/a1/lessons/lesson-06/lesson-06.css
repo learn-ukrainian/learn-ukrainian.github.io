@@ -1,5 +1,10 @@
 [data-a1-lesson="6"] {
   & header { flex-direction: column; }
+  & .friends { display: flex; justify-content: space-around; }
+  & .trace { grid-template-columns: 1fr; }
+  & #night:has(> [hidden]) > h2 { display: none; }
+  & #night:has(> [hidden]) { min-height: 100svh; }
+  & .ending[inert] { visibility: hidden; height: 0; overflow: hidden; }
   & table { border-collapse: collapse; margin-block: .6rem; width: min(100%, 34rem); text-align: left; }
   & tr { border-bottom: 1px solid var(--rule); }
   & :is(td, th) { padding: .18rem .45rem; }
@@ -69,12 +74,10 @@
   & .spelling u { text-decoration-color: var(--accent); }
   & .spelling em { color: var(--brick); font-style: normal; }
   & .accent .turn { margin: 0; }
-  & .stress-word { font-weight: 700; font-size: 1.45rem; }
-  & .stress-word button { min-width: 2rem; padding: .1rem .22rem; margin-inline: .06rem; color: var(--accent); }
-  & .stress-word [data-result=right] { color: #422210; background: #ffe192; }
-  & .stress-word [data-result=wrong] { outline: 2px dashed var(--brick); }
   & .printed { display: grid; grid-template-columns: auto 1fr; font-size: 1.15rem; }
   & .examples > * { display: grid; width: 100%; grid-template-columns: 1fr 2fr; gap: .8rem; border-bottom: 1px solid var(--rule); text-align: left; align-items: center; }
+  & .examples button { text-align: left; }
+  & .album-note .joined { float: none; width: auto; }
   & .album-note .hand-line { justify-content: flex-start; }
   & .album-note .script { width: 100%; }
   & .paper-note { display: block; width: 100%; padding: 0; background: white; }

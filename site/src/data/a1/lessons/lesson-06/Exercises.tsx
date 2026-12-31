@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Badge, Line, Play, Speaking, Turn, type Clip, type Exchange } from '../../../../trail-post/lesson/Speech';
-import { Attempt, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
+import { Attempt, BuildWord, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
 import { Joined, Trace } from '../../../../trail-post/lesson/LetterPractice';
 import { letterImage } from '../../../../components/letterStrokes';
 import { alphabetRows } from '../lesson-01/alphabet';
@@ -36,7 +36,8 @@ function Sequence({ parts, repeat }: { parts: Clip[]; repeat: boolean }) {
   // Pause clips have no printed word. Preserve the matching recording for each stress variant.
   const drill = parts.every(part => !part.uk.includes(' ')) ? parts : undefined;
   return <Turn exchange={reading(clip)} pause={repeat} onPress={() => show(true)}>
-    <Line clip={{ ...clip, drill }} help={played ? 'first' : 'repeat'} portrait />
+    {drill ? <Line clip={{ ...clip, drill }} help={played ? 'first' : 'repeat'} portrait /> :
+      parts.map(part => <Line key={part.id} clip={part} help={played ? 'first' : 'repeat'} />)}
   </Turn>;
 }
 
@@ -72,12 +73,13 @@ export function Respond({ prompt, answers, after, hidden = false, children }: {
   </>;
 }
 
-export function Ask({ before, after, reply, sample }: {
-  before: ReactNode; after?: ReactNode; reply: Exchange; sample: Clip;
+export function Ask({ before, after, reply, sample, prompt }: {
+  before: ReactNode; after?: ReactNode; prompt?: ReactNode; reply: Exchange; sample: Clip;
 }) {
   const [answered, answer] = useState(false);
   return <>
     {answered && after ? after : before}
+    {prompt}
     <div className="speak-pause">
       <div className="pause" data-ready={!answered}><Badge person={learner} /> …</div>
       <Turn exchange={reply} hidden={!answered} listenLabel="Hear the reply" onPress={() => answer(true)} />
@@ -114,26 +116,38 @@ export function AlphabetChart({ compact = false }: { compact?: boolean }) {
 }
 
 const contacts: Name[] = ['roman', 'olena', 'hanna', 'marta', 'andrii'];
-export function Order({ number, letters, answer }: { number?: number; letters?: string; answer?: string }) {
+export function Order({ number, letters, answer }: { number: number; letters: string; answer: string }) {
+  return <BuildWord number={number} prompt={null} tiles={letters}
+    answer={{ uk: answer, en: '', id: '' }} />;
+}
+
+export function ContactOrder() {
   const [used, setUsed] = useState<number[]>([]);
-  const tiles = letters ? [...letters] : contacts.map(key => w[key].uk);
+  const [missed, setMissed] = useState(false);
+  const tiles = contacts.map(key => w[key].uk);
   const done = used.length === tiles.length;
-  const target = answer ? [...answer] : l.contacts.uk.slice(0, -1).split('. ');
+  const target = l.contacts.uk.slice(0, -1).split('. ');
   const correct = used.every((n, i) => tiles[n] === target[i]);
   return <fieldset className="question builder">
-    {number && <legend>{number}.</legend>}
-    <div className={letters ? 'tiles' : 'contact-list'}>{tiles.map((text, i) => <div key={text}>
-      {!letters && <><Tile item={contacts[i]} /><Play clip={w[contacts[i]]} label={'Play ' + text} styleName="listen" /></>}
+    <div className="contact-list">{tiles.map((text, i) => <div key={text}>
+      <Tile item={contacts[i]} /><Play clip={w[contacts[i]]} label={'Play ' + text} styleName="listen" />
       <button type="button" lang="uk" disabled={used.includes(i)} onClick={() => setUsed([...used, i])}>{text}</button>
     </div>)}</div>
     <div className="row">
-      <output lang="uk">{tiles.map((_, i) => tiles[used[i]] ?? (letters ? '·' : '__________')).join('　')}</output>
-      <button type="button" disabled={!used.length} onClick={() => setUsed(used.slice(0, -1))}>Undo</button>
-      <button type="button" disabled={!used.length} onClick={() => setUsed([])}>Reset</button>
+      <output lang="uk">{tiles.map((_, i) => tiles[used[i]] ?? '__________').join('　')}</output>
+      <button type="button" disabled={!used.length || (done && correct)} onClick={() => {
+        if (done) setMissed(true);
+        setUsed(used.slice(0, -1));
+      }}>Undo</button>
+      <button type="button" disabled={!used.length} onClick={() => {
+        if (done) setMissed(!missed && !correct);
+        setUsed([]);
+      }}>Reset</button>
     </div>
     {done && <div className="feedback" role="status">
       <strong>{correct ? '✓ Correct' : 'Try again'}</strong>
-      {letters ? <div lang="uk">{target.join('　')}</div> : <Line clip={l.contacts} help="repeat" />}
+      {!correct && !missed ? <button type="button" onClick={() => setMissed(true)}>Show the answer</button>
+        : <Line clip={l.contacts} help="repeat" />}
     </div>}
   </fieldset>;
 }
@@ -148,23 +162,19 @@ export function HearLetter({ number, clip, options, answer, middle }: {
 }
 
 export function Stress({ clip, number }: { clip: Clip; number?: number }) {
-  const [chosen, choose] = useState<number>();
   const letters = stressChoices(clip.uk);
-  const done = chosen !== undefined;
-  return <fieldset className="question accent">
-    {number && <legend>{number}.</legend>}
-    <div className="row">
-      <Turn hidden exchange={reading(clip)} />
-      <div className="stress-word" lang="uk">{letters.map(({ letter, vowel, stressed }, i) =>
-        vowel ? <button type="button" key={i} aria-pressed={chosen === i}
-          data-result={done && stressed ? 'right' : i === chosen ? 'wrong' : ''} onClick={() => choose(i)}>
-          {letter}{done && stressed && '\u0301'}
-        </button> : letter)}</div>
-    </div>
-    {done && <div className="feedback" role="status">
-      <strong>{letters[chosen].stressed ? '✓ Correct' : 'Try again'}</strong> <Line clip={clip} mark="stress" />
-    </div>}
-  </fieldset>;
+  const vowels = letters.filter(item => item.vowel);
+  const options = vowels.map(({ letter }, index) => {
+    const matches = vowels.filter(item => item.letter === letter);
+    const occurrence = vowels.slice(0, index).filter(item => item.letter === letter).length;
+    return matches.length === 1 ? letter : letter + '₁₂₃'[occurrence];
+  });
+  return <div className="accent">
+    <SetWithKey count={1} model={<Line clip={clip} mark="stress" />}>
+      <Question number={number ?? 1} heard={reading(clip)} prompt={letters.map(item => item.letter).join('')}
+        pattern="stress" options={options} answer={vowels.findIndex(item => item.stressed)} answerInKey />
+    </SetWithKey>
+  </div>;
 }
 
 const dictation = [l.whatThis, l.thisCafe, l.photoHere, word(w.name), l.thisBall];

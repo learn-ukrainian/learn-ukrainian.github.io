@@ -15,7 +15,7 @@ export const w = {
   school: clip("word-37", "шко́ла", "school", "01/shkola"),
   man: clip("word-38", "чолові́к", "man", "05/cholovik"),
   soup: clip("word-39", "борщ", "a traditional Ukrainian soup made with beetroot", "01/borshch"),
-  and: clip("word-40", "а", "and (when asking back)", "07/a"),
+  and: clip("word-40", "а", "and (when asking back)", "01/anna-a"),
   bread: clip("word-41", "хліб", "bread", "04/khlib"),
   who: clip("word-42", "хто", "who", "01/khto"),
   marta: clip("word-43", "Ма́рта", "Marta", "01/marta"),
@@ -44,12 +44,12 @@ export const w = {
   andrii: clip("word-66", "Андрі́й", "Andrii", "01/andrii"),
   olena: clip("word-67", "Оле́на", "Olena", "01/olena"),
   jam: clip("word-68", "джем", "jam", "06/dzhem"),
-  plus: clip("word-69", "і", "and", "04/i"),
+  plus: clip("word-69", "і", "and", "01/vowel-i"),
   bell: clip("word-70", "дзвін", "bell"),
   button: clip("word-71", "ґу́дзик", "button on clothing", "01/gudzyk"),
   one: clip("word-72", "оди́н", "one", "03/odyn"),
   two: clip("word-73", "два", "two", "03/dva"),
-  heat: clip("word-74", "жар", "heat"),
+  womanDrill: clip("word-74", "жі́нка", "woman", "06/zhinka"),
   name: clip("word-75", "ім’я́", "name, first name", "06/imia"),
   i: clip("word-76", "я", "I", "01/ya"),
   ball: clip("word-77", "м’яч", "ball"),
@@ -76,7 +76,7 @@ export const w = {
   kyiv: clip("word-99", "Ки́їв", "Kyiv", "01/kyiv"),
   odesa: clip("word-100", "Оде́са", "Odesa"),
   listen: clip("cue-105", "Слу́хайте.", "Listen.", "01/slukhaite"),
-  repeat: clip("cue-106", "Повто́рюйте.", "Repeat.", "01/povtoriuite"),
+  repeat: clip("cue-106", "Повторі́ть.", "Repeat.", "01/povtorit"),
   read: clip("cue-107", "Чита́йте.", "Read.", "01/chytaite"),
   write: clip("cue-108", "Пиші́ть.", "Write.", "01/pyshit"),
   thanks: clip("phrase-181", "Дя́кую!", "Thank you!", "02/diakuiu"),
@@ -121,9 +121,9 @@ export const lines = {
   whoMarta: clip("line-73", "Хто це? Це Ма́рта.", "Who's this? It's Marta."),
   whoCat: clip("line-74", "Хто це? Це кіт.", "Who's this? It's a cat."),
   whatSoup: clip("line-75", "Що це? Це борщ.", "What's this? It's borshch."),
-  whoThis: clip("line-82-1", "Хто це?", "Who's this?", "03/khto-tse"),
+  whoThis: clip("line-82-1", "Хто це?", "Who's this?"),
   isCat: clip("line-83-1", "Це кіт?", "Is this a cat?"),
-  thisCat: clip("line-83-2", "Це кіт.", "It's a cat.", "03/tse-kit"),
+  thisCat: clip("line-83-2", "Це кіт.", "It's a cat."),
   isSoup: clip("line-84-1", "Це борщ?", "Is this borshch?"),
   whatBread: clip("line-114", "Що це? Це хліб.", "What's this? It's bread."),
   whoRoman: clip("line-115", "Хто це? Це Рома́н.", "Who's this? It's Roman."),
@@ -248,7 +248,7 @@ export const learner: Speaker = { label: w.learner, portrait: <span className="m
 export const narrator: Speaker = { label: { uk: '🔊', en: 'Narrator', id: '' }, portrait: <Portrait person="Narrator" /> };
 
 // A tap on either half of a fixed expression plays the expression in context.
-export const vocabulary = [...Object.values(w).filter(clip => clip !== w.altStress), ...['будь', 'ла́ска'].map(uk => ({ ...w.please, uk })),
+export const vocabulary = [...Object.values(w).filter(clip => clip !== w.altStress && clip !== w.repeat), ...['будь', 'ла́ска'].map(uk => ({ ...w.please, uk })),
   ...['До', 'поба́чення'].map(uk => ({ ...w.bye, uk })), { ...w.inKyiv, uk: 'в' }, { ...lines.meeting, uk: 'й', en: 'and' },
   { ...lines.examples, uk: 'ре́пліка', en: 'a line someone says' }];
 // Prefer the reader’s clips for the word list when the same phrase also appears in a conversation.

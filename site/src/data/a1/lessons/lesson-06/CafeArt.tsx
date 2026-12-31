@@ -175,9 +175,13 @@ function Room() {
 }
 
 export function Lunch() {
-  return <Frame alt="Marta and Roman face you across the café table.">
-    <Room /><PersonAt name="marta" x={79} y={3} /><PersonAt name="roman" x={237} y={3} flip />
-    <Table y={100} /><ObjectAt item="soup" x={107} y={119} scale={.72} />
+  return <Frame alt="Marta points at the soup.">
+    <Room /><PersonAt name="marta" x={74} y={3} /><PersonAt name="roman" x={237} y={3} flip />
+    <Table y={100} />
+    <path d="M96 91L109 74L128 83" fill="none" stroke={green} strokeWidth="17" />
+    <path d="M128 83L142 87" stroke={skin} strokeWidth="13" />
+    <path d="M140 87L130 101" stroke={skin} strokeWidth="7" />
+    <ObjectAt item="soup" x={116} y={126} scale={.77} />
     <ObjectAt item="bread" x={182} y={115} scale={.62} /><ObjectAt item="jug" x={275} y={101} scale={.8} />
     <ObjectAt item="juice" x={32} y={102} scale={.6} /><ObjectAt item="juice" x={221} y={117} scale={.5} />
   </Frame>;
@@ -376,14 +380,15 @@ function Bedroom({ name }: { name: 'marta' | 'roman' }) {
 }
 
 export function Night({ last = false }: { last?: boolean }) {
-  return <Frame alt={last ? 'Marta on your phone, next to an open notebook with a blank last line.' : 'Marta and Roman end their video call by their bedside lamps.'}>
+  return <Frame alt={last ? 'Marta on your phone.' : 'Marta and Roman end their video call by their bedside lamps.'}>
     {last ? <>
-      <Table y={0} /><rect x="21" y="3" width="105" height="152" rx="11" fill="#1e2935" />
-      <svg x="26" y="18" width="95" height="114" viewBox="0 0 160 158" preserveAspectRatio="none"><Bedroom name="marta" /></svg><circle cx="74" cy="143" r="6" fill={red} />
-      <path d="M139 27Q181 15 224 31Q265 15 309 27V140Q265 127 224 143Q181 127 139 140Z" fill="#fffdf3" />
-      <path d="M224 31V143" stroke={wood} />
-      {Array.from({ length: 6 },(_,i) => <path key={i} transform={`translate(0 ${44+i*15})`} d="M147 0H216M231 0H301" stroke="#8abbdc" strokeWidth="1.5" />)}
-      <path d="M232 119H301" stroke={red} /><path d="M241 110L291 44" stroke={gold} strokeWidth="8" />
+      <rect width="320" height="158" fill={wall} stroke="none" />
+      <rect x="75" y="2" width="170" height="154" rx="14" fill="#1e2935" />
+      <svg x="82" y="10" width="156" height="121" viewBox="0 0 160 134" preserveAspectRatio="xMidYMid slice">
+        <Bedroom name="marta" />
+      </svg>
+      <rect x="140" y="135" width="40" height="17" rx="8" fill={red} />
+      <path d="M151 145Q160 137 169 145" stroke="white" strokeWidth="4" />
     </> : <>
       <Bedroom name="marta" /><g transform="translate(320 0) scale(-1 1)"><Bedroom name="roman" /></g>
       <path d="M160 0V158" stroke={milk} strokeWidth="4" /><rect x="133" y="124" rx="13" width="54" height="25" fill={red} />
