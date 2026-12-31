@@ -575,14 +575,21 @@ def blockers(cell: dict[str, Any]) -> list[str]:
     return out
 
 
-def with_ulif_forms(items: list[dict[str, Any]], stress: StressContext, tags: str) -> list[dict[str, Any]]:
-    """Add the forms ULIF prints in a slot where it knows none of the VESUM forms («тат» beside «татів»)."""
+def with_ulif_forms(
+    items: list[dict[str, Any]], stress: StressContext, tags: str, withheld: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Add the forms ULIF prints in a slot where it knows none of the VESUM forms («тат» beside «татів»).
+
+    A spelling that VESUM withholds from this very slot (rare, archaic, bad) does not come back through ULIF.
+    """
     if not items or not all(item["stress"]["state"].startswith("unresolved:") for item in items):
         return items
     rows = stress.printed(tags)
     if {row["form"].lower() for row in rows} & {item["plain"].lower() for item in items}:
         return items
-    return items + [ulif_form_item(row) for row in rows]
+    slot = set(tag_parts(tags)) & SLOT_TAGS
+    marked = {form["plain"].lower() for form in withheld if slot <= set(tag_parts(form["tags"]))}
+    return items + [ulif_form_item(row) for row in rows if row["form"].lower() not in marked]
 
 
 def open_ulif_gap(cell: dict[str, Any]) -> None:
@@ -599,14 +606,22 @@ def open_ulif_gap(cell: dict[str, Any]) -> None:
 
 
 def ulif_page_rows(page: Any) -> list[list[str]]:
-    """Rows of a stored ULIF table as clean text; none when our copy is unreadable or cut off."""
+    """Rows of a stored ULIF table as clean text, up to the last printed form.
+
+    An empty cell counts only when the table goes on after it. Our importer closes the tags of a page that
+    was cut off, so the last cells of such a copy look empty too.
+    """
     rows = page.get("rows") if isinstance(page, dict) else None
-    html = page.get("raw_html") if isinstance(page, dict) else None
-    if not isinstance(rows, list) or (html is not None and "</table>" not in str(html).casefold()):
+    if not isinstance(rows, list) or not all(
+        isinstance(row, list) and all(isinstance(cell, str) for cell in row) for row in rows
+    ):
         return []
-    if not all(isinstance(row, list) and all(isinstance(cell, str) for cell in row) for row in rows):
-        return []
-    return [[cell.replace("\xa0", " ").strip() for cell in row] for row in rows]
+    clean = [[cell.replace("\xa0", " ").strip() for cell in row] for row in rows]
+    while clean and not (clean[-1] and clean[-1][-1]):
+        clean[-1] = clean[-1][:-1]
+        if not clean[-1]:
+            clean.pop()
+    return clean
 
 
 def ulif_empty_persons(stress: StressContext) -> set[tuple[str, str]]:
@@ -780,7 +795,7 @@ def verb_column(
         found = [form_item(form, stress) for form in clean.get(key) or []]
         if key[0] == "impr" or key[-1] in ("s:2", "p:2"):
             # The first and third person tie the two entries together; these slots do not.
-            found = with_ulif_forms(found, stress, f"verb:{key[0]}:{key[1]}")
+            found = with_ulif_forms(found, stress, f"verb:{key[0]}:{key[1]}", withheld)
         return order_by_ulif(found, ulif_forms)
 
     def primary(key: tuple[str, ...]) -> tuple[str, dict[str, Any]] | None:
@@ -974,7 +989,7 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
     Returns `{(case, col): {"loc_main": set[str], "loc_po": set[str], "prep_phrases": [(prep, stressed_phrase, bare_word)]}}`.
     Covers locative «на/у Льво́ві, по Льво́ву» / «на/у мо́рі, по мо́рю» and oblique pronoun pairs
     «себе́, до́ себе», «себе́, на се́бе», «мене́, до ме́не», «тебе́, до те́бе».
-    A cell that a complete copy of the table prints empty is `{"empty": True}`.
+    A cell that the table prints empty is `{"empty": True}` (see `ulif_page_rows`).
     """
     if not isinstance(page, dict):
         return {}
@@ -999,8 +1014,9 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
     else:
         col_keys = [ULIF_COL_MAP.get(h, "x") for h in hdr0[1:]]
 
+    printed = ulif_page_rows(page)
     out: dict[tuple[str, str], dict[str, Any]] = {}
-    for row in rows[data_start:]:
+    for number, row in enumerate(rows[data_start:], start=data_start):
         if not isinstance(row, list) or len(row) < 2:
             continue
         case_code = ULIF_CASE_MAP.get(str(row[0]).replace("\xa0", " ").strip().casefold())
@@ -1010,7 +1026,7 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
             col = col_keys[idx] if idx < len(col_keys) else "x"
             cell_txt = str(raw_cell).replace("\xa0", " ").strip()
             if not cell_txt:
-                if ulif_page_rows(page):
+                if number < len(printed) and idx + 1 < len(printed[number]):
                     out[(case_code, col)] = {"empty": True}
                 continue
             parts = [p.strip() for p in cell_txt.split(",") if p.strip()]
@@ -1257,7 +1273,7 @@ def nominal_table(
             tied = column == columns[0] and case in ("v_naz", "v_rod")
             free = obligation == "required" and not tied and same_entry
             if free:
-                items = with_ulif_forms(items, stress, raw[0]["tags"] if raw else "")
+                items = with_ulif_forms(items, stress, raw[0]["tags"] if raw else "", withheld)
             cell = make_cell(
                 f"{column}:{case}",
                 label,
@@ -1292,8 +1308,9 @@ def same_noun(binding: dict[str, Any], forms: list[dict[str, Any]]) -> bool:
 def ulif_plural_cells(readers: Any, binding: dict[str, Any], forms: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """The plural column of the bound ULIF noun entry, for a VESUM entry without plural forms («лютий», the month).
 
-    Empty when it is another noun, when the bound entries differ, or when a case is missing: that column may be
-    cut off in our copy.
+    Empty when it is another noun, when the bound entries differ, when VESUM marks one of the forms (rare,
+    archaic, bad), or when our copy may be cut off: a case is missing, or the last one, the vocative, is not
+    the nominative again as in every Ukrainian plural.
     """
     if readers is None or binding.get("state") != "bound" or not same_noun(binding, forms):
         return []
@@ -1303,7 +1320,11 @@ def ulif_plural_cells(readers: Any, binding: dict[str, Any], forms: list[dict[st
     ]
     if len({tuple((row["stressed"], *row["tags"]) for row in rows) for rows in columns}) != 1:
         return []
-    cells = [
+    printed = {case: {row["form"].lower() for row in columns[0] if case in row["tags"]} for case, _ in CASES}
+    marked = {form["form"].lower() for form in forms if "p" in tag_parts(form["tags"]) and nonstandard(form["tags"])}
+    if not all(printed.values()) or printed["v_kly"] != printed["v_naz"] or marked & set().union(*printed.values()):
+        return []
+    return [
         make_cell(
             f"p:{case}",
             label,
@@ -1312,7 +1333,6 @@ def ulif_plural_cells(readers: Any, binding: dict[str, Any], forms: list[dict[st
         )
         for case, label in CASES
     ]
-    return cells if all(cell["forms"] or cell["obligation"] == "optional" for cell in cells) else []
 
 
 PHRASE_TOKEN_RE = re.compile(r"([А-Яа-яЄєІіЇїҐґ'’ʼ-]+)")

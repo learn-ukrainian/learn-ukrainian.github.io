@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from scripts.atlas.a1_v9 import compiler, paradigm
+from scripts.lexicon.runner.ulif_dictua_parse import parse_ulif_paradigm
+
+HOVORYTY = Path(__file__).parents[1] / "fixtures" / "ulif_dictua" / "hovoryty-paradigm.html"
 
 TENSES = ("Наказовий спосіб", "impr"), ("МАЙБУТНІЙ ЧАС", "futr"), ("ТЕПЕРІШНІЙ ЧАС", "pres")
 
@@ -36,7 +41,7 @@ def _binding(label):
     return {"state": "bound", "decided_by": "test", "ulif_entry_id": 1, "ulif_entry_ids": [1], "label": label}
 
 
-def _verb(vesum, printed, *, lost=None, html="<table></table>"):
+def _verb(vesum, printed, *, lost=None):
     """The present, imperative and future cells of an imperfective verb."""
     table = dict(printed)
     page = [["", "однина", "множина"]]
@@ -45,7 +50,8 @@ def _verb(vesum, printed, *, lost=None, html="<table></table>"):
         for n in "123":
             if lost != f"{tense}:{n}":
                 page.append([f"{n} особа", table.get(f"{tense}:s:{n}", ""), table.get(f"{tense}:p:{n}", "")])
-    readers = _Readers(_rows(printed), {"rows": page, "raw_html": html})
+    page += [["МИНУЛИЙ ЧАС"], ["чол. р.", "звуча́в", "звуча́ли"]]
+    readers = _Readers(_rows(printed), {"rows": page})
     stress = paradigm.StressContext(readers, "звучати", _binding("дієслово недоконаного виду"))
     forms = [
         {"id": i, "entry_id": 9, "form": form, "lemma": "звучати", "pos": "verb", "tags": f"verb:imperf:{tags}"}
@@ -83,13 +89,21 @@ def test_person_that_ulif_prints_empty_never_blocks_and_is_not_dropped():
     ("printed", "damage"),
     [
         (ULIF_VERB, {"lost": "pres:1"}),
-        (ULIF_VERB, {"html": "<table><tr><td>cut"}),
         (ULIF_VERB[:1], {}),  # a present tense without any third person
     ],
 )
 def test_cut_ulif_verb_table_proves_nothing(printed, damage):
     """Fault: a person that only our copy of ULIF lost is taken for a person the verb does not have."""
     assert paradigm.blockers(_verb(VESUM_VERB, printed, **damage)["pres:s:1"]) == ["required_stress_unresolved"]
+
+
+@pytest.mark.parametrize("cut", ["гово́рять", "гово́рить", "говорю́"])
+def test_page_cut_off_inside_a_cell_leaves_no_empty_person(cut):
+    """Fault: the importer closes the tags of a cut page, and the lost «гово́рять» passes for a person ULIF lacks."""
+    html = HOVORYTY.read_text(encoding="utf-8")
+    page = parse_ulif_paradigm(html[: html.index(f">{cut}<") + 1])
+    stress = paradigm.StressContext(_Readers([], page), "говорити", _binding("дієслово недоконаного виду"))
+    assert paradigm.ulif_empty_persons(stress) == {("impr", "s:1")}
 
 
 def test_other_third_person_or_imperative_in_ulif():
@@ -107,7 +121,13 @@ PLURAL = dict(zip(CASE_TAGS, ("та́ти", "тат", "та́там", "тат", 
 
 
 def _noun(
-    vesum_changes=(), *, vesum_plural=True, printed_plural=PLURAL, label="іменник чоловічого роду, істота", bad=()
+    vesum_changes=(),
+    *,
+    vesum_plural=True,
+    printed_plural=PLURAL,
+    label="іменник чоловічого роду, істота",
+    bad=(),
+    page_end=None,
 ):
     vesum = {("m", c): compiler.plain(f) for c, f in SINGULAR.items()}
     vesum |= {("p", c): compiler.plain(f) for c, f in PLURAL.items()} if vesum_plural else {}
@@ -121,7 +141,7 @@ def _noun(
     labels = dict(paradigm.CASES)
     page = [["відмінок", "однина", "множина"]]
     page += [[labels[c], SINGULAR[c], printed_plural.get(c, "")] for c in CASE_TAGS]
-    readers = _Readers(_rows(printed), {"rows": page, "raw_html": "<table></table>"})
+    readers = _Readers(_rows(printed), {"rows": page[:page_end]})
     binding = _binding(label)
     stress = paradigm.StressContext(readers, "тато", binding)
     table = paradigm.nominal_table(forms, "noun", "noun", stress, ulif_page=readers.page)
@@ -151,6 +171,16 @@ def test_noun_case_that_ulif_prints_empty_keeps_the_vesum_form_and_never_a_bad_o
     assert [f["plain"] for f in cells["p:v_dav"]["forms"]] == ["татам"]
     assert cells["p:v_dav"]["obligation"] == "optional" and paradigm.blockers(cells["p:v_dav"]) == []
     assert [(w["plain"], w["reason"]) for w in withheld] == [("татям", "vesum_bad")]
+    # The same empty cell as the last one of our copy: the page may be cut off there.
+    _, cells, _, _ = _noun(printed_plural=printed, page_end=4)
+    assert paradigm.blockers(cells["p:v_dav"]) == ["required_stress_unresolved"]
+
+
+def test_form_that_vesum_marks_bad_does_not_come_back_through_ulif():
+    """Fault: a spelling withheld as `bad` stands in the same slot of the table because ULIF prints it too."""
+    _, cells, _, _ = _noun({("p", "v_zna"): "татів"}, bad=[("v_zna", "тат")])
+    assert [f["plain"] for f in cells["p:v_zna"]["forms"]] == ["татів"]
+    assert paradigm.blockers(cells["p:v_zna"]) == ["required_stress_unresolved"]
 
 
 def test_plural_that_only_ulif_prints_is_shown_with_its_source():
@@ -166,12 +196,14 @@ def test_plural_that_only_ulif_prints_is_shown_with_its_source():
     "change",
     [
         {"printed_plural": {case: form for case, form in PLURAL.items() if case != "v_oru"}},  # cut column
+        {"printed_plural": {**PLURAL, "v_kly": "та́"}},  # cut inside the last word
+        {"bad": [("v_zna", "тат")]},  # VESUM marks one of the forms
         {"label": "прикметник"},  # «кохана»: the plural belongs to the adjective «коханий»
         {"label": "іменник жіночого роду, істота"},
     ],
 )
-def test_cut_plural_or_plural_of_an_adjective_is_not_taken(change):
-    """Fault: a plural column with a missing case, or the plural of an adjective, is shown for the noun."""
+def test_cut_marked_or_foreign_plural_is_not_taken(change):
+    """Fault: a plural that is cut off, marked by VESUM or that of an adjective is shown for the noun."""
     number, cells, _, _ = _noun(vesum_plural=False, **change)
     assert number == "plural_unverified"
     assert paradigm.blockers(cells["noun_plural:v_naz"]) == ["noun_number_restriction_unreviewed"]
