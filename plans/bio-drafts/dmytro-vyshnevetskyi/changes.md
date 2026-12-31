@@ -251,3 +251,10 @@ Order #14751. Claude Opus 5.6 repaired only what a script, a dictionary or an op
 - **590f6bde** · Виправлено після повторної звірки. У таблиці джерел за 1550 рік замість «Сергійчук, с. 44; Грушевський, с. 122» залишено «Грушевський, с. 122». Там ідеться саме про записку 1550 року, а в примітці 2 пояснено, як установили ім’я князя. Посилання в абзаці 9 стосується також скарги 1548–1549 років.
 - **Необов’язкове 1** · Не взято. «Ковбаса» має окреме посилання й номер сторінки. Крапку з комою між однорідними членами з внутрішніми комами «можемо ставити» (Правопис 2019, § 159, І).
 - **Необов’язкове 2** · Не взято. «В’ячеслав Ковбаса припускає» відділяє тлумачення від свідчення літопису. Ім’я автора й назву його праці наведено в джерелах.
+
+## Draft 1.1 · [#15215](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15215)
+
+The [replacements](additions.md) cover paragraphs 6, 23, 35 and 56, the oath exercise,
+the chronology, the location question, the map and its list, the monument captions,
+the visit and two word cards. The link to the chronicler card follows the remaining
+occurrence in paragraph 68. The earlier reference in note 39 concerns a different year.

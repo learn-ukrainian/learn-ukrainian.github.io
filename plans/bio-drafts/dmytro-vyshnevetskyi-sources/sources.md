@@ -666,7 +666,7 @@
 >
 > «le refus de ce dernier de soutenir le prince lithuanien devant la menace d’un conflit majeur avec la redoutable puissance ottomane» — [Лемерсьє-Келькеже 1969, с. 276](https://www.persee.fr/doc/cmr_0008-0160_1969_num_10_2_1776?pageId=T1_276)
 
-**91. Факт.** Улітку 1561 року він прийшов із Кавказу на Дніпро, став на Монастирському острові й власною рукою написав двоюрідному братові Михайлові, що хоче служити своєму королеві. За звісткою від 1 липня, він повернув назад, коли почув, що султан послав військо до Кафи.
+**91. Факт.** Улітку 1561 року князь прийшов із Кавказу на Дніпро, у Монастирське урочище. Звідти власною рукою написав двоюрідному братові Михайлові, що хоче служити своєму королеві.
 
 > «дошла тебе ведомость через писанье властное руки брата твоего князя Дмитра Вишневецького, же он хотячи нам господару своему прирожоному служити, пришол з земли Петигорское на Днепр и есть теперь на врочищи Манастырском от Черкас у тридцати милях» — [Ковбаса, с. 62](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Kovbasa_Viacheslav/Novi_dani_do_istorii_Khortytskoho_zamku_D_Vyshnevetskoho.pdf#page=8)
 >
@@ -1025,7 +1025,7 @@
 | до 16 червня 1560 | московські гінці попереджають турків | за турецьким листом | 86 |
 | липень 1560 | похід на Азов і Кафу зірвався | за турецькими листами | 87 |
 | 18 лютого 1561 | французький лист: Дімітраско — ватажок черкесів | певно | 89 |
-| літо 1561 | Монастирський острів | певно | 91 |
+| літо 1561 | Монастирське урочище | Місце приблизне | 91 |
 | 5 вересня 1561 | охоронний лист короля | певно | 92 |
 | зима 1561–1562 | знову Москва чи вже Краків | спірно | 96 |
 | 31 липня 1562 | цар дізнається, що князь перейшов до короля | за московським літописом | 96 |
@@ -1182,3 +1182,15 @@
 - **Стаття Лемерсьє-Келькеже.** Після третьої рецензії її прочитано на зображеннях сторінок. Через це виправлено дати нападів на Азов, склад каравану, числа війська і слова про «єдиний випадок». Додано звістку про московських гінців.
 - **Один свідок.** Після третьої рецензії всі твердження переглянуто ще раз з одним питанням: чи не подано слова одного свідка як певну подію. Де свідок один, його названо у твердженні і в сцені.
 - **Уривки.** Скрипт порівняв кожен уривок із текстом указаної сторінки. Місця, де програма розпізнавання сплутала літери, звірено із зображенням сторінки. Уривки з Грушевського написано так, як надруковано.
+
+## Draft 1.1 · [#15215](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15215)
+
+- **ВШ1** [Грушевський, с. 127](https://kpbc.umk.pl/Content/260481/PDF/EOD_OPEN_040_01_R_1908_nr_03.pdf#page=129) names the Cherkasy and Kaniv Cossacks, then says «З ними і з своїми путивльскими козаками Ржевский пішов». The same account follows the capture of the stockade, the prisoners and the pursuit.
+- **ВШ2** [Ковбаса, с. 56](https://file.lib.in.ua/pdf/kovbasa-viacheslav-novi-dani-do-istorii-khortytskoho-zamku-d-vyshnevetskoho.pdf#page=2) describes the chronicle as possibly transmitting an extract or a paraphrase. The wording «корму в нього не стало, й козаки від нього розійшлися» is in [Сергійчук, с. 95](https://web.archive.org/web/2023id_/https://shron2.chtyvo.org.ua/Serhiichuk/Dmytro_Vyshnevetskyi.pdf#page=97).
+- **ВШ3** [Винар, № 10, с. 92](https://archive.org/download/suchasnist/1963_N10_34.pdf#page=94) places the battle «недалеко Вишневця» and «під селом Лопушним». [Грушевський, с. 122](https://kpbc.umk.pl/Content/260481/PDF/EOD_OPEN_040_01_R_1908_nr_03.pdf#page=124) lists estates. The two passages leave the identity of the village open.
+- **ВШ4** [Сергійчук, с. 97](https://web.archive.org/web/2023id_/https://shron2.chtyvo.org.ua/Serhiichuk/Dmytro_Vyshnevetskyi.pdf#page=99) prints «хрест цілував» and «служити правдою і до самої смерті». The pledge concerns service to the tsar. The ownership of the cross is unspecified.
+- **ВШ5** [Ковбаса, с. 61](https://file.lib.in.ua/pdf/kovbasa-viacheslav-novi-dani-do-istorii-khortytskoho-zamku-d-vyshnevetskoho.pdf#page=7) quotes the 1558 chronicle and weighs two locations. The 1561 royal letter on [с. 62](https://file.lib.in.ua/pdf/kovbasa-viacheslav-novi-dani-do-istorii-khortytskoho-zamku-d-vyshnevetskoho.pdf#page=8) says «на врочищи Манастырском». The modern map position is approximate.
+- **ВШ6** [ВТС, «калга»](https://slovnyk.me/dict/vts/калга) gives «калга́» for the masculine historical title. [УМІФ](https://lcorp.ulif.org.ua/dictua) lists «ка́лга» as feminine without a gloss. [Енциклопедія історії України, с. 29](https://history.org.ua/liberua/ehu/4.pdf#page=29), [online entry by Panashenko](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=DOP&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Kalga&Z21ID=), defines the commander and first heir. [«Крим: шлях крізь віки»](https://uahistory.co/book/krim/37.php) says «зазвичай був братом хана».
+- **ВШ7** [Щербак, с. 9](https://elibrary.kubg.edu.ua/id/eprint/48513/1/V_Shcherbak_CPETP_MCHESNH_2024_BGKMU_FSHN.pdf#page=3) discusses the cape as a possible site. [Ковбаса, с. 56](https://file.lib.in.ua/pdf/kovbasa-viacheslav-novi-dani-do-istorii-khortytskoho-zamku-d-vyshnevetskoho.pdf#page=2) describes withdrawal. The question and paragraph 35 leave the exact site open.
+- **ВШ8** The [Паспорт Вишнівецької громади](https://vyshnivetska-gromada.gov.ua/pasport_gromady) identifies its administrative centre as «селище Вишнівець». For the family name see [Винар, № 10, с. 92](https://archive.org/download/suchasnist/1963_N10_34.pdf#page=94), «прізвища дістали від назв головних маєтків». The [photograph](https://commons.wikimedia.org/wiki/File:Monument_to_Dmytro_Vyshnevetsky_in_Vyshnivets_(1).jpg) identifies the monument to Dmytro Vyshnevetskyi.
+- **ВШ9** [ВТС, «господар»](https://slovnyk.me/dict/vts/господар), senses 3 and 5, covers authority and the Moldavian title. In [Щербак, с. 9](https://elibrary.kubg.edu.ua/id/eprint/48513/1/V_Shcherbak_CPETP_MCHESNH_2024_BGKMU_FSHN.pdf#page=3) the king writes «для нас, господаря». The exercise retains his words.

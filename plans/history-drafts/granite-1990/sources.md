@@ -117,3 +117,68 @@ The [Ukrainian Lingua-Information Fund][ulif] supplies the stressed headwords. V
 [ballotlaw]: https://zakon.rada.gov.ua/laws/show/1661-12#Text
 [interview]: https://zaxid.net/markiyan_ivashhishin_goloduvannya__tse_ne_avantyura_tse_radshe__romantizm_n1113576
 [march]: https://zn.ua/ukr/SOCIUM/pershiy-maydan-25-rokiv-revolyuciyi-na-graniti-_.html
+
+## Draft 1.1 · [#15215](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15215)
+
+- **ГР1** Note 43 and the timeline. [«Хмарочос»](https://hmarochos.kiev.ua/partner/rng/) says «Головною рушійною силою стало студентство» and «за допомогою армійських підрозділів». [PBS, April 17 and June 4](https://www.pbs.org/wgbh/frontline/article/timeline-tiananmen-square/) follows the students in Beijing and the assault. [Nobel biography](https://www.nobelprize.org/prizes/peace/1993/mandela/biographical/) says “Mandela was released on February 11, 1990.” [BTA, 11 June 1990](https://www.bta.bg/en/news/archives/908551-june-11-1990-35-years-ago-students-occupy-bulgarian-universities) reports “students started an occupation strike across Bulgaria”. [BNR, July 6](https://old-news.bnr.bg/en/post/100572779/1990-the-time-is-ours) says protesters “forced President Petar Mladenov to hand in his resignation”. The [Nobel committee, 15 October 1990](https://www.nobelprize.org/prizes/peace/1990/press-release/) “decided to award the 1990 Nobel Peace Prize” to Gorbachev.
+- **ГР2** Note 7. The [15 October transcript, p. 73](https://static.rada.gov.ua/zakon/skl1/BUL12/151090_13.htm) introduces Donii as «голова Київської філії Української студентської спілки» and «співголова ради представників голодуючих студентів».
+- **ГР3** Question 3 and note 25. The chair asks «Делікатний є? Будь ласка, до третього мікрофона підійдіть». The minister estimates the time to lay and test the cable in the [15 October transcript, pp. 76–78](https://static.rada.gov.ua/zakon/skl1/BUL12/151090_13.htm).
+- **ГР4** Notes 16 and 33. Point 5 of the [placard](https://commons.wikimedia.org/wiki/File:Вимоги_учасників_студентського_голодування.jpg) specifies «громадян УРСР» doing compulsory service abroad. The consent condition in [Resolution 402-XII, §2](https://docs.dtkt.ua/doc/402-12) concerns «строкової військової служби громадянами України поза межами республіки».
+- **ГР5** Note 16. [Kulchytskyi, Vilnius negotiations](https://history.org.ua/?termin=revoljutsija_na_graniti) says «восени 1991». Point 2 on the [placard](https://commons.wikimedia.org/wiki/File:Вимоги_учасників_студентського_голодування.jpg) says «весною 1991р.». The 2 October demands in [Кислий, с. 64](https://www.3rnatolin.eu/wp-content/uploads/3r-library/3R-WORKING-PAPER-Martin-Oleksandr-Kisly-Archival-guide-to-the-Revolution-on-Granite-Kiyv-2016.pdf#page=64) say «не пізніше весни» 1991.
+- **ГР6** Note 22. In the account of the 11 October bulletin in [Кислий, с. 19](https://www.3rnatolin.eu/wp-content/uploads/3r-library/3R-WORKING-PAPER-Martin-Oleksandr-Kisly-Archival-guide-to-the-Revolution-on-Granite-Kiyv-2016.pdf#page=19), the denial concerns broadcasts, «ніколи не забороняв трансляції».
+- **ГР7** Note 45. The [Maidan Museum](https://www.maidanmuseum.org/uk/storinka/revolyuciya-na-graniti) says «на площі прилюдно спалив». [«Хмарочос»](https://hmarochos.kiev.ua/partner/rng/) quotes the statement of resignation, «мій вихід з КПРС». The statement leaves the question about witnesses open.
+- **ГР8** Notes 28–29. [УМІФ](https://lcorp.ulif.org.ua/dictua) and VESUM confirm «заміновано». [ВТС, «заміновувати»](https://slovnyk.me/dict/vts/заміновувати) gives «Закладати міну, міни». [Kipiani, recollection of the night in camp](https://www.uinp.gov.ua/informaciyni-materialy/vchytelyam/metodychni-rekomendaciyi/postaly-za-a-ne-proty-do-richnyci-revolyuciyi-na-graniti-2-17-zhovtnya-1990-roku) recalls «поступила інформація, що табір заміновано» and «так нічого не знайшли».
+
+### Passages for the draft comparison
+
+The numbers refer to the lesson notes. The codes identify the eight passages in the first comparison of draft 1.1.
+
+**7** · [«Хмарочос»](https://hmarochos.kiev.ua/partner/rng/) · «Думали, що усіх, хто вийде на площу у перший день, одразу заберуть.»
+
+**16** · `7990149f`
+
+Адреса: [Енциклопедія історії України, «Революція на граніті 1990», абзац про переговори УСС і СБ Львова](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=+EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=revoljutsija_na_graniti&Z21ID=)
+
+Слова: «в ході переговорів між УСС і СБ Львова, що відбулися в рамках зустрічі молодіжних і студентських орг-цій у Вільнюсі. Були схвалені сформульовані Київ. УСС вимоги» … «призначення нових виборів на багатопарт. основі восени 1991»
+
+**22** · `eb8c5e43`
+
+Адреса: [Енциклопедія історії України, «Революція на граніті 1990», абзац про 10 жовтня](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=+EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=revoljutsija_na_graniti&Z21ID=)
+
+Слова: «На відкрите голосування було поставлено питання про включення до порядку денного обговорення студентських вимог, проте ця пропозиція набрала лише 161 голос».
+
+**33–34** · `a02caacc`
+
+Адреса: [Полотно «Наші вимоги», п. 5](https://commons.wikimedia.org/wiki/File:Вимоги_учасників_студентського_голодування.jpg) · [Постанова № 402-XII, п. 2](https://docs.dtkt.ua/doc/402-12) · [Закон № 1975-XII, назва й дата під підписом](https://docs.dtkt.ua/doc/1975-12) · [Постанова № 1431-XII, п. 3 і дата під підписом](https://docs.dtkt.ua/doc/1431-12)
+
+Слова: «Повернути на Україну всіх громадян УРСР, які відбувают… термінову службу в армії за межами нашої республіки». На фото край полотна обрізає останню літеру. «Забезпечити проходження строкової військової служби громадянами України поза межами республіки тільки за добровільною згодою громадянина». «З цією метою до 31 грудня 1990 року прийняти Закон про проходження строкової військової служби громадянами України на території республіки, Закон про альтернативну військову службу». «Про альтернативну (невійськову) службу» · «12 грудня 1991 року». «Верховна Рада України постановляє» · «Урядові України приступити до створення Збройних Сил України» · «24 серпня 1991 року».
+
+**34** · `d85e20c2`
+
+Адреса: [Закон № 2004-XII, назва](https://docs.dtkt.ua/doc/2004-12) · [Указ № 1468-XII, назва й примітка перед нею](https://docs.dtkt.ua/doc/1468-12) · [Рішення Конституційного Суду № 20-рп/2001, дата й п. 1 резолютивної частини](https://docs.dtkt.ua/doc/v020p710-01)
+
+Слова: «Про обернення майна Компартії України та КПРС на державну власність». «Про заборону діяльності Компартії України». «Рішення Конституційного Суду N 20-рп/2001 від 27.12.2001». «Визнати такими, що не відповідають Конституції України (є неконституційними)» … «Указ Президії Верховної Ради України "Про заборону діяльності Компартії України" від 30 серпня 1991 року N 1468-XII».
+
+**34** · `0b723859`
+
+Адреса: [Закон № 1975-XII, назва й дата під підписом](https://docs.dtkt.ua/doc/1975-12)
+
+Слова: «ЗАКОН УКРАЇНИ» · «Про альтернативну (невійськову) службу» · «12 грудня 1991 року».
+
+**34** · `342a10d5`
+
+Адреса: [Постанова № 1431-XII, заголовок](https://docs.dtkt.ua/doc/1431-12)
+
+Слова: «П О С Т А Н О В А ВЕРХОВНОЇ РАДИ УКРАЇНИ» · «Про військові формування на Україні».
+
+**43** · `98da4403`
+
+Адреса: [Болгарське національне радіо, «1990: The Time is Ours!», абзац про 6 липня](https://bnr.bg/en/post/100572779/1990-the-time-is-ours). У БТА доступний лише [пошуковий уривок із заголовком і підписом до фото](https://www.bta.bg/en/news/archives/908551-june-11-1990-35-years-ago-students-occupy-bulgarian-universities).
+
+Слова: БТА, заголовок «Students Occupy Bulgarian Universities», підпис «over 200 students of Sofia University occupied the university campus». Радіо «On July 6, protesters occupied the National Assembly and forced President Petar Mladenov to hand in his resignation».
+
+**45** · `a0ce4cf0`
+
+Адреса: [Енциклопедія історії України, «Революція на граніті 1990», абзац про щоденник Гончара й події 8 жовтня](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=+EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=revoljutsija_na_graniti&Z21ID=)
+
+Слова: «О.Гончар записав у щоденнику» … «Повернувшись додому, письменник написав заяву про вихід із КПРС».

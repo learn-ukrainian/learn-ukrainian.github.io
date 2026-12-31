@@ -53,12 +53,12 @@ The line through the lesson runs from a telegram to a square whose name did not 
 | Telegrams "from Mongolian students to Syrian democrats" | One clause, with the post office |
 | A padded jacket made in North Korea | One sentence, with the cornflowers of 17 October |
 
-## Myths
+## The demands and an open question
 
-| Myth | Evidence against it |
+| Claim | Evidence |
 | --- | --- |
 | "On 17 October all the demands were met, and Masol went" | The resolution itself, the transcript of 23 October, the date of the next election. A teaching page of the Institute of National Remembrance still says it. |
-| "Honchar burned his party card on the square" | His diary, quoted in the Encyclopedia of the History of Ukraine, has him write a statement at home. The Maidan Museum page has the fire. |
+| "Honchar burned his party card on the square" | His diary, quoted in the Encyclopedia of the History of Ukraine, has him write a statement at home. The Maidan Museum describes the fire. The two accounts are compatible. Ask about eyewitnesses in the open questions. |
 
 ## Left out, with the reason
 
