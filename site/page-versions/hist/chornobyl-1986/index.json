@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/chornobyl-1986",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили, скільки людей загинуло на станції і кого рахує довідка Інституту.",
-    "sha256": "23adc33d3bb62f0a71761ae579c971385f957d2f7a60764591350aee3f68233c"
+    "sha256": "23adc33d3bb62f0a71761ae579c971385f957d2f7a60764591350aee3f68233c",
+    "proof": {
+      "head": "989a2e6a7227ea7139b9251c7780d5b1cd6b970c",
+      "sha256": "d95560c1f4ca7d2a998994504deeedfcc3b182cfa8b1d507c9c5fd90aca62656",
+      "inputs_sha256": "aa7c3b067c648c7210cab1c72b726c6046a70f0740197d0f968be6701cbb219a"
+    }
   },
   "kept": [
     {
