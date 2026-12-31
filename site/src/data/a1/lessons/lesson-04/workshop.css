@@ -22,7 +22,7 @@
 .workshop .examples .turn .word { font-size: 1.12rem; }
 .workshop .examples .portrait { width: 2rem; height: 2rem; }
 .workshop .series > button, .workshop .series > div > button { margin: .25rem .25rem .25rem 0; }
-.workshop .builder .picture { max-width: 9rem; }
+.workshop .puzzle .picture { max-width: 9rem; }
 .workshop .stress { font-size: 1.45rem; }
 .workshop .stress button { margin-inline: .12rem; color: var(--accent); }
 .workshop .stress [data-result=right], .workshop .note [aria-pressed=true] { background: var(--accent); color: var(--paper); }
@@ -82,3 +82,7 @@
 .workshop dialog .beside { display: block; }
 .workshop dialog .builder .tiles button { min-width: 2.5rem; }
 .workshop .stress { white-space: nowrap; }
+.workshop .puzzle > figure { width: min(100%, 10rem); margin: auto; }
+.workshop .puzzle .snapshot { width: min(100%, 7rem); }
+.workshop dialog .reference > :first-child { top: 0; }
+.workshop .trace { grid-template-columns: 1fr; }

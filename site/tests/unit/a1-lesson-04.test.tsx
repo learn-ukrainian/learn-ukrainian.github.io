@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -234,6 +234,44 @@ describe('A1 lesson 4: handwriting', () => {
 });
 
 describe('From hello to goodbye', () => {
+  test('the menu, headings and progress use a single part order through the word list and lead to the next course entry', () => {
+    const root = page();
+    const menu = root.querySelectorAll<HTMLOptionElement>('nav option[value]:not([disabled])');
+    const headings = root.querySelectorAll('article h1, article h2');
+    expect(headings).toHaveLength(menu.length);
+    menu.forEach(({ value, textContent }, i) => {
+      expect(headings[i].closest('[id]')?.id).toBe(value);
+      expect(headings[i].textContent).toMatch(new RegExp('^' + (i + 1) + '[.] '));
+      expect(textContent).toMatch(new RegExp('^' + (i + 1) + '[.] '));
+    });
+    expect(root.querySelector('nav progress')).toHaveAttribute('max', String(menu.length));
+    const course = readFileSync(resolve('../plans/a1-course/lessons.tsv'), 'utf8');
+    const title = course.split('\n').find((row) => row.startsWith('5\t'))!.split('\t')[5];
+    expect(within(root).getByRole('link', { name: 'Lesson 5 — ' + title + ' →' })).toHaveAttribute(
+      'href',
+      'https://learn-ukrainian.github.io/a1/lesson-05/',
+    );
+  });
+
+  test('covering the worked pairs leaves the exercise available and stops the examples receiving focus', () => {
+    const pairs = page().querySelector<HTMLElement>('#pairs')!;
+    const button = within(pairs).getByText('Hide words');
+    const examples = pairs.querySelector('.contrast')!;
+    fireEvent.click(button);
+    expect(examples.closest('[inert]')).not.toBeNull();
+    expect(pairs.querySelector('dialog')!.closest('[inert]')).toBeNull();
+    fireEvent.click(within(pairs).getByText('Show words'));
+    expect(examples.closest('[inert]')).toBeNull();
+  });
+
+  test('the repeat command plays its current take and no joined clips remain in the trial', () => {
+    const root = page();
+    const commands = Array.from(root.querySelectorAll<HTMLElement>('.cue [data-say]')).filter((el) => el.closest('.cue')?.textContent?.includes('🔁'));
+    expect(commands.length).toBeGreaterThan(0);
+    for (const command of commands) expect(command.dataset.say).toBe('/audio/a1/lesson-01/povtorit.mp3');
+    expect(Object.values(paths).join(' ')).not.toMatch(/lesson-03\/(tse-kit|vin-tam|khto-tse)\.mp3/);
+  });
+
   const page = () => render(<Trial files={paths} sources={paths} />).container;
   const active = (root: Element) => root.querySelector<HTMLElement>('.series > div:not([hidden])')!;
   const next = (item: HTMLElement) => fireEvent.click(within(item).getByText(/^Next ·/));

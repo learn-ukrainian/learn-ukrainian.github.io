@@ -6,28 +6,10 @@
    "title": "I can say this",
    "items": [
     {
-     "uk": "Приві́т!",
-     "en": "Hi! (with friends)",
-     "line": "Приві́т!",
-     "picture": "The two friends greeting each other"
-    },
-    {
      "uk": "До́брий день!",
      "en": "Hello! (polite, during the day)",
      "line": "До́брий день!",
      "picture": "The visitor and the organiser at registration"
-    },
-    {
-     "uk": "Хто це?",
-     "en": "Who’s this?",
-     "line": "Хто це?",
-     "picture": "Marta pointing to a photo"
-    },
-    {
-     "uk": "Мене́ зва́ти …",
-     "en": "My name is …",
-     "line": "Мене́ зва́ти Андрі́й.",
-     "picture": "The name card at registration"
     },
     {
      "uk": "Я …",
@@ -36,34 +18,10 @@
      "picture": "Marta pointing to herself"
     },
     {
-     "uk": "Як тебе́ зва́ти?",
-     "en": "What’s your name? (informal)",
-     "line": "Як тебе́ зва́ти?",
-     "picture": "Two people meeting at the workshop table"
-    },
-    {
-     "uk": "Де ти?",
-     "en": "Where are you?",
-     "line": "Де ти?",
-     "picture": "Marta looking for Roman"
-    },
-    {
      "uk": "Я тут!",
      "en": "I’m here!",
      "line": "Я тут!",
      "picture": "Roman raising his hand"
-    },
-    {
-     "uk": "Як вас зва́ти?",
-     "en": "What’s your name? (polite)",
-     "line": "Як вас зва́ти?",
-     "picture": "The organiser looking for a name card"
-    },
-    {
-     "uk": "А як тебе́ зва́ти?",
-     "en": "And what’s your name? (informal)",
-     "line": "Мене́ зва́ти Рома́н. А як тебе́ зва́ти?",
-     "picture": ""
     },
     {
      "uk": "Де магази́н?",
@@ -118,60 +76,12 @@
      "en": "That’s me.",
      "line": "Це я.",
      "picture": "The arrow pointing to you in the group photo"
-    },
-    {
-     "uk": "А де сік?",
-     "en": "And where’s the juice?",
-     "line": "А де сік?",
-     "picture": "The juice shelf"
-    },
-    {
-     "uk": "Сік там.",
-     "en": "The juice is over there.",
-     "line": "Сік там.",
-     "picture": "The juice on the far shelf"
-    },
-    {
-     "uk": "Ду́же приє́мно!",
-     "en": "Nice to meet you!",
-     "line": "Ду́же приє́мно!",
-     "picture": ""
-    },
-    {
-     "uk": "Дя́кую! До поба́чення!",
-     "en": "Thank you! Goodbye!",
-     "line": "Дя́кую! До поба́чення!",
-     "picture": ""
     }
    ]
   },
   {
    "title": "I can read and say this",
    "items": [
-    {
-     "uk": "оди́н",
-     "en": "one",
-     "line": "Оди́н.",
-     "picture": "Photo 1 with the cat"
-    },
-    {
-     "uk": "два",
-     "en": "two",
-     "line": "Два.",
-     "picture": "Photo 2 with the camera"
-    },
-    {
-     "uk": "три",
-     "en": "three",
-     "line": "Три.",
-     "picture": "Photo 3 by the tree"
-    },
-    {
-     "uk": "кіт",
-     "en": "cat",
-     "line": "Це кіт.",
-     "picture": "The cat on the windowsill"
-    },
     {
      "uk": "хліб",
      "en": "bread",
@@ -183,18 +93,6 @@
      "en": "juice",
      "line": "Сік.",
      "picture": "The carton of juice"
-    },
-    {
-     "uk": "Це хліб.",
-     "en": "This is bread.",
-     "line": "Це хліб.",
-     "picture": "The loaf on the table"
-    },
-    {
-     "uk": "Це хліб?",
-     "en": "Is this bread?",
-     "line": "Це хліб?",
-     "picture": "The same loaf on the table"
     },
     {
      "uk": "до́брий",
@@ -215,40 +113,16 @@
      "picture": "The person pointing to themselves"
     },
     {
-     "uk": "тут",
-     "en": "here",
-     "line": "Я тут!",
-     "picture": "Roman raising his hand"
-    },
-    {
      "uk": "друг",
      "en": "a male friend",
      "line": "Друг.",
      "picture": "The friend in the checked shirt"
     },
     {
-     "uk": "Це друг.",
-     "en": "This is a friend.",
-     "line": "Це друг.",
-     "picture": "The photo of one friend"
-    },
-    {
      "uk": "магази́н",
      "en": "shop, store",
      "line": "Магази́н.",
      "picture": "The shop sign across the street"
-    },
-    {
-     "uk": "там",
-     "en": "there",
-     "line": "Там.",
-     "picture": "The shop across the street"
-    },
-    {
-     "uk": "Він там.",
-     "en": "He’s over there.",
-     "line": "Він там.",
-     "picture": "Roman at the far end of the shop"
     },
     {
      "uk": "Він до́брий друг.",
@@ -273,84 +147,6 @@
      "en": "Bread and juice.",
      "line": "Хліб і сік.",
      "picture": "The loaf and carton on the table"
-    },
-    {
-     "uk": "ма́ма",
-     "en": "mom",
-     "line": "Ма́ма і та́то.",
-     "picture": "Mom by the house"
-    },
-    {
-     "uk": "та́то",
-     "en": "dad",
-     "line": "Ма́ма і та́то.",
-     "picture": "Dad by the house"
-    },
-    {
-     "uk": "Хліб і сік тут.",
-     "en": "The bread and juice are here.",
-     "line": "Хліб і сік тут.",
-     "picture": "Both things beside the speaker"
-    },
-    {
-     "uk": "Хліб тут, а сік там.",
-     "en": "The bread is here, but the juice is over there.",
-     "line": "Хліб тут, а сік там.",
-     "picture": "The bread nearby and the juice on the far table"
-    },
-    {
-     "uk": "Це не хліб, а сік.",
-     "en": "It’s not bread, it’s juice.",
-     "line": "Це не хліб, а сік.",
-     "picture": "The carton of juice"
-    },
-    {
-     "uk": "Він тут, а вона́ там.",
-     "en": "He’s here, but she’s over there.",
-     "line": "Він тут, а вона́ там.",
-     "picture": ""
-    },
-    {
-     "uk": "Вона́ там.",
-     "en": "She’s over there.",
-     "line": "Вона́ там.",
-     "picture": ""
-    },
-    {
-     "uk": "Це до́брий друг.",
-     "en": "This is a good friend.",
-     "line": "Це до́брий друг.",
-     "picture": "The photo of your close friend"
-    },
-    {
-     "uk": "Це дру́зі.",
-     "en": "They’re friends.",
-     "line": "Це дру́зі.",
-     "picture": "The photo of two friends"
-    },
-    {
-     "uk": "Вона́ тут.",
-     "en": "She’s here.",
-     "line": "Вона́ тут.",
-     "picture": "Marta beside you in the shop"
-    },
-    {
-     "uk": "Він тут.",
-     "en": "He’s here.",
-     "line": "Він тут.",
-     "picture": "Oleh beside you in the shop"
-    },
-    {
-     "uk": "Хліб там.",
-     "en": "The bread is over there.",
-     "line": "Хліб там.",
-     "picture": "The bread at the far end of the shop"
-    },
-    {
-     "uk": "Сік тут.",
-     "en": "The juice is here.",
-     "line": "Сік тут.",
-     "picture": "The juice on the nearby table"
     }
    ]
   },
@@ -388,70 +184,10 @@
      "picture": "The letter card and the speaker"
     },
     {
-     "uk": "чи",
-     "en": "or",
-     "line": "Чи.",
-     "picture": ""
-    },
-    {
-     "uk": "бік",
-     "en": "side",
-     "line": "Бік.",
-     "picture": ""
-    },
-    {
-     "uk": "пік",
-     "en": "peak",
-     "line": "Пік.",
-     "picture": ""
-    },
-    {
-     "uk": "коза́",
-     "en": "goat",
-     "line": "Коза́.",
-     "picture": ""
-    },
-    {
-     "uk": "коса́",
-     "en": "braid",
-     "line": "Коса́.",
-     "picture": ""
-    },
-    {
-     "uk": "го́лод",
-     "en": "hunger",
-     "line": "Го́лод.",
-     "picture": ""
-    },
-    {
-     "uk": "хо́лод",
-     "en": "cold",
-     "line": "Хо́лод.",
-     "picture": ""
-    },
-    {
-     "uk": "дам",
-     "en": "I’ll give",
-     "line": "Дам.",
-     "picture": ""
-    },
-    {
-     "uk": "А це?",
-     "en": "And this?",
-     "line": "А це?",
-     "picture": "Marta pointing to the next photo"
-    },
-    {
      "uk": "по́друга",
      "en": "a female friend",
      "line": "Це по́друга.",
      "picture": "The photo of Marta’s friend"
-    },
-    {
-     "uk": "Хліб і сіль",
-     "en": "Bread and salt",
-     "line": "Хліб і сіль.",
-     "picture": "The bread and salt on the embroidered cloth"
     },
     {
      "uk": "Хліб чи сік?",
@@ -472,146 +208,10 @@
      "picture": ""
     },
     {
-     "uk": "спра́ва",
-     "en": "a matter",
-     "line": "Спра́ва.",
-     "picture": ""
-    },
-    {
      "uk": "спра́ви",
      "en": "things, as in “How are things?”",
      "line": "Спра́ви.",
      "picture": ""
-    }
-   ]
-  },
-  {
-   "title": "Words in our conversation",
-   "items": [
-    {
-     "uk": "хто",
-     "en": "who",
-     "line": "Хто це?",
-     "picture": ""
-    },
-    {
-     "uk": "це",
-     "en": "this, that",
-     "line": "Це кіт.",
-     "picture": ""
-    },
-    {
-     "uk": "мене́",
-     "en": "me",
-     "line": "Мене́ зва́ти Ма́рта.",
-     "picture": ""
-    },
-    {
-     "uk": "зва́ти",
-     "en": "to call, to name",
-     "line": "Мене́ зва́ти Ма́рта.",
-     "picture": ""
-    },
-    {
-     "uk": "як",
-     "en": "how",
-     "line": "Як спра́ви?",
-     "picture": ""
-    },
-    {
-     "uk": "тебе́",
-     "en": "you (informal, in the name question)",
-     "line": "Як тебе́ зва́ти?",
-     "picture": ""
-    },
-    {
-     "uk": "де",
-     "en": "where",
-     "line": "Де ти?",
-     "picture": ""
-    },
-    {
-     "uk": "ти",
-     "en": "you (informal, one person)",
-     "line": "Де ти?",
-     "picture": ""
-    },
-    {
-     "uk": "вас",
-     "en": "you (polite or plural)",
-     "line": "Як вас зва́ти?",
-     "picture": ""
-    },
-    {
-     "uk": "а",
-     "en": "and (when asking back)",
-     "line": "А ти як?",
-     "picture": ""
-    },
-    {
-     "uk": "він",
-     "en": "he",
-     "line": "Він там.",
-     "picture": ""
-    },
-    {
-     "uk": "а",
-     "en": "but (when showing a difference)",
-     "line": "Хліб тут, а сік там.",
-     "picture": "The bread nearby and the juice farther away"
-    },
-    {
-     "uk": "не",
-     "en": "not",
-     "line": "Це не хліб, а сік.",
-     "picture": ""
-    },
-    {
-     "uk": "вона́",
-     "en": "she",
-     "line": "Вона́ там.",
-     "picture": ""
-    },
-    {
-     "uk": "так",
-     "en": "yes",
-     "line": "Так, тут.",
-     "picture": ""
-    },
-    {
-     "uk": "ні",
-     "en": "no",
-     "line": "Ні, сік тут, а хліб там.",
-     "picture": ""
-    }
-   ]
-  },
-  {
-   "title": "Instructions I understand",
-   "items": [
-    {
-     "uk": "Слу́хайте.",
-     "en": "Listen.",
-     "line": "Слу́хайте.",
-     "picture": "🎧"
-    },
-    {
-     "uk": "Повто́рюйте.",
-     "en": "Repeat.",
-     "line": "Повто́рюйте.",
-     "picture": "🔁"
-    },
-    {
-     "uk": "Чита́йте.",
-     "en": "Read.",
-     "line": "Чита́йте.",
-     "picture": "📖"
-    },
-    {
-     "uk": "Пиші́ть.",
-     "en": "Write.",
-     "line": "Пиші́ть.",
-     "picture": "✍️"
     }
    ]
   }

@@ -86,7 +86,13 @@ function Bread() {
       <ellipse rx="87" ry="15" cy="24" fill="#573e32" opacity=".22" stroke="none" />
       <path d="M-81 9C-80 -52 63 -66 82 0Q91 32 19 34Q-78 44 -81 9Z" fill="#da782a" />
       <path d="M-79 4C-68 -53 62 -60 80 -2Q34 17 -79 4Z" fill="#ffbf54" stroke="none" />
-      <path d="M-53 -24q17 1 23 25M-12 -37q17 4 22 29M26 -36q16 4 20 24" fill="none" stroke="#fff1ba" strokeWidth="10" strokeLinecap="round" />
+      <path
+        d="M-53 -24q17 1 23 25M-12 -37q17 4 22 29M26 -36q16 4 20 24"
+        fill="none"
+        stroke="#fff1ba"
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
     </g>
   );
 }
@@ -164,6 +170,7 @@ function Shop({ sign = true }: { sign?: boolean }) {
 }
 const arrow = <path d="M0 0v42m-16 -17 16 17 16 -17" fill="none" stroke="#ae2e1d" strokeWidth="10" strokeLinecap="round" />;
 const pictures = {
+  greetings: 'Two friends greet each other at the photography workshop.',
   cat: 'A cat sits on the windowsill.',
   Olena: 'A woman with a camera in a green shirt.',
   Roman: 'A man by a tree in a blue shirt.',
@@ -216,6 +223,14 @@ const closeup = ['cat', 'Olena', 'Roman', 'Andrii', 'daylight', 'speaker', 'brea
 
 function Drawing({ scene: s }: { scene: Scene }) {
   switch (s) {
+    case 'greetings':
+      return (
+        <>
+          <Room />
+          <PersonAt who="Marta" x={135} y={35} size={1.22} pose="wave" />
+          <PersonAt who="Roman" x={421} y={35} size={1.22} flip camera pose="wave" />
+        </>
+      );
     case 'cat':
       return (
         <>
@@ -439,12 +454,28 @@ function Drawing({ scene: s }: { scene: Scene }) {
         <>
           <Room />
           <g transform={s === 'inside' ? 'translate(330 12) scale(.59)' : 'translate(0 0)'}>
-            {s === 'view' ? <PersonAt who="Roman" x={426} y={34} size={0.84} /> : <path d="M75 236H305" stroke="#ad5928" strokeWidth="17" />}
-            <g transform={s === 'inside' ? 'translate(190 170)' : 'translate(426 130) scale(.48)'}>{s === 'inside' ? <Juice /> : <Bread />}</g>
+            {s === 'view' ? (
+              <PersonAt who="Roman" x={426} y={34} size={0.84} />
+            ) : (
+              <path d="M75 236H305" stroke="#ad5928" strokeWidth="17" />
+            )}
+            <g transform={s === 'inside' ? 'translate(190 170)' : 'translate(426 130) scale(.48)'}>
+              {s === 'inside' ? <Juice /> : <Bread />}
+            </g>
           </g>
           <PersonAt who={s === 'view' ? 'Marta' : 'Roman'} x={96} y={69} size={1.56} />
-          <PersonAt who="Oleh" x={274} y={71} size={1.56} pose={s === 'inside' ? 'across' : 'stand'} />
+          <PersonAt who="Oleh" x={274} y={71} size={1.56} pose="stand" />
           <Counter y={250} />
+          {s === 'inside' && (
+            <g strokeLinecap="round" fill="none">
+              {['M237 211 Q212 216 185 178', 'M318 210 Q343 205 423 116'].map((d) => (
+                <g key={d}>
+                  <path d={d} stroke="#235047" strokeWidth="26" />
+                  <path d={d} stroke="#fac396" strokeWidth="13" pathLength="100" strokeDasharray="0 75 25" />
+                </g>
+              ))}
+            </g>
+          )}
           <g transform="translate(180 224) scale(.78)">{s === 'inside' ? <Bread /> : <Juice />}</g>
           {s === 'view' &&
             [
@@ -508,6 +539,14 @@ function Drawing({ scene: s }: { scene: Scene }) {
             pose={s === 'again' ? 'wave' : choose ? 'point' : 'stand'}
           />
           <Counter y={201} />
+          {s === 'register' &&
+            [190, 294, 398].map((x, i) => (
+              <g key={x} transform={`translate(${x} 225) rotate(${8 * i - 9})`}>
+                <rect x="-45" y="-19" width="90" height="38" rx="4" fill="#fff5db" />
+                <circle cx="-24" cy="0" r="11" fill="#297366" />
+                <path d="M-5 -6H30M-5 5H18" stroke="#996741" strokeWidth="5" />
+              </g>
+            ))}
           {pair &&
             [123, 432].map((x, i) => (
               <g key={x}>

@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Progress } from '../../../../trail-post/lesson/Progress';
+import { LessonEnd, Opening, Part, Progress, Subheading } from '../../../../trail-post/lesson/Progress';
 import { Card, Joined } from '../../../../trail-post/lesson/LetterPractice';
 import { Conversation, Line, Play, Speech, Timed, Turn, type AudioFiles, type Clip } from '../../../../trail-post/lesson/Speech';
-import { Attempt, BuildWord, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
+import { Attempt, CoverWords, BuildWord, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
 import { alphabetRows } from '../lesson-01/alphabet';
 import {
   ByEar,
@@ -31,18 +31,37 @@ import '../../../../trail-post/lesson/art.css';
 import '../../../../trail-post/lesson/learning.css';
 import './workshop.css';
 
+// The isolated builder at 9e4dcc9 renders from site/ and cannot import TSV.
+// Reuse that rendered label during offline hydration, without another request.
+function nextLabel() {
+  if (typeof process === 'undefined') return document.querySelector('.finish a')!.textContent!;
+  const table = process.getBuiltinModule('node:fs').readFileSync('../plans/a1-course/lessons.tsv', 'utf8');
+  const [columns, ...rows] = table
+    .trim()
+    .split(/\r?\n/)
+    .map((row) => row.split('\t'));
+  const title = rows.find((row) => row[columns.indexOf('lesson')] === '5')?.[columns.indexOf('title')];
+  if (!title) throw new Error('Missing course title for lesson 5');
+  return `Lesson 5 — ${title.replaceAll("'", '’')} →`;
+}
+const next = { nextLesson: 5, nextLabel: nextLabel() };
+
+function letterTitle(upper: string, example: Clip) {
+  const [, lower] = alphabetRows.find((row) => row[0] === upper)!;
+  return (
+    <Play clip={example} styleName="word">
+      <span lang="uk">
+        {upper} {lower}
+      </span>
+    </Play>
+  );
+}
+
 function Letter({ upper, example, scene, children }: { upper: string; example: Clip; scene: Scene; children?: ReactNode }) {
   const [, lower, , video] = alphabetRows.find((row) => row[0] === upper)!;
   const label = word(example, example === c.andrii ? 'Андрі́й' : undefined);
   return (
     <>
-      <h2>
-        <Play clip={example} styleName="word">
-          <span lang="uk">
-            {upper} {lower}
-          </span>
-        </Play>
-      </h2>
       <div className="beside">
         <div className="cards letter-cards">
           <Card letter={{ upper, lower, word: label, video, today: true }} />
@@ -53,33 +72,28 @@ function Letter({ upper, example, scene, children }: { upper: string; example: C
   );
 }
 
-function Opening() {
+function Welcome() {
   return (
     <>
-      <header id="hello">
-        <div>
-          <h1>4. {tap(c.hi)} • From hello to goodbye</h1>
-          <p>
-            You can already read {tap(c.hi, 'Приві́т!')} Today you’ll open the door to a photography workshop, introduce yourself and learn to
-            say goodbye.
-          </p>
-          <Drill lines={[c.hi, c.hello]} />
-          <p>You know both greetings by ear. Soon you’ll be able to write both, too.</p>
-        </div>
-        <Photo scene="wave" />
-      </header>
-      <p>Have a pen and lined paper ready. For each new letter, watch the strokes, trace them, then try without tracing.</p>
+      <Opening id="hello" title={<>{tap(c.hi)} • From hello to goodbye</>} picture={<Photo scene="greetings" />}>
+        <p>
+          {tap(c.hi, 'Приві́т!')} means <i>Hi!</i> You can say it to a friend.
+        </p>
+        <p>How many words do you hear in the second greeting?</p>
+        <Drill lines={[c.hi, c.hello]} />
+        <p>{tap(c.hello, 'До́брий день!')} has two words. It’s a polite way to say hello during the day.</p>
+      </Opening>
+
       <div className="row">
         <Cue action="listen" />
         <Cue action="repeat" />
         <Cue action="read" />
         <Cue action="write" />
       </div>
-      <section id="photos">
-        <h2>{tap(c.numbers, 'Оди́н, два, три')}</h2>
+      <Part id="photos" title={<>{tap(c.numbers, 'Оди́н, два, три')}</>}>
         <Cue action="read" /> <p>Match each caption to a photo.</p>
         <Match />
-      </section>
+      </Part>
     </>
   );
 }
@@ -87,7 +101,7 @@ function Opening() {
 function Letters() {
   return (
     <>
-      <section id="bread">
+      <Part id="bread" title={letterTitle('Б', c.bread)}>
         <Letter upper="Б" example={c.bread} scene="bread" />
         <p>
           Listen to the last sound in {tap(c.bread, 'хліб')}. It's <i>voiced</i>: you can feel a little vibration in your throat. Keep that
@@ -105,14 +119,19 @@ function Letters() {
           </div>
         </div>
         <p>Same words, different intonation. Can you hear the question?</p>
-        <Pen upper="Б" pair="іб" text="Б Б · б б · іб · хліб">
+        <Pen
+          guidance="For each new letter, watch how the pen moves. Trace the letter, then write it on your own."
+          upper="Б"
+          pair="іб"
+          text="Б Б · б б · іб · хліб"
+        >
           <Joined text="о б" />
         </Pen>
         <p>
-          Keep the oval of <b lang="uk">б</b> on the line. Only its curved stem rises above it.
+          Keep the oval of <b lang="uk">б</b> between the two guide lines. Only the curved stem rises above the upper line.
         </p>
-      </section>
-      <section id="andrii">
+      </Part>
+      <Part id="andrii" title={letterTitle('Й', c.andrii)}>
         <Letter upper="Й" example={c.andrii} scene="Andrii" />
         <p>
           Compare <b lang="uk">И</b> and <b lang="uk">Й</b>. The little curved mark changes the sound. <b lang="uk">Й</b> is a consonant. It
@@ -136,8 +155,8 @@ function Letters() {
           <Joined text="И Й и й" />
         </Pen>
         <p>Finish the letters first. Then add the dot and the curved mark.</p>
-      </section>
-      <section id="day">
+      </Part>
+      <Part id="day" title={letterTitle('Ь', c.day)}>
         <Letter upper="Ь" example={c.day} scene="daylight" />
         <p>{tap(c.day, 'день')} — day</p>{' '}
         <p>
@@ -176,8 +195,8 @@ function Letters() {
           <div>
             <Drill lines={[c.day, c.salt]} />
             <p>
-              In {tap(c.salt, 'сіль')} (salt), the soft sign goes with <b lang="uk">л</b> instead. This extra word will appear in a photograph
-              later.
+              In {tap(c.day, 'день')}, the soft sign marks a soft <b lang="uk">н</b>. In {tap(c.salt, 'сіль')} (salt), it marks a soft{' '}
+              <b lang="uk">л</b>.
             </p>
           </div>
         </div>
@@ -187,13 +206,12 @@ function Letters() {
         <p>
           Keep <b lang="uk">ь</b> inside the writing line.
         </p>
-      </section>
-      <section id="door">
-        <h2>{tap(c.hello)}</h2>
+      </Part>
+      <Part id="door" title={<>{tap(c.hello)}</>}>
         <div className="beside">
           <Photo scene="enter" />
           <div>
-            <p>Now you can read the whole greeting. The visitor and the organiser greet each other politely.</p>{' '}
+            <p>Read the greeting on the door. Andrii and Olena use it when they meet for the first time.</p>
             <Conversation {...talks.door} introduce={[people.Andrii, people.Olena]} />
           </div>
         </div>
@@ -212,68 +230,70 @@ function Letters() {
         <p>
           After the tall stroke of <b lang="uk">б</b>, lift your pen. Start <b lang="uk">р</b> back on the writing line.
         </p>
-        <h3>
+        <Subheading>
           <Cue action="listen" />
-        </h3>
+        </Subheading>
         <PracticePanel title="Build each word. Use every letter once.">
           <Series
             items={[c.day, c.bread, c.good].map((clip, i) => (
-              <BuildWord
-                key={clip.id}
-                number={i + 1}
-                prompt={
-                  <div className="row">
-                    <Photo scene={(['daylight', 'bread', 'covered'] as const)[i]} />
-                    <Turn exchange={read(clip)} hidden />
-                  </div>
-                }
-                tiles={['ьдне', 'ібхл', 'рйдиоб'][i]}
-                answer={word(clip)}
-              />
+              <div className="reference puzzle" key={clip.id}>
+                <Photo scene={(['daylight', 'bread', 'covered'] as const)[i]} />
+                <BuildWord
+                  number={i + 1}
+                  prompt={<Turn exchange={read(clip)} hidden />}
+
+                  tiles={['ьдне', 'ібхл', 'рйдиоб'][i]}
+                  answer={word(clip)}
+                />
+              </div>
             ))}
             model={<Reader lines={[c.built]} />}
           />
         </PracticePanel>
-      </section>
-      <section id="badges">
+      </Part>
+      <Part id="badges" title={letterTitle('З', c.sound)}>
         <Letter upper="З" example={c.sound} scene="speaker" />
         <p>
-          <b lang="uk">З</b> looks like the number <b>3</b>, but it's a letter. Listen to the beginning of {tap(c.sound, 'звук')}.
+          The letter <b lang="uk">З</b> looks like the number <b lang="uk">3</b>. Listen for the <i>z</i> sound at the beginning of{' '}
+          {tap(c.sound, 'звук')}.
         </p>
         <Drill lines={[c.sound, c.sound]} />
         <div className="beside">
           <Photo scene="badges" />
           <Conversation {...talks.badges} />
         </div>
-        <p>You already know {tap(c.myName, 'Мене́ зва́ти …')} — My name is … . Now you can read it.</p>{' '}
+        <p>{tap(c.myName, 'Мене́ зва́ти …')} — My name is …</p>
         <p>
-          Keep <b lang="uk">зв</b> together, without an extra vowel.
+          Look at the beginning of {tap(c.sound, 'звук')} and {tap(c.call, 'зва́ти')}. In both words, go straight from <b lang="uk">з</b> to{' '}
+          <b lang="uk">в</b> without adding a vowel.
         </p>
         <Cue action="repeat" />
         <Reader lines={[c.nameAndrii, c.nameOlena]} pause />
         <p>🎙️ Give your own name.</p>
         <Attempt>
           <Turn exchange={samples['you-name-marta']} continuation />
-          <p>Use your own name after {tap(c.myName, 'Мене́ зва́ти …')}.</p>
+          <p>
+            Did you keep <b lang="uk">з</b> and <b lang="uk">в</b> together in {tap(c.call, 'зва́ти')}?
+          </p>
         </Attempt>
         <Pen upper="З" pair="зв" text="З З · з з · зв · зва́ти" />
         <p>
           The loop of handwritten <b lang="uk">з</b> goes below the line.
         </p>
-      </section>
-      <section id="table">
+      </Part>
+      <Part id="table" title={letterTitle('Я', c.i)}>
         <Letter upper="Я" example={c.i} scene="self">
           <Line clip={word(c.i)} help="known" />
         </Letter>
         <p>
-          At the beginning of a word, {tap(c.i, 'я')} combines the sound of <b lang="uk">й</b> with {tap(c.but, 'а')}. Together they make one
-          syllable.
+          At the beginning of a word, {tap(c.i, 'я')} combines the sound of <b lang="uk">й</b> with {tap(c.but, 'а')}. Together they make
+          one syllable.
         </p>
         <div id="main-text">
           <div className="beside">
             <Photo scene="table" />
             <div>
-              <p>Two participants meet informally.</p>
+              <p>Listen for two different ways of giving a name as Marta and Roman introduce themselves.</p>
               <Conversation {...talks.table} />
             </div>
           </div>
@@ -289,18 +309,18 @@ function Letters() {
         </div>
         <Cue action="repeat" />
         <Reader lines={[c.iMarta, c.nameMarta, c.hereExclaim]} pause />
-        <p>🎙️ Now introduce yourself in both ways.</p>
+        <p>🎙️ Introduce yourself twice. Use your own name after each of these openings.</p>
         <ol lang="uk">
-          <li>Я …</li>
-          <li>Мене́ зва́ти …</li>
+          <li>{tap(c.i)} …</li>
+          <li>{tap(c.myName)}</li>
         </ol>
         <Attempt>
           <Turn exchange={samples['you-roman']} first />
           <Turn exchange={samples['you-name-roman']} />
-          <p>Did you use the same name both times?</p>
+          <p>In the first answer, did you go straight from {tap(c.i, 'Я')} to your name?</p>
         </Attempt>
         <Pen upper="Я" pair="як" text="Я Я · я я · як · Як · Я тут." />
-      </section>
+      </Part>
     </>
   );
 }
@@ -308,9 +328,8 @@ function Letters() {
 function Names() {
   return (
     <>
-      <section id="names">
-        <h2>{tap(c.askFriend)}</h2>
-        <p>Now you can read both ways of asking someone's name.</p>
+      <Part id="names" title={<>{tap(c.askFriend)}</>}>
+        <p>Listen for the one word that changes between the informal question and the polite one.</p>
         <Drill lines={[c.askFriend, c.askPolite]} />
         <Drill lines={[c.nameMarta, c.nameAndrii]} />
         <div className="cards">
@@ -318,19 +337,21 @@ function Names() {
           <div>Polite {tap(c.askPolite)}</div>
         </div>
         <p>
-          Both questions mean <i>What's your name?</i> Learn each as a complete question.
+          Both questions mean <i>What's your name?</i> Say each question in full, first with {tap(c.you, 'тебе́')}, then with{' '}
+          {tap(c.polite, 'вас')}.
         </p>
-        <h3>
+        <Subheading>
           {tap(c.hello)} • {tap(c.hi)}
-        </h3>
-        <Cue action="read" /> <p>Read both parts of each conversation aloud. Then check against the recordings.</p>
+        </Subheading>
+        <Cue action="read" />
+        <p>Read all three lines of each conversation aloud. Then compare your reading with the recordings.</p>
         <ReadTalks
           scenes={[
             ['badges', talks.polite],
             ['table', talks.casual],
           ]}
         >
-          <p>🎙️ Read all three turns in each conversation.</p>
+          <p>🎙️ Check the order of the speakers.</p>
           <ol>
             <li>
               {tap(c.andrii, 'Андрі́й')} → {tap(c.olena)} → {tap(c.andrii)}
@@ -340,34 +361,39 @@ function Names() {
             </li>
           </ol>
           <p>
-            Play the complete conversations above. Check {tap(c.me, 'мене́')}, {tap(c.call, 'зва́ти')}, {tap(c.you, 'тебе́')} and{' '}
-            {tap(c.andrii, 'Андрі́й')}.
+            Listen for the stress on the last syllable of {tap(c.me, 'мене́')}, {tap(c.you, 'тебе́')} and {tap(c.andrii, 'Андрі́й')}. In{' '}
+            {tap(c.call, 'зва́ти')}, the stress falls on the first syllable.
           </p>
         </ReadTalks>
-      </section>
-      <section id="meet">
-        <h2>{tap(c.i)} …</h2>
-        <p>Meet two people yourself. Speak when 🎙️ lights up.</p>
+      </Part>
+      <Part id="meet" title={<>{tap(c.i)} …</>}>
+        <p>
+          Meet the organiser at registration, then introduce yourself to another participant at the workshop table. Speak when 🎙️ lights up.
+          The examples use two different names. Give your own name both times.
+        </p>
         <RolePlay>
           <Conversation {...talks.register} />
           <Conversation {...talks.participant} />
           <Photo scene="both" />
-          <p>Two people at the workshop have the same name!</p> <p>Did you use your own name and ask a complete question?</p>
+          <p>Both women are called Olena!</p>
+          <p>Did you use {tap(c.you, 'тебе́')} when you asked the second woman her name?</p>
         </RolePlay>
-      </section>
-      <section id="shop">
+      </Part>
+      <Part id="shop" title={letterTitle('Г', c.friend)}>
         <Letter upper="Г" example={c.friend} scene="point">
           {tap(c.oleh, 'Оле́г')}
         </Letter>
         <p>
-          Listen closely to <b lang="uk">г</b>. It's a voiced, breathy sound, not the English <i>g</i> in <i>go</i>. You'll meet a different
-          letter for that sound in Lesson 6.
+          Ukrainian <b lang="uk">г</b> has a breathy, voiced sound. Compare it with the English <i>g</i> in <i>go</i>. Listen for{' '}
+          <b lang="uk">г</b> at the end of both words.
         </p>
         <Drill lines={[c.friend, c.oleh]} />
         <Drill lines={[c.olehFriend, c.thisOleh]} />
         <Cue action="repeat" />
         <Drill lines={[c.friend, c.oleh]} pause />
-        <p>Keep the voice in the last sound.</p>
+        <p>
+          Keep <b lang="uk">г</b> voiced at the end of {tap(c.friend, 'друг')} and {tap(c.oleh, 'Оле́г')}.
+        </p>
         <div className="beside">
           <Photo scene="shop">{tap(c.shop, 'МАГАЗИ́Н')}</Photo>
           <div>
@@ -379,10 +405,10 @@ function Names() {
         <p>
           Hear <b lang="uk">г</b> in the middle of {tap(c.shop, 'магази́н')}, then <b lang="uk">з</b>. The last syllable carries the stress.
         </p>
-        <h3>
+        <Subheading>
           <Cue action="read" />
-        </h3>
-        <PracticePanel title="Read the signs. Which one takes you to each place?">
+        </Subheading>
+        <PracticePanel title="Read the three signs. Match each place to its sign.">
           <Match signs />
         </PracticePanel>
         <div className="compare read">
@@ -395,7 +421,8 @@ function Names() {
           ))}
         </div>
         <p>
-          Notice how <b lang="uk">г</b> and <b lang="uk">й</b> look in italics: <i>г</i>, <i>й</i>. Compare them with the handwritten letters.
+          Notice how <b lang="uk">г</b> and <b lang="uk">й</b> look in italics: <i>г</i>, <i>й</i>. Compare them with the handwritten
+          letters.
         </p>
         <Pen upper="Г" pair="аг" text="Г Г · г г · аг · га · зи · друг · магази́н" more={['аз', 'уг']}>
           <Joined text="Г Б" />
@@ -403,7 +430,7 @@ function Names() {
         <p>
           You now know <b>24 letters</b>.
         </p>
-      </section>
+      </Part>
     </>
   );
 }
@@ -412,8 +439,7 @@ function Labels() {
   const [picked, choose] = useState(0);
   const [heard, set] = useState(false);
   return (
-    <section id="labels">
-      <h2>{tap(c.labels, 'Лі́тера, звук, сло́во')}</h2>
+    <Part id="labels" title={<>{tap(c.labels, 'Лі́тера, звук, сло́во')}</>}>
       <div className="strip">
         <div>
           <b lang="uk">Б</b>
@@ -450,14 +476,14 @@ function Labels() {
         </div>
       </div>
       <p>Four letters. Three sounds.</p>
-      <h3>{tap(c.which)}</h3>
+      <Subheading>{tap(c.which)}</Subheading>
       <Play clip={c.which} styleName="action" onEnd={() => set(true)}>
         ▶ <i>Letter or sound?</i>
       </Play>
       {heard && <Reader lines={[c.which]} />}
       <Reader lines={[c.or]} />
       <p>
-        You'll learn <b lang="uk">Ч</b> next lesson. For now, listen for {tap(c.or, 'чи')} — <i>or</i>.
+        {tap(c.or, 'чи')} means <i>or</i>. Listen for it between the two choices.
       </p>{' '}
       <p>
         Which label fits <b lang="uk">ь</b>?
@@ -466,7 +492,10 @@ function Labels() {
         count={1}
         model={
           <>
-            <p>{tap(c.letter, 'лі́тера')} — a letter. The sound belongs to the preceding consonant.</p>
+            <p>
+              {tap(c.letter, 'лі́тера')} — a letter. The soft sign has no sound of its own. The single dot under <b lang="uk">нь</b>{' '}
+              represents a soft <b lang="uk">н</b>.
+            </p>
             <Reader lines={[c.aLetter]} />
           </>
         }
@@ -482,7 +511,7 @@ function Labels() {
           </details>
         ))}
       </details>
-    </section>
+    </Part>
   );
 }
 
@@ -490,37 +519,49 @@ function Pairs() {
   const pairs = [c.side, c.peak, c.goat, c.braid, c.hunger, c.cold, c.give, c.there];
   const endings = [c.breadLine, c.friendLine, c.olehLine, c.findBread, c.findOleh];
   return (
-    <section id="pairs">
-      <h2>
-        <Cue action="listen" />
-      </h2>
-      <p>You can now read this familiar instruction.</p>
+    <Part
+      id="pairs"
+      title={
+        <>
+          <Cue action="listen" />
+        </>
+      }
+    >
+      <p>Read {tap(c.listen, 'Слу́хайте.')} aloud, then compare your pronunciation with the recording.</p>
       <Reader lines={[c.listen]} />
-      <p>Some consonants come in pairs. One has voice; the other doesn't. Listen for the highlighted consonants, not the meanings.</p>
-      <div className="contrast">
-        <b>〰 Voiced</b>
-        <b>💨 Voiceless</b>
-        {pairs.map((clip, i) => (
-          <div key={i}>
-            <b lang="uk">{'БПЗСГХДТ'[i]}</b> — <Line clip={word(clip)} help="known" mark={'бпзсгхдт'[i]} />
-            <small>({clip.en})</small>
-          </div>
-        ))}
-      </div>
-      <div className="cards">
-        {[c.peaks, c.braids, c.coldPair, c.givePair].map((clip) => (
-          <Drill key={clip.id} lines={[clip, clip]} />
-        ))}
-      </div>
-      <p>These extra words are for listening practice. You don't need to memorise them.</p>
-      <h3 lang="uk">Б — П · З — С · Г — Х · Д — Т</h3>
+      <p>
+        Listen to each pair of words. The highlighted consonant on the left is <i>voiced</i>. The one on the right is <i>voiceless</i>. Your
+        throat vibrates when you make the voiced sound.
+      </p>
+      <CoverWords cover="Hide words" uncover="Show words">
+        {' '}
+        <div className="contrast">
+          <b>〰 Voiced</b>
+          <b>💨 Voiceless</b>
+          {pairs.map((clip, i) => (
+            <div key={i}>
+              <b lang="uk">{'БПЗСГХДТ'[i]}</b> — <Line clip={word(clip)} help="known" mark={'бпзсгхдт'[i]} />
+              <small>({clip.en})</small>
+            </div>
+          ))}
+        </div>
+        <div className="cards">
+          {[c.peaks, c.braids, c.coldPair, c.givePair].map((clip) => (
+            <Drill key={clip.id} lines={[clip, clip]} />
+          ))}
+        </div>
+      </CoverWords>
+      <p>In the second pair, the sound changes in the middle of the word. In the other three pairs, it changes at the beginning.</p>
+      <Subheading>
+        <span lang="uk">Б — П · З — С · Г — Х · Д — Т</span>
+      </Subheading>
       <Cue action="listen" />
       <PracticePanel title="Which word do you hear?">
         <WhatYouHear />
       </PracticePanel>
-      <h3>
+      <Subheading>
         {tap(c.bread)} {tap(c.friend)} {tap(c.oleh)}
-      </h3>
+      </Subheading>
       <p>Ukrainian voiced consonants normally stay voiced at the end of a word.</p>
       <Cue action="read" />
       <p>
@@ -538,7 +579,7 @@ function Pairs() {
           {tap(c.oleh, 'Оле́г')} with the voiced partner of <b lang="uk">х</b>. Don't add a vowel after the last consonant.
         </p>
       </Attempt>
-    </section>
+    </Part>
   );
 }
 
@@ -559,10 +600,14 @@ function Friends() {
     </div>
   );
   return (
-    <section id="friends">
-      <h2>
-        {tap(c.friend, 'Друг')} {tap(c.and)} {tap(word(c.friends))}
-      </h2>
+    <Part
+      id="friends"
+      title={
+        <>
+          {tap(c.friend, 'Друг')} {tap(c.and)} {tap(word(c.friends))}
+        </>
+      }
+    >
       <div className="beside">
         <Photo scene="photos" />
         <Conversation {...talks.photos} />
@@ -578,8 +623,8 @@ function Friends() {
         <p>{tap(c.friend, 'друг')} — a male friend</p> <p>{tap(c.friends, 'дру́зі')} — friends</p> <p>{tap(c.and, 'і')} — and</p>
       </div>
       <p>
-        Learn {tap(c.friend, 'друг')} → {tap(c.friends, 'дру́зі')} together. Notice the change from <b lang="uk">г</b> to <b lang="uk">з</b>.
-        Listen for the soft consonant before {tap(c.and, 'і')}.
+        Listen to {tap(c.friend, 'друг')} → {tap(c.friends, 'дру́зі')}. The final <b lang="uk">г</b> of {tap(c.friend, 'друг')} changes to a
+        soft <b lang="uk">з</b> before {tap(c.and, 'і')} in {tap(c.friends, 'дру́зі')}.
       </p>
       <Cue action="repeat" />
       <Reader lines={[c.bothForms, c.goodFriend]} pause />
@@ -594,9 +639,9 @@ function Friends() {
         <summary lang="uk">по́друга</summary>
         <Photo scene="female" />
         <Turn exchange={samples['marta-friend']} />
-        <p>{tap(c.female, 'по́друга')} — a female friend. An extra word for your own photos.</p>
+        <p>{tap(c.female, 'по́друга')} — a female friend</p>
       </details>
-      <h3>{tap(c.and, 'І')}</h3>
+      <Subheading>{tap(c.and, 'І')}</Subheading>
       <div className="examples">{photos.slice(0, 3).map(show)}</div>
       <p>
         Use {tap(c.and, 'і')} to put things together. Use {tap(c.but, 'а')} to contrast them.
@@ -609,16 +654,16 @@ function Friends() {
           <p>{tap(c.breadSalt, 'Хліб і сіль')} — bread and salt. In Ukraine, they're a traditional way to welcome honoured guests.</p>
         </div>
       </div>
-      <h3>
+      <Subheading>
         {tap(c.and, 'І')} / {tap(word(c.but))}
-      </h3>
+      </Subheading>
       <p>
         Choose {tap(c.and, 'і')} or {tap(c.but, 'а')}.
       </p>
       <JoinWords />
-      <h3>
+      <Subheading>
         <Cue action="listen" /> • Two choices
-      </h3>
+      </Subheading>
       <div className="beside">
         <div className="strip">
           <Photo scene="choices" />
@@ -626,15 +671,16 @@ function Friends() {
         </div>
         <Conversation {...talks.choices} />
       </div>
-      <p>Listen for {tap(c.or, 'чи')} again. Marta is offering a choice. You don't need to read the questions yet.</p>
-    </section>
+      <p>
+        Marta puts {tap(c.or, 'чи')} (<i>or</i>) between the two choices. Listen to which one Roman picks each time.
+      </p>
+    </Part>
   );
 }
 
 function How() {
   return (
-    <section id="how">
-      <h2>{tap(c.how)}</h2>
+    <Part id="how" title={<>{tap(c.how)}</>}>
       <div className="beside">
         <Photo scene="outside" />
         <Conversation {...talks.outside} />
@@ -642,8 +688,8 @@ function How() {
       <p>{tap(c.how, 'Як спра́ви?')} — How are things? / How are you?</p> <p>{tap(c.fine, 'До́бре!')} — Fine! / Good!</p>{' '}
       <p>{tap(c.andYou, 'А ти як?')} — And you? (informal, to one person)</p>{' '}
       <p>
-        {tap(c.matter, 'спра́ва')} means a matter or an affair. In {tap(c.how, 'Як спра́ви?')}, {tap(c.affairs, 'спра́ви')} refers to how things
-        are going.
+        {tap(c.matter, 'спра́ва')} means a matter or an affair. In {tap(c.how, 'Як спра́ви?')}, {tap(c.affairs, 'спра́ви')} refers to how
+        things are going.
       </p>
       <Reader lines={[c.matters]} />
       <Drill lines={[c.hello, c.fine]} />
@@ -652,14 +698,14 @@ function How() {
       </p>
       <Cue action="repeat" />
       <Reader lines={[c.fine]} pause />
-      <h3>
+      <Subheading>
         {tap(c.how)} • {tap(c.askFriend)}
-      </h3>
+      </Subheading>
       <PracticePanel title="Choose the reply that fits.">
         <Replies />
       </PracticePanel>
-      <h3>🎙️ {tap(c.i)} …</h3>
-      <div className="beside">
+      <Subheading>🎙️ {tap(c.i)} …</Subheading>
+      <div className="beside reference">
         <Photo scene="wave" />
         <div>
           <ByEar exchange={talks.how.lines[0]} prompt="Greet Marta and say you're fine." />
@@ -669,7 +715,7 @@ function How() {
           </Attempt>
         </div>
       </div>
-    </section>
+    </Part>
   );
 }
 
@@ -677,8 +723,7 @@ function Goodbye() {
   const [heard, set] = useState(false);
   return (
     <>
-      <section id="goodbye">
-        <h2>Goodbye!</h2>
+      <Part id="goodbye" title={<>Goodbye!</>}>
         <div className="beside">
           <Photo scene="leave" />
           <div>
@@ -688,17 +733,15 @@ function Goodbye() {
             ) : (
               <Turn exchange={talks.leave.lines[0]} listenLabel="Goodbye!" hidden onEnd={() => set(true)} />
             )}
-            <p>
-              You'll learn <b lang="uk">Ч</b> next lesson. For now, learn the whole phrase by ear.
-            </p>
+            <p>Andrii and Olena say the same words to each other. Repeat the whole phrase, matching the rhythm of the recording.</p>
             <Cue action="repeat" />
             <Drill lines={[c.goodbye, c.goodbye]} hidden />
           </div>
         </div>
-        <h3>
+        <Subheading>
           <Cue action="listen" />
-        </h3>
-        <p>Which beat is strongest? Count from the beginning of the whole phrase.</p>
+        </Subheading>
+        <p>Which syllable is stressed? Count the syllables from the beginning of the whole phrase.</p>
         <SetWithKey
           count={1}
           model={
@@ -708,62 +751,74 @@ function Goodbye() {
             />
           }
         >
-          <Question number={1} heard={read(c.goodbye)} options={['● ○ ○ ○ ○', '○ ● ○ ○ ○', '○ ○ ● ○ ○', '○ ○ ○ ● ○', '○ ○ ○ ○ ●']} answer={2} />
+          <Question
+            number={1}
+            heard={read(c.goodbye)}
+            options={['● ○ ○ ○ ○', '○ ● ○ ○ ○', '○ ○ ● ○ ○', '○ ○ ○ ● ○', '○ ○ ○ ○ ●']}
+            answer={2}
+          />
         </SetWithKey>
-        <h3>{tap(c.bye)}</h3>
+        <Subheading>{tap(c.bye)}</Subheading>
         <div className="beside">
           <Photo scene="bye" />
           <Conversation {...talks.bye} />
         </div>
-        <p>{tap(c.bye, 'Бува́й!')} — Bye! An informal goodbye to one person.</p> <p>You already know every letter in this extra word.</p>
-        <table>
-          <thead>
-            <tr>
-              <th />
-              <th>Arriving</th>
-              <th>Leaving</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>At registration</th>
-              <td>{tap(c.hello)}</td>
-              <td>{tap(c.goodbye)}</td>
-            </tr>
-            <tr>
-              <th>With a friend</th>
-              <td>{tap(c.hi)}</td>
-              <td>{tap(c.bye)}</td>
-            </tr>
-          </tbody>
-        </table>
-        <Drill lines={[c.hello, c.goodbye]} />
-        <Drill lines={[c.hi, c.bye]} />
-        <h3>
+        <p>{tap(c.bye, 'Бува́й!')} — Bye! An informal goodbye to one person.</p>
+        <p>Compare the greetings and goodbyes the two friends use with the ones you heard at registration.</p>
+        <CoverWords cover="Hide words" uncover="Show words">
+          <table>
+            <thead>
+              <tr>
+                <th />
+                <th>Arriving</th>
+                <th>Leaving</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>At registration</th>
+                <td>{tap(c.hello)}</td>
+                <td>{tap(c.goodbye)}</td>
+              </tr>
+              <tr>
+                <th>With a friend</th>
+                <td>{tap(c.hi)}</td>
+                <td>{tap(c.bye)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <Drill lines={[c.hello, c.goodbye]} />
+          <Drill lines={[c.hi, c.bye]} />
+        </CoverWords>
+        <Subheading>
           <Cue action="listen" />
-        </h3>
+        </Subheading>
         <PracticePanel title="Are the speakers meeting or parting?">
           <Farewells />
         </PracticePanel>
-        <h3>🎙️</h3>
-        <div className="beside">
+        <Subheading>🎙️</Subheading>
+        <div className="beside reference">
           <Photo scene="farewell" />
           <div>
             <ByEar exchange={talks.farewell.lines[0]} prompt="Say goodbye to the organiser." />
             <Attempt>
               <Conversation {...talks.farewell} />
               <p>
-                Did you say the whole phrase, with the strongest beat on <b lang="uk">ба</b>?
+                Did you say the whole phrase and stress the syllable <b lang="uk">ба</b>?
               </p>
             </Attempt>
           </div>
         </div>
-      </section>
-      <section id="stress">
-        <h2>
-          <Cue action="listen" /> • Stress
-        </h2>
-        <PracticePanel title="Tap the stressed vowel in each word. Listen before choosing.">
+      </Part>
+      <Part
+        id="stress"
+        title={
+          <>
+            <Cue action="listen" /> • Stress
+          </>
+        }
+      >
+        <PracticePanel title="Listen to each recording, then tap the stressed vowel.">
           <Stress>
             <Drill lines={[c.matter, c.affairs, c.how]} />
             <p>
@@ -774,7 +829,7 @@ function Goodbye() {
             <Drill lines={[c.good, c.andrii]} pause />
           </Stress>
         </PracticePanel>
-      </section>
+      </Part>
     </>
   );
 }
@@ -784,24 +839,30 @@ function Finish() {
   const [writing, write] = useState(false);
   return (
     <>
-      <section id="describe">
-        <h2>
-          {tap(c.who)} {tap(c.whereShop)}
-        </h2>
+      <Part
+        id="describe"
+        title={
+          <>
+            {tap(c.who)} {tap(c.whereShop)}
+          </>
+        }
+      >
         <p>Your turn to describe the workshop photos. Say a full sentence for each picture before opening the examples.</p> <Describe />{' '}
         <p>
           Check {tap(c.i, 'я')}, {tap(c.friend, 'друг')} / {tap(c.friends, 'дру́зі')}, {tap(c.and, 'і')} and the stress in{' '}
           {tap(c.shop, 'магази́н')}.
         </p>
-      </section>
-      <section id="extra">
+      </Part>
+      <Part
+        id="extra"
+        title={
+          <>
+            {tap(c.whereShop)} {tap(c.whereBread)} • Extra practice
+          </>
+        }
+      >
         <details>
-          <summary>
-            <span lang="uk">Де магази́н? Де хліб?</span> • Extra practice
-          </summary>
-          <p>
-            Want more practice with {tap(c.here, 'тут')} and {tap(c.there, 'там')}? Follow the pointing hand.
-          </p>
+          <summary>Look where Oleh points in each picture. Notice what’s close to him and what’s farther away.</summary>
           <Cue action="read" /> <p>Read both conversations aloud.</p>
           <ReadTalks
             scenes={[
@@ -809,21 +870,32 @@ function Finish() {
               ['inside', talks.inside],
             ]}
           >
-            <p>Check your question intonation and the stress in {tap(c.shop, 'магази́н')}. Did you follow the pointing hand in both pictures?</p>
+            <p>Compare the sound of your questions with Roman’s. Listen for the stress on the last syllable of {tap(c.shop, 'магази́н')}.</p>
           </ReadTalks>
-          <h3>
+          <Subheading>
             {tap(c.here, 'Тут')} / {tap(word(c.there))}
-          </h3>
-          <Photo scene="view" /> <p>Choose the sentence that matches your view.</p> <Replies extra />
+          </Subheading>
+          <div className="reference">
+            <Photo scene="view" />
+            <p>You're standing at the shop entrance. Choose the sentence that matches what you see from there.</p>
+            <Replies extra />
+          </div>
         </details>
-      </section>
-      <section id="event">
+      </Part>
+      <Part
+        id="event"
+        title={
+          !writing &&
+          !start && (
+            <>
+              {tap(c.hello)} {tap(c.myName)}
+            </>
+          )
+        }
+      >
         {!writing &&
           (!start ? (
             <>
-              <h2>
-                {tap(c.hello)} {tap(c.myName)}
-              </h2>
               <p>One last conversation. You're attending a new photography workshop. Speak without looking back at the lesson.</p>
               <button type="button" className="action" onClick={() => begin(true)}>
                 Start
@@ -838,10 +910,10 @@ function Finish() {
               <p>Did you greet the organiser politely, use your own name, ask a question and say goodbye from memory?</p>
             </RolePlay>
           ))}
-        <h3>
+        <Subheading>
           <Cue action="write" />
-        </h3>
-        <p>One last thing. Put the screen aside and write your daytime greeting from memory.</p>
+        </Subheading>
+        <p>Write the polite daytime greeting from memory.</p>
         {!writing ? (
           <button type="button" className="action" onClick={() => write(true)}>
             Write from memory
@@ -870,7 +942,7 @@ function Finish() {
             </button>
           </>
         )}
-      </section>
+      </Part>
     </>
   );
 }
@@ -906,46 +978,49 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
     <div data-trail-post="" data-theme={night ? 'dark' : 'light'} className="learning workshop">
       <Speech files={files} sources={sources} words={vocabulary}>
         <main data-a1-lesson="4">
-          <Progress lesson={4} parts={parts} night={night} toggle={() => toggle(!night)} />
-          <article>
-            <Opening />
-            <Letters />
-            <Names />
-            <Labels />
-            <Pairs />
-            <Friends />
-            <How />
-            <Goodbye />
-            <Notebook />
-            <Finish />
-            <WordList />
-            <footer>
-              <a href="#hello">↑ Back to the start</a>
-              <details>
-                <summary>Recordings and videos</summary>
-                <p>
-                  Letter videos and recordings by <a href="https://www.ukrainianlessons.com/">Anna Ohoiko</a>, © Ukrainian Lessons.{' '}
-                  <a href="https://www.ukrainianlessons.com/terms-and-conditions/">Terms of use</a>
-                </p>
-                <p>
-                  Shtooka Project recordings from Wikimedia Commons by Halia Raptova and Nicolas Vion (
-                  <a href="https://commons.wikimedia.org/wiki/File:Uk-і.ogg">and</a>,{' '}
-                  <a href="https://commons.wikimedia.org/wiki/File:Uk-слово.ogg">word</a>) and Zhenia Muzyka and Nicolas Vion (
-                  <a href="https://commons.wikimedia.org/wiki/File:Uk-Андрій.ogg">Andrii</a>,{' '}
-                  <a href="https://commons.wikimedia.org/wiki/File:Uk-Олена.ogg">Olena</a>). Converted to MP3 under{' '}
-                  <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.
-                </p>
-                <p>
-                  <a href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Марта.wav">Marta</a> by Tohaomg, Lingua Libre,
-                  converted to MP3 from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                </p>
-                <p>
-                  Computer voices Achernar, Puck, Leda, Achird and Autonoe from{' '}
-                  <a href="https://ai.google.dev/gemini-api/docs/speech-generation">Google Gemini</a>.
-                </p>
-              </details>
-            </footer>
-          </article>
+          <Progress lesson={4} parts={parts} night={night} toggle={() => toggle(!night)}>
+            <article>
+              <Welcome />
+              <Letters />
+              <Names />
+              <Labels />
+              <Pairs />
+              <Friends />
+              <How />
+              <Goodbye />
+              <Notebook />
+              <Finish />
+              <WordList />
+              <footer>
+                <a href="#hello">↑ Back to the start</a>
+                <details>
+                  <summary>Recordings and videos</summary>
+                  <p>
+                    Letter videos and recordings by <a href="https://www.ukrainianlessons.com/">Anna Ohoiko</a>, © Ukrainian Lessons.{' '}
+                    <a href="https://www.ukrainianlessons.com/terms-and-conditions/">Terms of use</a>
+                  </p>
+                  <p>
+                    Shtooka Project recordings from Wikimedia Commons by Halia Raptova and Nicolas Vion (
+                    <a href="https://commons.wikimedia.org/wiki/File:Uk-і.ogg">and</a>,{' '}
+                    <a href="https://commons.wikimedia.org/wiki/File:Uk-слово.ogg">word</a>) and Zhenia Muzyka and Nicolas Vion (
+                    <a href="https://commons.wikimedia.org/wiki/File:Uk-Андрій.ogg">Andrii</a>,{' '}
+                    <a href="https://commons.wikimedia.org/wiki/File:Uk-Олена.ogg">Olena</a>). Converted to MP3 under{' '}
+                    <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.
+                  </p>
+                  <p>
+                    <a href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Марта.wav">Marta</a> by Tohaomg, Lingua Libre,
+                    converted to MP3 from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                    .
+                  </p>
+                  <p>
+                    Computer voices Achernar, Puck, Leda, Achird and Autonoe from{' '}
+                    <a href="https://ai.google.dev/gemini-api/docs/speech-generation">Google Gemini</a>.
+                  </p>
+                </details>
+                <LessonEnd message="End of lesson 4." {...next} />
+              </footer>
+            </article>
+          </Progress>
         </main>
       </Speech>
     </div>

@@ -1,3 +1,4 @@
+import { Part, Subheading } from '../../../../trail-post/lesson/Progress';
 import { Fragment, useState, type ReactNode } from 'react';
 import { BlankPad, Joined, Trace, Writing } from '../../../../trail-post/lesson/LetterPractice';
 import { Attempt } from '../../../../trail-post/lesson/Practice';
@@ -21,12 +22,14 @@ export function Pen({
   upper,
   pair,
   text,
+  guidance,
   more = [],
   children,
 }: {
   upper?: string;
   pair?: string;
   text: string;
+  guidance?: string;
   more?: string[];
   children?: ReactNode;
 }) {
@@ -36,6 +39,7 @@ export function Pen({
   return (
     <div className="writing">
       <Cue action="write" />
+      {guidance && <p>{guidance}</p>}
       <details name="writing" onToggle={(event) => set(event.currentTarget.open)}>
         <summary lang="uk">{text}</summary>
         {open && (
@@ -66,19 +70,26 @@ export function Notebook() {
   const [mark, set] = useState('');
   const [checked, check] = useState(false);
   return (
-    <section id="notebook">
-      <h2>
-        ✍️ <span lang="uk">Б б · З з · Г г · Й й · Я я · ь</span>
-      </h2>
-      <p>You've met all six new letters. Can you recognise them in someone else's handwriting?</p>
+    <Part
+      id="notebook"
+      title={
+        <>
+          ✍️ <span lang="uk">Б б · З з · Г г · Й й · Я я · ь</span>
+        </>
+      }
+    >
+      <p>
+        Compare the printed and handwritten forms of the six letters. Look for the curved mark above <b lang="uk">й</b> and the loop below
+        the line in handwritten <b lang="uk">з</b>.
+      </p>
       <div className="row letter-strip">
         {['Б б', 'З з', 'Г г', 'Й й', 'Я я', 'ь'].map((pair) => (
           <Joined key={pair} text={pair} highlight={pair.slice(-1)} />
         ))}
       </div>
-      <h3>
+      <Subheading>
         <Cue action="read" />
-      </h3>
+      </Subheading>
       <p>Read the five handwritten lines aloud. Then listen and check.</p>
       <ol className="notebook">
         {copy.map((line) => (
@@ -94,7 +105,7 @@ export function Notebook() {
       {checked && (
         <>
           <p>
-            Check the letters you found hardest to recognise. Can you find{' '}
+            Find{' '}
             {Array.from('бзгйяь').map((letter, i) => (
               <Fragment key={letter}>
                 {i === 5 ? ' and ' : i ? ', ' : ''}
@@ -102,8 +113,9 @@ export function Notebook() {
                   {letter}
                 </button>
               </Fragment>
-            ))}
-            ?
+            ))}{' '}
+            in the handwriting. Look for a capital <b lang="uk">Я</b> in the fourth line. Compare any letters you found tricky with the
+            printed text.
           </p>
           {mark && <Joined text={mark === 'я' ? 'Я я' : mark} highlight={mark} />}
         </>
@@ -114,11 +126,10 @@ export function Notebook() {
           Start with <b lang="uk">зі</b>. If the other joins already feel easy, go straight to the words.
         </p>
       </Pen>
-      <h3>
+      <Subheading>
         <Cue action="listen" /> <Cue action="write" />
-      </h3>
-      <PracticePanel title="Write what you hear in cursive.">
-        <p>Each recording plays twice. Leave a space between words. You can omit the stress marks in your notebook.</p>
+      </Subheading>
+      <PracticePanel title="Write what you hear in cursive. You’ll hear each item twice. Leave a space between words. You can omit the stress marks in your notebook.">
         <ol className="dictation">
           {dictation.map((line, i) => (
             <li key={line.id}>
@@ -139,6 +150,6 @@ export function Notebook() {
           ))}
         </Attempt>
       </PracticePanel>
-    </section>
+    </Part>
   );
 }

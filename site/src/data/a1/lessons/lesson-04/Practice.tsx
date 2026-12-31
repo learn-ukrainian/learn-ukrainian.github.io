@@ -1,3 +1,4 @@
+import { Subheading } from '../../../../trail-post/lesson/Progress';
 import { Fragment, useRef, useState, type ReactNode } from 'react';
 import { Attempt, Question, SetWithKey } from '../../../../trail-post/lesson/Practice';
 import { Badge, Conversation, Line, Play, Turn, directions, type Clip, type Exchange } from '../../../../trail-post/lesson/Speech';
@@ -80,7 +81,7 @@ export function Match({ signs = false }: { signs?: boolean }) {
   const photos: Scene[] = signs ? ['shop', 'juice', 'bread'] : ['cat', 'Olena', 'Roman'];
   const labels = signs ? [c.shop, c.juice, c.bread] : [c.kitten, c.olena, c.roman];
   return (
-    <div className="beside">
+    <div className="beside reference">
       <ol className="gallery">
         {photos.map((scene, i) => (
           <li key={scene}>
@@ -98,10 +99,18 @@ export function Match({ signs = false }: { signs?: boolean }) {
         count={3}
         model={
           <>
+            {signs && (
+              <div className="strip">
+                {photos.map((scene, i) => (
+                  <Photo key={scene} scene={scene}>
+                    {tap(labels[i], labels[i].uk.toUpperCase())}
+                  </Photo>
+                ))}
+              </div>
+            )}
             <ol className="key">
               {order.map((i) => (
                 <li key={i}>
-                  {signs && <Photo scene={photos[i]} />}
                   {tap([c.one, c.two, c.three][i], ['Оди́н.', 'Два.', 'Три.'][i])}{' '}
                   {tap(labels[i], signs ? labels[i].uk.toUpperCase() : labels[i].uk)}
                 </li>
@@ -127,7 +136,7 @@ export function ReadTalks({ scenes, children }: { scenes: [Scene, Talk][]; child
     <>
       <ol className="scenes">
         {scenes.map(([scene, talk]) => (
-          <li key={scene}>
+          <li key={scene} className="reference">
             <Photo scene={scene} />
             {checked ? (
               <Conversation {...talk} />
@@ -277,7 +286,8 @@ export function Stress({ children }: { children: ReactNode }) {
   const clip = list[index];
   const text = (index < 5 ? clip.uk.toLowerCase() : clip.uk).replace(/[.!]/g, '');
   const answer = text.indexOf('\u0301') - 1;
-  const done = picked !== undefined;
+  const [shown, show] = useState(false);
+  const done = picked === answer || shown;
   const last = index === list.length - 1;
   return (
     <div className="question" key={index}>
@@ -291,7 +301,11 @@ export function Stress({ children }: { children: ReactNode }) {
                 key={i}
                 aria-pressed={i === picked}
                 data-result={done && i === answer ? 'right' : i === picked ? 'wrong' : ''}
-                onClick={() => pick(i)}
+                disabled={done}
+                onClick={() => {
+                  if (picked !== undefined) show(true);
+                  pick(i);
+                }}
               >
                 {letter}
               </button>
@@ -306,10 +320,27 @@ export function Stress({ children }: { children: ReactNode }) {
           — choose a vowel in <b lang="uk">справи</b>
         </p>
       )}
+      {picked !== undefined && !done && (
+        <div className="feedback" role="status">
+          Try again{' '}
+          <button type="button" onClick={() => show(true)}>
+            Show the answer
+          </button>
+        </div>
+      )}
       {done && (
         <div role="status" className="feedback">
           <strong>{picked === answer ? '✓ Correct' : 'Try again'}</strong>
           <Line clip={clip} text={text} mark="stress" /> — {text[answer]}
+          <button
+            type="button"
+            onClick={() => {
+              pick(undefined);
+              show(false);
+            }}
+          >
+            Retry
+          </button>
           {last ? (
             children
           ) : (
@@ -318,6 +349,7 @@ export function Stress({ children }: { children: ReactNode }) {
               className="action"
               onClick={() => {
                 pick(undefined);
+                show(false);
                 go(index + 1);
               }}
             >
@@ -332,11 +364,17 @@ export function Stress({ children }: { children: ReactNode }) {
 
 export function Describe() {
   const scenes: Scene[] = ['group', 'friend', 'duo', 'lunch', 'ask'];
-  const hints = ['Identify yourself.', 'Describe your friend.', 'Identify the pair as friends.', 'Name both things.', 'Point out the shop.'];
+  const hints = [
+    'Identify yourself.',
+    'Describe your friend.',
+    'Identify the pair as friends.',
+    'Name both things.',
+    'Point out the shop.',
+  ];
   const [i, go] = useState(0);
   const lines = talks.describe.lines;
   return (
-    <div className="beside" key={i}>
+    <div className="beside reference" key={i}>
       <Photo scene={scenes[i]} />
       <div>
         <Turn
@@ -402,8 +440,8 @@ export function RolePlay({ final = false, children }: { final?: boolean; childre
   const [title, scene, exchange, hint] = steps[i];
   return (
     <div key={i}>
-      <h3>{title}</h3>
-      <div className="beside">
+      <Subheading>{title}</Subheading>
+      <div className="beside reference">
         <Photo scene={scene} />
         <div>
           {final && i === 4 && <p>You need some bread and juice. Ask before you leave.</p>}
