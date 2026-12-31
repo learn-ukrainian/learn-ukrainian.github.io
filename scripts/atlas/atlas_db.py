@@ -315,8 +315,9 @@ def _insert_verified_synonym_relations(
     cur: sqlite3.Cursor,
     verdicts_path: Path,
     projected: set[str],
+    reviewed: dict[str, set[str]],
 ) -> dict[str, int]:
-    """Insert deterministic symmetric edges from approved synonym verdicts."""
+    """Resolve approved pairs subject to each article's directed review."""
     pairs, self_pairs_skipped = _load_verified_synonym_pairs(verdicts_path)
     targets_by_lemma = _relation_targets_by_lemma(cur)
     rows: set[tuple[str, str, str, str]] = set()
@@ -332,8 +333,10 @@ def _insert_verified_synonym_relations(
             for b_slug in b_targets:
                 if a_slug == b_slug:
                     continue
-                rows.add((a_slug, b_slug, "synonym", "verified"))
-                rows.add((b_slug, a_slug, "synonym", "verified"))
+                if a_slug not in reviewed or b in reviewed[a_slug]:
+                    rows.add((a_slug, b_slug, "synonym", "verified"))
+                if b_slug not in reviewed or a in reviewed[b_slug]:
+                    rows.add((b_slug, a_slug, "synonym", "verified"))
 
     # The pair list names lemmas, not the selected reading. Preserve the other direction.
     rows = {row for row in rows if row[0] not in projected}
@@ -395,7 +398,7 @@ def migrate_manifest(
     curated_aliases_path: Path = DEFAULT_CURATED_ALIASES,
 ) -> dict[str, int]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    from scripts.lexicon.article_evidence import project_article
+    from scripts.lexicon.article_evidence import legacy_synonym_review, project_article
     from scripts.lexicon.source_attribution import withhold_legacy_soviet_citations
 
     guard_card_inventory(manifest)
@@ -419,11 +422,15 @@ def migrate_manifest(
     # Legacy search uses ID-only evidence for browse flags and parent checks.
     # Keep it in the index, never in the payload either article adapter reads.
     search_cards: dict[int, list[Any]] = {}
+    reviewed: dict[str, set[str]] = {}
     for entry in manifest.get("entries", []):
         projected, report = withhold_legacy_soviet_citations(entry)
         if "stage_a_descriptions" not in manifest:
             if "card_id" not in entry:
                 projected = project_article(projected)
+                if legacy_synonym_review(projected):
+                    section = projected["sections"].get("synonyms") or {}
+                    reviewed[projected["url_slug"]] = {_relation_lemma_key(term) for term in section.get("items", [])}
             block = projected.get("enrichment") or {}
             cards = block.get("definition_cards") or []
             visible = [
@@ -605,7 +612,7 @@ def migrate_manifest(
             counts["enrichment"] += 1
 
     if not originals:
-        counts.update(_insert_verified_synonym_relations(cur, synonym_verdicts_path, set(seals)))
+        counts.update(_insert_verified_synonym_relations(cur, synonym_verdicts_path, set(seals), reviewed))
 
     # Curated aliases and spelling variants
     curated_alias_rows = _load_curated_aliases(curated_aliases_path) if not originals else []

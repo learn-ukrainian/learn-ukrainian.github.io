@@ -8240,3 +8240,165 @@ def test_offline_reviewed_synonyms_do_not_transfer_across_readings(monkeypatch):
     _run_enrich_entry(monkeypatch, entry, offline=True, cache={})
     _drive_enrich_entry(entry)
     assert "synonyms" not in entry.get("sections", {})
+
+
+def _legacy_article(word, pos, items, source="curated standard alternatives", **fields):
+    synonyms = {"source": source, "items": items}
+    return {
+        "lemma": word, "url_slug": word, "pos": pos, "enrichment_version": 2,
+        "sections": {"synonyms": synonyms},
+        "enrichment": {"synonyms": synonyms, "sources": [source, "VESUM"], **fields},
+    }
+
+
+def test_directed_links_and_footer_must_not_survive_in_legacy_copies():
+    from scripts.lexicon.article_evidence import project_article
+
+    cleaners = ["пилосмок", "пилотяг", "порохотяг"]
+    for word, pos, terms, source in [
+        *((word, "noun", [t for t in cleaners if t != word], "curated standard alternatives") for word in cleaners),
+        ("перемкнути", "verb", ["переключити"], "curated"),
+        ("переключити", "verb", ["перемкнути"], "curated standard alternatives"),
+        ("просвітительський", "adjective", ["просвітницький"], "curated standard alternatives"),
+        ("стосовно", "preposition", ["щодо"], "curated authentic synonyms"),
+        ("стрілок", "noun", ["стрілець"], "curated standard alternatives"),
+    ]:
+        entry = _legacy_article(word, pos, terms, source)
+        projected = project_article(entry)
+        assert "synonyms" not in projected["sections"]
+        assert "synonyms" not in projected["enrichment"]
+        assert projected["enrichment"]["sources"] == ["VESUM"]
+        assert entry["sections"]["synonyms"]["items"] == terms
+    for word, pos, keep, drop, source in (
+        ("сфера", "noun", "галузь", ["область"], "curated authentic synonyms"),
+        ("область", "noun:f", "ареал", ["сфера", "ділянка"], "curated standard alternatives"),
+    ):
+        entry = _legacy_article(word, pos, [keep, *drop], source)
+        entry["enrichment"]["sources"] = [f"other + relation_pairs/synonym_verdicts: corpus relation pair → {drop[0]}"]
+        projected = project_article(entry)
+        assert projected["sections"]["synonyms"]["items"] == [keep]
+        assert projected["enrichment"]["sources"] == ["other"]
+
+
+def test_restored_or_limited_members_keep_their_own_context_and_other_items():
+    from scripts.lexicon.article_evidence import project_article
+
+    for entry, term, context in (
+        (_legacy_article("відчиняти", "verb:impf", ["прочиняти"], "curated authentic synonyms"),
+         "відкривати", "дверей"),
+        (_legacy_article("кримчанин", "noun", ["кримець", "мешканець Криму"]), "кримець", "2"),
+        (_legacy_article("значить", "verb", ["отже"]), "отже", "вставн."),
+    ):
+        article = project_article(entry)
+        section = article["sections"]["synonyms"]
+        assert section["items"] == (["прочиняти", term] if term == "відкривати" else [term])
+        assert [m["lemma"] for g in section["synsets"] for m in g["members"]] == section["items"]
+        assert context in section["synsets"][-1]["gloss"]["text"]
+        assert project_article(article) == article
+
+
+def test_unproved_dictionary_labels_must_not_migrate_to_definition_cards_or_footer():
+    from scripts.lexicon.article_evidence import project_article
+
+    for word in ("пилосмок", "пилотяг", "порохотяг"):
+        entry = _legacy_article(word, "noun", [], meaning={"source": "СУМ-20 / ВТС", "definitions": ["false"]},
+                                definition_cards=[{"id": "sum20", "source": "СУМ-20", "definitions": ["false"]}],
+                                sources=["СУМ-20", "ВТС", "VESUM"], morphology={"source": "VESUM"})
+        block = project_article(entry)["enrichment"]
+        assert "false" not in str(block)
+        assert "СУМ-20" not in block["sources"]
+        assert block["morphology"] == {"source": "VESUM"}
+        assert ("ВТС" in str(block)) == (word == "пилосмок")
+
+
+def test_legacy_warning_cannot_reappear_through_translation_example_or_level():
+    from scripts.lexicon.article_evidence import project_article
+
+    for word, pos, source in (("кримчанин", "noun", "Культура слова"), ("переключити", "verb", "UA-GEC")):
+        entry = _legacy_article(word, pos, [], sources=[source, "VESUM"],
+                                translation={"en": ["Russian calque"]}, cefr={"level": "B2", "source": source},
+                                literary_attestation={"source": source, "text": "unsupported quotation"})
+        entry.update(gloss="example (Russian calque; standard Ukrainian: ...)", calque_warning={"is_calque": True},
+                     heritage_status={"classification": "calque", "calque_warning": {"standard_alternatives": []}})
+        article = project_article(entry)
+        assert "Russian calque" not in str(article)
+        assert "unsupported quotation" not in str(article)
+        assert "cefr" not in article["enrichment"]
+        assert not article.get("calque_warning")
+        assert article["heritage_status"]["vesum_attested"]
+
+
+def test_archaic_form_keeps_attestation_without_a_level_or_extra_counted_link():
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = _legacy_article("глагол", "noun", ["дієслово", "слово", "мова", "річ"],
+                            cefr={"source": "estimated (GRAC frequency)", "level": "C1"})
+    entry.update(calque_warning={"is_calque": True},
+                 heritage_status={"classification": "calque", "calque_warning": {"standard_alternatives": []}})
+    article = project_article(entry)
+    assert article["heritage_status"]["classification"] == "authentic-archaism"
+    assert "cefr" not in article["enrichment"]
+    section = article["sections"]["synonyms"]
+    assert sorted(section["items"]) == ["мова", "слово"]
+    assert len(section["items"]) == sum(len(g["members"]) for g in section["synsets"])
+
+
+def test_migration_must_not_reinsert_withdrawn_links_from_symmetric_verdicts(tmp_path):
+    from scripts.atlas.atlas_db import migrate_manifest
+
+    entries = [
+        _legacy_article("сфера", "noun", ["галузь"], "curated authentic synonyms"),
+        _legacy_article("область", "noun:f", ["сфера"]),
+        _legacy_article("галузь", "noun", ["сфера"]),
+    ]
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"entries": entries}))
+    verdicts = tmp_path / "pairs.yaml"
+    verdicts.write_text(json.dumps({"approved": [
+        {"a": "сфера", "b": term, "polarity": "synonym"} for term in ("галузь", "область")
+    ]}))
+    db = tmp_path / "atlas.db"
+    migrate_manifest(manifest, db, synonym_verdicts_path=verdicts)
+    with sqlite3.connect(db) as conn:
+        assert set(conn.execute("SELECT slug, related_slug FROM related_entries")) == {
+            ("сфера", "галузь"), ("галузь", "сфера"),
+        }
+
+
+def test_replacing_false_credits_does_not_expose_course_fallback_or_another_lemma():
+    from scripts.lexicon.article_evidence import project_article
+
+    cleaner = _legacy_article("пилотяг", "noun", ["пилосмок"], meaning={"source": "СУМ-20 / ВТС"},
+                              literary_attestation={"source": "textbooks",
+                                                   "chunk_id": "6-klas-tekhnolohii-bilenko-2023_s0206"})
+    block = project_article(cleaner)["enrichment"]
+    assert block["meaning"]["definitions"]
+    assert block["literary_attestation"]["chunk_id"] == block["meaning"]["chunk_id"]
+    shooter = _legacy_article("стрілок", "noun", ["стрілець"],
+                              definition_cards=[{"id": "grinchenko", "definitions": ["«стрілка»"]}],
+                              translation={"source": "dmklinger (base form стрілка)", "en": ["arrow"]})
+    article = project_article(shooter)
+    assert "стрілка" not in str(article)
+    assert "рідко" in str(article["enrichment"]["meaning"]["definitions"])
+
+
+def test_scoped_v2_review_survives_offline_reenrichment_and_cache_backfill(monkeypatch):
+    entry = _legacy_article("область", "noun:f", ["сфера", "ареал"])
+    _run_enrich_entry(monkeypatch, entry, offline=True, cache={})
+    _drive_enrich_entry(entry)
+    assert entry["sections"]["synonyms"]["items"] == ["ареал"]
+    assert entry["gate_provenance"]["synonyms"] == "rejected"
+
+    cached = _legacy_article("перемкнути", "verb", ["переключити"], "curated")
+    enrich_manifest_module.apply_cached_synsets({"entries": [cached]})
+    assert "synonyms" not in cached["sections"]
+    assert "synonyms" not in cached["enrichment"]
+
+
+def test_withdrawn_definition_is_not_a_heritage_witness():
+    from scripts.lexicon.article_evidence import project_article
+
+    entry = _legacy_article("порохотяг", "noun", ["пилотяг"], meaning={"source": "СУМ-20 / ВТС"})
+    witness = {"source": "textbook", "ref": "6-klas-tekhnolohiyi-bilenko-2023_s0202"}
+    entry["heritage_status"] = {"attestations": [witness, {"source": "sum20", "ref": "СУМ-20"}]}
+    assert project_article(entry)["heritage_status"]["attestations"] == [witness]
