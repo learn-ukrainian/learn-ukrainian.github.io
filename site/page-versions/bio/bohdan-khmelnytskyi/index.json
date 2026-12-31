@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/bohdan-khmelnytskyi",
   "selected": {
-    "version": "draft of 1.2",
+    "version": "1.2",
     "date": "2026-12-31",
     "change": "Додали цитату Грушевського, уточнили, що угоди передбачали реєстр на 40 і 20 тисяч козаків, та пояснили слово «господар».",
-    "sha256": "0ae11b7352021e4ef42d9ab5450c55661d49fc7bdd984a5a395316f2b860259f"
+    "sha256": "0ae11b7352021e4ef42d9ab5450c55661d49fc7bdd984a5a395316f2b860259f",
+    "proof": {
+      "head": "7976ed7f020a8e38229f968f7cd1e752ee6e9d03",
+      "sha256": "52822a2fa8fd6dd6cc46b78138e26b81f2f3d08406ddac5974a941f9f6b504e0",
+      "inputs_sha256": "f5b35b778cf668f7ea91f2587cace7ed84891ea470b53f4232a92ce1ad37440f"
+    }
   },
   "kept": [
     {

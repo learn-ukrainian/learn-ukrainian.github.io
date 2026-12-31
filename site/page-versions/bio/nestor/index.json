@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/nestor",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Спростили виклад, уточнили джерела й дати, питання авторства, згадку в Патерику й припущення про переписування в Острозі.",
-    "sha256": "2fd9a97df1e4c3ffcce411d903089baf1a4ab5f5e1dd1a3c69ba573a7d5afa24"
+    "sha256": "2fd9a97df1e4c3ffcce411d903089baf1a4ab5f5e1dd1a3c69ba573a7d5afa24",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "a18a770f5dd3c15f9573a6043d4652bbb951a3edabbc91d92e767015c5ce93f9",
+      "inputs_sha256": "45c61dc664b4ce8ada87c0090f098f187a212b9e2b14870bb356ab38a8cfd903"
+    }
   },
   "kept": [
     {

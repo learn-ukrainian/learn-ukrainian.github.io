@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/ivan-vyhovskyi",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Зіставили дати обрання Виговського в Чигирині, зазначили, яку вважають хибною, і пояснили слова «воєвода» та «старшина».",
-    "sha256": "71093f4123aab152ae1e1c0f087a18f301b665778de9df5aaa76b9ffe2bc3355"
+    "sha256": "71093f4123aab152ae1e1c0f087a18f301b665778de9df5aaa76b9ffe2bc3355",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "2775df2355915442e9183f7ba4b3d1e0679c268f66b3127751b994c31666f3e4",
+      "inputs_sha256": "8de58856e3441939cc1273bab496c78bad8a5a4954915e70ebe51a2dee0332de"
+    }
   },
   "kept": [
     {

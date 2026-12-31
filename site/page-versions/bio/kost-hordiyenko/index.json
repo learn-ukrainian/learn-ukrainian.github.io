@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/kost-hordiyenko",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили, що згадка походить з угоди 1710 року, а переклад 1991 року вміщено у виданні 2011 року.",
-    "sha256": "8a7da6035f1dde54b10130fc25343f880c04a88a2efd662a6bcdf2f49a5191c5"
+    "sha256": "8a7da6035f1dde54b10130fc25343f880c04a88a2efd662a6bcdf2f49a5191c5",
+    "proof": {
+      "head": "00e397c02f1861c7424257c31580bc071956355b",
+      "sha256": "2775df2355915442e9183f7ba4b3d1e0679c268f66b3127751b994c31666f3e4",
+      "inputs_sha256": "4e319c3bbd8c3e44cccea5374b7a7f7958d1339f6068079129e5ea4dfe7ba514"
+    }
   },
   "kept": [
     {

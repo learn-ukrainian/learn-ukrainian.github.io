@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/dmytro-vyshnevetskyi",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Уточнили місця і підписи, напад на Очаків із загоном Ржевського, відхід із замку й присягу, пояснили титули й додали джерела.",
-    "sha256": "5ded887b67ab4b76463e09a08aaf325b311786acec5a50da3493f7f4c619f1a4"
+    "sha256": "5ded887b67ab4b76463e09a08aaf325b311786acec5a50da3493f7f4c619f1a4",
+    "proof": {
+      "head": "7976ed7f020a8e38229f968f7cd1e752ee6e9d03",
+      "sha256": "f427e55e5487b3b82b3f39b42b922966604366af84f13207d0cfea94e118e30f",
+      "inputs_sha256": "0ec8f55d45ce974a59d707a0a040aa186db31efb2553c7d44331e642ef626314"
+    }
   },
   "kept": [
     {

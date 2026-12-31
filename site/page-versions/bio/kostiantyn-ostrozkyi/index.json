@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/kostiantyn-ostrozkyi",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-31",
     "change": "Скоротили виклад про полон і присягу, зазначили, що число визволених невідоме, й уточнили примітки про військо й дітей.",
-    "sha256": "46ff63ed8bf3eeee8da01a8eb76ac1b1abdbb2f2e2943211532a8b7bdde43f1f"
+    "sha256": "46ff63ed8bf3eeee8da01a8eb76ac1b1abdbb2f2e2943211532a8b7bdde43f1f",
+    "proof": {
+      "head": "7976ed7f020a8e38229f968f7cd1e752ee6e9d03",
+      "sha256": "f427e55e5487b3b82b3f39b42b922966604366af84f13207d0cfea94e118e30f",
+      "inputs_sha256": "976fb76a738b1b9e7c4469c9f58d6e76f732b9a9716b5279a26ca3c6a6d68b19"
+    }
   },
   "kept": [
     {
