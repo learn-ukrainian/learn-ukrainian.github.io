@@ -194,6 +194,8 @@ class StressContext:
         parts = set(tag_parts(tags or ""))
         if parts & {"m", "f", "n"}:
             parts.add("s")  # VESUM past and adjective genders imply the singular ULIF prints
+        if "impers" in parts:
+            parts.add("past")  # ULIF prints «да́но» as past + impers, VESUM as impers alone
         if "numr" in parts and "p" in parts and not (parts & {"m", "f", "n"}):
             # Plural-only numerals («два» → «двома») print identical oblique forms per gender in ULIF.
             parts |= {"m", "f", "n"}

@@ -13,6 +13,10 @@ const ALLOWED_DICTIONARY_TABLES = new Set([
   'sum20_mirror_articles',
   'slovnyk_me_entries',
 ]);
+/** Forms after a preposition («до ме́не»), printed by the source that the rule names. */
+const PREPOSITIONAL_RULES = new Set(['ulif_prepositional_variant', 'pravopys_2019_109']);
+/** ULIF does not print this slot: an optional form is shown unmarked with a note, a required one is refused. */
+export const A1_V9_STRESS_NOT_ATTESTED = 'unresolved:ulif_slot_omitted';
 const SHA256_RE = /^[0-9a-f]{64}$/;
 
 export class A1V9SiteCardError extends Error {
@@ -36,6 +40,8 @@ export interface A1V9FormItem {
 export interface A1V9TableCell {
   state: 'attested' | 'synthesized' | 'absent' | 'empty';
   forms: A1V9FormItem[];
+  /** Exported only for a cell that holds a form without an attested stress. */
+  obligation?: string;
 }
 
 export interface A1V9TableRow {
@@ -80,12 +86,21 @@ export interface A1V9OtherSense {
   definition_locator: string;
 }
 
+/** The word that a printed definition points to («Те саме, що …»), with the meaning found in its own article. */
+export interface A1V9MeaningReference {
+  target: string;
+  number: number | null;
+  definition: string;
+  definition_locator: string;
+  definition_sha256: string;
+  source: { table: string; label: string; id: number };
+}
+
 export interface A1V9SiteCard {
   card_id: string;
   slug: string;
   headword: string;
   display_headword: string;
-  cefr: string;
   lesson: number | null;
   grammar: {
     pos: string | null;
@@ -118,6 +133,7 @@ export interface A1V9SiteCard {
       partition: string;
     };
     other_senses: A1V9OtherSense[];
+    reference?: A1V9MeaningReference;
   };
   examples: A1V9Example[];
   forms: {
@@ -158,6 +174,8 @@ export interface A1V9SiteCardsDoc {
   decision_files: string[];
   cards: A1V9SiteCard[];
   linked_forms?: A1V9LinkedForm[];
+  /** Decided cards that lack a source. They have no page; the list is for the people who repair them. */
+  refused?: Array<{ card_id: string; word: string; reason: string }>;
 }
 
 /** An inflected form that shares its spelling with another entry. It is an alias, never a card. */
@@ -196,6 +214,9 @@ function isPositiveInt(value: unknown): value is number {
 function isSha256(value: unknown): value is string {
   return typeof value === 'string' && SHA256_RE.test(value);
 }
+
+export const isA1V9PrepositionalForm = (item: A1V9FormItem) =>
+  item.origin === 'synthesized' && PREPOSITIONAL_RULES.has(item.rule ?? '') && isNonEmptyString(item.condition);
 
 /** Validate that one exported A1 v9 card retains verified sources for every field. */
 export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
@@ -241,6 +262,20 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
       isSha256(meaning.source.sha256),
     'meaning_source_missing',
   );
+
+  if (meaning.reference !== undefined) {
+    const { reference } = meaning;
+    assertCondition(
+      isNonEmptyString(reference?.target) &&
+        isNonEmptyString(reference.definition) &&
+        isNonEmptyString(reference.definition_locator) &&
+        isSha256(reference.definition_sha256) &&
+        ALLOWED_DICTIONARY_TABLES.has(reference.source?.table) &&
+        isNonEmptyString(reference.source.label) &&
+        isPositiveInt(reference.source.id),
+      'meaning_reference_source_missing',
+    );
+  }
 
   // Example provenance and independent approval
   assertCondition(Array.isArray(card.examples) && card.examples.length > 0, 'example_source_missing');
@@ -310,11 +345,16 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
           assertCondition(isNonEmptyString(item?.plain) && isNonEmptyString(item?.display), 'forms_source_missing');
           if (cell.state === 'attested') {
             attestedForms += 1;
-            assertCondition(item.origin === 'vesum' && isPositiveInt(item.vesum_form_id), 'forms_source_missing');
+            assertCondition(
+              (item.origin === 'vesum' && isPositiveInt(item.vesum_form_id)) || isA1V9PrepositionalForm(item),
+              'forms_source_missing',
+            );
           } else {
             assertCondition(item.origin === 'synthesized' && isNonEmptyString(item.rule), 'forms_source_missing');
           }
-          if (item.stress_state !== 'none') {
+          if (item.stress_state === A1_V9_STRESS_NOT_ATTESTED) {
+            assertCondition(cell.obligation === 'optional', 'form_stress_source_missing');
+          } else if (item.stress_state !== 'none') {
             assertCondition(
               item.stress_state === 'marked' &&
                 Array.isArray(item.stress_evidence) &&
