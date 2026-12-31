@@ -41,13 +41,24 @@ describe('lesson 1 pen paths', () => {
 
   it('joins capital Т from the third leg without drawing a slash from its roof', () => {
     const [, , leg, roof] = layout('Т').strokes;
-    for (const pair of ['Та', 'То', 'Ту', 'Тм', 'Тк', 'Тт']) {
+    for (const pair of ['Та', 'То']) {
       const { strokes } = layout(pair);
       expect(landings(strokes[3].d), pair).toEqual(landings(roof.d));
       const joined = landings(strokes[2].d);
       const tail = landings(leg.d);
       expect(joined.slice(0, tail.length), pair).toEqual(tail);
       expect(joined.length, pair).toBeGreaterThan(tail.length);
+    }
+  });
+
+  it('finishes the roof before starting a high join or low hook from the foot of Т', () => {
+    const capital = layout('Т').strokes;
+    const foot = landings(capital[2].d).at(-1);
+    for (const word of ['Ту', 'Тм', 'Тк', 'Тт', 'Тут']) {
+      const { strokes } = layout(word);
+      expect(strokes.slice(0, 4), word).toEqual(capital);
+      expect(strokes[4].start, word).toEqual(foot);
+      expect(strokes.length, word).toBe(4 + layout(word.slice(1)).strokes.length);
     }
   });
 
