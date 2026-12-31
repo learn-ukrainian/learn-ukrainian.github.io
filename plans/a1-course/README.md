@@ -124,30 +124,35 @@ The closing reader records a reason when the share falls below the lowest limit.
 
 ## Computer voices
 
-Look first for a recording by Anna Ohoiko, then on Wikimedia Commons, and use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation) only if neither has a suitable recording.
+Use a person’s recording first, then keep one voice per person, so a phrase on its own plays the person’s recording even if a character says the same words in a conversation (decided by the course owner on 31 December 2026).
+Keep and reuse good recordings. Look first for Anna Ohoiko, then for a speaker on Wikimedia Commons.
+Next reuse our own earlier take on `gemini-2.5-pro-preview-tts` or `gemini-3.1-flash-tts-preview` if it passed the checks.
 For the sound of a single letter, use only Anna Ohoiko’s recordings.
-Keep each phrase in one unbroken take and trim silence only at the start and end.
 
-In lessons 1–9, give each person one voice and one model for the whole lesson. Use both for every conversation and single line, including the part marked “You”.
-From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. A new voice has an empty `reference` until the first lesson with it lands; that lesson fills it. Leave a choice open until the listening test settles it.
-Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
-The storyteller uses Leda. A person must check Leda’s lines in the text, where the check cannot tell the reader from someone in the story.
-Nazar is Achird and Olha has a voice made for this course, both on `gemini-3.8-flash-tts`. The credit of such a voice says “made for this course”; the registers carry its identifier. Gacrux sounds like a man on the 3.8 models.
-Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
-Mariia and Vira speak with Achernar, because they never meet in a scene. Olena speaks with Autonoe, Nina and the editor with Gacrux, Mum with Leda. Andrii, Dad and the other men without a voice of their own speak with Puck.
-Lessons 1–9 keep their earlier voices for Mariia, Vira and Olena until their next edition.
-Use neither Sulafat nor Zephyr for a new recording. A person whose voice is still open, an empty cell in `persons.tsv`, needs one before the first recording.
-Do not put Gacrux and Leda together in a new scene: in most takes they cannot be told apart. Do not put Gacrux and Sulafat together in a longer one.
-Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. In a scene with Gacrux, use Achernar or Autonoe for an unnamed “You”, visitor or child, whichever nobody else in the scene has. Use Leda for an unnamed “You” speaking to Puck.
-When Nina must speak with Andrii, order three whole takes and have the listener choose.
-[Google lists 30 January 2027](https://aistudio.google.com/docs/deprecations#audio-preview-models) as the earliest shutdown for the 2.5 preview TTS models.
+For every new recording, use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation) with `gemini-3.8-flash-tts` for both the people in the story and the reader.
+Put the directions in the `style` field of the speech metadata, never in the spoken text.
+Keep `gemini-3.8-flash-lite-tts` only for the short, plain reader phrases already chosen. Make no new recordings with it.
+We no longer use `gemini-2.5-flash-preview-tts`. Keep its recordings only until a better one is ready.
+[Google lists 30 January 2027](https://aistudio.google.com/docs/deprecations#audio-preview-models) as the earliest shutdown for the 2.5 and 3.1 preview speech models. It gives no date for either 3.8 speech model.
+
+**One line, one take.** Record a line again only for a proven fault. Never order several takes in advance.
+Keep each phrase unbroken and trim silence only at the start and end.
+
+Give each person, including “You”, one computer voice and keep that person on the same model.
+Lessons 1 to 9 use Achernar for Marta and Nina, Achird for Roman, Puck for Oleh, Andrii and Maks, Autonoe for Olena and Leda for Emma and the reader.
+For Nina, [persons.tsv](persons.tsv) gives Gacrux from lesson 10.
+Olha has no line in lessons 1 to 9. Choose her voice with lesson 10.
+
+From lesson 10 on, follow `persons.tsv` whenever a person returns. For a new voice, give the first lesson it applies to and add a sample file under `site/public` to `reference` when that lesson lands.
+The credit of a voice made for this course says “made for this course”. The registers carry its identifier.
+Have a person check Leda’s lines against the text to tell the reader from someone in the story.
+Use neither Sulafat nor Zephyr for a new recording. Keep Gacrux and Leda apart in a new scene.
+In a scene with Gacrux, use Achernar or Autonoe for an unnamed “You”, visitor or child, whichever nobody else in the scene has. Use Leda for an unnamed “You” speaking to Puck.
 
 To tell two people in a scene apart with your eyes closed, choose voices at least three semitones
 apart or a man and a woman. Do not count on Gacrux being lower than Leda: of 118 takes only one in four
 passes the check of two voices. Zephyr and Leda have the same pitch.
-Use a new voice only after the course owner has heard a sample. Add the choice to `persons.tsv`
-before ordering a batch. Each line should sound warm and alive. Request another take if it
-sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1.
+Use a new voice only after the course owner has heard a sample. Each line should sound warm and alive. Never use HolosTTS for A1.
 
 | Person | Start the style instruction with this sentence |
 | --- | --- |
@@ -171,11 +176,11 @@ or “Ask with a hint of surprise.” Finish with the shared instruction below.
 
 Follow the [ordering instructions](../../docs/runbooks/computer-voice.md#2-order-a-whole-conversation) to prepare the scene or `lines.json`.
 Use the [listening checklist](../../docs/runbooks/computer-voice.md#4-check-each-take) before installation. Keep the lesson’s spelling, stress marks and punctuation
-in a separate text field. For a question and its answer on one button, one reader says both with a short pause.
+in the `text` field. For a question and its answer on one button, one reader says both with a short pause.
 
 Keep a `recordings.tsv` beside `voices.tsv` in the plan folder for the lesson that owns the MP3.
 After installing the files, run `.venv/bin/python -m scripts.a1_course.recordings add recorded.jsonl --take TAKE.wav`
-for each chosen take. It registers standalone phrases, whole conversations and their cut lines.
+for each accepted take. It registers standalone phrases, whole conversations and their cut lines.
 Write a two-speaker credit as `computer-Leda and computer-Puck`, in speaking order, in the lesson data and any matching
 `voices.tsv` row. Find the recordings of one model with `list --model NAME`.
 Before ordering, read the learner’s part aloud. Does it use the words the title and picture
@@ -183,18 +188,23 @@ promise and the lesson just taught? A greeting and thanks alone won’t practise
 
 ### A conversation in one take
 
-1. Number the raw takes `NAME-1.wav`, `NAME-2.wav` and so on. The cutter treats a standalone phrase as one line.
+1. Name the raw take `NAME-1.wav`. The cutter treats a standalone phrase as one line.
 2. `python -m scripts.a1_course.takes JOBS.json FOLDER OUT` cuts every take. It needs the letter model that the sound check uses, in the cache of the machine.
 3. The model hears when each letter of the known text is spoken. The cut lies in the longest quiet between two lines, never in a pause inside a line.
 4. `OUT/lesson-NN/` gets the whole take as `conversation-NAME.mp3` and each line as `FILE.mp3`: 24 kHz, 96 kbit/s, speech at −19 dB, one gain for the whole take, up to 60 ms of its own quiet before a line and 200 ms after it. Nothing is joined, stretched or faded.
 5. A take is refused, writes no file and is recorded again when a line or word is missing, doubled or too much, a line is much too short or long, a woman clearly speaks for a man or a man for a woman, or less than 100 ms of quiet lies between two lines. Nobody repairs it by hand.
 6. `OUT/takes.jsonl` says for each take: ok, refused or unclear, why, the cuts, how sure each cut is (0 to 1), the middle pitch of each line, and in `listen` what a person should hear again.
-7. Prefer the good take with fewer doubts and surer cuts unless the ordering rules call for the listener to choose. Use `--take NAME=2` to choose by hand. Refused takes are never used. An unclear take needs a listener’s approval and manual selection.
+7. Never use a refused take. An unclear take needs a listener’s approval and manual selection.
 8. `--listen DIR` packs the takes in use for a listener, up to seven files in a pack, with `lines.md`, which also names the doubts. `--check-cuts` draws `OUT/cuts-1.png` and so on: look at them once.
 9. The program cannot tell two women apart, and it does not judge the tune. Before anybody listens, run `.venv/bin/python -m scripts.a1_course.pairs JOBS.json OUT TAKE.wav`: it says whether two women or two men sound different enough. A man who plays a boy sounds like a woman: it only names such lines for the listener.
 10. The limits were set on 47 drafts of 27 December 2026: it refused the 7 that a listener had found wrong, called 1 unclear and passed 39. In copies of the good ones it found every line taken out (40 of 40) and every line said twice (40 of 40). Of 120 lines in talks of a man and a woman it called 2 unclear and refused none; said by the other person it would refuse 107 of them, call 12 unclear and miss 1. Each talk was judged by weights found without it.
 
 ## How a lesson is made
+
+From lesson 10 on, work in two rounds.
+
+1. Finish the text of all the lessons before recording anything. The author marks what is spoken and by whom and plans the listening exercises from the start.
+2. Add sound to the finished lessons. Reuse recordings in the order given under [Computer voices](#computer-voices) and record only the missing lines. Only the author of the lesson may change a sentence that sounds stiff when spoken.
 
 The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
 its record stops any step that depends on it. Removing a step or making it optional requires a link to the owner's decision.
@@ -215,13 +225,13 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 | 3. Write the text and exercises and build the hidden page using the site's exercise types | Claude Opus |
 | 4. Cut and simplify the English without adding an English sentence. Propose Ukrainian changes and record the edits in `edit-notes.md`. For the closing packet, add a line in the form `English edit word counts: 120 before, 90 after.` Send the lesson back if the English word count rises. | Astra |
 | 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
-| 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
+| 6. Follow [Computer voices](#computer-voices) and check the sound. A model given only a transcript cannot count as a listener. | sound worker |
 | 7. Read the finished page as a teacher, section by section, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
 | 8. Check the Ukrainian against the dictionaries | Sol |
 | 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
 | 10. Check each repair again until the problem is resolved | the reader who raised the point |
 | 11. Review the finished page as a learner on a phone and computer, try every exercise right and wrong, play every recording and give the independent review of record | a different Gemini Neon reviewer |
-| 12. Freeze and publish the lesson after the final reading, once all publication checks pass | publisher |
+| 12. Freeze and publish the lesson with its sound only after the final reading and all publication checks pass | publisher |
 | 13. Check the public page and record the result with `record-live` | Gemini Neon |
 | 14. Read the lesson after it goes public | the owner |
 
@@ -308,18 +318,17 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one, unless an earlier lesson with new letters gave exactly that form with its meaning on a letter card, a word card or in a word list; a position such as “at the end” is no meaning |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
-**New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
-recordings from her site, the publisher’s own unchanged PodorozhiUA files listed by SHA-256 in `PODOROZHI_WHOLE`
-(`scripts/a1_course/sound.py`), a person’s recording on Wikimedia Commons whose row in `voices.tsv` gives the file page
-(`original`), the `speaker` and the address of the `licence`, or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
-cards. In the file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
+**Recordings.** Follow [Computer voices](#computer-voices) for borrowed sounds and first-line cards too.
+Use Anna Ohoiko’s recordings from her site. For Wikimedia Commons, give the file page
+(`original`), the `speaker` and the address of the `licence` in `voices.tsv`. Keep the publisher’s own PodorozhiUA files
+listed by SHA-256 in `PODOROZHI_WHOLE` (`scripts/a1_course/sound.py`) unchanged.
+In the computer file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
 match the published file’s SHA-256. For up to seven words or phrases in one voice, `recordings add` registers
 each line’s `targets` such as `lesson-04/hello.mp3`. Use `--lesson 04` to limit the writes. One button plays one
-unbroken recording. CI keeps the earlier rule only for an unchanged lesson with the same receipt.
+unbroken recording. CI applies its earlier checks only to an unchanged lesson with the same receipt.
 
-**One take.** In a conversation of two or more turns, each computer line comes from the same raw take.
-Cut at the pauses between turns. A button that repeats a line uses its file. If only computer voices say the
-line in the conversations of the page, the button may also play a recording by a person. A human recording needs
+**Conversation lines.** For a new conversation, record the missing computer lines together in one take and cut at the pauses between turns.
+For a phrase on its own, follow the order in [Computer voices](#computer-voices). A person’s recording needs
 no row in the register. A learner repeating the partner’s file keeps the partner’s pitch.
 
 **A file that nothing plays.** Each file in a lesson’s sound folder is played by that lesson or by the built page of
@@ -859,7 +868,8 @@ What the check needs: the lesson stands in `<main>` with its title as the `h1`; 
 
 With `everyWordAloud: true` in the lesson's data, each Ukrainian word or phrase on the page gets a play button by itself if a
 recording in `sounds` has exactly the same words; a question and a statement are different, and a sentence is never put together
-from words. If two recordings have the same words, the one with the same final mark plays, otherwise the first one in `sounds`.
+from words. Put the preferred recording first in `sounds` and match the final mark. The button plays the first match
+with that mark, or the first match in `sounds` if neither has it.
 A phrase that the speaker leaves open, such as «Мене́ зва́ти …», gets its button if the recording's text ends with “…” too;
 otherwise the page takes the “…” for a gap to fill, and the list below does not name it.
 A choice of an answer gets its button only after the learner has answered. So does every statement of a `true-false` exercise
