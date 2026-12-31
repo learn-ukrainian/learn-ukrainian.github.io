@@ -302,3 +302,16 @@ def test_a_numbered_set_can_continue_across_layout_wrappers(tmp_path: Path) -> N
 
     assert not check(2)
     assert check(4)
+
+
+@pytest.mark.parametrize(("good", "bad"), [
+    ('<div class="sign-line"><svg class="picture"></svg><div>Open —</div></div>', '<div>Open the book.</div>'),
+    ('<p>Notice these pairs.</p><ul class="neighbours"><li>А Б</li></ul>', '<p>Notice these pairs.</p><ul></ul>'),
+    ('<p>Watch the pen.</p><p>First line.</p><p>Second line.</p><div class="pen"><svg></svg></div>',
+     '<p>Watch the pen.</p><h2>Next</h2><div class="pen"><svg></svg></div>'),
+    ('<table><tr><td></td><td>Listen for</td></tr><tr><td>А</td><td>а</td></tr></table>',
+     '<table><tr><td></td><td>Listen for a bell.</td></tr></table>'),
+])
+def test_an_attached_prompt_or_caption_needs_its_displayed_example(tmp_path: Path, good: str, bad: str) -> None:
+    assert not text.text_faults(lesson(tmp_path, good), 1)
+    assert text.text_faults(lesson(tmp_path, bad), 1)

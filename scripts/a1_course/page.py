@@ -128,30 +128,41 @@ def _practice_blocks(main: Tag) -> set[int]:
     task = (
         "fieldset.question, button.sound, button.action, .alphabet button, .pen, .joined, .joins, "
         ".write-here, .read, .reader, .copy-pairs, .trace, .speak-pause, .attempt, .dictation, .dictated, "
-        ".blank-card, .paper-card.blank, .gallery, .picture, .neighbours, .marks, .prints, .spelling"
+        ".blank-card, .paper-card.blank, .gallery, .picture, .neighbours li, .marks, .prints, .spelling, "
+        "svg[aria-label][role=img], .photos"
     )
     for tag in main.find_all([*HEADINGS, "p", "ol", "summary", "li", "td", "th", "section", "div"]):
         # A section can contain a cue directly. Its nested paragraphs still get their own checks.
         if tag.name in ("section", "div"):
-            if tag.select_one(":scope > .cue, :scope > button.action, :scope > fieldset.question") or (
-                tag.css.match(".cue") and tag.select_one("button.sound")
+            if (
+                tag.select_one(":scope > .cue, :scope > button.action, :scope > fieldset.question")
+                or (tag.css.match(".cue") and tag.select_one("button.sound"))
+                or tag.css.match(".sign-line > .picture + div")
             ):
                 blocks.add(id(tag))
             continue
         following = tag.find_next_sibling()
         previous = tag.find_previous_sibling()
-        # A heading and a prompt, or a two-paragraph prompt, can lead into the same task.
-        if following and following.name in ("p", "ol", "ul") and not following.select_one(task):
+        # A multi-step prompt can introduce a single task. Stop at the next heading or layout boundary.
+        while following and following.name in ("p", "ol", "ul") and not (
+            following.css.match(task) or following.select_one(task)
+        ):
             following = following.find_next_sibling()
+        context = tag.find_parent(class_="beside") or tag.find_parent("header")
         if (
             tag.select_one(task)
-            or tag.css.match(".cards > li:has([lang=uk]), .sign-line > div")
+            or tag.css.match(".cards > li:has([lang=uk])")
+            or (context and context.select_one(".picture, .turn, .blank-card"))
             or (following and following.name not in (*HEADINGS, "section", "article")
                 and (following.css.match(task) or following.select_one(task)))
             or (previous and previous.css.match(".cue, .joins, .reader, .attempt, .dictation, .gallery, .read, .matches"))
+            or (previous and previous.css.match(".beside, div.cards, p") and previous.select_one("button.sound.word"))
             or tag.find_parent(class_=["turn", "speaking", "attempt", "pen", "joins", "reader", "trace",
                                       "exercise", "practice", "pen-lesson"])
             or (tag.name in ("th", "td") and tag.parent and tag.parent.select_one("button.sound"))
+            or (tag.css.match("tr:first-child > td:empty + td") and tag.parent
+                and (example := tag.parent.find_next_sibling("tr")) and CYRILLIC.search(example.get_text())
+                and not re.search(r"[.!?]", tag.get_text()))
         ):
             blocks.add(id(tag))
             if tag.name == "ol":
