@@ -395,6 +395,7 @@ def migrate_manifest(
     curated_aliases_path: Path = DEFAULT_CURATED_ALIASES,
 ) -> dict[str, int]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    from scripts.lexicon.article_evidence import project_article
     from scripts.lexicon.source_attribution import withhold_legacy_soviet_citations
 
     guard_card_inventory(manifest)
@@ -421,6 +422,8 @@ def migrate_manifest(
     for entry in manifest.get("entries", []):
         projected, report = withhold_legacy_soviet_citations(entry)
         if "stage_a_descriptions" not in manifest:
+            if "card_id" not in entry:
+                projected = project_article(projected)
             block = projected.get("enrichment") or {}
             cards = block.get("definition_cards") or []
             visible = [

@@ -2227,6 +2227,7 @@ def _synonyms_ulif(conn: SQLiteConnection, lemma: str) -> dict[str, Any] | None:
     seen_flat: set[str] = set()
     synset_id = 0
 
+    head_pos = _headword_pos_for_synonyms(lemma)
     for _source_order, payload_json in rows:
         try:
             data = json.loads(payload_json)
@@ -2252,6 +2253,10 @@ def _synonyms_ulif(conn: SQLiteConnection, lemma: str) -> dict[str, Any] | None:
                 norm_term = clean_lemma.replace("’", "'").replace("ʼ", "'").replace("`", "'")
                 if norm_term in excluded:
                     continue
+            # DictUA also indexes paragraphs ending in a lowercase Пор.
+            # cross-reference. Its terms belong to another headword.
+            if head_pos and not _candidate_matches_headword_pos(clean_lemma, head_pos):
+                continue
             if not _vesum_valid_synonym(clean_lemma):
                 continue
 
@@ -2349,6 +2354,7 @@ def _synonyms_slovnyk_sense_groups(
     flat_items: list[str] = []
     seen_flat: set[str] = set()
     synset_id = 0
+    head_pos = _headword_pos_for_synonyms(lemma)
     for para in paragraphs:
         para = re.sub(r"\s+", " ", para).strip()
         if len(para) < 8:
@@ -2380,6 +2386,8 @@ def _synonyms_slovnyk_sense_groups(
                 continue
             seen_members.add(key)
             lemma_form = clean.casefold()
+            if head_pos and not _candidate_matches_headword_pos(lemma_form, head_pos):
+                continue
             excluded = _WRONG_SENSE_SYNONYMS.get(_base_lemma(lemma).casefold())
             if excluded:
                 normalized = lemma_form.replace("’", "'").replace("ʼ", "'").replace("`", "'")
@@ -3611,7 +3619,11 @@ def _merge_slovnyk_warning(status: dict[str, Any], warning: dict[str, Any] | Non
     if not warning:
         return _clear_unsourced_warning(status)
     status = dict(status)
+    # A dictionary hit validates its own suggestions only. Do not copy
+    # checker hints into the list of attested corrections alongside them.
     attestations = list(status.get("attestations") or [])
+    if any(a.get("source") == "lt_replacements" for a in attestations if isinstance(a, dict)):
+        attestations = _clear_unsourced_warning(status)["attestations"]
     existing_alternatives = {
         str(attestation.get("ref"))
         for attestation in attestations

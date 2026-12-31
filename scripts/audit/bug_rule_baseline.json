@@ -3911,13 +3911,6 @@
       "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
       "occurrence": 0,
       "path": "scripts/lexicon/reconcile_calque_clusters.py",
-      "scope": "CalqueReconciliationEngine.run_reconciliation"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 0,
-      "path": "scripts/lexicon/reconcile_calque_clusters.py",
       "scope": "CalqueReconciliationEngine.validate_candidate"
     },
     {

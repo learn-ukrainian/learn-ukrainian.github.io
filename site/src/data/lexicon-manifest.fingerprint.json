@@ -26,6 +26,10 @@
         "sha256": "830abddd7b6ea3ca3c8876e6ede6b158d2f85b63881a245218c5adf9d4964599"
       },
       {
+        "path": "scripts/lexicon/article_evidence.py",
+        "sha256": "45a266bd8d315026951e393afdecd15c155d188f4b4dc5089b1f14c6575d2556"
+      },
+      {
         "path": "scripts/lexicon/assess_kaikki_fillability.py",
         "sha256": "406e7ad427f0b7ecfb60bd0de0ff5cc00899025bf75c5af2fc045d80426028b9"
       },
@@ -131,7 +135,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
-        "sha256": "77073be2a63b177c73c38d4c576b4faad6fa8761bec42d175ff0cd6b42596b0e"
+        "sha256": "fe9a3a85f5c4d3884fa7bb23fb41b418c8c91c9ea6e91944e7a0d6a769b166ff"
       },
       {
         "path": "scripts/lexicon/esum_garbled.py",
@@ -295,7 +299,7 @@
       },
       {
         "path": "scripts/lexicon/reconcile_calque_clusters.py",
-        "sha256": "986a1df2d465957ce440de72c2155eae8a48364d1315e1d3fac61102e2f0fc98"
+        "sha256": "202e303a57e395a96698453d7da988fc885b7a5acd4d034667628514327a4800"
       },
       {
         "path": "scripts/lexicon/reconcile_sum20.py",

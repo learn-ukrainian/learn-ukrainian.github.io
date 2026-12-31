@@ -9870,11 +9870,6 @@
     {
       "path": "scripts/lexicon/reconcile_calque_clusters.py",
       "code": "operator",
-      "message": "Unsupported operand types for + (\"object\" and \"int\")"
-    },
-    {
-      "path": "scripts/lexicon/reconcile_calque_clusters.py",
-      "code": "operator",
       "message": "Unsupported operand types for < (\"int\" and \"object\")"
     },
     {

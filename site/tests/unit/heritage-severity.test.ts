@@ -283,7 +283,7 @@ describe('resolveHeritageBoxes', () => {
     expect(text).not.toMatch(/[Пп]итома/u);
     expect(boxes.green?.title).toBe('Засвідчена українська форма');
     expect(boxes.green?.body).toContain('VESUM (морфологічна фіксація форми)');
-    expect(boxes.green?.body).toContain('тінь');
+    expect(boxes.green?.body).not.toContain('тінь');
     expect(boxes.inline?.label).toBe('✓ Засвідчена українська форма');
   });
 
@@ -359,13 +359,9 @@ describe('resolveHeritageBoxes', () => {
     expect(boxes.yellow?.title).toBe('Калькове застереження щодо окремого значення');
     expect(boxes.yellow?.body).toContain('«столовий прибор»');
     expect(boxes.yellow?.body).toContain('а не слова загалом');
-    expect(boxes.yellow?.body).toContain('Перевіреного витягу з нормативного джерела запис не містить.');
-    expect(boxes.yellow?.alternatives).toEqual(['виделка']);
-    expect(boxes.yellow?.body).toContain('У цьому вжитку Атлас пропонує (без звірки з джерелом): виделка.');
-    // Stored Atlas prose is commentary, never a source excerpt.
-    expect(boxes.yellow?.detail).toBe(
-      'Примітка Атласу, не підтверджена витягом із джерела: Столовий прибор для їжі в українській мові називається винятково «виделка».',
-    );
+    expect(boxes.yellow?.alternatives).toEqual([]);
+    expect(boxes.yellow?.body).not.toMatch(/виделка|запис не містить/u);
+    expect(boxes.yellow?.detail).toBeUndefined();
     expect(boxes.inline).toBeUndefined();
     expect(boxes.green).toBeUndefined();
   });
@@ -728,11 +724,11 @@ describe('scoped boxes: remaining branches', () => {
       heritage_status: { classification: 'standard', calque_warning: { kind: 'sense_restricted', calque_sense: 'столовий прибор' } },
     } as LexiconEntryForSeverity, null);
     expect(boxes.yellow?.body).toBe(
-      'Застереження стосується окремого значення («столовий прибор»), а не слова загалом. Перевіреного витягу з нормативного джерела запис не містить.',
+      'Застереження стосується окремого значення («столовий прибор»), а не слова загалом.',
     );
   });
 
-  test('a phrasal caution is titled for the collocation and lists record references', () => {
+  test('a phrasal caution keeps its scope without unverified record references', () => {
     const boxes = resolveHeritageBoxes({
       lemma: 'приймати',
       heritage_status: {
@@ -741,7 +737,7 @@ describe('scoped boxes: remaining branches', () => {
       },
     } as LexiconEntryForSeverity, null);
     expect(boxes.yellow?.title).toBe('Калькове застереження щодо сполучення');
-    expect(boxes.yellow?.body).toContain('Посилання запису Атласу, не звірені з джерелом: antonenko-p091.');
+    expect(boxes.yellow?.body).not.toMatch(/antonenko-p091|запис не містить|брати участь/u);
   });
 
   test('form_of entries get the label but no boxes', () => {
