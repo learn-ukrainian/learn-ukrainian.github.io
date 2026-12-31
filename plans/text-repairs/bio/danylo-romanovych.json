@@ -164,8 +164,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -178,8 +178,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -192,8 +192,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -206,8 +206,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -220,8 +220,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -230,12 +230,12 @@
           "point": "36 (ДР3): Ten places with «й»",
           "authority": "Літопис руський, Махновець, с. 425 · https://izbornyk.org.ua/litop/lit25.htm / Грушевський, «Історія України-Руси», т. III, розд. I, стор. 5 · https://izbornyk.org.ua/hrushrus/iur30105.htm",
           "comparison": {
-            "task": "<comparison bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-cmp2c-danylo",
+            "sha256": "8d55d7a715ff959dfc7c6186e13316e0f9ea2d068bba528995aa7d22f3cd9529"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -248,8 +248,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -262,8 +262,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -276,8 +276,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         },
         {
@@ -290,8 +290,8 @@
             "sha256": "ea3c6ca87c8330a1679e1f0234a8b080db0a9c8615f89466f11c6bd43bac67d3"
           },
           "reading": {
-            "task": "<reading bio/danylo-romanovych>",
-            "sha256": "<digest>"
+            "task": "hist26-rd2c-danylo",
+            "sha256": "8bbaaf4c102ae14e7a700761d57a5aec334efc67184a71c3768034ad1368e14f"
           }
         }
       ]
