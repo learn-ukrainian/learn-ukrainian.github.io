@@ -74,12 +74,12 @@
               "word": 4,
               "label": "літопису"
             },
-            " можна довідатися про нього, про його дружину, про синів. Про дочку Анну там немає й слова. Її ім’я зберегли тільки західні джерела. Тому далі ми розгортатимемо грамоти, листи й ",
+            " можна довідатися про нього, про його дружину, про синів. Про дочку Анну там немає й слова. Її ім’я зберегли тільки західні джерела. Про Анну розповідають грамоти, листи й ",
             {
               "word": 5,
               "label": "хроніки"
             },
-            " й щоразу казатимемо, хто саме говорить."
+            "."
           ],
           "evidence": "<strong>4. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1037 рік</a>.</strong> «І до книг він мав нахил, читаючи [їх] часто вдень і вночі.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1043 рік</a>.</strong> «І знялась буря велика, і розбила кораблі русі.» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1050 рік</a>.</strong> «Преставилася жона Ярославова, княгиня [Ірина, у Новгороді місяця] лютого в десятий [день].»"
         }
@@ -119,9 +119,9 @@
         {
           "n": 6,
           "text": [
-            "Аннину матір на Русі знали як Ірину. Дочка шведського короля Олафа, вона звалася Інгігердою і вийшла за Ярослава 1018 або 1019 року. Скільки в них було дітей, точно не відомо. Історик Євген Луняк називає шістьох синів і трьох дочок, а «Енциклопедія України» пише про сімох синів."
+            "Аннину матір на Русі знали як Ірину. Дочка шведського короля Олафа, вона звалася Інгігердою і вийшла за Ярослава 1018 або 1019 року. Скільки в них було дітей, точно не відомо. Відомі імена шістьох синів і трьох дочок."
           ],
-          "evidence": "<strong>6. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «В 1018/1019, точний рік встановити важко, Ярослав Мудрий одружився з дочкою шведського короля Олафа Шетконунга». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Інгігерда була охрещена під символічним ім’ям Ірина». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» Про сімох синів — <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CY%5CA%5CYaroslavtheWise.htm\">«Енциклопедія України»</a>."
+          "evidence": "<strong>6. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «В 1018/1019, точний рік встановити важко, Ярослав Мудрий одружився з дочкою шведського короля Олафа Шетконунга». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Інгігерда була охрещена під символічним ім’ям Ірина». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CY%5CA%5CYaroslavtheWise.htm\">«Енциклопедія України»</a> називає Ярослава батьком сімох князів."
         },
         {
           "n": 7,
@@ -131,7 +131,7 @@
               "word": 8,
               "label": "сазі"
             },
-            ", спершу Гаральд мусив на вимогу її батька піти у світ і здобути собі славу. Анастасія, за «Енциклопедією України», вийшла за угорського короля Андрія. Михайло Грушевський обережніший. У джерелі, нагадує він, ідеться про дочку руського князя без імені."
+            ", спершу Гаральд мусив на вимогу її батька піти у світ і здобути собі славу. Анастасія, за «Енциклопедією України», вийшла за угорського короля Андрія. А чи була то саме Анастасія?"
           ],
           "evidence": "<strong>7. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Гаральд пустив ся в сьвіт, добувати слави, і потім дїйсно Ярослав видав за нього доньку». <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Андрій теж оженив ся з донькою „руського князя”, близше невідомого». Ім’я Анастасія подає <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CY%5CA%5CYaroslavtheWise.htm\">«Енциклопедія України»</a>."
         },
@@ -164,7 +164,7 @@
         {
           "n": 11,
           "text": [
-            "На думку Нікітенко, собор почав будувати ще Володимир Великий, а Ярослав тільки довершив справу. І Анна в цій родині теж є, але інша — візантійська царівна, дружина Володимира. Погоджуються з дослідницею не всі. Так, стоячи перед тією самою фрескою, можна шукати очима дочку одного князя або дружину другого."
+            "На думку Нікітенко, собор почав будувати ще Володимир Великий, а Ярослав тільки довершив справу. І Анна в цій родині теж є, але інша — візантійська царівна, дружина Володимира. Так, стоячи перед тією самою фрескою, можна шукати очима дочку одного князя або дружину другого."
           ],
           "evidence": "<strong>11. <a href=\"https://nrpcult.ukma.edu.ua/article/view/361957\">Нікітенко, с. 120</a>.</strong> «доведено, що справжнім ктитором собору є київський князь Володимир Великий». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «A medieval fresco depicting her and her mother and two sisters is preserved in Kyiv’s Saint Sophia Cathedral». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/view/361957\">Нікітенко, с. 137</a>.</strong> «Всі інші персонажі портрета належать до родини Володимира і Анни». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/view/361957\">Нікітенко, с. 125</a>.</strong> «дуже ранні софійські графіті. Найдавніші з них містять дати 1018 та 1019 рр., коли діти Ярослава ще навіть не народилися»."
         }
@@ -380,7 +380,7 @@
         {
           "n": 28,
           "text": [
-            "За хронікою Вільгельма Жюм’єзького, була в Генріха ще й дочка. Огюстен Фліш переказує це обережно, бо хроніст назвав дружину короля Матильдою. Дочку звичайно називають Еммою. А дослідниця Таля Заяць, як переказує Ворд, припускає, що Емма могла бути дочкою Матильди Фризької."
+            "За хронікою Вільгельма Жюм’єзького, була в Генріха ще й дочка. Огюстен Фліш переказує це обережно, бо хроніст назвав дружину короля Матильдою. Дочку звичайно називають Еммою. А може, Емма була дочкою Матильди Фризької?"
           ],
           "evidence": "<strong>28. <a href=\"https://archive.org/details/lergnedephilip00flic/page/2/mode/1up\">Фліш, с. 2</a>.</strong> «Selon Guillaume de Jumièges, Anne aurait également donné le jour à une fille.» Прим. 1: «On ne peut attacher un grand crédit à ce témoignage». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 423, прим. 109</a>.</strong> «Zajac suggests Emma may in fact be the daughter of Henry I’s previous wife, Matilda of Frisia»."
         },
@@ -507,7 +507,7 @@
         {
           "n": 39,
           "text": [
-            "Розійшлися й французькі історики. Огюстен Фліш вважав, що Анна почасти поділяла опіку над хлопцем із графом. За Пру, опіки вона не мала, а в управлінні королівством брала участь. Нового титулу, пояснює він, для цього не треба було. Досить, що вона королева."
+            "Огюстен Фліш вважав, що Анна почасти поділяла опіку над хлопцем із графом. За Пру, опіки вона не мала, а в управлінні королівством брала участь. Нового титулу, пояснює він, для цього не треба було. Досить, що вона королева."
           ],
           "evidence": "<strong>39. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n145/mode/1up\">Пру, с. CXXXIV</a>.</strong> «Elle n’avait pas la tutelle, mais elle prit part au gouvernement.» <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/17/mode/1up\">Фліш, с. 17</a>.</strong> «associée dans une certaine mesure à Baudoin pour la tutelle». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, с. XXXII</a>.</strong> «Pour exercer le pouvoir souverain, Anne n’avait besoin d’aucun titre nouveau. Il suffisait qu’elle fût reine.»"
         }
@@ -529,7 +529,7 @@
           "text": [
             "Рауль мав дружину. Історики називають її Елеонорою. До папи надійшла також її скарга. Чоловік, заявила вона, прогнав її несправедливо."
           ],
-          "evidence": "<strong>41. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Лист Жерве в Луняка</a>.</strong> «se a viro injuria esse dimissam»."
+          "evidence": "<strong>41. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Лист Жерве в Луняка</a>.</strong> «se a viro injuria esse dimissam». Ім’я Елеонора подає «Epistolae», «Anne of Kiev»."
         },
         {
           "n": 42,
@@ -738,7 +738,7 @@
               "word": 48,
               "label": "буллі"
             },
-            " засновниками церкви названо їх обох — Анну й Філіппа. Коли саме її заснували чи відновили, теж пишуть по-різному. Луняк датує Аннину грамоту 1060 роком, а в описі абатства в путівнику Санліса стоїть 1066-й."
+            " засновниками церкви названо їх обох — Анну й Філіппа. Коли саме її заснували чи відновили, не знаємо."
           ],
           "evidence": "<strong>58. <a href=\"https://archive.org/details/recueildesactedd00fran/page/122/mode/1up\">Пру, с. 122</a>.</strong> «diutius antea desolatam sed ab ea pie ac benigne pro anima patris mei suique de propriis sumptibus restauratam». Про буллу 1119 року — там само, у примітці. Рік 1060 — у <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняка</a>, 1066 — у <a href=\"https://www.chantilly-senlis-tourisme.com/wp-content/uploads/2023/05/Guide-de-promenade-en-francais-avec-plan_compressed.pdf\">путівнику Санліса</a>."
         }
@@ -831,9 +831,9 @@
         {
           "n": 66,
           "text": [
-            "А самі кириличні аркуші? Петро Кралюк переказує думку, що їх привезла з Києва Анна. Луняк не знайшов жодного свідчення, яке пов’язувало б їх із королевою, хоча й залишив питання відкритим. До Реймського собору Євангеліє потрапило 1574 року від кардинала Лотаринзького."
+            "А самі кириличні аркуші? Петро Кралюк переказує думку, що їх привезла з Києва Анна. Та чи належали вони Анні, невідомо. До Реймського собору Євангеліє потрапило 1574 року від кардинала Лотаринзького."
           ],
-          "evidence": "<strong>66. <a href=\"https://www.radiosvoboda.org/a/30415306.html\">Кралюк, Радіо Свобода</a>.</strong> «Саме вона, як вважають дослідники, була привезена з Києва у Францію дочкою Ярослава Мудрого Анною». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CE%5CReimsGospel.htm\">IEU</a>.</strong> «where it was preserved from 1574 and later given to the Reims Municipal Library»."
+          "evidence": "<strong>66. <a href=\"https://www.radiosvoboda.org/a/30415306.html\">Кралюк, Радіо Свобода</a>.</strong> «Саме вона, як вважають дослідники, була привезена з Києва у Францію дочкою Ярослава Мудрого Анною». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CE%5CReimsGospel.htm\">IEU</a>.</strong> «where it was preserved from 1574 and later given to the Reims Municipal Library». Луняк, «Реймське євангеліє». Свідчень про зв’язок рукопису з Анною він не знайшов, але й не відкинув такої можливості."
         },
         {
           "n": 67,

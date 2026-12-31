@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/ivan-bohun",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-30",
-    "change": "Уточнили перекази свідчень, пояснили давні форми й додали картки слів.",
-    "sha256": "d8af637065c807229cd60d64d0774d31127d58265a06924dc0830299c7d063dd",
-    "proof": {
-      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
-      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
-      "inputs_sha256": "08e81005f8f68e957b7bb47baa7497a5e79db0c6e426e71ac25b7092ccf5939c"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Скільки загинуло козаків, обозних і селян, невідомо.",
+    "sha256": "7bf6272007fb52f5e825c044613c3303cfb927927956969dd881a4d95511e949"
   },
   "kept": [
     {
@@ -20,6 +15,18 @@
       "sha256": "acb931a6161e2522caee0cf8cfa54d220944276183935dc04dcec554d58a2ea4",
       "state": "former",
       "bundle_sha256": "a925238e8b67a2c14fc3d4e1fdee3b752396ca7e96dd345026747bab9339edbb"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили перекази свідчень, пояснили давні форми й додали картки слів.",
+      "sha256": "d8af637065c807229cd60d64d0774d31127d58265a06924dc0830299c7d063dd",
+      "proof": {
+        "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+        "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+        "inputs_sha256": "08e81005f8f68e957b7bb47baa7497a5e79db0c6e426e71ac25b7092ccf5939c"
+      },
+      "state": "former"
     }
   ]
 }
