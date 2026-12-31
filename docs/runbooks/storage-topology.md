@@ -447,24 +447,16 @@ stay gitignored, and no consumer reads bulk data through them:
   and any locator whose symlink-resolved path leaves the bulk root fail closed
   with an error naming the locator kind. When no marker-valid root resolves, the
   source is reported as unmounted.
-- **VESUM release-asset cache**: `scripts/rag/build_vesum_shadow.py` downloads
-  the public, SHA-pinned `dict_uk` asset into `data/vesum/` unless you pass
-  `--asset` or `--cache-dir`. This is a gitignored download cache, not bulk data.
-  - **The legacy link goes away on pull, where it is unchanged.** `data/vesum`
-    used to be a tracked symlink. Once this change lands, `git pull` deletes it
-    from clones where the link is unmodified, because upstream no longer tracks
-    it. If git refuses (`git pull --ff-only` stops because the link was changed
-    locally), the link stays. Remove it yourself with `rm data/vesum` (this
-    deletes the link only; never `rm -r` through it) and pull again. Do this
-    before running the VESUM builder. The default then resolves to a plain,
-    gitignored directory that the builder creates on demand.
-  - **Do not recreate a symlink there.** `data/vesum` must stay a plain
-    directory; a host that wants the cache elsewhere passes `--cache-dir`,
-    which overrides the location.
-  - **The parser default is frozen.** The default lives in
-    `scripts/rag/vesum_reingest.py`, whose SHA-256 is pinned by
-    `scripts/config/vesum_source.lock.json` and the frozen ua-eval
-    v0.1.0/v0.1.1 release chain, so the `data/vesum` default is not changed.
+- **VESUM source expansion.** Follow the [isolated build guide](../projects/vesum/source-build.md).
+  The current lock requires an explicit local `--asset dict_corp_vis.txt.bz2`.
+  The builder checks the compressed bytes before creating a shadow database.
+  A release download or an old cache cannot satisfy this lock.
+- **Historical release cache.** Only release locks use the gitignored
+  `data/vesum/` directory or an explicit `--cache-dir`. Keep it a plain
+  directory. An old tracked symlink may still exist in a locally modified
+  checkout. Resolve that link before using the historical cache and never
+  remove the directory it points to. Frozen evaluation releases have their
+  own parser and lock under `data/projects/ua_eval_harness/releases/`.
 
 ## Outage posture
 

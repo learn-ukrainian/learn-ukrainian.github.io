@@ -160,8 +160,8 @@ Correcting those texts is #9000.
 - **Role:** Lemmas, all word forms, POS and grammatical tags — the open backbone of every card.
 - **Fields:** lemma, word_forms, pos, morph_tags, markers
 - **Appears in:** internal, site, dataset — 26,743 public payloads carry the VESUM label (atlas.db public-route payloads of the 2026-09-11 manifest, published as the atlas-manifest release asset; counted 2026-09-28).
-- **Stored in:** data/vesum.db (forms_all, form_markers, vesum_build_metadata) from dict_corp_vis.txt.bz2 v6.8.0 (scripts/config/vesum_source.lock.json)
-- **Where from:** https://github.com/brown-uk/dict_uk/releases/download/v6.8.0/dict_corp_vis.txt.bz2 · Retrieval date not recorded; scripts/config/vesum_source.lock.json pins release v6.8.0 (upstream commit bcb5ccd9585a79dbbbb7c8c5e241adcd8a64f824, sha256 e3380378…) instead.
+- **Stored in** `data/vesum.db` (forms_all, form_markers, vesum_build_metadata). The candidate uses `scripts/config/vesum_source.lock.json`. The frozen evaluation release retains its own v6.8.0 lock.
+- **Source** [dict_uk at d97a9f1](https://github.com/brown-uk/dict_uk/tree/d97a9f1edb2159dcfe9314af5e9e6ddb0ea0491c), retrieved 2026-12-31. The lock pins the commit, toolchain and compressed expansion. The [v6.8.0 release asset](https://github.com/brown-uk/dict_uk/releases/download/v6.8.0/dict_corp_vis.txt.bz2) (sha256 e3380378…) is the historical comparison input.
 - **Licence as found:** CC BY-NC-SA 4.0 (dictionary data); GPL-3.0-or-later (software) (`CC-BY-NC-SA-4.0`). Share-alike: yes. Non-commercial: yes.
   - Adaptations may only be licensed under BY-NC-SA 4.0 or later (CC compatibility page) — see the dataset-licence open question.
 - **Terms as found:**

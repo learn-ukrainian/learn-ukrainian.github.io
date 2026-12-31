@@ -295,11 +295,17 @@ def test_pipeline_identity_is_fail_closed_when_the_lock_has_stale_code_hashes() 
 def test_committed_lock_matches_the_current_pipeline_and_generated_fixture_manifest() -> None:
     project_root = Path(__file__).resolve().parents[1]
     lock = load_lock(project_root / "scripts" / "config" / "vesum_source.lock.json")
-    fixture_path = project_root / "tests" / "fixtures" / "vesum_v680_fixture_manifest.json"
+    fixtures = project_root / "tests" / "fixtures"
+    legacy = json.loads((fixtures / "vesum_v680_fixture_manifest.json").read_text(encoding="utf-8"))
+    assert legacy["source"]["url"] == VESUM_URL
+    fixture_path = fixtures / "vesum_source_fixture_manifest.json"
     fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
 
     verify_pipeline_identity(lock)
-    assert lock["release_asset"]["url"] == VESUM_URL
+    asset = lock["release_asset"]
+    assert fixture["source"]["url"] == f"https://github.com/brown-uk/dict_uk/tree/{asset['upstream_commit']}"
+    assert fixture["source"]["version"] == asset["version"]
+    assert fixture["source"]["sha256"] != legacy["source"]["sha256"]
     assert hashlib.sha256(fixture_path.read_bytes()).hexdigest() == lock["expected"][
         "fixture_manifest_sha256"
     ]
@@ -362,3 +368,58 @@ def test_release_limit_preserves_cache_and_has_no_retry(tmp_path, monkeypatch):
         vesum_reingest.fetch_release_asset(lock, tmp_path / "cache")
     assert len(calls) == 1
     assert list((tmp_path / "cache").iterdir()) == []
+
+
+def test_source_build_requires_local_bytes_and_never_uses_release_cache(tmp_path, monkeypatch):
+    from scripts.rag import vesum_reingest as ingest
+
+    asset = _write_synthetic_asset(tmp_path)
+    lock = load_lock()
+    lock["release_asset"].update(size_bytes=asset.stat().st_size, sha256=hashlib.sha256(asset.read_bytes()).hexdigest())
+    lock_file = tmp_path / "lock.json"
+    lock_file.write_text(json.dumps(lock), encoding="utf-8")
+    monkeypatch.setattr(ingest.github_client, "http_open", lambda *_a, **_kw: pytest.fail("network access"))
+    output = tmp_path / "shadow.db"
+    with pytest.raises(VesumReingestError, match="--asset"):
+        ingest.build_from_lock(lock_file, output, tmp_path / "fixtures.json", cache_dir=tmp_path)
+    assert asset.is_file() and not output.exists()
+    asset.write_bytes(b"x" * asset.stat().st_size)
+    with pytest.raises(VesumReingestError, match="SHA-256 mismatch"):
+        ingest.build_from_lock(lock_file, output, tmp_path / "fixtures.json", asset_path=asset)
+    assert not output.exists()
+
+
+def test_upstream_counts_source_entries_including_continuations_and_duplicate_changes(tmp_path):
+    import subprocess
+
+    from scripts.rag import build_vesum_shadow as cli
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(tmp_path), *args], text=True, timeout=30).strip()
+
+    git("init", "--initial-branch=master")
+    dictionary = tmp_path / "data/dict"
+    dictionary.mkdir(parents=True)
+    words = dictionary / "base.lst"
+    words.write_text("# ignored\none /n\ntwo /adj \\\n +cs=old\nthree /n\nthree /n\n", encoding="utf-8")
+    git("add", "data")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-m", "before")
+    pin = git("rev-parse", "HEAD")
+    words.write_text("three /n\ntwo /adj \\\n +cs=new\none   /n\nnew /n\n", encoding="utf-8")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-am", "after")
+    head = git("rev-parse", "HEAD")
+    assert cli.upstream_changes(tmp_path, pin) == {"pinned": pin, "master": head, "added": 2, "removed": 2}
+    assert cli.upstream_changes(tmp_path, head) == {"pinned": head, "master": head, "added": 0, "removed": 0}
+    with pytest.raises(ValueError):
+        cli.upstream_changes(tmp_path, "master")
+
+
+def test_source_lock_refuses_a_toolchain_without_the_pinned_groovy_jar(tmp_path: Path) -> None:
+    lock = load_lock()
+    build = lock["build"]
+    groovy = f"tools/jars/groovy-{build['groovy']}.jar"
+    build["artifacts"] = [item for item in build["artifacts"] if item["path"] != groovy]
+    path = tmp_path / "lock.json"
+    path.write_text(json.dumps(lock), encoding="utf-8")
+    with pytest.raises(VesumReingestError, match="toolchain"):
+        load_lock(path)
