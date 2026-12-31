@@ -165,7 +165,10 @@ cmp "$LU_TASK_SCRATCH/manifest.json" tests/fixtures/vesum_source_fixture_manifes
 ```
 
 The independent evaluation freeze still reads its own v6.8.0 lock and parser.
-Keep the historical fixture with that provenance. On a future repin, regenerate
+That parser hashes the original builder as well. Scoring verifies its inert
+copy in `archive/evidence/ua-eval-v0.1.1/build_vesum_shadow.py.txt` and fails
+if the copy is missing or changed. Keep the historical fixture with that
+provenance. On a future repin, regenerate
 `tests/fixtures/vesum_source_fixture_manifest.json` from the candidate and
 review the complete changes before accepting any new hashes.
 
