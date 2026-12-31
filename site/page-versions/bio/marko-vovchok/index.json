@@ -2,23 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/marko-vovchok",
   "selected": {
-    "version": "draft of 1.1",
-    "date": "2026-12-31",
-    "change": "Скоротили уривки про вік і журнал, прибрали фразу про підпис, уточнили згадки про Етцеля і те, що Тургенєв міг їхати з Марією.",
-    "sha256": "7f7dc5b669d1c28cb64cdbd6ff36251b6bfe347c9a86ed91e4b994978a28616f"
-  },
-  "kept": [
-    {
-      "version": "1.0",
-      "date": "2026-12-27",
-      "change": "Опублікували життєпис Марка Вовчка.",
-      "sha256": "244ee23628b78b2db7a34400ed27ab89bd9f289f50eb8635ad1a9d15ade74137",
-      "proof": {
-        "head": "7b5cb8f5054e421222b11822c9fc27ef49c715ed",
-        "sha256": "bee162bd38137d1e98929de3f874f449d537f67bb150ef95ef93b7aa9720e1c3",
-        "inputs_sha256": "898ddd4f07f9b110a75fb3556d4de3105e996520c555046f5857d0f97b772fa2"
-      },
-      "state": "former"
+    "version": "1.0",
+    "date": "2026-12-27",
+    "change": "Опублікували життєпис Марка Вовчка.",
+    "sha256": "244ee23628b78b2db7a34400ed27ab89bd9f289f50eb8635ad1a9d15ade74137",
+    "proof": {
+      "head": "7b5cb8f5054e421222b11822c9fc27ef49c715ed",
+      "sha256": "bee162bd38137d1e98929de3f874f449d537f67bb150ef95ef93b7aa9720e1c3",
+      "inputs_sha256": "898ddd4f07f9b110a75fb3556d4de3105e996520c555046f5857d0f97b772fa2"
     }
-  ]
+  },
+  "kept": []
 }
