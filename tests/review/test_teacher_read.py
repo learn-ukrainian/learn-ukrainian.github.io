@@ -1766,7 +1766,8 @@ def test_plan_packet_selects_rules_by_edition_and_uses_new_immersion_rows(
     assert "could not read" in capsys.readouterr().err
 
 
-def test_kept_editions_1_0_and_1_1_of_lesson_1_stay_valid_under_edition_2_0(tmp_path: Path) -> None:
+@pytest.mark.parametrize("kept_version", ["1.0", "1.1"])
+def test_kept_editions_1_0_and_1_1_of_lesson_1_stay_valid_under_edition_2_0(tmp_path: Path, kept_version: str) -> None:
     """Defect class: teacher_read judges a kept edition by today's 2.0 edition instead of the kept edition's own number."""
     course_dir = tmp_path / tr.A1_COURSE_DIR_REL
     (course_dir / "sources").mkdir(parents=True)
@@ -1776,50 +1777,46 @@ def test_kept_editions_1_0_and_1_1_of_lesson_1_stay_valid_under_edition_2_0(tmp_
     tutor_sha = (tr.ROOT / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
     (tmp_path / "docs/workflow/tutor.sha256").write_text(tutor_sha + "\n", encoding="ascii")
 
-    real_idx = json.loads((tr.ROOT / "site/page-versions/a1/lesson-01/index.json").read_text(encoding="utf-8"))
+    kept_plan = tmp_path / f"kept-lesson-01-{kept_version}.md"
+    kept_plan.write_text("# A1 lesson 1: Hello!\n\nKept edition plan.\n", encoding="utf-8")
+
+    fixed_kept = [
+        {"version": "1.0", "date": "2026-12-27", "change": "First edition.", "sha256": "1" * 64, "state": "former"},
+        {"version": "1.1", "date": "2026-12-27", "change": "Second edition.", "sha256": "2" * 64, "state": "former"},
+    ]
+    entry = next(item for item in fixed_kept if item["version"] == kept_version)
+    other_kept = [item for item in fixed_kept if item["version"] != kept_version]
+
     idx_path = tmp_path / "site/page-versions/a1/lesson-01/index.json"
     idx_path.parent.mkdir(parents=True)
-    upgraded = {
-        **real_idx,
-        "selected": {"version": "2.0", "date": "2026-12-31", "change": "New edition.", "sha256": "b" * 64},
+    switched = {
+        "schema": "page-versions.v1",
+        "page": "a1/lesson-01",
+        "selected": {k: v for k, v in entry.items() if k != "state"},
+        "kept": [
+            *other_kept,
+            {"version": "2.0", "date": "2026-12-31", "change": "New edition.", "sha256": "b" * 64, "state": "former"},
+        ],
     }
+    idx_path.write_text(json.dumps(switched), encoding="utf-8")
+    expected_packet = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=kept_plan)
+    expected_sha = tr.sha256_bytes(expected_packet.encode("utf-8"))
+    answer = {"fingerprint": "c" * 64, "tutor_sha256": tutor_sha, "plan_sha256": expected_sha, "must": []}
+    rec = {**answer, "response": json.dumps(answer), "must_count": 0}
 
-    checked = []
-    for entry in real_idx["kept"]:
-        if entry["version"] not in ("1.0", "1.1"):
-            continue
-        manifest = json.loads(
-            (tr.ROOT / "site/page-versions/a1/lesson-01" / entry["sha256"] / "manifest.json").read_text(encoding="utf-8")
-        )
-        plan_blob = tr.ROOT / "site/page-versions/blobs" / manifest["files"]["plans/a1-course/lessons/lesson-01/plan.md"]
-
-        # Build the expected packet from the same temporary inputs with index.json switched to 1.0 or 1.1.
-        switched = {
-            **real_idx,
-            "selected": {k: v for k, v in entry.items() if k != "state"},
-            "kept": [
-                *real_idx["kept"],
-                {"version": "2.0", "date": "2026-12-31", "change": "New.", "sha256": "b" * 64, "state": "former"},
-            ],
-        }
-        idx_path.write_text(json.dumps(switched), encoding="utf-8")
-        expected_packet = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob)
-        expected_sha = tr.sha256_bytes(expected_packet.encode("utf-8"))
-        answer = {"fingerprint": "c" * 64, "tutor_sha256": tutor_sha, "plan_sha256": expected_sha, "must": []}
-        rec = {**answer, "response": json.dumps(answer), "must_count": 0}
-
-        # While today's selected edition is 2.0, judging by the kept edition's own number yields the exact same packet.
-        idx_path.write_text(json.dumps(upgraded), encoding="utf-8")
-        packet_2_0 = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob)
-        assert packet_2_0 != expected_packet
-        packet_kept = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan_blob, edition=entry["version"])
-        assert packet_kept == expected_packet
-        assert tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=plan_blob, edition=entry["version"]) == []
-        assert any(
-            "plan_sha256" in f for f in tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=plan_blob)
-        )
-        checked.append(entry["version"])
-    assert checked == ["1.0", "1.1"]
+    upgraded = {
+        "schema": "page-versions.v1",
+        "page": "a1/lesson-01",
+        "selected": {"version": "2.0", "date": "2026-12-31", "change": "New edition.", "sha256": "b" * 64},
+        "kept": fixed_kept,
+    }
+    idx_path.write_text(json.dumps(upgraded), encoding="utf-8")
+    packet_2_0 = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=kept_plan)
+    assert packet_2_0 != expected_packet
+    packet_kept = tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=kept_plan, edition=kept_version)
+    assert packet_kept == expected_packet
+    assert tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=kept_plan, edition=kept_version) == []
+    assert any("plan_sha256" in f for f in tr._check_answers("a1/lesson-01", rec, tmp_path, None, extra_plan=kept_plan))
 
 
 @pytest.mark.parametrize("teaches", ["", "poetry", "grammar", "review", None])
