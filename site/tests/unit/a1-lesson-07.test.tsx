@@ -168,6 +168,8 @@ describe('the spoken street-sign lesson', () => {
       expect(question.querySelector('[role=status]')?.textContent, 'wrong choice ' + (i + 1)).toContain('Try again');
       fireEvent.click(question.querySelectorAll('button.choice')[key[i] - 1]);
       expect(question.querySelector('[role=status]')?.textContent, 'retry ' + (i + 1)).toContain('Correct');
+      fireEvent.click(choices[key[i] % choices.length]);
+      expect(choices[key[i] - 1].getAttribute('aria-pressed')).toBe('true');
     });
   });
 
@@ -183,7 +185,7 @@ describe('the spoken street-sign lesson', () => {
       expect(punctuation.textContent).not.toContain('Replay 3, 5 and 2');
       expect(item.querySelector('[lang=uk], [data-say]')).toBeNull();
       expect(item.querySelector('.face')?.getAttribute('aria-label')).toBe('Narrator. Play the prompt');
-      fireEvent.click(item.querySelector('button.choice')!);
+      fireEvent.click(item.querySelectorAll('button.choice')[[1, 2, 0, 0, 1, 2][index]]);
       expect(item.querySelector('.turn .visually-hidden')?.textContent).toBe('Narrator');
       expect(item.querySelector('.turn .who')).toBeNull();
       expect(item.querySelector('.turn .face')?.getAttribute('aria-label')?.at(-1)).toBe('?!..?!'[index]);
@@ -195,19 +197,45 @@ describe('the spoken street-sign lesson', () => {
     }
   });
 
-  test('starting dictation covers the examples and leaves three answer-free writing pads before the key', () => {
-    const section = page().querySelector('#dictation')!;
-    const prompt = section.querySelector('.face')!;
-    const example = section.querySelector('h2')!;
-    expect(example.closest('[hidden]')).toBeNull();
-    fireEvent.click(prompt);
-    expect(example.closest('[hidden]')).not.toBeNull();
-    expect(section.querySelectorAll('[aria-label="Blank writing line"]')).toHaveLength(3);
+  test('a cover hides only the preceding models and keeps dictation and later lessons usable', () => {
+    const lesson = page();
+    const section = lesson.querySelector('#dictation')!;
+    const cover = section.querySelector('button[aria-controls]')!;
+    const models = document.getElementById(cover.getAttribute('aria-controls')!)!;
+    expect(models.querySelector('.joined')).not.toBeNull();
+    fireEvent.click(cover);
+    expect(models.getAttribute('aria-hidden')).toBe('true');
+    expect(section.querySelector('.face')?.closest('[inert]')).toBeNull();
+    expect(lesson.querySelector('#lunch')?.closest('[inert]')).toBeNull();
+    expect(section.querySelectorAll('[aria-label="Blank writing line"]')).toHaveLength(4);
+    fireEvent.click(cover);
+    expect(models.getAttribute('aria-hidden')).toBe('false');
     expect(section.querySelector('[role=img][aria-label*="Blank"]')?.querySelector('text')).toBeNull();
     expect(section.querySelector('.model')).toBeNull();
     fireEvent.click(section.querySelector('.attempt button')!);
-    expect(section.querySelectorAll('.model .joined')).toHaveLength(3);
+    expect(section.querySelectorAll('.model .joined')).toHaveLength(4);
     expect(section.querySelectorAll('.model .turn [data-say].face')).toHaveLength(3);
+  });
+
+  test('the juice conversation and illustration stay hidden through a first miss', () => {
+    const section = page().querySelector('#food')!;
+    const choices = section.querySelectorAll('button.choice');
+    const revealed = () => section.querySelector('[data-say$="more-juice-1.mp3"], [aria-label*="nearly empty"]');
+    expect(revealed()).toBeNull();
+    fireEvent.click(choices[0]);
+    expect(revealed()).toBeNull();
+    fireEvent.click(choices[1]);
+    expect(section.querySelector('[data-say$="more-juice-1.mp3"]')).not.toBeNull();
+    expect(section.querySelector('[aria-label*="nearly empty"]')).not.toBeNull();
+  });
+
+  test('each menu destination has the same number and title as its visible heading', () => {
+    const lesson = page();
+    for (const option of lesson.querySelectorAll<HTMLOptionElement>('nav option:not([disabled])')) {
+      const heading = document.getElementById(option.value)?.querySelector('h1,h2');
+      expect(heading?.textContent?.replace(/[▶🎧✍️📖]/gu, '').replace(/\s+/g, ' ').trim()).toBe(option.textContent);
+    }
+    expect(lesson.querySelector('footer a[href$="/lesson-08/"]')).not.toBeNull();
   });
 
   test('the final list plays each requested reading in context and keeps silent entries out of the tab order', () => {

@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { Question } from '../../../../trail-post/lesson/Practice';
 import { Badge, Line, Turn, directions, type Clip, type Exchange, type Speaker } from '../../../../trail-post/lesson/Speech';
 import { lines as l, reading } from './sounds';
 
@@ -41,26 +42,12 @@ export function Table({ rows }: { rows: ReactNode[][] }) {
 }
 
 export function Stress({ number, clip }: { number: number; clip: Clip }) {
-  const [picked, choose] = useState<number>();
   const text = word(clip);
-  const target = text.indexOf('\u0301') - 1;
-  const done = picked !== undefined;
-  return <fieldset className="question stress">
-    <legend>{number}.</legend>
-    <Turn exchange={reading(clip)} hidden={!done} />
-    <div lang="uk" className="syllables">
-      {[...text.replace('\u0301', '')].map((letter, index) => {
-        if (!/[аеєиіїоуюя]/.test(letter)) return <span key={index}>{letter}</span>;
-        const right = done && index === target;
-        return <button key={index} type="button" className="choice" aria-pressed={picked === index}
-          aria-label={letter + ' · ' + (index + 1)}
-          data-result={right ? 'right' : picked === index ? 'wrong' : ''} onClick={() => choose(index)}>
-          {right ? <mark>{letter}́</mark> : letter}
-        </button>;
-      })}
-    </div>
-    {done && <div role="status" className="feedback"><strong>{picked === target ? '✓ Correct' : 'Try again'}</strong>
-      {' '}<span lang="uk">{text} — {text[target]}</span>
-    </div>}
-  </fieldset>;
+  const vowels = text.match(/[аеєиіїоуюя]/g)!;
+  const answer = text.slice(0, text.indexOf('\u0301')).match(/[аеєиіїоуюя]/g)!.length - 1;
+  return <Question number={number} heard={reading(clip)} prompt={text.replace('\u0301', '')}
+    options={vowels.map((letter, i) => vowels.indexOf(letter) === vowels.lastIndexOf(letter)
+      ? letter : letter + '₁₂₃₄'[i])} answer={answer}
+    pattern={vowels.map((_, i) => i === answer ? '●' : '○').join(' ')}
+    answerInKey explanation={text + ' — ' + vowels[answer]} />;
 }

@@ -39,27 +39,28 @@ function Door({ x, dark, open }: { x: number; dark?: boolean; open?: boolean }) 
 }
 
 export function Doors({ kind }: { kind: 'two' | 'fronts' | 'restaurant' | 'last' }) {
+  const printed = (text: string) => kind === 'two' ? text : text.replaceAll('\u0301', '');
   const fronts = kind === 'fronts', last = kind === 'last', notice = kind === 'restaurant';
   const signs = fronts ? [l.shop, l.restaurant, l.cafe] : last ? [l.restroom, l.exit, l.entrance] : [l.exit, l.entrance];
   const numbers = notice ? '④⑤' : '①②③';
   const hours = [l.closed, l.open, l.closed];
-  return <figure><View alt={signs.map((clip, i) => numbers[i] + ' ' + sign(clip) + (fronts ? ' ' + sign(hours[i]) : '')).join(', ')
-    + (notice ? '. ' + l.warning.uk.toUpperCase() : '')} box={last ? '0 0 880 290' : undefined}>
+  return <figure><View alt={signs.map((clip, i) => numbers[i] + ' ' + printed(sign(clip)) + (fronts ? ' ' + printed(sign(hours[i])) : '')).join(', ')
+    + (notice ? '. ' + printed(l.warning.uk.toUpperCase()) : '')} box={last ? '0 0 880 290' : undefined}>
     <Street />
     <g transform={last ? 'translate(240 0)' : undefined}>
       {last && <Street />}
       {signs.map((clip, i) => {
         const x = signs.length === 3 ? 110 + 210 * i : notice ? 118 + 404 * i : 200 + 240 * i;
         return <g key={clip.id}>
-          <Door x={x} /><Plate x={x} y={5} text={sign(clip)} width={205} />
-          {fronts && <Plate x={x} y={106} text={sign(hours[i])} width={204} />}
+          <Door x={x} /><Plate x={x} y={5} text={printed(sign(clip))} width={205} />
+          {fronts && <Plate x={x} y={106} text={printed(sign(hours[i]))} width={204} />}
           <text x={x} y="276" textAnchor="middle" fill={ink} fontSize="54">{numbers[i]}</text>
         </g>;
       })}
       {notice && <g fontSize="29" fontWeight="800" textAnchor="middle" fill={ink}>
         <rect x="216" y="67" width="208" height="90" rx="8" fill={paper} stroke={brick} strokeWidth="5" />
-        <text x="320" y="104">{l.attention.uk.toUpperCase()}</text>
-        <text x="320" y="141">{l.noSmoking.uk.toUpperCase()}</text>
+        <text x="320" y="104">{printed(l.attention.uk.toUpperCase())}</text>
+        <text x="320" y="141">{printed(l.noSmoking.uk.toUpperCase())}</text>
       </g>}
     </g>
     {last && <><Door x={112} /><Plate x={112} y={5} text={sign(l.entrance)} />
@@ -169,8 +170,7 @@ function Crossing({ enter }: { enter: boolean }) {
 }
 
 function WindowSign({ label }: { label?: string }) {
-  const model = label?.replace('.', '') ?? '';
-  const bare = model.replace('\u0301', '');
+  const model = label?.replace(/[.\u0301]/g, '') ?? '';
   const { strokes, width } = layoutHandwriting(model);
   return <g>
     <path d="M27 67L120 12L211 67" stroke={ink} strokeWidth="5" fill="none" />
@@ -179,7 +179,7 @@ function WindowSign({ label }: { label?: string }) {
       <g transform={HANDWRITING_SLANT} fill="none" stroke="#12305c" strokeWidth="3.3">
         {strokes.map(({ d, x }, i) => <path key={i} transform={`translate(${x} 0)`} d={d} />)}
       </g>
-      {[...bare].map((_, i) => <circle key={i} cx={layoutHandwriting(bare.slice(0, i + 1)).width - 19} cy="84" r="4" fill={brick} />)}
+      {[...model].map((_, i) => <circle key={i} cx={layoutHandwriting(model.slice(0, i + 1)).width - 19} cy="84" r="4" fill={brick} />)}
     </svg>}
   </g>;
 }
@@ -189,7 +189,7 @@ const descriptions = {
   photo: 'A framed photograph', restroom: 'Two doors with restroom symbols', cafe: 'Coffee cups and a pastry case',
   serve: 'A waiter serving a guest', locked: 'A padlock on a dark glass door', bread: 'A shopkeeper handing a customer bread',
   shop: 'Customers at a shop counter', shutters: 'Shutters down and a padlock', enter: 'A person going inside', leave: 'A person coming outside',
-  calm: 'Marta reports calmly', unsure: 'Glare on the glass makes Marta squint', relieved: 'Marta waves in delight',
+  calm: 'Marta reports calmly', unsure: 'Marta raises her eyebrows to ask about the sign behind the glare', relieved: 'Marta waves in delight',
   juice: 'Roman offers juice', basket: 'Roman offers the bread basket',
 };
 export type Subject = keyof typeof descriptions;
@@ -245,7 +245,11 @@ export function Tile({ subject, label, blank }: { subject: Subject; label?: stri
       <At who="Bookseller" x={55} y={211} scale={.76} pose="across" />
       <path d="M0 130H147V210H0Z" fill={green} stroke={ink} strokeWidth="4" />
       <At who="Dad" x={176} y={205} scale={.73} flip pose="across" />
-      {subject === 'shop' ? <At who="Daughter" x={209} y={216} scale={.55} flip /> :
+      {subject === 'shop' ? <>
+        <At who="Daughter" x={209} y={216} scale={.55} flip />
+        <path d="M92 106Q110 70 128 106" stroke={ink} strokeWidth="4" fill="none" />
+        <path d="M87 102H134L131 135H90Z" fill={gold} stroke={ink} strokeWidth="4" />
+      </> :
         <g transform="translate(115 99) rotate(-12) scale(.71)">
           <rect x="-55" y="-24" width="110" height="47" rx="23" fill="#d98929" stroke={ink} strokeWidth="5" />
           <path d="M-35 3L-23 -20M-7 3L6 -20M21 3L34 -20" stroke={paper} strokeWidth="7" />
@@ -260,7 +264,7 @@ export function Tile({ subject, label, blank }: { subject: Subject; label?: stri
       <At who="Marta" x={77} y={321} scale={1.31} pose={subject === 'relieved' ? 'wave' : 'stand'} />
       {subject === 'unsure' && <>
         <path d="M136 114L232 20M155 151L245 61" stroke="white" strokeWidth="22" opacity=".75" />
-        <path d="M58 76l15 4M87 79l16 -7" stroke={ink} strokeWidth="4" />
+        <path d="M54 74Q62 63 72 69M85 69Q96 62 103 74" stroke={ink} strokeWidth="4" />
         <ellipse cx="81" cy="108" rx="16" ry="9" fill="#f6bc89" /><circle cx="80" cy="108" r="6" fill={ink} />
       </>}
       {subject === 'calm' && <At who="Friend" x={193} y={239} scale={.71} flip />}
@@ -330,7 +334,7 @@ const captions = {
   menu: 'Roman points first at red borshch and then at green borshch with half an egg.',
   pitcher: 'Marta points at a pitcher of juice. There are two bowls of borshch and a bread basket.',
   refill: 'Marta’s glass is nearly empty. Roman lifts the pitcher.',
-  far: 'Marta has spotted a door in the distance.', near: 'Marta points to the door next to her.',
+  far: 'Marta has spotted a door in the distance.', near: 'Marta and Roman stand together at the exit. Marta points to the door.',
 };
 
 export function Scene({ name }: { name: keyof typeof captions }) {
@@ -354,7 +358,7 @@ export function Scene({ name }: { name: keyof typeof captions }) {
         <At who="Marta" x={255} y={241} /><At who="Friend" x={380} y={241} flip />
         <Plate x={255} y={237} text={l.marta.uk} width={120} /><Plate x={383} y={237} text={l.roman.uk} width={121} />
       </> : <>
-        <At who="Friend" x={186} pose="across" /><At who="Marta" x={453} flip pose="across" />
+        <At who="Friend" x={166} pose="across" /><At who="Marta" x={474} flip pose="across" />
       </>}
     </>}
     {name === 'square' && <>
@@ -408,11 +412,12 @@ export function Scene({ name }: { name: keyof typeof captions }) {
       <g transform="translate(450 144) rotate(15) scale(.89)"><Phone photo /></g>
     </>}
     {name === 'call' && <>
-      <g transform="translate(87 199) scale(.78)"><Steps /></g>
+      <g transform="translate(87 199) scale(.78)"><Steps letter /></g>
       <rect x="261" y="25" width="132" height="162" fill={paper} stroke={ink} strokeWidth="6" />
       <g transform="translate(262 71) scale(.54)"><Dining serve /></g>
       <g transform="translate(441 0) scale(.81)"><Door x={0} open /></g>
       <g transform="translate(575 0) scale(.77)"><Door x={0} dark /><g transform="translate(0 132)"><Lock /></g></g>
+      <g transform="translate(565 6) scale(.70)"><Plate x={0} y={0} text="МАГАЗИН" width={188} /></g>
       <At who="Friend" x={448} y={215} scale={.77} flip pose="wave" />
       <At who="Marta" x={172} y={287} scale={1.12} />
       <path d="M207 157L211 93" stroke={brick} strokeWidth="19" />
@@ -424,7 +429,7 @@ export function Scene({ name }: { name: keyof typeof captions }) {
     {(name === 'far' || name === 'near') && <>
       {name === 'far' ? <><Door x={105} /><g transform="translate(510 18) scale(.65)"><Door x={0} open /></g></> :
         <Door x={455} open />}
-      <At who="Friend" x={name === 'far' ? 175 : 138} /><At who="Marta" x={300} pose="across" />
+      <At who="Friend" x={name === 'far' ? 175 : 239} /><At who="Marta" x={name === 'far' ? 300 : 350} pose="across" />
     </>}
   </View>;
 }
