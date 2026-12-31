@@ -1,0 +1,32 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/kost-hordiyenko",
+  "sha256": "3eee525ffbc39579cbbaa1fb4962f4fb25fe54cd113dced28c8e33f0fb795ab4",
+  "files": {
+    "plans/bio-drafts/kost-hordiyenko/additions.md": "eb8f71737ff36e3a00d92a47cf96d0fb9a13d12c80ba5e649ae9aa5dd844d316",
+    "plans/bio-drafts/kost-hordiyenko/changes.md": "7816fd4e1ae3c043fad630b96208be17c38f9eed0a56e1e3b5ebdb90534edd1a",
+    "plans/bio-drafts/kost-hordiyenko/draft.md": "e4fb31c7f549e4dc0a52564be8dc0c1fe812240a80315496fbe401dad4d3bef4",
+    "plans/bio-drafts/kost-hordiyenko/fact-check.md": "bd545dadc3b63cf344cd51985e74e9c6b16b98a1762b61e4d899ab020cae8b3b",
+    "plans/bio-drafts/kost-hordiyenko/scenes.md": "2849abd0bdfb2cf1f454530631f83d326375bb17730909d1acbe5a70301b4c3e",
+    "plans/bio-drafts/kost-hordiyenko-sources/sources.md": "cae28c923ba74c4870ae6f1caccedf91ad732baa2a87c2fe988b965d59c74d57",
+    "plans/teacher-reads/bio/kost-hordiyenko.json": "5ff5b753557f044f91e76feb7a6f88bb455bf2fc746a6c57a2976197fad3cbf5",
+    "site/src/data/bio/entries/kost-hordiyenko/cross.webp": "050a296ca2b22f5dbbf61c987f177001c424ad537502a71a9e87540727f9e3cb",
+    "site/src/data/bio/entries/kost-hordiyenko/cross@2x.webp": "baf864af9ea7c6cbcfc97ea9d5af427d1f7f012a1d5c234e621ba2be5b22ffea",
+    "site/src/data/bio/entries/kost-hordiyenko/entry.json": "d8f8be50ea6abd65d835949d0a9dfe3ffd13b1c6b7fa7adb6c5952291f2eb3bb",
+    "site/src/data/bio/entries/kost-hordiyenko/kamianka.webp": "5ac6aedb5a6f560a0acd144ba893ebbee441d8f5272de16eb729c38d7e2a16c0",
+    "site/src/data/bio/entries/kost-hordiyenko/kamianka@2x.webp": "5c0bd95c9f8ad16a2dbd59448544196b29734d35a5d3949fd0af69f87b1c8098",
+    "site/src/data/bio/entries/kost-hordiyenko/pacts.webp": "c744221adb79c0fe3f13887703bef033088ec42b7c5625bc00360a8da3b9e7f6",
+    "site/src/data/bio/entries/kost-hordiyenko/pacts@2x.webp": "46a24148ed2ec2dbf62f41393c96deaf1d1f5fc10870f7c10f55e25872949c02",
+    "site/src/data/language-checks/bio/kost-hordiyenko.json": "ce66ae0562e5f2f3fc023386f3086786fdab9dc71028133c1ac042756077d0b4",
+    "site/src/data/source-checks/bio/kost-hordiyenko.json": "21a92a970f8890573045db97f3973afd63a90ad842b78a493e664d58285dd24a"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "4868e1879d7ecae99c387e675ccefaac8cba5fa21810bedd8f1a6662907c9031",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": null
+}

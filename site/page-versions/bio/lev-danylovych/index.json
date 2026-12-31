@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/lev-danylovych",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-29",
-    "change": "Уточнили, коли могли переписати Євангеліє для князя Лева.",
-    "sha256": "8fba5f970271967692bbb169fcc65e59449a533e998757ce89ac463dbb26620a",
-    "proof": {
-      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
-      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
-      "inputs_sha256": "ff4303f32f48f9620e21cbfbb09b4e715bc26468f98d38944b0ad3e6c447a959"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Грушевський нагадував, що й сам переказ про постриг дуже пізній і нічим не підтверджений.",
+    "sha256": "2e813b6ee73987a01753f06ab1b50961480bdcb7506bc07cef906675d2f2a7ee"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "57aff275b4f4aae3d8b98ca13c4dc9e41c6d7e9323316b0c9ba40e3a908509d8",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Уточнили, коли могли переписати Євангеліє для князя Лева.",
+      "sha256": "8fba5f970271967692bbb169fcc65e59449a533e998757ce89ac463dbb26620a",
+      "proof": {
+        "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+        "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+        "inputs_sha256": "ff4303f32f48f9620e21cbfbb09b4e715bc26468f98d38944b0ad3e6c447a959"
+      },
       "state": "former"
     }
   ]
