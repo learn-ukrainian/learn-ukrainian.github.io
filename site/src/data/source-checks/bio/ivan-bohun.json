@@ -1999,10 +1999,24 @@
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 28,
+      "read": 23,
+      "of": 1109,
+      "text": "5c3267fa",
+      "ids": "c5be0168 9807daf7 c94de76c 9b4bbf84 0ddb4412 1298ae88 bef085db b1784d19 bea0cb37 86923c26 769e9a43 1b424a35 4dce99e0 38808185 87b62ede 6ebcd3bf 4f554efb c80ee143 59b4abf3 b2ce031b e5e6bef7 dce6324c f7dab230",
+      "faults": []
+    },
+    {
+      "page": "bio/ivan-bohun",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 5,
       "of": 1109,
       "text": "a36ee821",
-      "ids": "c5be0168 9807daf7 c94de76c 9b4bbf84 85036d7f 0ddb4412 1298ae88 bef085db b1784d19 91f118bb bea0cb37 86923c26 37998e83 9cda0afe ba2d668a 769e9a43 1b424a35 4dce99e0 38808185 87b62ede 6ebcd3bf 4f554efb c80ee143 59b4abf3 b2ce031b e5e6bef7 dce6324c f7dab230",
+      "ids": "85036d7f 91f118bb 37998e83 9cda0afe ba2d668a",
       "faults": []
     }
   ],

@@ -384,10 +384,24 @@
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 56,
+      "read": 47,
+      "of": 1137,
+      "text": "d299a2b1",
+      "ids": "7365dbd2 b339c12f e2bc3545 1f1b0dfb ebb49a8a 138963ab eee052a3 f9cf92d9 1c856fee 1b1d26e8 2eec973e 7448bdc4 55bff444 5391f8a0 417c7a69 6652adec edcf3182 9fc28524 bb4d90ce a2d214a6 e2e747bc 3327fb3b 1a53c6c1 b049e07a 001e8cce 181f3a9b 39d88620 cd3c07fe da874888 4a92b345 75bbf770 ee2ad99e eaa76925 0d6c64b8 a6adba02 76fbbe55 ace0d0ca aff9a543 a4cb6e45 d15bfdd6 2de56e7b 3cf603ce 40c2c34f 160c8e52 748896cb 1962ef45 ffba8c22",
+      "faults": []
+    },
+    {
+      "page": "bio/volodymyr",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 9,
       "of": 1137,
       "text": "3922a869",
-      "ids": "bd3f8a2a 7365dbd2 b339c12f e2bc3545 1f1b0dfb ebb49a8a b931ed0a 138963ab eee052a3 f9cf92d9 1c856fee 612e798c 8c089f68 9892bb02 c93d8cd2 be84997c d25d5943 1b1d26e8 2eec973e 7448bdc4 55bff444 5391f8a0 417c7a69 6652adec edcf3182 9fc28524 bb4d90ce a2d214a6 e2e747bc 3327fb3b 1a53c6c1 b049e07a 001e8cce 181f3a9b 39d88620 cd3c07fe da874888 4a92b345 75bbf770 ee2ad99e eaa76925 0d6c64b8 a6adba02 76fbbe55 ace0d0ca d57009c6 aff9a543 a4cb6e45 d15bfdd6 2de56e7b 3cf603ce 40c2c34f 160c8e52 748896cb 1962ef45 ffba8c22",
+      "ids": "bd3f8a2a b931ed0a 612e798c 8c089f68 9892bb02 c93d8cd2 be84997c d25d5943 d57009c6",
       "faults": []
     }
   ],

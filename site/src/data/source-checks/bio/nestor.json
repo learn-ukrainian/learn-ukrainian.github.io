@@ -344,10 +344,38 @@
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 49,
+      "read": 37,
+      "of": 1072,
+      "text": "ef8b93cf",
+      "ids": "938aad73 07a1cc0c b0650456 8d0a4418 a5c2efe1 2bbe4565 732608bc 30693097 d8926a3c 5d7e1783 9c56bea1 def24a60 802a0a84 018a74e7 d08491b7 da0fab88 de1fbe62 65231540 ad5b7333 2996ebc1 c0634774 016bd28c 76a17ca7 821dc149 0d5c328a 79fd8b5e ba072c64 f2630d6a 5178ef6d 4105ecfd c6606d79 b5fd9170 68bcb98a 99d67a60 2c389894 1104a3ed 408ae812",
+      "faults": []
+    },
+    {
+      "page": "bio/nestor",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 1072,
+      "text": "8c644226",
+      "ids": "0fbf796c 9a674d1d",
+      "faults": []
+    },
+    {
+      "page": "bio/nestor",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 10,
       "of": 1072,
       "text": "808113de",
-      "ids": "938aad73 07a1cc0c b0650456 8d0a4418 a5c2efe1 2bbe4565 0fbf796c faec5e2b a1072660 19a10e33 876b0caa c19b097d 62c73866 cc03040a d261ea2a 4aeaa1a9 becf2f32 732608bc 30693097 d8926a3c 5d7e1783 9c56bea1 def24a60 802a0a84 018a74e7 d08491b7 da0fab88 de1fbe62 65231540 ad5b7333 2996ebc1 c0634774 016bd28c 76a17ca7 821dc149 0d5c328a 79fd8b5e ba072c64 f2630d6a 5178ef6d 4105ecfd c6606d79 b5fd9170 9a674d1d 68bcb98a 99d67a60 2c389894 1104a3ed 408ae812",
+      "ids": "faec5e2b a1072660 19a10e33 876b0caa c19b097d 62c73866 cc03040a d261ea2a 4aeaa1a9 becf2f32",
       "faults": []
     }
   ],

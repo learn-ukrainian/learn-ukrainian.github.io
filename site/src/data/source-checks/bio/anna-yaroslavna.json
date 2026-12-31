@@ -709,10 +709,52 @@
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 63,
+      "read": 46,
+      "of": 1019,
+      "text": "ea06d542",
+      "ids": "fdf1a3c5 34cbaa2a b43a46bf 0668cf24 57990067 f535d5fd 6d31fe58 c4bbe6f5 b2f27507 4fbb696f b56fcfd4 b4605bca 5178c33b 52b4fe40 283f7b6a 72af8942 3a1d4e4d e6c1a376 288cb113 af6c63cb 9c9fec7c f3d229b3 075ca2e6 cce0eaae 76b381c5 94e8a4fc 33d69dca 59b664dc 6f7d2e91 800db3b4 236a0967 a86fd840 48167f96 a9f992f2 06d03fb2 24874adc 186e2c4d e3247609 2025c409 061fb4c3 7a37be52 8b897275 92e1285b a8b61866 6a4165a7 7ac374eb",
+      "faults": []
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1019,
+      "text": "db30ae01",
+      "ids": "aca40f2d 9f686e69 ee31f0bb",
+      "faults": []
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 1020,
+      "text": "303dcf9b",
+      "ids": "afee7cf2 eab5b39d 40a62cd0 a1deb892 9845e11b 780086ba a76c05e9 c0174c19 71e73b1b 38299c26",
+      "faults": []
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 4,
       "of": 1019,
       "text": "c8c603cf",
-      "ids": "fdf1a3c5 34cbaa2a b43a46bf 0668cf24 57990067 f535d5fd 6d31fe58 c4bbe6f5 b2f27507 afee7cf2 4fbb696f b56fcfd4 b4605bca 5178c33b 52b4fe40 283f7b6a 72af8942 3a1d4e4d eab5b39d 40a62cd0 a1deb892 9845e11b 780086ba a76c05e9 c0174c19 71e73b1b e6c1a376 aca40f2d 288cb113 af6c63cb 9c9fec7c f3d229b3 9f686e69 ee31f0bb 075ca2e6 cce0eaae 76b381c5 94e8a4fc 33d69dca 59b664dc 6f7d2e91 800db3b4 236a0967 a86fd840 48167f96 a9f992f2 06d03fb2 24874adc 186e2c4d e3247609 c7894705 38299c26 6492b200 e17ccfe6 d450ac96 2025c409 061fb4c3 7a37be52 8b897275 92e1285b a8b61866 6a4165a7 7ac374eb",
+      "ids": "c7894705 6492b200 e17ccfe6 d450ac96",
       "faults": []
     }
   ],
