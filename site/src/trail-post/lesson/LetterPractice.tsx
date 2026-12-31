@@ -2,7 +2,7 @@ import { useState } from 'react';
 import HandwritingGuide from '../../components/HandwritingGuide';
 import Handwriting from '../../components/Handwriting';
 import { letterGuides } from '../../components/letterGuides';
-import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting, letterImage, stressStrokes, strokeStart } from '../../components/letterStrokes';
+import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, joinsLetters, layoutHandwriting, letterImage, stressStrokes, strokeStart } from '../../components/letterStrokes';
 import { Line, VowelVideo, type Clip } from './Speech';
 export { BlankPad } from '../../components/Handwriting';
 
@@ -99,7 +99,7 @@ export function Joined({ text, quiz, peaks, stress = quiz, highlight = '', numbe
     if (char === '\u0301') continue;
     const prefix = layoutHandwriting(bare.slice(0, index + 1));
     const end = prefix.strokes.length;
-    if (index && !/[ .!?—]/.test(bare[index - 1] + bare[index])) joins.add(start);
+    if (index && joinsLetters(bare[index - 1], bare[index])) joins.add(start);
     if (char === ',') commas.push(prefix.width - 19);
     if (tails && char === 'а') endings.push(strokes[end - 1].x);
     if (highlight.toLowerCase().includes(char.toLowerCase())) {

@@ -754,6 +754,19 @@ describe('Spoken lesson 1', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  test.each(["'", '’', 'ʼ', ':'])('the %s mark interrupts joins and remains visible when tracing', mark => {
+    const letter = words.a.uk;
+    const text = letter + mark + letter;
+    const { container } = render(<><Joined text={text} /><Trace lines={[text]} /></>);
+    expect(container.querySelector('circle')).toBeNull();
+    const strokes = layoutHandwriting(text).strokes;
+    const single = layoutHandwriting(letter).strokes;
+    expect(strokes.length).toBeGreaterThan(2 * single.length);
+    expect(strokes.slice(-single.length).map(s => s.d)).toEqual(single.map(s => s.d));
+    fireEvent.click(screen.getByRole('button', { name: 'Watch ' + text }));
+    expect(container.querySelectorAll('path[pathLength]')).toHaveLength(strokes.length);
+  });
+
   test('the blank dictation pad accepts and clears ink without giving a model or transcript', () => {
     const { container } = render(<BlankPad />);
     const line = screen.getByRole('img');
