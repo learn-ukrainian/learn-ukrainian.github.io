@@ -6,6 +6,8 @@ export interface Clip {
   en: string;
   /** Resolve a word whose meaning or reading depends on this phrase. */
   readings?: Record<string, Clip>;
+  /** A drill of separate sounds with a pause between them. Never used for dialogue. */
+  drill?: Clip[];
 }
 
 export interface Speaker {
@@ -21,14 +23,15 @@ export interface Exchange {
 }
 
 export type AudioFiles = Record<string, string>;
-type Playing = { button: string; turn?: string };
+type Playing = { button: string; turn?: string; part?: number };
 interface Player {
   files: AudioFiles;
   sources?: AudioFiles;
   completed?: string;
   playing?: Playing;
   error?: string;
-  play: (button: string, url: string, options: Playback) => void;
+  video: (button: string) => void;
+  play: (button: string, urls: string[], options: Playback) => void;
   words: Map<string, Clip>;
 }
 
@@ -57,14 +60,21 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
     audio.current?.pause();
     audio.current = null;
   }, []);
-  const play: Player['play'] = (button, url, { turn, cues, onEnd }) => {
+  const claim = (button: string) => {
     audio.current?.pause();
     audio.current = null;
     setError(undefined);
     setCompleted(undefined);
     setPlaying(undefined);
-    if (playing?.button === button) return;
-    const take = new Audio(url);
+    return playing?.button !== button;
+  };
+  const video = (button: string) => {
+    if (claim(button)) setPlaying({ button });
+  };
+  const play: Player['play'] = (button, urls, { turn, cues, onEnd }) => {
+    if (!claim(button)) return;
+    let index = 0;
+    const take = new Audio(urls[0]);
     audio.current = take;
     let highlighted: string | undefined;
     const update = () => {
@@ -73,7 +83,7 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
       const current = active ? turn + active.line.id : turn;
       if (current === undefined || highlighted !== current) {
         highlighted = current;
-        setPlaying({ button, turn: current });
+        setPlaying({ button, turn: current, part: urls.length > 1 ? index : undefined });
       }
     };
     const finish = (failed: boolean) => {
@@ -92,11 +102,41 @@ export function Speech({ files, sources, words, children }: { files: AudioFiles;
     };
     take.onplaying = follow;
     if (cues) take.ontimeupdate = update;
-    take.onended = () => finish(false);
+    const start = () => void take.play().catch(() => finish(true));
     take.onerror = () => finish(true);
-    void take.play().catch(() => finish(true));
+    take.onended = () => {
+      if (audio.current !== take) return;
+      if (++index === urls.length) return finish(false);
+      setPlaying({ button, turn });
+      // Reuse the element the learner started, including on mobile. A new play
+      // or unmount drops ownership, so an old gap cannot restart playback.
+      globalThis.setTimeout(() => {
+        if (audio.current !== take) return;
+        highlighted = undefined;
+        take.src = urls[index];
+        start();
+      }, 300);
+    };
+    start();
   };
-  return <Sound value={{ files, sources, completed, playing, error, play, words: vocabulary }}>{children}</Sound>;
+  return <Sound value={{ files, sources, completed, playing, error, play, video, words: vocabulary }}>{children}</Sound>;
+}
+
+// Opt-in only. A plain card never contacts the video host until its link is followed.
+export function VowelVideo({ videoId, start, end }: { videoId: string; start: number; end: number }) {
+  const button = useId();
+  const { playing, video } = useSound();
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start) {
+    throw new Error('The vowel needs a start and end in whole seconds.');
+  }
+  const open = playing?.button === button;
+  return <div className="vowel-video">
+    <button type="button" className="action" aria-expanded={open} onClick={() => video(button)}>
+      {open ? 'Close video' : 'Play the vowel'}
+    </button>
+    {open && <iframe title="Anna Ohoiko · Vowel" allow="autoplay; encrypted-media" allowFullScreen
+      src={`https://www.youtube-nocookie.com/embed/${videoId}?start=${start}&end=${end}&autoplay=1&playsinline=1`} />}
+  </div>;
 }
 
 interface PlayProps extends Playback {
@@ -104,18 +144,20 @@ interface PlayProps extends Playback {
   children?: ReactNode;
   label?: string;
   styleName?: string;
+  current?: boolean;
   hidden?: boolean;
   onPress?: () => void;
 }
 
-export function Play({ clip, children, label, onPress, hidden, styleName = '', ...options }: PlayProps) {
+export function Play({ clip, children, label, onPress, hidden, current, styleName = '', ...options }: PlayProps) {
   const { files, sources, playing, play, error } = useSound();
   const id = useId();
-  const url = files[clip.id];
+  const urls = clip.drill?.map(part => files[part.id]) ?? [files[clip.id]];
+  const available = urls.length > 0 && urls.every(Boolean);
   const active = playing?.button === id;
-  return <button type="button" className={`sound ${styleName}`} aria-pressed={active} disabled={!url && !onPress}
-    data-say={url && !hidden ? sources?.[clip.id] : undefined} data-whole={options.cues ? true : undefined}
-    aria-label={label} onClick={() => { onPress?.(); if (url) play(id, url, options); }}>
+  return <button type="button" className={`sound ${styleName}`} aria-pressed={active} aria-current={current} disabled={!available && !onPress}
+    data-say={available && !hidden ? sources?.[clip.id] : undefined} data-whole={options.cues ? true : undefined}
+    aria-label={label} onClick={() => { onPress?.(); if (available) play(id, urls, options); }}>
     {children ?? <span aria-hidden="true">{active ? '■' : '▶'}</span>}
     {error === id && <small role="alert">Couldn’t play. Try again.</small>}
   </button>;
@@ -149,7 +191,7 @@ function Meaning({ text }: { text: string }) {
 
 export function Line({ clip, text = clip.uk, mark, turn, help = 'first', focus, portrait = false }:
   { clip: Clip; text?: string; mark?: string; turn?: string; help?: Help; focus?: string; portrait?: boolean }) {
-  const { words } = useSound();
+  const { words, playing } = useSound();
   const [hint, show] = useState('');
   const parts = text.split(/\s+/);
   const single = parts.length === 1;
@@ -163,11 +205,13 @@ export function Line({ clip, text = clip.uk, mark, turn, help = 'first', focus, 
         <Play clip={clip} turn={turn} styleName="listen" label={`Play ${text}`} onPress={() => show(clip.en)} />}
       {parts.map((part, i) => {
         if (!plain(part)) return <span key={i}>{part}</span>;
-        const word = single ? clip : clip.readings?.[plain(part)] ?? words.get(plain(part));
+        const word = single ? clip : clip.drill?.[i] ?? clip.readings?.[plain(part)] ?? words.get(plain(part));
         if (!word) throw new Error(`No word recording for ${part}`);
         const highlighted = focus && plain(part) === plain(focus);
         return <Fragment key={i}>{i > 0 && ' '}
-          <Play clip={word} label={part} turn={single ? turn : undefined} styleName={highlighted ? 'word focus' : 'word'} onPress={() => show(word.en)}>
+          <Play clip={word} label={part} turn={single ? turn : undefined}
+            current={clip.drill && playing?.turn === turn && playing?.part === i}
+            styleName={highlighted ? 'word focus' : 'word'} onPress={() => show(word.en)}>
             <span lang="uk">{mark ? part.split(/(?=\p{Script=Cyrillic})/u).map((bit, j) =>
               (mark === 'stress' ? bit.includes('\u0301') : mark.includes(plain(bit))) ? <mark key={j}>{bit}</mark> : bit) : part}</span>
           </Play>
@@ -207,17 +251,20 @@ export function Turn({ exchange, hidden, first, help = 'first', pause, reply, co
   const [named, name] = useState(false);
   const { playing, completed } = useSound();
   const { speaker, line } = exchange;
+  const role = speaker.label.uk.replace(/[\s:\u0301\ufe0f]|🎙|🔊/gu, '').toLowerCase();
+  const narrator = role === 'диктор' || (role === '' && speaker.label.uk.includes('🔊'));
   const id = useId();
   const turn = scope ? scope + line.id : id;
   const voice = hidden ? listenLabel ?? 'Play the prompt' : `Play ${line.uk}`;
   return <div className="turn" data-speaking={playing?.turn === turn}>
-    <Play clip={line} turn={turn} onEnd={onEnd} label={voice} styleName="face"
+    <Play clip={line} turn={turn} onEnd={onEnd} label={narrator && hidden ? 'Narrator. ' + voice : voice} styleName="face"
       hidden={hidden} onPress={hidden ? onPress : () => { onPress?.(); replay(n => n + 1); }}>
       {speaker.portrait}<span aria-hidden="true" className="triangle">▶</span>
       {hidden && <span>{listenLabel ?? 'Listen'}</span>}
     </Play>
     {!hidden && <div>
-      {!continuation && <Play clip={speaker.label} styleName="who" onPress={() => name(true)}>
+      {narrator && <span className="visually-hidden">Narrator</span>}
+      {!narrator && !continuation && <Play clip={speaker.label} styleName="who" onPress={() => name(true)}>
         <span lang="uk">{speaker.label.uk}</span>{(first || named) && ' · ' + speaker.label.en}
       </Play>}
       {children ?? <Line key={plays} clip={line} turn={turn} help={plays ? 'first' : help} portrait focus={focus} />}

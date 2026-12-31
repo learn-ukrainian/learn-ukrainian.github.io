@@ -3,13 +3,14 @@ import HandwritingGuide from '../../components/HandwritingGuide';
 import Handwriting from '../../components/Handwriting';
 import { letterGuides } from '../../components/letterGuides';
 import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting, letterImage, strokeStart } from '../../components/letterStrokes';
-import { Line, type Clip } from './Speech';
+import { Line, VowelVideo, type Clip } from './Speech';
 
 export interface Letter {
   upper: string;
   lower: string;
   word: Clip;
   video: string;
+  segment?: { start: number; end: number };
   sound?: Clip;
   today: boolean;
 }
@@ -23,9 +24,10 @@ export function Card({ letter }: { letter: Letter }) {
       <div><small>Handwriting</small><img alt={`Joined handwriting for ${print}`} src={letterImage(upper === 'Ь' ? lower : print)} /></div>
     </div>
     <div className="row">
-      {sound && <Line clip={sound} />}
+      {sound && !letter.segment && <Line clip={sound} />}
       <Line clip={word} mark={lower} />
     </div>
+    {letter.segment && <VowelVideo videoId={video} {...letter.segment} />}
     <a target="_blank" rel="noreferrer" href={`https://www.youtube.com/watch?v=${video}`}>▷ Anna Ohoiko · <span lang="uk">{print}</span> ↗</a>
   </div>;
 }

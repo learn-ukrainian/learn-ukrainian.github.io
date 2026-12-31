@@ -25,10 +25,10 @@ export const words = {
   poppy: clip('mak', 'мак', 'a poppy / the poppy'),
   marta: clip('marta', 'Ма́рта', 'Marta'),
   oleh: clip('oleh', 'Оле́г', 'Oleh'),
-  a: clip('vowel-a', 'а', 'vowel'),
+  a: clip('anna-a', 'а', 'vowel'),
   and: clip('a', 'а', 'and, what about…?'),
-  o: clip('vowel-o-leda', 'о', 'vowel'),
-  u: clip('vowel-u', 'у', 'vowel'),
+  o: clip('anna-o', 'о', 'vowel'),
+  u: clip('anna-u', 'у', 'vowel'),
   learner: clip('vy', 'Ви', 'You'),
   coffee: clip('kava-anna', 'КА́ВА', 'coffee.'),
   secondTomato: clip('pomidor', 'помідо́р', 'tomato.'),
@@ -71,11 +71,11 @@ export const lines = {
   askName: clip('yak-vas-zvaty', 'Як вас зва́ти?', "What's your name?"),
   myName: clip('mene-zvaty', 'Мене́ зва́ти …', 'My name is …'),
   nameOleh: clip('name-oleh', 'Мене́ зва́ти Оле́г.', 'My name is Оле́г.'),
-  blendMom: clip('ma-ma-mama', 'ма　ма　ма́ма', 'mom'),
+  blendMom: { ...clip('ma-ma-mama', 'ма　ма　ма́ма', 'mom'), drill: [words.ma, words.ma, words.mom] },
   blendDad: clip('ta-to-tato', 'та　то　та́то', 'dad'),
-  oDad: clip('o-tato', 'о　та́то', 'dad'),
-  uHere: clip('u-tut', 'у　тут', 'here'),
-  aYes: { ...clip('a-tak', 'а　так', 'yes'), readings: { [words.a.uk]: words.a } },
+  oDad: { ...clip('o-tato', 'о　та́то', 'dad'), drill: [words.o, words.dad] },
+  uHere: { ...clip('u-tut', 'у　тут', 'here'), drill: [words.u, words.here] },
+  aYes: { ...clip('a-tak', 'а　так', 'yes'), drill: [words.a, words.yes] },
   matched: clip('match-list', 'Та́то. Тут. Ма́ма. Так.', 'Dad. Here. Mom. Yes.'),
   reverseFood: clip('kakao-tomat', 'Кака́о. Тома́т.', 'Cocoa. Tomato.'),
   momPoppy: clip('mom-poppy', 'Ма́ма тут. Мак тут.', 'Mom is here. The poppy is here.'),
@@ -124,7 +124,7 @@ export const read = conversation('read', [
 ], [0, 1.25, 2.77, 3.69]);
 export const phone = conversation('phone', [
   [daughter, read.lines[0].line], [learner, read.lines[1].line], [daughter, lines.askMom], [learner, lines.yesMom],
-]);
+], [0, 1.34, 2.86, 3.96]);
 export const yours = conversation('your-turn', [
   [oleh, words.hello], [learner, words.hello], [oleh, lines.askName],
   [learner, { ...askBack, en: "My name is Ма́рта. And what's yours?" }], [oleh, lines.nameOleh], [learner, lines.pleased],
@@ -165,16 +165,12 @@ export const letters: Letter[] = alphabetRows.map(([upper, lower, , video]) => (
   upper, lower, video, today: upper in examples, word: examples[upper] ?? explore[upper], sound: sounds[upper],
 }));
 const conversations = [wave, mates, shop, family, meeting, read, yours, introduce, phone];
-const people = [marta, oleh, narrator, friend, bookseller, visitor, daughter, son];
+const people = [marta, oleh, friend, bookseller, visitor, daughter, son];
 export const vocabulary = [...Object.values(words), ...Object.values(explore), ...people.map(p => p.label)];
-const all = [...vocabulary, ...Object.values(commands), ...Object.values(lines), olehPleased, martaAsk.line, martaName.line,
+const all: Clip[] = [...vocabulary, ...Object.values(commands), ...Object.values(lines), olehPleased, martaAsk.line, martaName.line,
   ...ownNames.map(item => item.line), ...conversations.flatMap(group => [group.take, ...group.lines.map(item => item.line)])];
 const otherLessons: Record<string, string> = { mak: '02', tam: '03', yak: '04', dobryi: '04', druh: '04', duzhe: '05', mene: '08', zvaty: '08', a: '08', vy: '10' };
-export const paths = Object.fromEntries(all.filter(clip => clip.id).map(({ id }) => [id, `/audio/a1/lesson-${otherLessons[id] ?? '01'}/${id}.mp3`]));
+export const paths = Object.fromEntries(all.filter(clip => clip.id && !clip.drill).map(({ id }) => [id, `/audio/a1/lesson-${otherLessons[id] ?? '01'}/${id}.mp3`]));
 
-// In an incomplete trial only, an existing reading of the exact phrase is still useful.
-// Never assemble a missing conversation from turns.
-export const readings = Object.fromEntries(all.flatMap(({ id, uk }) => {
-  const match = [...Object.values(words), ...Object.values(lines)].find(clip => clip.uk === uk && clip.id !== id);
-  return match?.id ? [[id, match.id]] : [];
-}));
+// Keep missing clips silent until the recording by the intended speaker is available.
+export const readings = {};

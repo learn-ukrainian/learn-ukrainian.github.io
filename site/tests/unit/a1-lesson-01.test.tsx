@@ -24,10 +24,10 @@ import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
-import { Conversation, Line, Speaking, Speech, Timed } from '@site/src/trail-post/lesson/Speech';
+import { Conversation, Line, Speaking, Speech, Timed, Turn } from '@site/src/trail-post/lesson/Speech';
 import { BuildWord, Question, SetWithKey } from '@site/src/trail-post/lesson/Practice';
-import { Alphabet, Joined } from '@site/src/trail-post/lesson/LetterPractice';
-import { learner, letters, lines, martaAsk, mates, meeting, oleh, paths, vocabulary, words, yours } from '@site/src/data/a1/lessons/lesson-01/sounds';
+import { Alphabet, Card, Joined } from '@site/src/trail-post/lesson/LetterPractice';
+import { learner, letters, lines, martaAsk, mates, meeting, oleh, paths, reading, vocabulary, words, yours } from '@site/src/data/a1/lessons/lesson-01/sounds';
 
 const play = vi.hoisted(() => vi.fn((clip: { url: string }) => ({ ok: Boolean(clip.url), token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
@@ -721,6 +721,7 @@ describe('A1 lesson page: one template for every lesson', () => {
 describe('Spoken lesson 1', () => {
   class Take {
     constructor(public url: string) { takes.push(this); }
+    set src(url: string) { this.url = url; }
     currentTime = 0;
     onplaying?: () => void;
     ontimeupdate?: () => void;
@@ -859,6 +860,72 @@ describe('Spoken lesson 1', () => {
     act(() => takes[0].onended?.());
     expect(container.querySelector('[aria-current=true]')).toBeNull();
     expect(takes.map(take => take.url)).toEqual([paths[lines.parents.id]]);
+  });
+
+  test('the syllable practice lights each clip in order and leaves a new recording in control during a gap', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<Speech files={paths} words={vocabulary}>
+        <Turn exchange={reading(lines.blendMom)} />
+        <Line clip={words.dad} />
+      </Speech>);
+      const start = screen.getByRole('button', { name: 'Play ма　ма　ма́ма' });
+      fireEvent.click(start);
+      const pieces = container.querySelectorAll('.turn .phrase button');
+      const playedParts: string[] = [];
+      for (const piece of pieces) {
+        expect(piece, "part " + playedParts.length).toHaveAttribute('aria-current', 'true');
+        playedParts.push(takes.at(-1)!.url);
+        act(() => takes.at(-1)!.onended?.());
+        expect(container.querySelector('[aria-current=true]')).toBeNull();
+        act(() => vi.runOnlyPendingTimers());
+      }
+      expect(playedParts).toEqual([paths.ma, paths.ma, paths.mama]);
+      fireEvent.click(start);
+      act(() => takes.at(-1)!.onended?.());
+      fireEvent.click(screen.getByRole('button', { name: words.dad.uk }));
+      act(() => vi.runOnlyPendingTimers());
+      expect(takes.at(-1)!.url).toBe(paths.tato);
+      expect(container.querySelector('[aria-current=true]')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  test('only narrator labels disappear while assistive text, playback, meanings and other roles remain', () => {
+    const { speaker, line } = reading(words.mom);
+    for (const uk of ['Ди́ктор', '🎙️ ДИКТОР:', 'диктор:', '🔊']) {
+      const row = render(<Speech files={paths} words={vocabulary}>
+        <Turn exchange={{ speaker: { ...speaker, label: { ...speaker.label, uk } }, line }} first />
+      </Speech>);
+      expect(row.container.textContent).not.toContain(uk);
+      expect(screen.getByText('Narrator')).toHaveClass('visually-hidden');
+      expect(screen.getByText(line.en)).toBeVisible();
+      fireEvent.click(screen.getByRole('button', { name: 'Play ма́ма' }));
+      expect(takes.at(-1)!.url).toBe(paths.mama);
+      row.unmount();
+    }
+    render(<Speech files={paths} words={vocabulary}><Turn exchange={mates.lines[0]} first /></Speech>);
+    fireEvent.click(screen.getByRole('button', { name: /Друг/ }));
+    expect(takes.at(-1)!.url).toBe(paths.druh);
+    expect(screen.getByText(/friend/)).toBeVisible();
+  });
+
+  test('a configured vowel video loads only its requested interval on demand and stops for word playback', () => {
+    const letter = letters.find(item => item.upper === 'А')!;
+    const { container } = render(<Speech files={paths} words={vocabulary}>
+      <Card letter={{ ...letter, segment: { start: 12, end: 15 } }} />
+    </Speech>);
+    expect(container.querySelector('iframe')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Play the vowel' }));
+    const frame = container.querySelector('iframe')!;
+    const url = new URL(frame.src);
+    expect(url.pathname).toBe('/embed/' + letter.video);
+    expect(url.searchParams.get('start')).toBe('12');
+    expect(url.searchParams.get('end')).toBe('15');
+    fireEvent.click(screen.getByRole('button', { name: letter.word.uk }));
+    expect(container.querySelector('iframe')).toBeNull();
+    expect(takes.at(-1)!.url).toBe(paths.mama);
   });
 
   test('the optional soft-sign card plays a word containing the softened consonant and the handwritten prompt hides its spelling', () => {

@@ -15,11 +15,16 @@ const { Cue, Repeat, Command } = directions(commands);
 const inline = (clip: Clip, text = clip.uk) => <Line clip={clip} text={text} help="known" />;
 const today = 'АМТОУК';
 const card = (upper: string) => letters.find(item => item.upper === upper)!;
+function Pair({ upper }: { upper: string }) {
+  const { word, sound, lower } = card(upper);
+  const [shown, show] = useState(false);
+  return <Play clip={sound ?? word} styleName="word" onPress={() => show(true)}>
+    <span lang="uk">{upper} {lower}</span>
+    {shown && <small>{sound?.en ?? word.en}</small>}
+  </Play>;
+}
 function Pairs({ set = today }: { set?: string }) {
-  return <span className="pairs">{[...set].map(upper => {
-    const { word, sound, lower } = card(upper);
-    return <Play clip={sound ?? word} key={upper} styleName="word"><span lang="uk">{upper} {lower}</span></Play>;
-  })}</span>;
+  return <span className="pairs">{[...set].map(upper => <Pair key={upper} upper={upper} />)}</span>;
 }
 function Cards({ set }: { set: string }) {
   return <div className="cards letter-cards">{[...set].map(upper => <Card key={upper} letter={card(upper)} />)}</div>;
@@ -36,7 +41,7 @@ function Greetings() {
     <header id="hello">
       <div>
         <h1>1. <Line clip={w.hi} help="repeat" /> — Hi!</h1>
-        <p>You'll need a pen and lined paper later. For now, no reading. Listen to your friend and say hello back.</p>
+        <p>You'll need a pen and lined paper later. We'll read Ukrainian when we start the alphabet. First, hear how your friend says hello. Say it back!</p>
       </div>
       <Friends />
     </header>
@@ -117,7 +122,7 @@ function Names() {
     <Attempt>{ownNames.map(item => <Turn key={item.line.id} exchange={item} />)}</Attempt>
     <p>Keep {inline(l.myName, 'Мене́ зва́ти')} and change the name.</p>
     <h3><Badge person={marta} /> · <Badge person={oleh} /></h3>
-    <p>Here's another way to start the same conversation. Listen for {inline(w.and, 'А')} when she asks his name back.</p>
+    <p>Marta introduces herself. Listen for {inline(w.and, 'А')} as she asks Oleh's name.</p>
     <Cue action="listen" />
     <div id="main-text"><Conversation {...meeting} split={{ index: 2, first: martaName.line, second: l.back }} /></div>
     <Cue action="repeat" />
@@ -463,8 +468,21 @@ export default function Trial({ files, sources }: { files: AudioFiles; sources?:
         <Greetings /><Names /><Parents /><LastLetters /><Stress /><Location /><Review /><YourTurn />
         <footer>
           <a href="#hello">↑ Back to the start</a>
-          <p>Letter videos and recordings by <a href="https://www.ukrainianlessons.com/">Anna Ohoiko</a>.
-            Additional recordings by Halia Raptova, Zhenia Muzyka and Tohaomg via Wikimedia Commons, and computer voices by Google Gemini.</p>
+          <details>
+            <summary>Recordings and videos</summary>
+            <p>Letter videos and recordings by <a href="https://www.ukrainianlessons.com/">Anna Ohoiko</a>.</p>
+            <p>Recordings from the Shtooka Project, converted to MP3 for the course.
+              Halia Raptova and Nicolas Vion recorded
+              <a href="https://commons.wikimedia.org/wiki/File:Uk-ґудзик.ogg"> button</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg"> magazine</a> and
+              <a href="https://commons.wikimedia.org/wiki/File:Uk-мак.ogg"> poppy</a>.
+              Zhenia Muzyka and Nicolas Vion recorded <a href="https://commons.wikimedia.org/wiki/File:Uk-Іван.ogg">Ivan</a>.
+              All four recordings are available on Wikimedia Commons under <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
+            <p>Tohaomg recorded <a href="https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav">Kyiv</a> for Lingua Libre.
+              Converted to MP3 from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+            <p>The computer-made voices are Achernar, Puck, Leda, Achird and Autonoe
+              from <a href="https://ai.google.dev/gemini-api/docs/speech-generation">Google Gemini</a>.</p>
+          </details>
         </footer>
       </article>
       </main>
