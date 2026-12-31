@@ -63,3 +63,9 @@ The table follows the [evidence by number](sources.md). The specialist supplied 
 | --- | --- |
 | 7 | [думали, що всіх, хто вийде першого дня, одразу заберуть. Наступного дня вийшла б друга група, за нею третя](https://hmarochos.kiev.ua/partner/rng/) |
 | 43 | [біографія на NobelPrize.org](https://www.nobelprize.org/prizes/peace/1993/mandela/biographical/) |
+
+### After the third reading of draft 1.1
+
+| Note | Revised passage |
+| --- | --- |
+| 7 | [Акцію дозволили.](https://hmarochos.kiev.ua/partner/rng/) |
