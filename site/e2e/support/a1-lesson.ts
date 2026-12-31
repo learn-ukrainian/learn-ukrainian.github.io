@@ -42,8 +42,17 @@ export async function openLesson(page: Page, path: string, storage: Record<strin
     };
   }, storage);
   await page.goto(path, { timeout: 20_000 });
-  for (const island of await page.locator('main astro-island').all()) await island.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => !document.querySelector('main astro-island[ssr]'), undefined, { timeout: 15_000 });
+  // Astro observes the children of its display: contents wrapper. Bring the next
+  // pending exercise into view and let hydration, rather than a stable box, advance the scroll.
+  await page.waitForFunction(() => {
+    const island = document.querySelector('main astro-island[ssr]');
+    if (!island) return true;
+    const exercise = island.firstElementChild;
+    if (!exercise) return false;
+    const { top, bottom } = exercise.getBoundingClientRect();
+    if (bottom <= 0 || top >= innerHeight) exercise.scrollIntoView({ block: 'center', behavior: 'instant' });
+    return false;
+  }, undefined, { timeout: 15_000 });
   await page.evaluate(() => document.fonts.ready);
   return errors;
 }
