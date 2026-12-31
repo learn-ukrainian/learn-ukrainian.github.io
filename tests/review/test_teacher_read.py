@@ -1654,7 +1654,7 @@ def test_the_packet_names_the_words_taught_before_and_no_later_ones() -> None:
 
 
 def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions() -> None:
-    """Defect class: a new packet gives the wrong vocabulary step or puts the reader's questions out of order."""
+    """Defect class: a new packet gives the wrong step or review limit, claims English disappears, or misorders closing questions."""
     packet = tr.build_plan_packet("a1/lesson-16")
     decisions = packet.split("## Standing decisions of the owner (A1)")[1]
     readme = (tr.ROOT / tr.A1_COURSE_DIR_REL / "README.md").read_text(encoding="utf-8")
@@ -1662,12 +1662,24 @@ def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions()
     assert len(questions) == 3
     assert questions[0].startswith("Is there Ukrainian, also a title, a heading or a direction")
     sequence = decisions.index("practise with English")
-    step = decisions.index("Immersion step 13–17 (142 words met before; 35–50% Ukrainian words)")
+    step = decisions.index("Immersion step 12–17 (142 words met before; lowest limit 57% Ukrainian words, no upper limit)")
     positions = [sequence, step, *(decisions.index(question) for question in questions)]
     assert positions == sorted(positions)
-    assert "Bring back practised titles and directions" in decisions
+    assert "Keep exercise instructions, grammar explanations" in decisions
+    assert "Explanations of new grammar stay in English through lesson 114" in decisions
+    assert "only on tap" not in packet
+    assert "entirely in easy Ukrainian" not in packet
     assert "Directions are in English in units 1–6" not in packet
     assert "Does the language of explanations and directions suit the unit?" not in packet
+
+    review_decisions = tr.build_plan_packet("a1/lesson-17").split("## Standing decisions of the owner (A1)")[1]
+    assert "Immersion step 12–17, review (154 words met before; lowest limit 75% Ukrainian words, no upper limit)" in review_decisions
+
+    late_decisions = tr.build_plan_packet("a1/lesson-112").split("## Standing decisions of the owner (A1)")[1]
+    assert "Immersion step 27–114 (" in late_decisions
+    assert "lowest limit 58% Ukrainian words, no upper limit)" in late_decisions
+    assert "Explanations of new grammar stay in English through lesson 114" in late_decisions
+    assert "100%" not in late_decisions
 
 
 def test_closing_packet_includes_english_edit_counts(tmp_path: Path) -> None:

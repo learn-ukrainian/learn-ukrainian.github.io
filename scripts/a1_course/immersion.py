@@ -18,22 +18,39 @@ FIRST_IMMERSION_LESSON = 10
 LAST_LEGACY_IMMERSION_LESSON = 10
 
 
+EXPECTED_IMMERSION_HEADER = [
+    "first_lesson",
+    "last_lesson",
+    "words_met_before",
+    "minimum",
+    "review_minimum",
+    "guidance",
+]
+VALID_LESSON_KINDS = frozenset({"lesson", "review"})
+
+
 @dataclass(frozen=True)
 class ImmersionStep:
     first_lesson: int
     last_lesson: int
     words_met: int
     minimum: int
-    maximum: int
+    review_minimum: int
     guidance: str
 
     @property
     def lessons(self) -> str:
         return f"{self.first_lesson}–{self.last_lesson}"
 
-    @property
-    def share(self) -> str:
-        return f"{self.minimum}%" if self.minimum == self.maximum else f"{self.minimum}–{self.maximum}%"
+    def limit(self, kind: str = "lesson") -> int:
+        if kind == "review":
+            return self.review_minimum
+        if kind == "lesson":
+            return self.minimum
+        raise ValueError(f"Unknown lesson kind {kind!r}; expected one of {sorted(VALID_LESSON_KINDS)}")
+
+    def share(self, kind: str = "lesson") -> str:
+        return f"at least {self.limit(kind)}%"
 
 
 CLOSING_QUESTIONS = (
@@ -48,13 +65,18 @@ def immersion_steps(course: Path = COURSE) -> list[ImmersionStep]:
     path = course / "immersion.tsv"
     with path.open(encoding="utf-8", newline="") as stream:
         rows = csv.reader((line for line in stream if line.strip() and not line.startswith("#")), delimiter="\t")
-        next(rows, None)
+        header = next(rows, None)
+        if header != EXPECTED_IMMERSION_HEADER:
+            raise ValueError(f"immersion.tsv has unexpected header {header!r}; expected {EXPECTED_IMMERSION_HEADER!r}")
         steps = [
-            ImmersionStep(int(first), int(last), int(words), int(low), int(high), guidance)
-            for first, last, words, low, high, guidance in rows
+            ImmersionStep(int(first), int(last), int(words), int(low), int(review_low), guidance)
+            for first, last, words, low, review_low, guidance in rows
         ]
     if not steps:
         raise ValueError("immersion.tsv has no immersion steps")
+    for step in steps:
+        if not (0 <= step.minimum <= 100 and 0 <= step.review_minimum <= 100):
+            raise ValueError(f"immersion.tsv step {step.lessons} has limit outside 0–100")
     return steps
 
 
@@ -64,6 +86,19 @@ def immersion_step(lesson: int, words_met: int, course: Path = COURSE) -> Immers
     return next(
         (step for step in reversed(steps) if lesson >= step.first_lesson and words_met >= step.words_met), steps[0]
     )
+
+
+def lesson_kind(lesson: int, course: Path = COURSE) -> str:
+    path = course / "lessons.tsv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            raw_lesson = row.get("lesson")
+            if isinstance(raw_lesson, str) and raw_lesson.isdigit() and int(raw_lesson) == lesson:
+                kind = row.get("kind")
+                if not isinstance(kind, str) or kind not in VALID_LESSON_KINDS:
+                    raise ValueError(f"lessons.tsv lesson {lesson} has invalid kind {kind!r}")
+                return kind
+    raise ValueError(f"lessons.tsv has no lesson {lesson}")
 
 
 WORD = re.compile(r"[^\W\d_]+(?:['’ʼ‐‑-][^\W\d_]+)*")
@@ -93,16 +128,24 @@ def word_counts(page: Page) -> tuple[int, int]:
     return scripts.count("CYRILLIC"), scripts.count("LATIN")
 
 
-def immersion_line(page: Page, words: list[dict[str, Any]]) -> str:
+def immersion_line(
+    page: Page,
+    words: list[dict[str, Any]],
+    *,
+    kind: str | None = None,
+    course: Path = COURSE,
+) -> str:
     ukrainian, latin = word_counts(page)
     share = 100 * ukrainian / (ukrainian + latin) if ukrainian + latin else 0.0
     message = f"lesson {page.lesson}: {share:.1f}% Ukrainian words ({ukrainian:,} Ukrainian, {latin:,} English)"
     if page.lesson < FIRST_IMMERSION_LESSON:
         return message
+    resolved_kind = lesson_kind(page.lesson, course) if kind is None else kind
     words_met = sum(row["lesson"] < page.lesson for row in words)
-    step = immersion_step(page.lesson, words_met)
-    message += f"; {words_met:,} words met before; step {step.lessons} ({step.share})"
-    if share < step.minimum or share > step.maximum:
-        direction = "below" if share < step.minimum else "above"
-        message += f" — NOTE: {direction} the range. Closing reader, record why."
+    step = immersion_step(page.lesson, words_met, course)
+    minimum = step.limit(resolved_kind)
+    step_label = f"{step.lessons}, review" if resolved_kind == "review" else step.lessons
+    message += f"; {words_met:,} words met before; step {step_label} ({step.share(resolved_kind)})"
+    if share < minimum:
+        message += " — NOTE: below the lower limit. Closing reader, record why."
     return message

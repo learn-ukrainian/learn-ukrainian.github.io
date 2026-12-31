@@ -20774,21 +20774,6 @@
     },
     {
       "path": "scripts/wiki/slovnyk_me.py",
-      "code": "index",
-      "message": "Invalid index type \"None | str\" for \"dict[str, list[str]]\"; expected type \"str\""
-    },
-    {
-      "path": "scripts/wiki/slovnyk_me.py",
-      "code": "index",
-      "message": "Invalid index type \"None | str\" for \"dict[str, list[str]]\"; expected type \"str\""
-    },
-    {
-      "path": "scripts/wiki/slovnyk_me.py",
-      "code": "index",
-      "message": "Invalid index type \"None | str\" for \"dict[str, list[str]]\"; expected type \"str\""
-    },
-    {
-      "path": "scripts/wiki/slovnyk_me.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"bool\""
     },
