@@ -1,5 +1,5 @@
 {
- "sha256": "e04b9237869f0861cac8e975177d119e64dd78ca6d869f17a1b36b60b1672366",
+ "sha256": "ad2c3be75dccd8ce027e37d3dd39a2863d6b91bf7edd52ca16dc7b40795845ea",
  "not in VESUM": {
   "клятву": { "ULIF": true, "marked wrong": true },
   "мунтянським": { "ULIF": false, "marked wrong": false }
