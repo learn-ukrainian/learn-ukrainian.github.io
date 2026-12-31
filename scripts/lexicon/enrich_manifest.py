@@ -79,6 +79,7 @@ from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
 from lu_machinery.storage.paths import artifact_path
 
+from scripts.lexicon.article_evidence import has_synonym_review, scoped_synonyms
 from scripts.lexicon.atlas_wikipedia_intro import atlas_wikipedia_ok_as_intro
 from scripts.lexicon.build_data_manifest import _lemma_key, _slug_for_url
 from scripts.lexicon.build_kaikki_lookup import KAIKKI_SOURCE
@@ -8312,6 +8313,11 @@ def enrich_entry(
         safe for relation in synonym_relations if (safe := _safe_relation_for_merge(relation)) is not None
     ]
     synonyms = _merge_synonym_relations(synonyms, synonym_relations)
+    if has_synonym_review(entry):
+        # The checked registry is available offline. Re-evaluate the union
+        # before preservation so the cache cannot reintroduce a stale pair.
+        synonyms = scoped_synonyms(entry, baseline_sections.get("synonyms"), synonyms)
+        synonyms_gate_ran = True
     _apply_section("synonyms", synonyms, gate_ran=synonyms_gate_ran)
     antonyms = _antonyms_ulif(conn, base, entry_pos=entry_pos)
     if not antonyms and fallback_base:
@@ -8777,6 +8783,17 @@ def apply_cached_synsets(manifest: dict[str, Any]) -> int:
     for entry in manifest["entries"]:
         sections = entry.get("sections") or {}
         synonyms = sections.get("synonyms") or {}
+        if has_synonym_review(entry):
+            scoped = scoped_synonyms(entry, synonyms)
+            if scoped != (synonyms or None):
+                if scoped:
+                    sections["synonyms"] = scoped
+                else:
+                    sections.pop("synonyms", None)
+                if _section_loses_items(synonyms, scoped):
+                    entry.setdefault("gate_provenance", {})["synonyms"] = GATE_REJECTED
+                added += 1
+            continue
         if synonyms.get("synsets"):
             continue
         lemma = entry["lemma"]

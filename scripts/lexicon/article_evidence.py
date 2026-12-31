@@ -3,7 +3,9 @@
 The release imports frozen manifest bytes without running enrichment. Version 2
 merged correction hints into synonym lists and overwrote source names. The
 registry records the compared source family, prior members still present in
-both releases, and independently reviewed directed additions. Prior membership
+both releases, and independently reviewed directed additions. For the frozen
+Ukrajinet cohort, verify_synonym_pairs --article-senses supersedes this rule:
+each retained pair needs its own sense and both grammatical readings. Elsewhere prior membership
 only preserves unchanged data. It cannot create a new edge. ULIF locators are
 entry id and synonym group. Review locators identify the reference sense
 checked during review, not a verbatim list of synonyms. Attestations record
@@ -14,7 +16,9 @@ a calque or a standard reading.
 
 from __future__ import annotations
 
+import hashlib
 import json
+from collections.abc import Mapping
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -22,6 +26,64 @@ from typing import Any
 from scripts.lexicon.source_attribution import SUM20_ACADEMIC_LABEL, ULIF_DICTUA_LABEL, ULIF_DICTUA_URL
 
 _REGISTRY = Path(__file__).resolve().parents[2] / "registry/lexicon/article-relation-evidence.json"
+_SENSES = _REGISTRY.with_name("article-synonym-senses.json")
+
+
+def check_synonym_cohort(rows: Mapping[str, object]) -> None:
+    """The published cohort survives source renames and complete withdrawals."""
+    digest = hashlib.sha256("".join(f"{slug}\n" for slug in sorted(rows)).encode()).hexdigest()
+    if digest != "a93e048c41715e15f78938b48c48fd26cd39178c2384221ff36c6dee924defb7":
+        raise ValueError("Incomplete or changed published Atlas synonym cohort")
+
+
+@cache
+def _synonym_senses() -> dict[str, list[dict[str, Any]]]:
+    rows: dict[str, list[dict[str, Any]]] = json.loads(_SENSES.read_text(encoding="utf-8"))
+    check_synonym_cohort(rows)
+    return rows
+
+
+def has_synonym_review(entry: dict[str, Any]) -> bool:
+    return entry.get("url_slug") in _synonym_senses()
+
+
+def scoped_synonyms(entry: dict[str, Any], *sections: Any) -> dict[str, Any] | None:
+    """Rebuild both reader paths from directed evidence. Never reuse an inherited gloss."""
+    candidates = {_key(item) for section in sections if section for item in section.get("items", [])}
+    groups: list[dict[str, Any]] = []
+    items: list[str] = []
+    sources: list[str] = []
+    urls: list[str] = []
+    for proof in _synonym_senses()[entry["url_slug"]]:
+        term = proof["term"]
+        if (term not in candidates or proof["head"] != _key(entry["lemma"]) or proof["pos"] != entry.get("pos")
+                or not proof["sense"].strip() or len(proof["vesum"]) != 2 or not all(proof["vesum"])
+                or len(proof["entries"]) != 2 or not all(proof["entries"])):
+            continue
+        source, key, number = proof["ref"].split(":")
+        if source == "ulif" and key == "section" and proof["group"]:
+            label, url = "Словники України", ULIF_DICTUA_URL
+        elif source == "sum20":
+            label, url = f"СУМ-20, {number}", f"https://sum20ua.com/?wordid={key}"
+        elif source == "sum20-mirror":
+            label, url = "СУМ-20 (копія slovnyk.me)", f"https://slovnyk.me/dict/newsum/{key}"
+        elif source == "vts":
+            label, url = "ВТС", f"https://slovnyk.me/dict/vts/{key}"
+        else:
+            raise ValueError("Unknown Atlas synonym authority")
+        groups.append({
+            "id": len(groups) + 1,
+            "gloss": {"text": f"{proof['sense']} · {label}"},
+            "members": [{"lemma": term, "stressed": term}],
+            "evidence": proof["ref"],
+        })
+        items.append(term)
+        sources.append(label)
+        urls.append(url)
+    if not groups:
+        return None
+    return {"items": list(dict.fromkeys(items)), "synsets": groups,
+            "source": " + ".join(dict.fromkeys(sources)), "source_urls": list(dict.fromkeys(urls))}
 
 
 @cache
@@ -106,12 +168,35 @@ def _restore_readings(entry: dict[str, Any]) -> None:
 def project_article(entry: dict[str, Any]) -> dict[str, Any]:
     """Apply the legacy review at import, without changing the source record."""
     slug = entry.get("url_slug") or entry.get("lemma")
+    # Source labels and enrichment versions change. The published cohort
+    # always precedes the older mixed-source rule, including apostrophe slugs.
+    reviewed = has_synonym_review(entry)
+    sections = entry.get("sections") or {}
+    if reviewed:
+        # A legacy enrichment bucket can otherwise refill the database when
+        # sections is empty. A separate stress reading cannot borrow the
+        # parent’s evidence, and the renderer uses that reading on its own.
+        if "synonyms" in (entry.get("enrichment") or {}):
+            entry = {**entry, "enrichment": {k: v for k, v in entry["enrichment"].items() if k != "synonyms"}}
+        if entry.get("heteronyms"):
+            readings = []
+            for reading in entry["heteronyms"]:
+                if "synonyms" in (reading.get("sections") or {}):
+                    own = {k: v for k, v in reading["sections"].items() if k != "synonyms"}
+                    reading = {**reading, "sections": own}
+                readings.append(reading)
+            entry = {**entry, "heteronyms": readings}
+    if reviewed and "synonyms" in sections:
+        sections = dict(sections)
+        scoped = scoped_synonyms(entry, sections.pop("synonyms"))
+        if scoped:
+            sections["synonyms"] = scoped
+        entry = {**entry, "sections": sections}
     if not slug or entry.get("lemma") != slug.replace("-", " ") or entry.get("enrichment_version") not in (2, None):
         return entry
     evidence = _evidence()
     row = evidence["synonyms"].get(slug)
-    sections = entry.get("sections") or {}
-    if row and entry.get("pos") == row["pos"] and sections.get("synonyms"):
+    if not reviewed and row and entry.get("pos") == row["pos"] and sections.get("synonyms"):
         synonyms = _synonyms(sections["synonyms"], row)
         sections = dict(sections)
         if synonyms:

@@ -854,3 +854,64 @@ def test_build_gate_rejects_distractor_that_is_another_items_answer() -> None:
         _item("великий", "малий", ["новий", "старий", "теплий"], polarity="antonym"),
     ]
     assert validate_synonym_option_sets(mixed) == []
+
+
+def _article_reading(word, html, entry_id):
+    return {
+        "canonical_headword": word,
+        "entry_id": entry_id,
+        "status": "ok",
+        "verified": True,
+        "homonym_checked": 1,
+        "grammatical_label": "іменник",
+        "sections": {"synonyms": [{**payload_from_row_html(html), "section_id": entry_id + 10}]},
+    }
+
+
+def test_article_synonyms_need_both_readings_in_one_direct_sense():
+    from scripts.lexicon.verify_synonym_pairs import article_groups
+
+    html = "<b>ДРУГ</b> (fixture sense), <b>ТОВАРИШ</b>, <b>ПРИЯТЕЛЬ</b>; <b>БРАТ</b>."
+    head = _article_reading("друг", html, 1)
+    target = _article_reading("товариш", html, 2)
+    proofs = article_groups("друг", "товариш", [head], [target])
+    assert [row["sense"] for row in proofs] == ["fixture sense"]
+    assert proofs[0]["ref"] == "ulif:section:11"
+    assert not article_groups("друг", "товариш", [head], [])
+    assert not article_groups("друг", "товариш", [head], [{**target, "verified": False}])
+    assert not article_groups("друг", "брат", [head], [_article_reading("брат", html, 3)])
+    assert not article_groups("приятель", "товариш", [_article_reading("приятель", html, 4)], [target])
+    other = _article_reading("товариш", html.replace("fixture sense", "another sense"), 5)
+    assert not article_groups("друг", "товариш", [head], [other])
+
+
+def test_article_gap_requires_a_direct_synonym_in_a_numbered_definition():
+    from scripts.lexicon.verify_synonym_pairs import definition_senses
+
+    article = (
+        "**Official СУМ-20 entries for 'друг'**\n\n**ДРУГ** (ч.)\n"
+        "**URL**: https://sum20ua.com/?wordid=123\n"
+        "1. Example about another word\n— Example; товариш.\n"
+        "2. Fixture meaning; товариш, приятель; протилежне брат .\n"
+        "3. Fixture meaning; товариш людини\n"
+    )
+    proofs = definition_senses("друг", "товариш", article)
+    assert len(proofs) == 1
+    assert proofs[0]["sense"] == "Fixture meaning"
+    assert proofs[0]["ref"] == "sum20:123:2"
+    assert not definition_senses("друг", "брат", article)
+    assert not definition_senses("приятель", "товариш", article)
+
+
+def test_article_mirror_and_vts_cannot_promote_an_example_as_a_definition():
+    from scripts.lexicon.verify_synonym_pairs import definition_senses
+
+    mirror = "**СУМ-20 mirror entries for 'друг'**\n**Record**: fixture · sum20-mirror-rule-v1\nдруг ДРУГ, а, ч. "
+    vts = ("- **Headword**: друг\n- **Dictionary**: Великий тлумачний словник сучасної української мови\n"
+           "- **Snippet**: друг друг -а, ч. ")
+    for prefix, ref in [(mirror, "sum20-mirror"), (vts, "vts")]:
+        proof, = definition_senses("друг", "товариш", prefix + "Опис; товариш.")
+        assert proof["sense"] == "Опис"
+        assert proof["ref"].startswith(ref + ":")
+        assert not definition_senses("друг", "товариш", prefix + "Опис. Приклад; товариш.")
+        assert not definition_senses("друг", "товариш", prefix + "Опис; товариш людини.")
