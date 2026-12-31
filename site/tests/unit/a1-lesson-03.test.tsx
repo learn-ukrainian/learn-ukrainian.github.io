@@ -9,6 +9,7 @@ import { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords from '@site/src/components/TypeWords';
 import { AnimalChoice, Choose, Countdown, DrinkNote, Match, Note, NumberOrder } from '@site/src/data/a1/lessons/lesson-03/Exercises';
 import { l, paths, scenes, vocabulary, w } from '@site/src/data/a1/lessons/lesson-03/sounds';
+import Trial from '@site/src/data/a1/lessons/lesson-03/Trial';
 import { Speech } from '@site/src/trail-post/lesson/Speech';
 import { exercises, keyboard, lesson, own, recordings } from '@site/src/data/a1/lessons/lesson-03/lesson';
 import { parseProse } from '@site/src/trail-post/lesson/lesson';
@@ -143,9 +144,30 @@ describe('A1 lesson 3 spoken trial', () => {
       constructor(private readonly url: string) {}
       play = async () => { listen(this.url); };
       pause = vi.fn();
+      removeAttribute = vi.fn();
+      load = vi.fn();
     });
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  test('the repeat command plays the single request and the menu leads to the open word list', () => {
+    const { container } = render(<Trial files={paths} sources={paths} />);
+    const repeat = container.querySelector('button[data-say="/audio/a1/lesson-01/povtorit.mp3"]')!;
+    expect(repeat).toHaveTextContent('Повторі́ть.');
+    fireEvent.click(repeat);
+    expect(listen).toHaveBeenCalledWith('/audio/a1/lesson-01/povtorit.mp3');
+    const links = Array.from(container.querySelectorAll<HTMLOptionElement>('nav option:enabled'));
+    for (const [i, link] of links.entries()) {
+      const heading = document.getElementById(link.value)!.querySelector('h1,h2')!;
+      expect(heading.textContent).toMatch(new RegExp('^' + (i + 1) + '\\. '));
+      expect(link.textContent).toMatch(new RegExp('^' + (i + 1) + '\\. '));
+    }
+    const list = document.getElementById('words')!;
+    expect(list).toBeVisible();
+    expect(list.querySelectorAll('li button')).toHaveLength(36);
+    fireEvent.click(within(list).getByText('Як тебе́ зва́ти?'));
+    expect(listen).toHaveBeenLastCalledWith('/audio/a1/lesson-03/yak-tebe-zvaty.mp3');
+  });
 
   test('the cat and whale can be identified by ear without seeing a transcript or submitting on play', () => {
     const { container } = render(<Speech files={paths} sources={paths} words={vocabulary}>
@@ -157,6 +179,9 @@ describe('A1 lesson 3 spoken trial', () => {
     expect(screen.queryByRole('status')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Cat' }));
     expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(screen.getByRole('status')).not.toHaveTextContent(w.kyt.uk);
+    expect(container.innerHTML).not.toContain('data-result="right"');
+    fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
     expect(screen.getByRole('status')).toHaveTextContent(w.kyt.uk);
     fireEvent.click(screen.getByRole('button', { name: 'Whale' }));
     expect(screen.getByRole('status')).toHaveTextContent('Correct');
@@ -170,6 +195,7 @@ describe('A1 lesson 3 spoken trial', () => {
     press(w.try.uk);
     press(w.odyn.uk);
     expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(screen.getByRole('status')).not.toHaveTextContent('→');
     press('Reset');
     expect(screen.queryByRole('status')).toBeNull();
     for (const clip of [w.try,w.dva,w.odyn]) press(clip.uk);
@@ -206,6 +232,8 @@ describe('A1 lesson 3 spoken trial', () => {
     expect(container.textContent).not.toContain(l.khtoTse.uk);
     fireEvent.click(screen.getByRole('button', { name: l.tseRoman.uk }));
     expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(container.textContent).not.toContain(l.khtoTse.uk);
+    fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
     fireEvent.click(screen.getByRole('button', { name: 'Play ' + l.khtoTse.uk }));
     expect(listen).toHaveBeenCalledWith(paths[l.khtoTse.id]);
   });
@@ -233,6 +261,8 @@ describe('A1 lesson 3 spoken trial', () => {
     expect(container.querySelector('[data-say]')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Water nearby/ }));
     expect(screen.getByRole('status')).toHaveTextContent('Try again');
+    expect(container).not.toHaveTextContent(l.drinks.uk);
+    fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
     expect(container).toHaveTextContent(l.drinks.uk);
     fireEvent.click(screen.getByRole('button', { name: /Coffee nearby/ }));
     expect(screen.getByRole('status')).toHaveTextContent('Correct');
@@ -248,6 +278,11 @@ describe('A1 lesson 3 spoken trial', () => {
     for (const question of questions) {
       expect(container.innerHTML).not.toContain(l.noteParents.uk);
       fireEvent.click(within(question).getAllByRole('button')[0]);
+      const reveal = within(question).queryByRole('button', { name: 'Show the answer' });
+      if (reveal) {
+        expect(container.innerHTML).not.toContain(l.noteParents.uk);
+        fireEvent.click(reveal);
+      }
     }
     expect(container).toHaveTextContent(l.noteParents.uk);
     fireEvent.click(screen.getAllByRole('button', { name: 'Play the recording' })[1]);

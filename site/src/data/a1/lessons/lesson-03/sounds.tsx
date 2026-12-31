@@ -4,8 +4,8 @@ import { Face, type Character } from './Park';
 export const paths: Record<string, string> = {};
 // Keep a missing take silent until the intended speaker is available.
 export const readings: Record<string, string> = {};
-function clip(id: string, uk: string, en: string, lesson = '03'): Clip {
-  paths[id] = `/audio/a1/lesson-${lesson}/${id}.mp3`;
+function clip(id: string, uk: string, en: string, lesson = '03', file = id): Clip {
+  paths[id] = `/audio/a1/lesson-${lesson}/${file}.mp3`;
   return { id, uk, en };
 }
 
@@ -34,7 +34,7 @@ export const w = {
   try: clip('try', 'три', 'three', '01'),
   i: clip('vowel-i', 'і', 'vowel', '01'),
   y: clip('vowel-y', 'и', 'vowel', '01'),
-  o: clip('vowel-o-leda', 'о', 'vowel', '01'),
+  o: clip('vowel-o-leda', 'о', 'vowel', '01', 'anna-o'),
   vas: clip('vas', 'вас', 'you (polite)', '01'),
   tse: clip('tse', 'це', 'this is'),
   tam: clip('tam', 'там', 'there'),
@@ -48,7 +48,7 @@ export const w = {
   dva: clip('dva', 'два', 'two'),
   slovo: clip('slovo', 'сло́во', 'a word'),
   tebe: clip('tebe', 'тебе́', 'you (informal)', '04'),
-  a: clip('a', 'а', 'and, what about…?', '08'),
+  a: clip('a', 'а', 'and, what about…?', '01', 'anna-a'),
   zvaty: clip('zvaty', 'зва́ти', 'to call', '08'),
   mene: clip('mene', 'мене́', 'me', '08'),
   yak: clip('yak', 'як', 'how', '04'),
@@ -100,9 +100,9 @@ export const l = {
   informal: clip('yak-tebe-zvaty', 'Як тебе́ зва́ти?', 'What’s your name?'),
   countdown: clip('try-dva-odyn-whole', 'Три, два, оди́н!', 'Three, two, one!'),
   welcome: clip('you-are-welcome', 'Будь ла́ска!', 'You’re welcome!', '04'),
-  vowelA: clip('vowel-a', 'а', 'vowel', '01'),
+  vowelA: clip('vowel-a', 'а', 'vowel', '01', 'anna-a'),
   slukhaite: clip('slukhaite', 'Слу́хайте.', 'Listen.', '01'),
-  povtoriuite: clip('povtoriuite', 'Повто́рюйте.', 'Repeat.', '01'),
+  povtorit: clip('povtoriuite', 'Повторі́ть.', 'Repeat.', '01', 'povtorit'),
   chytaite: clip('chytaite', 'Чита́йте.', 'Read.', '01'),
   pyshit: clip('pyshit', 'Пиші́ть.', 'Write.', '01'),
   mamaTut: clip('mama-tut', 'Ма́ма тут.', 'Mom is here.', '01'),
@@ -156,6 +156,7 @@ export const l = {
   viraHere: clip('vira-here', 'Це Ві́ра. Вона́ тут.', 'This is Vira. She’s here.'),
   ivanThere: clip('ivan-there', 'Це Іва́н. Він там.', 'This is Ivan. He’s over there.'),
   pavloDmytro: clip('pavlo-dmytro', 'Це Павло́, а це Дмитро́.', 'This is Pavlo and this is Dmytro.'),
+  myName: clip('mene-zvaty', 'Мене́ зва́ти', 'My name is …', '01'),
   meneMarta: clip('name-marta', 'Мене́ зва́ти Ма́рта.', 'My name is Marta.', '01'),
   meneRoman: clip('mene-roman', 'Мене́ зва́ти Рома́н.', 'My name is Roman.'),
   count: clip('count', 'Оди́н, два, три.', 'One, two, three.'),
@@ -203,7 +204,7 @@ export const l = {
 };
 
 export const vocabulary = Object.values(w);
-export const commands = { listen: l.slukhaite, read: l.chytaite, repeat: l.povtoriuite, write: l.pyshit };
+export const commands = { listen: l.slukhaite, read: l.chytaite, repeat: l.povtorit, write: l.pyshit };
 
 function person(who: Character, label: Clip): Speaker {
   return { portrait: <Face who={who} />, label };

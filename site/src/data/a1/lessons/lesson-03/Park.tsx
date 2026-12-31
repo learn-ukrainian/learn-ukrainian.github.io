@@ -141,12 +141,12 @@ function Arrow({ x, y, flip }: { x: number; y: number; flip?: boolean }) {
   </g>;
 }
 
-export function Photo() {
-  return <Frame alt="Olena in yellow and Marta in green by the camera. A man in blue is under the tree. A cat peeks out from under the bench.">
+export function Photo({ closeUp = false, point = true }: { closeUp?: boolean; point?: boolean }) {
+  return <Frame view={closeUp ? '218 92 141 98' : undefined} alt="Olena in yellow and Marta in green by the camera. A man in blue is under the tree. A cat peeks out from under the bench.">
     <Park /><PersonAt who="Roman" x={304} y={91} size={.46} />
     <PersonAt who="Olena" x={78} /><PersonAt who="Marta" x={172} flip />
     <Bench x={226} y={185} /><Cat x={279} y={185} size={.63} /><Camera />
-    <g className="photo-arrow"><Arrow x={280} y={39} /></g>
+    {point && !closeUp && <Arrow x={280} y={39} />}
   </Frame>;
 }
 
@@ -176,16 +176,19 @@ export function Distance({ near, far, juice, family, point, gate }: {
   </Frame>;
 }
 
-export function PortraitCard({ who, distant, call, observers }: { who: Person; observers?: boolean; distant?: boolean; call?: boolean }) {
+export function PortraitCard({ who, distant, call, observers, blurred, vintage }: { who: Person; blurred?: boolean; vintage?: boolean; observers?: boolean; distant?: boolean; call?: boolean }) {
   return <Frame view="0 0 124 120" alt={call ? 'A video call with a friend' : 'Portrait'}>
-    {call && <rect x="34" y="3" width="82" height="114" rx="9" stroke={ink} strokeWidth="6" fill="var(--art-ground)" />}
-    <PersonAt who={who} x={call ? 77 : 60} y={distant ? 92 : 216} size={distant ? .4 : 1.24} />
+    {call && <rect x="34" y="3" width="82" height="114" rx="9" fill="var(--art-ground)" />}
+    {vintage && <rect x="3" y="3" width="118" height="114" fill="#cfa872" stroke={cream} strokeWidth="6" />}
+    <g style={{ filter: blurred ? 'blur(3px)' : vintage ? 'sepia(1)' : undefined }}>
+      <PersonAt who={who} x={call ? 77 : 60} y={distant ? 92 : 216} size={distant ? .4 : 1.24} />
+    </g>
     {observers && <g>
       <rect x="2" y="70" width="65" height="49" rx="7" stroke={cream} strokeWidth="2" fill={ink} />
       <PersonAt who="Marta" x={17} y={117} size={.28} pose="point" />
       <PersonAt who="Friend" x={51} y={117} size={.26} flip />
     </g>}
-    {call && <g transform="scale(.68)"><Arrow x={75} y={83} /></g>}
+    {call && <rect x="34" y="3" width="82" height="114" rx="9" stroke={ink} strokeWidth="6" fill="none" />}
   </Frame>;
 }
 
@@ -205,17 +208,24 @@ export function Animal({ whale = false }: { whale?: boolean }) {
 export function Meeting({ phone, first, formal, direct }: { direct?: 'here' | 'there'; phone?: boolean; first?: boolean; formal?: boolean }) {
   if (direct) return <Frame alt={direct === 'here' ? 'Marta addresses Roman at the gate' : 'Marta calls to Roman by the far bench'}>
     <Park gate /><PersonAt who="Marta" x={95} pose="wave" />
-    {direct === 'there' && <Bench x={254} y={114} />}
+    {direct === 'there' && <g transform="translate(248 122) scale(.63)"><Bench x={0} y={0} /></g>}
     <PersonAt who="Roman" x={303} flip size={direct === 'here' ? .92 : .5} y={direct === 'here' ? 170 : 126} />
-    <Arrow x={direct === 'here' ? 263 : 277} y={direct === 'here' ? 58 : 66} />
+    <Arrow x={direct === 'here' ? 263 : 275} y={direct === 'here' ? 58 : 76} />
   </Frame>;
   return <Frame alt={formal ? 'A formal introduction across a desk' : phone ? 'Two friends on a split screen at the park gate' : 'Friends meeting at the park gate'}>
-    {formal ? <path d="M0 0H400V190H0Z" fill="var(--art-wall)" /> : <Park gate />}
+    {formal ? <path d="M0 0H400V190H0Z" fill="var(--art-wall)" /> : phone ? <>
+      <svg width="200" height="190" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><Park gate /></svg>
+      <svg x="200" width="200" height="190" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(400 0) scale(-1 1)"><Park gate /></g>
+      </svg>
+    </> : <Park gate />}
     <PersonAt who={first ? 'Olena' : 'Marta'} x={95} pose={phone ? 'look' : 'wave'} />
     {first && <PersonAt who="Marta" x={201} y={143} size={.8} />}
-    <PersonAt who={formal ? 'Dad' : 'Roman'} x={309} flip pose={formal ? 'rest' : 'wave'} />
+    <PersonAt who={formal ? 'Dad' : 'Roman'} x={309} flip pose={formal ? 'rest' : phone ? 'look' : 'wave'} />
     {formal && <><path d="M26 126H374V191H26Z" fill="#8f462b" /><path d="M124 126L141 101H260L275 126Z" fill={cream} /></>}
     {phone && <>
+      <rect x="112" y="22" width="13" height="28" rx="3" fill={ink} />
+      <rect x="279" y="22" width="13" height="28" rx="3" fill={ink} />
       <path d="M200 0V190" stroke={ink} strokeWidth="6" />
       <rect x="5" y="5" width="390" height="180" rx="15" fill="none" stroke={ink} strokeWidth="10" />
       <circle cx="200" cy="153" r="23" fill="#bd4021" />
@@ -250,6 +260,7 @@ export function Mystery({ kind, reveal = false }: { kind: 'child' | 'cat' | 'doo
   return <Frame alt={kind === 'photo' ? 'A friend shows a photograph.' : 'An old picture of a boy in an oversized blue shirt'}>
     <Park /><PersonAt who={kind === 'photo' ? 'Friend' : 'Marta'} x={62} pose="point" />
     <rect x="127" y="8" width="117" height="175" rx="10" stroke={ink} fill={cream} strokeWidth="8" />
+    {kind === 'child' && <path d="M167 14h34" stroke={ink} strokeWidth="6" />}
     <PersonAt who={kind === 'photo' ? 'Dad' : 'Roman'} x={184} y={165} size={.81} child={kind === 'child'} />
     {kind === 'child' && <PersonAt who={reveal ? 'Roman' : 'Olena'} x={324} flip />}
   </Frame>;
@@ -261,18 +272,19 @@ export function Search({ guest }: { guest?: 'Marta' | 'You' }) {
     {!guest && <><Bench x={8} y={175} /><Cat x={341} y={103} size={.8} /></>}
     <PersonAt who={guest ? 'Olena' : 'Roman'} x={guest ? 85 : 130} pose="look" />
     <PersonAt who={guest ?? 'Marta'} x={guest ? 300 : 230} pose="point" flip={!!guest} />
+    {guest === 'You' && <rect x="248" y="6" width="100" height="174" rx="14" fill="none" stroke="#ea701f" strokeWidth="6" />}
     <Glass x={guest ? 217 : 193} y={140} />
     {!guest && <path d="M248 52L319 76" stroke={cream} strokeWidth="3" strokeDasharray="5 6" />}
   </Frame>;
 }
 
-export function Snapshot({ stage }: { stage: 1 | 2 | 3 }) {
-  return <Frame view="0 0 268 190" alt={['A camera aimed at a cat', 'The cat jumps', 'Only the tail is in the photo'][stage-1]}>
+export function Snapshot({ stage }: { stage: 0 | 1 | 2 | 3 }) {
+  return <Frame view="0 0 268 190" alt={['Roman sets the camera', 'A camera aimed at a cat', 'The cat jumps', 'Only the tail is in the photo'][stage]}>
     <Park />
     <PersonAt who={stage === 3 ? 'Marta' : 'Roman'} x={48} pose="point" />
     {stage !== 3 && <Camera x={96} y={71} scale={1.3} />}
-    <Bench chair x={137} y={172} />
-    {stage === 3 ? <><path d="M280 143Q217 134 247 103" fill="none" stroke="#ce5a1d" strokeWidth="12" />
+    {stage > 0 && <Bench chair x={137} y={172} />}
+    {stage === 0 ? <path d="M96 98L60 188M96 98L133 188M96 98V188" stroke={ink} strokeWidth="6" /> : stage === 3 ? <><path d="M280 143Q217 134 247 103" fill="none" stroke="#ce5a1d" strokeWidth="12" />
       <path d="M111 90L224 119" stroke={cream} strokeDasharray="5 6" strokeWidth="4" /></> :
       <Cat x={stage === 1 ? 171 : 218} y={stage === 1 ? 131 : 116} jump={stage === 2} />}
   </Frame>;
@@ -282,6 +294,7 @@ type Food = 'water' | 'coffee' | 'cheese' | 'soup';
 function FoodItem({ item }: { item: Food }) {
   if (item === 'water') return <Glass water x={50} y={84} size={1.38} />;
   if (item === 'cheese') return <g fill="#e69920" stroke={ink} strokeWidth="2">
+    <ellipse cx="50" cy="73" rx="48" ry="19" fill={cream} />
     <path d="M9 49L52 20L91 42V77L9 85Z" /><path d="M9 49L52 20L91 42Z" fill="#ffe18b" />
     <g fill="#c06521" stroke="none"><circle cx="30" cy="67" r="7" /><circle cx="55" cy="55" r="5" /><circle cx="71" cy="67" r="6" /></g>
   </g>;
@@ -296,6 +309,7 @@ function FoodItem({ item }: { item: Food }) {
 }
 function Building({ metro }: { metro?: boolean }) {
   return metro ? <>
+    <path d="M0 24Q49 -19 100 24V91H0Z" fill="#415560" />
     <path d="M0 99L24 74H72L95 99" stroke={ink} fill="#687c81" strokeWidth="5" />
     <rect x="11" y="9" width="74" height="73" rx="15" fill="#2265a2" stroke={ink} strokeWidth="3" />
     <path d="M20 24H75V51H20Z" fill={cream} /><path d="M48 22V54" stroke={ink} strokeWidth="4" />
@@ -305,6 +319,7 @@ function Building({ metro }: { metro?: boolean }) {
     <path d="M10 33V90M90 33V90" stroke={cream} strokeWidth="9" /><path d="M5 8H95L99 33H1Z" fill="#b73028" />
     <path d="M24 9L21 33M50 9V33M76 9L79 33" stroke={cream} strokeWidth="10" />
     <PersonAt who="Ivan" x={68} size={.35} y={92} flip pose="point" />
+    <path d="M61 62H77L80 78H59Z" fill={cream} />
     <path d="M8 67H54M30 68V93M17 93H44" stroke={ink} strokeWidth="4" fill="none" />
     <path d="M16 58H38Q34 73 16 58" fill="#b33029" />
   </>;

@@ -1,0 +1,242 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "Хто це?",
+     "en": "Who’s this?",
+     "line": "Хто це?",
+     "picture": "The arrow pointing to the man in the park"
+    },
+    {
+     "uk": "Де кіт?",
+     "en": "Where’s the cat?",
+     "line": "Де кіт?",
+     "picture": "The cat peeking out from under the bench"
+    },
+    {
+     "uk": "Ти тут?",
+     "en": "Are you here?",
+     "line": "Ти тут?",
+     "picture": "The friends on the phone at the park entrance"
+    },
+    {
+     "uk": "Так, тут.",
+     "en": "Yes, I’m here.",
+     "line": "Так, тут.",
+     "picture": ""
+    },
+    {
+     "uk": "Як тебе́ зва́ти?",
+     "en": "What’s your name? (informal)",
+     "line": "Як тебе́ зва́ти?",
+     "picture": "👋"
+    },
+    {
+     "uk": "Мене́ зва́ти …",
+     "en": "My name is …",
+     "line": "Мене́ зва́ти … А тебе́?",
+     "picture": "The blank name card"
+    },
+    {
+     "uk": "А як тебе́ зва́ти?",
+     "en": "And what’s your name? (informal)",
+     "line": "А як тебе́ зва́ти?",
+     "picture": ""
+    },
+    {
+     "uk": "Як вас зва́ти?",
+     "en": "What’s your name? (polite)",
+     "line": "Як вас зва́ти?",
+     "picture": "🤝"
+    },
+    {
+     "uk": "Де він?",
+     "en": "Where is he?",
+     "line": "Де він?",
+     "picture": ""
+    },
+    {
+     "uk": "Де вона́?",
+     "en": "Where is she?",
+     "line": "Де вона́?",
+     "picture": ""
+    },
+    {
+     "uk": "Де ти?",
+     "en": "Where are you?",
+     "line": "Де ти?",
+     "picture": "The friends looking for each other in the square"
+    },
+    {
+     "uk": "Три, два, оди́н!",
+     "en": "Three, two, one!",
+     "line": "Три, два, оди́н!",
+     "picture": "The camera and the cat on the chair"
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "хто",
+     "en": "who",
+     "line": "хто",
+     "picture": "The person with a question mark"
+    },
+    {
+     "uk": "де",
+     "en": "where",
+     "line": "де",
+     "picture": "The empty bench with a question mark"
+    },
+    {
+     "uk": "кіт",
+     "en": "cat",
+     "line": "кіт",
+     "picture": "🐈"
+    },
+    {
+     "uk": "ти",
+     "en": "you (one person, informal)",
+     "line": "ти",
+     "picture": "Marta speaking to her friend"
+    },
+    {
+     "uk": "він",
+     "en": "he",
+     "line": "він",
+     "picture": "The man in the blue shirt"
+    },
+    {
+     "uk": "вона́",
+     "en": "she",
+     "line": "вона́",
+     "picture": "The woman in the green jacket"
+    },
+    {
+     "uk": "Він тут.",
+     "en": "He’s here.",
+     "line": "Він тут.",
+     "picture": ""
+    },
+    {
+     "uk": "Вона́ там.",
+     "en": "She’s over there.",
+     "line": "Вона́ там.",
+     "picture": ""
+    },
+    {
+     "uk": "оди́н",
+     "en": "one",
+     "line": "оди́н",
+     "picture": "1 ●"
+    },
+    {
+     "uk": "два",
+     "en": "two",
+     "line": "два",
+     "picture": "2 ● ●"
+    },
+    {
+     "uk": "три",
+     "en": "three",
+     "line": "три",
+     "picture": "3 ● ● ●"
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "парк",
+     "en": "park",
+     "line": "парк",
+     "picture": "The park with paths, trees and benches"
+    },
+    {
+     "uk": "кит",
+     "en": "whale",
+     "line": "кит",
+     "picture": "🐋"
+    },
+    {
+     "uk": "сир",
+     "en": "cheese",
+     "line": "сир",
+     "picture": "The piece of cheese on a plate"
+    },
+    {
+     "uk": "А тебе́?",
+     "en": "And you? (informal)",
+     "line": "А тебе́?",
+     "picture": ""
+    },
+    {
+     "uk": "сло́во",
+     "en": "word",
+     "line": "сло́во",
+     "picture": ""
+    },
+    {
+     "uk": "вода́",
+     "en": "water",
+     "line": "вода́",
+     "picture": "The glass of water"
+    },
+    {
+     "uk": "суп",
+     "en": "soup",
+     "line": "сир — суп",
+     "picture": "The bowl of soup"
+    },
+    {
+     "uk": "теа́тр",
+     "en": "theatre",
+     "line": "Це теа́тр?",
+     "picture": "The stage with a curtain"
+    },
+    {
+     "uk": "метро́",
+     "en": "metro / subway",
+     "line": "Метро́ там.",
+     "picture": "The train at the metro station"
+    },
+    {
+     "uk": "рестора́н",
+     "en": "restaurant",
+     "line": "рестора́н",
+     "picture": "The restaurant with tables and a waiter"
+    },
+    {
+     "uk": "чи",
+     "en": "or",
+     "line": "Чи",
+     "picture": ""
+    }
+   ]
+  },
+  {
+   "title": "Words in our conversation",
+   "items": [
+    {
+     "uk": "тебе́",
+     "en": "you (informal, in the name question)",
+     "line": "А тебе́?",
+     "picture": ""
+    },
+    {
+     "uk": "вас",
+     "en": "you (polite or plural)",
+     "line": "Як вас зва́ти?",
+     "picture": ""
+    }
+   ]
+  }
+ ]
+}

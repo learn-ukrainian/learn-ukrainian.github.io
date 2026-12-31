@@ -6,7 +6,7 @@ import { Animal, Drinks } from './Park';
 import { l, onsets, read, scenes, w, you } from './sounds';
 
 export function Attempt({ children, keyOnly = false }: { children: ReactNode; keyOnly?: boolean }) {
-  return <RevealAnswer label={keyOnly ? 'Show correct answers' : 'Show a sample answer'}>{children}</RevealAnswer>;
+  return <RevealAnswer answers={keyOnly}>{children}</RevealAnswer>;
 }
 
 export function Reading({ clips, pauses = false, focus }: { clips: Clip[]; pauses?: boolean; focus?: string }) {
@@ -16,7 +16,7 @@ export function Reading({ clips, pauses = false, focus }: { clips: Clip[]; pause
 }
 
 export function Model({ clips, children }: { clips: Clip[]; children?: ReactNode }) {
-  return <Attempt keyOnly>{children}<Reading clips={clips} /></Attempt>;
+  return <Attempt>{children}<Reading clips={clips} /></Attempt>;
 }
 
 export function Listen({ clips, answers, options, prompts, patterns, explanations }: {
@@ -33,45 +33,70 @@ export function Listen({ clips, answers, options, prompts, patterns, explanation
 
 type Row = [prompt: Clip | string, choices: Clip[], answer: number, solution?: Clip];
 /** A reading prompt is silent while the learner decides. Reveal both the prompt and the complete answer afterwards. */
-export function Choose({ rows, pictures, model, askFirst }: { rows: Row[]; askFirst?: boolean; pictures?: ReactNode[]; model?: ReactNode }) {
-  return <SetWithKey count={rows.length} model={model}>
-    <div className="reading-grid">{rows.map(([prompt, choices, answer, solution], i) =>
-      <ReadingChoice key={i} number={i+1} askFirst={askFirst} prompt={prompt} choices={choices} answer={answer} solution={solution} picture={pictures?.[i]} />)}
+export function Choose({ rows, pictures, model, askFirst, reverse }: { rows: Row[]; reverse?: boolean; askFirst?: boolean; pictures?: ReactNode[]; model?: ReactNode }) {
+  const key = model ?? <div className="model">{rows.map(([prompt, choices, answer, solution], i) =>
+    <div key={i}>{i+1}. {solution ? <Line clip={solution} /> : <>
+      {typeof prompt !== 'string' && !reverse && <><Line clip={prompt} /> — </>}
+      <Line clip={choices[answer]} />
+      {typeof prompt !== 'string' && reverse && <> — <Line clip={prompt} /></>}
+    </>}</div>)}</div>;
+  return <SetWithKey count={rows.length} model={key}>
+    <div className="reading-grid">{rows.map(([prompt, choices, answer], i) =>
+      <ReadingChoice key={i} number={i+1} askFirst={askFirst} prompt={prompt} choices={choices} answer={answer} picture={pictures?.[i]} />)}
     </div>
   </SetWithKey>;
 }
 
-function ReadingChoice({ number, prompt, choices, answer, picture, solution, askFirst }: {
+function ReadingChoice({ number, prompt, choices, answer, picture, askFirst }: {
   askFirst?: boolean;
-  number: number; prompt: Row[0]; choices: Clip[]; answer: number; picture?: ReactNode; solution?: Clip;
+  number: number; prompt: Row[0]; choices: Clip[]; answer: number; picture?: ReactNode;
 }) {
   const [asked, setAsked] = useState(!askFirst);
-  const [tried, setTried] = useState(false);
-  return <div className="reading-item" onClick={e => {
-    if ((e.target as Element).closest('.choice')) setTried(true);
-  }}>
+  return <div className="reading-item">
     {picture}
     {!asked ? <div className="row">
       {number}. 📷 <Badge person={you} /> ? <button type="button" onClick={() => setAsked(true)}>I’ve asked</button>
-    </div> : <Question number={number} prompt={tried && typeof prompt !== 'string'
-      ? <Line clip={prompt} /> : askFirst ? '📷' : typeof prompt === 'string' && !/\p{Script=Cyrillic}/u.test(prompt)
-        ? prompt : <span lang="uk">{typeof prompt === 'string' ? prompt : prompt.uk}</span>}
+    </div> : <Question number={number} prompt={askFirst ? '📷' : typeof prompt !== 'string'
+      ? <span lang="uk">{prompt.uk}</span> : prompt}
       options={choices} answer={answer} />}
-    {tried && solution && <Line clip={solution} />}
   </div>;
+}
+
+// The picture and number activities have custom controls. Match the shared
+// questions: give a second try, then reveal, and lock a correct response.
+function usePictureAnswer() {
+  const [tries, setTries] = useState(0);
+  const [correct, setCorrect] = useState(false);
+  const done = correct || tries >= 2;
+  const submit = (right: boolean) => {
+    if (correct) return;
+    setCorrect(right);
+    setTries(n => n + 1);
+  };
+  const hint = !done && tries > 0 && <div role="status" className="feedback">Try again{' '}
+    <button type="button" onClick={() => setTries(2)}>Show the answer</button>
+  </div>;
+  function reset() {
+    if (done) setTries(0);
+    setCorrect(false);
+  }
+  return { done, correct, submit, hint, reset };
 }
 
 export function AnimalChoice({ number, clip }: { number: number; clip: Clip }) {
   const [picked, choose] = useState<Clip>();
+  const { done, correct, submit, hint } = usePictureAnswer();
   return <fieldset className="question animals">
     <legend>{number}.</legend>
-    <Turn exchange={read(clip)} hidden={!picked} />
+    <Turn exchange={read(clip)} hidden={!done} />
     <div className="options">{[w.kit,w.kyt].map(animal =>
       <button key={animal.id} type="button" className="option choice" aria-pressed={animal === picked}
-        data-result={!picked ? '' : animal === clip ? 'right' : animal === picked ? 'wrong' : ''} onClick={() => choose(animal)}>
+        aria-disabled={correct} data-result={done && animal === clip ? 'right' : animal === picked ? 'wrong' : ''}
+        onClick={() => { if (!correct) { choose(animal); submit(animal === clip); } }}>
         <Animal whale={animal === w.kyt} />
       </button>)}</div>
-    {picked && <div role="status" className="feedback"><strong>{picked === clip ? '✓ Correct' : 'Try again'}</strong>
+    {hint}
+    {done && <div role="status" className="feedback"><strong>{picked === clip ? '✓ Correct' : 'Try again'}</strong>
       {clip === w.kit ? ' 🐈 — ' : ' 🐋 — '}<Line clip={clip} mark={clip === w.kit ? 'і' : 'и'} /></div>}
   </fieldset>;
 }
@@ -90,19 +115,22 @@ export function Countdown() {
     </div>
     {ready.every(Boolean) && <div className="row">
       {[1,2].map(n => <button key={n} type="button" aria-pressed={picked === n} aria-label={'Photograph with row ' + n}
-        onClick={() => choose(n)}>📷 {n}</button>)}
+        aria-disabled={picked === 2} onClick={() => { if (picked !== 2) choose(n); }}>📷 {n}</button>)}
       <strong role="status">{picked && (picked === 2 ? '✓ Correct 📷' : 'Try again')}</strong>
     </div>}
   </>;
 }
 
 export function NumberOrder({ reverse = false, onChange }: { reverse?: boolean; onChange?: (done: boolean) => void }) {
+  const { submit, done, hint, reset } = usePictureAnswer();
   const [used, setUsed] = useState<Clip[]>([]);
   const bank = reverse ? [w.dva,w.odyn,w.try] : [w.try,w.odyn,w.dva];
   const target = reverse ? [w.try,w.dva,w.odyn] : [w.odyn,w.dva,w.try];
   const ordered = (row: Clip[]) => target.every((clip,i) => clip === row[i]);
   function update(row: Clip[]) {
     setUsed(row);
+    if (row.length === 3) submit(ordered(row));
+    if (!row.length) reset();
     onChange?.(ordered(row));
   }
   return <fieldset className="question order">
@@ -113,7 +141,8 @@ export function NumberOrder({ reverse = false, onChange }: { reverse?: boolean; 
       <button type="button" disabled={!used.length} onClick={() => update([])}>Reset</button>
     </div>
     <div lang="uk">{used.map(clip => clip.uk).join(' → ')}</div>
-    {used.length === 3 && <div role="status" className="feedback">
+    {used.length === 3 && hint}
+    {used.length === 3 && done && <div role="status" className="feedback">
       <strong>{ordered(used) ? '✓ Correct' : 'Try again'}</strong>
       <Line clip={reverse ? l.reverse : l.count} text={target.map(clip => clip.uk).join(' → ')} />
     </div>}
@@ -157,7 +186,7 @@ export function PracticeTalk({ scene, children, hints }: {
   const prompts = scene.lines.filter((item,i) => item.speaker !== you && scene.lines[i+1]?.speaker === you);
   const last = scene.lines.at(-1);
   return <>
-    <Speaking prompts={prompts} gaps={hints ?? prompts.map(() => '…')} learner={you} />
+    <Speaking prompts={prompts} gaps={hints ?? prompts.map(() => '…')} learner={you} examples={scene.lines.filter(item => item.speaker === you).map(item => item.line)} />
     {last && last.speaker !== you && <Turn exchange={last} hidden />}
     <Attempt><Conversation {...scene} show={scene.lines.map((_,i) => i)} />{children}</Attempt>
   </>;
@@ -187,13 +216,13 @@ function NoteLine({ clip }: { clip: Clip }) {
   // Each highlight encloses the same printed and handwritten word. Until the
   // take has word cues, keep the line intact, including its punctuation.
   const parts = starts?.length === words.length
-    ? words.map((word,i) => ({ start: starts[i], content: <><Joined text={word} stress />{' '}</> }))
-    : [{ start: 0, content: <Joined text={clip.uk} stress /> }];
+    ? words.map((word,i) => ({ start: starts[i], content: <><span lang="uk">{word}</span><Joined text={word} quiz />{' '}</> }))
+    : [{ start: 0, content: <><span lang="uk">{clip.uk}</span><Joined text={clip.uk} quiz /></> }];
   return <Timed clip={clip} parts={parts} />;
 }
 
 export function Note() {
-  return <>
+  return <div className="reference">
     <div className="paper">{note.map(clip => <Joined key={clip.id} text={clip.uk} quiz />)}</div>
     <p>Read the note and choose the correct answers.</p>
     <Choose rows={[
@@ -202,25 +231,28 @@ export function Note() {
       [l.catThereQ, [l.yesCatThere,l.noCatHere], 1],
       [l.deSik, [scenes.places.lines[11].line, scenes.bench.lines[3].line], 0],
     ]} model={<div className="model paper">{note.map(clip => <NoteLine key={clip.id} clip={clip} />)}</div>} />
-  </>;
+  </div>;
 }
 
 export function DrinkNote() {
   const [choice, choose] = useState<number>();
+  const { submit, correct, done, hint } = usePictureAnswer();
   return <>
     <div className="paper"><Joined text={w.pryvit.uk} quiz /><Joined text={l.drinks.uk} quiz /></div>
     <p>Which picture matches the note?</p>
     <div className="duo">{['☕ 📷 ··· 💧','💧 📷 ··· ☕'].map((caption,i) =>
-      <button key={i} type="button" className="choice" aria-pressed={choice === i} onClick={() => choose(i)}>
+      <button key={i} type="button" className="choice" aria-pressed={choice === i} aria-disabled={correct}
+        onClick={() => { if (!correct) { choose(i); submit(i === 0); } }}>
         <Drinks waterFirst={i === 1} /><span aria-hidden="true">{i+1}. {caption}</span>
       </button>)}</div>
-    {choice !== undefined && <div className="feedback">
+    {hint}
+    {done && <div className="feedback">
       <div role="status">{choice === 0 ? '✓ Correct' : 'Try again'} · 1. ☕ 📷 ··· 💧</div>
       <Reading clips={[w.pryvit,l.drinks]} />
       <div className="paper">
-        <Joined text={w.pryvit.uk} stress />
+        <Joined text={w.pryvit.uk} />
         <div className="row">{l.drinks.uk.split(' ').map((word,i) =>
-          <Joined key={word} text={word} highlight={i === 0 ? 'ва' : i === 3 ? 'од' : ''} stress />)}</div>
+          <Joined key={word} text={word} highlight={i === 0 ? 'ва' : i === 3 ? 'од' : ''} />)}</div>
       </div>
     </div>}
   </>;

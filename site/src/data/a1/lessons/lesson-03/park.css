@@ -165,9 +165,31 @@
   .park .town .ask .picture { height: 5.2rem; }
 }
 
-.park header:not(:has(.turn:first-of-type[data-speaking=true])) .photo-arrow { display: none; }
 .park .paper .row { gap: .25rem; }
 .park .paper .row .joined svg, .park .paper .timed:has(> div + div) .joined svg { height: 2.85rem; }
 .park .paper .timed { gap: .3rem; }
 .park .paper .timed > div { min-width: 0; }
 .park .animals .word:not([aria-pressed=true]) mark { color: inherit; background: transparent; }
+
+.park .locations { position: relative; max-width: 26rem; margin-inline: auto; }
+.park .locations figcaption { margin: 0; }
+.park .locations figcaption > .line { position: absolute; left: 43%; top: 34%; background: var(--paper); border-radius: .45rem; }
+.park .locations figcaption > .line + .line { left: 69%; top: 58%; }
+.park .phone .picture { width: 5rem; }
+.park .paper [lang] { color: #12305c; }
+.park .thumbnail .picture { display: block; width: 100%; }
+.park .items figure { text-align: center; }
+@media (max-width: 809px) {
+  .park .locations { max-width: 16rem; }
+  .park .locations figcaption .word { font-size: 1.05rem; }
+  .park .reference > figure:not(.locations) > .picture { width: auto; max-width: 100%; height: min(10rem, 22svh); margin: auto; }
+  .park .reference > figure .row { justify-content: space-evenly; }
+  .park .reference > .paper .joined svg { height: min(3rem, 6svh); }
+  .park .items figure { display: block; }
+  .park .items .picture { margin: auto; width: 6rem; }
+}
+.park .locations .line .word { padding-inline: .25rem; }
+.park .review-word:disabled { opacity: 1; }
+.park .review-word:disabled [lang] { text-decoration: none; }
+.park .phone-call:has(.turn:first-of-type[data-speaking=true]) .picture,
+.park .phone-call:has(.turn:last-of-type[data-speaking=true]) .picture { box-shadow: 0 0 0 3px var(--gold); }
