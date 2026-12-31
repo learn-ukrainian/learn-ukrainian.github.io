@@ -89,7 +89,7 @@
           "kind": "uncheckable",
           "said": "Турецький дослідник Джахіт Балтаджі пояснює, що за усміхнене обличчя.",
           "why": "Checked /agy-inputs/0 (lines 40504–40552) and searched the sources MCP server: the attached copy of Cahit Baltacı’s article (islamansiklopedisi.org.tr/hurrem-sultan) is corrupted unreadable binary, and it is not in the sources server.",
-          "settled": "kept: «Müellif: CAHİT BALTACI» (Балтаджі 1998, с. 498–500) «Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» (Балтаджі 1998, с. 499)"
+          "settled": "corrected"
         },
         {
           "words": "18ed43b7",
@@ -1281,6 +1281,71 @@
       "text": "ad551808",
       "ids": "a07e3223 729aa09b",
       "faults": []
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 47,
+      "of": 1072,
+      "text": "5525dbb6",
+      "ids": "9bde22e4 77dc7cbf faec3cee 41a89222 132d9dbb 7db53229 8587efc1 a66030e5 17784c9d 469c1bfb 9091988d 715c8db5 16d9963e dabce007 a9de74ff 8810ffcd 016a5b5f bd733974 d7a1aca1 866bdd23 f0792c6b 123c00f8 94947cad 2534e996 d6f2ac40 c0d9a79d c1753959 98e9bc25 3355d3be 3ad04dc9 ed022dfe c356a6f8 1e6feb05 bcd73341 5263fde6 f9aba05e 3eb344ae 4a0282da 5d0a3bcc c9b853ad 411e89d9 5cb66974 dec63a88 3eb0d977 6b60f886 488ea097 6e23e54b",
+      "faults": [
+        {
+          "words": "63c6881b",
+          "kind": "stronger",
+          "said": "Два з половиною мільйони — від XV до середини XVII століття, підрахунок Дашкевича.",
+          "why": "Єрмоленко пише «It is believed that... approximately 2.5 million» і посилається на статтю Дашкевича у примітці 86, але не називає це власним підрахунком Дашкевича (і сама праця Дашкевича на сторінці не наведена).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1073,
+      "text": "000420ba",
+      "ids": "c4316594 c8a8d2ac 391effeb 44264d59 baac367b 5b57f3c3",
+      "faults": [
+        {
+          "words": "f79a282a",
+          "kind": "stronger",
+          "said": "За Галенком, Барановський нарахував мільйон бранців з усієї Речі Посполитої.",
+          "why": "Галенко пише, що Барановський «припускав» («assumed») щорічні втрати Речі Посполитої в 20 000 бранців із загальною цифрою, яка за 1474–1694 роки сягала одного мільйона («reaching one million»), а не «нарахував», і не вживає слова «усієї».",
+          "settled": "corrected"
+        },
+        {
+          "words": "ba5f6bf6",
+          "kind": "stronger",
+          "said": "Від XV до середини XVII століття — близько 2,5 мільйона.",
+          "why": "Джерело подає цю цифру із застереженням «It is believed that...» («вважається, що...»), а не як беззастережний факт, і називає проміжок «from the fifteenth century to the first half of the seventeenth century» (до першої половини XVII ст., а не буквально «до середини XVII ст.»).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/roksolana",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1073,
+      "text": "9e420c1c",
+      "ids": "46870c4b 89744703 3256e681",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1290,17 +1355,17 @@
     "period": "c750b945",
     "opening": "dde9180e f04adb44 56132d49 e88f2dfe",
     "chapters 1": "9216705c e5961e94 e7ac55e8 5922424b 94c60e86 25e9cf33 3494a432 8448f270 0d00364f e0e35ceb bb504c31 dff30b6b e22b3119 b7a73193 30f07be5 1c387d4a 6d348b8a dcf457aa 90017d71 10c73ac6 c6e44a3b af26c79f 8ba8f24b 67a0cf21 2a41d295 b84ec708 b2290cad 36663d6c c6ed7bf1 6e7a2188 14498f01 778a5bbf 750b037f f58aa631 b7353178 6dde2ea5 0b91bae3 2193fa00 1573773d c2b742e1 3a326bc6 bb1f6ef4 d47b18f0 98c9f1df 4bd6ca6e 5970923f 557e0e8f ba5d6448 acc5497a 3a77f998 d0539523 0ca53402",
-    "chapters 2": "a4e10ba1 5d759737 6bceff8d a02c1d05 383ef044 c846d3b1 1100d2a6 d22a9482 32842791 e15b63b9 7a3d0644 da18f037 d3213255 749a2d64 8222f2b9 f5130ff1 29f6b597 77c66820 b8f87162 f74fa211 54652a41 8d218e5d 3275ab77 a23fbb5c 72636bec ea28e30b bc790dd0 e1baf476 118bc990 7aa8e632 41da7a72 4648fb85 589198aa 086501a7 224c4cc1 fb0a6bf0 525af27c f254d6df 1f21258b 8443f8b4 a07e3223 729aa09b a044653d 5a491161 4c277fc9 38f5e470 6206d172 de3e3cb6 18219981 bc480a13 7abfb1f9 848ce759 dbefc6b6 fe52beda 7de68e17 524f59ec 960a5338 18820e35 2dc20f98 741be49d 2cd30795 470dd534 7e92675c 771f7e9a 05abf981 e3f4708b e73bada6 7e07a0f4 0b9951c0",
+    "chapters 2": "a4e10ba1 9bde22e4 6bceff8d a02c1d05 383ef044 c846d3b1 1100d2a6 d22a9482 32842791 e15b63b9 7a3d0644 da18f037 d3213255 749a2d64 8222f2b9 f5130ff1 29f6b597 77c66820 b8f87162 f74fa211 54652a41 77dc7cbf faec3cee 41a89222 132d9dbb 7db53229 46870c4b 89744703 3256e681 41da7a72 4648fb85 589198aa 086501a7 224c4cc1 fb0a6bf0 525af27c f254d6df 1f21258b 8443f8b4 a07e3223 729aa09b a044653d 5a491161 4c277fc9 17784c9d 469c1bfb 9091988d 715c8db5 16d9963e dabce007 a9de74ff 8810ffcd 524f59ec 960a5338 016a5b5f 2dc20f98 741be49d 2cd30795 470dd534 7e92675c 771f7e9a 05abf981 e3f4708b e73bada6 7e07a0f4 0b9951c0",
     "chapters 3": "d7283dd4 adb47b3c f9b2559c 6cb182bd c09d9af8 26417b64 d51301c8 be254dcd 43147d64 c9c0ae41 9ae66fb4 71c49f79 3119b135 e58a642e 6e033943 79a12013 05657c4e 0e7dff20 d5bb5a4e f851fce1 59f18681 43d62d60 751c25df 8a0462e2 ad8de87f 6d5c5c1d 875658cb 41a696f2 0234a4e5 8ca31227 59cbf5fd 6867aa54 b674a01e c6a8fa23 73f3f7e7 1efffd13 dd48db6d 4eb847dc a6fad500 26f013bd eb5d2791 bcfbfc37 4fb83f2f 604795ea 1844c254 db64a67d e499dfbd b660d173 bc8d2fa0 fb4cd0db 533632d3 e755fb96 8e05c81b b51b7e9b a260d64c bab9daf4 3b3ff574 3a795246 b8934433 6f31ca9f 943ea9d6 592f6560 c985900d be7cf0d8 1bba837b 7bf053a8 e7eb6575 093eeb1f 6f1382f7 2e70cd52 44f614e1 a29ec489",
     "chapters 4": "ef4d869f c2220deb fed8bb40 3bf15890 4d935dd6 9a1080de b54577e4 53dc5cfa 07feaf4d 2cc16329 4076f2de 51c9f06c b1448cd5 34f3e710 4f9873bf 0138d3ad d5c37e04 ea844125 6cbd069c 3fa34621 9015ad7c 5c42c478 7288d2cb 7add637f 6dcecc59 525c6fce 05194186 40e2ff95 151e47a3 131d8a40 95b29ba5 6a187457 fb198668 2f1a59a7 30aee7fc 9c291ef3 36bba232 fbca89bf 23e477c8 d6545c68 f094a4dd c1fbfd00 3b5bb7fa f29754f8 2298ab21 3e326b1c b2da5d4c 583fae61 63c232bc c7cf7bd6 76f34c18",
-    "chapters 5": "c44ee264 807b0308 b6f76936 275f7d71 5bdb9e4c 862fa363 11c96a9b 295c133c ea09296c e3e4458d c72c0631 0c358f0e e8d1a6b9 1e57c37d 58e5d976 9dcffd64 63441c18 a5eab4d6 f0639c73 20071e54 771f7c6f 969b20ae 6ce1f2ca 6f0dc3ad 6ea75060 50b0d26c 42ca91bc 1a316340 d89865ea cad3ab80 bdafc78d 18eb3b9f 5741733b ed6ef09d 7a7e6c26 313297e2 b4091130 4fb9ad42 d14f814a 35e80008 bff08c5e f8d9d0ff 62c6d50f 3126392f 312ef68c 6bd8a6d5 24d6dca5 c82f7d4d e3a27b71 f6c1893f b0de1cb4 0ef3c497 e0511c3a c685a879 0e5f9d34 4782af79 34fa2708 1309b395 fc5f2c4f ab7d3957 e49e44a8 af11c983 58f94045",
+    "chapters 5": "c44ee264 bd733974 b6f76936 275f7d71 5bdb9e4c 862fa363 11c96a9b 295c133c ea09296c e3e4458d c72c0631 0c358f0e e8d1a6b9 1e57c37d 58e5d976 9dcffd64 63441c18 a5eab4d6 f0639c73 20071e54 771f7c6f 969b20ae 6ce1f2ca 6f0dc3ad 6ea75060 50b0d26c 42ca91bc 1a316340 d89865ea cad3ab80 bdafc78d 18eb3b9f 5741733b ed6ef09d 7a7e6c26 313297e2 b4091130 4fb9ad42 d14f814a 35e80008 bff08c5e f8d9d0ff 62c6d50f 3126392f 312ef68c 6bd8a6d5 24d6dca5 c82f7d4d e3a27b71 f6c1893f b0de1cb4 0ef3c497 e0511c3a c685a879 0e5f9d34 4782af79 d7a1aca1 866bdd23 f0792c6b 123c00f8 94947cad 2534e996 d6f2ac40 c0d9a79d",
     "chapters 6": "c7e4ddc5 cde69054 6fe6b275 37ff8e1a f7114b16 eeb09370 5c551e67 e0030a87 cb52be4a 1a2cb801 92b8c92d 49684553 0bad1b19 ab02a0cb febfc6bb 91debcb1 f3e9ac3b 6585158b 3e6acf20 0a7ce35f 60a898e5 1e525e15 457bf664 8d6c589a f5318d2e 9fdc61d1 a5a24010 1eaeabd6 da18f589 b9c0d89b ec0a29cd 5aef4d4b 8b3070ac 91df3b5e 659e52f4 8c11177a 04f4fd83 a5867aa1 994d2abf",
-    "chapters 7": "1b257e9b f53b063a c259987a 784fbb4a afde76a5 907de9b6 94558bd3 43ea4b42 0957aab3 2350b3a4 1f45b63d 835f41e8 260ded2d 657185eb 49ba262c 5f937366 43361639 b74ce2b8 32ef3441 b2917a44 a8f89f12 23e50e83 52f427e4 45f1eaf8 2fbe6fda 5a214829 a60e0ef9 f74a5baa 2a1f806f 5e45a455 fa1c36ec 9576fc62 b5a856bc e96228a1 7628ac87 f55ccd47 9969f2e9 714725bb 2aeab33d f6fdc391 aa78d5b6 156b86b3 e2411890 3d3fb8df 12791cf6 0be99fcd a419d2ae 65eeb650 318c1e12 b21a0136 5d175570 3020acec b20caadb 1e9e92c1 401b0cb6 f0a8ef35 5fafaedb ee3e361d e91f02c8 2478f775 44d00176 ef090c4f f2071b7e cd180ca7 e51b2c1f 351f4b8f 9a7810f2",
-    "chapters 8": "e6296652 0bc081c6 2eada42b 6af1dc71 50c4a64e 51b72da3 63cf515f 963aec58 2835bf7c e3fa3b2a eaaa7063 9f70d17e 0a216ebc 5f07887e 89891bba 51f915fd 5a27b595 ecf73151 21c6d87d e30796d3 c454c804 276320fd 3ce32373 2e24a6b9 d5e0cf05 90a98491 e50e84bd ac87362e cf9324d9 fe91a24e 1e042984 0ddd6831 88eb6cbf 80a83835 e69c640f 76580b13 9081e3fd 6754f12e 12805ab2 affb681f c2d2ebaf 6f4db823 cf4b0b59 2daf0689 7a74bb17 b7387b54 012ce828 5aa9717a ce28be28 b76ba7c6 aea28461 9f40e152 c1ff0af0 ed25841c ddcc82cb 222be8bd 801586fe ed59d73b afbb15ae 893d74e7 be545cda d3ad1f64 ef562d2f c0b82a6c 35c91e11 d0b9881f 029f691c dbbba1b4 303598bc d736714c cd8fc1ec 7cd899b3 44f4b20f 4cf6ec7a 022e0a4e bea665fb d5b79f04 b6c5209c d7cebece e0a838bf cd215cb0 96daf741 838ab921 bf64d9e7 ae999581 b20feba3 d89f0d44 82960ca6 09a69975 8c7a3e3f",
+    "chapters 7": "1b257e9b c1753959 c259987a 784fbb4a afde76a5 907de9b6 94558bd3 43ea4b42 0957aab3 2350b3a4 1f45b63d 835f41e8 260ded2d 657185eb 49ba262c 5f937366 43361639 b74ce2b8 32ef3441 b2917a44 a8f89f12 23e50e83 52f427e4 45f1eaf8 2fbe6fda 5a214829 a60e0ef9 f74a5baa 2a1f806f 5e45a455 fa1c36ec 9576fc62 b5a856bc e96228a1 7628ac87 f55ccd47 9969f2e9 714725bb 2aeab33d f6fdc391 aa78d5b6 156b86b3 e2411890 3d3fb8df 12791cf6 0be99fcd a419d2ae 65eeb650 318c1e12 b21a0136 5d175570 3020acec b20caadb 1e9e92c1 401b0cb6 f0a8ef35 5fafaedb ee3e361d e91f02c8 2478f775 44d00176 ef090c4f f2071b7e 98e9bc25 3355d3be 3ad04dc9",
+    "chapters 8": "e6296652 ed022dfe 2eada42b 6af1dc71 50c4a64e 51b72da3 63cf515f 963aec58 2835bf7c e3fa3b2a eaaa7063 9f70d17e 0a216ebc 5f07887e 89891bba 51f915fd 5a27b595 ecf73151 21c6d87d e30796d3 c454c804 276320fd 3ce32373 2e24a6b9 d5e0cf05 90a98491 e50e84bd ac87362e cf9324d9 fe91a24e 1e042984 0ddd6831 88eb6cbf 80a83835 e69c640f 76580b13 9081e3fd 44264d59 baac367b bcd73341 5263fde6 f9aba05e 3eb344ae 4a0282da 5b57f3c3 012ce828 5aa9717a ce28be28 b76ba7c6 aea28461 9f40e152 c1ff0af0 ed25841c ddcc82cb 222be8bd 801586fe ed59d73b afbb15ae 893d74e7 be545cda d3ad1f64 ef562d2f c0b82a6c 35c91e11 d0b9881f 029f691c dbbba1b4 303598bc d736714c cd8fc1ec 7cd899b3 44f4b20f 4cf6ec7a 022e0a4e bea665fb d5b79f04 b6c5209c d7cebece e0a838bf cd215cb0 96daf741 838ab921 bf64d9e7 ae999581 b20feba3 d89f0d44 82960ca6 09a69975 8c7a3e3f",
     "chapters 9": "13e30861 a743c8e8 a5624105 105d143c 13c74942 0fc0bbb0 2ed0a0ca 47ecca1c b61aa8bd 22edb583 fa2d3fd9 5421a107 a00a2f36 688d4c8b 244fae1e d392dd8c e3ec4f44 03f41e9f 4ad0857f 03d41ce4 55a83b55 86540906 a8e3dd26 ed1af476 22eb6a2b 8c42ddbe 0b953443 152e547b 5f3e14e3 dbe1fcc6 b53f3baa 0471610f 9e249993 0db6d5e5 328e53fe b3ed4389 c6cadd5c 279f2b93 124bf34d 05db0c4c e79c0a53 50eeb3bc 1e487a0a bb03d326 4b86c90f 1ad54526 82c599e4 379eb300 23056c95 0b441603 083d2954 dd79f5dd b2f96530 2cac8c18 0c7e52f3 946d2e99 9b3807e6 714a3841 af3d3a12 6dfca94c df81ce69 545c4ff7 1df27000 48a53757 e20d5643 118bcb12 8682db04 3050e058 2e2f152d 6725d626 efa214e0 3daf5b55 90f552cd 8a1aa765 300e703b 86d3ed02",
-    "chapters 10": "0aeff75f 4b1628e9 b68918c3 57500589 2ddfae8c 00e0c776 03178139 97aea87e 81e32cff fb7988f1 9a78c190 e387fbc1 136b44ae bf34fa07 3387da4a 5b3adf22 feefed52 795226b0 5605b67b 977e091c 7d868f7d 068419d9 2cd3fbb1 96fac920 9431f383 da2769e7 1a3476ba 75005d7b 935ab089 1169a132 3573a529 2b8fcfa7 5fcf731d 906a8f23 4d6e4b2a 37be9d8a d85804a2 85761dfa acc9204f bc5a01ea 85e8f63e da763964 ffcde9e6 a296abe2 6582567b 1a4fd3d0 cbee22fc 25df1b89 68a3ed01 d4165a8a b330aa9d 38f03880 c7c5c764 63c1e630 08483cbe 6e882cf3 440b9818 89c5fbe1 32620d95 bab7c80d a07bb357 eb697f49 546d7e7e 8f84135d 9b58f4a1 20164fe8 c69dd353 b1b8651e 4a9c414d 0c2f42f2 b0d4f958 4a17bedc 73280e0c 0112fa56 a08eee7c 703ade7c dc436bbf",
+    "chapters 10": "0aeff75f c9b853ad b68918c3 57500589 2ddfae8c 00e0c776 03178139 97aea87e 81e32cff fb7988f1 9a78c190 e387fbc1 136b44ae bf34fa07 3387da4a 5b3adf22 feefed52 795226b0 5605b67b 977e091c 7d868f7d 068419d9 2cd3fbb1 96fac920 9431f383 da2769e7 1a3476ba 75005d7b 935ab089 1169a132 3573a529 2b8fcfa7 5fcf731d 906a8f23 4d6e4b2a 37be9d8a d85804a2 85761dfa acc9204f bc5a01ea 85e8f63e da763964 ffcde9e6 a296abe2 6582567b 1a4fd3d0 cbee22fc 25df1b89 68a3ed01 411e89d9 5cb66974 dec63a88 3eb0d977 6b60f886 6e882cf3 440b9818 89c5fbe1 32620d95 bab7c80d a07bb357 eb697f49 546d7e7e 8f84135d 9b58f4a1 20164fe8 c69dd353 b1b8651e 4a9c414d 0c2f42f2 b0d4f958 4a17bedc 73280e0c 0112fa56 a08eee7c 703ade7c dc436bbf",
     "maps": "9b2ad3a4 4edd9bc1 f4ca560c",
-    "stops": "135ff802 765dd570 f6eece56 8fe58147 0aa2b84f aeb9f508 3b9dcb24 1af7cb02 79506f4c f4f6b55b 30fdf0d2 fd73911e cefbdb65",
+    "stops": "135ff802 765dd570 488ea097 8fe58147 0aa2b84f 6e23e54b 3b9dcb24 1af7cb02 79506f4c f4f6b55b 30fdf0d2 fd73911e cefbdb65",
     "glossary": "db329ec8 039e97a6 7a934596 9402f8a9 f215a1f5 d7e7db69 43b2e9e0 66567f5b 394390f0 ec7e4b98 512ae767 17785dd4 a72db61c ab64e932 bbb24c88 c69e39c3 9382d9ee c669edd7 cb4e6db2 1d1e1c54 1cc5cdf9 3b12e606 7b760483 ccbbc0c4 2250f4d2 ca593907 cd3a0795 fefbe3a5 cf4f5ea6 ab47c268 4d7ce933 37716fef 3d386016 858ed4f2 386e449d 25bc44dc af6f0e1b a64fc3b6 ee4e93b2 df7346a8 ef83b0f3 cf4b7011 aa97dc90 82dfc408 a4ced4b2 d3dbad1d 5337da49 fe80bc33 810c34a9 6386f1ea 7dc7647e 9c300b10 45611e5f 8f77e9eb f23996f6 8efcb973 9fb3acae 023f2533",
     "years": "3edd70a5 4e6883fb 264ce113 11342d77 14a5c598 f1c08b30 7e6e98ea ba24dbaf 0296fc06 0c50a1d3 ffa32c69 75e9fc50 4789bd0d a657f1fb 523f0db4 d0d24e9c e138b411 5bbc4280 e9572f3e 37a866e7 1ce7f4cb 710000c3 872b35e7 69ca2464 91c4c5ea 668ba406 daab649e 20941dba 15b61624 32b907fc 4a441414",
     "family": "a341b02c d1a6718b 35c37e8e ff0c78b0 70af449d 81d51912 9f0af95c fa51edfa 4b17c088 a2d3e8a9 ff332462 fbee3ffb e2a4ec93 61042440 12ba28c4 ce6f8310 bf85b712 6bae9486 0e78e8e6 dc726b46 a30ada9a 433a8111 8e91747f 1e87f070 1453b8a8 cf10ef10 9352d093 bf9872b3 9e0427e7 c22bf087 ef32d6be 37e2bfa4 8d3dbc32",

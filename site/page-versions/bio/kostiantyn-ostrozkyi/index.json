@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "bio/kostiantyn-ostrozkyi",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-30",
-    "change": "Уточнили свідчення про битви, виправили цитати й додали пояснення слів.",
-    "sha256": "f1ec6bf3be21d4ac74b298b6795bb4163e372daba09acd9f2f8078d468181f3b",
-    "proof": {
-      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
-      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
-      "inputs_sha256": "f84645ad94a6a3b852f0b3702da6c67eecac6315f54f2479196c6daa380acbc6"
-    }
+    "version": "draft of 1.1",
+    "date": "2026-12-31",
+    "change": "Скоротили виклад про полон і присягу, зазначили, що число визволених невідоме, й уточнили примітки про військо й дітей.",
+    "sha256": "46ff63ed8bf3eeee8da01a8eb76ac1b1abdbb2f2e2943211532a8b7bdde43f1f"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "f004174c53ffb5dc3c27ffc8dfdb1c9fdac628e69172ce673707fd64a3877197",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили свідчення про битви, виправили цитати й додали пояснення слів.",
+      "sha256": "f1ec6bf3be21d4ac74b298b6795bb4163e372daba09acd9f2f8078d468181f3b",
+      "proof": {
+        "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+        "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+        "inputs_sha256": "f84645ad94a6a3b852f0b3702da6c67eecac6315f54f2479196c6daa380acbc6"
+      },
       "state": "former"
     }
   ]
