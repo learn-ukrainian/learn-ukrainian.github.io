@@ -43,7 +43,7 @@ export function Greetings() {
     <header id="hello">
       <div>
         <h1>1. {inline(w.hi)} — Hi!</h1>
-        <p>Today you'll introduce yourself, then read and write Ukrainian. You'll need a pen and lined paper later. First, listen to Marta and say hello back!</p>
+        <p>Friends often greet each other with {inline(w.hi)} (“Hi!”). Say it back in the pause after Marta.</p>
       </div>
       <Friends />
     </header>
@@ -51,15 +51,15 @@ export function Greetings() {
       <Turn exchange={wave.lines[0]} first reply={<><Badge person={learner} first /> …</>} />
     </div>
     <Attempt><Turn exchange={wave.lines[1]} /></Attempt>
-    <p>Tap {inline(w.hi)} here to hear it again. Tap other words and phrases for their meanings.</p>
-    <p>Say two beats. Make the second stronger (●).</p>
+    <p>Tap {inline(w.hi)} to hear it again. Tap other words and phrases to see what they mean.</p>
+    <p>Listen for the two beats in {inline(w.hi)} Say the word with a stronger second beat (●).</p>
     <p>{inline(w.hi)}　○ ●</p>
-    <p>The mark over {inWord(w.hi, 'і')} shows the stress.</p>
+    <p>The little mark over {inWord(w.hi, 'і')} tells you which beat to stress.</p>
     <section id="greet">
       <h2>{inline(w.hi)} · {inline(w.hello)}</h2>
       <Command action="listen" />
       <Command action="repeat" />
-      <p>After each conversation, repeat the whole greeting.</p>
+      <p>Listen to how the two people greet each other. Repeat the greeting in the pause after each conversation.</p>
       <Repeat />
       <ol className="scenes">
         <li><Friends men /><Conversation {...mates} introduce={[mates.lines[0].speaker, oleh]} pause /></li>
@@ -69,15 +69,15 @@ export function Greetings() {
       <p>{inline(w.hello)} — a polite daytime greeting, especially with strangers.</p>
       <p>You can return either greeting with the same words.</p>
       <h3><Badge person={learner} />: {inline(w.hi)} / {inline(w.hello)}</h3>
-      <p>Listen to both greetings. Choose one and say it aloud.</p>
+      <p>Listen to both greetings. Which one fits each picture? Say it aloud.</p>
       <SetWithKey count={2} model={<ol>
         <li><Line clip={w.hello} /><div>A polite greeting for a stranger.</div></li>
         <li><Line clip={w.hi} /><div>Fine with a friend in the evening, too.</div></li>
       </ol>}>
         <div className="cards">
-          <div><Pharmacy /><Question number={1} prompt="It's noon. You've never met the pharmacist."
+          <div><Pharmacy /><Question number={1} prompt="It's noon at the pharmacy. The pharmacist and the customer don't know each other."
             options={[w.hi, w.hello]} answer={1} byEar answerInKey /></div>
-          <div><Cinema /><Question number={2} prompt="It's evening. You're meeting your friend."
+          <div><Cinema /><Question number={2} prompt="Two friends meet outside the cinema in the evening."
             options={[w.hello, w.hi]} answer={1} byEar answerInKey /></div>
         </div>
         <Reader clips={[w.hi, w.hello]} />
@@ -125,10 +125,10 @@ function Names() {
     <Cue action="listen" />
     {[l.askName, l.nameMarta, l.nameOleh].map((line, i) =>
       <Turn key={line.id} exchange={reading(line)} focus={w.call.uk} help="repeat" continuation={i > 0} />)}
-    <p>Say the whole line with your own name.</p>
+    <p>Say {inline(l.myName, 'Мене́ зва́ти')} followed by your own name.</p>
     <Turn exchange={reading(l.myName)} help="repeat" continuation reply={gap} />
     <Attempt>{ownNames.map(item => <Turn key={item.line.id} exchange={item} />)}</Attempt>
-    <p>Keep {inline(l.myName, 'Мене́ зва́ти')} and change the name.</p>
+    <p>Both introductions begin with {inline(l.myName, 'Мене́ зва́ти')}. Only the name changes.</p>
     <h3><Badge person={marta} /> · <Badge person={oleh} /></h3>
     <p>Listen for {inline(w.and, 'А')} (“And”) when Marta asks Oleh's name.</p>
     <Cue action="listen" />
@@ -136,7 +136,7 @@ function Names() {
     <Cue action="repeat" />
     <Turn exchange={{ speaker: marta, line: l.back }} help="repeat" pause />
     <h3><Cue action="listen" heading /></h3>
-    <p>What comes next? Listen to Marta and both replies. Choose one.</p>
+    <p>For each line from Marta, listen to Oleh's two possible replies. Choose the one that fits best.</p>
     <Question number={1} heard={meeting.lines[0]} options={[meeting.lines[1].line, meeting.lines[3].line]} answer={0}
       reply={oleh} optionLabel={l.variant} />
     <Question number={2} heard={martaAsk} options={[olehPleased, meeting.lines[3].line]} answer={1}
@@ -144,12 +144,11 @@ function Names() {
     <Question number={3} heard={martaName} options={[olehPleased, yours.lines[2].line]} answer={0}
       reply={oleh} explanation="   She's just introduced herself." optionLabel={l.variant} />
     <h3><Badge person={learner} /> — Your turn</h3>
-    <p>Imagine you're meeting {inline(w.oleh)} for the first time.</p>
-    <ol><li>You go first. Ask his name.</li><li>Listen, then say you're pleased to meet him and introduce yourself.</li></ol>
+    <ol><li>Ask Oleh “What's your name?” in Ukrainian.</li><li>After he answers, say “Nice to meet you!” and give your own name.</li></ol>
     <Speaking learnerFirst firstGap="…?" prompts={[introduce.lines[1]]} gaps={['… …']} learner={learner}
       firstExample={introduce.lines[0].line} examples={[introduce.lines[2].line]} />
     <Attempt><Conversation {...introduce} show={[0, 1, 2]} /></Attempt>
-    <p>Did you start with {inline(w.how)} and give your own name instead of {inline(w.marta)}?</p>
+    <p>Check that your question starts with {inline(w.how)} and your introduction ends with your own name.</p>
   </section>;
 }
 
@@ -157,16 +156,16 @@ function Parents() {
   return <>
     <section id="alphabet">
       <h2><Pairs /></h2>
-      <p>Ukrainian has 33 letters. Learn the six in bold today and the rest in lessons 2–6.</p>
-      <p>Tap any letter for a preview.</p>
+      <p>The Ukrainian alphabet has 33 letters. The six in bold are enough to read a short conversation. Lessons 2–6 cover the rest.</p>
+      <p>Tap any letter to explore it.</p>
       <Alphabet letters={letters} playOnOpen />
       <figure className="cafe street"><div><Line clip={w.coffee} help="known" /> ☕</div></figure>
       <Turn exchange={reading(w.coffee)} help="repeat" />
-      <p>Soon you'll spot {inWord(w.coffee, 'К')} once and {inWord(w.coffee, 'А')} twice.</p>
+      <p>The coffee shop sign starts with {inWord(w.coffee, 'К')}. The letter {inWord(w.coffee, 'А')} appears twice.</p>
     </section>
     <section id="mom">
       <h2><Pairs set="АМ" /> → {inline(w.mom)}</h2>
-      <p>Each card shows print and joined handwriting. For {inWord(w.mom, 'м')}, listen to the first sound in {inline(w.mom)}.</p>
+      <p>Each card shows the same letter in print and in joined handwriting. Listen for the sound of {inWord(w.mom, 'м')} at the start of {inline(w.mom)}.</p>
       <Cards set="АМ" />
       <figure><Garden hug /><figcaption>{inline(w.mom)}</figcaption></figure>
       <Repeat />
@@ -174,10 +173,10 @@ function Parents() {
       <p className="build" lang="uk">м + а → {inline(w.ma)}</p>
       <p className="build" lang="uk">{inline(w.ma)} + {inline(w.ma)} → {inline(w.mom)}</p>
       <Reader clips={[l.blendMom]} pauses />
-      <p>Each vowel gives you one beat, or syllable. {inline(w.mom, 'Ма́ма')} has two. The first is stronger.</p>
+      <p>Each vowel gives a word one beat, or syllable. {inline(w.mom, 'Ма́ма')} has two syllables, with the stress on the first. In {inline(w.hi)}, the stress falls on the second.</p>
       <p>{inline(w.mom)}　● ○</p>
       <p>{inline(w.hi)}　○ ●</p>
-      <p>Learn the stress with the word. Everyday Ukrainian usually leaves out the stress mark.</p>
+      <p>Everyday Ukrainian writing usually leaves out the stress mark, so it helps to learn the stress along with each new word.</p>
       <Command action="read" />
       <Command action="write" />
       <h3><Cue action="write" heading />: <Pairs set="АМ" /></h3>
@@ -187,7 +186,7 @@ function Parents() {
       <Writing upper="А" pair="ма" words={['ма', 'мама']} />
       <p><b lang="uk">М м</b> — Two pointed peaks. Keep lowercase <b lang="uk">м</b> inside the small-letter lines.</p>
       <Writing upper="М" pair="ма" words={['ма', 'мама']} />
-      <p>Now follow the pen from one letter into the next.</p>
+      <p>Watch how the last stroke of <b lang="uk">м</b> leads into the oval of <b lang="uk">а</b>.</p>
       <div className="row blends"><Joined text="ма" /><Joined text="ам" /><Joined text="ма" /></div>
       <p className="read" lang="uk">ма　ма　ма́ма</p>
       <Trace lines={['ма', 'ам', 'мама']} />
@@ -208,7 +207,7 @@ function Parents() {
       <Reader clips={[l.blendDad, l.oDad]} />
       <p>The last <b lang="uk">о</b> is unstressed. Keep the <b lang="uk">о</b> clear and rounded without stretching it.</p>
       <h3><Cue action="read" heading />: {inline(w.mom)} · {inline(w.dad)}</h3>
-      <p>Read aloud. Then listen and compare all four lines.</p>
+      <p>Read all four lines aloud, then compare your pronunciation with the recording.</p>
       <div className="read" lang="uk"><p>ма　ма　ма́ма</p><p>та　то　та́то</p><p>Ма́ма. Та́то.</p><p>Та́то. Ма́ма.</p></div>
       <Attempt label="🎧 Show a sample answer"><Reader model clips={[l.blendMom, l.blendDad, l.parents, l.reverse]} /></Attempt>
       <p>{inline(w.mom)}　● ○　　{inline(w.dad)}　● ○</p>
@@ -231,7 +230,7 @@ function Parents() {
       <p className="read" lang="uk">Та　Та</p>
       <Trace lines={['Та']} />
       <Cue action="write" />
-      <p>Write {inline(w.dad)} on paper. Join the letters. Skip the stress mark.</p>
+      <p>Write {inline(w.dad)} in joined handwriting without the stress mark.</p>
       <WriteHere><Attempt><Joined text="та́то" /></Attempt></WriteHere>
       <p>Check both <b lang="uk">т</b> shapes and the closed final <b lang="uk">о</b>.</p>
     </section>
@@ -244,7 +243,7 @@ function LastLetters() {
     <section id="here">
       <h2><Pairs set="УК" /> → {inline(w.here)} · {inline(w.yes)}</h2>
       <Cards set="У" />
-      <p><Pairs set="У" /> looks familiar. Don't guess its sound from its shape. Listen for it between the two <b lang="uk">т</b> letters.</p>
+      <p>Ukrainian {inline(w.u)} looks like an English <i>y</i>. To hear its sound, listen to the vowel between the two <b lang="uk">т</b> letters in {inline(w.here)}.</p>
       <Repeat />
       <Reader clips={[w.a, w.o, w.u, w.here]} pauses />
       <figure><Tile subject="Here" /><figcaption>{inline(w.here)}</figcaption></figure>
@@ -282,14 +281,13 @@ function LastLetters() {
       <p className="read" lang="uk">та　ак　так</p>
       <Trace lines={['та', 'ак', 'так']} />
       <Cue action="write" />
-      <p>Write {inline(w.here)} and {inline(w.yes)} on paper.</p>
+      <p>Write {inline(w.here)} and {inline(w.yes)} in joined handwriting.</p>
       <WriteHere><Attempt><div className="row"><Joined text="тут" /><Joined text="так" /></div></Attempt></WriteHere>
       <p>Does <b lang="uk">у</b> loop below the line? Is <b lang="uk">к</b> the same height as <b lang="uk">а</b>?</p>
     </section>
     <section id="build">
       <h2><Cue action="read" heading />: {inline(w.mom)} · {inline(w.dad)} · {inline(w.here)} · {inline(w.yes)}</h2>
-      <p>You've written four words. Can you recognise them in someone else's handwriting?</p>
-      <p>Match each word to its picture.</p>
+      <p>Match each handwritten word to its picture.</p>
       <SetWithKey count={4} model={<Reader clips={[l.matched]} />}>
         <div className="matches">
           <ol className="gallery">{pictures.map((picture, i) => <li key={i}>{picture}</li>)}</ol>
@@ -308,11 +306,11 @@ export function Stress() {
     <h2><Cue action="listen" heading />: {inline(w.mom)} · {inline(w.hi)}</h2>
     <Reader clips={[l.parents, w.hi]} />
     {[w.mom, w.dad, w.hi].map((word, i) => <div key={word.id} className="beat">{inline(word)} <span>{i === 2 ? '○ ●' : '● ○'}</span></div>)}
-    <p>The strongest beat isn't always the first one.</p>
-    <p>Now try two more words. You already know every letter in them.</p>
+    <p>In {inline(w.mom)} and {inline(w.dad)}, the first beat is stronger. In {inline(w.hi)}, it's the second.</p>
+    <p>The next four words include two new ones, both spelt with letters you've learnt.</p>
     <div className="row food"><Tile subject="Eye" /><Tile subject="Cocoa" /></div>
     <h3><Cue action="listen" heading /></h3>
-    <p>Choose the vowel on the strongest beat. <b lang="uk">о₁</b> = first <b lang="uk">о</b>, <b lang="uk">о₂</b> = second <b lang="uk">о</b>. Same for <b lang="uk">а</b>.</p>
+    <p>Choose the vowel you hear on the strongest beat. The small numbers tell the vowels apart. <b lang="uk">о₁</b> is the first <b lang="uk">о</b> and <b lang="uk">о₂</b> is the second. The same applies to <b lang="uk">а</b>.</p>
     <SetWithKey count={4} model={<>
       <div className="tiles pictures">
         {(['Mom', 'Dad', 'Eye', 'Cocoa'] as const).map((name, i) =>
@@ -342,14 +340,14 @@ function Location() {
     <p>{inline(w.here)} — here　　{inline(w.there)} — there</p>
     <Cue action="listen" />
     <Reader model clips={[l.momHere, l.dadThere]} />
-    <p>Say both words together. Ukrainian needs no word for <i>is</i> here.</p>
+    <p>English uses three words in “Mom is here.” Ukrainian needs only two. Say {inline(l.momHere)} without adding a word for <i>is</i>.</p>
     <figure><Garden poppy="near" /><figcaption>{inline(w.poppy)}</figcaption></figure>
     <Reader model clips={[{ ...w.poppy, uk: 'Мак.', en: 'A poppy.' }, l.poppyHere]} />
     <p>Ukrainian has no articles like <i>a</i> or <i>the</i>. The same word {inline(w.poppy)} works for both.</p>
     <p>{inline(w.poppy)}　●　　{inline(w.there)}　●</p>
     <h3><Cue action="read" heading />: {inline(w.here)} / {inline(w.there)}</h3>
-    <p>The son is speaking. {inline(w.here, 'Тут')} is near him. {inline(w.there, 'Там')} is farther away.</p>
-    <p>Choose one sentence from each pair.</p>
+    <p>In both pictures, the son is speaking. He uses {inline(w.here)} for things close to him and {inline(w.there)} for things farther away.</p>
+    <p>Choose the sentence in each pair that matches the picture.</p>
     <SetWithKey count={4} model={<>
       <Reader model clips={[l.momPoppy, l.dadPoppy]} />
     </>}>
@@ -370,11 +368,11 @@ function Location() {
       <figure><Garden siblings tree /></figure>
       <Conversation {...family} show={[0, 1, 2]} introduce={family.lines.slice(0, 2).map(item => item.speaker)} />
     </div>
-    <p>Same words. Listen for the voice to fall in the statement and rise in the question.</p>
+    <p>{inline(l.momHere)} and {inline(l.askMom)} have exactly the same words. Listen to how the voice falls in the statement and rises in the question.</p>
     <Repeat />
     <Reader clips={[l.momHere, l.askMom, l.yesMom]} pauses />
     <h3><Cue action="listen" heading />: . / ?</h3>
-    <p>Statement or question? Choose the punctuation you hear.</p>
+    <p>Is each sentence a statement or a question? Choose <b>.</b> or <b>?</b> to match the speaker's voice.</p>
     <SetWithKey count={4} model={<>
       <p>Compare each pair. Copy the change in pitch.</p>
       <Reader model clips={[l.dadTone, l.momTone]} />
@@ -383,8 +381,8 @@ function Location() {
         <Question key={line.id} number={i + 1} heard={reading(line)} options={['.', '?']} answer={[1, 0, 0, 1][i]} example={line} compare={i % 2 ? l.momTone : l.dadTone} />)}
     </SetWithKey>
     <h3><Cue action="listen" heading /> · <Badge person={learner} /></h3>
-    <p>Both parents are here. Give two full answers aloud.</p>
-    <div className="beside">
+    <p>Both parents are standing beside the son in the picture. Answer each question aloud in a full sentence.</p>
+    <div className="beside phone">
       <Garden phone />
       <Speaking prompts={[phone.lines[0], phone.lines[2]]} gaps={['…', '…']} learner={learner}
         examples={[phone.lines[1].line, phone.lines[3].line]} />
@@ -397,8 +395,8 @@ function Location() {
 function Review() {
   return <section id="write">
     <h2><Cue action="read" heading /> · <Cue action="write" heading /></h2>
-    <p>Six letters. A whole conversation you can read yourself.</p>
-    <p>Read both parts aloud before listening. Who's here, and who's there?</p>
+    <p>The entire conversation between the brother and sister uses the six letters from this lesson. Which parent is here and which is there?</p>
+    <p>Read both parts aloud, then listen to check.</p>
     <div className="read" lang="uk">{read.lines.map(({ line, speaker }) =>
       <p key={line.id}>{speaker.portrait} — {line.uk}</p>)}</div>
     <Attempt label="🎧 Show a sample answer">
@@ -412,7 +410,7 @@ function Review() {
     <Trace lines={['Ма', 'Та']} />
     <div className="row blends"><Joined text="та" /><Joined text="ам" /><Joined text="ак" /></div>
     <Trace lines={['там', 'Так']} />
-    <p>Copy one pair on paper in joined handwriting. Leave out the stress marks.</p>
+    <p>Choose one pair of sentences and copy both in joined handwriting without the stress marks.</p>
     <CopyPairs pairs={[<>Так, ма́ма тут.<br />Та́то там.</>, <>Так, та́то тут.<br />Ма́ма там.</>]} />
     <Attempt>
       <ol>
@@ -421,13 +419,13 @@ function Review() {
       </ol>
       <div className="row">{[...today].map(upper => <Joined key={upper} text={upper + ' ' + upper.toLowerCase()} />)}</div>
     </Attempt>
-    <p>Colour shows the joins. Check spaces, <b lang="uk">к</b>, the closed <b lang="uk">о</b> and the loop below the line in <b lang="uk">у</b>.</p>
+    <p>The coloured strokes show where the letters join. Check the spaces between words. Is <b lang="uk">к</b> as tall as <b lang="uk">а</b>? Does <b lang="uk">о</b> close at the top? Does the loop of <b lang="uk">у</b> go below the line?</p>
     <h3>{inline(w.coffee)} · {inline(w.marta)}</h3>
-    <p>Remember the coffee shop?</p>
+    <p>Compare the letters on the coffee shop sign with the letters in Marta's name.</p>
     <figure className="cafe street"><div><Line clip={w.coffee} mark="ак" help="known" /> ☕</div>
       <div>{marta.portrait} <Line clip={w.marta} mark="мат" help="known" /></div>
     </figure>
-    <p>You recognise three letters in {inline(w.coffee)} and four in {inline(w.marta)}. Just listen to the complete words. <Pairs set="В" /> and <Pairs set="Р" /> come in lesson 3.</p>
+    <p>The highlighted letters make up three of the four letters in {inline(w.coffee)} and four of the five in {inline(w.marta)}. Follow the letters as you hear each word. Lesson 3 covers the two remaining letters, <Pairs set="В" /> and <Pairs set="Р" />.</p>
     <Turn exchange={reading(w.coffee)} />
     <Turn exchange={reading({ ...w.marta, uk: 'Ма́рта.' })} continuation help="repeat" />
     <Turn exchange={wave.lines[0]} help="known" />
@@ -437,8 +435,7 @@ function Review() {
 function YourTurn() {
   return <section id="speak">
     <h2><Badge person={learner} /> · <Badge person={oleh} /></h2>
-    <p>You're meeting Oleh for the first time. Try the whole conversation from memory.</p>
-    <p>Stuck? Listen to the sample answer and try again.</p>
+    <p>Answer Oleh in the pauses. Try all three replies from memory, then listen to the sample and practise any reply you found difficult.</p>
     <ol><li>Return Oleh's greeting.</li><li>Give your name <b>and ask his</b>.</li><li>Say you're pleased to meet him.</li></ol>
     <div className="beside">
       <Indoors solo />
@@ -448,17 +445,17 @@ function YourTurn() {
     <Attempt>
       <Conversation {...yours} show={[0, 1, 2, 3, 4, 5]} />
       <p>You can also ask {inline(l.askName)} without {inline(w.and, 'А')}.</p>
-      <p>Check your three turns. The dots stand for your name.</p>
+      <p>Compare your replies with these three lines. The dots stand for your name.</p>
       <ul><li>{inline(w.hello)}</li><li><Line clip={l.check} help="repeat" /></li><li>{inline(l.pleased)}</li></ul>
-      <p>Did you ask his name too?</p>
+      <p>The second reply has two parts. Did you give your name and ask for Oleh's?</p>
     </Attempt>
     <h3><Cue action="listen" heading /> · <Badge person={learner} /></h3>
-    <p>One last greeting. This time it's your friend.</p>
+    <p>How do friends answer Marta's greeting? Say the reply in the pause.</p>
     <Speaking prompts={[wave.lines[0]]} gaps={['…']} learner={learner} examples={[wave.lines[1].line]} />
     <Attempt>
       <Conversation {...wave} show={[0, 1]} />
     </Attempt>
-    <p className="complete">You can now greet a friend, meet someone new, read a conversation and write your first Ukrainian sentences.</p>
+    <p className="complete">Marta and Oleh used different greetings. In both cases, the same words work as a reply. {inline(w.hi)} is a friendly “Hi!” and {inline(w.hello)} is a polite daytime “Hello!”</p>
   </section>;
 }
 
