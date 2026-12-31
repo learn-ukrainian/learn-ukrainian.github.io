@@ -9,6 +9,7 @@ display evidence, so a trie-only reading stays unresolved.
 from __future__ import annotations
 
 import hashlib
+import html
 import itertools
 import json
 import re
@@ -182,11 +183,13 @@ class SourceReaders:
         self._stress_cache: dict[tuple[str, str | None, str | None], dict[str, Any]] = {}
         self._anna: dict[str, list[dict[str, Any]]] | None = None
         self._entry_ranges: dict[int, tuple[int, int]] | None = None
+        self._puls: dict[str, str] | None = None
 
     def reset_caches(self) -> None:
         self._stress_cache.clear()
         self._anna = None
         self._entry_ranges = None
+        self._puls = None
 
     # ------------------------------------------------------------------ pins
 
@@ -247,11 +250,33 @@ class SourceReaders:
         )
         return [self._form(row) for row in rows]
 
+    def _puls_levels(self) -> dict[str, str]:
+        """PULS word → lowest level. The stored table stays as downloaded; its spellings are read here.
+
+        «п&#39;ять» is п'ять, «вже, уже» gives its level to both variants and «Привіт!» to привіт.
+        A row with a phrase («камера схову», «перед тим, як») counts only as a whole. A word with
+        a row of its own keeps that level, whatever a shared row says.
+        """
+        levels: dict[str, str] | None = getattr(self, "_puls", None)
+        if levels is None:
+            own: dict[str, str] = {}
+            shared: dict[str, str] = {}
+            for stored, level in self.sources.execute("SELECT word, level FROM puls_cefr WHERE level != ''"):
+                word = html.unescape(stored)
+                target, spellings = own, [word]
+                if " " not in word.replace(", ", ","):
+                    if ", " in word:
+                        target, spellings = shared, word.split(", ")
+                    elif word.endswith("!"):
+                        target, spellings = shared, [word.rstrip(".!").lower()]
+                for spelling in spellings:
+                    target[spelling] = min(level, target.get(spelling, level))
+            levels = self._puls = {**shared, **own}
+        return levels
+
     def puls_level(self, lemma: str) -> str | None:
         """Lowest PULS CEFR level listed for a lemma (A1 < A2 < B1 < B2 < C1), or None."""
-        rows = self.sources.execute("SELECT DISTINCT level FROM puls_cefr WHERE word=?", (lemma,)).fetchall()
-        levels = sorted(row[0] for row in rows if row[0])
-        return levels[0] if levels else None
+        return self._puls_levels().get(lemma.replace("’", "'").replace("ʼ", "'"))
 
     # ------------------------------------------------------------------ ULIF
 
