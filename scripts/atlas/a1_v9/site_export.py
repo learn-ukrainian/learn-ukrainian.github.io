@@ -25,6 +25,7 @@ from scripts.curriculum.evidence.lock import atomic_write
 from .build import build_course, parse_cross_reference_detail
 from .decisions import DECISIONS_DIR, load_decisions
 from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, display_text
+from .idioms import SITE_IDIOMS_NAME, attach_idioms
 from .preview import (
     PERSON_ROWS,
     SOURCE_NAMES,
@@ -600,13 +601,19 @@ def export_site_cards(
     words: list[str] | None = None,
     words_path: Path | None = None,
     decisions_dir: Path | None = None,
+    idioms_build: Path | None = None,
     check: bool = False,
 ) -> dict[str, Any]:
     """Rebuild every decided A1 word card from `root` and export (or `--check`) `site-cards.json`.
 
     A card that is not finished or lacks a source goes to `refused`. The export itself fails when a card
-    named in `words` is refused, or when no card is left.
+    named in `words` is refused, or when no card is left. With `idioms_build` the cards name their idioms,
+    which stand in `a1-v9-word-idioms.json` beside the cards.
     """
+    target = out_path or (root / SITE_CARDS_FILE)
+    idioms_target = target.with_name(SITE_IDIOMS_NAME)
+    # Without the build the cards would lose the idioms that stand beside them.
+    require(idioms_build is not None or not idioms_target.exists(), "site_export_idioms_build_required")
     d_dir = decisions_dir or (root / DECISIONS_DIR)
     decisions_by_card, _decision_files = load_decisions(d_dir)
     require(bool(decisions_by_card), "no_committed_decisions")
@@ -659,6 +666,7 @@ def export_site_cards(
     require(not (words and refused), "selected_card_refused:" + json.dumps(refused, ensure_ascii=False))
     require(bool(projected), "no_card_exported:" + json.dumps(refused, ensure_ascii=False))
 
+    idioms_doc = attach_idioms(projected, readers, idioms_build) if idioms_build else None
     used_files = sorted({c["provenance"]["decision"]["source_file"] for c in projected})
     doc: dict[str, Any] = {
         "schema": SITE_CARDS_SCHEMA,
@@ -671,16 +679,19 @@ def export_site_cards(
     linked_forms = _repeated_linked_forms(word_rows, {card["card_id"] for card in projected})
     if linked_forms:
         doc["linked_forms"] = linked_forms
-    payload = (json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
-    target = out_path or (root / SITE_CARDS_FILE)
-    if check:
-        require(target.exists(), f"site_cards_missing:{target}")
-        actual = target.read_bytes()
-        require(
-            hashlib.sha256(actual).hexdigest() == hashlib.sha256(payload).hexdigest(),
-            "site_cards_drift",
-        )
-    else:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        atomic_write(target, payload)
+    # The idioms go first: a card must never name an idiom that is not there yet.
+    for path, content in ((idioms_target, idioms_doc), (target, doc)):
+        if content is None:
+            continue
+        payload = (json.dumps(content, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        if check:
+            require(path.exists(), f"site_cards_missing:{path}")
+            actual = path.read_bytes()
+            require(
+                hashlib.sha256(actual).hexdigest() == hashlib.sha256(payload).hexdigest(),
+                "site_cards_drift",
+            )
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write(path, payload)
     return doc

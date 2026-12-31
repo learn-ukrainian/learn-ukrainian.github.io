@@ -10,6 +10,7 @@
  *   stress evidence, VESUM form IDs, ULIF entry, or cross-family decision was stripped.
  * - A level or lesson number stands on the page; a pointed-to meaning, a form after a preposition or an
  *   unattested stress is shown without its source or note.
+ * - An idiom without its meaning or source is shown, a coarse one stands among the first ten, or their number is wrong.
  * - Of two cards with one spelling, one hides the other, has no lasting address, or stops the build (#15283).
  */
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
@@ -293,5 +294,58 @@ describe('A1 v9 page of a spelling with several words (#15283)', () => {
     ['a linked form without its card', { ...doc, cards: [control] }, 'linked_form_target_missing'],
   ])('refuses %s', (_label, broken, code) => {
     expect(() => a1V9StaticPaths(broken)).toThrow(code);
+  });
+});
+
+describe('idioms on a card (#14573)', () => {
+  const source = { label: 'Словники України (УМІФ НАН України)', citation: '«Словники України online»' };
+  const idiom = (n: number, marks: string[] = []) => ({
+    text: `ідіома ${n}`,
+    articles: [{ note: 'зневажл.', senses: [{ number: null, note: '', text: `Значення ${n}.` }] }],
+    marks,
+    source: 'ulif',
+  });
+  const keys = Array.from({ length: 13 }, (_, n) => `k${n}`);
+  const idiomsDoc = () => ({
+    schema: 'a1-v9-site-idioms.v1',
+    sources: { ulif: source },
+    idioms: Object.fromEntries(keys.map((key, n) => [key, idiom(n, n === 1 ? ['лайл.'] : [])])),
+  });
+  const cardsDoc = (names: string[]) => {
+    const card = structuredClone(loadA1V9SiteCards()[0]!);
+    card.idioms = names.map((key) => ({ key, entry: 'бачити#1' }));
+    return { schema: 'a1-v9-site-cards.v1', cards: [card] };
+  };
+  const render = async (names: string[]) => {
+    const container = await AstroContainer.create({ astroConfig: { site: 'https://learn-ukrainian.github.io' } });
+    const html = await container.renderToString(A1WordCardPage as never, {
+      props: a1V9StaticPaths(cardsDoc(names), idiomsDoc())[0]!.props,
+      request: new Request('https://learn-ukrainian.github.io/lexicon/a1/бачити/'),
+    });
+    return new (new Window().DOMParser)().parseFromString(html, 'text/html');
+  };
+
+  test('shows ten in the order of the card, no coarse one, and the number of all', async () => {
+    const dom = await render(keys);
+    const section = dom.querySelector('[data-idioms-section]')!;
+    const shown = [...section.querySelectorAll('[data-idiom]')];
+    expect(shown.map((item) => item.getAttribute('data-idiom'))).toEqual(keys.filter((key) => key !== 'k1').slice(0, 10));
+    expect(section.querySelector('h2')!.textContent).toContain('(13)');
+    for (const part of ['ідіома 0', 'зневажл.', 'Значення 0.', source.label]) expect(shown[0]!.textContent).toContain(part);
+    expect(dom.querySelector('[data-sources-section]')!.textContent).toContain(source.citation);
+  });
+
+  test('a card without an idiom to show has no idioms section', async () => {
+    for (const names of [[], ['k1']]) expect((await render(names)).querySelector('[data-idioms-section]')).toBeNull();
+  });
+
+  test.each([
+    ['the idioms document', () => undefined, 'idioms_doc_missing'],
+    ['the idiom', () => ({ ...idiomsDoc(), idioms: {} }), 'idiom_meaning_missing'],
+    ['its meaning', () => ({ ...idiomsDoc(), idioms: { k0: { ...idiom(0), articles: [] } } }), 'idiom_meaning_missing'],
+    ['its source', () => ({ ...idiomsDoc(), sources: {} }), 'idiom_source_missing'],
+  ])('stops the build when a card names an idiom without %s', (_label, doc, code) => {
+    // `null` stands for a missing file: `undefined` would select the default document.
+    expect(() => a1V9StaticPaths(cardsDoc(['k0']), doc() ?? null)).toThrow(code);
   });
 });
