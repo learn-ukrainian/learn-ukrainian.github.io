@@ -1,13 +1,18 @@
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import activity from './Activities.module.css';
 import { Spoken, withRecordings } from './Spoken';
-import { GUIDE_ID, HANDWRITING_HEIGHT, HANDWRITING_SLANT, PRACTICE_ID, layoutHandwriting, strokeTimes } from './letterStrokes';
+import { GUIDE_ID, HANDWRITING_HEIGHT, HANDWRITING_SLANT, PRACTICE_ID, handwritingText, layoutHandwriting, strokeTimes } from './letterStrokes';
 import styles from './Writing.module.css';
 
-function Pad({ text, print = false, copy = false }: { text: string; print?: boolean; copy?: boolean }) {
-  const { strokes, width } = layoutHandwriting(text, print);
+/** The same ruled line and ink controls, without receiving a dictation answer. */
+export function BlankPad() {
+  return <Pad text="" blank />;
+}
+
+function Pad({ text, print = false, copy = false, blank = false }: { text: string; print?: boolean; copy?: boolean; blank?: boolean }) {
+  const { strokes, width } = blank ? { strokes: [], width: 360 } : layoutHandwriting(text, print);
   const times = strokeTimes(strokes);
-  const [shown, setShown] = useState(!copy);
+  const [shown, setShown] = useState(!copy && !blank);
   const [ink, setInk] = useState<string[]>([]);
   const [watching, setWatching] = useState(0);
   const pen = useRef<number | null>(null);
@@ -26,7 +31,7 @@ function Pad({ text, print = false, copy = false }: { text: string; print?: bool
       <svg
         viewBox={`0 0 ${width} ${HANDWRITING_HEIGHT}`}
         role="img"
-        aria-label={copy ? `Empty line for ${text}` : `${print ? 'Printed letters' : 'Joined handwriting'} to trace: ${text}`}
+        aria-label={blank ? 'Blank writing line' : copy ? `Empty line for ${text}` : `${print ? 'Printed letters' : 'Joined handwriting'} to trace: ${text}`}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
           event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -65,7 +70,7 @@ function Pad({ text, print = false, copy = false }: { text: string; print?: bool
         <g className={styles.ink}>{ink.map((d, index) => <path key={index} d={d} />)}</g>
       </svg>
       <div className={styles.tools}>
-        {copy ? (
+        {blank ? null : copy ? (
           <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} aria-label={`Compare with ${text}`}>
             Compare
           </button>
@@ -74,7 +79,7 @@ function Pad({ text, print = false, copy = false }: { text: string; print?: bool
             Watch
           </button>
         )}
-        <button type="button" disabled={!ink.length} onClick={() => setInk([])} aria-label={`Clear ${text}`}>
+        <button type="button" disabled={!ink.length} onClick={() => setInk([])} aria-label={blank ? 'Clear' : `Clear ${text}`}>
           Clear
         </button>
       </div>
@@ -112,6 +117,7 @@ export interface HandwritingProps {
 
 /** Printed letters or joined handwriting to watch, trace on the screen and copy without help. */
 function Handwriting({ lines, instruction, print, copy, guided }: HandwritingProps) {
+  if (copy) copy = handwritingText(copy);
   return (
     <div className={`${activity.activityContainer} ${styles.practice}`} data-activity="handwriting" id={guided ? PRACTICE_ID : undefined}>
       <div className={activity.activityHeader}>
@@ -120,7 +126,7 @@ function Handwriting({ lines, instruction, print, copy, guided }: HandwritingPro
       </div>
       {instruction && <p className={activity.instruction}><strong><Spoken text={instruction} /></strong></p>}
       {guided && <p><a href={`#${GUIDE_ID}`}>How the letters are written</a></p>}
-      <div className={styles.pads}>{lines.map((text) => <Pad key={text} text={text} print={print} />)}</div>
+      <div className={styles.pads}>{lines.map((text) => <Pad key={text} text={handwritingText(text)} print={print} />)}</div>
       {copy && (
         <div className={styles.copy}>
           <p>Word to copy — <b lang="uk"><Spoken text={copy} /></b></p>

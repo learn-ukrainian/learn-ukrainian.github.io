@@ -1,0 +1,224 @@
+{
+  "heading": "My words",
+  "line": "Tap a word or phrase to hear it and see what it means.",
+  "groups": [
+    {
+      "title": "I can say this",
+      "items": [
+        {
+          "uk": "Приві́т!",
+          "en": "Hi! (with friends)",
+          "line": "Приві́т!",
+          "picture": "Marta waving"
+        },
+        {
+          "uk": "До́брий день!",
+          "en": "Hello! (polite, during the day)",
+          "line": "До́брий день!",
+          "picture": "The customer and the bookseller"
+        },
+        {
+          "uk": "Як вас зва́ти?",
+          "en": "What’s your name? (polite)",
+          "line": "Як вас зва́ти?",
+          "picture": "",
+          "card": "як-вас-звати"
+        },
+        {
+          "uk": "Мене́ зва́ти …",
+          "en": "My name is …",
+          "line": "Мене́ зва́ти …",
+          "picture": "The blank name card"
+        },
+        {
+          "uk": "А як вас зва́ти?",
+          "en": "And what's your name?",
+          "line": "А як вас зва́ти?",
+          "picture": ""
+        },
+        {
+          "uk": "Ду́же приє́мно!",
+          "en": "Nice to meet you!",
+          "line": "Ду́же приє́мно!",
+          "picture": ""
+        }
+      ]
+    },
+    {
+      "title": "I can read and say this",
+      "items": [
+        {
+          "uk": "ма́ма",
+          "en": "mom",
+          "line": "ма́ма",
+          "picture": "Mom from the family picture",
+          "card": "мама"
+        },
+        {
+          "uk": "та́то",
+          "en": "dad",
+          "line": "та́то",
+          "picture": "Dad from the family picture",
+          "card": "тато"
+        },
+        {
+          "uk": "тут",
+          "en": "here",
+          "line": "тут",
+          "picture": "The person pointing nearby",
+          "card": "тут"
+        },
+        {
+          "uk": "так",
+          "en": "yes",
+          "line": "Так.",
+          "picture": "The person nodding",
+          "card": "так"
+        },
+        {
+          "uk": "Ма́ма тут.",
+          "en": "Mom is here.",
+          "line": "Ма́ма тут.",
+          "picture": ""
+        },
+        {
+          "uk": "Ма́ма тут?",
+          "en": "Is Mom here?",
+          "line": "Ма́ма тут?",
+          "picture": ""
+        },
+        {
+          "uk": "Так, ма́ма тут.",
+          "en": "Yes, Mom is here.",
+          "line": "Так, ма́ма тут.",
+          "picture": ""
+        }
+      ]
+    },
+    {
+      "title": "Words I recognise",
+      "items": [
+        {
+          "uk": "там",
+          "en": "there",
+          "line": "Та́то там.",
+          "picture": "Dad by the tree in the distance",
+          "card": "там"
+        },
+        {
+          "uk": "мак",
+          "en": "poppy",
+          "line": "Мак.",
+          "picture": "The red poppy",
+          "card": "мак"
+        },
+        {
+          "uk": "кака́о",
+          "en": "cocoa",
+          "line": "Кака́о.",
+          "picture": "The cup of cocoa",
+          "card": "какао"
+        },
+        {
+          "uk": "о́ко",
+          "en": "eye",
+          "line": "О́ко. Кака́о.",
+          "picture": "Людське око.",
+          "card": "око"
+        },
+        {
+          "uk": "ка́ва",
+          "en": "coffee",
+          "line": "КА́ВА",
+          "picture": "The coffee cup on the café sign",
+          "card": "кава"
+        },
+        {
+          "uk": "А та́то?",
+          "en": "What about Dad?",
+          "line": "А та́то?",
+          "picture": ""
+        },
+        {
+          "uk": "А ма́ма?",
+          "en": "What about Mom?",
+          "line": "А ма́ма?",
+          "picture": ""
+        }
+      ]
+    },
+    {
+      "title": "Words in our conversation",
+      "items": [
+        {
+          "uk": "як",
+          "en": "how",
+          "line": "Як",
+          "picture": "",
+          "card": "як"
+        },
+        {
+          "uk": "вас",
+          "en": "you (polite or plural)",
+          "line": "Вас",
+          "picture": "",
+          "card": "ви"
+        },
+        {
+          "uk": "мене́",
+          "en": "me",
+          "line": "Мене́",
+          "picture": "",
+          "card": "я"
+        },
+        {
+          "uk": "зва́ти",
+          "en": "to call, to name",
+          "line": "Зва́ти",
+          "picture": "",
+          "card": "звати"
+        },
+        {
+          "uk": "а",
+          "en": "and (when asking back)",
+          "line": "А як вас зва́ти?",
+          "picture": "",
+          "card": "а"
+        }
+      ]
+    },
+    {
+      "title": "Instructions I understand",
+      "items": [
+        {
+          "uk": "Слу́хайте.",
+          "en": "Listen.",
+          "line": "Слу́хайте.",
+          "picture": "🎧",
+          "card": "слухати"
+        },
+        {
+          "uk": "Повторі́ть.",
+          "en": "Repeat.",
+          "line": "Повторі́ть.",
+          "picture": "🔁",
+          "card": "повторити"
+        },
+        {
+          "uk": "Чита́йте.",
+          "en": "Read.",
+          "line": "Чита́йте.",
+          "picture": "📖",
+          "card": "читати"
+        },
+        {
+          "uk": "Пиші́ть.",
+          "en": "Write.",
+          "line": "Пиші́ть.",
+          "picture": "✍️",
+          "card": "писати"
+        }
+      ]
+    }
+  ]
+}
