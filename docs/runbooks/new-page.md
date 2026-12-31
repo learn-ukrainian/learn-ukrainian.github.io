@@ -57,6 +57,7 @@ npm --prefix site run build:shell
 
 Use [one held pull request](one-page-one-pull-request.md) and [the six steps](../../plans/workflow/life.json).
 The coordinator marks the chosen [source collection](../best-practices/story-sources.md) before writing.
+The author and every reader get the same short sheet about the reader; after it each gets his own job.
 Fill in and send only the assigned [`@@` block](../bio-epic/new-way-orders.md). Keep private text outside Git.
 
 1. **Draft.** The writer uses prompt v3, given by the coordinator, and writes from the collection in
