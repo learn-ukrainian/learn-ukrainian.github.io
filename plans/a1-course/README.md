@@ -201,6 +201,8 @@ promise and the lesson just taught? A greeting and thanks alone won’t practise
 
 ## How a lesson is made
 
+For the next edition of lesson 1, see [the plan for teaching the first six letters](lessons/lesson-01/next-edition.md).
+
 From lesson 10 on, work in two rounds.
 
 1. Finish the text of all the lessons before recording anything. The author marks what is spoken and by whom and plans the listening exercises from the start.
