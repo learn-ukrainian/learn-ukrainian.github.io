@@ -1211,35 +1211,19 @@ def slovnyk_me_lookup(word: str, dict_slug: str = "vts") -> dict[str, Any]:
     except requests.RequestException:
         return _slovnyk_me_unavailable(word, canonical_slug, url, http_status=r.status_code)
 
-    # slovnyk.me uses h1-h3 + body text — no specific entry classes.
-    # Strategy: strip HTML tags, normalize whitespace, return the
-    # window between the <h1> headword and the next major separator.
-    html = r.text
-
-    # Naive but effective: pull text between the first h1 and the
-    # first <footer>/<nav>/<aside> block.
-    body_start = html.find("<h1")
-    if body_start == -1:
-        # A 200 response with no <h1> at all is not a parseable article —
-        # more likely an interstitial or a page-shape change than a real
-        # empty entry, so this fails open to "unavailable", not "not_found".
-        return _slovnyk_me_unavailable(word, canonical_slug, url, http_status=r.status_code, reason="unparseable_page")
-
-    # Cut everything before the first content heading
-    body = html[body_start:]
-
-    # Drop after first navigation/footer/aside
-    for stop in ("<footer", "<nav", "<aside", "<!-- end-entry"):
-        stop_idx = body.find(stop)
-        if stop_idx > 0:
-            body = body[:stop_idx]
-            break
-
-    # Strip HTML
-    text = re.sub(r"<[^>]+>", " ", body)
-    text = re.sub(r"\s+", " ", text).strip()
-
-    if not text:
+    extraction = _slovnyk_me.extract_article_from_html(r.text)
+    if extraction.status == "unattributable":
+        # A 200 response without an explicit closed article section cannot be
+        # attributed cleanly (interstitial, layout change, or extracts mixed in),
+        # so fail closed to "unavailable" instead of guessing (#15186 AC-07).
+        return _slovnyk_me_unavailable(
+            word,
+            canonical_slug,
+            url,
+            http_status=r.status_code,
+            reason=extraction.reason or "unparseable_page",
+        )
+    if extraction.status == "empty":
         return {"status": "not_found", "word": word, "dict": canonical_slug, "url": url}
 
     return {
@@ -1248,7 +1232,7 @@ def slovnyk_me_lookup(word: str, dict_slug: str = "vts") -> dict[str, Any]:
         "dict": canonical_slug,
         "dict_label": SLOVNYK_ME_DICTS[canonical_slug],
         "url": url,
-        "text": text,
+        "text": extraction.text,
     }
 
 
