@@ -512,6 +512,11 @@ function validateFormsAndProvenance(card: A1V9SiteCard): void {
   );
   assertCondition(isSha256(prov.meaning_form_link_sha256), 'provenance_missing');
   if (card.card_kind === 'name') return;
+  const { table, id, sha256 } = card.meaning!.source;
+  assertCondition(
+    prov.dictionary?.table === table && prov.dictionary.id === id && prov.dictionary.sha256 === sha256,
+    'meaning_source_missing',
+  );
   assertCondition(
     prov.decision &&
       isNonEmptyString(prov.decision.source_file) &&

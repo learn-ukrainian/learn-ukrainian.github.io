@@ -653,6 +653,17 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str | Non
     }
 
 
+def _word_rows(path: Path) -> list[dict[str, Any]]:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    rows = doc.get("rows") if isinstance(doc, dict) else None
+    require(
+        isinstance(rows, list)
+        and all(isinstance(row, dict) and all(_nonempty_str(row.get(k)) for k in ("card_id", "word")) for row in rows),
+        "word_list_malformed",
+    )
+    return list(rows or [])
+
+
 def _is_name_row(row: dict[str, Any]) -> bool:
     return row.get("kind") == "name" and not row.get("form_of")
 
@@ -701,9 +712,9 @@ def export_site_cards(
     decisions_by_card, _decision_files = load_decisions(d_dir)
     require(bool(decisions_by_card), "no_committed_decisions")
 
-    word_rows = json.loads((words_path or (root / WORDS_FILE)).read_text(encoding="utf-8"))["rows"]
+    word_rows = _word_rows(words_path or (root / WORDS_FILE))
     # Nobody has to choose a meaning for a name, so a name comes from the word list and not from a decision.
-    word_of = {row["card_id"]: str(row["word"]) for row in word_rows if _is_name_row(row)}
+    word_of = {row["card_id"]: row["word"] for row in word_rows if _is_name_row(row)}
     word_of |= {cid: str(dec.get("word") or "") for cid, dec in decisions_by_card.items()}
     target_ids = sorted(word_of)
     if words:

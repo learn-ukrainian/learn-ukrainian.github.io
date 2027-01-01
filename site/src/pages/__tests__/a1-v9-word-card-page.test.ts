@@ -296,6 +296,13 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
       'meaning_reference_source_missing',
     ],
     [
+      'a meaning whose article is not among the sources of the card',
+      (card: A1V9SiteCard) => {
+        delete card.provenance.dictionary;
+      },
+      'meaning_source_missing',
+    ],
+    [
       'a marked word without a meaning',
       (card: A1V9SiteCard) => {
         markWord(card).gloss.definition = '';
