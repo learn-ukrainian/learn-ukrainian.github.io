@@ -17,7 +17,7 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -37,12 +37,12 @@ GROUP_ORDER: tuple[str, ...] = (
     "homonyms", "aspect", "ambiguous_forms", "complex_meanings", "general_vocabulary",
 )
 GROUP_QUOTAS: dict[str, int] = {
-    "a1": 1514, "russian_interference": 800, "stress_variation": 600, "historical": 400,
+    "a1": 1515, "russian_interference": 800, "stress_variation": 600, "historical": 400,
     "homonyms": 900, "aspect": 1000, "ambiguous_forms": 700, "complex_meanings": 1000,
-    "general_vocabulary": 1086,
+    "general_vocabulary": 1085,
 }
 STRATA_QUOTAS: dict[str, dict[str, int]] = {
-    "a1": {"word": 1267, "phrase": 190, "name": 57},
+    "a1": {"word": 1268, "phrase": 190, "name": 57},
     "russian_interference": {
         "candidate_editorial_use": 8, "candidate_uagec_bad_word": 64,
         "candidate_uagec_repeated_use": 53, "candidate_vesum_bad_adjp": 275,
@@ -77,7 +77,7 @@ STRATA_QUOTAS: dict[str, dict[str, int]] = {
     "general_vocabulary": {
         **{f"{p}_{b}": q for p, q in (("noun", 90), ("verb", 55), ("adj", 60), ("adv", 35))
            for b in ("high_freq", "mid_freq", "rare", "missing_freq")},
-        "other_high_freq": 32, "other_mid_freq": 32, "other_rare": 31, "other_missing_freq": 31,
+        "other_high_freq": 32, "other_mid_freq": 31, "other_rare": 31, "other_missing_freq": 31,
     },
 }
 
@@ -109,6 +109,9 @@ class StorePaths:
     sources_db: Path
     grac_db: Path
     ubertext_xz: Path
+    a1_commit: str | None = None
+    a1_git_path: str | None = None
+    git_root: Path | None = None
 
 
 class _MultisetHash:
@@ -196,12 +199,19 @@ def resolve_default_stores(root: Path = PROJECT_ROOT) -> StorePaths:
     vesum_db = _resolve_sqlite_store("vesum", store_root)
     sources_db = _resolve_sqlite_store("sources", store_root)
     data_dir = vesum_db.parent
+    a1_rel = "registry/atlas/a1-v9/words.json"
+    a1_commit = subprocess.check_output(
+        ["git", "-C", str(root), "log", "-n", "1", "--format=%H", "--", a1_rel], text=True, timeout=30
+    ).strip() or None
     return StorePaths(
-        a1_words=root / "registry/atlas/a1-v9/words.json",
+        a1_words=root / a1_rel,
         vesum_db=vesum_db,
         sources_db=sources_db,
         grac_db=data_dir / "grac_frequency.db",
         ubertext_xz=data_dir / "ubertext-freq/ubertext_freq.csv.xz",
+        a1_commit=a1_commit,
+        a1_git_path=a1_rel if a1_commit else None,
+        git_root=root if a1_commit else None,
     )
 
 
@@ -224,8 +234,21 @@ def _pack_units(
     return picked
 
 
+def _read_a1_bytes(stores: StorePaths) -> bytes:
+    if stores.a1_commit and stores.a1_git_path:
+        repo = stores.git_root or PROJECT_ROOT
+        try:
+            return subprocess.check_output(
+                ["git", "-C", str(repo), "show", f"{stores.a1_commit}:{stores.a1_git_path}"],
+                timeout=30,
+            )
+        except subprocess.CalledProcessError as exc:
+            raise DrawVerificationError("a1_commit_unreadable") from exc
+    return stores.a1_words.read_bytes()
+
+
 def _load_stores(stores: StorePaths) -> dict[str, Any]:
-    a1_raw = stores.a1_words.read_bytes()
+    a1_raw = _read_a1_bytes(stores)
     a1_rows: list[dict[str, Any]] = json.loads(a1_raw.decode())["rows"]
     a1_eids = {int(r["entry"]) for r in a1_rows if r.get("entry") is not None}
     h_vesum, h_sources, h_grac, h_uber = _MultisetHash(), _MultisetHash(), _MultisetHash(), _MultisetHash()
@@ -487,7 +510,11 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         "s20_meta": s20_meta, "only_asp_lemmas": only_asp_lemmas, "dict_verbs": dict_verbs,
         "grinchenko": grinchenko, "anna_edges": anna_edges, "grac": grac, "uber": uber,
         "store_digests": {
-            "a1_words": {"sha256": hashlib.sha256(a1_raw).hexdigest()},
+            "a1_words": (
+                {"commit": stores.a1_commit, "path": stores.a1_git_path, "sha256": hashlib.sha256(a1_raw).hexdigest()}
+                if stores.a1_commit and stores.a1_git_path
+                else {"sha256": hashlib.sha256(a1_raw).hexdigest()}
+            ),
             "vesum": {"sha256": h_vesum.hexdigest()},
             "sources": {"generation": stores.sources_db.resolve().name.removesuffix(".db"), "sha256": h_sources.hexdigest()},
             "grac_frequency": {"sha256": h_grac.hexdigest()},
@@ -964,9 +991,19 @@ def verify_draw(
     if manifest.get("quotas") != exp_q or manifest.get("strata_quotas") != exp_sq:
         raise DrawVerificationError("quota_changed")
 
+    a1_meta = (manifest.get("stores") or {}).get("a1_words") or {}
+    verify_stores = stores
+    if a1_meta.get("commit") and a1_meta.get("path"):
+        verify_stores = replace(
+            stores,
+            a1_commit=str(a1_meta["commit"]),
+            a1_git_path=str(a1_meta["path"]),
+            git_root=stores.git_root or PROJECT_ROOT,
+        )
+
     seeds = manifest["seeds"]
     recomputed_rows, recomputed_manifest, all_asp_edges = _compute_draw_with_edges(
-        stores, quotas=exp_q, strata_quotas=exp_sq,
+        verify_stores, quotas=exp_q, strata_quotas=exp_sq,
         draw_seed=int(seeds["draw"]), read_seed=int(seeds["reading"]),
         eval_seed=int(seeds["eval_split"]), reading_per_group=reading_per_group,
     )
@@ -1051,6 +1088,9 @@ def main(argv: list[str] | None = None) -> int:
         sources_db=d.sources_db,
         grac_db=d.grac_db,
         ubertext_xz=d.ubertext_xz,
+        a1_commit=None if args.a1_words else d.a1_commit,
+        a1_git_path=None if args.a1_words else d.a1_git_path,
+        git_root=None if args.a1_words else d.git_root,
     )
     if args.command == "draw":
         rows, manifest = compute_draw(stores)

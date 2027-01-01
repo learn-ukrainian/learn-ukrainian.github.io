@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import lzma
 import sqlite3
+import subprocess
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -329,3 +331,40 @@ def test_verify_fails_on_removed_word(tmp_path: Path) -> None:
     w_path.write_text(trimmed, encoding="utf-8")
     with pytest.raises(DrawVerificationError, match="words_digest_mismatch"):
         verify_draw(stores, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
+
+
+def test_verify_survives_later_a1_commit_and_unread_sources_table(tmp_path: Path) -> None:
+    """Defect class: brittle verify failing on later A1 commits or unrelated new tables in sources.db."""
+    quotas, sq = _mini_quotas()
+    repo = tmp_path / "repo"
+    stores = _build_stores(repo)
+    a1_rel = "registry/atlas/a1-v9/words.json"
+    tracked_a1 = repo / a1_rel
+    tracked_a1.parent.mkdir(parents=True, exist_ok=True)
+    tracked_a1.write_bytes(stores.a1_words.read_bytes())
+
+    env_git = ["git", "-C", str(repo)]
+    subprocess.run([*env_git, "init", "-q"], check=True, timeout=30)
+    subprocess.run([*env_git, "config", "user.email", "test@example.invalid"], check=True, timeout=30)
+    subprocess.run([*env_git, "config", "user.name", "Test"], check=True, timeout=30)
+    subprocess.run([*env_git, "add", a1_rel], check=True, timeout=30)
+    subprocess.run([*env_git, "commit", "-q", "-m", "initial a1"], check=True, timeout=30)
+    c1 = subprocess.check_output([*env_git, "rev-parse", "HEAD"], text=True, timeout=30).strip()
+
+    pinned = replace(stores, a1_words=tracked_a1, a1_commit=c1, a1_git_path=a1_rel, git_root=repo)
+    rows, manifest = compute_draw(pinned, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    assert manifest["stores"]["a1_words"]["commit"] == c1
+    w_path, d_path = write_draw(tmp_path / "out", rows, manifest)
+
+    # Later commit mutates a1-v9/words.json AND an unrelated table is added to sources.db.
+    tracked_a1.write_text(json.dumps({"rows": []}), encoding="utf-8")
+    subprocess.run([*env_git, "add", a1_rel], check=True, timeout=30)
+    subprocess.run([*env_git, "commit", "-q", "-m", "later a1 change"], check=True, timeout=30)
+    with sqlite3.connect(stores.sources_db) as con:
+        con.execute("CREATE TABLE puls_levels_future (word TEXT, level TEXT)")
+        con.execute("INSERT INTO puls_levels_future VALUES ('мама', 'A1')")
+
+    # Passing current (unpinned) stores with git_root still verifies cleanly via draw.json's pinned commit.
+    current = replace(stores, a1_words=tracked_a1, git_root=repo)
+    verified = verify_draw(current, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
+    assert verified["stores"]["a1_words"]["commit"] == c1
