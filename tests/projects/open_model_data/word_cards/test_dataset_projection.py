@@ -232,3 +232,21 @@ def test_candidate_cli_and_cumulative_withdrawal(release_input, tmp_path, capsys
     assert (replacement.manifest["card_count"], replacement.manifest["certified_count"],
             replacement.manifest["candidate_count"]) == (0, 0, 0)
     assert replacement.withdrawal_notice["removed_field_citations"] == 1
+
+
+def test_site_needs_site_approval_and_never_relays_arbitrary_gap_payloads(release_input):
+    card = release_input.card
+    register = yaml.safe_load(release_input.register.read_bytes())
+    register["sources"][0]["appears_in"] = ["site"]
+    release_input.register.write_text(yaml.safe_dump(register))
+    card["build"]["inputs"]["R"]["register"]["content_sha256"] = projection.sha256(release_input.register.read_bytes())
+    release_input.approve(card)
+    release_input.ledger["approved_reviews"][0]["approved_for"] = ["site"]
+    release_input.ledger_path.write_text(json.dumps(release_input.ledger))
+    site = release_fixtures.release(release_input, scope="site")
+    assert [field["value"] for field in json.loads(site.dataset)["fields"]] == ["fixture-head"]
+    with pytest.raises(certification.UncertifiedCardRefusal):
+        release_fixtures.release(release_input)
+    card["known_gaps"] = ["Pending review", {"value": "PRIVATE"}, "PRIVATE"]
+    preview = release_fixtures.release(release_input, scope="site", allow_candidates=True)
+    assert json.loads(preview.dataset)["known_gaps"] == []

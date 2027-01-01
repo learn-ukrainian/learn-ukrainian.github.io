@@ -6134,13 +6134,6 @@
     },
     {
       "code": "LU001",
-      "line_fingerprint": "7e4369fb693eb2786ac949a80e0fee2204fc56ad7626e54254e56f0dab80af93",
-      "occurrence": 0,
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "scope": "_filter_reason"
-    },
-    {
-      "code": "LU001",
       "line_fingerprint": "c900563122f10bba128a03e2dac65adba362b453a9c1f2f744db23f6c2231a0c",
       "occurrence": 0,
       "path": "scripts/projects/ua_open_weight_eval/hf_jobs_baseline.py",

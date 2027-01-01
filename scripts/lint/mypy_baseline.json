@@ -17483,66 +17483,6 @@
       "message": "Incompatible return value type (got \"object\", expected \"str\")"
     },
     {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "arg-type",
-      "message": "Argument 4 to \"create_release\" has incompatible type \"**dict[str, None | Path | bool | str]\"; expected \"None | Path\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "arg-type",
-      "message": "Argument 4 to \"create_release\" has incompatible type \"**dict[str, None | Path | bool | str]\"; expected \"None | Path\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "arg-type",
-      "message": "Argument 4 to \"create_release\" has incompatible type \"**dict[str, None | Path | bool | str]\"; expected \"bool\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "arg-type",
-      "message": "Argument 4 to \"create_release\" has incompatible type \"**dict[str, None | Path | bool | str]\"; expected \"bool\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "arg-type",
-      "message": "Argument 4 to \"create_release\" has incompatible type \"**dict[str, None | Path | bool | str]\"; expected \"str\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "arg-type",
-      "message": "Argument 4 to \"create_release\" has incompatible type \"**dict[str, None | Path | bool | str]\"; expected \"str\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "index",
-      "message": "Value of type \"Any | None\" is not indexable"
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "index",
-      "message": "Value of type \"Any | None\" is not indexable"
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "union-attr",
-      "message": "Item \"None\" of \"Any | None\" has no attribute \"get\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "union-attr",
-      "message": "Item \"None\" of \"Any | None\" has no attribute \"get\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"counts\""
-    },
-    {
-      "path": "scripts/projects/open_model_data/word_cards/dataset_projection.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"source_rows\""
-    },
-    {
       "path": "scripts/projects/open_model_data/word_cards/rehearsal.py",
       "code": "arg-type",
       "message": "Argument 1 to \"set\" has incompatible type \"Any | object\"; expected \"Iterable[Any]\""

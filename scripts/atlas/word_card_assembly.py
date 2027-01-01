@@ -2284,7 +2284,8 @@ def selector_matches(selector: dict, assertion: dict, spelling: str) -> bool:
     raise AssemblyError("Unsupported suppression selector kind")
 
 
-def apply_suppressions(cards: dict[str, dict], suppressions: dict, source_records: list[dict]) -> list[dict]:
+def apply_suppressions(cards: dict[str, dict], suppressions: dict, source_records: list[dict],
+                       *, derivations: dict | None = None) -> list[dict]:
     """Match every selector against the ORIGINAL assertion inventory, suppress the union, then recompute
     resolutions, link states, sense maps and card states once (schema.md §12.1-§12.2).
 
@@ -2292,36 +2293,48 @@ def apply_suppressions(cards: dict[str, dict], suppressions: dict, source_record
     (existing assertion id or its fallback) before anything is matched, and must match something there, whatever
     other selectors also match, so the outcome never depends on selector order. Every match is credited to every
     selector that reached it; the assertion's single `suppression_ref` is the smallest matching suppression id.
-    Returns the takedown report.
+    Invalidate the supplied derivation ledger in place. Returns the takedown report.
     """
+    from scripts.atlas.word_card_admission import affected, derivation_index, produces
+
+    dependencies = derivation_index(derivations)
     entries = suppressions["entries"]
     ids = [e["suppression_id"] for e in entries]
     need(len(ids) == len(set(ids)), "Duplicate suppression id")
     records = {sr["source_record_id"]: sr for sr in source_records}
     inventory = {}
+    card_ids = {}
     for card in cards.values():
         for a in card["assertions"]:
             need(a["assertion_id"] not in inventory, "Assertion id is not unique across the build")
             inventory[a["assertion_id"]] = (a, card["key_at_creation"]["spelling"])
+            card_ids[a["assertion_id"]] = card["card_id"]
+            if entries and a["status"] == "active" and a["producer"]["kind"] in {"generator", "estimator"}:
+                record = dependencies.get(a["producer"].get("derived_id"))
+                need(record and produces(record, a), "Missing or stale suppression dependencies")
     for entry in entries:
         check_selector(entry["selector"], records)
     resolved = {entry["suppression_id"]: resolve_selector(entry["selector"], inventory) for entry in entries}
-    report, owners = [], defaultdict(list)
+    report, owners, invalidated = [], defaultdict(list), defaultdict(list)
     for entry in entries:
-        touched = {"suppression_id": entry["suppression_id"], "assertions": set(), "cards": set(), "fields": set()}
-        for card in cards.values():
-            spelling = card["key_at_creation"]["spelling"]
-            for a in card["assertions"]:
-                if selector_matches(resolved[entry["suppression_id"]], a, spelling):
-                    owners[(card["card_id"], a["assertion_id"])].append(entry["suppression_id"])
-                    touched["assertions"].add(a["assertion_id"])
-                    touched["cards"].add(card["card_id"])
-                    touched["fields"].add(f"{card['card_id']}:{a['field']}")
-        need(touched["assertions"], "Suppression selector matches no assertion; re-pin it before building")
-        report.append({k: sorted(v) if isinstance(v, set) else v for k, v in touched.items()})
+        sid = entry["suppression_id"]
+        matches = {key for key, (a, spelling) in inventory.items() if selector_matches(resolved[sid], a, spelling)}
+        need(matches, "Suppression selector matches no assertion; re-pin it before building")
+        assertions, consumers = affected(matches, dependencies)
+        touched = assertions & inventory.keys()
+        for key in touched:
+            owners[key].append(sid)
+        for key in consumers:
+            invalidated[key].append(sid)
+        report.append({"suppression_id": sid, "assertions": sorted(touched),
+                       "cards": sorted({card_ids[k] for k in touched}),
+                       "fields": sorted({f"{card_ids[k]}:{inventory[k][0]['field']}" for k in touched}),
+                       **({"derivations": sorted(consumers)} if consumers else {})})
+    for key, selectors in invalidated.items():
+        dependencies[key].update(status="invalidated", invalidated_by=min(selectors))
     for card in cards.values():
         for a in card["assertions"]:
-            matched = owners.get((card["card_id"], a["assertion_id"]))
+            matched = owners.get(a["assertion_id"])
             if matched:
                 a["status"] = "suppressed"
                 a["suppression_ref"] = min(matched)
@@ -2338,6 +2351,8 @@ def apply_suppressions(cards: dict[str, dict], suppressions: dict, source_record
         live = [a for a in card["assertions"] if a["status"] == "active"]
         if card["assertions"] and not live:
             card["state"] = "suppressed"
+        if "card_version" in card.get("build", {}):
+            card["build"]["card_version"] = card_version(card)
     return report
 
 
