@@ -20,7 +20,7 @@ from scripts.atlas.ulif_idioms.clean import FRAZ_2003_SOURCE_ID, ULIF_SOURCE_ID
 from scripts.atlas.ulif_idioms.extract import FormStresses, _fit, _idiom_words, _lower_stressed, _split_stress
 
 from .preview import SOURCE_NAMES
-from .sources import require
+from .sources import Refusal, require
 
 SITE_IDIOMS_SCHEMA = "a1-v9-site-idioms.v1"
 SITE_IDIOMS_NAME = "a1-v9-word-idioms.json"
@@ -124,9 +124,19 @@ def _undecided_by_form(readers: Any, word: dict[str, Any]) -> set[str]:
 def collect_idioms(entry_ids: set[int], readers: Any, build_path: Path) -> dict[str, Any]:
     """Collect placed and waiting idiom links for a set of ULIF entry ids without dropping per-entry wait reasons."""
     require(build_path.is_file(), f"idioms_build_missing:{build_path.name}")
-    raw = build_path.read_bytes()
-    build = json.loads(raw)
+    try:
+        raw = build_path.read_bytes()
+        build = json.loads(raw.decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise Refusal(f"idioms_build_unreadable:{build_path.name}") from exc
+    require(isinstance(build, dict), f"idioms_build_malformed:{build_path.name}")
     require(build.get("schema_version") == BUILD_SCHEMA, "idioms_build_schema_mismatch")
+    require(
+        isinstance(build.get("words"), dict)
+        and isinstance(build.get("words_by_spelling"), dict)
+        and isinstance(build.get("idioms"), dict),
+        f"idioms_build_malformed:{build_path.name}",
+    )
 
     entry_of: dict[int, tuple[str, str]] = {}
     for entry_id in sorted(entry_ids):

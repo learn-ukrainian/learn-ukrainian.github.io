@@ -183,17 +183,56 @@ def test_source_disagreement_on_form_homograph_links_and_complete_vs_incomplete_
 
 
 def test_page_value_parity_matches_site_export_and_marks_lesson_policy_excluded() -> None:
-    """Defect class: shared-card projection dropping values currently exported by site_export.py (AC-02)."""
+    """Defect class: shared-card projection dropping values or missing provenance/form/linked_form drift in site_export.py (AC-02)."""
     rec = _base_record()
+    lf = [{"card_id": "wc_linked000001", "word": "моря", "lesson": 1}]
     exported = site_export.project_site_card(rec, decision_file_sha256=DEC_SHA)
-    shared = sc.to_shared_card(rec, decision_file_sha256=DEC_SHA)
-    assert sc.compare_with_site_export([shared], {"cards": [exported]}) == {
+    shared = sc.to_shared_card(rec, linked_forms=lf, decision_file_sha256=DEC_SHA)
+    site_doc = {"cards": [exported], "linked_forms": [{"card_id": "wc_linked000001", "slug": "моря", "word": "моря", "target_card_id": WC1}]}
+    assert sc.compare_with_site_export([shared], site_doc) == {
         "compared": 1, "diff_count": 0, "diffs": [], "policy_excluded_count": 1,
     }
+    # Mutating provenance digest, stress label, form profile, or linked_forms must report diffs (never false parity)
+    bad_digest = copy.deepcopy(site_doc)
+    bad_digest["cards"][0]["provenance"]["meaning_form_link_sha256"] = "0" * 64
+    assert sc.compare_with_site_export([shared], bad_digest)["diffs"][0]["field"] == "provenance.meaning_form_link_sha256"
+    bad_stress = copy.deepcopy(site_doc)
+    bad_stress["cards"][0]["stress"]["source_label"] = "OTHER"
+    assert sc.compare_with_site_export([shared], bad_stress)["diffs"][0]["field"] == "stress"
+    bad_profile = copy.deepcopy(site_doc)
+    bad_profile["cards"][0]["forms"]["profile"] = "verb_paired"
+    assert sc.compare_with_site_export([shared], bad_profile)["diffs"][0]["field"] == "forms.profile"
+    bad_lf = copy.deepcopy(site_doc)
+    bad_lf["linked_forms"][0]["card_id"] = "wc_other0000001"
+    assert sc.compare_with_site_export([shared], bad_lf)["diffs"][0]["field"] == "linked_forms"
+
+
+def test_unallocated_senses_redirects_and_partner_provenance_stay_lossless() -> None:
+    """Defect class: losing unallocated senses/examples, dictionary redirects, shared_aspect_pair, or mixing partner article hashes (AC-01, AC-03)."""
+    rec = _base_record()
+    rec["identity"]["dictionary"]["redirect"] = {"from": "sum20_mirror_articles:999 [0:42]", "to": "моряк"}
+    rec["dictionary_header"]["shared_aspect_pair"] = {"imperf": "прилітати", "perf": "прилетіти", "locator": "sum20_mirror_articles:101 [10:39]"}
+    rec["senses"][0]["lasting"] = {"sense_id": None, "reason": "registry_missing"}
+    rec["senses"][1]["partner_ref"] = {
+        "target": "прилітати", "target_source": "slovnyk_me_entries", "target_id": 777,
+        "target_partition": "II", "target_sha256": "c" * 64, "target_sense_id": "s1",
+    }
+    card = sc.to_shared_card(rec, decision_file_sha256=DEC_SHA)
+    assert list(SCHEMA.iter_errors(card)) == []
+    assert any(a["field"] == "definition_uk" and a["subject"]["kind"] == "card" and a["value"].get("kind") == "dictionary_redirect" and a["locator"] == "sum20_mirror_articles:999 [0:42]" for a in card["assertions"])
+    assert any(a["field"] == "aspect_pair" and a["value"].get("kind") == "shared_aspect_pair" and a["locator"] == "sum20_mirror_articles:101 [10:39]" for a in card["assertions"])
+    unalloc_def = next(a for a in card["assertions"] if a["field"] == "definition_uk" and a["subject"]["kind"] == "card" and a["value"].get("local_sense_id") == "s1")
+    assert unalloc_def["mapping"]["confidence"] == "low" and unalloc_def["value"]["allocation_reason"] == "registry_missing"
+    assert any(a["field"] == "examples" and a["subject"]["kind"] == "card" and a["mapping"]["confidence"] == "low" for a in card["assertions"])
+    partner_def = next(a for a in card["assertions"] if a["field"] == "definition_uk" and a["subject"]["id"] == WS2)
+    assert partner_def["value"]["source_sha256"] == "c" * 64 and partner_def["value"]["partition"] == "II"
+    assert sc.project_page_values(card)["dictionary"]["table"] == "sum20_articles"
 
 
 def test_opposite_cases_refuse_unsourced_value_local_sense_id_and_missing_outcome(tmp_path: Path) -> None:
-    """Defect class: accepting a value without source, a local sense id as lasting, a field without outcome, or malformed JSON CLI input (AC-04)."""
+    """Defect class: accepting unsourced values/references, local sense ids (including under allocation), missing per-subject outcomes, or malformed CLI/UTF-8 input (AC-04)."""
+    from scripts.atlas.a1_v9 import sense_identity
+
     bad_stress = _base_record()
     bad_stress["stress"] = {"state": "marked", "readings": [{"reading": "мо́ре", "evidence": []}]}
     with pytest.raises(Refusal, match="value_without_source:stress"):
@@ -202,6 +241,10 @@ def test_opposite_cases_refuse_unsourced_value_local_sense_id_and_missing_outcom
     bad_def["senses"][0]["definition_locator"] = ""
     with pytest.raises(Refusal, match="value_without_source:definition_uk"):
         sc.to_shared_card(bad_def)
+    bad_xref = _base_record()
+    bad_xref["senses"][1]["cross_reference"]["definition_locator"] = ""
+    with pytest.raises(Refusal, match="value_without_source:cross_reference"):
+        sc.to_shared_card(bad_xref)
     bad_form = _base_record()
     bad_form["paradigm"]["table"]["cells"]["s"][0]["forms"][0]["vesum_form_id"] = None
     with pytest.raises(Refusal, match="value_without_source:paradigm"):
@@ -211,16 +254,43 @@ def test_opposite_cases_refuse_unsourced_value_local_sense_id_and_missing_outcom
     with pytest.raises(Refusal, match="local_sense_id_as_lasting"):
         sc.to_shared_card(bad_sense)
     with pytest.raises(Refusal, match="local_sense_id_as_lasting"):
+        sc.convert_build([bad_sense], sense_registry=sense_identity.empty())
+    with pytest.raises(Refusal, match="local_sense_id_as_lasting"):
         sc.to_shared_card(_base_record(), sense_ids={"s2": "s2"})
     good = sc.to_shared_card(_base_record(), decision_file_sha256=DEC_SHA)
     missing_group = copy.deepcopy(good)
     missing_group["field_outcomes"] = [r for r in missing_group["field_outcomes"] if r["field"] != "etymology"]
     with pytest.raises(Refusal, match="field_without_outcome:etymology"):
         sc.validate_outcomes(missing_group)
+    missing_sense_row = copy.deepcopy(good)
+    missing_sense_row["field_outcomes"] = [r for r in missing_sense_row["field_outcomes"] if not (r["subject"] == WS1 and r["field"] == "definition_uk")]
+    with pytest.raises(Refusal, match=f"field_without_outcome:{WS1}:definition_uk"):
+        sc.validate_outcomes(missing_sense_row)
     blank_row = copy.deepcopy(good)
     blank_row["field_outcomes"][0] = {"subject": WC1, "field": "spelling", "evidence_refs": []}
     with pytest.raises(Refusal, match="field_without_outcome:no_evidence_refs"):
         sc.validate_outcomes(blank_row)
     (tmp_path / "cards.jsonl").write_text("[1, 2, 3]\n", encoding="utf-8")
     assert sc.main(["--build", str(tmp_path)]) == 2
+    (tmp_path / "cards.jsonl").write_text("{}\n", encoding="utf-8")
+    assert sc.main(["--build", str(tmp_path)]) == 2
+    bad_gram = _base_record()
+    bad_gram["grammar"] = []
+    (tmp_path / "cards.jsonl").write_text(json.dumps(bad_gram) + "\n", encoding="utf-8")
+    assert sc.main(["--build", str(tmp_path)]) == 2
+    (tmp_path / "cards.jsonl").write_bytes(b"\xff\xfe\n")
+    assert sc.main(["--build", str(tmp_path)]) == 2
     assert sc.main(["--build", str(tmp_path / "missing")]) == 2
+    with pytest.raises(Refusal, match="malformed_site_export"):
+        sc.compare_with_site_export([good], {"cards": {}})
+    with pytest.raises(Refusal, match="malformed_site_export"):
+        sc.compare_with_site_export([good], {"cards": [None]})
+    from scripts.atlas.a1_v9 import idioms as a1_idioms
+
+    bad_idioms = tmp_path / "bad_idioms.json"
+    bad_idioms.write_text("[1, 2]", encoding="utf-8")
+    with pytest.raises(Refusal, match="idioms_build_malformed"):
+        a1_idioms.collect_idioms(set(), None, bad_idioms)
+    bad_idioms.write_bytes(b"\xff\xfe")
+    with pytest.raises(Refusal, match="idioms_build_unreadable"):
+        a1_idioms.collect_idioms(set(), None, bad_idioms)

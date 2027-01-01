@@ -455,7 +455,7 @@
         "mwe_form",
         "mwe_frame",
         "grammar", "linked_forms", "aspect_pair", "etymology", "orthoepy", "orthography", "audio", "picture",
-        "government", "idioms", "style", "regional"
+        "government", "idioms", "style", "regional", "definition_uk", "sense_label", "examples", "job_names", "diminutives"
       ]
     },
     "sense_field_name": {
