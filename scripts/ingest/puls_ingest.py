@@ -214,7 +214,6 @@ def ingest_puls(
     """Replace ``puls_cefr`` from ``jsonl_path`` verbatim and verify exact parity before returning."""
     if db is None and db_role != "active":
         raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
-    file_rows = load_puls_jsonl(jsonl_path)
     request = _prepare_store_write_target(
         "sources",
         REPO,
@@ -223,6 +222,7 @@ def ingest_puls(
     )
     if isinstance(request, StoreRefusal):
         raise ValueError(request.reason) from None
+    file_rows = load_puls_jsonl(jsonl_path)
 
     with store_writer(request.location):
         binding = resolve_store_for_write(

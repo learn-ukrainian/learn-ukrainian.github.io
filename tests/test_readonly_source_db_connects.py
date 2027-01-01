@@ -325,6 +325,7 @@ SOURCE_INGEST_BUILD_WRITERS = {
     "scripts/ingest/pohribnyi_pronunciation_ingest.py",
     "scripts/ingest/pravopys_2019_ingest.py",
     "scripts/ingest/private_teacher_lessons_ingest.py",
+    "scripts/ingest/puls_ingest.py",
     "scripts/ingest/resource_catalogue_ingest.py",
     "scripts/ingest/slovnyk_me_ingest.py",
     "scripts/ingest/sum20_official_ingest.py",
