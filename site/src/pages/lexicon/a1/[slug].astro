@@ -15,6 +15,8 @@ import {
   a1V9EntryPath,
   a1V9StaticPaths,
   isA1V9PrepositionalForm,
+  isA1V9UlifForm,
+  type A1V9MarkedWord,
   type A1V9SiteCard,
   type A1V9SpellingPage,
   type A1V9TableCell,
@@ -50,29 +52,42 @@ function grammarParts(card: A1V9SiteCard): string[] {
   ].filter((part): part is string => Boolean(part && part.trim()));
 }
 
-function meaningSources({ meaning }: A1V9SiteCard): string {
-  return [...new Set([meaning.source.label, ...(meaning.reference ? [meaning.reference.source.label] : [])])].join('; ');
+/** The harder word of a sentence and its meaning. Where its article only points to another word, that note goes first. */
+function glossLines({ lemma, pointer, definition, source_label }: A1V9MarkedWord['gloss']) {
+  return [
+    ...(pointer ? [{ word: lemma, text: pointer.text, source: pointer.source_label }] : []),
+    { word: pointer?.target ?? lemma, text: definition, source: source_label },
+  ];
 }
+
+function meaningSources({ meaning, examples }: A1V9SiteCard): string {
+  const glosses = examples.flatMap(({ above_level }) => (above_level ? glossLines(above_level.gloss) : []));
+  const labels = [meaning.source.label, meaning.reference?.source.label, ...glosses.map(({ source }) => source)];
+  return [...new Set(labels.filter(Boolean))].join('; ');
+}
+
+const VESUM_SOURCE = 'ВЕСУМ (Великий електронний словник української мови)';
+const ULIF_SOURCE = 'УМІФ (Словники України, УМІФ НАН України)';
 
 function formsSourceText(card: A1V9SiteCard): string {
   const cells = card.forms.tables.flatMap((table) => table.rows.flatMap((row) => row.cells));
-  const parts = ['ВЕСУМ (Великий електронний словник української мови)'];
+  const parts = [VESUM_SOURCE];
   if (cells.some((cell) => cell.state === 'synthesized')) {
     parts.push('складені й аналітичні форми — за Українським правописом (2019)');
   }
   if (cells.some((cell) => cell.forms.some(isA1V9PrepositionalForm))) parts.push('форми з прийменником — за УМІФ');
+  if (cells.some((cell) => cell.forms.some(isA1V9UlifForm))) parts.push(ULIF_SOURCE);
   return parts.join('; ');
 }
+
+const TATOEBA_LICENSE_URL = 'https://creativecommons.org/licenses/by/2.0/fr/';
 
 const views = page.cards.map((card) => ({
   card,
   headingId: (name: string) => `card-${name}-heading${single ? '' : `-${card.card_id}`}`,
   coreTables: card.forms.tables.filter((table) => table.group === 'core'),
   advancedTables: card.forms.tables.filter((table) => table.group === 'advanced'),
-  stressSourceText:
-    card.stress.source_label === 'УМІФ'
-      ? 'УМІФ (Словники України, УМІФ НАН України)'
-      : card.stress.source_label,
+  stressSourceText: card.stress.source_label === 'УМІФ' ? ULIF_SOURCE : card.stress.source_label,
   formsSourceText: formsSourceText(card),
   idioms: page.idioms[card.card_id],
 }));
@@ -150,6 +165,7 @@ function formatCell(cell: A1V9TableCell): string {
       {card.meaning.reference && (
         <div class="a1-word-card__reference" data-meaning-reference>
           <p class="a1-word-card__definition">
+            {card.meaning.reference.via && <><strong>{card.meaning.reference.via}</strong> → </>}
             <strong>{card.meaning.reference.target}</strong> — {card.meaning.reference.definition}
           </p>
           <p class="a1-word-card__source">
@@ -180,9 +196,30 @@ function formatCell(cell: A1V9TableCell): string {
       <SectionHeading id={headingId('examples')}>Приклад уживання</SectionHeading>
       {card.examples.map((example) => (
         <figure class="a1-word-card__example" data-example-sense={example.sense_id}>
-          <blockquote>«{example.text}»</blockquote>
+          {example.above_level ? (
+            <>
+              <blockquote>
+                «{example.above_level.text_parts.map((part, idx) => (idx % 2 ? <mark>{part}</mark> : part))}»
+              </blockquote>
+              <div class="a1-word-card__gloss" data-marked-word={example.above_level.word}>
+                {glossLines(example.above_level.gloss).map(({ word, text, source }) => (
+                  <>
+                    <p><strong>{word}</strong> — {text}</p>
+                    <p class="a1-word-card__source">Джерело: <strong>{source}</strong></p>
+                  </>
+                ))}
+              </div>
+            </>
+          ) : (
+            <blockquote>«{example.text}»</blockquote>
+          )}
           <figcaption data-example-source>
-            Джерело: {example.source_label}
+            Джерело: {example.tatoeba ? (
+              <>
+                Tatoeba, речення <a href={`https://tatoeba.org/uk/sentences/show/${example.passage.id}`}>{example.passage.id}</a>,
+                {' '}{example.tatoeba.contributor}, <a href={TATOEBA_LICENSE_URL}>{example.tatoeba.license}</a>
+              </>
+            ) : example.source_label}
           </figcaption>
         </figure>
       ))}
@@ -421,6 +458,22 @@ function formatCell(cell: A1V9TableCell): string {
     margin: 0 0 0.35rem;
     font-size: 1.1rem;
     line-height: 1.5;
+  }
+
+  .a1-word-card__example mark {
+    padding: 0 0.1em;
+    color: inherit;
+    background: transparent;
+    border-bottom: 2px dotted var(--lu-accent, #1d4ed8);
+  }
+
+  .a1-word-card__gloss {
+    margin-bottom: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .a1-word-card__gloss p {
+    margin: 0;
   }
 
   .a1-word-card__example figcaption {

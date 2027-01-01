@@ -10,6 +10,8 @@
  *   stress evidence, VESUM form IDs, ULIF entry, or cross-family decision was stripped.
  * - A level or lesson number stands on the page; a pointed-to meaning, a form after a preposition or an
  *   unattested stress is shown without its source or note.
+ * - The harder word of a sentence is not marked or has no meaning under it, a Tatoeba sentence goes without its
+ *   contributor and licence, or a form of ULIF without its source.
  * - An idiom without its meaning or source is shown, a coarse one stands among the first ten, or their number is wrong.
  * - Of two cards with one spelling, one hides the other, has no lasting address, or stops the build (#15283).
  */
@@ -45,6 +47,38 @@ const prepositional = {
   stress_evidence: ['ulif_forms:4351973'],
 };
 
+// Values as the export writes them for «касирка», «лінивий» and «лютий».
+const markedWord = {
+  word: 'довідатися',
+  text_parts: ['Касирка біжить ', 'довідатися', ', в чому справа.'],
+  gloss: {
+    lemma: 'довідатися',
+    definition: 'Одержувати відомості про кого-, що-небудь; дізнаватися.',
+    definition_locator: 'slovnyk_me_entries:175745 [127:182]',
+    source_label: 'СУМ-20',
+    pointer: { text: 'див. довідуватися.', target: 'довідуватися', source_label: 'Великий тлумачний словник (ВТС)' },
+  },
+};
+const tatoeba = { contributor: 'deniko', license: 'CC BY 2.0 FR' };
+const ulifForm = {
+  plain: 'люті',
+  display: 'лю́ті',
+  origin: 'ulif' as const,
+  ulif_form_id: 1890796,
+  stress_state: 'marked',
+  stress_evidence: ['ulif_forms:1890796'],
+};
+const markWord = (card: A1V9SiteCard) =>
+  Object.assign(card.examples[0]!, {
+    text: markedWord.text_parts.join(''),
+    above_level: structuredClone(markedWord),
+  }).above_level;
+const fromTatoeba = (card: A1V9SiteCard) => {
+  const [example] = card.examples;
+  Object.assign(example!, { tatoeba: { ...tatoeba }, source_label: 'Tatoeba, речення 6928296, deniko, CC BY 2.0 FR' });
+  Object.assign(example!.passage, { table: 'tatoeba', id: 6928296 });
+  return example!.tatoeba!;
+};
 describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
   test('renders the committed exemplar card with all sourced fields visible', async () => {
     const paths = a1V9StaticPaths();
@@ -78,7 +112,7 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
 
   test('shows a pointed-to meaning with its source, and marks a stress that is not attested', async () => {
     const card = structuredClone(loadA1V9SiteCards()[0]!);
-    Object.assign(card.meaning, { definition: 'Те саме, що кав\'я́рня.', reference });
+    Object.assign(card.meaning, { definition: 'Те саме, що кав\'я́рня.', reference: { ...reference, via: 'ресторан' } });
     const cell = card.forms.tables[0]!.rows[0]!.cells[0]!;
     const [form] = cell.forms;
     cell.obligation = 'optional';
@@ -95,11 +129,54 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     const meaning = dom.querySelector('[data-meaning-section]')!;
     expect(meaning.querySelector('[data-meaning-definition]')!.textContent).toContain('Те саме, що кав\'я́рня.');
     expect(meaning.querySelector('[data-meaning-source]')!.textContent).toContain('СУМ-20 (дзеркало)');
-    expect(meaning.querySelector('[data-meaning-reference]')!.textContent).toMatch(/кав'ярня.*Невеличкий ресторан.*ВТС/s);
+    expect(meaning.querySelector('[data-meaning-reference]')!.textContent).toMatch(/ресторан →\s+кав'ярня —\s+Невеличкий ресторан.*ВТС/s);
     const shown = dom.querySelector('[data-paradigm-table] td')!.textContent!;
     expect(shown).toMatch(/почитано \(наголос не засвідчено\)\s+або до ме́не \(з прийменником\)/);
     expect(dom.querySelectorAll('[data-forms-section]')[0]!.textContent!.match(/не засвідчено/g)).toHaveLength(1);
     expect(dom.querySelector('[data-sources-section]')!.textContent).toMatch(/ВТС.*форми з прийменником — за УМІФ/s);
+  });
+
+  const renderCard = async (change: (card: A1V9SiteCard) => unknown) => {
+    const card = structuredClone(loadA1V9SiteCards()[0]!);
+    change(card);
+    const container = await AstroContainer.create({ astroConfig: { site: 'https://learn-ukrainian.github.io' } });
+    const html = await container.renderToString(A1WordCardPage as never, {
+      props: a1V9StaticPaths({ schema: 'a1-v9-site-cards.v1', cards: [card] })[0]!.props,
+      request: new Request('https://learn-ukrainian.github.io/lexicon/a1/бачити/'),
+    });
+    return new (new Window().DOMParser)().parseFromString(html, 'text/html');
+  };
+
+  test('marks the harder word and explains it directly under the sentence', async () => {
+    const dom = await renderCard(markWord);
+    const quote = dom.querySelector('[data-examples-section] blockquote')!;
+    expect(quote.textContent!.trim()).toBe('«Касирка біжить довідатися, в чому справа.»');
+    expect([...quote.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['довідатися']);
+    expect(quote.nextElementSibling!.textContent).toMatch(
+      /довідатися — див\. довідуватися\..*ВТС.*довідуватися — Одержувати.*СУМ-20/s,
+    );
+    expect(dom.querySelector('[data-sources-section]')!.textContent).toContain('ВТС');
+  });
+
+  test('credits a Tatoeba sentence with its number, contributor and licence', async () => {
+    const credit = (await renderCard(fromTatoeba)).querySelector('[data-example-source]')!;
+    expect(credit.textContent!.replace(/\s+/g, ' ').trim()).toBe(
+      'Джерело: Tatoeba, речення 6928296, deniko, CC BY 2.0 FR',
+    );
+    expect([...credit.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      'https://tatoeba.org/uk/sentences/show/6928296',
+      'https://creativecommons.org/licenses/by/2.0/fr/',
+    ]);
+  });
+
+  test('shows a form that only ULIF prints and names ULIF among the sources of the forms', async () => {
+    const dom = await renderCard((card) => card.forms.tables[0]!.rows[0]!.cells[0]!.forms.push({ ...ulifForm }));
+    expect(dom.querySelector('[data-paradigm-table] td')!.textContent).toContain('або лю́ті');
+    const formSources = (page: typeof dom) =>
+      [...page.querySelectorAll('[data-sources-section] dt')].find((dt) => dt.textContent === 'Форми слова')!
+        .nextElementSibling!.textContent;
+    expect(formSources(dom)).toContain('УМІФ');
+    expect(formSources(await renderCard(() => undefined))).not.toContain('УМІФ');
   });
 
   test('names no level and no lesson', async () => {
@@ -192,6 +269,49 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
         card.meaning.reference = { ...reference, source: { ...reference.source, id: 0 } };
       },
       'meaning_reference_source_missing',
+    ],
+    [
+      'a marked word without a meaning',
+      (card: A1V9SiteCard) => {
+        markWord(card).gloss.definition = '';
+      },
+      'marked_word_meaning_missing',
+    ],
+    [
+      'a pointer without its source under a marked word',
+      (card: A1V9SiteCard) => {
+        markWord(card).gloss.pointer.source_label = '';
+      },
+      'marked_word_pointer_missing',
+    ],
+    [
+      'a marked word of another sentence',
+      (card: A1V9SiteCard) => {
+        markWord(card);
+        card.examples[0]!.text = 'Касирка біжить.';
+      },
+      'marked_word_not_in_the_sentence',
+    ],
+    [
+      'a Tatoeba sentence without its contributor',
+      (card: A1V9SiteCard) => {
+        fromTatoeba(card).contributor = '';
+      },
+      'tatoeba_credit_missing',
+    ],
+    [
+      'a Tatoeba sentence under another licence',
+      (card: A1V9SiteCard) => {
+        fromTatoeba(card).license = 'CC0';
+      },
+      'tatoeba_credit_missing',
+    ],
+    [
+      'a ULIF form with the stress of another row',
+      (card: A1V9SiteCard) => {
+        card.forms.tables[0]!.rows[0]!.cells[0]!.forms.push({ ...ulifForm, ulif_form_id: 1 });
+      },
+      'forms_source_missing',
     ],
     [
       'missing ULIF identity entry',

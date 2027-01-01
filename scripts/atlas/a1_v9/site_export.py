@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -24,7 +25,7 @@ from scripts.curriculum.evidence.lock import atomic_write
 
 from .build import build_course, parse_cross_reference_detail
 from .decisions import DECISIONS_DIR, load_decisions
-from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, display_text
+from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, WORD, _words, attribution, display_text
 from .idioms import SITE_IDIOMS_NAME, attach_idioms
 from .preview import (
     PERSON_ROWS,
@@ -38,7 +39,7 @@ from .preview import (
     _stress_source_label,
     sense_government_text,
 )
-from .sources import Refusal, require, text_sha256
+from .sources import Refusal, checked_tatoeba, require, text_sha256
 from .words import WORDS_FILE, normalize_key
 
 SITE_CARDS_SCHEMA = "a1-v9-site-cards.v1"
@@ -158,6 +159,14 @@ def _is_sourced_prepositional_form(form: dict[str, Any], forms: list[dict[str, A
     )
 
 
+def _is_sourced_ulif_form(form: dict[str, Any]) -> bool:
+    """`лю́ті`: VESUM has no such form at this entry, so the card names the row of the bound ULIF table."""
+    row = form.get("ulif_form_id")
+    stress = form.get("stress") or {}
+    evidence = [ev for reading in stress.get("readings") or [] for ev in reading.get("evidence") or []]
+    return form.get("origin") == "ulif" and type(row) is int and row > 0 and set(evidence) <= {f"ulif_forms:{row}"}
+
+
 def _stress_openly_unattested(cell: dict[str, Any], stress: Any) -> bool:
     """An OPTIONAL form whose slot ULIF does not print: shown unmarked with a note (design-v9 §7.6 and §7.8)."""
     return (
@@ -263,6 +272,15 @@ def validate_finished_card_sources(record: dict[str, Any]) -> None:
             and _nonempty_str(review.get("id")),
             "example_review_missing",
         )
+        if passage["table"] == "tatoeba":
+            # The licence asks for the contributor: the row must be whole, and the credit line must say what it says.
+            row = {**(ex.get("tatoeba") or {}), "text": ex["text"]}
+            require(
+                checked_tatoeba(row)
+                and row["id"] == passage["id"]
+                and ex["attribution"] == attribution({**row, "table": "tatoeba"}),
+                "tatoeba_credit_missing",
+            )
 
     paradigm = record.get("paradigm") or {}
     cells = _iter_paradigm_cells(paradigm)
@@ -285,7 +303,8 @@ def validate_finished_card_sources(record: dict[str, Any]) -> None:
                 attested_count += 1
                 require(
                     (origin == "vesum" and isinstance(form.get("vesum_form_id"), int) and form["vesum_form_id"] > 0)
-                    or _is_sourced_prepositional_form(form, forms),
+                    or _is_sourced_prepositional_form(form, forms)
+                    or _is_sourced_ulif_form(form),
                     "forms_source_missing",
                 )
             else:
@@ -320,6 +339,8 @@ def _project_cell(cell: dict[str, Any] | None) -> dict[str, Any]:
         }
         if form.get("vesum_form_id") is not None:
             item["vesum_form_id"] = int(form["vesum_form_id"])
+        if form.get("ulif_form_id") is not None:
+            item["ulif_form_id"] = int(form["ulif_form_id"])
         if form.get("rule"):
             item["rule"] = str(form["rule"])
         if form.get("condition"):
@@ -444,15 +465,25 @@ def _project_reference(sense: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
-def _project_marked_word(above: dict[str, Any]) -> dict[str, Any]:
-    """The one word above A1 in an example, with the dictionary meaning the page has to show beside it."""
+def _project_marked_word(above: dict[str, Any], text: str) -> dict[str, Any]:
+    """The one word above A1 in an example, its place in `text`, and its dictionary meaning.
+
+    `text_parts` is the sentence in pieces: every second piece is the marked word as the sentence prints it.
+    """
     gloss = above.get("gloss") or {}
     label = SOURCE_NAMES.get(str(gloss.get("source")))
-    require(gloss.get("definition") and label, "marked_word_meaning_missing")
+    printed = all(_nonempty_str(gloss.get(key)) for key in ("lemma", "definition", "definition_locator"))
+    require(printed and label, "marked_word_meaning_missing")
     out = {**gloss, "source_label": label}
     if pointer := gloss.get("pointer"):
         out["pointer"] = {**pointer, "source_label": SOURCE_NAMES[pointer["source"]]}
-    return {"word": above["word"], "gloss": out}
+    parts, end = [], 0
+    for match in re.finditer(f"(?:{WORD.pattern}|\u0301)+", text):
+        if _words(match[0]) == [above["word"]]:
+            parts += [text[end : match.start()], match[0]]
+            end = match.end()
+    require(parts, "marked_word_not_in_the_sentence")
+    return {"word": above["word"], "gloss": out, "text_parts": [*parts, text[end:]]}
 
 
 def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> dict[str, Any]:
@@ -485,7 +516,12 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
     projected_examples = [
         {
             "text": display_text(ex["text"]),
-            **({"above_level": _project_marked_word(ex["above_level"])} if ex.get("above_level") else {}),
+            **(
+                {"above_level": _project_marked_word(ex["above_level"], display_text(ex["text"]))}
+                if ex.get("above_level")
+                else {}
+            ),
+            **({"tatoeba": {k: ex["tatoeba"][k] for k in ("contributor", "license")}} if ex.get("tatoeba") else {}),
             "sense_id": ex["sense_id"],
             "source_label": _human_example_source(ex),
             "attribution": ex["attribution"],
