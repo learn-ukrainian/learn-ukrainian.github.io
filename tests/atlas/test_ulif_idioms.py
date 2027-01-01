@@ -91,6 +91,17 @@ def test_clean_ulif_pcl_html_collapses_double_acute_and_strips_tags() -> None:
     assert cleaned == "би\u0301ти ключе\u0301м. Виявлятися на всю силу. Життя ключем б’є! (Панас Мирний)."
 
 
+def test_clean_frazeolohichnyi_definition_repairs_misprinted_full_stops() -> None:
+    """Defect class: a misprint of the store puts a quotation or the rest of the idiom into the meaning."""
+    mamai = "як (мов, наче і т.ін.). Мам[']а[/']й пройш[']о[/']в (погул[']я[/']в і т.ін.), несхв. Нічого не лишилося."
+    burns = "гор[']и[/']ти у рук[']а[/']х у кого. Виконується швидко й успішно\u05b4 Тепер усе горіло в його руках."
+    senses = []
+    for raw in (mamai, burns):
+        (article,) = clean_frazeolohichnyi_definition(raw)
+        senses += [s.sense for s in parse_idiom_article(article, source_id=FRAZ_2003_SOURCE_ID).senses]
+    assert senses == ["Нічого не лишилося.", "Виконується швидко й успішно."]
+
+
 def test_parse_idiom_article_separates_headword_grammar_numbered_senses_and_authors() -> None:
     """Defect class: senses, grammar notes, examples, and authors are collapsed or truncated."""
     text = (
@@ -687,6 +698,21 @@ def test_parse_idiom_article_handles_sense_grammar_ending_in_i_t_in() -> None:
             [],
             False,
             id="senses_after_a_semicolon",
+        ),
+        pytest.param(
+            FRAZ_2003_SOURCE_ID,
+            "як (мов, нена́че і т.ін.) у лихома́нці. 1. Хто-небудь тремтить, здригається і т.ін. Сама як у лихоманці, так і "
+            "труситься (Г. Квітка-Основ'яненко). 2. зі сл. труси́тися, тремті́ти, і т.ін. (перев. у препозиції). Дуже, сильно. "
+            "Староста тіпався як у лихоманці (Я. Баш). 2. зі сл. жи́ти, бу́ти і т.ін. У постійній тривозі; неспокійно. Жили, як "
+            "у лихоманці (З газети).",
+            [
+                "1 Хто-небудь тремтить, здригається і т.ін.",
+                "2 (зі сл. труси́тися, тремті́ти, і т.ін. (перев. у препозиції)) Дуже, сильно.",
+                "3 (зі сл. жи́ти, бу́ти і т.ін) У постійній тривозі; неспокійно.",
+            ],
+            [],
+            False,
+            id="sense_with_a_repeated_number",
         ),
         pytest.param(
             FRAZ_2003_SOURCE_ID,

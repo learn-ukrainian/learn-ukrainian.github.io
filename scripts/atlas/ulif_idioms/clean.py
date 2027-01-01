@@ -445,7 +445,9 @@ def clean_frazeolohichnyi_definition(raw_definition: str) -> list[str]:
         part = part.replace("≤", "[").replace("≥", "]")
         part = _XML_TAG_RE.sub(" ", part)
         part = part.replace("{", "").replace("}", "")
-        part = _normalize_whitespace_and_stress(part)
+        # Misprints of the store: a Hebrew point for a full stop, a full stop inside the idiom «як (мов…). Мама́й пройшо́в».
+        part = _normalize_whitespace_and_stress(part.replace("\u05b4", "."))
+        part = re.sub(r"^([а-яіїєґ]+ \([^()]*\))\.(?= [А-ЯІЇЄҐ])", r"\1", part)
         # Three times the separator itself is missing: «…(О. Гончар). 2 о́ко за о́ко; зуб за зуб. Уживається…».
         cleaned_articles += [article for article in re.split(r"(?<=\)\.) (?=2 [а-яіїєґ])", part) if article]
     return cleaned_articles
@@ -833,8 +835,10 @@ def parse_idiom_article(
         markers: list[tuple[int, int, int]] = []
         for m in _SENSE_NUM_RE.finditer(body):
             num = int(m.group(1))
-            if num == len(markers) + 1 and body.rfind("(", 0, m.start()) <= body.rfind(")", 0, m.start()):
-                markers.append((m.start(), m.end(), num))
+            expected = len(markers) + 1  # the print also repeats a number: «1. … 2. … 2. …»
+            in_order = num == expected or num == len(markers) > 1
+            if in_order and body.rfind("(", 0, m.start()) <= body.rfind(")", 0, m.start()):
+                markers.append((m.start(), m.end(), expected))
         for idx, (_s, content_start, num) in enumerate(markers):
             content_end = markers[idx + 1][0] if idx + 1 < len(markers) else len(body)
             senses.append(_parse_single_sense_body(num, body[content_start:content_end], lost_shade_signs=lost_signs))
