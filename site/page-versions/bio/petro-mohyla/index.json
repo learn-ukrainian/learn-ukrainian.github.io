@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "bio/petro-mohyla",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-30",
-    "change": "Уточнили джерело слова «нільга» й виправили правопис.",
-    "sha256": "7f07667a4fa0dab9689902887681f69a6a70d2cd9972177977ca78c230c01ad3",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Спростили виклад, уточнили джерела й версії про народження, навчання, співавторство й дату смерті Могили, подали місяць поховання.",
+    "sha256": "3141d995576a1c819b887593771c40a2653b015420afde0d094db60e7b309c88",
     "proof": {
-      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
-      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
-      "inputs_sha256": "d4362dd5aaae20d91dbad0a0e67e1bcf4cddecfa4c9762bc7a7b3ca66226221d"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "33fbe570b362bc102dda0606c48bd10a3f4dab9c0172612cceeba82917869d3a"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "0d9ed64a896254c7db5430c46d49b8240ec1d0fd0690781a1650a56f1491e4ae",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили джерело слова «нільга» й виправили правопис.",
+      "sha256": "7f07667a4fa0dab9689902887681f69a6a70d2cd9972177977ca78c230c01ad3",
+      "proof": {
+        "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+        "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+        "inputs_sha256": "d4362dd5aaae20d91dbad0a0e67e1bcf4cddecfa4c9762bc7a7b3ca66226221d"
+      },
       "state": "former"
     }
   ]

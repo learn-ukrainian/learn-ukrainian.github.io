@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "bio/mykhailo-chernihivskyi",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-29",
-    "change": "Упорядкували події за роками, пояснили давні слова й уточнили цитати.",
-    "sha256": "e99c0e3f206b8e5c08a5da5dfa2a187689bace8ecc35ccdcdfab2293da541900",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Уточнили згадки про прихід до влади, присягу, допомогу й дівчинку, дату виїзду й версію Грушевського про порядок поїздок до хана.",
+    "sha256": "69076de2869a5d3f812428fb38576ce71b719462c8b6d25484e031ee452c1937",
     "proof": {
-      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
-      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
-      "inputs_sha256": "13fb9e5cc1d186fc366061c73460d6199504fb3133cb7d55265a967684d8308c"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "44094a836195276b68da7e13d470ee7ea91aa9cd406b51b6634e970b79a7b4bf"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "53e9a1e95eb4340ed9764a52e548429ad5bce0bb05d62009fd03a0dc9001797d",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Упорядкували події за роками, пояснили давні слова й уточнили цитати.",
+      "sha256": "e99c0e3f206b8e5c08a5da5dfa2a187689bace8ecc35ccdcdfab2293da541900",
+      "proof": {
+        "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+        "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+        "inputs_sha256": "13fb9e5cc1d186fc366061c73460d6199504fb3133cb7d55265a967684d8308c"
+      },
       "state": "former"
     }
   ]

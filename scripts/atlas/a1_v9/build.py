@@ -38,7 +38,7 @@ SUMMARY_SCHEMA = "a1-v9-build-summary.v1"
 LESSON_PART_RE = re.compile(r"^(\d+)(?:-(\d+))?$")
 CROSS_REF_RE = re.compile(
     r"^\s*(?:(?:те\s+саме|те\s+ж(?:\s+саме)?),\s*що|"
-    r"(присл|зменш(?:\.-пестл|-пестл)?|пестл|збірн|жін|док|недок|пас|див)\.\s*(?:до\s+)?)"
+    r"(присл|прикм|вищ\.\s*ст|найвищ\.\s*ст|підсил|зменш(?:\.-пестл|-пестл)?|пестл|збірн|жін|док|недок|пас|див)\.\s*(?:до\s+)?)"
     r"\s*([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)(.*)$",
     re.IGNORECASE,
 )
@@ -124,6 +124,8 @@ def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[s
         "sense_num": sense_num,
         "homonym": homonym,
         "head_readings": head_readings,
+        # «Підсил. до цей; ось цей.» points and then explains.
+        "explained": bool(re.search(r";\s*\w", tail)),
     }
 
 
@@ -206,7 +208,7 @@ def _lookup_reference_sense(
                 _visited=seen,
             )
             if hopped is not None:
-                return hopped
+                return {**hopped, "via": target}  # the word that the printed pointer names
             continue
         return {
             "status": "resolved",
@@ -309,6 +311,9 @@ def evaluate_card(record: dict[str, Any], decision_outcome: dict[str, Any]) -> t
     definition was found.
     """
     pub = record["publication"]
+    if record.get("card_kind") == "name":
+        # A name needs no meaning and no example, only its forms and stress with their sources.
+        return pub["status"] == "ready", list(dict.fromkeys([*(pub.get("blockers") or []), *(pub.get("holds") or [])]))
     sense_id = (record.get("views") or {}).get("a1", {}).get("sense_id")
     has_sense = bool(decision_outcome.get("sense_approved") and sense_id)
     chosen_sense = (
@@ -573,7 +578,7 @@ def _resolve_verified_binding(
 
     verified_ulif: list[dict[str, Any]] = []
     if ulif_picks and hasattr(readers, "ulif_entries"):
-        ok_by_id = {e["id"]: e for e in readers.ulif_entries(lemma_text) if e.get("status") == "ok"}
+        ok_by_id = {e["id"]: e for e in readers.ulif_entries(lemma_text.lower()) if e.get("status") == "ok"}
         for pick in ulif_picks:
             live = ok_by_id.get(pick["ulif_entry_id"])
             if live is None:
@@ -723,7 +728,9 @@ def _word_compile_inputs(
     }
     if row.get("kind") == "name":
         selection["kind"] = "name"
-        require(row["word"] == lemma_text and row.get("entry") == effective_entry, "proper_name_identity_mismatch")
+        bound = resolved_binding or {}
+        require(int(effective_entry) in (row.get("entry"), bound.get("bound_entry")), "proper_name_identity_mismatch")
+        entry_payload["ulif"] = [u["ulif_entry_id"] for u in bound.get("verified_ulif") or []]
     return selection, display_word, ctx["homonym"], ctx["h_decisions"]
 
 
@@ -1410,20 +1417,12 @@ def build_course(
             record.setdefault("views", {}).setdefault("a1", {"sense_id": None})["lesson"] = lesson
             resolve_cross_references(record, readers)
             sense_identity.attach(sense_registry, record)
-            if record.get("card_kind") == "name":
-                own_forms = {
-                    form["plain"]
-                    for column in record["paradigm"]["table"]["cells"].values()
-                    for cell in column
-                    for form in cell["forms"]
-                }
-            else:
-                own_forms = {
-                    f["form"].lower()
-                    for eid in record.get("identity", {}).get("vesum_entry_ids") or []
-                    for f in readers.entry_forms(eid)
-                    if is_clean(f["tags"])
-                }
+            own_forms = {
+                f["form"].lower()
+                for eid in record.get("identity", {}).get("vesum_entry_ids") or []
+                for f in readers.entry_forms(eid)
+                if is_clean(f["tags"])
+            }
             direct_decision = decisions_by_card.get(card_id)
             if direct_decision is not None:
                 card_decision: dict[str, Any] | None = direct_decision
@@ -1446,12 +1445,7 @@ def build_course(
                 is_finished = False
                 reasons.append(binding_ignore_reason)
         except Refusal as refusal:
-            reason = (
-                "proper_name_excluded"
-                if row.get("kind") == "name" and "vesum_citation_form_missing" in str(refusal)
-                else f"refusal:{refusal}"
-            )
-            ref_reasons = [reason]
+            ref_reasons = [f"refusal:{refusal}"]
             if binding_ignore_reason and binding_ignore_reason not in ref_reasons:
                 ref_reasons.append(binding_ignore_reason)
             waiting_rows.append(

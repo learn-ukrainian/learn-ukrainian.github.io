@@ -249,11 +249,23 @@ Senses are card-owned rows. Source sense units (`ulif:section:<id>` synonym grou
 
 ### 8.1 A1 v9 meanings across dictionary readings (#15282)
 
-`registry/atlas/identity/a1-v9-senses.json` gives each definition of a compiled A1 v9 card one `ws_` number and keeps every place where it was read. `scripts/atlas/a1_v9/sense_identity.py` allocates in a separate step; builds only read the file.
+`registry/atlas/identity/a1-v9-senses.json` will give each definition of a finished A1 v9 card one `ws_` number and keep every place where it was read. `scripts/atlas/a1_v9/sense_identity.py` allocates in a separate step for a whole build; builds only read the file. Until the first numbers are given, every meaning says `registry_missing`.
 
-- **What finds a meaning again:** the card, and what the dictionary prints: the table, the stressed headword, the homonym number, the partition and the definition text (as SHA-256), which must agree exactly once on both sides. An unnumbered article counts only when no other article prints the same headword. The number of the meaning is only displayed, and the row in our store is only a place to look.
-- **What is held, with a reason:** a changed text, a split, a merge, one text twice, another headword, homonym number, partition or dictionary. A new text beside a held or missing meaning is held too. A decision with evidence (`sense_rebind`, `sense_split`, `sense_merge`, `sense_retire`) settles it. A split has no default successor; a merge is followed.
-- **What stays apart:** the numbers minted earlier from other sources, and the `unsplit` holding senses. Aligning them with these meanings is a `sense_map` decision.
+A meaning keeps its number only when all of this is proven. Otherwise it is held with the reason, and no new number is given beside it.
+
+| What is compared | Rule |
+| --- | --- |
+| Article | An article whose text did not change is known by it, in any row. All other articles of the spelling are decided together, by the source's own article number (official СУМ-20 only), the stressed headword and the printed heading. If one fits two, if articles are left over on both sides, or if the evidence contradicts itself, every meaning is held, also one with equal text. The homonym number can move, so it is no evidence. |
+| Text | Equal after NFC and runs of spaces. Letters, stress, case, punctuation, digits and references stay; there is no fuzzy match. A corrected misprint is held. |
+| Restrictions | The text between number and definition, and «тільки одн.» or «тільки мн.», are compared separately. |
+| Parent | Each reading of a submeaning stores `parent_sense_id`. Another parent, or the step up to a main meaning, is held. |
+| Split | A quotation that moved from an old meaning to a new one holds the old one, even if its text stayed. |
+| Equal texts | Two meanings with one text are told apart by their printed number only while the article is unchanged. |
+| Another dictionary | Gives no number. This pilot does not use the exception of §8 for one unit on both sides. |
+
+A decision with evidence (`sense_add`, `sense_rebind`, `sense_split`, `sense_merge`, `sense_retire`) settles a held meaning; it names the place by definition hash and locator. Settle a parent before its submeanings. A split has no default successor; a merge is followed. What no evidence shows, such as a split without a moved quotation, looks like an insertion; record it as `sense_split` in the same run.
+
+The printed number of a meaning is only displayed. The last entry of `readings` is the present one; each names its article and dictionary, so that several present readings can be added later. Numbers minted earlier from other sources, and the `unsplit` holding senses, stay apart: aligning them is a `sense_map` decision.
 
 ## 9. MWE identity
 

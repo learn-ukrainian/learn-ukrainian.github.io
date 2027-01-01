@@ -1,6 +1,7 @@
 ---
 /**
- * Rebuilt A1 v9 word card page (`/lexicon/a1/<slug>/`).
+ * Rebuilt A1 v9 word card page (`/lexicon/a1/<slug>/`): one page for each spelling,
+ * one `#entry-<card_id>` section for each card (docs/atlas/word-cards/identity.md §0).
  *
  * Renders solely from `site/src/data/a1-v9-word-cards.json`, which is
  * rebuilt from committed decision records and verified against the in-process
@@ -9,8 +10,15 @@
 import CourseLayout from '../../../layouts/CourseLayout.astro';
 import {
   A1_V9_ROUTE_PREFIX,
+  A1_V9_STRESS_NOT_ATTESTED,
+  a1V9EntryAnchor,
+  a1V9EntryPath,
   a1V9StaticPaths,
+  isA1V9PrepositionalForm,
+  isA1V9UlifForm,
+  type A1V9MarkedWord,
   type A1V9SiteCard,
+  type A1V9SpellingPage,
   type A1V9TableCell,
 } from '../../../lib/lexicon/a1-v9-cards';
 
@@ -19,33 +27,70 @@ export function getStaticPaths() {
 }
 
 interface Props {
-  card: A1V9SiteCard;
+  page: A1V9SpellingPage;
 }
 
-const { card } = Astro.props;
-const pagePath = `${A1_V9_ROUTE_PREFIX}${card.slug}/`;
-const coreTables = card.forms.tables.filter((table) => table.group === 'core');
-const advancedTables = card.forms.tables.filter((table) => table.group === 'advanced');
-const grammarParts = [
-  card.grammar.pos_label,
-  card.grammar.aspect_label,
-  ...card.grammar.conjugation,
-  card.grammar.gender_label,
-  card.cefr,
-].filter((part): part is string => Boolean(part && part.trim()));
+const { page } = Astro.props;
+const pagePath = `${A1_V9_ROUTE_PREFIX}${page.slug}/`;
+const single = page.cards.length === 1 && page.linkedForms.length === 0;
 
-const pageTitle = `${card.display_headword} — картка слова ${card.cefr}`;
-const pageDescription = `${card.display_headword}: ${card.meaning.definition} (${card.meaning.source.label})`;
-const stressSourceText =
-  card.stress.source_label === 'УМІФ'
-    ? 'УМІФ (Словники України, УМІФ НАН України)'
-    : card.stress.source_label;
-const hasSynthesizedForms = card.forms.tables.some((table) =>
-  table.rows.some((row) => row.cells.some((cell) => cell.state === 'synthesized')),
-);
-const formsSourceText = hasSynthesizedForms
-  ? 'ВЕСУМ (Великий електронний словник української мови); складені й аналітичні форми — за Українським правописом (2019)'
-  : 'ВЕСУМ (Великий електронний словник української мови)';
+const pageTitle = `${single ? page.cards[0]!.display_headword : page.slug} — картка слова`;
+const pageDescription = [
+  ...page.cards.map((card) => `${card.display_headword}: ${card.meaning.definition} (${card.meaning.source.label})`),
+  ...page.linkedForms.map(({ word, target }) => `${word} — форма слова «${target.display_headword}»`),
+].join('; ');
+
+// With several entries the spelling is the page heading, so every card heading moves one level down.
+const [CardHeading, SectionHeading, TableHeading] = single ? ['h1', 'h2', 'h3'] : ['h2', 'h3', 'h4'];
+
+function grammarParts(card: A1V9SiteCard): string[] {
+  return [
+    card.grammar.pos_label,
+    card.grammar.aspect_label,
+    ...card.grammar.conjugation,
+    card.grammar.gender_label,
+  ].filter((part): part is string => Boolean(part && part.trim()));
+}
+
+/** The harder word of a sentence and its meaning. Where its article only points to another word, that note goes first. */
+function glossLines({ lemma, pointer, definition, source_label }: A1V9MarkedWord['gloss']) {
+  return [
+    ...(pointer ? [{ word: lemma, text: pointer.text, source: pointer.source_label }] : []),
+    { word: pointer?.target ?? lemma, text: definition, source: source_label },
+  ];
+}
+
+function meaningSources({ meaning, examples }: A1V9SiteCard): string {
+  const glosses = examples.flatMap(({ above_level }) => (above_level ? glossLines(above_level.gloss) : []));
+  const labels = [meaning.source.label, meaning.reference?.source.label, ...glosses.map(({ source }) => source)];
+  return [...new Set(labels.filter(Boolean))].join('; ');
+}
+
+const VESUM_SOURCE = 'ВЕСУМ (Великий електронний словник української мови)';
+const ULIF_SOURCE = 'УМІФ (Словники України, УМІФ НАН України)';
+
+function formsSourceText(card: A1V9SiteCard): string {
+  const cells = card.forms.tables.flatMap((table) => table.rows.flatMap((row) => row.cells));
+  const parts = [VESUM_SOURCE];
+  if (cells.some((cell) => cell.state === 'synthesized')) {
+    parts.push('складені й аналітичні форми — за Українським правописом (2019)');
+  }
+  if (cells.some((cell) => cell.forms.some(isA1V9PrepositionalForm))) parts.push('форми з прийменником — за УМІФ');
+  if (cells.some((cell) => cell.forms.some(isA1V9UlifForm))) parts.push(ULIF_SOURCE);
+  return parts.join('; ');
+}
+
+const TATOEBA_LICENSE_URL = 'https://creativecommons.org/licenses/by/2.0/fr/';
+
+const views = page.cards.map((card) => ({
+  card,
+  headingId: (name: string) => `card-${name}-heading${single ? '' : `-${card.card_id}`}`,
+  coreTables: card.forms.tables.filter((table) => table.group === 'core'),
+  advancedTables: card.forms.tables.filter((table) => table.group === 'advanced'),
+  stressSourceText: card.stress.source_label === 'УМІФ' ? ULIF_SOURCE : card.stress.source_label,
+  formsSourceText: formsSourceText(card),
+  idioms: page.idioms[card.card_id],
+}));
 
 function formatCell(cell: A1V9TableCell): string {
   if (cell.state === 'absent') return '—';
@@ -53,7 +98,8 @@ function formatCell(cell: A1V9TableCell): string {
   return cell.forms
     .map((form, idx) => {
       const cond = form.condition ? ` (${form.condition})` : '';
-      return idx === 0 ? `${form.display}${cond}` : `або ${form.display}${cond}`;
+      const note = form.stress_state === A1_V9_STRESS_NOT_ATTESTED ? ' (наголос не засвідчено)' : '';
+      return `${idx === 0 ? '' : 'або '}${form.display}${cond}${note}`;
     })
     .join('\n');
 }
@@ -67,29 +113,43 @@ function formatCell(cell: A1V9TableCell): string {
   wide
   showHero={false}
 >
-  <article
-    class="a1-word-card"
-    lang="uk"
-    data-a1-word-card={card.card_id}
-    data-headword={card.headword}
-    data-cefr={card.cefr}
-  >
+  <div class="a1-word-page" lang="uk" data-a1-spelling={page.slug}>
     <nav class="a1-word-card__crumb" aria-label="Навігація Лексикону">
       <a href="/lexicon/">Атлас слів</a>
-      <span aria-hidden="true">/</span>
-      <span>{card.cefr}</span>
     </nav>
 
+    {!single && (
+      <>
+        <h1 class="a1-word-card__headword">{page.slug}</h1>
+        <ul class="a1-word-page__entries">
+          {page.cards.map((card) => (
+            <li>
+              <a href={`#${a1V9EntryAnchor(card)}`}>{card.display_headword}</a> · {grammarParts(card).join(' · ')}
+            </li>
+          ))}
+          {page.linkedForms.map(({ word, target }) => (
+            <li>{word} — форма слова «<a href={a1V9EntryPath(target)}>{target.display_headword}</a>»</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+  {views.map(({ card, headingId, coreTables, advancedTables, stressSourceText, formsSourceText, idioms }) => (
+  <article
+    class="a1-word-card"
+    id={a1V9EntryAnchor(card)}
+    data-a1-word-card={card.card_id}
+    data-headword={card.headword}
+  >
     <header class="a1-word-card__header">
-      <h1 class="a1-word-card__headword">{card.display_headword}</h1>
+      <CardHeading class="a1-word-card__headword">{card.display_headword}</CardHeading>
       <p class="a1-word-card__meta" data-grammar-meta>
-        {grammarParts.join(' · ')}
-        {card.lesson !== null && ` · Урок ${card.lesson}`}
+        {grammarParts(card).join(' · ')}
       </p>
     </header>
 
-    <section class="a1-word-card__section" aria-labelledby="card-meaning-heading" data-meaning-section>
-      <h2 id="card-meaning-heading">Значення</h2>
+    <section class="a1-word-card__section" aria-labelledby={headingId('meaning')} data-meaning-section>
+      <SectionHeading id={headingId('meaning')}>Значення</SectionHeading>
       {card.meaning.government && (
         <p class="a1-word-card__government" data-meaning-government>
           <strong>Керування:</strong> {card.meaning.government}
@@ -102,6 +162,17 @@ function formatCell(cell: A1V9TableCell): string {
       <p class="a1-word-card__source" data-meaning-source>
         Джерело: <strong>{card.meaning.source.label}</strong>
       </p>
+      {card.meaning.reference && (
+        <div class="a1-word-card__reference" data-meaning-reference>
+          <p class="a1-word-card__definition">
+            {card.meaning.reference.via && <><strong>{card.meaning.reference.via}</strong> → </>}
+            <strong>{card.meaning.reference.target}</strong> — {card.meaning.reference.definition}
+          </p>
+          <p class="a1-word-card__source">
+            Джерело: <strong>{card.meaning.reference.source.label}</strong>
+          </p>
+        </div>
+      )}
 
       {card.meaning.other_senses.length > 0 && (
         <details class="a1-word-card__details">
@@ -121,25 +192,46 @@ function formatCell(cell: A1V9TableCell): string {
       )}
     </section>
 
-    <section class="a1-word-card__section" aria-labelledby="card-examples-heading" data-examples-section>
-      <h2 id="card-examples-heading">Приклад уживання</h2>
+    <section class="a1-word-card__section" aria-labelledby={headingId('examples')} data-examples-section>
+      <SectionHeading id={headingId('examples')}>Приклад уживання</SectionHeading>
       {card.examples.map((example) => (
         <figure class="a1-word-card__example" data-example-sense={example.sense_id}>
-          <blockquote>«{example.text}»</blockquote>
+          {example.above_level ? (
+            <>
+              <blockquote>
+                «{example.above_level.text_parts.map((part, idx) => (idx % 2 ? <mark>{part}</mark> : part))}»
+              </blockquote>
+              <div class="a1-word-card__gloss" data-marked-word={example.above_level.word}>
+                {glossLines(example.above_level.gloss).map(({ word, text, source }) => (
+                  <>
+                    <p><strong>{word}</strong> — {text}</p>
+                    <p class="a1-word-card__source">Джерело: <strong>{source}</strong></p>
+                  </>
+                ))}
+              </div>
+            </>
+          ) : (
+            <blockquote>«{example.text}»</blockquote>
+          )}
           <figcaption data-example-source>
-            Джерело: {example.source_label}
+            Джерело: {example.tatoeba ? (
+              <>
+                Tatoeba, речення <a href={`https://tatoeba.org/uk/sentences/show/${example.passage.id}`}>{example.passage.id}</a>,
+                {' '}{example.tatoeba.contributor}, <a href={TATOEBA_LICENSE_URL}>{example.tatoeba.license}</a>
+              </>
+            ) : example.source_label}
           </figcaption>
         </figure>
       ))}
     </section>
 
     {coreTables.length > 0 && (
-      <section class="a1-word-card__section" aria-labelledby="card-forms-heading" data-forms-section>
-        <h2 id="card-forms-heading">Форми слова</h2>
+      <section class="a1-word-card__section" aria-labelledby={headingId('forms')} data-forms-section>
+        <SectionHeading id={headingId('forms')}>Форми слова</SectionHeading>
         <div class="a1-word-card__tables">
           {coreTables.map((table) => (
             <div class="a1-word-card__table-block" data-paradigm-table={table.key}>
-              <h3>{table.title}</h3>
+              <TableHeading>{table.title}</TableHeading>
               <div class="a1-word-card__table-wrap" tabindex="0">
                 <table>
                   <thead>
@@ -174,7 +266,7 @@ function formatCell(cell: A1V9TableCell): string {
             <div class="a1-word-card__tables">
               {advancedTables.map((table) => (
                 <div class="a1-word-card__table-block" data-paradigm-table={table.key}>
-                  <h3>{table.title}</h3>
+                  <TableHeading>{table.title}</TableHeading>
                   <div class="a1-word-card__table-wrap" tabindex="0">
                     <table>
                       <thead>
@@ -207,12 +299,42 @@ function formatCell(cell: A1V9TableCell): string {
       </section>
     )}
 
-    <section class="a1-word-card__section a1-word-card__provenance" aria-labelledby="card-sources-heading" data-sources-section>
-      <h2 id="card-sources-heading">Джерела картки</h2>
+    {idioms && (
+      <section class="a1-word-card__section" aria-labelledby={headingId('idioms')} data-idioms-section>
+        <SectionHeading id={headingId('idioms')}>Фразеологізми ({idioms.total})</SectionHeading>
+        <ul class="a1-word-card__idioms">
+          {idioms.shown.map((idiom) => (
+            <li data-idiom={idiom.key}>
+              <p class="a1-word-card__definition">
+                <strong>{idiom.variants.join('; ')}</strong>
+                {idiom.variantTotal > idiom.variants.length && ` … (${idiom.variantTotal})`}
+                {idiom.articles.map((article) => (
+                  <>
+                    {article.note && <span class="a1-word-card__qualifier"> {article.note}</span>}
+                    {article.senses.map((sense) => (
+                      <>
+                        {sense.number !== null && ` ${sense.number}.`}
+                        {sense.note && <span class="a1-word-card__qualifier"> {sense.note}</span>} {sense.text}
+                      </>
+                    ))}
+                  </>
+                ))}
+              </p>
+              <p class="a1-word-card__source">
+                Джерело: <strong>{idiom.source.label}</strong>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="a1-word-card__section a1-word-card__provenance" aria-labelledby={headingId('sources')} data-sources-section>
+      <SectionHeading id={headingId('sources')}>Джерела картки</SectionHeading>
       <dl class="a1-word-card__source-list">
         <div>
           <dt>Тлумачення</dt>
-          <dd>{card.meaning.source.label}</dd>
+          <dd>{meaningSources(card)}</dd>
         </div>
         <div>
           <dt>Форми слова</dt>
@@ -226,17 +348,40 @@ function formatCell(cell: A1V9TableCell): string {
           <dt>Приклад</dt>
           <dd>{card.examples.map((example) => example.source_label).join('; ')}</dd>
         </div>
+        {idioms && (
+          <div>
+            <dt>Фразеологізми</dt>
+            {[...new Set(idioms.shown.map((idiom) => idiom.source.citation))].map((citation) => <dd>{citation}</dd>)}
+          </div>
+        )}
       </dl>
     </section>
   </article>
+  ))}
+  </div>
 </CourseLayout>
 
 <style>
-  .a1-word-card {
+  .a1-word-page {
     max-width: 52rem;
     margin: 0 auto;
     padding: 2rem 1.25rem 4rem;
     font-family: 'Noto Sans', system-ui, sans-serif;
+  }
+
+  .a1-word-page__entries {
+    margin: 0 0 2rem;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+  }
+
+  /* Keep the heading of a linked entry clear of the sticky site header. */
+  .a1-word-card {
+    scroll-margin-top: 5rem;
+  }
+
+  .a1-word-card + .a1-word-card {
+    margin-top: 3rem;
   }
 
   .a1-word-card__crumb {
@@ -270,7 +415,7 @@ function formatCell(cell: A1V9TableCell): string {
     margin-bottom: 2rem;
   }
 
-  .a1-word-card__section h2 {
+  .a1-word-card__section > :is(h2, h3) {
     font-size: 1.25rem;
     margin: 0 0 0.75rem;
   }
@@ -297,6 +442,10 @@ function formatCell(cell: A1V9TableCell): string {
     color: var(--lu-text-muted, #4b5563);
   }
 
+  .a1-word-card__reference {
+    margin-top: 0.9rem;
+  }
+
   .a1-word-card__example {
     margin: 0 0 1rem;
     padding: 0.9rem 1.1rem;
@@ -311,6 +460,22 @@ function formatCell(cell: A1V9TableCell): string {
     line-height: 1.5;
   }
 
+  .a1-word-card__example mark {
+    padding: 0 0.1em;
+    color: inherit;
+    background: transparent;
+    border-bottom: 2px dotted var(--lu-accent, #1d4ed8);
+  }
+
+  .a1-word-card__gloss {
+    margin-bottom: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .a1-word-card__gloss p {
+    margin: 0;
+  }
+
   .a1-word-card__example figcaption {
     font-size: 0.88rem;
     color: var(--lu-text-muted, #4b5563);
@@ -318,10 +483,12 @@ function formatCell(cell: A1V9TableCell): string {
 
   .a1-word-card__tables {
     display: grid;
+    /* A wide table scrolls in its own frame instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
 
-  .a1-word-card__table-block h3 {
+  .a1-word-card__table-block > :is(h3, h4) {
     font-size: 1.05rem;
     margin: 0 0 0.45rem;
   }
@@ -372,6 +539,16 @@ function formatCell(cell: A1V9TableCell): string {
 
   .a1-word-card__other-senses li + li {
     margin-top: 0.35rem;
+  }
+
+  .a1-word-card__idioms {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .a1-word-card__idioms li + li {
+    margin-top: 1rem;
   }
 
   .a1-word-card__source-list {

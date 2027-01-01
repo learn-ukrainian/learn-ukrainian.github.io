@@ -2781,9 +2781,7 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
 
     curriculum = {"levels": {"a1-v1": {"modules": [f"mod-{i}" for i in range(1, 56)]}}}
     (tmp_path / "curriculum/l2-uk-en/curriculum.yaml").write_text(yaml.safe_dump(curriculum))
-    (tmp_path / words.PLACEMENT).write_text(
-        json.dumps({"modules": {1: [1], 4: [4], 7: [7], 9: [9]}, "first_use": {}})
-    )
+    (tmp_path / words.PLACEMENT).write_text(json.dumps({"modules": {1: [1], 4: [4], 7: [7], 9: [9]}, "first_use": {}}))
     (tmp_path / words.ORDER).write_text("{}")
     (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(
         yaml.safe_dump(
@@ -7753,6 +7751,15 @@ def test_selected_div_redirect_puts_explanation_first_holds_unresolved_and_prese
 
     # 3. Intra-article «Див.» (self headword and `у 1 знач.`): no external redirect attached, not held, existing layout preserved.
     assert build.parse_cross_reference("Див. у 1 знач.", "noun") is None
+    # Defect class: a pointer in another wording counts as an explanation, and the card shows only «Вищ. ст. до …».
+    for wording, target in (
+        ("Вищ. ст. до дешевий.", "дешевий"),
+        ("Найвищ. ст. до добрий.", "добрий"),
+        ("Прикм. до схід¹; протилежне західний.", "схід"),
+        ("Підсил. до цей; ось цей.", "цей"),
+    ):
+        parsed = build.parse_cross_reference(wording, "adj")
+        assert parsed is not None and parsed[0] == target
     self_card = copy.deepcopy(base_card)
     self_card["card_id"] = "wc_divself00001"
     self_card["headword"] = "канадка"
@@ -9426,6 +9433,20 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
     assert ref["status"] == "resolved"
     assert ref["sense_number"] == 2
     assert "Знімок" in ref["definition"] and "Спосіб" not in ref["definition"]
+    assert "via" not in ref
+
+    # A pointer to a pointer keeps the word that the dictionary prints on this card.
+    class _ChainReaders(_FotoReaders):
+        def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+            text = "світлина СВІТЛИ́НА, и, ж. Те саме, що фотогра́фія 2. Джерело: СУМ-20"
+            row = {"table": "sum20_mirror_articles", "id": 7, "headword": key, "article_text": text, "sha256": "c" * 64}
+            return [row] if key == "світлина" else super().sum20_mirror(key)
+
+    foto_rec["senses"][0]["definition"] = "Те саме, що світли́на."
+    build.resolve_cross_references(foto_rec, _ChainReaders())
+    ref = foto_rec["senses"][0]["cross_reference"]
+    assert (ref["via"], ref["target"], ref["sense_number"]) == ("світлина", "фотографія", 2)
+    assert "світлина → фотографія" in preview._cross_ref_html(foto_rec["senses"][0])
 
     sup_rec: dict[str, Any] = {
         "headword": "ходити",
@@ -9883,6 +9904,47 @@ def test_tatoeba_decide_replay_rejects_reused_review_and_book_wins_in_either_ord
     assert admitted[0]["review"]["value_sha256"] == examples.review_value(
         cid, book, admitted[0]["passage"], sense, link
     )
+    # One marked word above A1: after a readable book, before Tatoeba, and only as both readers named it.
+    hard, gloss = "Джмі́ль побіг під стіл.", "(комаха)"
+    readers.sources.execute("INSERT INTO textbooks VALUES(2,'second','1-klas-test','1','Книга','','',?)", (hard,))
+    readers.puls_level = lambda lemma: "B1" if lemma == "джміль" else "A1"
+    readers.ulif_entries = lambda lemma: [{"id": 5, "status": "ok", "gloss": gloss}] if lemma == "джміль" else []
+    meaning = {
+        "lemma": "джміль",
+        "locator": "ulif_dictua_entries:5 sense_gloss",
+        "definition_sha256": sources.text_sha256(gloss),
+    }
+    flag = {"word": "джміль", "recognisable": False, "meaning": meaning}
+    marked = {"at": "textbooks:2 [0:23]", "text": hard, "chunk_sha256": sources.text_sha256(hard), "above_level": flag}
+    for order, winner, refused in (
+        ([marked, printed], 1, "example_above_level_not_needed"),
+        ([printed, marked], 1, "example_above_level_not_needed"),
+        ([marked, ex], 2, "example_tatoeba_not_needed_approved_book"),
+        ([ex, marked], 2, "example_tatoeba_not_needed_approved_book"),
+    ):
+        assert replay(order)[1] == []
+        admitted, reasons = apply()
+        assert [e["passage"]["id"] for e in admitted] == [winner] and reasons == [refused]
+    shown = preview._example_text_html(admitted[0]["text"], admitted[0]["above_level"])
+    assert "<mark>Джмі́ль</mark> побіг" in shown and "джміль — (комаха) (Словники України" in shown
+    for apostrophe in "'’ʼ":  # Defect class: the page explains a word with another apostrophe and does not mark it.
+        shown = preview._example_text_html(
+            f"У під{apostrophe}ї́зді темно.", {"word": "під'їзді", "gloss": admitted[0]["above_level"]["gloss"]}
+        )
+        assert "<mark>під" in shown and "ї́зді</mark> темно" in shown
+    note = {"text": "див. чміль", "source": "sum20_articles", "target": "чміль", "locator": "x"}
+    pointed = {**admitted[0]["above_level"]["gloss"], "pointer": note}
+    shown = preview._example_text_html(admitted[0]["text"], {"word": "джміль", "gloss": pointed})
+    assert "джміль — див. чміль (СУМ-20" in shown and ") чміль — (комаха) (Словники України" in shown
+    # A marked sentence is not the readable one that would exclude a second marked sentence.
+    readers.sources.execute("INSERT INTO textbooks VALUES(3,'third','1-klas-test','1','Книга','','',?)", (hard,))
+    assert replay([marked, {**marked, "at": "textbooks:3 [0:23]"}])[1] == []
+    assert [e["passage"]["id"] for e in apply()[0]] == [2, 3]
+    for other in (None, {**flag, "recognisable": True}, {**flag, "meaning": {**meaning, "locator": "x"}}):
+        card, skipped = replay([marked], example_change={"above_level": other})
+        assert skipped == ["example_above_level_not_approved"] and not card["examples"]
+    readers.puls_level = lambda lemma: "A1"
+    assert replay([ex])[1] == []
     source["text"] += " "
     assert apply() == ([], ["decision_passage_changed"])
     source["text"] = book

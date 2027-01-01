@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "hist/orange-2004",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-27",
-    "change": "Уточнили перебіг виборів і звірили розповіді про Майдан зі спогадами учасників.",
-    "sha256": "bcdc2c2f3c88feb044ce8054e061e6111fd224e6e4c171fa76a80a834a5bb2c8",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Перейменували розділ про питання, які досі лишаються без відповіді.",
+    "sha256": "1023a74dc811b541f9bb85d62017a9ac60f31a896ca3b848d2b0465395680217",
     "proof": {
-      "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
-      "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
-      "inputs_sha256": "57553a9a617d3f9d5be3b1bc6160dabc5842a71354d2d12296f029bff486b467"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "7f81f6ba011ca5693446ac1a5d3bdc0ed4e67da3f4fe51f7256ea0424e68275b",
+      "inputs_sha256": "118edcd0d3c3d869247c0424b4cdf2b0fdf6194f93011498e29a62a8046830d1"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "8fc07497aae9943c66969f240090d71b82eb55c7b8d5b71977143445892a4571",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "Уточнили перебіг виборів і звірили розповіді про Майдан зі спогадами учасників.",
+      "sha256": "bcdc2c2f3c88feb044ce8054e061e6111fd224e6e4c171fa76a80a834a5bb2c8",
+      "proof": {
+        "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
+        "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
+        "inputs_sha256": "57553a9a617d3f9d5be3b1bc6160dabc5842a71354d2d12296f029bff486b467"
+      },
       "state": "former"
     }
   ]

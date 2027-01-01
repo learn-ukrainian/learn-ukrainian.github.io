@@ -5,6 +5,12 @@ Every cell carries an `obligation` (`required`, `conditional_required`, `optiona
 structural absence (`structurally_absent:<reason>`) prints `—`. Synthesized cells carry
 `origin: synthesized`, a Правопис rule id and no VESUM form id; their stress is `marked`
 only when every polysyllabic component is marked.
+
+ULIF comes first for the table. A slot that the bound ULIF table prints empty is no gap: it never
+blocks, and a VESUM form there is shown without stress (`open_ulif_gap`). A slot where ULIF prints
+another form than VESUM shows the ULIF form (`ulif_form_item`). Neither rule touches the slots that
+tie the two entries together: the headword, a noun's nominative and genitive singular, and every
+person that ULIF prints.
 """
 
 from __future__ import annotations
@@ -93,12 +99,8 @@ DEM_NEUT_LOC_NORM = {
     ("цей", "цьому"): "цьо́му",
     ("оцей", "оцьому"): "оцьо́му",
 }
-BLOCKING = {
-    # (obligation, failure) -> blocker code; v9 §3.B matrix.
-    ("required", "form"): "required_form_unresolved",
-    ("required", "stress"): "required_stress_unresolved",
-    ("conditional_required", "stress"): "attested_slot_stress_unresolved",
-}
+ULIF_TENSE_BLOCKS = {"наказовий спосіб": "impr", "теперішній час": "pres", "майбутній час": "futr"}
+VERB_SECTION_BLOCKS = {"pres": "pres", "futr_simple": "futr", "futr_synthetic": "futr", "impr_synthetic": "impr"}
 
 
 def tag_parts(tags: str) -> list[str]:
@@ -187,18 +189,36 @@ class StressContext:
             self._entry_rows_by_entry = [(entry, self.readers.ulif_forms(entry)) for entry in entry_ids]
         return self._entry_rows_by_entry
 
+    def printed(self, tags: str) -> list[dict[str, Any]]:
+        """Every row the bound ULIF entry prints for this case or person, whatever the form.
+
+        Rows of the last printed cell are left out: where our copy was cut off, that cell holds half a word.
+        """
+        if self.binding.get("state") != "bound":
+            return []
+        named = {tag for tag in tag_parts(tags) if tag in ("1", "2", "3") or tag.startswith("v_")}
+        # «звучачи́» is printed as `pres` alone: a row counts only if it names the case or the person itself.
+        last = [rows[-1].get("tags") for _, rows in self._load_entries() if rows]
+        return [
+            row
+            for row in self._slot_rows(None, tags, stressed_only=False)
+            if named <= set(row["tags"]) and row["tags"] not in last
+        ]
+
     @staticmethod
     def _filter_rows(
-        rows: list[dict[str, Any]], form: str, tags: str | None, *, stressed_only: bool = True
+        rows: list[dict[str, Any]], form: str | None, tags: str | None, *, stressed_only: bool = True
     ) -> list[dict[str, Any]]:
         parts = set(tag_parts(tags or ""))
         if parts & {"m", "f", "n"}:
             parts.add("s")  # VESUM past and adjective genders imply the singular ULIF prints
+        if "impers" in parts:
+            parts.add("past")  # ULIF prints «да́но» as past + impers, VESUM as impers alone
         if "numr" in parts and "p" in parts and not (parts & {"m", "f", "n"}):
             # Plural-only numerals («два» → «двома») print identical oblique forms per gender in ULIF.
             parts |= {"m", "f", "n"}
         # A ULIF row fits when every slot tag it prints is in the VESUM analysis.
-        target = form.lower()
+        target = form.lower() if form is not None else None
 
         def _match(allowed: set[str]) -> list[dict[str, Any]]:
             out: list[dict[str, Any]] = []
@@ -212,7 +232,7 @@ class StressContext:
                 if not isinstance(row_tags, list) or not all(isinstance(tag, str) for tag in row_tags):
                     continue
                 if (
-                    row["form"].lower() == target
+                    (target is None or row["form"].lower() == target)
                     and (ACUTE in (stressed or "") or not stressed_only)
                     and all(tag in allowed for tag in row_tags if tag in SLOT_TAGS)
                 ):
@@ -220,13 +240,13 @@ class StressContext:
             return out
 
         matched = _match(parts)
-        if not matched and "noun" in parts and "inanim" in parts and "v_zna" in parts:
+        if not matched and target is not None and "noun" in parts and "inanim" in parts and "v_zna" in parts:
             # Inanimate accusative is syncretic with nominative; recovers nouns ULIF tags animate («круасан»).
             matched = _match((parts - {"v_zna"}) | {"v_naz"})
         matched.sort(key=lambda row: (row.get("variant") or 1, row["id"]))
         return matched
 
-    def _slot_rows(self, form: str, tags: str | None, *, stressed_only: bool = True) -> list[dict[str, Any]]:
+    def _slot_rows(self, form: str | None, tags: str | None, *, stressed_only: bool = True) -> list[dict[str, Any]]:
         return [
             row
             for _, entry_rows in self._load_entries()
@@ -492,6 +512,20 @@ def form_item(form: dict[str, Any], stress: StressContext, *, condition: str | N
     }
 
 
+def ulif_form_item(row: dict[str, Any]) -> dict[str, Any]:
+    """A form of the bound ULIF table that the bound VESUM entry does not have."""
+    return {
+        "plain": row["form"],
+        "origin": "ulif",
+        "vesum_form_id": None,
+        "ulif_form_id": row["id"],
+        "tags": ":".join(row["tags"]),
+        "condition": None,
+        "stress": ulif_row_stress(row["form"], row),
+        "note": "vesum_entry_lacks_form",
+    }
+
+
 def cell_stress(items: list[dict[str, Any]]) -> str | None:
     if not items:
         return None
@@ -547,6 +581,80 @@ def blockers(cell: dict[str, Any]) -> list[str]:
         elif obligation == "conditional_required":
             out.append("attested_slot_stress_unresolved")
     return out
+
+
+def with_ulif_forms(
+    items: list[dict[str, Any]], stress: StressContext, tags: str, withheld: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Add the forms ULIF prints in a slot where it knows none of the VESUM forms («тат» beside «татів»).
+
+    A spelling that VESUM withholds from this very slot (rare, archaic, bad) does not come back through ULIF.
+    """
+    if not items or not all(item["stress"]["state"].startswith("unresolved:") for item in items):
+        return items
+    rows = stress.printed(tags)
+    if {row["form"].lower() for row in rows} & {item["plain"].lower() for item in items}:
+        return items
+    slot = set(tag_parts(tags)) & SLOT_TAGS
+    marked = {form["plain"].lower() for form in withheld if slot <= set(tag_parts(form["tags"]))}
+    return items + [ulif_form_item(row) for row in rows if row["form"].lower() not in marked]
+
+
+def open_ulif_gap(cell: dict[str, Any]) -> None:
+    """The bound ULIF table prints this slot empty: a VESUM form stays, unstressed; no form is no gap."""
+    if cell["forms"] and not (cell["stress_state"] or "").startswith("unresolved:"):
+        return
+    cell["obligation"] = "optional"
+    if not cell["forms"]:
+        cell["form_state"] = "unresolved:not_in_ulif_or_vesum"
+    for form in cell["forms"]:
+        if form["stress"]["state"].startswith("unresolved:"):
+            form["stress"] = {"state": "unresolved:ulif_slot_omitted", "readings": []}
+    cell["stress_state"] = cell_stress(cell["forms"])
+
+
+def ulif_page_rows(page: Any) -> list[list[str]]:
+    """Rows of a stored ULIF table as clean text, up to the last printed form.
+
+    An empty cell counts only when the table goes on after it. Our importer closes the tags of a page that
+    was cut off, so the last cells of such a copy look empty too.
+    """
+    rows = page.get("rows") if isinstance(page, dict) else None
+    if not isinstance(rows, list) or not all(
+        isinstance(row, list) and all(isinstance(cell, str) for cell in row) for row in rows
+    ):
+        return []
+    clean = [[cell.replace("\xa0", " ").strip() for cell in row] for row in rows]
+    while clean and not (clean[-1] and clean[-1][-1]):
+        clean[-1] = clean[-1][:-1]
+        if not clean[-1]:
+            clean.pop()
+    return clean
+
+
+def ulif_empty_persons(stress: StressContext) -> set[tuple[str, str]]:
+    """(tense, person) pairs that every bound ULIF table prints empty: «звучати» has no first person.
+
+    A missing row proves nothing, nor does a tense without any third person: there our copy may be cut.
+    """
+    binding = getattr(stress, "binding", None) or {}
+    if binding.get("state") != "bound":
+        return set()
+    from .compiler import _read_ulif_paradigm_page
+
+    empty: list[set[tuple[str, str]]] = []
+    for entry in binding.get("ulif_entry_ids") or [binding["ulif_entry_id"]]:
+        page, failure = _read_ulif_paradigm_page(stress.readers, entry)
+        cells: dict[tuple[str, str], str] = {}
+        block = None
+        for row in [] if failure else ulif_page_rows(page):
+            if len(row) == 1:
+                block = ULIF_TENSE_BLOCKS.get(row[0].casefold())
+            elif block and len(row) == 3 and row[0] in ("1 особа", "2 особа", "3 особа"):
+                cells[(block, f"s:{row[0][0]}")], cells[(block, f"p:{row[0][0]}")] = row[1:]
+        live = {tense for (tense, person), text in cells.items() if text and person.endswith("3")} | {"impr"}
+        empty.append({key for key, text in cells.items() if not text and key[0] in live})
+    return set.intersection(*empty)
 
 
 def notices(cell: dict[str, Any]) -> list[str]:
@@ -692,7 +800,11 @@ def verb_column(
     clean, withheld = _index_verb(forms)
 
     def items(key: tuple[str, ...]) -> list[dict[str, Any]]:
-        return order_by_ulif([form_item(form, stress) for form in clean.get(key) or []], ulif_forms)
+        found = [form_item(form, stress) for form in clean.get(key) or []]
+        if key[0] == "impr" or key[-1] in ("s:2", "p:2"):
+            # The first and third person tie the two entries together; these slots do not.
+            found = with_ulif_forms(found, stress, f"verb:{key[0]}:{key[1]}", withheld)
+        return order_by_ulif(found, ulif_forms)
 
     def primary(key: tuple[str, ...]) -> tuple[str, dict[str, Any]] | None:
         found = items(key)
@@ -706,6 +818,10 @@ def verb_column(
         sections["pres"] = [
             make_cell(f"pres:{key}", label, "required", [], absent="aspect_ineligible") for key, label in PERSONS
         ]
+    empty = ulif_empty_persons(stress)
+    nowhere = {
+        key for key, _ in PERSONS if aspect == "imperf" and ("pres", key) in empty and not clean.get(("pres", key))
+    }
     sections["past"] = [make_cell(f"past:{key}", label, "required", items(("past", key))) for key, label in PAST]
     pluperfect = []
     for key, label in PAST:
@@ -718,6 +834,12 @@ def verb_column(
         inf = primary(("inf",))
         analytic = []
         for key, label in PERSONS:
+            if key in nowhere:
+                # No source gives the verb this person: «я буду боліти» is not built either.
+                analytic.append(
+                    make_cell(f"futr_analytic:{key}", label, "optional", [], unresolved="not_in_ulif_or_vesum")
+                )
+                continue
             aux_form = aux.form(("futr", key))
             aux_part = (aux_form["form"], aux.stress.helper(aux_form["form"], aux_form["tags"])) if aux_form else None
             analytic.append(_synth_cell(f"futr_analytic:{key}", label, "required", [aux_part, inf], RULE_FUTR_ANALYTIC))
@@ -781,6 +903,10 @@ def verb_column(
         for cell in sections["futr_synthetic"]:
             if cell["form_state"].startswith("unresolved:") and analytic_ok:
                 cell["obligation"] = "optional"
+    for section, tense in VERB_SECTION_BLOCKS.items():
+        for cell in sections.get(section, []):
+            if (tense, cell["slot"].split(":", 1)[1]) in empty and not cell["form_state"].startswith("structurally"):
+                open_ulif_gap(cell)
     return {"aspect": aspect, "sections": sections, "withheld": withheld}
 
 
@@ -843,8 +969,6 @@ def nominal_layout(tags: str, stored: str) -> tuple[str, str] | None:
     if case is None:
         return None
     if stored == "noun" and "pron" in parts:
-        if "p" in parts and not any(g in parts for g in ("m", "f", "n")):
-            return case, "x"
         return case, "x"
     if stored in ("adj", "numr") and any(tag in parts for tag in ("m", "f", "n", "p")):
         return case, next(tag for tag in ("m", "f", "n", "p") if tag in parts)
@@ -873,6 +997,8 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
     Returns `{(case, col): {"loc_main": set[str], "loc_po": set[str], "prep_phrases": [(prep, stressed_phrase, bare_word)]}}`.
     Covers locative «на/у Льво́ві, по Льво́ву» / «на/у мо́рі, по мо́рю» and oblique pronoun pairs
     «себе́, до́ себе», «себе́, на се́бе», «мене́, до ме́не», «тебе́, до те́бе».
+    A cell that the table prints empty is `{"empty": True}` (see `ulif_page_rows`), but not in a column without
+    any form: whether the noun has a plural is for `noun_number` to say.
     """
     if not isinstance(page, dict):
         return {}
@@ -897,8 +1023,10 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
     else:
         col_keys = [ULIF_COL_MAP.get(h, "x") for h in hdr0[1:]]
 
+    printed = ulif_page_rows(page)
+    live = set()
     out: dict[tuple[str, str], dict[str, Any]] = {}
-    for row in rows[data_start:]:
+    for number, row in enumerate(rows[data_start:], start=data_start):
         if not isinstance(row, list) or len(row) < 2:
             continue
         case_code = ULIF_CASE_MAP.get(str(row[0]).replace("\xa0", " ").strip().casefold())
@@ -908,7 +1036,11 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
             col = col_keys[idx] if idx < len(col_keys) else "x"
             cell_txt = str(raw_cell).replace("\xa0", " ").strip()
             if not cell_txt:
+                if number < len(printed) and idx + 1 < len(printed[number]):
+                    out[(case_code, col)] = {"empty": True}
                 continue
+            if VOWELS & set(cell_txt):  # not the «</» that a cut inside a tag leaves
+                live.add(col)
             parts = [p.strip() for p in cell_txt.split(",") if p.strip()]
             loc_main: set[str] = set()
             loc_po: set[str] = set()
@@ -948,7 +1080,7 @@ def parse_ulif_paradigm_conditions(page: dict[str, Any] | None) -> dict[tuple[st
                     "prep_phrases": prep_phrases,
                     "bare_readings": bare_readings,
                 }
-    return out
+    return {key: info for key, info in out.items() if key[1] in live}
 
 
 def _apply_source_conditions_and_norms(
@@ -963,7 +1095,6 @@ def _apply_source_conditions_and_norms(
     """Apply ULIF prepositional conditions and narrow documented Правопис 2019 §§ 109, 111 resolutions."""
     # 1. Правопис 2019 § 111 vs УЛІФ on neuter locative of цей / оцей (цьо́му / оцьо́му).
     if teaching == "pron" and column == "n" and case == "v_mis":
-        norm_reading = DEM_NEUT_LOC_NORM.get((lemma.lower(), ""))
         for item in items:
             expected = DEM_NEUT_LOC_NORM.get((lemma.lower(), item["plain"].lower()))
             if not expected:
@@ -986,7 +1117,6 @@ def _apply_source_conditions_and_norms(
                         ),
                     },
                 }
-        _ = norm_reading
 
     if not cond_info:
         return items
@@ -1123,6 +1253,7 @@ def nominal_table(
     # Only nouns have genuine Ukrainian vocative forms; adjectives, ordinals, and pronouns do not.
     cases_for_pos = CASES if teaching == "noun" else tuple(c for c in CASES if c[0] != "v_kly")
     ulif_conds = parse_ulif_paradigm_conditions(ulif_page)
+    same_entry = teaching == "adj" or (teaching == "noun" and same_noun(getattr(stress, "binding", {}), forms))
     table: dict[str, list[dict[str, Any]]] = {}
     for column in columns:
         rows = []
@@ -1134,15 +1265,8 @@ def nominal_table(
                     continue
                 items.append(form_item(form, stress, condition=condition(form, raw)))
             lemma_key = str(getattr(stress, "lemma", None) or (forms[0].get("lemma") if forms else "") or "")
-            items = _apply_source_conditions_and_norms(
-                lemma_key,
-                teaching,
-                column,
-                case,
-                items,
-                ulif_conds.get((case, column)) or (ulif_conds.get((case, "x")) if len(columns) == 1 else None),
-                stress,
-            )
+            cond_info = ulif_conds.get((case, column)) or (ulif_conds.get((case, "x")) if len(columns) == 1 else None)
+            items = _apply_source_conditions_and_norms(lemma_key, teaching, column, case, items, cond_info, stress)
             obligation = "optional" if case == "v_kly" else "required"
             absent = (
                 "pronoun_no_nominative"
@@ -1157,22 +1281,74 @@ def nominal_table(
                 )
                 else None
             )
-            rows.append(
-                make_cell(
-                    f"{column}:{case}",
-                    label,
-                    obligation,
-                    items,
-                    absent=absent,
-                    unresolved="required_form_missing" if obligation == "required" else "omitted",
-                )
+            # Nominative and genitive of the first column tie the two entries together: never relaxed.
+            tied = column == columns[0] and case in ("v_naz", "v_rod")
+            free = obligation == "required" and not tied and same_entry
+            if free:
+                items = with_ulif_forms(items, stress, raw[0]["tags"] if raw else "", withheld)
+            cell = make_cell(
+                f"{column}:{case}",
+                label,
+                obligation,
+                items,
+                absent=absent,
+                unresolved="required_form_missing" if obligation == "required" else "omitted",
             )
+            if free and items and (cond_info or {}).get("empty"):
+                open_ulif_gap(cell)
+            # ULIF prints an empty article for «ніхто»: «нікім» stays unstressed beside «ніко́му», which has a source.
+            states = {item["stress"]["state"] for item in items}
+            if teaching == "pron" and not tied and states == {"marked", "unresolved:ulif_entry_unparsed"}:
+                open_ulif_gap(cell)
+            rows.append(cell)
         table[column] = rows
     return {
         "columns": [{"key": key, "label": NOMINAL_COLUMNS[key]} for key in columns],
         "cells": table,
         "withheld": withheld,
     }
+
+
+def same_noun(binding: dict[str, Any], forms: list[dict[str, Any]]) -> bool:
+    """The bound ULIF label is a noun of the gender and animacy of the VESUM entry.
+
+    «Бик» the animal and «бик» the pier differ only in the accusative; «кохана» is bound to an adjective.
+    """
+    from .compiler import label_facts
+
+    facts = label_facts(str(binding.get("label") or ""))  # an adjective's label prints no gender
+    parts = {part for form in forms for part in tag_parts(form["tags"])}
+    return facts["gender"] in parts and facts["anim"] == ("anim" in parts)
+
+
+def ulif_plural_cells(readers: Any, binding: dict[str, Any], forms: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The plural column of the bound ULIF noun entry, for a VESUM entry without plural forms («лютий», the month).
+
+    Empty when it is another noun, when the bound entries differ, when VESUM marks one of the forms (rare,
+    archaic, bad), or when our copy may be cut off: a case is missing, or the last one, the vocative, is not
+    the nominative again as in every Ukrainian plural.
+    """
+    if readers is None or binding.get("state") != "bound" or not same_noun(binding, forms):
+        return []
+    columns = [
+        [row for row in readers.ulif_forms(entry) if isinstance(row.get("tags"), list) and "p" in row["tags"]]
+        for entry in binding.get("ulif_entry_ids") or [binding["ulif_entry_id"]]
+    ]
+    if len({tuple((row["stressed"], *row["tags"]) for row in rows) for rows in columns}) != 1:
+        return []
+    printed = {case: {row["form"].lower() for row in columns[0] if case in row["tags"]} for case, _ in CASES}
+    marked = {form["form"].lower() for form in forms if "p" in tag_parts(form["tags"]) and nonstandard(form["tags"])}
+    if not all(printed.values()) or printed["v_kly"] != printed["v_naz"] or marked & set().union(*printed.values()):
+        return []
+    return [
+        make_cell(
+            f"p:{case}",
+            label,
+            "optional" if case == "v_kly" else "required",
+            [ulif_form_item(row) for row in columns[0] if case in row["tags"]],
+        )
+        for case, label in CASES
+    ]
 
 
 PHRASE_TOKEN_RE = re.compile(r"([А-Яа-яЄєІіЇїҐґ'’ʼ-]+)")

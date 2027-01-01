@@ -9,8 +9,8 @@ Implements Requirements 1 and 2 of #14568:
 2. Matches the unmatched ULIF names offline via principled lexicographic variant rules
    (punctuation/dash/apostrophe, Ukrainian euphony including word-initial ``у-``/``в-``,
    structured headword-formula expansion of ``[...]``, ``(...)``, ``/`` aspect pairs,
-   ``;`` clauses, sub-variant headwords, and guarded word-order permutations), plus
-   already-saved ULIF ``div.p_cl`` texts, leaving a minimal, honest open fetch list.
+   ``;`` clauses, sub-variant headwords, and guarded word-order permutations). A saved
+   ULIF ``div.p_cl`` text always goes first; what has neither text stays open.
 """
 
 from __future__ import annotations
@@ -679,6 +679,49 @@ def match_all_ulif_idioms(
         bow = tuple(sorted(ne.split()))
         valid_bow = len(bow) >= 2 and any(len(t) >= 3 for t in bow)
 
+        # ULIF's own text goes before the 2003 text, which is joined by name only.
+        # Tier 8: ULIF's saved first-idiom div.p_cl
+        if key in corpus.first_entry_texts:
+            u_ent = corpus.first_entry_texts[key]
+            u_art = parse_idiom_article(
+                u_ent.clean_text,
+                source_id=ULIF_SOURCE_ID,
+                source_citation=ULIF_CITATION,
+                known_headwords=(display_name, u_ent.option_value),
+            )
+            records[key] = MatchedIdiomRecord(
+                idiom_key=key,
+                display_name=display_name,
+                match_tier="8_ulif_saved_first_entry",
+                source_id=ULIF_SOURCE_ID,
+                source_citation=ULIF_CITATION,
+                articles=[u_art],
+                ulif_response_sha256=u_ent.response_sha256,
+            )
+            tier_counts["8_ulif_saved_first_entry"] += 1
+            continue
+
+        # Tier 9: Newly fetched from ULIF (if provided)
+        if key in fetched:
+            clean_txt, resp_sha = fetched[key]
+            u_art = parse_idiom_article(
+                clean_txt,
+                source_id=ULIF_SOURCE_ID,
+                source_citation=ULIF_CITATION,
+                known_headwords=(display_name,),
+            )
+            records[key] = MatchedIdiomRecord(
+                idiom_key=key,
+                display_name=display_name,
+                match_tier="9_ulif_fetched",
+                source_id=ULIF_SOURCE_ID,
+                source_citation=ULIF_CITATION,
+                articles=[u_art],
+                ulif_response_sha256=resp_sha,
+            )
+            tier_counts["9_ulif_fetched"] += 1
+            continue
+
         # Tier 1: Exact 2003 word match
         if key in fraz_index.by_exact_word:
             arts, rids = _pick_articles(fraz_index.by_exact_word[key], fraz_index)
@@ -781,48 +824,6 @@ def match_all_ulif_idioms(
                 fraz_row_ids=rids,
             )
             tier_counts["7_word_order_formula"] += 1
-            continue
-
-        # Tier 8: Already present in ULIF's own saved first-idiom div.p_cl!
-        if key in corpus.first_entry_texts:
-            u_ent = corpus.first_entry_texts[key]
-            u_art = parse_idiom_article(
-                u_ent.clean_text,
-                source_id=ULIF_SOURCE_ID,
-                source_citation=ULIF_CITATION,
-                known_headwords=(display_name, u_ent.option_value),
-            )
-            records[key] = MatchedIdiomRecord(
-                idiom_key=key,
-                display_name=display_name,
-                match_tier="8_ulif_saved_first_entry",
-                source_id=ULIF_SOURCE_ID,
-                source_citation=ULIF_CITATION,
-                articles=[u_art],
-                ulif_response_sha256=u_ent.response_sha256,
-            )
-            tier_counts["8_ulif_saved_first_entry"] += 1
-            continue
-
-        # Tier 9: Newly fetched from ULIF (if provided)
-        if key in fetched:
-            clean_txt, resp_sha = fetched[key]
-            u_art = parse_idiom_article(
-                clean_txt,
-                source_id=ULIF_SOURCE_ID,
-                source_citation=ULIF_CITATION,
-                known_headwords=(display_name,),
-            )
-            records[key] = MatchedIdiomRecord(
-                idiom_key=key,
-                display_name=display_name,
-                match_tier="9_ulif_fetched",
-                source_id=ULIF_SOURCE_ID,
-                source_citation=ULIF_CITATION,
-                articles=[u_art],
-                ulif_response_sha256=resp_sha,
-            )
-            tier_counts["9_ulif_fetched"] += 1
             continue
 
         # Still open: record honestly with reason

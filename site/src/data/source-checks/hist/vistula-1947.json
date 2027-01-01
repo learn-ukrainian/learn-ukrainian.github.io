@@ -588,6 +588,20 @@
       "of": 590,
       "text": "ada8a00b",
       "faults": []
+    },
+    {
+      "page": "hist/vistula-1947",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 590,
+      "text": "aa0c195a",
+      "ids": "94925e52",
+      "faults": []
     }
   ],
   "sentences": {
@@ -608,7 +622,7 @@
     "sections 9": "dfa589d8 9b799ed6 2098c533 db3fbe69 da92015b 7ef3e671 5897df3b 1261f738 d3c6f8c0 c82b870d 889bc278 37368529 c99554d7 9c224a63 639c84e6 471c6cd8 dad80395 cb3679ef ab60f597 ede78b3b 3dfb90ee 221422e3 a4d95d45 56db52f2 981b1ddc 496a0e2c c2da63dc a243314d b93aed34 7857ebaf",
     "sections 10": "2425a052 60d96d52 3be9550d 83a691c8 e98508ba cebf1bab 5061569c 39715a4f 9353eea1",
     "sections 11": "27b70a41 51fdd1d2 ec68d1c8 2e859116 ec881bec 29c6ec0b af78b70b 5df70687 d1ecf140 de42a370 e464017a 3efe4c2b 16f7a627 a47aec44 acc2e901 86be2d53 eb79aa3f f35be01e 28811ac3 0ce403ce 02173e24 3f1c81b2 489831df e7a3a97a d3c239cd b3861ce9 76d78b99 fd5c04c1 26d78176 bb7ad934 1d28fc86 46432be4",
-    "sections 12": "aaf8a968 82547938 70fcbad0 06f7a96b 79cc7b7d 2c9ca43e 38c67143 f82d5016 9f79482f 635a206d c819967c 4c711273 2fea180b 064ae429 4d6cf126",
+    "sections 12": "94925e52 82547938 70fcbad0 06f7a96b 79cc7b7d 2c9ca43e 38c67143 f82d5016 9f79482f 635a206d c819967c 4c711273 2fea180b 064ae429 4d6cf126",
     "sections 13": "be9bba39 d5fe5685 e7e5bd2f e0c35342 979f02e4 7275938b aded8590 c5356124 8fac36dc 14ca45a1 a6cbafb7 d4c73395",
     "sections 14": "9ff337c8 d009c317 1c9be4b3 9fdcfdc5 8a27e41b a58da6b4 7efdbdc5 dd8d7d31 3cdedc08 527a93be 963f4937 e25b5814 6f16b3e4 7c651e9a 81e4595a 667879e5 6f7a3e2a 771b53b6 fad6e28a eb6d7905 fe3f86da 92bf173d eb90a1ac 3b965929 7ff95cf5 5da34cdb 500d0c98 a05b76c0 c7927c72 2b6995a8 4744f9b0 cf14c4e1 d97de86a a28c0b54 db1a9e0c f2959d73 acfd5b75 99226af4 10099e05 0ccac206",
     "sections 15": "d24ac33b 766cbce8 e1c3e732 bc57f187 1a363ca5 1f6984ce 5e5e45f2 2074a8ef 5b2b15b2 2c0ada25 e9b2e8ca 63d31755 7b90c15e b2b04bab b904ee97 28f08766 6bb2dea7 3751dc8a 2d19df80 222e5ef8 d35df890 4dcead75 cd1b767c c322694a 3b4cd9d0 d59ec6ef a99a4cfb 8c77388e 27b9fbf6 1ee213e3 c42f4fda 8ba2162b 38322ff7 b6716dae 0553db6e 217ed200 45db7edd 51be7eaa 0e8f9ca0",

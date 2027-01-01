@@ -1,0 +1,314 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "86778f4c8ebff9b71ce3a6ab9ece076cbfff0352d7bdaed0ce8edbd79ffb3969",
+  "review_sha256": "8d35d49d376404cab720444f83ab5b63dca1bc5694945c26620072b473724c7d",
+  "carry_over": {
+    "from": "2026-12-16-approve-t1.json",
+    "from_sha256": "e93d72d6aef782b501b3b6d75046634af5890c1faa70f613b01c34920e77d393",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {
+    "wc_7tr205s0754y": {
+      "word": "старший",
+      "entry": 372439,
+      "sense_id": "s1",
+      "definition_sha256": "2c9643033be13e43c1407f2e7a87b5e64b407f91d36562b191ba8f5f5bc787c2",
+      "meaning_form_link_sha256": "b7e9b810d22c19d81e5b3a2c85f6e24f7fea4d295b3d8858600a511d4dae6c9e",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Ви пішли зі старшим братом на виставу.",
+          "passage": {
+            "table": "textbooks",
+            "id": 85590,
+            "span": [
+              505,
+              543
+            ],
+            "chunk_sha256": "fef18fbd17423148c693e95359825a76cc0cc9b11ccc373a79ec065894ded860"
+          },
+          "value_sha256": "2da91713b0d9704ed23381092df75a4ad33db6b406187d8260c05787208325ea"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_a3q7pdg0vj7m": {
+      "word": "ніколи",
+      "entry": 239396,
+      "sense_id": "s1",
+      "definition_sha256": "e69250810a162538a3dced86e89a9dacda3fe88181076eb0af7a141f785768ab",
+      "meaning_form_link_sha256": "9256b7a3c2eeebc047bec0d0e979f4419c5f94f3e77665dcb50dedae059c1c34",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я ніколи нікого не боявся!",
+          "passage": {
+            "table": "textbooks",
+            "id": 67825,
+            "span": [
+              2,
+              28
+            ],
+            "chunk_sha256": "b57a9f78ca80c214aa1b86fabb6dd60707a45981895bb53fe1a5b17cb04b7338"
+          },
+          "value_sha256": "2b5832028e09fad6fce11560b34fce11832848f656c8855245e8801ec00dcdf0"
+        }
+      ]
+    },
+    "wc_j6hbwb1yvcka": {
+      "word": "музика",
+      "entry": 208893,
+      "sense_id": "s1.1",
+      "definition_sha256": "374aad30f99f63671a06ffc7d1293d471046d120c23b5005b9566a88dddeb7cf",
+      "meaning_form_link_sha256": "c6a8c96df565ed204ca841cdd3bf308a3d59a857fd5b1cd1047b2aecc4f10b56",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "У мультфільмах багато музики.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80210,
+            "span": [
+              367,
+              396
+            ],
+            "chunk_sha256": "3a92735c0391dc5e84e2578535142ce9e6435732da1b89a1111ead0ad4aab6e5"
+          },
+          "value_sha256": "da19885506ee12b9fb0cbc65c70863bb4ffd7c9407772d2c0e0f1e8bf4652c27"
+        }
+      ]
+    },
+    "wc_j85wq35vnds3": {
+      "word": "обід",
+      "entry": 243409,
+      "sense_id": "s2",
+      "definition_sha256": "fd9286e9121554fce27b4e67d568d5f0a3097951935cef1f5097d5676021c0fd",
+      "meaning_form_link_sha256": "f8d0aa4e1dc1c1275d8d587a2b550d8b41c11a28c414e8a1d70055450ca42ad6",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Дя́кую за смачни́й обі́д.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56491,
+            "span": [
+              32,
+              57
+            ],
+            "chunk_sha256": "19c6a024a51329939f164045041812ee78adb0a75034f3cb724d0ef8e188548e"
+          },
+          "value_sha256": "bf779954eca4f9b31fc24aaa2a165fd128c7c7ad4aa55867d08cee259cb32773"
+        },
+        {
+          "text": "Мамо, я допоможу тобі приготувати обід.",
+          "passage": {
+            "table": "textbooks",
+            "id": 100222,
+            "span": [
+              1330,
+              1369
+            ],
+            "chunk_sha256": "bb09a30765f26f645acd362fb4c9038fdc427d0e764002126c29ab16b3b79dbc"
+          },
+          "value_sha256": "0c8230ac94037c050d7691a2bf0a5fe5985903be5af677e6fe22d717dde9cd3f"
+        }
+      ]
+    },
+    "wc_jkpwb90mg592": {
+      "word": "типовий",
+      "entry": 386490,
+      "sense_id": "s2",
+      "definition_sha256": "104386a051c639e57494e20e26426856154369fed702f69c5dc65b513ca71872",
+      "meaning_form_link_sha256": "50da896f7ebfdd3b89ae4073f273d69b5ebfa42e59d93e30a121798db2661677",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Одного разу — це типовий початок якоїсь історії чи казки.",
+          "passage": {
+            "table": "textbooks",
+            "id": 53324,
+            "span": [
+              460,
+              517
+            ],
+            "chunk_sha256": "1c4aed884d86ba47755d5a92554bd5342e658afeac3d865d69420113f890299d"
+          },
+          "value_sha256": "8c65c664e4b54e2d06d6a1ce20d970e66ee7f893cc1051539132d3d911d8700a"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_jz7kgbr5tpbx": {
+      "word": "сім'я",
+      "entry": 359284,
+      "sense_id": "s1",
+      "definition_sha256": "27454f73bfbb3a7ded28751132d8ae4eeb63033d39a5adc77a897a576cc85030",
+      "meaning_form_link_sha256": "970ee53a4974fa1088d781156ed7aec958d8b60549731f9be739f6701dd7f82b",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Люблю, коли вся сім’я збирається разом.",
+          "passage": {
+            "table": "textbooks",
+            "id": 52662,
+            "span": [
+              1347,
+              1386
+            ],
+            "chunk_sha256": "519fdd8590f1d5af9776e93c61eb22ba9a090a239ba2a0c0325eac0d5f253a65"
+          },
+          "value_sha256": "27bcf0ed89c640a9525e04326dd3e347bfbfa5d2974751836fe754e4376d25c3"
+        },
+        {
+          "text": "Міжнародний день сім’ї святкують 15 травня.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80781,
+            "span": [
+              710,
+              753
+            ],
+            "chunk_sha256": "c664a27c34a100978af50b6e8b5528453c6e1255541bc2f5b7e7f9f943d87582"
+          },
+          "value_sha256": "81e7e2dc725ecb91505c0428511c319586f2c62c589e6a809a15ad84d2ad7742"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_q3a3vqef00h0": {
+      "word": "українець",
+      "entry": 397247,
+      "sense_id": "s1",
+      "definition_sha256": "bc090f91efe64aea823363d72645a3880dc19cfb5fb08602132db712d851e6d0",
+      "meaning_form_link_sha256": "d5ad69bf4367a728d9f33bb316ef1d97b78d7b8848f9babe8f4a06bbc6cb6b92",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Мій та́то — украї́нець.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56608,
+            "span": [
+              55,
+              78
+            ],
+            "chunk_sha256": "ca886e56d2c1a876cf39ceb0456c2b3a22f91c12448053850a4ce57b4c8274fc"
+          },
+          "value_sha256": "0eeff4de6c38569e578b145cee7d69870b2aadbf17ae553872ff579bde89c367"
+        },
+        {
+          "text": "Її́ чолові́к — украї́нець.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56670,
+            "span": [
+              60,
+              86
+            ],
+            "chunk_sha256": "3f8ee3cb32682f1374b99004b8bb837c8aaf77a0b274dd0eac0e55104a3e80bb"
+          },
+          "value_sha256": "732638d66a87e9d3216e3509bc57e71e07186ad96c4b0c7ed073bf6ab914062c"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_xb698cjjgde9": {
+      "word": "ніде",
+      "entry": 239203,
+      "sense_id": "s1",
+      "definition_sha256": "00ccad96be8d311f4619b913c89e474e414b231b785d964ac493a5c6c64df02c",
+      "meaning_form_link_sha256": "56faa71a83e46e5cee5320c082d2e20ae8176136c8fa9d32d1487050860d9bcf",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Бабуся каже, що таких яблук ніде немає.",
+          "passage": {
+            "table": "textbooks",
+            "id": 82691,
+            "span": [
+              217,
+              256
+            ],
+            "chunk_sha256": "c4ffbd65ab653043e73e734437e4fe36a8818575e5360267f107be42e5f3b7bf"
+          },
+          "value_sha256": "37142fd92270380a2a9a0eb21b9e29b2e439b4e7bb17743dfde7e65eff4edc37"
+        }
+      ]
+    }
+  },
+  "bindings": {}
+}

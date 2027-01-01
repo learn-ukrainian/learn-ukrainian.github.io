@@ -1,11 +1,21 @@
 /**
  * Loader and fail-closed source validator for rebuilt A1 v9 word cards
- * served at `/lexicon/a1/<slug>/`.
+ * served at `/lexicon/a1/<slug>/`, one page for each spelling (identity.md §0).
  */
 
 import rawSiteCards from '../../data/a1-v9-word-cards.json';
 
+/** The export writes this file only when it was given the idiom build. Without it no card may name an idiom. */
+const [rawIdioms] = Object.values(
+  import.meta.glob<unknown>('../../data/a1-v9-word-idioms.json', { eager: true, import: 'default' }),
+);
+
 export const A1_V9_SITE_CARDS_SCHEMA = 'a1-v9-site-cards.v1';
+export const A1_V9_SITE_IDIOMS_SCHEMA = 'a1-v9-site-idioms.v1';
+/** A card may have hundreds of idioms, an idiom a hundred variants: the page shows the first ones and the number. */
+const IDIOMS_SHOWN = 10;
+const VARIANTS_SHOWN = 10;
+const TATOEBA_LICENSE = 'CC BY 2.0 FR';
 export const A1_V9_ROUTE_PREFIX = '/lexicon/a1/';
 
 const ALLOWED_DICTIONARY_TABLES = new Set([
@@ -13,6 +23,8 @@ const ALLOWED_DICTIONARY_TABLES = new Set([
   'sum20_mirror_articles',
   'slovnyk_me_entries',
 ]);
+/** ULIF does not print this slot: an optional form is shown unmarked with a note, a required one is refused. */
+export const A1_V9_STRESS_NOT_ATTESTED = 'unresolved:ulif_slot_omitted';
 const SHA256_RE = /^[0-9a-f]{64}$/;
 
 export class A1V9SiteCardError extends Error {
@@ -25,10 +37,12 @@ export class A1V9SiteCardError extends Error {
 export interface A1V9FormItem {
   plain: string;
   display: string;
-  origin: 'vesum' | 'synthesized';
+  origin: 'vesum' | 'synthesized' | 'ulif';
   stress_state: string;
   stress_evidence: string[];
   vesum_form_id?: number;
+  /** The row of the bound ULIF table, for a form that VESUM does not have at this entry. */
+  ulif_form_id?: number;
   rule?: string;
   condition?: string;
 }
@@ -36,6 +50,8 @@ export interface A1V9FormItem {
 export interface A1V9TableCell {
   state: 'attested' | 'synthesized' | 'absent' | 'empty';
   forms: A1V9FormItem[];
+  /** Exported only for a cell that holds a form without an attested stress. */
+  obligation?: string;
 }
 
 export interface A1V9TableRow {
@@ -51,8 +67,26 @@ export interface A1V9ParadigmTable {
   rows: A1V9TableRow[];
 }
 
+/** The one harder word of a sentence, with its dictionary meaning. */
+export interface A1V9MarkedWord {
+  word: string;
+  /** The sentence in pieces: every second piece is the marked word. */
+  text_parts: string[];
+  gloss: {
+    lemma: string;
+    definition: string;
+    definition_locator: string;
+    source_label: string;
+    /** The note («див. …») of an article that only points to `target`, the word that `definition` explains. */
+    pointer?: { text: string; target: string; source_label: string };
+  };
+}
+
 export interface A1V9Example {
   text: string;
+  above_level?: A1V9MarkedWord;
+  /** Only for a sentence from Tatoeba. Its number is `passage.id`. */
+  tatoeba?: { contributor: string; license: string };
   sense_id: string;
   source_label: string;
   attribution: string;
@@ -80,12 +114,23 @@ export interface A1V9OtherSense {
   definition_locator: string;
 }
 
+/** The word that a printed definition points to («Те саме, що …»), with the meaning found in its own article. */
+export interface A1V9MeaningReference {
+  target: string;
+  /** The word that is printed, where its own article only points on to `target`. */
+  via?: string;
+  number: number | null;
+  definition: string;
+  definition_locator: string;
+  definition_sha256: string;
+  source: { table: string; label: string; id: number };
+}
+
 export interface A1V9SiteCard {
   card_id: string;
   slug: string;
   headword: string;
   display_headword: string;
-  cefr: string;
   lesson: number | null;
   grammar: {
     pos: string | null;
@@ -118,6 +163,7 @@ export interface A1V9SiteCard {
       partition: string;
     };
     other_senses: A1V9OtherSense[];
+    reference?: A1V9MeaningReference;
   };
   examples: A1V9Example[];
   forms: {
@@ -150,6 +196,37 @@ export interface A1V9SiteCard {
       approved_by: { model: string; family: string; task: string };
     };
   };
+  /** Keys into the idioms document, the most used first, each with the ULIF entry that links it. */
+  idioms?: Array<{ key: string; entry: string }>;
+}
+
+/** One idiom: every variant to which its dictionary gives the same article. Stored once however many cards name it. */
+export interface A1V9Idiom {
+  /** The most used first, each with the ULIF entries of the cards it belongs to. */
+  variants: Array<{ text: string; entries: string[] }>;
+  articles: Array<{ note: string; senses: Array<{ number: number | null; note: string; text: string }> }>;
+  /** «вульг.», «лайл.» or «грубо», where the dictionary prints it. Such an idiom is counted but not shown. */
+  marks: string[];
+  source: string;
+}
+
+export interface A1V9IdiomsDoc {
+  schema: string;
+  sources: Record<string, { label: string; citation: string }>;
+  idioms: Record<string, A1V9Idiom>;
+}
+
+export interface A1V9CardIdioms {
+  total: number;
+  shown: Array<
+    Omit<A1V9Idiom, 'source' | 'variants'> & {
+      key: string;
+      /** The first variants that belong to this card, and how many there are. */
+      variants: string[];
+      variantTotal: number;
+      source: { label: string; citation: string };
+    }
+  >;
 }
 
 export interface A1V9SiteCardsDoc {
@@ -157,7 +234,31 @@ export interface A1V9SiteCardsDoc {
   decisions_dir: string;
   decision_files: string[];
   cards: A1V9SiteCard[];
+  linked_forms?: A1V9LinkedForm[];
+  /** Decided cards that lack a source. They have no page; the list is for the people who repair them. */
+  refused?: Array<{ card_id: string; word: string; reason: string }>;
 }
+
+/** An inflected form that shares its spelling with another entry. It is an alias, never a card. */
+export interface A1V9LinkedForm {
+  card_id: string;
+  slug: string;
+  word: string;
+  target_card_id: string;
+}
+
+/** Everything that is written the same way: one page, one section for each card. */
+export interface A1V9SpellingPage {
+  slug: string;
+  cards: A1V9SiteCard[];
+  linkedForms: Array<{ word: string; target: A1V9SiteCard }>;
+  /** By card ID, only for cards with an idiom to show. */
+  idioms: Record<string, A1V9CardIdioms>;
+}
+
+export const a1V9EntryAnchor = (card: A1V9SiteCard) => `entry-${card.card_id}`;
+export const a1V9EntryPath = (card: A1V9SiteCard) =>
+  `${A1_V9_ROUTE_PREFIX}${card.slug}/#${a1V9EntryAnchor(card)}`;
 
 function assertCondition(condition: unknown, reason: string): asserts condition {
   if (!condition) {
@@ -176,6 +277,16 @@ function isPositiveInt(value: unknown): value is number {
 function isSha256(value: unknown): value is string {
   return typeof value === 'string' && SHA256_RE.test(value);
 }
+
+/** A form after a preposition («до ме́не»), as ULIF prints it beside the bare form. */
+export const isA1V9PrepositionalForm = (item: A1V9FormItem) =>
+  item.origin === 'synthesized' && item.rule === 'ulif_prepositional_variant' && isNonEmptyString(item.condition);
+
+/** A form that only ULIF prints at this entry («лю́ті»): it names its row, and its stress comes from that row. */
+export const isA1V9UlifForm = (item: A1V9FormItem) =>
+  item.origin === 'ulif' &&
+  isPositiveInt(item.ulif_form_id) &&
+  item.stress_evidence.every((row) => row === `ulif_forms:${item.ulif_form_id}`);
 
 /** Validate that one exported A1 v9 card retains verified sources for every field. */
 export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
@@ -206,6 +317,12 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
     }
   }
 
+  validateMeaningAndExamples(card);
+  validateFormsAndProvenance(card);
+  return card;
+}
+
+function validateMeaningAndExamples(card: A1V9SiteCard): void {
   // Meaning and named dictionary source (#14025)
   const meaning = card.meaning;
   assertCondition(meaning && typeof meaning === 'object', 'meaning_source_missing');
@@ -221,6 +338,20 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
       isSha256(meaning.source.sha256),
     'meaning_source_missing',
   );
+
+  if (meaning.reference !== undefined) {
+    const { reference } = meaning;
+    assertCondition(
+      isNonEmptyString(reference?.target) &&
+        isNonEmptyString(reference.definition) &&
+        isNonEmptyString(reference.definition_locator) &&
+        isSha256(reference.definition_sha256) &&
+        ALLOWED_DICTIONARY_TABLES.has(reference.source?.table) &&
+        isNonEmptyString(reference.source.label) &&
+        isPositiveInt(reference.source.id),
+      'meaning_reference_source_missing',
+    );
+  }
 
   // Example provenance and independent approval
   assertCondition(Array.isArray(card.examples) && card.examples.length > 0, 'example_source_missing');
@@ -251,8 +382,36 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
         isNonEmptyString(ex.review.id),
       'example_review_missing',
     );
+    if (ex.passage.table === 'tatoeba') {
+      assertCondition(
+        isNonEmptyString(ex.tatoeba?.contributor) && ex.tatoeba.license === TATOEBA_LICENSE,
+        'tatoeba_credit_missing',
+      );
+    }
+    if (ex.above_level !== undefined) validateMarkedWord(ex.text, ex.above_level);
   }
+}
 
+function validateMarkedWord(text: string, marked: A1V9MarkedWord): void {
+  const { gloss, text_parts: parts } = marked;
+  assertCondition(
+    isNonEmptyString(gloss?.lemma) &&
+      isNonEmptyString(gloss.definition) &&
+      isNonEmptyString(gloss.definition_locator) &&
+      isNonEmptyString(gloss.source_label),
+    'marked_word_meaning_missing',
+  );
+  if (gloss.pointer !== undefined) {
+    const { text: note, target, source_label: source } = gloss.pointer;
+    assertCondition([note, target, source].every(isNonEmptyString), 'marked_word_pointer_missing');
+  }
+  assertCondition(
+    Array.isArray(parts) && parts.length >= 3 && parts.length % 2 === 1 && parts.join('') === text,
+    'marked_word_not_in_the_sentence',
+  );
+}
+
+function validateFormsAndProvenance(card: A1V9SiteCard): void {
   // VESUM forms and per-form stress sources
   const forms = card.forms;
   assertCondition(forms && typeof forms === 'object', 'forms_source_missing');
@@ -290,11 +449,18 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
           assertCondition(isNonEmptyString(item?.plain) && isNonEmptyString(item?.display), 'forms_source_missing');
           if (cell.state === 'attested') {
             attestedForms += 1;
-            assertCondition(item.origin === 'vesum' && isPositiveInt(item.vesum_form_id), 'forms_source_missing');
+            assertCondition(
+              (item.origin === 'vesum' && isPositiveInt(item.vesum_form_id)) ||
+                isA1V9PrepositionalForm(item) ||
+                isA1V9UlifForm(item),
+              'forms_source_missing',
+            );
           } else {
             assertCondition(item.origin === 'synthesized' && isNonEmptyString(item.rule), 'forms_source_missing');
           }
-          if (item.stress_state !== 'none') {
+          if (item.stress_state === A1_V9_STRESS_NOT_ATTESTED) {
+            assertCondition(cell.obligation === 'optional', 'form_stress_source_missing');
+          } else if (item.stress_state !== 'none') {
             assertCondition(
               item.stress_state === 'marked' &&
                 Array.isArray(item.stress_evidence) &&
@@ -334,8 +500,6 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
       prov.decision.picked_by.family !== prov.decision.approved_by.family,
     'decision_provenance_missing',
   );
-
-  return card;
 }
 
 /** Validate and load an `a1-v9-site-cards.v1` document. */
@@ -345,19 +509,72 @@ export function loadA1V9SiteCards(rawDoc: unknown = rawSiteCards): A1V9SiteCard[
   assertCondition(doc.schema === A1_V9_SITE_CARDS_SCHEMA, 'site_cards_schema_mismatch');
   assertCondition(Array.isArray(doc.cards) && doc.cards.length > 0, 'site_cards_empty');
 
-  const seenSlugs = new Set<string>();
-  const cards = doc.cards.map((raw) => {
+  const seenIds = new Set<string>();
+  return doc.cards.map((raw) => {
     const card = validateA1V9SiteCard(raw);
-    assertCondition(!seenSlugs.has(card.slug), `duplicate_site_slug:${card.slug}`);
-    seenSlugs.add(card.slug);
+    assertCondition(!seenIds.has(card.card_id), `duplicate_card_id:${card.card_id}`);
+    seenIds.add(card.card_id);
     return card;
   });
-  return cards;
 }
 
-export function a1V9StaticPaths(rawDoc: unknown = rawSiteCards) {
-  return loadA1V9SiteCards(rawDoc).map((card) => ({
-    params: { slug: card.slug },
-    props: { card },
-  }));
+/** The idioms that a card names, each with its meaning and its source, or the build stops. */
+function resolveIdioms(card: A1V9SiteCard, rawDoc: unknown): A1V9CardIdioms {
+  const doc = rawDoc as A1V9IdiomsDoc | undefined;
+  assertCondition(doc?.schema === A1_V9_SITE_IDIOMS_SCHEMA, 'idioms_doc_missing');
+  const all = card.idioms!.map(({ key, entry }) => {
+    const idiom = doc.idioms[key];
+    const source = doc.sources[idiom?.source ?? ''];
+    assertCondition(
+      idiom &&
+        Array.isArray(idiom.marks) &&
+        idiom.articles?.length > 0 &&
+        idiom.articles.every(({ senses }) => senses?.length > 0 && senses.every(({ text }) => isNonEmptyString(text))),
+      `idiom_meaning_missing:${key}`,
+    );
+    assertCondition(isNonEmptyString(source?.label) && isNonEmptyString(source.citation), `idiom_source_missing:${key}`);
+    const variants = (idiom.variants ?? []).filter(({ entries }) => entries.includes(entry)).map(({ text }) => text);
+    assertCondition(variants.length > 0 && variants.every(isNonEmptyString), `idiom_variant_missing:${key}`);
+    return { ...idiom, key, source, variants: variants.slice(0, VARIANTS_SHOWN), variantTotal: variants.length };
+  });
+  return { total: all.length, shown: all.filter(({ marks }) => marks.length === 0).slice(0, IDIOMS_SHOWN) };
+}
+
+/** One page for each spelling, in the same order whatever the order of the document. */
+export function a1V9SpellingPages(
+  rawDoc: unknown = rawSiteCards,
+  idiomsDoc: unknown = rawIdioms,
+): A1V9SpellingPage[] {
+  const cards = loadA1V9SiteCards(rawDoc);
+  const byId = new Map(cards.map((card) => [card.card_id, card]));
+  const pages = new Map<string, A1V9SpellingPage>();
+  const pageFor = (slug: string) => {
+    const page = pages.get(slug) ?? { slug, cards: [], linkedForms: [], idioms: {} };
+    pages.set(slug, page);
+    return page;
+  };
+  const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+  for (const card of cards) {
+    const page = pageFor(card.slug);
+    page.cards.push(card);
+    const idioms = card.idioms?.length ? resolveIdioms(card, idiomsDoc) : undefined;
+    if (idioms?.shown.length) page.idioms[card.card_id] = idioms;
+  }
+  for (const form of (rawDoc as A1V9SiteCardsDoc).linked_forms ?? []) {
+    const target = byId.get(form?.target_card_id);
+    assertCondition(isNonEmptyString(form?.slug) && isNonEmptyString(form?.word), 'linked_form_malformed');
+    assertCondition(target, `linked_form_target_missing:${form.card_id}`);
+    assertCondition(!byId.has(form.card_id), `linked_form_is_a_card:${form.card_id}`);
+    pageFor(form.slug).linkedForms.push({ word: form.word, target });
+  }
+  for (const page of pages.values()) {
+    page.cards.sort((a, b) => (a.lesson ?? Infinity) - (b.lesson ?? Infinity) || byText(a.card_id, b.card_id));
+    page.linkedForms.sort((a, b) => byText(a.target.card_id, b.target.card_id));
+  }
+  return [...pages.values()].sort((a, b) => byText(a.slug, b.slug));
+}
+
+export function a1V9StaticPaths(rawDoc: unknown = rawSiteCards, idiomsDoc: unknown = rawIdioms) {
+  return a1V9SpellingPages(rawDoc, idiomsDoc).map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }

@@ -1,0 +1,491 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "7a7fd8a28c8ed3aacd53f8aff165d624209949ef8257448b11f9edebd58def6e",
+  "review_sha256": "811ddd26496f05e79a728b996ff84c99e6ad1b702956573a7823aa7bb2b69e96",
+  "carry_over": {
+    "from": "2026-12-16-approve-m1.json",
+    "from_sha256": "59982681443629fc4ec243920f844cd0354a083570e0032da4e18e0186dfb308",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {
+    "wc_3w85wae3fyva": {
+      "word": "ніс",
+      "entry": 239613,
+      "sense_id": "s1",
+      "definition_sha256": "288081507d42f8902716d95731924e7c7bd1bb81ce6d16fa0e5f7b1a125eb7f1",
+      "meaning_form_link_sha256": "e1c5e7731825acd6b2bba85d83a98199f1ffe59bea05639de22f719c3fe074de",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "У не́ї мале́нький ніс.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56227,
+            "span": [
+              29,
+              51
+            ],
+            "chunk_sha256": "62ec111c0f5c9ed2ff6933093e6f2cadc57a4fbd158ada742967aab688b6e5ec"
+          },
+          "value_sha256": "4f7f65e817bc28b3e1d7271596d3f9d0f170e3a0dd7c5e1e8a8f7634a32dd81b"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_5fvqcbekewx7": {
+      "word": "прямо",
+      "entry": 325891,
+      "sense_id": "s1.2",
+      "definition_sha256": "f4d7ca62799493dac653474a266ac0e7466e59965cf0f36f14cd144d9b4b5be6",
+      "meaning_form_link_sha256": "dce704d17d0e82f1f7348266260b511bc264ed7a283b0d751f879dc1486f3995",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "Він пішо́в пря́мо.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56402,
+            "span": [
+              41,
+              59
+            ],
+            "chunk_sha256": "9bcf5d203d0175043c48b820d9cd7cdde718730169b299f6279ab0aa6b71d287"
+          },
+          "value_sha256": "04abb6379d11c85d2870b9e88e683fabe011a88312654f2245539285e5b2aeca"
+        }
+      ],
+      "pos": "adv"
+    },
+    "wc_5yxaqvnj9gpd": {
+      "word": "думати",
+      "entry": 106659,
+      "sense_id": "s2",
+      "definition_sha256": "a1da0352e16e32cc26c68e77417e5aa9bc89860555c9ff8395ac12186e855627",
+      "meaning_form_link_sha256": "dd7dd658d17f795758cb4a1e1bfdbc6801d45b8111ead38ada2ab812e2e99714",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "Я ду́маю про цю ді́вчину.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115199,
+            "span": [
+              729,
+              754
+            ],
+            "chunk_sha256": "6fa1dd4cf31d690f7e4cf34a28d668abb6e2cfa9544883d401bf8b918ec701d7"
+          },
+          "value_sha256": "7f5c3712eb8407933123d2a3007fe6e8c9b82b763ae4ba717d3789403483a023"
+        }
+      ],
+      "pos": "verb"
+    },
+    "wc_7wm7xzhs7kw6": {
+      "word": "фото",
+      "entry": 408390,
+      "sense_id": "s1",
+      "definition_sha256": "66df1385a281d01e1f36da2434692c99497627e9ad33459034e0ca21857b5a02",
+      "meaning_form_link_sha256": "991260090d3dca5f409f8da9b79cd423b99dbf3610f0d24d1c29d646ec0545a1",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "Покажі́мо сестрі́ фо́то.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115257,
+            "span": [
+              1634,
+              1658
+            ],
+            "chunk_sha256": "c82b03ec7a9d537995d68d0747d1b8ad1bbb3d3b6246ed8a52b943e6c96bfcf3"
+          },
+          "value_sha256": "4e632074e9aad5ec6139524a8fe5daf40e2cafd2b1c81887999181c5e777b0a2"
+        }
+      ],
+      "cross_reference": {
+        "target": "фотографія",
+        "source": "sum20_mirror_articles",
+        "id": 150027,
+        "sense_number": 2,
+        "locator": "sum20_mirror_articles:150027 [677:744]",
+        "definition_sha256": "4c9d489d263bfd81fe53cce9c6fc11831b752cbaebec4c7fd1bff3d7e0870b60"
+      }
+    },
+    "wc_azwgd9eny619": {
+      "word": "який",
+      "entry": 436952,
+      "sense_id": "s1",
+      "definition_sha256": "ce714ebbfb717f4b62a612f2f2ce67bd5e4d62e80b848c90f7fb86e3eea7ae19",
+      "meaning_form_link_sha256": "dc3605b3a5653584c34405f7035864f7d038cc7a43776cf553f4a24f52f9e333",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "Яки́й у вас ро́змір?",
+          "passage": {
+            "table": "textbooks",
+            "id": 51674,
+            "span": [
+              808,
+              828
+            ],
+            "chunk_sha256": "a68423feb97daf04bb6136cafb07e18984fe7e98cf8d12650bd07be1d90154ae"
+          },
+          "value_sha256": "78821453ccfce6f66819d13f44bf2a7d51b4fd4a58a9ce374b23062fd0f3cf72"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_c7cex1mjjq4p": {
+      "word": "дев'ять",
+      "entry": 89745,
+      "sense_id": "s1.1",
+      "definition_sha256": "6c9e220e1685cac5aa9f2b37a48ee0399b7d03c44cdc02bb8cac6fda0ad590c6",
+      "meaning_form_link_sha256": "5c6cb67c70adcfd68d1671dd0b3242be3b5a0d266bf6f508cfc215fdd76ee950",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "Мені́ два́дцять де́в’ять.",
+          "passage": {
+            "table": "textbooks",
+            "id": 51874,
+            "span": [
+              178,
+              203
+            ],
+            "chunk_sha256": "b7edc7d6533eefd04331183e517de2ebf5e2a1cd1efe85ff6412e8fa3817d7ee"
+          },
+          "value_sha256": "ce1d08187fdd334d462435e4b3fd0f42cc18a95c6af8524bb9c6461594198eae"
+        },
+        {
+          "text": "Моєму батькові сімдесят два, мамі шістдесят дев'ять.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 34096,
+            "span": [
+              24,
+              76
+            ],
+            "chunk_sha256": "0ee18a435ae180f1beb692cbb5de6cba58c9fea33a0e5930ce1699599de7ad45"
+          },
+          "value_sha256": "66028b02e21d4d69c905942e977f71eb34b11c534a456271534ef5356d247c10"
+        }
+      ],
+      "pos": "numr"
+    },
+    "wc_chwww2prgv02": {
+      "word": "бабуся",
+      "entry": 14322,
+      "sense_id": "s1",
+      "definition_sha256": "002764fce36dd69342f872f0fa209a2e73e68ef20298b94ab262571dc44bc5df",
+      "meaning_form_link_sha256": "7dd59ad1bd8765e80699bf333db2587d8f24755a02389b694052379f014bf29d",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "Мої́ бабу́ся і діду́сь — пенсіоне́ри.",
+          "passage": {
+            "table": "textbooks",
+            "id": 51485,
+            "span": [
+              1014,
+              1051
+            ],
+            "chunk_sha256": "6809381a6ffe7cc38f6bce19399c83d5d54168a38575e3530970a56d72e9cbe1"
+          },
+          "value_sha256": "a93e0a2ef57f720204f32111c25d50e5ae4fb2ffeb6dd4e8d28c45150b048557"
+        },
+        {
+          "text": "У моє́ї бабу́сі є коро́ва.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56081,
+            "span": [
+              18,
+              44
+            ],
+            "chunk_sha256": "ee3c01131b2de058456b9846a19f1a33a57b1b549323f0130c16dc2148e66c5b"
+          },
+          "value_sha256": "0932625e6c1db1ddd3dd1c1f39c8a8ca0acb941fdd906b3bbcde813d2453ca9a"
+        }
+      ],
+      "pos": "noun",
+      "cross_reference": {
+        "target": "баба",
+        "source": "sum20_mirror_articles",
+        "id": 4238,
+        "sense_number": 1,
+        "locator": "sum20_mirror_articles:4238 [22:45]",
+        "definition_sha256": "75e543a4b75b29956043f8125df8f2dcb932f108a85cfe9f7e95348e3cc3b600"
+      }
+    },
+    "wc_me4acgqdzfja": {
+      "word": "причина",
+      "entry": 316694,
+      "sense_id": "s2",
+      "definition_sha256": "aca0ad8b6b1b044ade07c84c3ce0d9b3a933b8bbb21b67a863446d72106e54c8",
+      "meaning_form_link_sha256": "af28a801900d9d76dc3c23e52a8e37ef7116fa4129f3b709c5e7c149d35300aa",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "У ме́не на це дві причи́ни.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56384,
+            "span": [
+              29,
+              56
+            ],
+            "chunk_sha256": "ab6c4e9178a50aa77cd0a1de43d64f6fcdbe2e831dac1c784197c301b3d705b3"
+          },
+          "value_sha256": "488e735a87839758547b9180a74165b3c1b89e3a1fde524e30a6a13a0162baba"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_nyb2hw5v8fpn": {
+      "word": "ні",
+      "entry": 239112,
+      "sense_id": "s1",
+      "definition_sha256": "b3c2ba77c20cfb2c1933f279b67fcc607a685598cde566e86354ae18b11eaac2",
+      "meaning_form_link_sha256": "4720d259d5d8b304e773750f53f67ef155f134e3397e86a24667dd3ca169d238",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "Ні, це не моя мама!",
+          "passage": {
+            "table": "textbooks",
+            "id": 67827,
+            "span": [
+              141,
+              160
+            ],
+            "chunk_sha256": "862eab57781013abddcaa3c256fac24249a6f3be211011b4362d8d745710d0ab"
+          },
+          "value_sha256": "fbf5b737627683db2a876cb3637efbe75a0dd4c6d90e1c63d772c323285a4714"
+        },
+        {
+          "text": "Ні, ти ще не готовий.",
+          "passage": {
+            "table": "textbooks",
+            "id": 74834,
+            "span": [
+              1342,
+              1363
+            ],
+            "chunk_sha256": "6a2dbe8785ab8ee67e145cd4117b710a4770db1431cfd2dc49260e657fc9086a"
+          },
+          "value_sha256": "606812378e47b260e0d26b22ceeca8d92ade9e60e22f9a4e3a16d98779d95058"
+        }
+      ],
+      "pos": "part"
+    },
+    "wc_tfehjc4rt159": {
+      "word": "мило",
+      "entry": 201355,
+      "sense_id": "s1",
+      "definition_sha256": "9f992ff1ee4dfbd778260479029bd99c6d7109e3c2f31a7d371b1cb4592b3f61",
+      "meaning_form_link_sha256": "8c66e747c4a96b3dbc5d38e1b165d036214a2e45d002d57c95f046ad314ee1ca",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "У ва́нній нема́є ми́ла.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56157,
+            "span": [
+              17,
+              40
+            ],
+            "chunk_sha256": "00de6588212776ab7f0e3088f45b09cb17ab75e6aa2df530623824809a155749"
+          },
+          "value_sha256": "cbb9357a312df4397a6f514de34a5b6fc092a70045fe95751f4f0740be09468e"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_xd83qkkg4h21": {
+      "word": "око",
+      "entry": 252037,
+      "sense_id": "s1",
+      "definition_sha256": "55ea04e1fba76513e829c4f7037097a1e6a1d26ce9f14f07550234bd3c8f66ea",
+      "meaning_form_link_sha256": "ddf742b3f8b19e45ac6dd50eda5e979bb50e16aeaaade799c7a91b36dc316031",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "У ньо́го ка́рі о́чі.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115156,
+            "span": [
+              1370,
+              1390
+            ],
+            "chunk_sha256": "62b2189dac4d1c30aefb7a02d237d2e129d32cbaf5421ba97a38bbab342bea1e"
+          },
+          "value_sha256": "747b9a411717f4168e6bedbb35a916f6c907efacd46d6c7bf255aeddd35de5fd"
+        },
+        {
+          "text": "У не́ї вели́кі си́ні о́чі.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56261,
+            "span": [
+              27,
+              53
+            ],
+            "chunk_sha256": "d645e6cc20b8de6426f4ab0e6045665d8a14abad9ef50dd4f2b222ea7a0452b2"
+          },
+          "value_sha256": "57e6c9667969aafd952c214afba7ed34e9c2cc8f3669ee213aeb94d5f40595ed"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_zrpwj311m5v3": {
+      "word": "річ",
+      "entry": 336848,
+      "sense_id": "s1",
+      "definition_sha256": "c3dc0cb59aed0adfc6879623dcfd933a36a8c3873c77b682903132f39aaa797d",
+      "meaning_form_link_sha256": "82a6990745b50e71f2bae857d5b316a5763c8038944512edc40fb5d141ef9799",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-m1"
+      },
+      "examples": [
+        {
+          "text": "У ме́не небага́то рече́й.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56427,
+            "span": [
+              31,
+              56
+            ],
+            "chunk_sha256": "3deb6c62e5a9ecaf72a3401c57520a1acff7c5e9ebfcccdddf9129000693c497"
+          },
+          "value_sha256": "95c3f4b705274ed47564a1eeb5c27705ff30eb081134fde001d05d44c871ebac"
+        },
+        {
+          "text": "Ми сидимо в маленькій, переповненій речами кімнаті",
+          "passage": {
+            "table": "sum20_mirror_articles",
+            "id": 123061,
+            "span": [
+              401,
+              451
+            ],
+            "chunk_sha256": "121e7e54dd7622752552c4d49d4e195e3c74e046091e550df6f1e98591bcd2bf"
+          },
+          "value_sha256": "8417fe0a631d3600f9d8de710ea8dbacc7524ec215e17a13aff9e936d5e7baf2"
+        }
+      ],
+      "pos": "noun"
+    }
+  },
+  "bindings": {}
+}

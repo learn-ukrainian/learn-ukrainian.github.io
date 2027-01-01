@@ -2,7 +2,6 @@
   "cards": [
     {
       "card_id": "wc_ypzn1h33by3s",
-      "cefr": "A1",
       "display_headword": "ба́чити",
       "examples": [
         {
@@ -1075,5 +1074,6 @@
     "wc_ypzn1h33by3s.json"
   ],
   "decisions_dir": "registry/atlas/a1-v9/decisions",
+  "refused": [],
   "schema": "a1-v9-site-cards.v1"
 }

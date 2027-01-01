@@ -1,0 +1,277 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "861f7c8adee5c4b5f7942cd424277613f44d9b6841c0a2692f5d27875cf371b8",
+  "review_sha256": "6541651f5710ec78998049cac3d1c5e1364c66477af0b373f124c8f853b741a7",
+  "carry_over": {
+    "from": "2026-12-16-approve-j2.json",
+    "from_sha256": "12f48686c2a229b582eec0173a50583d1684daeb5e5002a31cc2c8cfc4ea7eeb",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {
+    "wc_7hmb59vmzzys": {
+      "word": "початок",
+      "entry": 307731,
+      "sense_id": "s2",
+      "definition_sha256": "98f44429f005f97f5feb3665c903b529f692f8df74ed6779b86e1a7c08cca05c",
+      "meaning_form_link_sha256": "a56c04df350a903774d159c3b44204e4a66330893466182150b7be57cc297396",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-j2"
+      },
+      "examples": [
+        {
+          "text": "Зараз початок грудня.",
+          "passage": {
+            "table": "textbooks",
+            "id": 53274,
+            "span": [
+              841,
+              862
+            ],
+            "chunk_sha256": "68f12863fe0681200b4278b33e89555d20625109af919bf5c155e85304597b3a"
+          },
+          "value_sha256": "a8d41f3af54d75549f3fb58accff54dfa36f3d9e07023ae7d203c92283a1e829"
+        },
+        {
+          "text": "Я ї́здила у відпу́стку на поча́тку лі́та, у че́рвні.",
+          "passage": {
+            "table": "textbooks",
+            "id": 51783,
+            "span": [
+              1127,
+              1179
+            ],
+            "chunk_sha256": "4344be272ce4ce038b8dfffe48d32eb1ac86e3abf7f15176e90d5b4d08586aa7"
+          },
+          "value_sha256": "649574d017b879f39e9ac2910a54769f2aa460b303c23b203d3b225ffebd141f"
+        },
+        {
+          "text": "Початок матчу — за десять до другої.",
+          "passage": {
+            "table": "textbooks",
+            "id": 90037,
+            "span": [
+              173,
+              209
+            ],
+            "chunk_sha256": "1b6b4a52005c6e969d40fd31b017ade7dcf28450bb489bb4c401af927b5a41f1"
+          },
+          "value_sha256": "c08350ee0eb37afe9b5863849a732c97c4dd7abf8ad927051527e29d0e53aceb"
+        }
+      ]
+    },
+    "wc_8syxw71fkym0": {
+      "word": "зустріти",
+      "entry": 150970,
+      "sense_id": "s2",
+      "definition_sha256": "6b48b85b55c635bf6c13cc53b879e27e27ae3a1bde5dec6570c8d57c2add2212",
+      "meaning_form_link_sha256": "db36699f057b311cab21fe7ffaf8567d76c8ca8ff368d1a7f4b1c0d6f86877ab",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-j2"
+      },
+      "examples": [
+        {
+          "text": "Нас зустріла жінка й дві дівчини.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 16777,
+            "span": [
+              1543,
+              1576
+            ],
+            "chunk_sha256": "50ba32e41e2968054dcdc0eb385f2801866aa2c5e3a2acd062d6534d5ded15a6"
+          },
+          "value_sha256": "c3618c621a1ac5300a750fe2007294945a98a1bf80a07212d733a3c7cef4a1fb"
+        }
+      ],
+      "pos": "verb"
+    },
+    "wc_cq2b2fae44er": {
+      "word": "лиш",
+      "entry": 187370,
+      "sense_id": "s1",
+      "definition_sha256": "ddf035cfcbabd08050f1adc482d6e80ca46dc4b02aa360206cb430b84a0719ca",
+      "meaning_form_link_sha256": "ddd895da27655ff79f7c2c0ca7f3aa015eabb9f7b2180e19941df6ce6b2fa11c",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-j2"
+      },
+      "examples": [
+        {
+          "text": "Хочу лиш дивитися, й більше нічого.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 33362,
+            "span": [
+              834,
+              869
+            ],
+            "chunk_sha256": "5b41d14cf5da479e7b32a7b4c57bbc72a129729b2bf1f07ae62dc7147f31c9c2"
+          },
+          "value_sha256": "ee3b311717cd0cc5aeed5e1051be2c4f45648a3b23237f30ecfa3687892bd8b0"
+        },
+        {
+          "text": "Це лиш початок.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 23085,
+            "span": [
+              439,
+              454
+            ],
+            "chunk_sha256": "840cec9eee4f3eac5983f95445098521d23f9f9cbfab4c1ee5e4f81696636d1f"
+          },
+          "value_sha256": "1d435b3cfc986be511b69dc19dc5d70314c2c767a939bbfc3380526896964215"
+        }
+      ],
+      "pos": "part"
+    },
+    "wc_q5nda40qxatn": {
+      "word": "склянка",
+      "entry": 361099,
+      "sense_id": "s1",
+      "definition_sha256": "4c2d9fa7bce9cb6d91ce2723d2600959426cc30462a93798e4291e9fe4488e70",
+      "meaning_form_link_sha256": "3f4e19f53ca6893ce4753851a8b4915ccb01ebe56c47dfc2aef5b8b826360c4f",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-j2"
+      },
+      "examples": [
+        {
+          "text": "Дайте мені он ту склянку.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 36775,
+            "span": [
+              1793,
+              1818
+            ],
+            "chunk_sha256": "fccf27ba9f37eb7f4c6095a83214e8ca1d25e28bdc9fd4b21809a6d8fe00f6ff"
+          },
+          "value_sha256": "978fd8512346a81d2e048d0f4d13d978ef8e61710a9e3443ba6d7052055a6671"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_ya0nqnn5y2mk": {
+      "word": "добро",
+      "entry": 98353,
+      "sense_id": "s1",
+      "definition_sha256": "67dc0464c99c5faafc67b05d9bc416f8256c9a44096038a928de85f22135e3ef",
+      "meaning_form_link_sha256": "4cea87d3fac37bc2a6158f4b809d7751dfa69ef627e91afe1953891db3a1154d",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-j2"
+      },
+      "examples": [
+        {
+          "text": "Хочеш собі добра — не роби нікому зла.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80595,
+            "span": [
+              694,
+              732
+            ],
+            "chunk_sha256": "53cf63d4f979f5954e7e5140c9708bdd106be509de8b39e5dcab5642c5423e70"
+          },
+          "value_sha256": "054fa2ee935ea4714dfb03ce65c78248486feb51b321ff2a5bb5f54cfc3e662a"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_zd1wrgc94qyn": {
+      "word": "олівець",
+      "entry": 252996,
+      "sense_id": "s1",
+      "definition_sha256": "d431576658c36a4d16b493dae0b17cc83c2e976d61c3e1a2a1b225d9a2d5aa1f",
+      "meaning_form_link_sha256": "1b55470cc0e0dc63c7fce69755f36d82cd116267bb419ef997113e631decd1af",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-j2"
+      },
+      "examples": [
+        {
+          "text": "У коробці лежать олівці, ручки та фломастери.",
+          "passage": {
+            "table": "textbooks",
+            "id": 81320,
+            "span": [
+              447,
+              492
+            ],
+            "chunk_sha256": "915af7194443dbf9c02c66063e4bfa6dd99bf76c3675ccfc23b296e88a609b3f"
+          },
+          "value_sha256": "70dd800dcf975a6277a671e85ae62ad5799edbcaba59f8a72f433d79e48998d0"
+        },
+        {
+          "text": "Я десь олівець загубив.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 7147,
+            "span": [
+              730,
+              753
+            ],
+            "chunk_sha256": "a4830d3c5d9854f4cd328b49f7779d2ab993d3c5dc859949832dbf7ea42f2345"
+          },
+          "value_sha256": "2e66ec77d7af05c2170366be375c6ca29158f5a66c4e115a8659ce35fcbc3ece"
+        },
+        {
+          "text": "Хто взяв олівець?",
+          "passage": {
+            "table": "literary_texts",
+            "id": 20911,
+            "span": [
+              1719,
+              1736
+            ],
+            "chunk_sha256": "8b2acd1893a949715b05cb28d9acee2ddb52029d50c3badb988bbcfc165ee65d"
+          },
+          "value_sha256": "6466a356736a462f25f081aab3a74c84c53c0522a94fbc675178470b3fba718f"
+        }
+      ],
+      "pos": "noun"
+    }
+  },
+  "bindings": {}
+}

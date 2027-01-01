@@ -151,6 +151,20 @@
       "text": "89545f2c",
       "ids": "c11fa7cc 15f250be 8235922b 9f27a2f4 9834b30b dac77068 9463b231",
       "faults": []
+    },
+    {
+      "page": "hist/orsha-1514",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 574,
+      "text": "ef7d01de",
+      "ids": "517ff190",
+      "faults": []
     }
   ],
   "sentences": {
@@ -173,7 +187,7 @@
     "sections 11": "51d7c41d eb0d7e6c 7a4ba28c 19221f20 7bd35bc9 5c8f143c 0d6f89ef 7ab7680c 070bf04e 238fbd5a a57be0c5 aa209609 849fd741 7c1b0ef4 ea3c2a6b c5546c9f 7ad16afb d0710474 977a702c 04b99670 61ce739b 3f0c30c2 a6b9c126 8235922b 9f27a2f4 9834b30b 4b1c7c1c",
     "sections 12": "dac77068 e83cec0f ab7bfcf0 0a8169b3 2450db57 e84289fd 626a9151 9a5f9407 3eb5ebbe a9a13fbc 8f178413 bfb4ead4 ec00b110 574503c2 4821239f 36dc7572 e41e8c28 1ff0e638 11cd6f90 9463b231 091a0cd2 ebd0ab13 d402fb99 dcb67d1d fbb1b5d4 a632b121 e9f1f87f 4651cb88 2ca0033a 23c7a90b b0714bd0 4a3bb2df 4a579991 79eab7e5",
     "sections 13": "06390c00 111bd523 0032c9b9 7c480ba8 ac1048af 157dca55 b4ace317 ce184113 26e0508b 463d0501 c148ac3a 09e9e501 d2fa469a a94fcdf5 44a69678 ed307786 e5ca6b23 c788dc70 23bea182 c8af1610",
-    "sections 14": "d31fc7cc 0253d0ee 1b5d15ad f0e59ee6 47919456 b2257fa6 657ef886 7e2ee5eb",
+    "sections 14": "517ff190 0253d0ee 1b5d15ad f0e59ee6 47919456 b2257fa6 657ef886 7e2ee5eb",
     "sections 15": "3baff78e 9f95eeb9 89075cc7 65d51e54 9b653128 a48901d9 80a99c0c 9f8b2c38 69f64600 e346e4a1 3b6a63ee 923e11cc fcdd5518 f50f0153 8fbdeb4d ace8ca13 8b11f7a4 5ad7a6fd 2dc31e82 84b7f859 1a6faffc 5534be19 a0954a7a d486beb2 e543bd0f 959928d9 e8b0c16a bb2492b9 f4ba8375",
     "sections 16": "6f8b7d1c ee7340e8 5e11fbc8 ced6e282 c6ea3d9d c5a7e1d3 b0cb6cee 02ed26eb bc7247e5 087726a2 012812f7 8e03d993 d4b7393e 14e6f6b9 11814383 2bea1eea 98b82e9b 418b000a aa011d8b 88f9cf22 4d06b7ce fb5007db 99fc1052 0cdfca4d f0a3059b d592d53f 5e9dc3b0",
     "sections 17": "a1a45cf3 f25796af 6f5fdc81 6deb9966 f4335485 95771d64 9b7e3571 977b72e4",

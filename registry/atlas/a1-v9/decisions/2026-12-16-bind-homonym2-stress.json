@@ -1,0 +1,170 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "ede571811a5006e5493e3c7c0a08c0fc7ff9fe2d682bedbae60b55e3f0cb1ee0",
+  "review_sha256": "ede571811a5006e5493e3c7c0a08c0fc7ff9fe2d682bedbae60b55e3f0cb1ee0",
+  "carry_over": {
+    "from": "2026-12-16-bind-homonym2-stress.json",
+    "from_sha256": "72405ce06e2f65eb300476cfd883431ac51b36fed546e2364a97e6b8db78ae1a",
+    "on": "2026-12-31",
+    "main": "4dc1fcf88786",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
+  },
+  "cards": {},
+  "bindings": {
+    "wc_6h0v1s5qknf1": {
+      "entry": 334792,
+      "ulif": [
+        {
+          "ulif_entry_id": 199443,
+          "sense_gloss": "(цілісна мовна одиниця, яка є основним засобом формування та вираження думки)",
+          "headword": "ре́чення",
+          "sha256": "43fbdcd99550c4df2f8391be4babe6d7e77ed9d9497967f34dfc96c3f1e6502a"
+        }
+      ],
+      "partition": "РЕ́ЧЕННЯ",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 115064,
+        "sha256": "32a5637f447a4b2f4b4947b8732c2aa987278770fb59dec8d41c7c285f3040cb",
+        "partition": "РЕ́ЧЕННЯ"
+      },
+      "vesum_entry_sha256": "703d715b282ae1680656039c699ee8fc15068b89812237acc9c20aa83d7af71e"
+    },
+    "wc_7tr205s0754y": {
+      "entry": 372439,
+      "ulif": [
+        {
+          "ulif_entry_id": 225318,
+          "sense_gloss": "(старіший; який більше прожив; вищий за посадою, чином)",
+          "headword": "ста́рший",
+          "sha256": "f4bd78909aed185f1265da748f477049862f27dd2298c1e9a1ef12dd839d95b0"
+        }
+      ],
+      "partition": "СТА́РШИЙ",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 132779,
+        "sha256": "824b4fad458c14e88d08b5f136d70805b7293dd6073b3334c76e5ed4ca5fc364",
+        "partition": "СТА́РШИЙ"
+      },
+      "vesum_entry_sha256": "ebc660708a1ae7d97463832867c732ffbf3c6cf2f8e4b4418ae473cdfee5bfa3"
+    },
+    "wc_88mgw4kf48m3": {
+      "entry": 308693,
+      "ulif": [
+        {
+          "ulif_entry_id": 184357,
+          "sense_gloss": "(від: пра́вило)",
+          "headword": "пра́вильний",
+          "sha256": "04b13681d33bd8d5f34238a26db4f07392fddcc985e5bf105c19686ad3b4992c"
+        }
+      ],
+      "partition": "ПРА́ВИЛЬНИЙ",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 99294,
+        "sha256": "79c4ca8015358d32302797416b0d865f4438e5c170e0756aaa63cacee2fe2eb7",
+        "partition": "ПРА́ВИЛЬНИЙ"
+      },
+      "vesum_entry_sha256": "5b34f0b340a3308c82a05f4b78528cdf3ba45c23b22bc478c6323b4c3b4372ae"
+    },
+    "wc_jkpwb90mg592": {
+      "entry": 386490,
+      "ulif": [
+        {
+          "ulif_entry_id": 234563,
+          "sense_gloss": "(характерний)",
+          "headword": "типо́вий",
+          "sha256": "8c7547595514cea04b7fefc9bf1e6d57b7bb755df2dceef40484544a2d90dee5"
+        }
+      ],
+      "partition": "ТИПО́ВИЙ",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 139553,
+        "sha256": "b4ac7a945adad66a7ec1374da43ee117508073cf1d5236582d7e83b1cd0eec6b",
+        "partition": "ТИПО́ВИЙ"
+      },
+      "vesum_entry_sha256": "48d91e55ea48699d89402bdc9978e47a40c67f6c97da4c45675881d3f44c3fc0"
+    },
+    "wc_jz7kgbr5tpbx": {
+      "entry": 359284,
+      "ulif": [
+        {
+          "ulif_entry_id": 216277,
+          "sense_gloss": "(родина)",
+          "headword": "сім'я́",
+          "sha256": "0d674a5ae3b6aef0824b942f9574c018e10123b0ac7dd1e99ddb8e80f28ac7d8"
+        }
+      ],
+      "partition": "СІМ'Я́",
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "cards-a1-homonym2-g"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "cards-a1-homonym2-s"
+        }
+      ],
+      "dictionary": {
+        "table": "sum20_mirror_articles",
+        "id": 136794,
+        "sha256": "9eea9c09fdd3425270e2afe7a70456e737fc31d9b00b88978c2218aa9cf63b3a",
+        "partition": "СІМ'Я́"
+      },
+      "vesum_entry_sha256": "73300a83d818916393bdbf9a30c57f780cd970d708b91d186dbfd553a30d4258"
+    }
+  }
+}

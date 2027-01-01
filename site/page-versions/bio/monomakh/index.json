@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "bio/monomakh",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-30",
-    "change": "Уточнили джерела й додали пояснення до слів.",
-    "sha256": "b89e31e5795920039a7d343b01331c56c3f289c4eb50f24ed84d5d293ad77c3d",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Уточнили припущення про рід матері й час весілля, згадки про Гіту й розлучення, прибрали деталі про суперників, Сальницю й сіль.",
+    "sha256": "a7e9e4fb58c0b7787835ec4e1c39cb98951d364f19900ed785f99400143eccc1",
     "proof": {
-      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
-      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
-      "inputs_sha256": "6d70ccce9a0d19ab0b04c25517278881e9b8e834571d61145a5d79760de3879d"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "5d38c348a5aaf81f7c4372247eea5db68ea8e3317710b6b106b79031b92989dd"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "399771ccf5e5a604d4186cd0ae833e131e1a2cb522fb27dff2465dc9fe57dcd8",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Уточнили джерела й додали пояснення до слів.",
+      "sha256": "b89e31e5795920039a7d343b01331c56c3f289c4eb50f24ed84d5d293ad77c3d",
+      "proof": {
+        "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+        "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+        "inputs_sha256": "6d70ccce9a0d19ab0b04c25517278881e9b8e834571d61145a5d79760de3879d"
+      },
       "state": "former"
     }
   ]

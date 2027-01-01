@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "hist/orsha-1514",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-27",
-    "change": "Уточнили опис засідки й додали посилання на джерела про місце битви.",
-    "sha256": "00b9e2a1b10c34994ea56ff0096428127619d74bf3bf7b3aa5704100d56cb661",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Перейменували розділ про питання, які досі лишаються без відповіді.",
+    "sha256": "3d1a6e993ebc51ee17b0fcca1858e61f632fbfcc7cef694ecfba471556e9433e",
     "proof": {
-      "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
-      "sha256": "83b715a4339ea54baaa1c1f49028696edc9d4faa584560142f38a96922f8f652",
-      "inputs_sha256": "775e226cfdf9d1df598c4606b19c0eb15ab3bb1e177129bebf6ba4014f62fb6e"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "7f81f6ba011ca5693446ac1a5d3bdc0ed4e67da3f4fe51f7256ea0424e68275b",
+      "inputs_sha256": "d03ab37b31b6388d7d10b853746db08e9dc3faa4ffecb34843c0445dc2e9ba99"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "20aea460e759e4fc01394df54e0cf55fb73e9d7f74085737e708883ae86a0111",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "Уточнили опис засідки й додали посилання на джерела про місце битви.",
+      "sha256": "00b9e2a1b10c34994ea56ff0096428127619d74bf3bf7b3aa5704100d56cb661",
+      "proof": {
+        "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
+        "sha256": "83b715a4339ea54baaa1c1f49028696edc9d4faa584560142f38a96922f8f652",
+        "inputs_sha256": "775e226cfdf9d1df598c4606b19c0eb15ab3bb1e177129bebf6ba4014f62fb6e"
+      },
       "state": "former"
     }
   ]

@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import sqlite3
 from typing import Any
 
 import pytest
 
-from scripts.atlas.a1_v9 import examples
+from scripts.atlas.a1_v9 import examples, sources
 
 CARD_ID = "wc_py0epqn7swtw"
 LINK = "1" * 64
@@ -384,6 +385,16 @@ def test_rule2_sentence_word_bounds_and_noise_filters():
         examples.sentence_problem(readers, "Тепла вoда тече швидко.", {"вода"}) == "sentence_mixed_or_gapped"
     )  # Latin o
     assert examples.sentence_problem(readers, "Тепла УкрАЇНА чекає нас.", {"чекає"}) == "sentence_mixed_or_gapped"
+
+
+@pytest.mark.parametrize("hidden", ["", "\u00ad", "\ue088", "\u200b", "\x85"])
+def test_hidden_scan_characters_are_refused_from_a_book_and_from_a_dictionary(hidden: str):
+    """Defect class: a soft hyphen or a private-use character of a scan reaches the learner's page unseen."""
+    readers, text = _FakeReaders(), f"Тепла во{hidden}да тече швидко."
+    row = {"text": f"ВОДА. {text} (І. Франко).", "table": "sum20_articles"}
+    expected = "sentence_mixed_or_gapped" if hidden else None
+    assert examples.sentence_problem(readers, text, {"вода", "да"}) == expected
+    assert examples._dictionary_check(readers, row, text, 6, 6 + len(text), {"вода", "да"})[0] == expected
 
 
 def test_rule3_dictionary_tables_admit_authored_literal_quotes_and_label_mirror():
@@ -1320,18 +1331,41 @@ def test_tatoeba_refuses_missing_native_declaration_unknown_or_russian_hop_and_c
     with pytest.raises(sources.Refusal, match="tatoeba_file_malformed"):
         sources.load_tatoeba(path)
     start, end = row["trail"]
+    # Any native contributor, a longer chain and a Ukrainian original are fine.
+    longer = {**row, "id": 11105488, "contributor": "another"}
+    longer["trail"] = [{"id": 11105488, "lang": "ukr"}, {"id": 12, "lang": "epo"}, end]
+    own = {**row, "id": 11105489, "origin": "original", "trail": [{"id": 11105489, "lang": "ukr", "original": True}]}
+    lines = [json.dumps(r) + "\n" for r in (row, longer, own)]
+    path.write_text("".join(lines))
+    assert list(sources.load_tatoeba(path)) == [11105487, 11105488, 11105489]
+    path.write_text("".join(reversed(lines)))
+    with pytest.raises(sources.Refusal, match="tatoeba_not_sorted_by_id"):
+        sources.load_tatoeba(path)
+    unmarked = {k: v for k, v in end.items() if k != "original"}
     for change in (
         {"origin": "unknown"},
+        {"origin": "original"},
         {"contributor": ""},
-        {"contributor": "another"},
+        {"contributor": None},
         {"license": "CC0"},
         {"native_language": None},
+        {"native_language": "rus"},
+        {"trail": []},
+        {"trail": None},
         {"trail": [start]},
+        {"trail": [{**start, "original": True}]},
+        {"trail": [start, unmarked]},
+        {"trail": [start, {**end, "original": False}]},
         {"trail": [start, {**end, "lang": "rus"}]},
+        {"trail": [start, {**end, "lang": "und"}]},
+        {"trail": [start, {**end, "lang": None}]},
         {"trail": [start, {"id": 12, "lang": "rus"}, end]},
         {"trail": [start, {"id": 12}, end]},
+        {"trail": [start, {**start, "lang": "eng"}, end]},
+        {"trail": [{**start, "lang": "bel"}, end]},
         {"trail": [end, start]},
-        {"trail": [start, {**end, "id": 11105354}]},
+        {"trail": [start, "eng"]},
+        {"note": "approved"},
         {"text": row["text"] + " "},
         {"chunk_sha256": "0" * 64},
         {"id": True},
@@ -1339,7 +1373,16 @@ def test_tatoeba_refuses_missing_native_declaration_unknown_or_russian_hop_and_c
         path.write_text(json.dumps({**row, **change}))
         with pytest.raises(sources.Refusal, match="tatoeba_source_mismatch"):
             sources.load_tatoeba(path)
-    for malformed in (b"", b"{}", b"null", b"{", b"\xff", (raw + raw).encode(), b'{"id":1,"id":2}'):
+    for malformed in (
+        b"",
+        b"{}",
+        b"null",
+        b"{",
+        b"\xff",
+        (raw + raw).encode(),
+        (raw + "\n").encode(),
+        b'{"id":1,"id":2}',
+    ):
         path.write_bytes(malformed)
         with pytest.raises(sources.Refusal, match="tatoeba_"):
             sources.load_tatoeba(path)
@@ -1377,8 +1420,13 @@ def test_tatoeba_whole_passage_and_independent_approval_cannot_move_to_another_s
     assert check({**pick, "passage": {**passage, "id": 11105353}})["reason"] == "admission_passage_missing"
     assert check({**pick, "review": {}})["reason"] == "admission_review_missing"
     assert check({**pick, "contributor": {"model": "gpt-6.3-astra"}})["reason"] == "admission_review_not_independent"
-    assert check(card=CARD_ID)["reason"] == "tatoeba_wrong_sense"
-    assert check({**pick, "sense_id": "s2"}, selected={**sense, "sense_id": "s2"})["reason"] == "tatoeba_wrong_sense"
+    # Any card may use a sentence, but only with an approval of its own.
+    other = {**pick, "review": {**pick["review"]}}
+    other["review"]["value_sha256"] = examples.review_value(CARD_ID, text, passage, sense, LINK)
+    assert check(other, card=CARD_ID)["state"] == "admitted"
+    assert check(card=CARD_ID)["reason"] == "admission_review_reopened"
+    moved = check({**pick, "sense_id": "s2"}, selected={**sense, "sense_id": "s2"})
+    assert moved["reason"] == "admission_review_reopened"
     assert check(link="f" * 64)["reason"] == "admission_review_reopened"
     assert check(selected=SENSE)["reason"] == "admission_review_reopened"
     row["native_language"] = None
@@ -1392,3 +1440,256 @@ def test_name_examples_require_the_capitalized_target_and_do_not_excuse_unknown_
         assert examples.sentence_problem(readers, text.lower(), {form}) is not None
         assert examples.sentence_problem(readers, text, {"Львову"}) == "sentence_without_lexeme_form"
     assert examples.sentence_problem(readers, "Макси́м у свої́й кімна́ті.", {"кімнаті"}) == "sentence_not_a1_readable"
+
+
+VESUM_NAMES = {
+    "Києві": [{"lemma": "Київ", "tags": "noun:inanim:m:v_mis:prop:geo"}],
+    "києві": [],
+    "Мері": [{"lemma": "Мері", "tags": "noun:anim:f:v_naz:nv:prop:fname"}],
+    "мері": [{"lemma": "мер", "tags": "noun:anim:m:v_mis"}, {"lemma": "меря", "tags": "noun:anim:p:v_naz:xp1"}],
+    "Кей": [{"lemma": "Кей", "tags": "noun:anim:f:v_naz:nv:prop:fname"}],
+    "Франка": [{"lemma": "Франко", "tags": "noun:anim:m:v_rod:prop:lname"}],
+    "Роман": [{"lemma": "Роман", "tags": "noun:anim:m:v_naz:prop:fname"}],
+    "роман": [{"lemma": "роман", "tags": "noun:inanim:m:v_naz"}],
+    "Адамі": [{"lemma": "Адамі", "tags": "noun:anim:m:v_naz:nv:prop:lname"}],
+    "адамі": [{"lemma": "адам", "tags": "noun:inanim:m:v_mis"}],
+    "Н": [],
+    "н": [],
+    "НЯМ": [],
+    "Гц": [],
+    "гц": [],
+    "ням": [],
+    "Риби": [{"lemma": "Риби", "tags": "noun:inanim:p:v_naz:prop:geo"}],
+    "риби": [{"lemma": "риба", "tags": "noun:inanim:p:v_naz"}],
+    "Віри": [{"lemma": "Віра", "tags": "noun:anim:f:v_rod:prop:fname"}],
+    "віри": [{"lemma": "віра", "tags": "noun:inanim:f:v_rod"}],
+    "Егон": [],
+    "егон": [],
+    "Українець": [],
+    "кг": [{"lemma": "кг", "tags": "noun:inanim:m:v_naz:nv:abbr"}],
+    "ц": [{"lemma": "ц", "tags": "noun:inanim:m:v_naz:nv:abbr"}],
+}
+
+
+@pytest.mark.parametrize(
+    ("sentence", "readable"),
+    [
+        ("Ми купили хліб у Києві.", True),
+        ("Адамі купила хліб.", True),  # адам stands only in an oblique case; Адамі is the name's own form
+        ("Мері Кей купила хліб.", True),  # меря has a nominative, but the next name settles it
+        ("Мері купила хліб.", False),
+        ("Роман Франка купили.", False),  # a book by Франко, not a person: the next name is not a nominative
+        ("Пан Егон купив хліб.", True),  # VESUM has the word in neither case
+        ("Ми купили 2 кг хліба.", True),
+        ("Ми купили 2 ц хліба.", False),  # a sign outside the closed list
+        ("Ми купили 800 Н хліба.", False),  # the same, unknown to VESUM in either case
+        ("Ми купили 800 Гц хліба.", False),
+        ("Ми купили НЯМ хліба.", False),
+        ("Риби купили хліб.", False),  # an ordinary word with a capital only because it opens the sentence
+        ("Віри купили хліб.", False),
+        ("Мама сказала: «Риби купили хліб».", False),
+        ("Тут Українець купив хліб.", False),  # an ordinary word written with a capital
+        ("Егон купив хліб.", False),  # an unknown word at the start may be a damaged one
+    ],
+)
+def test_names_and_measure_signs_are_known_words_but_an_ordinary_word_is_not_a_name(sentence: str, readable: bool):
+    hard = {"мер": "C1", "риба": "C1", "віра": "C1", "українець": "B1", "егон": "C1", "ц": "C1"}
+    hard |= dict.fromkeys(("меря", "адам", "роман", "н", "гц", "ням"), "B2")
+    readers = _FakeReaders(vesum=VESUM_NAMES, puls=hard)
+    words = examples._words_to_know(readers, sentence, {"хліб", "хліба"})
+    assert (examples.level_problem(readers, words) is None) is readable
+
+
+def test_unknown_capitalised_word_stays_refused_in_a_learner_book_that_can_be_damaged():
+    readers = _FakeReaders(vesum=VESUM_NAMES)
+    assert examples.sentence_problem(readers, "Пан Егон купив хліб.", {"хліб"}) is None
+    assert (
+        examples.sentence_problem(readers, "Пан Егон купив хліб.", {"хліб"}, require_vesum_all=True)
+        == "sentence_unknown_vesum_word"
+    )
+
+
+ARTICLE = "ДЖМІЛЬ, я, ч. Комаха родини бджолиних."
+GLOSS = "Комаха родини бджолиних."
+
+
+def _marked(word: str = "джміль", *, recognisable: bool = False, **meaning: str) -> dict[str, Any]:
+    start = ARTICLE.index(GLOSS)
+    return {
+        "word": word,
+        "recognisable": recognisable,
+        "meaning": {
+            "lemma": "джміль",
+            "locator": f"sum20_articles:7 [{start}:{start + len(GLOSS)}]",
+            "definition_sha256": examples.text_sha256(GLOSS),
+            **meaning,
+        },
+    }
+
+
+POINTERS = {
+    1: ("ДЖМІЛЬ", "ДЖМІЛЬ див. чмі́ль."),
+    2: ("ЧМІЛЬ", f"ЧМІЛЬ, я, ч. {GLOSS}"),
+    3: ("ЧМІЛЬ", "ЧМІЛЬ, я, ч. Те саме, що комаха."),
+    4: ("СТІЛ", f"СТІЛ, а, ч. {GLOSS}"),
+    5: ("ДЖМІЛЬ", "ДЖМІЛЬ, я, ч. Волохатий чміль."),
+    6: ("ДЖМІЛЬ", "ДЖМІЛЬ, я, ч. Підсил. до чміль; волохатий чміль."),
+}
+
+
+def _place(row_id: int, text: str) -> dict[str, str]:
+    start = POINTERS[row_id][1].index(text)
+    return {
+        "locator": f"sum20_articles:{row_id} [{start}:{start + len(text)}]",
+        "definition_sha256": examples.text_sha256(text),
+    }
+
+
+@pytest.mark.parametrize(
+    ("definition", "pointer", "explained"),
+    [
+        (_place(2, GLOSS), _place(1, "див. чмі́ль."), True),
+        (_place(2, GLOSS), None, False),  # another word, and no article that points there
+        (_place(4, GLOSS), _place(1, "див. чмі́ль."), False),  # not the word the article names
+        (_place(2, GLOSS), _place(5, "Волохатий чміль."), False),  # an article that explains and does not point
+        (_place(2, GLOSS), {**_place(1, "див. чмі́ль."), "definition_sha256": "0" * 64}, False),
+        (_place(1, "див. чмі́ль."), None, False),  # a bare pointer explains nothing
+        (_place(3, "Те саме, що комаха."), _place(1, "див. чмі́ль."), False),  # a pointer to a pointer
+        (_place(6, "Підсил. до чміль; волохатий чміль."), None, True),  # it points and then explains
+    ],
+)
+def test_marked_word_takes_the_meaning_of_another_word_only_where_its_own_article_points(
+    definition, pointer, explained
+):
+    readers = _FakeReaders(rows={("sum20_articles", n): (n, *row, "") for n, row in POINTERS.items()})
+    meaning = {"lemma": "джміль", **definition, **({"pointer": pointer} if pointer else {})}
+    above = {"word": "джміль", "recognisable": True, "meaning": meaning}
+    assert examples.above_level_flag(above) == above
+    gloss = examples.marked_word_gloss(readers, above)
+    assert (gloss is not None) is explained
+    if explained and pointer:
+        assert (gloss["definition"], gloss["pointer"]["text"], gloss["pointer"]["target"]) == (
+            GLOSS,
+            "див. чмі́ль.",
+            "чміль",
+        )
+        for broken in ({}, {"locator": "x"}, {**pointer, "definition_sha256": ""}, "див."):
+            assert examples.above_level_flag({**above, "meaning": {**meaning, "pointer": broken}}) is None
+
+
+def test_level_of_a_marked_word_is_that_of_the_approved_meaning_not_of_a_twin_form():
+    """Defect class: «діє» passes as дія (B1) although the readers approved діяти (B2)."""
+    twins = [{"lemma": "дія", "tags": "noun:inanim:f:v_dav"}, {"lemma": "діяти", "tags": "verb:imperf:pres:s:3"}]
+    readers = _FakeReaders(vesum={"діє": twins}, puls={"діє": "B2", "дія": "B1", "діяти": "B2"})
+    assert examples.level_problem(readers, ["діє"], _marked("діє", lemma="діяти")) == "above_level_too_hard"
+    assert examples.level_problem(readers, ["діє"], _marked("діє", lemma="дія")) is None
+    assert examples.level_problem(readers, ["діє"], _marked("діє", lemma="діяти", recognisable=True)) is None
+
+
+@pytest.mark.parametrize(
+    ("sentence", "level", "above", "reason"),
+    [
+        ("У хаті сидить джміль.", "B1", _marked(), None),
+        ("У хаті сидить джміль.", "C1", _marked(recognisable=True), None),
+        ("У хаті сидить джміль.", "C1", _marked(), "above_level_too_hard"),
+        ("У хаті сидить джміль.", "B1", None, "sentence_not_a1_readable"),
+        ("У хаті сидить старезний джміль.", "B1", _marked(), "above_level_word_mismatch"),
+        ("У хаті сидить стіл.", "B1", _marked(), "above_level_word_mismatch"),
+        ("У хаті сидить джміль.", "B1", _marked("старезний"), "above_level_word_mismatch"),
+        ("У хаті сидить джміль.", "B1", {"word": "джміль"}, "above_level_malformed"),
+        (
+            "У хаті сидить джміль.",
+            "B1",
+            {"word": "джміль", "recognisable": False},
+            "marked_word_meaning_missing",
+        ),
+        ("У хаті сидить джміль.", "B1", _marked(definition_sha256="0" * 64), "marked_word_meaning_changed"),
+        ("У хаті сидить джміль.", "B1", _marked(lemma="стіл"), "marked_word_meaning_changed"),
+        ("У хаті сидить джміль.", "B1", _marked(locator="sum20_articles:8 [14:38]"), "marked_word_meaning_changed"),
+    ],
+)
+def test_exactly_one_marked_word_above_a1_with_its_dictionary_meaning(sentence, level, above, reason):
+    readers = _FakeReaders(
+        rows={
+            ("textbooks", 1): _textbook_row(1, sentence),
+            ("sum20_articles", 7): (7, "ДЖМІЛЬ", ARTICLE, ""),
+            ("sum20_articles", 8): (8, "СТІЛ", ARTICLE, ""),
+        },
+        puls={"джміль": level, "старезний": "B1"},
+    )
+    passage = _textbook_passage(1, sentence, sentence)
+    pick = _approved_pick(sentence, passage)
+    if above is not None:
+        pick["above_level"] = above
+        pick["review"]["value_sha256"] = examples.review_value(CARD_ID, sentence, passage, SENSE, LINK, above)
+    got = examples.admit(readers, pick, CARD_ID, [SENSE], {"хаті"}, LINK)
+    assert got["reason"] == reason
+    if reason is None:
+        assert got["above_level"]["gloss"]["definition"] == GLOSS
+        beside = examples.admit(readers, pick, CARD_ID, [SENSE], {"хаті"}, LINK, has_readable_first=True)
+        assert beside["reason"] == "above_level_not_needed"
+        # The approval covers the marked word: it cannot be added to, or taken from, an approved sentence.
+        other = {**pick, "above_level": _marked(recognisable=not above["recognisable"])}
+        if level == "B1":
+            assert examples.admit(readers, other, CARD_ID, [SENSE], {"хаті"}, LINK)["reason"] == (
+                "admission_review_reopened"
+            )
+
+
+@pytest.fixture
+def puls_reader() -> sources.SourceReaders:
+    """Real lookup over rows spelled exactly as the downloaded PULS table stores them."""
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE puls_cefr (word TEXT, level TEXT)")
+    conn.executemany(
+        "INSERT INTO puls_cefr VALUES (?, ?)",
+        [
+            ("вже, уже", "A1"),
+            ("іти, йти", "A1"),
+            ("і, й", "B1"),
+            ("і, й", "A1"),
+            ("п&#39;ять", "A1"),
+            ("Привіт!", "A1"),
+            ("люкс", "A2"),
+            ("Люкс!", "A1"),
+            ("ітися, йтися", "A1"),
+            ("йтися", "B1"),
+            ("перед тим, як", "B1"),
+            ("камера схову", "B1"),
+            ("рука", "B1"),
+            ("рука", "A1"),
+            ("рука", "B2"),
+            ("Європа", "A1"),
+        ],
+    )
+    reader = sources.SourceReaders.__new__(sources.SourceReaders)
+    reader.sources = conn
+    return reader
+
+
+@pytest.mark.parametrize(
+    ("word", "level"),
+    [
+        *((word, "A1") for word in ("вже", "уже", "іти", "йти", "й", "п'ять", "п’ять", "пʼять", "привіт")),
+        # A word with its own row keeps that level; several own rows still give the lowest one.
+        ("йтися", "B1"),
+        ("люкс", "A2"),
+        ("рука", "A1"),
+        ("Європа", "A1"),
+        ("камера схову", "B1"),
+        # Only inside a phrase, or only the beginning of a variant: no level.
+        *((word, None) for word in ("камера", "схову", "як", "перед", "перед тим", "вж", "йт", "п", "європа")),
+    ],
+)
+def test_puls_level_reads_stored_spellings(puls_reader: sources.SourceReaders, word: str, level: str | None) -> None:
+    """Defect class: a word stored as a variant, with a coded apostrophe or with its mark has no level,
+    or a word gets a level that PULS does not print for it."""
+    assert puls_reader.puls_level(word) == level
+
+
+def test_sentence_with_variant_and_apostrophe_words_is_readable(puls_reader: sources.SourceReaders) -> None:
+    """Defect class: an A1 sentence is refused because PULS stores its words as variants or in code."""
+    readers = _FakeReaders()
+    readers.puls_level = puls_reader.puls_level  # type: ignore[method-assign]
+    assert examples.a1_readable(readers, ["вже", "п'ять"])
+    assert not examples.a1_readable(readers, ["вже", "камера"])

@@ -345,6 +345,20 @@
       "text": "c6348831",
       "ids": "f1eb7d25 ad3458be 9cd2dc18 cf06e9ed d5b6bcab 7ed00e54 fe156a6c 9c81db21 deffa43f 084390bc",
       "faults": []
+    },
+    {
+      "page": "hist/orange-2004",
+      "date": "2026-12-31",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 522,
+      "text": "bbfdc936",
+      "ids": "442e4c60",
+      "faults": []
     }
   ],
   "sentences": {
@@ -366,7 +380,7 @@
     "sections 10": "90b313cb e332a282 84ffc032 4ba7f1e0 aad967df 9d807c6b fcc0dd29 4de2608e 5226fcde 82ba1e11 2e3b7ec3 a6b046a2 5d72ed74 2a72c383 e18f2812 13f1e87c 25ba9628 a1a86048 523fb8d6 f76b6c19 fcddde5a aeb1bef6 03ea3f93 f2efdbd7",
     "sections 11": "592a7521 e0d9f489 b66d4bfb 5d09a0ae c1cd51d7 87e84d80 b89289d7 cc8a925b 3864b61b bb95c970 99f7f308 3d7a7deb 22cba056 fbca047c b784c97c 9dea8789 eeefe175 ea106381 97eed585 f14c8140 30c85a50 dbc14568 e09f27fd",
     "sections 12": "19d738c1 2e5738c2 c459af60 24a60f71 62bf1813 3206054c 0c320308",
-    "sections 13": "2eb6106f 55df1e97 f7f76708 1cc5348e b4a68fdf 2da3c1ab 4ecfe3ed a241e38a b55a5a60 1846edca e0c6042c",
+    "sections 13": "442e4c60 55df1e97 f7f76708 1cc5348e b4a68fdf 2da3c1ab 4ecfe3ed a241e38a b55a5a60 1846edca e0c6042c",
     "sections 14": "deffa43f 4de2d400 87b310ea fca1467e e60fe103 cca6a367 af144837 ae1e150c 084390bc 674bd9d2 d4fba338 23aebb15 a9c27d4c c68de70f 9198df5c 3478dff6 dc1734c1 d553ee5f a0ac160f 8125dcf3 4925046c 2a9b130b 42a78099 1d258e43 d9cd3519 b7359272 1abf0c1b ee7b7dc8 63b7523b",
     "sections 15": "2cb36881 61ec2775 8492682e 4c2bb33d 6d656b6a d1cccda4 4083026f a061a58d 08b90c59 aa824eb8 c66ff268 2ea1b91d b095c6a2 9bbceb75",
     "sections 16": "3adccd47 0d4c0c25 c699ce10 5e9b89c1 a9e0e050 582e74a4 9bce1899 8560abad 2a1f9081 fb68bc9c 7334a4ce 5a8219f9 6fcfe945",

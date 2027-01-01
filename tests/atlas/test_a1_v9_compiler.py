@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from html.parser import HTMLParser
 
-from scripts.atlas.a1_v9 import compiler, examples, paradigm, preview
+import pytest
+
+from scripts.atlas.a1_v9 import build, compiler, examples, paradigm, preview, site_export
 
 
 class _Stress:
@@ -341,7 +343,7 @@ _MOLOKO_ULIF_ROWS = [
 
 
 def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural():
-    """Defect class: partial plural, unreadable/malformed ULIF JSON, plural-only word/sense, or plural-bearing sibling triggers no-plural rule."""
+    """Defect class: partial plural, unreadable/malformed ULIF JSON, plural-only word, or plural-bearing sibling triggers no-plural rule."""
     block = {"header": {"singular_only": []}, "senses": [{"sense_id": "s1", "singular_only": []}]}
     binding = {"state": "bound", "ulif_entry_id": 1, "headword": "молоко́", "label": "іменник середнього роду"}
 
@@ -400,7 +402,8 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
         assert bad_ctx.helper("молоко", "noun:inanim:n:v_naz")["state"] == "unresolved:ulif_slot_omitted"
         assert compiler.ulif_binding(dup_readers, "молоко", "noun", None)["state"] == "unresolved:same_label_homonyms"
 
-    # 2b. An included sense marked plural-only («жито», ВТС 3159 sense 3) keeps the number hold even when ULIF shows no plural.
+    # 2b. A sense marked plural-only elsewhere in the article («жито», ВТС 3159 sense 3) does not hold the singular
+    # that ULIF prints for this entry; case 1 above keeps the hold when the ULIF table is cut or partial.
     zhyto_block = {
         "header": {"singular_only": []},
         "senses": [
@@ -419,9 +422,8 @@ def test_ulif_no_plural_rule_blocks_partial_cut_plural_only_and_sibling_plural()
     number, _ = compiler.noun_number(
         zhyto_table, _sg_forms("жито", _MOLOKO_CASES), zhyto_binding, zhyto_block, zhyto_readers, "жито"
     )
-    assert number == "plural_unverified"
-    assert "plural_note" not in zhyto_table
-    assert all(paradigm.blockers(c) == ["noun_number_restriction_unreviewed"] for c in zhyto_table["cells"]["p"])
+    assert number == "ulif_no_plural"
+    assert "p" not in zhyto_table["cells"] and zhyto_table["plural_note"]
 
     # 3. Plural-only noun («двері») never triggers the singular-only rule, even if page looks singular-complete;
     # an unconfirmed plural-only noun still blocks on singular cells.
@@ -949,10 +951,10 @@ def test_partition_redirects_and_substantivized_adjectives_resolve_or_hold_hones
     tse_blk = compiler.dictionary_block(readers, "це", "pron", [])
     assert tse_blk["state"] == "bound" and tse_blk["id"] == 12476
     # The printed headword and its homonyms are counted among the target's articles, not the redirecting word's.
-    assert tse_blk["printed"] == {"head": "цей", "homonym": None, "articles": 1}
+    assert [(c["head"], c["homonym"]) for c in tse_blk["printed"]["candidates"]] == [("цей", None)]
     lysh_blk = compiler.dictionary_block(readers, "лиш", "part", [])
     assert lysh_blk["state"] == "bound" and lysh_blk["partition"] == "ЛИШЕ́¹"
-    assert lysh_blk["printed"] == {"head": "лише́", "homonym": 1, "articles": 2}
+    assert [(c["head"], c["homonym"]) for c in lysh_blk["printed"]["candidates"]] == [("лише́", 1), ("лише́", 2)]
     y_blk = compiler.dictionary_block(readers, "й", "conj", [])
     assert y_blk["state"] == "bound" and y_blk["id"] == 163231
     # VTS typo «ж II див. же II» points to a conj, so «ж» (part) stays held as POS mismatch.
@@ -3030,73 +3032,195 @@ def test_defect4_and_5_conditional_forms_source_norms_initialism_and_greeting_st
     assert dd["state"] == "marked" and dd["readings"][0]["reading"] == "до́брий день"
 
 
-def test_name_binding_never_borrows_a_common_homonym_or_unattested_case_or_stress():
-    import pytest
-
-    selection = {
-        "card_id": "wc_abfpaaky387m",
-        "word_id": "wc_abfpaaky387m",
-        "text": "Максим",
-        "kind": "name",
-        "pos": "noun",
-        "entry": {"entry_id": 193718},
-    }
-    name = {
-        "id": 114300,
-        "status": "ok",
-        "homonym_checked": True,
-        "headword": "Макси́м",
-        "label": "іменник чоловічого роду, істота",
-        "gloss": "(ім'я)",
-        "sha256": "a" * 64,
-    }
-    common = {**name, "id": 114301, "headword": "макси́м", "gloss": "(кулемет)"}
-    slots = [
-        ("v_naz", "Макси́м"),
-        ("v_rod", "Макси́ма"),
-        ("v_dav", "Макси́му"),
-        ("v_zna", "Макси́ма"),
-        ("v_oru", "Макси́мом"),
-        ("v_mis", "Макси́мові"),
-        ("v_mis", "Макси́мі"),
-        ("v_kly", "Макси́ме"),
-        ("v_mis", "Макси́му"),
-    ]
+def _name_card(lemma, tags, slots, entries, tables, *, entry=193718, binding=None, word=None):
+    """Compile one name; `slots` are (case, stressed form, "p" for plural), `tables` ULIF rows."""
     forms = [
         {
             "id": i,
             "entry_id": 193718,
-            "lemma": "Максим",
+            "lemma": lemma,
             "form": compiler.plain(word),
             "pos": "noun",
-            "tags": f"noun:anim:m:{case}:prop:fname",
+            "tags": (tags.replace(":m:", ":p:") if plural else tags).replace("CASE", case),
         }
-        for i, (case, word) in enumerate(slots, 1)
+        for i, (case, word, *plural) in enumerate(slots, 1)
     ]
-    ulif = [
-        {"id": i, "form": compiler.plain(word), "stressed": word, "tags": [case, "s"]}
-        for i, (case, word) in enumerate(slots[:-1], 1)
-    ]
-    readers = _FullReaders(
-        entry_forms_map={193718: forms}, ulif_entries={"максим": [common, name]}, ulif_forms={114300: ulif}
-    )
+    readers = _FullReaders(entry_forms_map={193718: forms}, ulif_entries={lemma.lower(): entries}, ulif_forms=tables)
+    row = {"card_id": "wc_any", "word": word or lemma, "kind": "name", "entry": entry, "pos": "noun"}
+    resolved = None
+    if binding:
+        readers_two = [
+            {"family": "google", "model": "gemini-4-neon-high", "task": "g"},
+            {"family": "openai", "model": "gpt-6.2-sol", "task": "s"},
+        ]
+        binding = {**binding, "decided_by": readers_two}
+        resolved, reason = build._resolve_verified_binding(binding, "wc_any", "wc_any", lemma, entry, readers)
+        assert reason is None
+    card = build.compile_word_card(readers, row, resolved, {}, {})
+    assert card is not None
+    return card
 
-    def compile_one(**changes):
-        return compiler.compile_card({**selection, **changes}, readers, None, {})
+
+def _ulif_name(uid, headword, label, gloss=""):
+    return {
+        "id": uid,
+        "status": "ok",
+        "homonym_checked": True,
+        "headword": headword,
+        "label": label,
+        "gloss": gloss,
+        "sha256": "a" * 64,
+    }
+
+
+def _ulif_rows(slots):
+    return [
+        {"id": i, "form": compiler.plain(word), "stressed": word, "tags": [case, *(plural or ["s"])]}
+        for i, (case, word, *plural) in enumerate(slots, 1)
+    ]
+
+
+MAN, MAN_LABEL = "noun:anim:m:CASE:prop:fname", "іменник чоловічого роду, істота"
+MAKSYM = [
+    ("v_naz", "Макси́ми", "p"),
+    ("v_rod", "Макси́мів", "p"),
+    ("v_dav", "Макси́мам", "p"),
+    ("v_zna", "Макси́мів", "p"),
+    ("v_oru", "Макси́мами", "p"),
+    ("v_mis", "Макси́мах", "p"),
+    ("v_kly", "Макси́ми", "p"),
+    ("v_naz", "Макси́м"),
+    ("v_rod", "Макси́ма"),
+    ("v_dav", "Макси́му"),
+    ("v_zna", "Макси́ма"),
+    ("v_oru", "Макси́мом"),
+    ("v_mis", "Макси́мові"),
+    ("v_mis", "Макси́мі"),
+    ("v_kly", "Макси́ме"),
+    ("v_mis", "Макси́му"),
+    ("v_kly:arch", "Макси́мо"),
+]
+
+
+def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
+    """Defect class: a common noun, a surname, a place or a name of another gender supplies the forms or the stress of a name."""
+    common = _ulif_name(114301, "макси́м", MAN_LABEL, "(кулемет)")
+    surname = _ulif_name(114302, "Макси́м", "прізвище")
+    name = _ulif_name(114300, "Макси́м", MAN_LABEL, "(ім'я)")
+    # ULIF does not print Максиму in the locative. A row without a case belongs to a word without forms.
+    rows = _ulif_rows([*MAKSYM[:-2], ("v_kly", "Макси́мо")])
+    tables = {114300: [*rows, {"id": 99, "form": "Максиму", "stressed": "Макси́му", "tags": []}]}
+
+    def compile_one(tags=MAN, entries=(common, surname, name), **changes):
+        return _name_card("Максим", tags, MAKSYM, list(entries), tables, **changes)
 
     card = compile_one()
+    assert card["publication"]["status"] == "ready" and card["card_kind"] == "name"
     assert card["identity"]["ulif"]["ulif_entry_id"] == 114300
-    assert card["senses"][0]["definition"] == "Чоловіче ім’я."
-    assert card["views"]["a1"]["sense_id"] is None and not card["examples"]
+    assert card["name_kind"] == {
+        "label": "ім’я",
+        "source": "vesum:8 noun:anim:m:v_naz:prop:fname",
+        "note": "(ім'я)",
+        "note_source": "ulif_dictua_entries:114300 sense_gloss",
+    }
+    assert card["senses"] == [] and card["examples"] == []
+    assert build.evaluate_card(card, {}) == (True, [])
     cells = card["paradigm"]["table"]["cells"]["s"]
     assert {f["plain"] for f in cells[5]["forms"]} == {"Максимові", "Максимі"}
-    assert cells[2]["forms"][0]["plain"] == "Максиму"
-    assert cells[6]["forms"][0]["stress"]["readings"][0]["reading"] == "Макси́ме"
-    for change in ({"text": "максим"}, {"card_id": "wc_other"}, {"kind": "word"}, {"entry": {"entry_id": 191106}}):
-        with pytest.raises(compiler.Refusal):
-            compile_one(**change)
-    ulif[0]["stressed"] = name["headword"] = "Максим"
-    assert "required_stress_unresolved" in compile_one()["publication"]["blockers"]
-    name["gloss"] = common["gloss"]
-    with pytest.raises(compiler.Refusal, match="proper_name_ulif_unconfirmed"):
+    assert [f["stress"]["readings"][0]["reading"] for f in cells[6]["forms"]] == ["Макси́ме"]
+    page = preview.render_card(card, finished=True)
+    assert "ім’я (ім&#x27;я)" in page and "vesum:8" in page
+    assert "Значення не прив" not in page and "схваленого прикладу" not in page
+
+    with pytest.raises(compiler.Refusal, match="name_card_not_on_the_page_yet"):
+        site_export.validate_finished_card_sources(card)
+    for tags, entries, reason in (
+        ("noun:anim:m:CASE", (common, name), "proper_name_vesum_mismatch"),  # a common noun with a capital
+        (MAN, (common, surname), "proper_name_ulif_unconfirmed"),
+        ("noun:anim:m:CASE:prop:lname", (common, name), "proper_name_ulif_unconfirmed"),
+        ("noun:inanim:m:CASE:prop:geo", (common, name), "proper_name_ulif_unconfirmed"),  # Ава the city
+        ("noun:anim:f:CASE:prop:fname", (common, name), "proper_name_ulif_unconfirmed"),
+    ):
+        with pytest.raises(compiler.Refusal, match=reason):
+            compile_one(tags, entries)
+        assert preview.reason_text(f"refusal:{reason}") == preview.REASONS[reason]
+    for headword, slots, table in (
+        ("Ма́ксим", MAKSYM, rows),  # another stress than its own table
+        ("Макси́м", MAKSYM[:7], rows),  # no nominative in VESUM
+        ("Макси́м", MAKSYM, rows[:7]),  # none in ULIF
+    ):
+        with pytest.raises(compiler.Refusal, match="proper_name_citation_missing"):
+            _name_card("Максим", MAN, slots, [{**name, "headword": headword}], {114300: table})
+    for change in ({"status": "not_found"}, {"sha256": ""}, {"homonym_checked": False}):
+        with pytest.raises(compiler.Refusal, match="proper_name_ulif_unconfirmed"):
+            compile_one(entries=(common, {**name, **change}))
+    tables[114300].append({**rows[8], "id": 98, "stressed": "Ма́ксима"})  # the same form and case, two stresses
+    with pytest.raises(compiler.Refusal, match="proper_name_ulif_ambiguous"):
         compile_one()
+    tables[114300].pop()
+    # The word on the list is not the headword of the entry it points to.
+    with pytest.raises(compiler.Refusal, match="proper_name_vesum_mismatch"):
+        compile_one(word="Максима")
+    name["headword"] = tables[114300][7]["stressed"] = "Максим"
+    unmarked = compile_one()
+    assert "required_stress_unresolved" in unmarked["publication"]["blockers"]
+    assert build.evaluate_card(unmarked, {})[0] is False
+
+
+def test_two_ulif_entries_of_one_name_need_a_choice_only_when_their_stress_differs():
+    """Defect class: the builder picks one of two names with different stress by itself, or ignores the readers' choice."""
+    river = [("v_naz", "Дніпро́"), ("v_rod", "Дніпра́"), ("v_kly", "Дні́пре")]
+    city = [*river[:2], ("v_kly", "Дніпре́")]
+    entries = [
+        _ulif_name(1, "Дніпро́", "іменник чоловічого роду", "(річка)"),
+        _ulif_name(2, "Дніпро́", "іменник чоловічого роду", "(місто)"),
+    ]
+
+    def compile_one(second, **changes):
+        tables = {1: _ulif_rows(river), 2: _ulif_rows(second)}
+        return _name_card("Дніпро", "noun:inanim:m:CASE:prop:geo", river, entries, tables, **changes)
+
+    same = compile_one(river)
+    assert same["identity"]["ulif"]["ulif_entry_ids"] == [1, 2]
+    # Two entries, two glosses: the card says only what VESUM says.
+    assert same["name_kind"] == {"label": "географічна назва", "source": "vesum:1 noun:inanim:m:v_naz:prop:geo"}
+    with pytest.raises(compiler.Refusal, match="proper_name_ulif_ambiguous"):
+        compile_one(city)
+    # Two readers choose the city. The word list may leave the VESUM entry to them as well (Надія).
+    binding = {"entry": 193718, "ulif": [{"ulif_entry_id": 2, "sense_gloss": "(місто)"}]}
+    chosen = compile_one(city, entry=None, binding=binding)
+    assert chosen["name_kind"]["note"] == "(місто)"
+    vocative = chosen["paradigm"]["table"]["cells"]["s"][6]["forms"][0]
+    assert vocative["stress"]["readings"][0]["reading"] == "Дніпре́"
+
+
+def test_a_name_form_takes_no_stress_from_the_wrong_case_or_number():
+    """Defect class: a name form borrows ULIF stress from the wrong case or number, although the spelling matches."""
+    slots = [("v_naz", "Карпа́ти", "p"), ("v_rod", "Карпа́т", "p"), ("v_dav", "Карпа́там", "p")]
+    label = "множинний іменник"
+    card = _name_card(
+        "Карпати",
+        "noun:inanim:p:CASE:ns:prop:geo",
+        slots,
+        [_ulif_name(1, "Карпа́ти", label)],
+        {1: _ulif_rows(slots)},
+    )
+    assert card["grammar"]["number"].startswith("тільки множина")
+    assert card["paradigm"]["table"]["cells"]["p"][1]["forms"][0]["stress"]["readings"][0]["reading"] == "Карпа́т"
+    # The same spelling and case in the other number gives neither the form nor its stress.
+    for wrong in (("v_rod", "Карпа́т"), ("v_zna", "Карпа́т", "p")):
+        rows = _ulif_rows([slots[0], wrong, slots[2]])
+        card = _name_card(
+            "Карпати", "noun:inanim:p:CASE:ns:prop:geo", slots, [_ulif_name(1, "Карпа́ти", label)], {1: rows}
+        )
+        assert card["paradigm"]["table"]["cells"]["p"][1]["forms"] == []
+        assert "required_form_unresolved" in card["publication"]["blockers"]
+    # ULIF prints no stress for the abbreviation, so the card waits instead of guessing.
+    usa = _name_card(
+        "США",
+        "noun:inanim:p:CASE:nv:ns:prop:geo",
+        [("v_naz", "США")],
+        [_ulif_name(1, "США", "абревіатура")],
+        {1: [{"id": 1, "form": "США", "stressed": "США", "tags": []}]},
+    )
+    assert "required_stress_unresolved" in usa["publication"]["blockers"]

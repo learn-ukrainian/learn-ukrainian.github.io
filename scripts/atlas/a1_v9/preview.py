@@ -17,7 +17,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from .examples import display_text
+from .examples import WORD, _words, display_text
 from .paradigm import CASES, PAST, PERSONS, tag_parts, transfer_marks
 from .sources import ACUTE, plain
 from .words import normalize_key, parse_plan_word_order
@@ -70,10 +70,18 @@ REASONS = {
     "several_dictionary_entries": "у ВЕСУМ кілька словникових статей для цього слова, потрібне уточнення",
     "phrase_no_vesum_entry": "це вислів без окремої словникової статті ВЕСУМ",
     "proper_name_no_vesum_entry": "власна назва без прив'язаної статті ВЕСУМ",
+    "example_above_level_not_needed": "є перевірене речення без слів вище рівня",
+    "example_above_level_word_mismatch": "слово вище рівня в прикладі не відповідає вказаному в рішенні",
+    "example_above_level_too_hard": "слово вище рівня в прикладі не належить до B1 і не позначене як упізнаване",
+    "example_marked_word_meaning_missing": "для слова вище рівня в прикладі ще не вибрано пояснення",
+    "example_marked_word_meaning_changed": "пояснення слова вище рівня змінилося у словнику після схвалення рішення",
     "example_tatoeba_not_needed_approved_book": "уже є перевірений приклад із книжки",
-    "example_tatoeba_wrong_sense": "приклад не підтверджено для цього значення",
     "example_tatoeba_whole_sentence_required": "потрібне повне речення з Tatoeba",
-    "proper_name_excluded": "власна назва не входить до загальномовного набору карток",
+    "proper_name_vesum_mismatch": "ВЕСУМ не позначає цю статтю як власну назву",
+    "proper_name_identity_mismatch": "запис списку вказує на іншу статтю ВЕСУМ, ніж ця власна назва",
+    "proper_name_citation_missing": "у словниках немає початкової форми цієї власної назви",
+    "proper_name_ulif_unconfirmed": "УМІФ не подає власної назви цього виду, роду та істоти",
+    "proper_name_ulif_ambiguous": "УМІФ подає кілька таких власних назв із різним наголосом, потрібен вибір",
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
     "decision_definition_digest_mismatch": "текст значення у словнику змінився після затвердження рішення",
     "decision_sense_aspect_mismatch": "вибране значення стосується лише недоконаного виду і не підходить для дієслова доконаного виду",
@@ -279,7 +287,7 @@ def reason_text(code: str) -> str:
     if code.startswith("held:redirect_"):
         return "стаття-посилання у словнику веде на непідтверджене слово"
     if code.startswith("refusal:"):
-        return "компілятор не зміг зібрати картку за правилами джерел"
+        return REASONS.get(code.removeprefix("refusal:"), "компілятор не зміг зібрати картку за правилами джерел")
     if code.startswith("error:"):
         return "під час складання картки сталася помилка"
     return "потребує додаткової перевірки"
@@ -736,7 +744,7 @@ def _cross_ref_html(sense: dict[str, Any]) -> str:
         src = _human_source_label(str(ref.get("source") or ref.get("source_label") or ""))
         src_html = f" <span class='wc-ref-src'>({escape(src)})</span>" if src else ""
         return (
-            f"<p class='wc-ref-def'><strong>{escape(str(ref['target']))}</strong> — "
+            f"<p class='wc-ref-def'><strong>{escape(' → '.join(filter(None, (ref.get('via'), ref['target']))))}</strong> — "
             f"{escape(str(ref['definition']))}{src_html}</p>"
         )
     return ""
@@ -848,6 +856,23 @@ def _collect_cell_audit_notes(paradigm: dict[str, Any]) -> tuple[list[str], list
     return unresolved_notes, disagreement_notes
 
 
+def _example_text_html(text: str, above: dict[str, Any] | None) -> str:
+    """The sentence; a word above A1 is marked and explained under it."""
+    if not above:
+        return f"<blockquote lang='uk'>{escape(text)}</blockquote>"
+    marked = "".join(
+        f"<mark>{escape(part)}</mark>" if _words(part) == [above["word"]] else escape(part)
+        for part in re.split(f"((?:{WORD.pattern}|\u0301)+)", text)
+    )
+    gloss, note = above["gloss"], ""
+    if pointer := gloss.get("pointer"):
+        note = f"{escape(pointer['text'])} ({escape(SOURCE_NAMES[pointer['source']])}) {escape(pointer['target'])} — "
+    return (
+        f"<blockquote lang='uk'>{marked}</blockquote><p class='wc-gloss' lang='uk'>{escape(gloss['lemma'])} — "
+        f"{note}{escape(gloss['definition'])} ({escape(SOURCE_NAMES[gloss['source']])})</p>"
+    )
+
+
 def _sense_item_html(sense: dict[str, Any]) -> str:
     qualifier = f"<em class='wc-gov'>{escape(sense['qualifier'])}</em> " if sense.get("qualifier") else ""
     num = sense.get("number")
@@ -904,6 +929,9 @@ def render_card(
     dic_src = SOURCE_NAMES.get(dic_info.get("source") or "", "")
 
     facts: list[tuple[str, str]] = [("Частина мови", grammar["pos_label"])]
+    name_kind = card.get("name_kind") or {}
+    if name_kind:
+        facts.append(("Власна назва", " ".join(filter(None, (name_kind["label"], name_kind.get("note"))))))
     if grammar.get("aspect_label"):
         facts.append(("Вид", grammar["aspect_label"]))
     if grammar.get("conjugation"):
@@ -1082,8 +1110,8 @@ def render_card(
                     f"<summary>Рідкісні та історичні значення ({len(rare_senses)})</summary>"
                     f"<ol class='wc-senses wc-other-senses'>{rare_items}</ol></details>"
                 )
-    elif senses:
-        # Bound «Док. до X» candidates stay hidden until an approved lesson decision chooses one with an example.
+    elif senses or name_kind:
+        # A name needs no meaning. Bound «Док. до X» candidates stay hidden until an approved lesson decision chooses one with an example.
         sense_html = ""
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
@@ -1146,13 +1174,14 @@ def render_card(
                 url = f"https://tatoeba.org/uk/sentences/show/{int(example['passage']['id'])}"
                 credit = f"<a href='{url}'>{credit}</a>"
             blocks.append(
-                f"<blockquote lang='uk'>{escape(shown_text)}</blockquote><p class='wc-credits'>{credit}{lit_note}</p>"
+                f"{_example_text_html(shown_text, example.get('above_level'))}"
+                f"<p class='wc-credits'>{credit}{lit_note}</p>"
             )
             audit_examples.append(f"<li>Приклад: {escape(audit_src)}; перевірив другий читач.</li>")
         examples_html = f"<h3>{heading}</h3>" + "".join(blocks)
     else:
         pending = [reason_text(n) for n in publication["notices"] if n.startswith("example_")]
-        if pending:
+        if pending and not name_kind:
             text = "; ".join(dict.fromkeys(pending))
             examples_html = f"<h3>Приклад</h3><p class='wc-unresolved'>{escape(text[0].upper() + text[1:])}.</p>"
 
@@ -1177,6 +1206,9 @@ def render_card(
     if redirect_audit_row:
         audit_rows.append(redirect_audit_row)
     audit_rows.append(f"<li>Форми: ВЕСУМ; наголос: {escape(stress_src)}.</li>")
+    name_sources = [str(name_kind[key]) for key in ("source", "note_source") if name_kind.get(key)]
+    if name_sources:
+        audit_rows.append(f"<li>Вид власної назви: {escape('; '.join(name_sources))}.</li>")
     if head_stress_note:
         audit_rows.append(f"<li data-check='headword-stress'>{escape(head_stress_note)}</li>")
     cell_unres_notes, source_disagreements = _collect_cell_audit_notes(card["paradigm"])

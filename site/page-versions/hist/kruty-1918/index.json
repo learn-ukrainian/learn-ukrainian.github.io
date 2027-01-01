@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "hist/kruty-1918",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-27",
-    "change": "Звірили розповідь із джерелами, виправили неточності й помилки в мові.",
-    "sha256": "4f7afcf9e03381af96e7c70719db4b0b4ad445559cf4ed9c793b2bfaacba133d",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Перейменували розділ про питання, які досі лишаються без відповіді.",
+    "sha256": "e15b10d760a2cc9d8a2d5bc328253cad57f834f68c4eaacc7df3dc621cc2840a",
     "proof": {
-      "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
-      "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
-      "inputs_sha256": "f8570ea154faece7ebf1ccdd7f26586824844839da4e011174578189c9553cb7"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "7f81f6ba011ca5693446ac1a5d3bdc0ed4e67da3f4fe51f7256ea0424e68275b",
+      "inputs_sha256": "4d5e4c6d107157ec22f928906a058a4b4bb50ce4b6f0163f77a15dacc40b6cf4"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "16712e6a2584805d8c21c74eaa42b926a4728ade6bfd9e2787a8fc33d8faa8e0",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "Звірили розповідь із джерелами, виправили неточності й помилки в мові.",
+      "sha256": "4f7afcf9e03381af96e7c70719db4b0b4ad445559cf4ed9c793b2bfaacba133d",
+      "proof": {
+        "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
+        "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
+        "inputs_sha256": "f8570ea154faece7ebf1ccdd7f26586824844839da4e011174578189c9553cb7"
+      },
       "state": "former"
     }
   ]

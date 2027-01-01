@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "bio/yurii-lvovych",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-29",
-    "change": "Уточнили рік смерті Володимира, назву гори в Холмі й пояснення давніх слів.",
-    "sha256": "53000c9094a21856f9f748b422c9b320656cd14b9bd7d67cc1ceb10f7c69007d",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Прибрали частину дат і згадку про поховання, уточнили, коли міг відокремитися Холм, куди рушив Петро й що відомо про титул.",
+    "sha256": "cd9774b79d7969469fe7f19a9068aeec3f894cdab64d2657a82e3a2a2b519bd2",
     "proof": {
-      "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
-      "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
-      "inputs_sha256": "250a534e0fcad7a3debf949933837ed2828374b9d77f000561fcd9c0d10f00fd"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "eef735917c6cba9dc274428adb4144d221952b9a611d082a838e0c3ed7bfd03f",
+      "inputs_sha256": "641c9859d2178b00aed96e59e63c2fa9abc8ee6788ad4c762ca0ba1906f86544"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "8e6fa22748a612d8fc8b9b476b69e11e52f22f80ce84cd3d80ae10f41e7a762a",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Уточнили рік смерті Володимира, назву гори в Холмі й пояснення давніх слів.",
+      "sha256": "53000c9094a21856f9f748b422c9b320656cd14b9bd7d67cc1ceb10f7c69007d",
+      "proof": {
+        "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
+        "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
+        "inputs_sha256": "250a534e0fcad7a3debf949933837ed2828374b9d77f000561fcd9c0d10f00fd"
+      },
       "state": "former"
     }
   ]

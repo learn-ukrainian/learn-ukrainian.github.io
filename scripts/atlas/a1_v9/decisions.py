@@ -18,7 +18,14 @@ from typing import Any
 
 from scripts.curriculum.evidence.lock import atomic_write
 
-from .examples import MODEL_FAMILIES, SUPPORTED_TABLES, UKRAINIAN_REVIEWERS, meaning_form_link
+from .examples import (
+    MODEL_FAMILIES,
+    SUPPORTED_TABLES,
+    UKRAINIAN_REVIEWERS,
+    above_level_flag,
+    meaning_form_link,
+    review_value,
+)
 from .sources import Refusal, digest, text_sha256
 from .words import ALPHABET, PILOT, ROOT, normalize_key
 
@@ -162,10 +169,12 @@ def decision_example_digest(
     text: str,
     passage: dict[str, Any],
     meaning_form_link_sha256: str,
+    above_level: dict[str, Any] | None = None,
 ) -> str:
-    """Digest binding one approved decision example to its card, sense, link, text, and passage."""
+    """Digest binding one approved decision example to its card, sense, link, text, passage and marked word."""
     return digest(
         {
+            **({"above_level": above_level} if above_level is not None else {}),
             "card_id": card_id,
             "entry": int(entry),
             "sense_id": sense_id,
@@ -1535,6 +1544,19 @@ def decide(
                         }
                     )
                     continue
+                above = above_level_flag(ex.get("above_level"))
+                if (ex.get("above_level"), verdict_row.get("above_level")) != (above, above):
+                    # Both readers name the same word above the level and the same meaning of it, or neither does.
+                    skipped.append(
+                        {
+                            "card_id": card_id,
+                            "entry": entry,
+                            "word": word,
+                            "at": at,
+                            "reason": "example_above_level_not_approved",
+                        }
+                    )
+                    continue
                 table, row_id, span = parsed
                 if (table == "tatoeba" or word_row.get("kind") == "name") and (
                     rev_ex_text != text
@@ -1619,8 +1641,11 @@ def decide(
                     "span": span,
                     "chunk_sha256": pick_chunk_sha,
                 }
-                val_sha = decision_example_digest(card_id, entry, sense_id, def_sha, text, passage, pick_link_sha)
-                verified_examples.append({"text": text, "passage": passage, "value_sha256": val_sha})
+                flag = {} if above is None else {"above_level": above}
+                val_sha = decision_example_digest(
+                    card_id, entry, sense_id, def_sha, text, passage, pick_link_sha, **flag
+                )
+                verified_examples.append({"text": text, "passage": passage, **flag, "value_sha256": val_sha})
 
             resolved_ref_def = resolved["definition"] if cross_reference is not None and resolved is not None else None
             if _perfective_sense_rejected(
@@ -1806,19 +1831,6 @@ def validate_binding(binding: dict[str, Any]) -> tuple[bool, str | None]:
     return True, None
 
 
-def _review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[str, Any], link: str) -> str:
-    return digest(
-        {
-            "card_id": card_id,
-            "meaning_form_link_sha256": link,
-            "text": text,
-            "passage": passage,
-            "sense_id": sense["sense_id"],
-            "definition_sha256": text_sha256(sense["definition"]),
-        }
-    )
-
-
 def apply_decision(
     record: dict[str, Any],
     decision: dict[str, Any] | None,
@@ -1941,20 +1953,21 @@ def apply_decision(
     admitted_literature: list[dict[str, Any]] = []
     pending_list: list[dict[str, Any]] = []
     deferred_literature: list[dict[str, Any]] = []
+    above_level: list[dict[str, Any]] = []
     fallback: list[dict[str, Any]] = []
     card_id = record["card_id"]
     digest_card_id = decision_card_id or card_id
     card_ready = record["publication"]["status"] == "ready"
     file_sha = decision.get("_file_sha256") or ""
 
-    def _call_admit(payload: dict[str, Any], *, has_readable_first: bool) -> dict[str, Any]:
+    def _call_admit(payload: dict[str, Any]) -> dict[str, Any]:
         fn = admit_fn
         if fn is None:
             from . import examples
 
             fn = examples.admit
         kwargs = {}
-        if has_readable_first:
+        if any(not e.get("above_level") for e in admitted_readable):
             kwargs["has_readable_first"] = True
         if payload["passage"]["table"] == "tatoeba" and admitted_readable:
             kwargs["has_approved_book"] = True
@@ -2019,7 +2032,8 @@ def apply_decision(
         ):
             reasons.append("decision_passage_malformed")
             continue
-        expected_val = decision_example_digest(digest_card_id, entry, decided_id, def_sha, text, passage, dec_link)
+        above = ex.get("above_level")
+        expected_val = decision_example_digest(digest_card_id, entry, decided_id, def_sha, text, passage, dec_link, above)
         if ex.get("value_sha256") != expected_val:
             reasons.append("decision_example_digest_mismatch")
             continue
@@ -2044,12 +2058,13 @@ def apply_decision(
             "text": text,
             "passage": passage_for_admit,
             "sense_id": sense_id,
+            "above_level": above,
             "contributor": {"model": picked_by["model"], "family": picked_by["family"]},
             "review": {
                 "id": approved_by["task"],
                 "reviewer_model": approved_by["model"],
                 "verdict": "APPROVE",
-                "value_sha256": _review_value(card_id, text, passage_for_admit, sense, dec_link),
+                "value_sha256": review_value(card_id, text, passage_for_admit, sense, dec_link, above),
                 "pinned_head": file_sha,
                 "recorded_at": "",
             },
@@ -2057,14 +2072,18 @@ def apply_decision(
         if passage["table"] == "tatoeba":
             fallback.append(admission_payload)
             continue
-        verdict = _call_admit(admission_payload, has_readable_first=bool(admitted_readable))
+        if above is not None:
+            above_level.append(admission_payload)
+            continue
+        verdict = _call_admit(admission_payload)
         if verdict["state"] != "admitted" and verdict.get("reason") == "literature_example_requires_readable_first":
             deferred_literature.append(admission_payload)
         else:
             _record_verdict(verdict)
 
-    # Input order cannot displace an approved book, including an earlier exact admission.
-    if fallback:
+    # Order on a card, whatever the input order: a readable sentence from a book, one with a word above
+    # the level, Tatoeba. An earlier exact admission counts as a book.
+    if above_level or fallback:
         earlier = [
             e
             for e in record.get("examples") or []
@@ -2076,11 +2095,8 @@ def apply_decision(
         for previous in earlier:
             if previous not in admitted_readable:
                 admitted_readable.append(previous)
-        for payload in fallback:
-            _record_verdict(_call_admit(payload, has_readable_first=bool(admitted_readable)))
-
-    for payload in deferred_literature:
-        _record_verdict(_call_admit(payload, has_readable_first=bool(admitted_readable)))
+    for payload in [*above_level, *fallback, *deferred_literature]:
+        _record_verdict(_call_admit(payload))
 
     # Readable first example stands first; at most one harder literature quotation takes second place.
     admitted_list = (

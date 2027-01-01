@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "bio/semen-palii",
   "selected": {
-    "version": "1.0",
-    "date": "2026-12-27",
-    "change": "Ми пояснили, чому історики по-різному датують лист Палія.",
-    "sha256": "85cf54a31198172750f22b5a3754d31d3f16933fb9d4e0b3bff69e5c57da5eea",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "change": "Уточнили дати, припущення про прізвище й зв’язки Палія та відомості про Тобольськ, скоротили виклад боїв і згадку про чернецтво.",
+    "sha256": "03c68610b6ba7610cfdd34794834a4d427c8379d2f09b5906b8b5cac90b3a73a",
     "proof": {
-      "head": "6b9b02b701b43a8b2b152a593dd316eccfdba6e0",
-      "sha256": "fc0f77f6dbab1f3aba87cdd831eeb07f98ef75760f5e8ac3c1718da7be94d845",
-      "inputs_sha256": "e8f964c7c8fd763108034e47a34b3fc6434da8194756b8f7857985ec43e550e8"
+      "head": "d1c625ca3c695f0b9ebc0958e78fbee083bfa80e",
+      "sha256": "17f9a8c2857fa611a19706fe21eb5e7f9511c5ee3aa566f965d8f6efa2265a70",
+      "inputs_sha256": "bd11e11b731146f4204ef99020f780bca05bdcbfeb4485d389c5e0e44576473e"
     }
   },
   "kept": [
@@ -18,6 +18,18 @@
       "date": "2026-12-26",
       "change": "Додали дату й номер версії.",
       "sha256": "107914a7e0e7d55820674a3d28b11e757c84528d69afc847f2ea6e5dfac8ad2d",
+      "state": "former"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "Ми пояснили, чому історики по-різному датують лист Палія.",
+      "sha256": "85cf54a31198172750f22b5a3754d31d3f16933fb9d4e0b3bff69e5c57da5eea",
+      "proof": {
+        "head": "6b9b02b701b43a8b2b152a593dd316eccfdba6e0",
+        "sha256": "fc0f77f6dbab1f3aba87cdd831eeb07f98ef75760f5e8ac3c1718da7be94d845",
+        "inputs_sha256": "e8f964c7c8fd763108034e47a34b3fc6434da8194756b8f7857985ec43e550e8"
+      },
       "state": "former"
     }
   ]
