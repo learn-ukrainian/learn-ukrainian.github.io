@@ -69,52 +69,6 @@
       ],
       "pos": "noun"
     },
-    "wc_29v63ey1vz60": {
-      "word": "Великдень",
-      "entry": 37660,
-      "sense_id": "s1",
-      "definition_sha256": "af1a65cf489ad741b9981982de340426e98b464ee3a1b759630dd23168980796",
-      "meaning_form_link_sha256": "e54fb4df2e01b7c81dba84dc78f93c7cc02a237b697446b5ae07780ad3a98b59",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "Перший день Великодня не приніс нічого нового.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 35921,
-            "span": [
-              0,
-              46
-            ],
-            "chunk_sha256": "1f2522b235bfd0b50b1184cba1b14ccab58452af9663d5ad61c61298b11abcb9"
-          },
-          "value_sha256": "863f784c7c3c1cd33845c73a14785fafb65d91cc646278763e6651a640df6d71"
-        },
-        {
-          "text": "На Великдень перший раз спав я на моїй новій подушці.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 23685,
-            "span": [
-              446,
-              499
-            ],
-            "chunk_sha256": "3788674a18fa2d8dd8de124fe45d8c46ae123649aceaef98bbdb786cbd94729d"
-          },
-          "value_sha256": "6823fae33df594c705f61c962eeb480cdc171c26d0b0dc1346eb98cff17166ab"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_51dxc9zjfy9y": {
       "word": "чобіт",
       "entry": 420990,
@@ -233,118 +187,6 @@
       ],
       "pos": "verb"
     },
-    "wc_71cnbsdxq232": {
-      "word": "південний",
-      "entry": 276347,
-      "sense_id": "s2",
-      "definition_sha256": "f01e09027d88ebe0f9d94507352c1dffd07664f74f645061a2deacae47604205",
-      "meaning_form_link_sha256": "1666604309a3bdb7d0948ee357f9e80b42cf87ca57fd662bbf7fe98e2632e3e7",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "На стінах — карти південних морів.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 3568,
-            "span": [
-              104,
-              138
-            ],
-            "chunk_sha256": "c6ea1b8a123d9be602ba68f09c109cd1fbf827fbe2291b745cef08f147848395"
-          },
-          "value_sha256": "51caa2e9134c2eba596c18160dbf6391f235de2f4aaab3c3d3f7a4a8bcc9b72c"
-        }
-      ],
-      "pos": "adj"
-    },
-    "wc_71q9a3zrbfbm": {
-      "word": "о",
-      "entry": 241944,
-      "sense_id": "s1",
-      "definition_sha256": "5266ea82a01f25a7151e02216f7627e7d1048de5660f018b4d349a911bedcbeb",
-      "meaning_form_link_sha256": "095bf90deb02d7977a9896d42ef49b094fdfd2c05b804efb50afaef27aa1eefd",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "Як же ти прокинешся о другій?",
-          "passage": {
-            "table": "textbooks",
-            "id": 87224,
-            "span": [
-              865,
-              894
-            ],
-            "chunk_sha256": "93924d3b5b94194f0de9c7deea72448d94c006e25e2fb370c4c9c2621c1e626f"
-          },
-          "value_sha256": "4d7bd5a36752ef8cd9b858791e0c501463f88d9ccc32f8fa3979ba72757026a9"
-        }
-      ],
-      "pos": "prep"
-    },
-    "wc_c41vrtw6f163": {
-      "word": "йти",
-      "entry": 157802,
-      "sense_id": "s1",
-      "definition_sha256": "cf6cc579aa9ed63f2565069a19f15f3f0848b2e7a35410a1992af146710d35af",
-      "meaning_form_link_sha256": "e9fdbf445c7d3bb2c432791ee3c1f5fc0905e0a67b9ac094be24f1792e0f25c7",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "Я йду́ в шко́лу 15 хвили́н.",
-          "passage": {
-            "table": "textbooks",
-            "id": 51602,
-            "span": [
-              720,
-              747
-            ],
-            "chunk_sha256": "994405872da3c01f8fcdf57cd1a5a01b25ad09dd674165ec3f2038afa16f8709"
-          },
-          "value_sha256": "62f32a878c7f7a578d1310885ed30aeb6616ad3ef1b982c26f7020a2fa6b7cf3"
-        },
-        {
-          "text": "Одного разу дорогою йшов чоловік.",
-          "passage": {
-            "table": "textbooks",
-            "id": 99682,
-            "span": [
-              344,
-              377
-            ],
-            "chunk_sha256": "9f96f770f1f2daa73dcaaf2a0691ae24b31d789ff4b996f4d61643f499ce54cd"
-          },
-          "value_sha256": "f83a1b613e77f55b8f38d22e6efa665914f13f6e568b87ff7a68afc7bcd0e076"
-        }
-      ],
-      "pos": "verb"
-    },
     "wc_d47ngkczgn3z": {
       "word": "сім",
       "entry": 359158,
@@ -436,39 +278,6 @@
         }
       ]
     },
-    "wc_fvm1n8sbx652": {
-      "word": "іти",
-      "entry": 157054,
-      "sense_id": "s1",
-      "definition_sha256": "cf6cc579aa9ed63f2565069a19f15f3f0848b2e7a35410a1992af146710d35af",
-      "meaning_form_link_sha256": "f1271d33ed7979455356b31a8d3252e3907b88e7a2771f29b0ffca6b5fec72b6",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "Назад він ішов пішки.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 35650,
-            "span": [
-              1166,
-              1187
-            ],
-            "chunk_sha256": "44e337dd95e53c52296b14ef4a174a12d9135faa1840e39b1125176490b35d0e"
-          },
-          "value_sha256": "c97a8bcc2e483f993e3598caeaa041fa0d9c92c1378c1ea778a92666fcad04e3"
-        }
-      ],
-      "pos": "verb"
-    },
     "wc_jad52r7p1gdp": {
       "word": "виходити",
       "entry": 51055,
@@ -558,52 +367,6 @@
           "value_sha256": "09918a0acd785364e841deb8dfd6cb11f52bc79daf53ce81c49840e678636c80"
         }
       ]
-    },
-    "wc_tnw7yvpnt90v": {
-      "word": "хобі",
-      "entry": 413486,
-      "sense_id": "s1",
-      "definition_sha256": "21565d904ebe697d3b2b7967abc9ff929cdc6fbf06a379ec4b51c9da5d1c69ca",
-      "meaning_form_link_sha256": "0fff5642db88f48f10ba3b393e8fffb0898f5ebf014491e62f3ca331e109c52c",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "Це моє хобі.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80376,
-            "span": [
-              579,
-              591
-            ],
-            "chunk_sha256": "e5c18d05debf1ba19c42aaadf1af412d3720d813be8ff6eb02d5b9cc65461801"
-          },
-          "value_sha256": "f562d79ae5a318907f133dd6e504b547335e6811a95333127d7c4eedbaae763b"
-        },
-        {
-          "text": "Це не моє хобі, — подумала я.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80376,
-            "span": [
-              139,
-              168
-            ],
-            "chunk_sha256": "e5c18d05debf1ba19c42aaadf1af412d3720d813be8ff6eb02d5b9cc65461801"
-          },
-          "value_sha256": "f553e6c5b8fb8e3a1c77d0e686968dfb97e9aca40be11ab8a3c244d2fe3aee62"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_w16ydqtwsmj1": {
       "word": "чи",
@@ -695,72 +458,6 @@
         }
       ],
       "pos": "prep"
-    },
-    "wc_y59apanbc96r": {
-      "word": "й",
-      "entry": 157363,
-      "sense_id": "s1",
-      "definition_sha256": "bb7247230273e7325b48713a841465003de118dad2b2927b182dce265a8d1efd",
-      "meaning_form_link_sha256": "4f0dd6da723cf667c4f99e88421f1e3a03935a70a9c7ab6bc73ff36476b4c27a",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "Там є го́ри й мо́ре.",
-          "passage": {
-            "table": "textbooks",
-            "id": 115126,
-            "span": [
-              1041,
-              1061
-            ],
-            "chunk_sha256": "9765145c9a1561fa9861a4f69fe78fe8d216bbaa163db55dfbf641beb36b18f5"
-          },
-          "value_sha256": "1ce0b2724be5fca61a33507f1404060f46b4ba18ce5d780fbb55ed483265087f"
-        }
-      ],
-      "pos": "conj"
-    },
-    "wc_y7301htrmk47": {
-      "word": "пожежа",
-      "entry": 290397,
-      "sense_id": "s1",
-      "definition_sha256": "83218b28c585f87287bdaf6180bf5d95122cf597da48512b351f7d3b6a41b878",
-      "meaning_form_link_sha256": "dd78ae540f8dc399fe06634867f5e43af1196191a9525b979cd13233b8c30e32",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-k1"
-      },
-      "examples": [
-        {
-          "text": "На секунду дивлюся через плече і бачу далеку пожежу.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 33244,
-            "span": [
-              795,
-              847
-            ],
-            "chunk_sha256": "f2f58ed29a95978dad6a2780d6eb86471c2e3468453f4543262cdda4bab464fa"
-          },
-          "value_sha256": "b804e6995c28292940db47d351154c8862954cbb651629b970ede8636901f24f"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_z07tpc58nvy1": {
       "word": "перед",

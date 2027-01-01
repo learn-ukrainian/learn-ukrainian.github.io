@@ -11,37 +11,6 @@
   },
   "cards": {},
   "bindings": {
-    "wc_3xyxczk313g2": {
-      "entry": 281500,
-      "ulif": [
-        {
-          "ulif_entry_id": 165707,
-          "sense_gloss": "(результат)",
-          "headword": "пі́дсумок",
-          "sha256": "ff021b7375dcde598ffadc1bf058177a5298a349c72c22a48619e7b1cb23628a"
-        }
-      ],
-      "partition": "ПІ́ДСУМОК",
-      "decided_by": [
-        {
-          "model": "gemini-4-neon-high",
-          "family": "google",
-          "task": "cards-a1-homonym-g"
-        },
-        {
-          "model": "gpt-6.2-sol",
-          "family": "openai",
-          "task": "cards-a1-homonym-s"
-        }
-      ],
-      "dictionary": {
-        "table": "sum20_mirror_articles",
-        "id": 111441,
-        "sha256": "1aeb1c0a753403fea546f5ae6fd640836ab322371e4ccb7c05db72a5377b6fa6",
-        "partition": "ПІ́ДСУМОК"
-      },
-      "vesum_entry_sha256": "7a691b3402ccdd012bac47f7ac24bf7cf1bfeecf3774609ed3c87ef698ff4a83"
-    },
     "wc_a3q7pdg0vj7m": {
       "entry": 239396,
       "ulif": [

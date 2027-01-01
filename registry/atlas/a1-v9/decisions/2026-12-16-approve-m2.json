@@ -155,39 +155,6 @@
       ],
       "pos": "numr"
     },
-    "wc_9mdgeqd9wvzc": {
-      "word": "шістнадцять",
-      "entry": 425545,
-      "sense_id": "s1",
-      "definition_sha256": "b283ef2d7e0a5cb13b65cd88dd9447c7a8057c25ea558cf61519c1d109a4961e",
-      "meaning_form_link_sha256": "94891600ad549b93839376eec8be0539927a995b1dbb2390502371773c7cacae",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-m2"
-      },
-      "examples": [
-        {
-          "text": "Дано числа від шістнадцяти до двадцяти.",
-          "passage": {
-            "table": "textbooks",
-            "id": 114072,
-            "span": [
-              48,
-              87
-            ],
-            "chunk_sha256": "a319e544a5990b6783b8793fae12ccc6b985a14cdbf382ea043b864b81836528"
-          },
-          "value_sha256": "bae539e72362f8d681f85af02dd843e8bbaaf072fa68bd33d7bbefa7b890f30c"
-        }
-      ],
-      "pos": "numr"
-    },
     "wc_ecmfacpw1qwr": {
       "word": "район",
       "entry": 330413,
@@ -233,39 +200,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_ektrb8xdgpqc": {
-      "word": "тридцять",
-      "entry": 391188,
-      "sense_id": "s1",
-      "definition_sha256": "0531e0912be41db55f2dbc7b5b7df58df7f38eb5f3bfece5574e0e2fa216e6ac",
-      "meaning_form_link_sha256": "92686f38873fd8529dfb70f3d7b3ace5e7cc59d1a6cd30b9c29601f75feead1d",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-m2"
-      },
-      "examples": [
-        {
-          "text": "Дано натуральні числа від двадцяти до тридцяти.",
-          "passage": {
-            "table": "textbooks",
-            "id": 114046,
-            "span": [
-              417,
-              464
-            ],
-            "chunk_sha256": "c58728c66a4ebfe2bd20cdc1a0573ffc7d450116bc1fe925bac0b1f65ec3228e"
-          },
-          "value_sha256": "c4aa785df260b667da054d121ad1930e7c42db391107f91197e58369619bfcc2"
-        }
-      ],
-      "pos": "numr"
     },
     "wc_kj4qvd0z2c6f": {
       "word": "дивитися",
@@ -378,39 +312,6 @@
         }
       ],
       "pos": "adv"
-    },
-    "wc_pw1v6jjnpjv9": {
-      "word": "тінь",
-      "entry": 387271,
-      "sense_id": "s2",
-      "definition_sha256": "9e1e2c2686e873b2cdc079dc7cf46220d8272b0db15d86951ff38da765a92603",
-      "meaning_form_link_sha256": "c365c1a581d8f4a11d22fa7583a48e183a69c9c77faa99d5b5a83a5f585be6e2",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-m2"
-      },
-      "examples": [
-        {
-          "text": "Обличчя його було в тіні.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 44755,
-            "span": [
-              1918,
-              1943
-            ],
-            "chunk_sha256": "30610ac2937f7d48f408db7232bb9821aa4808228d43486298ae1fd20f6241c0"
-          },
-          "value_sha256": "4cff8ba1307cdd60ea7122a097a7b5f8ff330e58271359141020d3844025602a"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_ym7059rgw2y5": {
       "word": "ферма",

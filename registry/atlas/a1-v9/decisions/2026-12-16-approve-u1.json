@@ -76,39 +76,6 @@
       ],
       "pos": "noun"
     },
-    "wc_9g62vs3z6ry2": {
-      "word": "горіх",
-      "entry": 81578,
-      "sense_id": "s2",
-      "definition_sha256": "e8cba01550bd30b660dd973c13d23d66ae2c586544da26bd9e575f8bfd92ac1b",
-      "meaning_form_link_sha256": "d8c69993974a29dbae051e251add8c030219f60f450dc257a88349007a48233f",
-      "picked_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-picks"
-      },
-      "approved_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-approve-u1"
-      },
-      "examples": [
-        {
-          "text": "Горіх мій, я його перша побачила!",
-          "passage": {
-            "table": "textbooks",
-            "id": 80536,
-            "span": [
-              158,
-              191
-            ],
-            "chunk_sha256": "91b276c0f535458ed1a74c45b07c6d1fb2b37b08c50fb2647705e807779bd978"
-          },
-          "value_sha256": "7e5b6052cadd220a7f917f78ed6a70293be7f2a55418f6284408a1e19089aad7"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_f54hrzzyqqcx": {
       "word": "зустрітися",
       "entry": 150972,
@@ -154,39 +121,6 @@
         }
       ],
       "pos": "verb"
-    },
-    "wc_gtkdmj7czztr": {
-      "word": "що",
-      "entry": 429016,
-      "sense_id": "s1",
-      "definition_sha256": "4087a8df16d0ca067f0a92969ce5e22f745ffc326dfd1136508bf59c1d391dc0",
-      "meaning_form_link_sha256": "2cc82d30ac6aa7b51adf9243529dd61b7b335b63996406ff8aceaee619c7e7f6",
-      "picked_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-picks"
-      },
-      "approved_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-approve-u1"
-      },
-      "examples": [
-        {
-          "text": "Я ду́маю, що це можли́во.",
-          "passage": {
-            "table": "textbooks",
-            "id": 56700,
-            "span": [
-              110,
-              135
-            ],
-            "chunk_sha256": "913aec374eea0afc32547c2e450a99b353b4c4eb0a4383b43daa1b1261a77fba"
-          },
-          "value_sha256": "1280afd59f73aaa8d4ee121f91f7853a34d6d2cf8daae730f8f5b2ef525637da"
-        }
-      ],
-      "pos": "conj"
     },
     "wc_jxg12vnza7da": {
       "word": "йога",

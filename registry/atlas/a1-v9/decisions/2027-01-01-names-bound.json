@@ -1,0 +1,33 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "98fa620a8a9a67b3d06d43617ae15e112a914328de1c0e8bb25bc91e68ef4825",
+  "review_sha256": "5d0cb27229797a23dac2bd5ee6844c453b6d68932dba6c97e616276425dad856",
+  "cards": {},
+  "bindings": {
+    "wc_p0qj50xaxck4": {
+      "entry": 212786,
+      "ulif": [
+        {
+          "ulif_entry_id": 124901,
+          "sense_gloss": "",
+          "headword": "Наді́я",
+          "sha256": "24e83721563368d2bebd966a4cd88126f347440bc12128d45a2c801598d5db87"
+        }
+      ],
+      "partition": null,
+      "decided_by": [
+        {
+          "model": "gemini-4-neon-high",
+          "family": "google",
+          "task": "a1read-neon-names"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "family": "openai",
+          "task": "a1read-sol-names"
+        }
+      ],
+      "vesum_entry_sha256": "7f331bbd7bbeb8b46b985f96167f92c0d65fce43d78e3261dcc2e198e711dc66"
+    }
+  }
+}

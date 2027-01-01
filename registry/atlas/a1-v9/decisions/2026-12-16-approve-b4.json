@@ -273,52 +273,6 @@
       ],
       "pos": "adv"
     },
-    "wc_agj7ehjxerej": {
-      "word": "подія",
-      "entry": 289680,
-      "sense_id": "s1",
-      "definition_sha256": "25e4458595421e5234f2dfa40a1ba405907aa16d5cb73122f9842dfaa9c38352",
-      "meaning_form_link_sha256": "68ed3d22ffe299551337462d9a0ed5fed49cf96ebdaa0dec7b38dbece8603592",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b4"
-      },
-      "examples": [
-        {
-          "text": "Це була важлива історична подія.",
-          "passage": {
-            "table": "textbooks",
-            "id": 54029,
-            "span": [
-              19,
-              51
-            ],
-            "chunk_sha256": "b6331a0e293306f2414810f799e77f5b34c32ae4a705b318d5e59a029cc1885d"
-          },
-          "value_sha256": "9330cf43257b2e58dcc980dba2c40530b1d8e22bb0fdc6a181170e2ef793e1c0"
-        },
-        {
-          "text": "Це була дуже важлива подія, вона сталася в 1838 році.",
-          "passage": {
-            "table": "textbooks",
-            "id": 53584,
-            "span": [
-              717,
-              770
-            ],
-            "chunk_sha256": "ccbf0cf2927f24ac7a692b2f44ee7ee4fddd90e4cab924036f8adf071df7fae8"
-          },
-          "value_sha256": "6a48e42a9720b2868a32962ff5805ebf24a1a0bfd8f3be070ebeb9b02fb2ad5c"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_ajnpx6m9nv2m": {
       "word": "разом",
       "entry": 330256,
@@ -364,39 +318,6 @@
         }
       ],
       "pos": "adv"
-    },
-    "wc_d07zwtkanabv": {
-      "word": "звичайний",
-      "entry": 141604,
-      "sense_id": "s1",
-      "definition_sha256": "d3d151a8b23d92daec595ff7c5243f4b43a783196aba249c46847064191a9e12",
-      "meaning_form_link_sha256": "bb9c219c4f91d9d585b9cf5b17fb8946fd62524aa0576c0f772e160c8d5d79a9",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b4"
-      },
-      "examples": [
-        {
-          "text": "У світі звичайних речей не буває.",
-          "passage": {
-            "table": "textbooks",
-            "id": 114759,
-            "span": [
-              217,
-              250
-            ],
-            "chunk_sha256": "4bb813f734db22045cd60ea02ce1d4a02298cecd9bad698c5bf5ae06c8eb1649"
-          },
-          "value_sha256": "543b29ce722f1517389089071ac63f4afd828419b147483c3a736769dba71a94"
-        }
-      ],
-      "pos": "adj"
     },
     "wc_j0f7b6gvjscs": {
       "word": "шукати",
@@ -549,39 +470,6 @@
       ],
       "pos": "noun"
     },
-    "wc_prnej7vn0h5b": {
-      "word": "лягти",
-      "entry": 191994,
-      "sense_id": "s1",
-      "definition_sha256": "e8a95dfd534ee6ca57e0a778d55619042d79d4be305bb2be6a85cf841f79f296",
-      "meaning_form_link_sha256": "2dd0906072f30e376341f5f3b4dc0ee6f8e27d443c291837cb32ee73bee0c3c9",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b4"
-      },
-      "examples": [
-        {
-          "text": "Потім я ліг на землю.",
-          "passage": {
-            "table": "textbooks",
-            "id": 85247,
-            "span": [
-              890,
-              911
-            ],
-            "chunk_sha256": "3ab4a99a38b3b74cdc575f5801adb64c1b547642ef2d417cbd332f4d56cdfbd9"
-          },
-          "value_sha256": "1de90515b4f3682e1d6a38049ec92cba1c42a1614ac148867d71f4374987283b"
-        }
-      ],
-      "pos": "verb"
-    },
     "wc_qxbqm5f39n2q": {
       "word": "подарунок",
       "entry": 289292,
@@ -641,52 +529,6 @@
       ],
       "pos": "noun"
     },
-    "wc_r414fbca432c": {
-      "word": "гей",
-      "entry": 74321,
-      "sense_id": "s2",
-      "definition_sha256": "86ee38fe10016e2532099b73b4babb8eed1498190bd8087be28730501b8bf792",
-      "meaning_form_link_sha256": "5112da0501e8be46c7eed9b2dacab5740ab9270b86ce1629031fb6318513fd6b",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b4"
-      },
-      "examples": [
-        {
-          "text": "Гей, ви, люди!",
-          "passage": {
-            "table": "textbooks",
-            "id": 102231,
-            "span": [
-              291,
-              305
-            ],
-            "chunk_sha256": "fb84e13a6250cfa550ab3afa35c5347b8ab43195181df1b8a61845cf8ebe1200"
-          },
-          "value_sha256": "d559c2bd1ca9529d1bde01895e4b02e08da0af416b241ccefb0b9b0796034210"
-        },
-        {
-          "text": "Гей, добрі люди, а чого вам треба?",
-          "passage": {
-            "table": "textbooks",
-            "id": 98460,
-            "span": [
-              1129,
-              1163
-            ],
-            "chunk_sha256": "270fa7bc6b70a8da771b6c5c169e4df619e7c8223bbdf2eed1930817e146f6f9"
-          },
-          "value_sha256": "2bc2a965a6d7b288422d311376e20eef8fe113907554bd348f3c8266575567d2"
-        }
-      ],
-      "pos": "intj"
-    },
     "wc_s32b9khm4c8a": {
       "word": "книгарня",
       "entry": 168635,
@@ -732,39 +574,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_s9ebjyczt6w1": {
-      "word": "звичайно",
-      "entry": 141610,
-      "sense_id": "s2",
-      "definition_sha256": "4c3f08a5574e2efb501a6be1cf3c0f04894f971fbad266e79d7f9dab6f54a6d1",
-      "meaning_form_link_sha256": "1171968fe3dffbcfc0003804777d1bf81db346b4db9e73901fa4b84111931097",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b4"
-      },
-      "examples": [
-        {
-          "text": "Звичайно, це було б зовсім непогано!",
-          "passage": {
-            "table": "textbooks",
-            "id": 87223,
-            "span": [
-              618,
-              654
-            ],
-            "chunk_sha256": "8b0f1e1299693a58b22b5b833f3fd601041ba290ee52475c54c7408fb1c7fb18"
-          },
-          "value_sha256": "c89a8ed11baf74853ece935790ddd6d588228ede9cdf43aad3c48c9821b5fcb7"
-        }
-      ],
-      "pos": "adv"
     },
     "wc_vsf1jm3hwxqd": {
       "word": "далі",

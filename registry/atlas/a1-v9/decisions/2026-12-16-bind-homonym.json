@@ -1198,37 +1198,6 @@
       ],
       "vesum_entry_sha256": "60aee37eaf06877d24fe4fe42b1fd3b58e8b92bf77843118e68b5773542917a6"
     },
-    "wc_rahndfhxtgn2": {
-      "entry": 285183,
-      "ulif": [
-        {
-          "ulif_entry_id": 168293,
-          "sense_gloss": "(у математиці тощо)",
-          "headword": "плюс",
-          "sha256": "ebd629de350ac700416d47f1c7047f1d5780b482956643e4ebb238e5c83337ef"
-        }
-      ],
-      "partition": "ПЛЮС¹",
-      "decided_by": [
-        {
-          "model": "gemini-4-neon-high",
-          "family": "google",
-          "task": "cards-a1-homonym-g"
-        },
-        {
-          "model": "gpt-6.2-sol",
-          "family": "openai",
-          "task": "cards-a1-homonym-s"
-        }
-      ],
-      "dictionary": {
-        "table": "sum20_mirror_articles",
-        "id": 86775,
-        "sha256": "f11fe1b639511a3f3ec8dc1a79b1e497dd5b1e63faea7be48926d2f21e3610f4",
-        "partition": "ПЛЮС¹"
-      },
-      "vesum_entry_sha256": "3eec8e4b4902b62f641518e7a96a51393b54b0df2925ca2758c110132d78adb6"
-    },
     "wc_sm57e0rvr90d": {
       "entry": 83682,
       "ulif": [

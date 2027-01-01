@@ -115,52 +115,6 @@
       ],
       "pos": "verb"
     },
-    "wc_e8ffwhn31zgz": {
-      "word": "зустріч",
-      "entry": 150973,
-      "sense_id": "s2",
-      "definition_sha256": "67a623df5d0f918a9f584b90615371b02b307c41026485e55dd91ce9cc71fe4a",
-      "meaning_form_link_sha256": "b5f42ad7c7c698e545e7fee05137349b65dbbaa3461a6f0fe6a8383dcbfc4004",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-n1"
-      },
-      "examples": [
-        {
-          "text": "Він не хоче зустрічі з Євгеном.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 37024,
-            "span": [
-              1188,
-              1219
-            ],
-            "chunk_sha256": "d4db4c3f0b59b6010be1de58ea1fcf60d4b82c6881f0cfd0c485ff3e4175989d"
-          },
-          "value_sha256": "7dfedb6873ee1cdb51ba6708c0f85358ae74a2eb3065d0817455bbbdd452b343"
-        },
-        {
-          "text": "Цікава була зустріч братів — найстаршого і наймолодшого.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 35224,
-            "span": [
-              487,
-              543
-            ],
-            "chunk_sha256": "a71438914f37acca481d70645fc83cb2edbc51266582d2cb65ae216d898d117f"
-          },
-          "value_sha256": "30aff1e5f0da58fdfacca361d5d5850c7c434f0dd3853f168617b4492bb11873"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_f3awgyz6stdk": {
       "word": "коли",
       "entry": 170386,
@@ -192,72 +146,6 @@
           "value_sha256": "3b2c2e4a78308558e70f9e291159c274144b87d81d8c03414a84e97d9abf0d5f"
         }
       ]
-    },
-    "wc_sm8zfshnp0pt": {
-      "word": "вісімнадцять",
-      "entry": 60961,
-      "sense_id": "s1.1",
-      "definition_sha256": "1067140fb3c01f6eeb770a1cb5af373c735efc16cf0823c23f5285ebb66336e9",
-      "meaning_form_link_sha256": "01d4a6d6e7b1ce4557a4ebdccb5cd127ea1c0955cfc3f86e4bf329d1b74267ec",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-n1"
-      },
-      "examples": [
-        {
-          "text": "То таки сума — вісімнадцять тисяч!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 25199,
-            "span": [
-              325,
-              359
-            ],
-            "chunk_sha256": "cd81ac82a160482a1b8e27d73f3cef3c150cbdacfb0e9ae651541348b27e2175"
-          },
-          "value_sha256": "7f515e9c87ed06bb83d11bc91634b1259218cd95be01a577d9e5cb27cb517e7c"
-        }
-      ],
-      "pos": "numr"
-    },
-    "wc_zd0q2nffhnqv": {
-      "word": "при",
-      "entry": 310340,
-      "sense_id": "s1",
-      "definition_sha256": "60345c4870dd27be8287b734542024fe794f5f65ef9f4d0943b8181cdd5c0238",
-      "meaning_form_link_sha256": "c694bcfa90ccb4b66646024614ddf4e92623657365e83b6367b952d9e7601333",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-n1"
-      },
-      "examples": [
-        {
-          "text": "Сиджу при столі і пишу.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 22676,
-            "span": [
-              66,
-              89
-            ],
-            "chunk_sha256": "5d88785a1277ae6d803eb86a9812dab6a861b4f8c2ca050682d2d62856feb731"
-          },
-          "value_sha256": "7d0d4ec1c913357b06dc2f1dde3a8f68b02a011d55566b3c3b0c5dbc6be69356"
-        }
-      ],
-      "pos": "prep"
     }
   },
   "bindings": {}

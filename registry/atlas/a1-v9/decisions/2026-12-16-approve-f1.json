@@ -102,65 +102,6 @@
       ],
       "pos": "noun"
     },
-    "wc_1rtt7dgcf5m4": {
-      "word": "людина",
-      "entry": 191578,
-      "sense_id": "s1",
-      "definition_sha256": "4ade97e19030e7f9f0895613b23481197d86026c6b5da3bd2076b30b8d95f3ff",
-      "meaning_form_link_sha256": "a85b2565e736ffbf40c710a8ab5e29bd123332d2ad8c2fa370b0f2d3d80eb9dd",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f1"
-      },
-      "examples": [
-        {
-          "text": "Життя сучасної людини досить комфортне.",
-          "passage": {
-            "table": "textbooks",
-            "id": 90380,
-            "span": [
-              784,
-              823
-            ],
-            "chunk_sha256": "54bb43845e37d98a70331c519408ba7bd16c32b8b6b04dbcbcf05e38fecf3933"
-          },
-          "value_sha256": "24dd2f893d28499b50d96a0dae9697f81257ab1275e30cca70a604570273c065"
-        },
-        {
-          "text": "Вони́ ду́же хоро́ші лю́ди.",
-          "passage": {
-            "table": "textbooks",
-            "id": 51787,
-            "span": [
-              819,
-              845
-            ],
-            "chunk_sha256": "c837f6cd02482f2f242cd75989ce183b626746c18c7cab8b1765f1851748979f"
-          },
-          "value_sha256": "6d15c43ac1b28f10c32d4cef49b4053704e21d5c8bd091306672f167c2c38418"
-        },
-        {
-          "text": "Люди читають книжки по-різному.",
-          "passage": {
-            "table": "textbooks",
-            "id": 99904,
-            "span": [
-              19,
-              50
-            ],
-            "chunk_sha256": "9699cdbcdd05b3d9af8ad742a059d21a15715a9240d322f82e54f665be88a105"
-          },
-          "value_sha256": "0955836cc0f50ceeb340fffb4e488ad7998ca668ca24bf5f6a84e30eef7f3051"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_35dvbsbx3dxh": {
       "word": "тітка",
       "entry": 387419,
@@ -273,39 +214,6 @@
       ],
       "pos": "noun"
     },
-    "wc_53j9factb4yn": {
-      "word": "музей",
-      "entry": 208868,
-      "sense_id": "s1",
-      "definition_sha256": "25567e9daf020a1f6616bd48d7fa788f2f01c74227870e06c500eb6cfe269bd0",
-      "meaning_form_link_sha256": "7bee382f1e93dcb223842dcbf799bd8bb849fbf21140523ed24d7781f9128b6e",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f1"
-      },
-      "examples": [
-        {
-          "text": "Музеї бувають різні.",
-          "passage": {
-            "table": "textbooks",
-            "id": 87827,
-            "span": [
-              853,
-              873
-            ],
-            "chunk_sha256": "d7de15b93605406d16da35127044ab8c8ad2130c9076210ecde013dfe55edac0"
-          },
-          "value_sha256": "d7248c92281d761312417f5ecdafe0f230dc2464b6db25fb56ac0535d2e1982a"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_66q1zkhz0n37": {
       "word": "каша",
       "entry": 162776,
@@ -398,39 +306,6 @@
       ],
       "pos": "noun"
     },
-    "wc_ap31z5gc2j5z": {
-      "word": "привіт",
-      "entry": 310865,
-      "sense_id": "s1.2",
-      "definition_sha256": "9ce8bf2621decfda70f999b7120e4ddcb5f50927f98fcc3aabc41d2735737468",
-      "meaning_form_link_sha256": "9bd856f36c9dad9e55d6b7139610e8e2b9b45203ee713cd15770fa5de766b386",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f1"
-      },
-      "examples": [
-        {
-          "text": "Привіт і добрий день!",
-          "passage": {
-            "table": "textbooks",
-            "id": 54590,
-            "span": [
-              727,
-              748
-            ],
-            "chunk_sha256": "b18994c91827db6a23957f100a83501c9d510b1cd1cd910de2633ea6755755db"
-          },
-          "value_sha256": "c068e2bd6de902f9d94788e65ad3f8d1eb85b3fc2e0e4f7ef2b34c3acc5b8890"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_cahfacc2r044": {
       "word": "пити",
       "entry": 275992,
@@ -463,39 +338,6 @@
         }
       ],
       "pos": "verb"
-    },
-    "wc_cfymwe6n71bb": {
-      "word": "актор",
-      "entry": 5312,
-      "sense_id": "s1",
-      "definition_sha256": "036ba0db90672d5287db47d98d8d78bd2ffa1e896938a4c9f4a58020077d99a6",
-      "meaning_form_link_sha256": "ee22128435f09aff4157b3e0205b3e2ac1eaf1a7e362ef6bd9509d8db44042fd",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f1"
-      },
-      "examples": [
-        {
-          "text": "Акторами були лише чоловіки.",
-          "passage": {
-            "table": "textbooks",
-            "id": 86375,
-            "span": [
-              1459,
-              1487
-            ],
-            "chunk_sha256": "2561725d11ac552479b4adeb38ce93893fa73868e9c62389605234e2f799ea8f"
-          },
-          "value_sha256": "43fe6ddcba59fb58694a76c08903fc7b5479330cd9cbc94d671b49d113aa9ce3"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_d8j5rnnenw30": {
       "word": "кінь",
@@ -589,52 +431,6 @@
       ],
       "pos": "noun"
     },
-    "wc_ktd3je2d66tr": {
-      "word": "потім",
-      "entry": 306069,
-      "sense_id": "s1",
-      "definition_sha256": "e5376fb7ea141db98547f7b1abece4b4dec47047071003630e2a3fa5639f760a",
-      "meaning_form_link_sha256": "04ca0e96b815f6918ec05f32266048986d8a9be049a950a63153b92f39467ddd",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f1"
-      },
-      "examples": [
-        {
-          "text": "Потім ми знову пішли.",
-          "passage": {
-            "table": "textbooks",
-            "id": 72010,
-            "span": [
-              868,
-              889
-            ],
-            "chunk_sha256": "9f44bebed767efe1cc61d39b1b4c77d21a570dc8f8e73bbfce8e6f8f5a490eca"
-          },
-          "value_sha256": "ba7ae4b41206b00b01c50a6defdc4439f07d0394ec55e91edf80e8244116298d"
-        },
-        {
-          "text": "Потім я ліг на землю.",
-          "passage": {
-            "table": "textbooks",
-            "id": 85247,
-            "span": [
-              890,
-              911
-            ],
-            "chunk_sha256": "3ab4a99a38b3b74cdc575f5801adb64c1b547642ef2d417cbd332f4d56cdfbd9"
-          },
-          "value_sha256": "27ed5d4c174edf5fc689855322382f08c5effed9409b439d0f69cc0eb747a116"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_m1bccqsq14cx": {
       "word": "лікар",
       "entry": 187809,
@@ -677,39 +473,6 @@
             "chunk_sha256": "ed492f57af06c99a634923c1e38f46570ff4e3be1039401b490726da24bd2e5d"
           },
           "value_sha256": "fae2b05cd6566d4a53efc776cb1d0a839fc4e2c56551ba68a9630229b8d97e5a"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_m5tzc8t3ck7z": {
-      "word": "вікно",
-      "entry": 59992,
-      "sense_id": "s1",
-      "definition_sha256": "66466e21626dac47cc6c079d5285cfe413468cf64666577e0474c5d1c8dd13d1",
-      "meaning_form_link_sha256": "c85db273ea977859774813f98603b1237702720fda709281536bc895e89d97bd",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f1"
-      },
-      "examples": [
-        {
-          "text": "Дощу не чути за вікном.",
-          "passage": {
-            "table": "textbooks",
-            "id": 89783,
-            "span": [
-              1076,
-              1099
-            ],
-            "chunk_sha256": "d1bbd7e953dcfdfd2a6ce7de559e7996757f6d533434fa4ae0d5932ae3d1fb86"
-          },
-          "value_sha256": "85ae989bbb370ecaca5cce87325c1e8a6a52b967448b0dbf484f7833258dd28a"
         }
       ],
       "pos": "noun"
@@ -930,39 +693,6 @@
         }
       ],
       "pos": "adv"
-    },
-    "wc_vqth4qydrs6m": {
-      "word": "комп'ютер",
-      "entry": 172123,
-      "sense_id": "s1",
-      "definition_sha256": "67ad347b03d2e51bcffc960e9a0e8865bd6b410407dfe61784e4a5876db32f96",
-      "meaning_form_link_sha256": "f066a5db21b8e1e6ba3c9c6f37251cda1a2a541795d2940f99ba9702c6b37f87",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f1"
-      },
-      "examples": [
-        {
-          "text": "Зима сіла за комп’ютер.",
-          "passage": {
-            "table": "textbooks",
-            "id": 99975,
-            "span": [
-              582,
-              605
-            ],
-            "chunk_sha256": "786b021a6ddc8c31d3f48bfe1f77f11833be905689b2f9909f8b77ae24e37e80"
-          },
-          "value_sha256": "d533b244f758c5ec3de311bc3db01ff9f17688e2cdd8f6ea030968dd9a08ea2b"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_wm7mmb0j706h": {
       "word": "свято",

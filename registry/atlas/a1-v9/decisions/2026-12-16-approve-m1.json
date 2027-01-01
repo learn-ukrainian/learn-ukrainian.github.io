@@ -182,52 +182,6 @@
       ],
       "pos": "adj"
     },
-    "wc_c7cex1mjjq4p": {
-      "word": "дев'ять",
-      "entry": 89745,
-      "sense_id": "s1.1",
-      "definition_sha256": "6c9e220e1685cac5aa9f2b37a48ee0399b7d03c44cdc02bb8cac6fda0ad590c6",
-      "meaning_form_link_sha256": "5c6cb67c70adcfd68d1671dd0b3242be3b5a0d266bf6f508cfc215fdd76ee950",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-m1"
-      },
-      "examples": [
-        {
-          "text": "Мені́ два́дцять де́в’ять.",
-          "passage": {
-            "table": "textbooks",
-            "id": 51874,
-            "span": [
-              178,
-              203
-            ],
-            "chunk_sha256": "b7edc7d6533eefd04331183e517de2ebf5e2a1cd1efe85ff6412e8fa3817d7ee"
-          },
-          "value_sha256": "ce1d08187fdd334d462435e4b3fd0f42cc18a95c6af8524bb9c6461594198eae"
-        },
-        {
-          "text": "Моєму батькові сімдесят два, мамі шістдесят дев'ять.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 34096,
-            "span": [
-              24,
-              76
-            ],
-            "chunk_sha256": "0ee18a435ae180f1beb692cbb5de6cba58c9fea33a0e5930ce1699599de7ad45"
-          },
-          "value_sha256": "66028b02e21d4d69c905942e977f71eb34b11c534a456271534ef5356d247c10"
-        }
-      ],
-      "pos": "numr"
-    },
     "wc_chwww2prgv02": {
       "word": "бабуся",
       "entry": 14322,

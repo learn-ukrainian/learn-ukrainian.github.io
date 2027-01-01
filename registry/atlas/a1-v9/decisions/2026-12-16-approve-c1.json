@@ -831,65 +831,6 @@
       ],
       "pos": "adj"
     },
-    "wc_efv99zryce4s": {
-      "word": "весна",
-      "entry": 39769,
-      "sense_id": "s1",
-      "definition_sha256": "438f02422008538b6eb6d46838b2aa40aba0c8fb2c9d9d4259ad4b9b4d9acc03",
-      "meaning_form_link_sha256": "5c684d6dfb1ba4db7c1d9ccbb51bbb65b279848e04fe5588152be2c505c6575c",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-c1"
-      },
-      "examples": [
-        {
-          "text": "За́раз в Украї́ні весна́, тра́вень.",
-          "passage": {
-            "table": "textbooks",
-            "id": 52848,
-            "span": [
-              583,
-              618
-            ],
-            "chunk_sha256": "64c50069b3c379df84815d52c11a03fe3bc3cb65daec17cc1decfbf550ffad81"
-          },
-          "value_sha256": "2338570239c2a2407c87e50245961341e7738926c8b1eece447bf33e2fea401c"
-        },
-        {
-          "text": "Минула зима, минула весна.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 8808,
-            "span": [
-              277,
-              303
-            ],
-            "chunk_sha256": "146c2822797dab08e662cf326ea0c6fd95d9bb02fe12b1560e1dc8129ff6ad48"
-          },
-          "value_sha256": "cb4f229f0a29ce2c34512608a73856f1e4f09dd9e31de8dd8ef62e98b6c55830"
-        },
-        {
-          "text": "Оце яка весна тепла!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 41765,
-            "span": [
-              2,
-              22
-            ],
-            "chunk_sha256": "d8fc0d8232a44f789dc7262bc8d82e6baa870fc25636073480b0e21a6a763b76"
-          },
-          "value_sha256": "81b40c6f96dae88973ce8432653811057db5892181ffba7012c71b63c42c34a8"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_f7p0qfvfbjjs": {
       "word": "вибачити",
       "entry": 40876,
@@ -991,39 +932,6 @@
             "chunk_sha256": "b79077b7efd152402486683dde26428f895b791f38792f81f23d150093008f17"
           },
           "value_sha256": "cbf0099542e5309a45236dffb3a8484e843753fc0df08c57edeefb57848523cb"
-        }
-      ],
-      "pos": "adj"
-    },
-    "wc_hvmn90njc5yc": {
-      "word": "помаранчевий",
-      "entry": 295973,
-      "sense_id": "s2",
-      "definition_sha256": "ee5ccd5e3373e3279e39a12c9b9e5d79fd4af0d780632717ed21df66417ca277",
-      "meaning_form_link_sha256": "519cf30b295a6d21df24d1cceb9dfebb0d2192f33cf0de6db2931b0982d1040e",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-c1"
-      },
-      "examples": [
-        {
-          "text": "Ця каша дуже смачна і гарна така, помаранчева.",
-          "passage": {
-            "table": "textbooks",
-            "id": 53442,
-            "span": [
-              1338,
-              1384
-            ],
-            "chunk_sha256": "96ed75c928e162951de3b1f4c544140517810d219b2962041d59fdbb3448691b"
-          },
-          "value_sha256": "94fc0866cc30f1277e3eb2acf409a1a274b7ed7fa7f2ae604b9942f0abdfb15a"
         }
       ],
       "pos": "adj"
@@ -1145,52 +1053,6 @@
         }
       ],
       "pos": "verb"
-    },
-    "wc_jqew4381q230": {
-      "word": "інженер",
-      "entry": 154301,
-      "sense_id": "s1",
-      "definition_sha256": "a131243bffe451c644e780327f1f54844926ee2dff6169b01079780acb8a180e",
-      "meaning_form_link_sha256": "0c3a677967e34a6cdc13c4df751910243207c7027a17b470e9b87b7a76ed0290",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-c1"
-      },
-      "examples": [
-        {
-          "text": "Мама письменниці працювала\nінженером, батько – художником.",
-          "passage": {
-            "table": "textbooks",
-            "id": 102398,
-            "span": [
-              668,
-              726
-            ],
-            "chunk_sha256": "2bbfbf4bfe3b43865d77c2866c8832eb5b63f5f977ed39f91b1d8f3ddacb50de"
-          },
-          "value_sha256": "58ecefb7b892103176ff6af2e125969f1d680a13ca235fe9cd4e679921cc52ce"
-        },
-        {
-          "text": "Дядько Самійло не був ні професором, ні лікарем, ні інженером.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 3288,
-            "span": [
-              806,
-              868
-            ],
-            "chunk_sha256": "1a23ae304e732455d4fc7e1c7b9e3df5254f303210d323cf9b02b09b7dbc49f9"
-          },
-          "value_sha256": "a0fd86bc42cb481c534035a97d828ba2ec2748f53d4def1c7cadd56a97b2c3b2"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_maw5rc0mbakn": {
       "word": "осінь",
@@ -1447,52 +1309,6 @@
         }
       ],
       "pos": "numr"
-    },
-    "wc_p0hqc4n7kjar": {
-      "word": "солодкий",
-      "entry": 365798,
-      "sense_id": "s1",
-      "definition_sha256": "f22e27161bb2b158ea713f7372e1367f783a957022b66f8b4d3cd54ce699d532",
-      "meaning_form_link_sha256": "84372a851096e162ffd5e390c359451fbe122ef71e3e9956dbd7c8465eec47b9",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-c1"
-      },
-      "examples": [
-        {
-          "text": "Ні, я люблю солодкі десерти.",
-          "passage": {
-            "table": "textbooks",
-            "id": 100094,
-            "span": [
-              1624,
-              1652
-            ],
-            "chunk_sha256": "a52dd844889b90aa05519fa4b9c7ed33a6b6b6a2a2328c5a939ceecd9841f5a6"
-          },
-          "value_sha256": "8d3accd0af08bbb0d9f75fdcde9db6870120e57f25b3e6c6f20319b2de3d8b5d"
-        },
-        {
-          "text": "Чай він любив міцний і солодкий.",
-          "passage": {
-            "table": "textbooks",
-            "id": 98189,
-            "span": [
-              77,
-              109
-            ],
-            "chunk_sha256": "9d8e182b7468ec2796c140413d842de6f9133f00fc99ec980651e824100b6435"
-          },
-          "value_sha256": "6ea0aed651ea241f2c5ea47fd8ef4fc551034a2e7e13201d25673fede16c11dd"
-        }
-      ],
-      "pos": "adj"
     },
     "wc_pkyb0g5p4ga9": {
       "word": "але",

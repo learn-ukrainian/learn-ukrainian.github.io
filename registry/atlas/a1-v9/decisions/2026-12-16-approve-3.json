@@ -181,39 +181,6 @@
       ],
       "pos": "noun"
     },
-    "wc_59qaqh2n5ddc": {
-      "word": "пішки",
-      "entry": 283601,
-      "sense_id": "s1",
-      "definition_sha256": "8bc01e5082dd6847be4e950575e6b387a95f9356cad0f7048e3aa7e5013510b6",
-      "meaning_form_link_sha256": "547c9a771b57b182f34591fa820af69e25c8241538c23b13ba071eff44371f50",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-3"
-      },
-      "examples": [
-        {
-          "text": "Спочатку не було трамвая, і я пішов пішки.",
-          "passage": {
-            "table": "textbooks",
-            "id": 92960,
-            "span": [
-              591,
-              633
-            ],
-            "chunk_sha256": "d944e96c03645845a20e29bbfd3bd135f643fae08c62856fdc8114cf28bafb5d"
-          },
-          "value_sha256": "f3f4d43096e62492ef6c9f2f0187a1710acaf2d149fb174613a5c7a554140305"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_5ac8vftv3pey": {
       "word": "тістечко",
       "entry": 387389,
@@ -256,39 +223,6 @@
             "chunk_sha256": "658f52f8a13e39e1b9026c2bfc640bc0b123526277a4ebb86034c0bcfaed3be0"
           },
           "value_sha256": "9048e8f575ebaa08d0f658425628a803db07a57d4cb0b8de6230932292feb193"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_5gwdm0yb49w1": {
-      "word": "трамвай",
-      "entry": 389885,
-      "sense_id": "s1",
-      "definition_sha256": "0c6e5188b313292b4680fc5536e58e84e28f8460fb84f385b76e730e6cf8243c",
-      "meaning_form_link_sha256": "d2b2f235117ef35419e0bccefd725953771f262d128c88d42369e3b7fd0252a6",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-3"
-      },
-      "examples": [
-        {
-          "text": "Спочатку не було трамвая, і я пішов пішки.",
-          "passage": {
-            "table": "textbooks",
-            "id": 92960,
-            "span": [
-              591,
-              633
-            ],
-            "chunk_sha256": "d944e96c03645845a20e29bbfd3bd135f643fae08c62856fdc8114cf28bafb5d"
-          },
-          "value_sha256": "c7268fe300314527a9c8848dda1e603bab468a5fb669085a3421323496c8763b"
         }
       ],
       "pos": "noun"
@@ -536,39 +470,6 @@
       ],
       "pos": "noun"
     },
-    "wc_cjrys6b2wy58": {
-      "word": "хвилина",
-      "entry": 411582,
-      "sense_id": "s1",
-      "definition_sha256": "30e46f2a9ba04c7da6ecc91d041a6c2d149863fc63c51185275c2f918c654dd6",
-      "meaning_form_link_sha256": "f0c052e234b5c8588d797240d256ed7f374f4862a2fcf4705aac01e62983e101",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-3"
-      },
-      "examples": [
-        {
-          "text": "Спочатку називають хвилини, а потім години.",
-          "passage": {
-            "table": "textbooks",
-            "id": 78572,
-            "span": [
-              1572,
-              1615
-            ],
-            "chunk_sha256": "520038a5ff04033301734436c4765bf6f98c61c79e3c34ad81d058f5c6704081"
-          },
-          "value_sha256": "7a6f634a6875f750830057be7efa4102daeb9180fcad46f9010c2bf6305af6cd"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_k2zx23s3frd0": {
       "word": "жити",
       "entry": 116389,
@@ -739,52 +640,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_rp7fevd2hhwv": {
-      "word": "спочатку",
-      "entry": 370542,
-      "sense_id": "s1",
-      "definition_sha256": "e7cde0aad080c7d8a5a7919a86ccfee65142ba255eb82f1c620ec6fb3c4ef382",
-      "meaning_form_link_sha256": "cbba07919688385a9b0c4d8890504895e86cf733cbc6bceb9afa8b61006cf76e",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-3"
-      },
-      "examples": [
-        {
-          "text": "Споча́тку я купува́ла проду́кти в суперма́ркеті.",
-          "passage": {
-            "table": "textbooks",
-            "id": 52463,
-            "span": [
-              485,
-              533
-            ],
-            "chunk_sha256": "3ff79950e2e2646cf745b5dfa01170c9e987c052e6377c7d92e3097033ac8e0a"
-          },
-          "value_sha256": "3784051b2b37846b49b147479b11beee084a915e0b6e2ae042663d4c9bcd869a"
-        },
-        {
-          "text": "Спочатку не було трамвая, і я пішов пішки.",
-          "passage": {
-            "table": "textbooks",
-            "id": 92960,
-            "span": [
-              591,
-              633
-            ],
-            "chunk_sha256": "d944e96c03645845a20e29bbfd3bd135f643fae08c62856fdc8114cf28bafb5d"
-          },
-          "value_sha256": "dbdd59ddd3998802e29abe6391c99b492ac40845f84542561d43ec0e5b360baf"
-        }
-      ],
-      "pos": "adv"
     },
     "wc_v4vzfzx2bhhc": {
       "word": "гарячий",

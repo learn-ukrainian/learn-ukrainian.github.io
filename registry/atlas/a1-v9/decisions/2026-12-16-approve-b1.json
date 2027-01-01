@@ -10,65 +10,6 @@
     "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
   },
   "cards": {
-    "wc_0t4ay27qr56j": {
-      "word": "десять",
-      "entry": 93640,
-      "sense_id": "s1",
-      "definition_sha256": "e4ff63773f4c168cd995492dc4e5e4a1a12f34d4e383a2aaa85194b034bfcfdb",
-      "meaning_form_link_sha256": "346517082175ae2b74ae5ee443dc1fda8939199cab7c005f7d3467d877b8d14d",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b1"
-      },
-      "examples": [
-        {
-          "text": "З десяти книжок чотири — підручники.",
-          "passage": {
-            "table": "textbooks",
-            "id": 77906,
-            "span": [
-              933,
-              969
-            ],
-            "chunk_sha256": "b846fc4dc0676903995ee6715227f1f671b4e472a94ead77f043d77fc16a6376"
-          },
-          "value_sha256": "f6d7f9d9a8043c3983976c357fc0588c77c2cbb0e7c5c8f5b1a1ea6d6f0e0a72"
-        },
-        {
-          "text": "На дошці записано десять плюсів і сімнадцять мінусів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 114348,
-            "span": [
-              528,
-              581
-            ],
-            "chunk_sha256": "bcf53176968b7d60ae01930539949237596bda89eadc248daa8a2dfde17564fb"
-          },
-          "value_sha256": "360c8a616107d987b95112aecb97a460ca4a91cc49ba4370d7690a48dbad8faf"
-        },
-        {
-          "text": "Початок матчу — за десять до другої.",
-          "passage": {
-            "table": "textbooks",
-            "id": 90037,
-            "span": [
-              173,
-              209
-            ],
-            "chunk_sha256": "1b6b4a52005c6e969d40fd31b017ade7dcf28450bb489bb4c401af927b5a41f1"
-          },
-          "value_sha256": "b5fef91d0e989c5e2624225806706ce8634e441e59047cc38bb52af5780ade37"
-        }
-      ],
-      "pos": "numr"
-    },
     "wc_417ejy0vmx44": {
       "word": "слово",
       "entry": 363544,
@@ -111,98 +52,6 @@
             "chunk_sha256": "6c9be285dd6e738807c3836cb5454e49b8d8a20e1bd46bf190016c0e61a26c5f"
           },
           "value_sha256": "6e415d9bdaf1a433fee064e940bd50fc99a4cdad67f18e9a65dae4079cb25910"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_4q4yrcxy2k7c": {
-      "word": "розумний",
-      "entry": 345304,
-      "sense_id": "s1",
-      "definition_sha256": "d36b4e1750a548bea9b484be9abe311d69f329b8655d2c838a5f79ff8d1bf066",
-      "meaning_form_link_sha256": "2fb2be07d89ec2a9cadfbe5b37a37bc6b1400c251ad49121a209e3d68cf95112",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b1"
-      },
-      "examples": [
-        {
-          "text": "Людина — істота розумна.",
-          "passage": {
-            "table": "textbooks",
-            "id": 68206,
-            "span": [
-              0,
-              24
-            ],
-            "chunk_sha256": "d6a1b9ee083053015ad6de0d25060abf7d0c9f1c764ab27a6df337692edca450"
-          },
-          "value_sha256": "b9b031a46260dedd1620435972c4a1d9f9deaa1c0b5be6c91c71e78fc01deb47"
-        },
-        {
-          "text": "Розумну й добру жінку маю, сказав я собі, прочитавши лист",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 120752,
-            "span": [
-              227,
-              284
-            ],
-            "chunk_sha256": "18e5818a80011ef6857b1b600bacc8f194f0161386caeec0b4323316986daa43"
-          },
-          "value_sha256": "8aa5a8aaa359624676ad4a4c551d0bf16c055c179500ac7d64f001b205623c7b"
-        },
-        {
-          "text": "Розумна людина багато знає.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80527,
-            "span": [
-              103,
-              130
-            ],
-            "chunk_sha256": "3b0c541871d0b95fe4f9616078ff6edcae32dd567ba0a515881ae7d2dea4b130"
-          },
-          "value_sha256": "3de7b80310ade4165a214b90c2883422cefae880da3c4a555ba6d0754cdea109"
-        }
-      ],
-      "pos": "adj"
-    },
-    "wc_5acdhmhyyp81": {
-      "word": "дядько",
-      "entry": 107314,
-      "sense_id": "s1",
-      "definition_sha256": "87d0e1e444ca13f0fedca3500e2484f44137d6acb1fc68d62f84532ce9a6433c",
-      "meaning_form_link_sha256": "a58b8e62c4492ebcc73fe2c3a106c84d85f7f8044e5603a73290da2597b095c5",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b1"
-      },
-      "examples": [
-        {
-          "text": "Мене взяв до себе дядько.",
-          "passage": {
-            "table": "textbooks",
-            "id": 93214,
-            "span": [
-              1885,
-              1910
-            ],
-            "chunk_sha256": "c8c71454f38914312f8d7ff7c44aefeccfcbeb44bbe819c1abe2fc3f5a747698"
-          },
-          "value_sha256": "7fccc71f2bc9cf6a8a4128c4f4521248aeed70f2c18ade12ad197a825676cad4"
         }
       ],
       "pos": "noun"
@@ -252,85 +101,6 @@
         }
       ],
       "pos": "prep"
-    },
-    "wc_731gn1gr5s9s": {
-      "word": "сіль",
-      "entry": 358984,
-      "sense_id": "s1",
-      "definition_sha256": "5452f190855e5f815767be9eb8272b2d5b65b21654a434ed60af28d22c4fa8df",
-      "meaning_form_link_sha256": "4f49aa79568f1f53d786ceac00adae67f1db000d0d3dea4079454b0e308cfaf3",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b1"
-      },
-      "examples": [
-        {
-          "text": "Сіль, перець та інші спеції додають до смаку.",
-          "passage": {
-            "table": "textbooks",
-            "id": 92957,
-            "span": [
-              423,
-              468
-            ],
-            "chunk_sha256": "4990efb6143b337306f83493a47f9c1602cf598b2d4157902670e89d57534880"
-          },
-          "value_sha256": "8fbaa01cc3b25a77259ac0511df937ab3756e2c8425605c21e55354093de09e7"
-        },
-        {
-          "text": "Солі ні в кого немає?",
-          "passage": {
-            "table": "textbooks",
-            "id": 101208,
-            "span": [
-              1084,
-              1105
-            ],
-            "chunk_sha256": "88f5b62dfc5be4c666d717ce15384b88bbefec2ece75e2bfdcb09a218e3c877c"
-          },
-          "value_sha256": "9a1e673b5b676edd8df9ea7229d98eee5ace383fe80bdb1bc1f0286ad3179250"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_7qysmyb1p0kv": {
-      "word": "поганий",
-      "entry": 288445,
-      "sense_id": "s1",
-      "definition_sha256": "8cfe2d4413537d87f137ce656504d76df387a54a0015381e92eb6e8fc3ece490",
-      "meaning_form_link_sha256": "2784d1ad39c3e7afd0f68f47b949799a817604858b9d59b941c3a4395dd33957",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b1"
-      },
-      "examples": [
-        {
-          "text": "Бен знав, що справи його дуже погані.",
-          "passage": {
-            "table": "textbooks",
-            "id": 94151,
-            "span": [
-              1098,
-              1135
-            ],
-            "chunk_sha256": "b121b13563bf838b6342298998246fddbd8522baffe281dcd2122303a4bbc2bc"
-          },
-          "value_sha256": "42843739471a03cf4e47eff0a61377f23a984f0cf8987fc82cc032fa33ff5585"
-        }
-      ],
-      "pos": "adj"
     },
     "wc_as7vgccb69a1": {
       "word": "палець",
@@ -477,39 +247,6 @@
       ],
       "pos": "noun"
     },
-    "wc_kc4w1c7ph4g3": {
-      "word": "собака",
-      "entry": 365061,
-      "sense_id": "s1",
-      "definition_sha256": "a0fa9d9e46d4ced5e8edc201232760bbe1ce562facafe7fd9c1a8446155f97f7",
-      "meaning_form_link_sha256": "69c899b7e0a0742be31c6ea15a1c6f38ac1c0d7c5b7b6308e68e324a3946afff",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b1"
-      },
-      "examples": [
-        {
-          "text": "Буває, собаки й самі бігають по полях.",
-          "passage": {
-            "table": "textbooks",
-            "id": 101248,
-            "span": [
-              2049,
-              2087
-            ],
-            "chunk_sha256": "7d9dc519105de80c953d58de31af14ad6984068dcc94c3bfcaa69541e972f7dd"
-          },
-          "value_sha256": "41c61d851c6b22ffcf03306e540e4a4439c3362ee602eaa4c096b7a4102c5fc2"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_s59zxe308g1d": {
       "word": "пісня",
       "entry": 283380,
@@ -598,39 +335,6 @@
             "chunk_sha256": "ea429d968d081fad058a6006aa35ac93d4344eb1db6c6bf4d70da3f403f1a4c2"
           },
           "value_sha256": "6d09444e69ed0082f4dfdb7771607eab342729e5fb085257acc484c8ce96f601"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_xes8hcehmece": {
-      "word": "дім",
-      "entry": 97636,
-      "sense_id": "s2",
-      "definition_sha256": "67d11b9bb7d9ea4b23596432152fd373fee252f02d83b50b1a204a5ab06bae99",
-      "meaning_form_link_sha256": "404ecee5cc48a0689b1982ae1d82c269a1bc703c2e3af7fb84b0e027889215ed",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b1"
-      },
-      "examples": [
-        {
-          "text": "У цей час вона з дому не вийде!",
-          "passage": {
-            "table": "textbooks",
-            "id": 99000,
-            "span": [
-              255,
-              286
-            ],
-            "chunk_sha256": "84739f43556b995bf3be9af509ad33b89e4dba1e2a9fd256e4a8ece1f1e44e06"
-          },
-          "value_sha256": "4f4757a0a2f9d08594395ba18832b7d5e13100fb9b8ac7162c8a9858dc6527bc"
         }
       ],
       "pos": "noun"

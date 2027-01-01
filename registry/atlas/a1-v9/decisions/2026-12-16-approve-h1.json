@@ -89,39 +89,6 @@
       ],
       "pos": "noun"
     },
-    "wc_39kncvp1bnpv": {
-      "word": "сметана",
-      "entry": 364114,
-      "sense_id": "s1",
-      "definition_sha256": "e30c7281a06c8ecb28972518fb1816c15db75e748e08c85120b8c7df3e831c36",
-      "meaning_form_link_sha256": "76a3281cd6cb9a4ceab491d639f75e202bb02bf0b940a64683e4c858fe178126",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-h1"
-      },
-      "examples": [
-        {
-          "text": "Наприклад, вареники з капустою, але без сметани — пісні.",
-          "passage": {
-            "table": "textbooks",
-            "id": 53941,
-            "span": [
-              316,
-              372
-            ],
-            "chunk_sha256": "825ca8b81f3fe5b8d4768e7d9abd940bf1b22898f66a50c27c77116e895af720"
-          },
-          "value_sha256": "a176b5f718ef213c52025cbd18c6ad70c4b5af9e33b8a2727e3a4a8247d5188e"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_44j85tkme8q8": {
       "word": "хотіти",
       "entry": 414329,
@@ -167,39 +134,6 @@
         }
       ],
       "pos": "verb"
-    },
-    "wc_7tz2fj0jds88": {
-      "word": "ранок",
-      "entry": 330855,
-      "sense_id": "s1",
-      "definition_sha256": "65f58ba9e8fc5f17bf1002f3847dbb415463b106c5887d2a5ab486d578cc794d",
-      "meaning_form_link_sha256": "ae8809409e9b7cff626c9a8ae6248abff4aac4198ef3b5f42990b52536278c75",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-h1"
-      },
-      "examples": [
-        {
-          "text": "Сьогодні у мене приємний ранок.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 3521,
-            "span": [
-              1508,
-              1539
-            ],
-            "chunk_sha256": "20d0bc310626b9eb4499b5d1f21329daf87a681af597de7de016bd5ea8fbc0db"
-          },
-          "value_sha256": "ad674b3a1b104f8ba56fb3b7a92265bfd1262ca2e7a0c486398459977bc920d0"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_815r8crg8zrk": {
       "word": "також",
@@ -278,39 +212,6 @@
           "value_sha256": "3e4ac3a0595ab881a46adb91a5d915a70816c575b91d42042c379c99cbb870e3"
         }
       ]
-    },
-    "wc_eds4h3bkzatn": {
-      "word": "щоб",
-      "entry": 429018,
-      "sense_id": "s1",
-      "definition_sha256": "dd89470ef71e795e7045a8c2a7d76ed3ebb41ed1c7b7c5743ce8c617107ba772",
-      "meaning_form_link_sha256": "8ab0346e14d98e860c22c835c589de612ad0486730b2c879226f6ea705bb92cf",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-h1"
-      },
-      "examples": [
-        {
-          "text": "Вона мусить побігти туди, щоб побачити, що там буде.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 13103,
-            "span": [
-              860,
-              912
-            ],
-            "chunk_sha256": "d71637dcf4fd77d3b5f1d35015cef58b7f3f9e14309141fa97b9b2ad5c36c4df"
-          },
-          "value_sha256": "0187ffa43f34b508c98b5bd6a49ef2a801b8a0781592d495a7a78406272f63bf"
-        }
-      ],
-      "pos": "conj"
     },
     "wc_fr1swwrf7vd7": {
       "word": "особа",
@@ -649,39 +550,6 @@
         }
       ]
     },
-    "wc_qp5msqsb9fzq": {
-      "word": "друг",
-      "entry": 105869,
-      "sense_id": "s1",
-      "definition_sha256": "ea6998ae2345d21de0ecfaf942ab15004e6d5e2869f05ad7e8be5b46b76ee4b4",
-      "meaning_form_link_sha256": "beba256c5a62684a118c6bb6781c0ece9dab62a5c68b9022b0062168419311ac",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-h1"
-      },
-      "examples": [
-        {
-          "text": "Мати друзів — це бажання кожного.",
-          "passage": {
-            "table": "textbooks",
-            "id": 81874,
-            "span": [
-              126,
-              159
-            ],
-            "chunk_sha256": "ac882264b85c162344711d6288915451b1d9bf32991a7541a86c960dcdcca374"
-          },
-          "value_sha256": "d27ec6e2ea514d10fb8b66ed95aa5e7d7556f9cc65b949a943554abcbbf994ca"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_t15tmv74fxas": {
       "word": "час",
       "entry": 418531,
@@ -871,39 +739,6 @@
           "value_sha256": "922ea4d6c29afc124590b10fe11538463d9caea304f9067bcb76308fb725dca1"
         }
       ]
-    },
-    "wc_xbsn7xgtjx16": {
-      "word": "калина",
-      "entry": 158856,
-      "sense_id": "s1",
-      "definition_sha256": "5ff53957619010494d2c21bac60cadd075b4b6ca9654975409663fdbe97726b0",
-      "meaning_form_link_sha256": "7c1c3d5390f33da1447b4a5bab84bf33b4537dcff8b1b302635ab9b325eac1e6",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-h1"
-      },
-      "examples": [
-        {
-          "text": "Калина дуже важлива в нашій культурі.",
-          "passage": {
-            "table": "textbooks",
-            "id": 53079,
-            "span": [
-              1271,
-              1308
-            ],
-            "chunk_sha256": "4282d2e2ef4161334ff2ee0af7c1e89fd1c0968470bf4d158035a628bfdd0f86"
-          },
-          "value_sha256": "fad960786376e0423ef3960ec4d56a53072e860a4b457f957a1ef12a6eb1eda6"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_xhbgak8dmtdp": {
       "word": "щоби",

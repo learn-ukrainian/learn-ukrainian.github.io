@@ -1,0 +1,184 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "ab13266e8574b083a0611eb253c6b8a4b0834c510f0f836eebf9a56d9038d5c3",
+  "review_sha256": "7d916b7b1f7b5795d152dd032cf2270878b608d410d7bec7b41b2fc15b018786",
+  "marked_words": {
+    "note": "Card, meaning and sentence as approved in December (picked_by, approved_by). Marked-word meanings chosen by two independent readers in part 1 and part 2. wc_1q48n3y7cahn (солоний) omitted per lead ruling because Tatoeba 6578008 is absent from tatoeba.jsonl.",
+    "parts": [
+      {
+        "part": "part1",
+        "picks_sha256": "ab13266e8574b083a0611eb253c6b8a4b0834c510f0f836eebf9a56d9038d5c3",
+        "review_sha256": "7d916b7b1f7b5795d152dd032cf2270878b608d410d7bec7b41b2fc15b018786",
+        "readers": [
+          {
+            "model": "gemini-4-neon-high",
+            "family": "google",
+            "task": "a1read-neon-marked"
+          },
+          {
+            "model": "gpt-6.2-sol",
+            "family": "openai",
+            "task": "a1read-sol-marked"
+          }
+        ],
+        "cards": [
+          "wc_jg09xyxsd301",
+          "wc_zxhd5ct752y1"
+        ]
+      },
+      {
+        "part": "part2",
+        "picks_sha256": "021748067d410e52f143fac5c3bc076a75160b22c5e585c5cedc18a3ff2b3b20",
+        "review_sha256": "57e628239ca4f1999836c22a4f74c223aaab4d8838da1582ea6f3b2b1c3f33ae",
+        "readers": [
+          {
+            "model": "gemini-4-neon-high",
+            "family": "google",
+            "task": "a1read-neon-marked2"
+          },
+          {
+            "model": "gpt-6.2-sol",
+            "family": "openai",
+            "task": "a1read-sol-marked2"
+          }
+        ],
+        "cards": [
+          "wc_eqhd6pm3d2n4"
+        ]
+      }
+    ]
+  },
+  "cards": {
+    "wc_eqhd6pm3d2n4": {
+      "word": "ласка",
+      "entry": 184490,
+      "sense_id": "s1",
+      "definition_sha256": "bc1f508eb56142c6ffbe2252a55d19ce669f3e854c4158dfaeb6ceba81f7d2e5",
+      "meaning_form_link_sha256": "cfa41454edce2565f024be85d61086e0a0f48ec572b07598f1a358185789fa6c",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "Боїшся втратити її ласку?",
+          "passage": {
+            "table": "literary_texts",
+            "id": 18281,
+            "span": [
+              874,
+              899
+            ],
+            "chunk_sha256": "c929b7c1a8cd50d6a1ff651bf907e1675e7a0b421c25bf66debc6974564c4533"
+          },
+          "above_level": {
+            "word": "втратити",
+            "recognisable": false,
+            "meaning": {
+              "lemma": "втратити",
+              "locator": "sum20_mirror_articles:147990 [106:162]",
+              "definition_sha256": "1a97393b7f69bfb86ea230efd049461aab2210499688aaf113a599407ed6392b",
+              "pointer": {
+                "locator": "sum20_mirror_articles:21966 [19:34]",
+                "definition_sha256": "c3d1672bf48cbc1f68c55517239ea58f21167588e9b6c346a93093784ec5e426"
+              }
+            }
+          },
+          "value_sha256": "1b70be64f24ce6e1641c359d09fb0cebfa6ef1f4289329f8cb94cf424618259a"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_jg09xyxsd301": {
+      "word": "жаль",
+      "entry": 115096,
+      "sense_id": "s1",
+      "definition_sha256": "973b981c74d7f7b6e6ee214803d92ab0d72d3d5e37b9570e40c0e4833dd84eb0",
+      "meaning_form_link_sha256": "b3f934e539b1741477eb1807b5aaafd883db83074d308f6517697146d575650b",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "На жаль, я помилилась.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 12016,
+            "span": [
+              1275,
+              1297
+            ],
+            "chunk_sha256": "9c2e288fb190ec0da3fb095c583d5745efecf0854cbb7b6f2ab5e29b7d298189"
+          },
+          "above_level": {
+            "word": "помилилась",
+            "recognisable": false,
+            "meaning": {
+              "lemma": "помилитися",
+              "locator": "ulif_dictua_entries:176191 sense_gloss",
+              "definition_sha256": "83c3fa0153b6e8f7109fa2ea1b0dfe7805e584fe1eb26db9b81c9a01eba36286"
+            }
+          },
+          "value_sha256": "28239dd5bc220a11f447b2f29fab25df9efa29879da7ce49a21cc8cf6d8cdbdb"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_zxhd5ct752y1": {
+      "word": "закінчення",
+      "entry": 125180,
+      "sense_id": "s3",
+      "definition_sha256": "e0e769206ffb6646e9b821518495b3fa580b24be440efb45458ff1a353f1ddfe",
+      "meaning_form_link_sha256": "197c593e444887c7eb538861978a007c2990072192abf25a46ac59208c220e4b",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-n1"
+      },
+      "examples": [
+        {
+          "text": "Основа слова — це частина слова без закінчення.",
+          "passage": {
+            "table": "textbooks",
+            "id": 84776,
+            "span": [
+              788,
+              835
+            ],
+            "chunk_sha256": "8d0bbf59ccb22894769857e99e9471d2c672ce8346bf364eaa505a87e3706b20"
+          },
+          "above_level": {
+            "word": "основа",
+            "recognisable": false,
+            "meaning": {
+              "lemma": "основа",
+              "locator": "sum20_mirror_articles:76963 [4373:4424]",
+              "definition_sha256": "83fb3680d5a230b10d5d11d1986bf2768da0732480efb579036c44451ed8e3ee"
+            }
+          },
+          "value_sha256": "c07dbf73f4e8bd73db35777419c6ab84c331f9ce779ae9ef1d7da1b30b05c651"
+        }
+      ],
+      "pos": "noun"
+    }
+  },
+  "bindings": {}
+}
