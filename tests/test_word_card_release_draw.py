@@ -13,6 +13,7 @@ from scripts.atlas.word_card_release_draw import (
     DrawVerificationError,
     StorePaths,
     compute_draw,
+    format_pr_sample,
     verify_draw,
     write_draw,
 )
@@ -89,6 +90,7 @@ def _build_stores(root: Path, *, reverse_rows: bool = False) -> StorePaths:
         (14, "вантажівка", "вантажівка", "вантажівка", "вантажівка", "noun", "noun:inanim:f:v_naz", None),
         (15, "башта", "башта", "башта", "башта", "noun", "noun:inanim:f:v_naz", None),
         (16, "ніякий", "ніякий", "ніякий", "ніякий", "adj", "adj:m:v_naz", None),
+        (17, "наскільки", "наскільки", "наскільки", "наскільки", "adv", "adv", None),
         # Stress variation
         (20, "броня", "броня", "броня", "броня", "noun", "noun:inanim:f:v_naz", "xv2 броня́; бро́ня"),
         (21, "помилка", "помилка", "помилка", "помилка", "noun", "noun:inanim:f:v_naz", None),
@@ -119,7 +121,7 @@ def _build_stores(root: Path, *, reverse_rows: bool = False) -> StorePaths:
         (91, "криниця", "криниця", "криниця", "криниця", "noun", "noun:inanim:f:v_naz", None),
         (99, "совєтбаїт", "совєтбаїт", "совєтбаїт", "совєтбаїт", "noun", "noun:inanim:m:v_naz", None),
     ]
-    vesum_db = root / "vesum.db"
+    vesum_db = root / "fixture_vesum.sqlite"
     with sqlite3.connect(vesum_db) as con:
         con.execute(
             "CREATE TABLE forms_all (entry_id INTEGER, word_form TEXT, word_form_folded TEXT, "
@@ -127,7 +129,7 @@ def _build_stores(root: Path, *, reverse_rows: bool = False) -> StorePaths:
         )
         con.executemany("INSERT INTO forms_all VALUES (?,?,?,?,?,?,?,?)", order(vesum_rows))
 
-    sources_db = root / "sources.db"
+    sources_db = root / "fixture_sources.sqlite"
     with sqlite3.connect(sources_db) as con:
         con.executescript(
             """
@@ -139,7 +141,6 @@ def _build_stores(root: Path, *, reverse_rows: bool = False) -> StorePaths:
             CREATE TABLE grinchenko (id INTEGER, word TEXT);
             CREATE TABLE ua_gec_errors (id INTEGER, error TEXT, correct TEXT, error_type TEXT, source_lang TEXT, doc_id TEXT);
             CREATE TABLE textbook_sections (section_number TEXT, source_file TEXT, full_text TEXT);
-            CREATE TABLE sum11 (id INTEGER, word TEXT, definition TEXT);
             """
         )
         con.executemany(
@@ -171,7 +172,6 @@ def _build_stores(root: Path, *, reverse_rows: bool = False) -> StorePaths:
                 (104, "vts", "писати", 0, "писа́ти, недок., написа́ти, док.", "reference", 0),
             ]),
         )
-        con.executemany("INSERT INTO sum11 VALUES (?,?,?)", order([(1, "совєтбаїт", "радянський приклад")]))
         con.executemany(
             "INSERT INTO sum20_mirror_articles VALUES (?,?,?,?)",
             order([
@@ -186,10 +186,16 @@ def _build_stores(root: Path, *, reverse_rows: bool = False) -> StorePaths:
                 (302, "вірно", "правильно", "F/Calque", "ru", "doc1"),
                 (303, "вірно", "правильно", "F/Calque", "ru", "doc2"),
                 (304, "ніякий", "жодний", "F/Calque", "ru", "doc3"),
+                # Cross-source regression: recommended editorial headword also listed in UA-GEC must stay excluded.
+                (305, "вантажівка", "машина", "F/Calque", "ru", "doc1"),
+                (306, "вантажівка", "машина", "F/Calque", "ru", "doc2"),
+                # Non-ru UA-GEC multi-doc calque (e.g. English L1 only) must be excluded and counted.
+                (307, "наскільки", "як", "F/Calque", "en", "doc4"),
+                (308, "наскільки", "яке", "F/Calque", "", "doc5"),
             ]),
         )
 
-    grac_db = root / "grac_frequency.db"
+    grac_db = root / "fixture_grac.sqlite"
     with sqlite3.connect(grac_db) as con:
         con.execute("CREATE TABLE items (attr TEXT, str TEXT, frq INTEGER)")
         con.executemany("INSERT INTO items VALUES (?,?,?)", order([("lemma", "місто", 25000), ("lemma", "башта", 1500)]))
@@ -240,8 +246,8 @@ def test_no_duplicates_and_no_split_aspect_or_spelling_families(tmp_path: Path) 
     assert by_spelling["поза"][0]["family"] == by_spelling["поза"][1]["family"]
 
 
-def test_russian_interference_evidence_and_no_sum11(tmp_path: Path) -> None:
-    """Defect class: missing Russian-interference evidence_kind, recommended/ambiguous leakage, or SUM-11 bait (AC-04)."""
+def test_russian_interference_evidence_and_allowed_sources(tmp_path: Path) -> None:
+    """Defect class: missing Russian-interference evidence_kind, recommended/ambiguous leakage, or sovietized bait (AC-04)."""
     quotas, sq = _mini_quotas()
     # Request 2 editorial candidates when only 1 rejected + 1 sovietized + 1 recommended + 1 ambiguous exist:
     # open slot must stay unfilled rather than admit recommended, ambiguous, or sovietization_risk=1 rows.
@@ -257,13 +263,21 @@ def test_russian_interference_evidence_and_no_sum11(tmp_path: Path) -> None:
     assert by_sp["вірно"]["evidence_kind"] == "rejects_use"
     assert by_sp["охотно"]["evidence_kind"] == "rejects_word"
     assert by_sp["діючий"]["evidence_kind"] == "rejects_word"
-    assert all(r["mark"] and "sum11" not in r["mark"].lower() for r in cands)
-    assert not ({"совєтбаїт", "вантажівка", "башта", "ніякий"} & set(by_sp))
+    assert all(r["mark"].startswith(("slovnyk_me:", "ua_gec_errors:", "vesum:")) for r in cands)
+    assert not ({"совєтбаїт", "вантажівка", "башта", "ніякий", "наскільки"} & set(by_sp))
     assert manifest["russian_interference_excluded"] == {
         "ambiguous_editorial": 1,
+        "no_ru_uagec": 1,
         "recommended_editorial": 1,
         "single_doc_uagec": 1,
     }
+    # Sample formatting escapes literal pipes inside source marks so Markdown tables keep all columns.
+    w_path, _ = write_draw(tmp_path / "sample_out", rows, manifest)
+    with_pipe = json.loads(w_path.read_text(encoding="utf-8").split("\n")[0])
+    with_pipe["for_reading"] = True
+    with_pipe["mark"] = "ulif:competing_stress:а́|б́"
+    w_path.write_text(json.dumps(with_pipe, ensure_ascii=False) + "\n", encoding="utf-8")
+    assert r"`ulif:competing_stress:а́\|б́`" in format_pr_sample(w_path, per_group=1)
 
 
 def test_verify_fails_on_changed_store(tmp_path: Path) -> None:
@@ -273,6 +287,18 @@ def test_verify_fails_on_changed_store(tmp_path: Path) -> None:
     rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
     w_path, d_path = write_draw(tmp_path / "out", rows, manifest)
     verify_draw(stores, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
+
+    # Changing parsed senses_json while preserving sense count/stratum must also trip store_changed.
+    stores2 = _build_stores(tmp_path / "s2")
+    rows2, manifest2 = compute_draw(stores2, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    w2, d2 = write_draw(tmp_path / "out2", rows2, manifest2)
+    with sqlite3.connect(stores2.sources_db) as con:
+        con.execute(
+            "UPDATE sum20_mirror_articles SET senses_json = ? WHERE id = 201",
+            (json.dumps({"senses": [{"definition": f"alt{i}"} for i in range(4)]}),),
+        )
+    with pytest.raises(DrawVerificationError, match="store_changed"):
+        verify_draw(stores2, d2, w2, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
 
     with sqlite3.connect(stores.grac_db) as con:
         con.execute("UPDATE items SET frq = 99999 WHERE str = 'башта'")

@@ -3,11 +3,11 @@
     "a1": {
       "drawn": 1514,
       "eligible": 1514,
-      "eval_count": 310,
+      "eval_count": 307,
       "for_reading": 60,
       "missing": 0,
       "quota": 1514,
-      "train_count": 1204
+      "train_count": 1207
     },
     "ambiguous_forms": {
       "drawn": 700,
@@ -21,38 +21,38 @@
     "aspect": {
       "drawn": 1000,
       "eligible": 39766,
-      "eval_count": 192,
+      "eval_count": 187,
       "for_reading": 60,
       "missing": 0,
       "quota": 1000,
-      "train_count": 808
+      "train_count": 813
     },
     "complex_meanings": {
       "drawn": 1000,
       "eligible": 55244,
-      "eval_count": 201,
+      "eval_count": 200,
       "for_reading": 60,
       "missing": 0,
       "quota": 1000,
-      "train_count": 799
+      "train_count": 800
     },
     "general_vocabulary": {
       "drawn": 1086,
       "eligible": 363744,
-      "eval_count": 221,
+      "eval_count": 219,
       "for_reading": 60,
       "missing": 0,
       "quota": 1086,
-      "train_count": 865
+      "train_count": 867
     },
     "historical": {
       "drawn": 400,
       "eligible": 14674,
-      "eval_count": 88,
+      "eval_count": 86,
       "for_reading": 60,
       "missing": 0,
       "quota": 400,
-      "train_count": 312
+      "train_count": 314
     },
     "homonyms": {
       "drawn": 900,
@@ -65,12 +65,12 @@
     },
     "russian_interference": {
       "drawn": 800,
-      "eligible": 174966,
-      "eval_count": 131,
+      "eligible": 174881,
+      "eval_count": 144,
       "for_reading": 60,
       "missing": 0,
       "quota": 800,
-      "train_count": 669
+      "train_count": 656
     },
     "stress_variation": {
       "drawn": 600,
@@ -96,6 +96,7 @@
   },
   "russian_interference_excluded": {
     "ambiguous_editorial": 203,
+    "no_ru_uagec": 120,
     "recommended_editorial": 1,
     "single_doc_uagec": 327
   },
@@ -114,13 +115,13 @@
     },
     "sources": {
       "generation": "sources.20261219T173955Z-db66648454b9",
-      "sha256": "2ca6f629f0e474fb67ac460a30c3544727ffa5722139e4ca0f5f195e5f30b48a"
+      "sha256": "9f979dd4e2dd0e28ec982d1c1ed95876a8b5e199c1a502407770a49eb8b3bbed"
     },
     "ubertext_freq": {
       "sha256": "101ccca679e4ee2b0e10deae11f35faac11bf48cefe219684923df10bc6f1745"
     },
     "vesum": {
-      "sha256": "7de379392e28dca4f81a66b60d669b5ffd655d31530b2c566b696a98f63c046d"
+      "sha256": "1a5b6cb06dc730fb51e2737f4a8568184ea368b7c2a47721bc31eca32404b755"
     }
   },
   "strata_quotas": {
@@ -189,13 +190,13 @@
     },
     "russian_interference": {
       "candidate_editorial_use": 8,
-      "candidate_uagec_bad_word": 140,
-      "candidate_uagec_repeated_use": 80,
-      "candidate_vesum_bad_adjp": 172,
+      "candidate_uagec_bad_word": 64,
+      "candidate_uagec_repeated_use": 53,
+      "candidate_vesum_bad_adjp": 275,
       "control_matched_editorial_use": 8,
-      "control_matched_uagec_bad_word": 140,
-      "control_matched_uagec_repeated_use": 80,
-      "control_matched_vesum_bad_adjp": 172
+      "control_matched_uagec_bad_word": 64,
+      "control_matched_uagec_repeated_use": 53,
+      "control_matched_vesum_bad_adjp": 275
     },
     "stress_variation": {
       "competing_stress_entries": 250,
@@ -208,11 +209,11 @@
     "drawn": 8000,
     "eval": 1600,
     "eval_share": 0.2,
-    "families": 6729,
+    "families": 6732,
     "for_reading": 540,
     "missing": 0,
     "quota": 8000,
     "train": 6400
   },
-  "words_jsonl_sha256": "a0275939aa8dfb1489d858baf6c172796c08a251206c3552f16b83d5f1b4f1d4"
+  "words_jsonl_sha256": "caef3bdf2fed5662ec282f508d4836e142b3c95605db9daba80a59e68c2c0709"
 }

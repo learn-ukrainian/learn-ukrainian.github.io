@@ -19,9 +19,10 @@ from collections import Counter, defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from lu_machinery.lib.readonly_sqlite import open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 from scripts.atlas.a1_v9.sources import ANNA_SOURCE, parse_anna_header
 
@@ -43,10 +44,10 @@ GROUP_QUOTAS: dict[str, int] = {
 STRATA_QUOTAS: dict[str, dict[str, int]] = {
     "a1": {"word": 1267, "phrase": 190, "name": 57},
     "russian_interference": {
-        "candidate_editorial_use": 8, "candidate_uagec_bad_word": 140,
-        "candidate_uagec_repeated_use": 80, "candidate_vesum_bad_adjp": 172,
-        "control_matched_editorial_use": 8, "control_matched_uagec_bad_word": 140,
-        "control_matched_uagec_repeated_use": 80, "control_matched_vesum_bad_adjp": 172,
+        "candidate_editorial_use": 8, "candidate_uagec_bad_word": 64,
+        "candidate_uagec_repeated_use": 53, "candidate_vesum_bad_adjp": 275,
+        "control_matched_editorial_use": 8, "control_matched_uagec_bad_word": 64,
+        "control_matched_uagec_repeated_use": 53, "control_matched_vesum_bad_adjp": 275,
     },
     "stress_variation": {
         "vesum_declared_doublet": 50, "ulif_lemma_doublet": 200,
@@ -178,17 +179,27 @@ def _freq_band(lf: str, grac: dict[str, int], uber: dict[str, int]) -> str:
     return "rare" if uf > 0 else "missing_freq"
 
 
+def _resolve_sqlite_store(name: Literal["sources", "vesum"], store_root: Path) -> Path:
+    binding = resolve_store(name, store_root)
+    if isinstance(binding, StoreRefusal):
+        raise DrawVerificationError(f"{name}_store_unavailable:{binding.reason}")
+    return binding.path
+
+
 def resolve_default_stores(root: Path = PROJECT_ROOT) -> StorePaths:
-    data_dir = root / "data"
-    if not (data_dir / "vesum.db").exists():
+    store_root = root
+    if isinstance(resolve_store("vesum", store_root), StoreRefusal):
         common = subprocess.check_output(
             ["git", "-C", str(root), "rev-parse", "--git-common-dir"], text=True, timeout=30
         ).strip()
-        data_dir = (Path(common) if Path(common).is_absolute() else (root / common).resolve()).parent / "data"
+        store_root = (Path(common) if Path(common).is_absolute() else (root / common).resolve()).parent
+    vesum_db = _resolve_sqlite_store("vesum", store_root)
+    sources_db = _resolve_sqlite_store("sources", store_root)
+    data_dir = vesum_db.parent
     return StorePaths(
         a1_words=root / "registry/atlas/a1-v9/words.json",
-        vesum_db=data_dir / "vesum.db",
-        sources_db=data_dir / "sources.db",
+        vesum_db=vesum_db,
+        sources_db=sources_db,
         grac_db=data_dir / "grac_frequency.db",
         ubertext_xz=data_dir / "ubertext-freq/ubertext_freq.csv.xz",
     )
@@ -230,7 +241,7 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             "SELECT entry_id, word_form, word_form_folded, lemma, lemma_folded, pos, tags, source_comment FROM forms_all"
         ):
             c = comment or ""
-            h_vesum.add(f"{eid}\t{wf}\t{lem}\t{pos}\t{tags}\t{c}")
+            h_vesum.add(f"{eid}\t{wf}\t{wff}\t{lem}\t{lf}\t{pos}\t{tags}\t{c}")
             if wf == lem:
                 prev = entries.get(eid)
                 if prev is None:
@@ -291,7 +302,7 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             "FROM ulif_forms f JOIN ulif_dictua_entries e ON e.id = f.entry_id "
             "WHERE e.status='ok' AND e.homonym_checked=1 AND f.dual_stress_flag=1"
         ):
-            h_sources.add(f"uf\t{fid}\t{nq}\t{fs}\t{is_lem}")
+            h_sources.add(f"uf\t{fid}\t{nq}\t{fs}\t{is_lem}\t{gl or ''}")
             if gl in ("прізвище", "власна назва") or "-" in nq or " " in nq:
                 continue
             q, fs_n = _fold(nq), unicodedata.normalize("NFC", fs or "")
@@ -380,8 +391,8 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             h_sources.add(f"s20\t{wid}\t{key}\t{hashlib.blake2b(t.encode(), digest_size=16).hexdigest()}")
             _ingest_s20("sum20", wid, key, t, None)
         for rid, key, txt, sj in scon.execute("SELECT id, normalized_lookup_key, article_text, senses_json FROM sum20_mirror_articles"):
-            t = txt or ""
-            h_sources.add(f"s20m\t{rid}\t{key}\t{hashlib.blake2b(t.encode(), digest_size=16).hexdigest()}")
+            t, sj_s = txt or "", sj or ""
+            h_sources.add(f"s20m\t{rid}\t{key}\t{hashlib.blake2b(f'{t}\0{sj_s}'.encode(), digest_size=16).hexdigest()}")
             _ingest_s20("s20m", rid, key, t, sj)
 
         grinchenko: dict[str, int] = {}
@@ -391,13 +402,13 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             if lf not in grinchenko or int(gid) < grinchenko[lf]:
                 grinchenko[lf] = int(gid)
 
-        uagec_bad_raw: dict[int, list[tuple[str, str, int, str]]] = defaultdict(list)
-        uagec_std_raw: dict[int, list[tuple[str, str, int, str]]] = defaultdict(list)
-        for uid, err, corr, doc_id in scon.execute(
-            "SELECT id, error, correct, doc_id FROM ua_gec_errors WHERE error_type='F/Calque'"
+        uagec_bad_raw: dict[int, list[tuple[str, str, int, str, str]]] = defaultdict(list)
+        uagec_std_raw: dict[int, list[tuple[str, str, int, str, str]]] = defaultdict(list)
+        for uid, err, corr, slang, doc_id in scon.execute(
+            "SELECT id, error, correct, source_lang, doc_id FROM ua_gec_errors WHERE error_type='F/Calque'"
         ):
-            e_s, c_s, d_s = (err or "").strip(), (corr or "").strip(), str(doc_id or "")
-            h_sources.add(f"ug\t{uid}\t{e_s}\t{c_s}\t{d_s}")
+            e_s, c_s, sl_s, d_s = (err or "").strip(), (corr or "").strip(), (slang or "").strip(), str(doc_id or "")
+            h_sources.add(f"ug\t{uid}\t{e_s}\t{c_s}\t{sl_s}\t{d_s}")
             ef = _fold(e_s)
             if not c_s or not _CYR_TOK_RE.fullmatch(ef):
                 continue
@@ -406,19 +417,33 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
                 continue
             eid = cand_eids[0]
             ts = entries[eid][3]
-            rec = (e_s, c_s, int(uid), d_s)
+            rec = (e_s, c_s, int(uid), sl_s, d_s)
             if _has_tag(ts, "bad") or _has_tag(ts, "subst"):
                 uagec_bad_raw[eid].append(rec)
             elif not _has_tag(ts, "obsc"):
                 uagec_std_raw[eid].append(rec)
-        uagec_bad_ev = {eid: min(recs) for eid, recs in uagec_bad_raw.items()}
+
+        def _pick_ru(recs: list[tuple[str, str, int, str, str]]) -> tuple[str, str, int, str, str]:
+            return min(recs, key=lambda r: (0 if r[3] == "ru" else 1, r))
+
+        # VESUM :bad/:subst + UA-GEC F/Calque (with >=1 source_lang='ru') are two independent witnesses (1+ doc);
+        # standard VESUM entries (rejects_use) require >=2 distinct UA-GEC docs AND >=1 source_lang='ru'.
+        uagec_bad_ev = {
+            eid: _pick_ru(recs) for eid, recs in uagec_bad_raw.items() if any(r[3] == "ru" for r in recs)
+        }
         uagec_rep_ev = {
-            eid: (*min(recs), len({r[3] for r in recs}))
+            eid: (*_pick_ru(recs), len({r[4] for r in recs}))
             for eid, recs in uagec_std_raw.items()
-            if len({r[3] for r in recs}) >= 2
+            if len({r[4] for r in recs}) >= 2 and any(r[3] == "ru" for r in recs)
         }
         uagec_single_doc_count = sum(
-            1 for eid, recs in uagec_std_raw.items() if eid not in a1_eids and len({r[3] for r in recs}) < 2
+            1 for eid, recs in uagec_std_raw.items() if eid not in a1_eids and len({r[4] for r in recs}) < 2
+        )
+        uagec_no_ru_count = sum(
+            1 for eid, recs in uagec_bad_raw.items() if eid not in a1_eids and not any(r[3] == "ru" for r in recs)
+        ) + sum(
+            1 for eid, recs in uagec_std_raw.items()
+            if eid not in a1_eids and len({r[4] for r in recs}) >= 2 and not any(r[3] == "ru" for r in recs)
         )
 
         anna_edges: dict[str, set[str]] = defaultdict(set)
@@ -449,8 +474,10 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         "nonprop_by_lf": nonprop_by_lf, "std_form_to_eids": std_form_to_eids, "ulif_by_q": ulif_by_q,
         "biasp_lemmas": biasp_lemmas, "ulif_dual_lemma": ulif_dual_lemma, "ulif_dual_infl": ulif_dual_infl,
         "editorial_ev": editorial_ev,
+        "ed_excluded_lemmas": (ed_recommended | ed_ambiguous) - set(editorial_ev),
         "ri_excluded": {
             "ambiguous_editorial": len((ed_ambiguous - set(editorial_ev) - ed_recommended) & set(nonprop_by_lf)),
+            "no_ru_uagec": uagec_no_ru_count,
             "recommended_editorial": len((ed_recommended - set(editorial_ev)) & set(nonprop_by_lf)),
             "single_doc_uagec": uagec_single_doc_count,
         },
@@ -493,26 +520,33 @@ def _compute_draw_with_edges(
     cand_strata: dict[str, list[int]] = defaultdict(list)
     ri_kind: dict[int, str] = {}
     all_ri_cands: set[int] = set()
+    ed_excluded: set[str] = data["ed_excluded_lemmas"]
     for lf, (slug, rid, passage) in sorted(data["editorial_ev"].items()):
         for eid in data["nonprop_by_lf"].get(lf, []):
             if not _has_tag(entries[eid][3], "obsc"):
                 all_ri_cands.add(eid)
                 ri_kind[eid] = "rejects_use"
                 _mark("russian_interference", eid, "candidate_editorial_use", f"slovnyk_me:{slug}:{rid}:{passage}", cand_strata)
-    for eid, (err, corr, uid, _doc) in sorted(data["uagec_bad_ev"].items()):
+    for eid, (err, corr, uid, _sl, _doc) in sorted(data["uagec_bad_ev"].items()):
+        if entries[eid][1] in ed_excluded:
+            continue
         all_ri_cands.add(eid)
         eligible_groups[eid].add("russian_interference")
         if ("russian_interference", eid) not in marks:
             ri_kind[eid] = "rejects_word"
             tag_s = sorted(entries[eid][3])[0]
-            _mark("russian_interference", eid, "candidate_uagec_bad_word", f"ua_gec_errors:{uid}:F/Calque:{err}->{corr}; vesum:{tag_s}", cand_strata)
-    for eid, (err, corr, uid, _doc, ndocs) in sorted(data["uagec_rep_ev"].items()):
+            _mark("russian_interference", eid, "candidate_uagec_bad_word", f"ua_gec_errors:{uid}:F/Calque:ru:{err}->{corr}; vesum:{tag_s}", cand_strata)
+    for eid, (err, corr, uid, _sl, _doc, ndocs) in sorted(data["uagec_rep_ev"].items()):
+        if entries[eid][1] in ed_excluded:
+            continue
         all_ri_cands.add(eid)
         eligible_groups[eid].add("russian_interference")
         if ("russian_interference", eid) not in marks:
             ri_kind[eid] = "rejects_use"
-            _mark("russian_interference", eid, "candidate_uagec_repeated_use", f"ua_gec_errors:{uid}:F/Calque:{err}->{corr} ({ndocs}_docs)", cand_strata)
+            _mark("russian_interference", eid, "candidate_uagec_repeated_use", f"ua_gec_errors:{uid}:F/Calque:ru:{err}->{corr} ({ndocs}_docs)", cand_strata)
     for eid in sorted(data["bad_adjp_eids"]):
+        if entries[eid][1] in ed_excluded:
+            continue
         all_ri_cands.add(eid)
         eligible_groups[eid].add("russian_interference")
         if ("russian_interference", eid) not in marks:
@@ -943,7 +977,7 @@ def verify_draw(
     if manifest != recomputed_manifest:
         raise DrawVerificationError("manifest_mismatch")
 
-    rows = [json.loads(line) for line in words_bytes.decode().splitlines() if line]
+    rows = [json.loads(line) for line in words_bytes.decode().split("\n") if line]
     if len(rows) != manifest["totals"]["drawn"] or len({r["id"] for r in rows}) != len(rows):
         raise DrawVerificationError("duplicate_or_missing_word")
     sp_splits: dict[str, set[str]] = defaultdict(set)
@@ -954,8 +988,7 @@ def verify_draw(
             and r["stratum"].startswith("candidate_")
             and (
                 r.get("evidence_kind") not in ("rejects_word", "rejects_use")
-                or not r.get("mark")
-                or "sum11" in r["mark"].lower()
+                or not str(r.get("mark", "")).startswith(("slovnyk_me:", "ua_gec_errors:", "vesum:"))
             )
         ):
             raise DrawVerificationError("invalid_interference_evidence")
@@ -969,14 +1002,23 @@ def verify_draw(
     return manifest
 
 
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream if line.strip()]
+
+
+def _md_cell(value: str) -> str:
+    return value.replace("|", r"\|")
+
+
 def format_pr_sample(words_path: Path, per_group: int = 15) -> str:
-    rows = [json.loads(line) for line in words_path.read_text(encoding="utf-8").splitlines() if line]
+    rows = _read_jsonl(words_path)
     lines: list[str] = []
     for g in GROUP_ORDER:
         grp = sorted((r for r in rows if r["group"] == g and r.get("for_reading")), key=lambda r: (_rank_key(READ_SEED, "sample", g, r["id"]), r["id"]))
         lines += [f"### `{g}` (15 of {len(grp)} reading / {sum(r['group'] == g for r in rows)} total)",
                   "| # | id | spelling | word_class | stratum | mark |", "|---:|---|---|---|---|---|"]
-        lines += [f"| {i} | `{r['id']}` | {r['spelling']} | {r['word_class']} | `{r['stratum']}` | `{r['mark']}` |"
+        lines += [f"| {i} | `{r['id']}` | {_md_cell(r['spelling'])} | {r['word_class']} | `{r['stratum']}` | `{_md_cell(r['mark'])}` |"
                   for i, r in enumerate(grp[:per_group], start=1)]
         lines.append("")
     return "\n".join(lines)
@@ -984,31 +1026,31 @@ def format_pr_sample(words_path: Path, per_group: int = 15) -> str:
 
 def format_ri_audit(words_path: Path, count: int = 30) -> str:
     """Print ``count`` seeded Russian-interference candidates beside evidence_kind and passage."""
-    rows = [json.loads(line) for line in words_path.read_text(encoding="utf-8").splitlines() if line]
+    rows = _read_jsonl(words_path)
     cands = sorted(
         (r for r in rows if r["group"] == "russian_interference" and r["stratum"].startswith("candidate_")),
         key=lambda r: (_rank_key(READ_SEED, "ri_audit", r["id"]), r["id"]),
     )
     lines = ["| # | id | spelling | stratum | evidence_kind | passage / mark |", "|---:|---|---|---|---|---|"]
     for idx, r in enumerate(cands[:count], start=1):
-        lines.append(f"| {idx} | `{r['id']}` | {r['spelling']} | `{r['stratum']}` | `{r['evidence_kind']}` | `{r['mark']}` |")
+        lines.append(f"| {idx} | `{r['id']}` | {_md_cell(r['spelling'])} | `{r['stratum']}` | `{r['evidence_kind']}` | `{_md_cell(r['mark'])}` |")
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Draw or verify Release 1 (8,000 word cards, #14568).")
     parser.add_argument("command", choices=("draw", "verify", "sample", "audit30"))
-    parser.add_argument("--data-dir", type=Path, default=None)
+    parser.add_argument("--store-root", type=Path, default=None)
     parser.add_argument("--a1-words", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "registry/atlas/release-1")
     args = parser.parse_args(argv)
-    d = resolve_default_stores(PROJECT_ROOT)
+    d = resolve_default_stores(args.store_root or PROJECT_ROOT)
     stores = StorePaths(
         a1_words=args.a1_words or d.a1_words,
-        vesum_db=(args.data_dir / "vesum.db") if args.data_dir else d.vesum_db,
-        sources_db=(args.data_dir / "sources.db") if args.data_dir else d.sources_db,
-        grac_db=(args.data_dir / "grac_frequency.db") if args.data_dir else d.grac_db,
-        ubertext_xz=(args.data_dir / "ubertext-freq/ubertext_freq.csv.xz") if args.data_dir else d.ubertext_xz,
+        vesum_db=d.vesum_db,
+        sources_db=d.sources_db,
+        grac_db=d.grac_db,
+        ubertext_xz=d.ubertext_xz,
     )
     if args.command == "draw":
         rows, manifest = compute_draw(stores)
