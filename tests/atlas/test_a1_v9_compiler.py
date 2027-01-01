@@ -3304,8 +3304,8 @@ def test_redirect_pos_mismatch_resolves_only_when_target_header_lists_variant():
     assert lysh_blk["state"] == "bound" and lysh_blk["partition"] == "ЛИШЕ́¹"
 
 
-def test_unresolved_mirror_falls_back_to_vts_and_headerless_genitive_has_no_conflict():
-    """Defect class: unpartitionable mirror stops VTS fallback (косяк), or header without genitive (О́РГАН, ч.) triggers false genitive conflict."""
+def test_unresolved_mirror_falls_back_to_vts_and_per_sense_genitives_are_checked():
+    """Defect class: unpartitionable mirror stops VTS fallback (косяк), or header without genitive (О́РГАН, ч.) skips per-sense genitive conflicts (род. у.) while still accepting headerless entries with no conflicting genitive."""
     kosyak_mirror = _mirror(
         45123,
         "косяк",
@@ -3323,17 +3323,30 @@ def test_unresolved_mirror_falls_back_to_vts_and_headerless_genitive_has_no_conf
         == "unresolved:dictionary_partition_unresolved"
     )
 
-    # О́РГАН, ч. has no header genitive (senses state род. а. / род. у. individually) -> no false conflict.
+    # О́РГАН, ч. has no header genitive, but senses 2–4 print род. у., which conflicts with VESUM 255511 (органа).
     organ = _mirror(
         76146,
         "орган",
         "орган О́РГАН, ч. 1. род. а. Складова частина організму, яка має певну будову. "
+        "2. род. у. Установа, що виконує певні функції. "
         "ОРГА́Н, а, ч. Музичний інструмент. Джерело: СУМ-20",
     )
     part = compiler.dic.explicit_partition(organ, "орган", "О́РГАН")
     assert part is not None
-    forms = [{"form": "органа", "tags": "noun:inanim:m:v_rod:xp1"}]
-    assert compiler.printed_genitive_conflict(organ, part, forms) is None
+    forms_a = [{"form": "органа", "tags": "noun:inanim:m:v_rod:xp1"}]
+    conflict = compiler.printed_genitive_conflict(organ, part, forms_a)
+    assert conflict is not None and conflict["printed"] == "у"
+
+    # A headerless noun whose senses print no genitive (or only matching genitives) has no conflict.
+    headerless_ok = _mirror(
+        76147,
+        "орган",
+        "орган О́РГАН, ч. 1. Складова частина організму, яка має певну будову. "
+        "ОРГА́Н, а, ч. Музичний інструмент. Джерело: СУМ-20",
+    )
+    part_ok = compiler.dic.explicit_partition(headerless_ok, "орган", "О́РГАН")
+    assert part_ok is not None
+    assert compiler.printed_genitive_conflict(headerless_ok, part_ok, forms_a) is None
 
 
 def test_ulif_accusative_matches_vesum_distinguishes_mislabelled_animacy():

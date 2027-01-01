@@ -387,42 +387,55 @@ def decided_ulif_binding(
 def printed_genitive_conflict(
     source: dict[str, Any], part: dict[str, Any], forms: list[dict[str, Any]]
 ) -> dict[str, Any] | None:
-    """A homonym header's printed genitive that no form of the shared VESUM entry ends with.
+    """A homonym header's or sense's printed genitive that no form of the shared VESUM entry ends with.
 
     СУМ-20 and ВТС print a noun's genitive singular after the head («КОСА́¹, и́, ж.»; «I
-    зв'`язок-зка, ч.»; «СТІЛ¹, стола́ і сто́лу, ч.»). A homonym card shares its VESUM entry
-    only when every printed alternative is the ending of one of that entry's genitive
-    singular forms; otherwise the meaning-to-forms link is in conflict (design §4.A.3).
+    зв'`язок-зка, ч.»; «СТІЛ¹, стола́ і сто́лу, ч.») or per sense when senses differ («О́РГАН, ч.
+    1. род. а. … 2. род. у.»). A homonym card shares its VESUM entry only when every printed
+    alternative is the ending of one of that entry's genitive singular forms; otherwise the
+    meaning-to-forms link is in conflict (design §4.A.3).
     """
     text = source["article_text"]
-    (h_start, h_end), _ = dic.split_senses(source, part["span"])
-    segment = text[h_start:h_end]
-    if source["table"] == "slovnyk_me_entries":
-        match = re.match(r"[IVX]+\s+([^,]+),", segment)
-    else:
-        match = re.match(r"\S+?,\s*([^,]+),", segment)
-    if not match:
-        return None
-    printed = match.group(1).strip()
-    if re.match(r"^(?:ч|ж|с|мн|невідм)\.", printed, re.IGNORECASE):
-        return None
-    if "-" in printed and not printed.startswith("-"):
-        printed = "-" + printed.rsplit("-", 1)[1]
+    (h_start, h_end), sense_spans = dic.split_senses(source, part["span"])
     # VESUM marks a singular noun form by its gender (m, f, n), a plural one by `p`.
     genitives = {
         f["form"]
         for f in forms
         if is_clean(f["tags"]) and "v_rod" in tag_parts(f["tags"]) and "p" not in tag_parts(f["tags"])
     }
-    alternatives = [plain(a).replace("`", "").lstrip("-").strip() for a in re.split(r"\s+і\s+", printed)]
-    if all(alt and any(g.endswith(alt) for g in genitives) for alt in alternatives):
-        return None
-    return {
-        "kind": "printed_genitive_not_in_vesum_entry",
-        "printed": printed,
-        "locator": dic._locator(source, h_start + match.start(1), h_start + match.end(1)),
-        "vesum_genitive_singular": sorted(genitives),
-    }
+
+    def _check_printed(raw: str, start: int, end: int) -> dict[str, Any] | None:
+        printed = raw.strip()
+        if "-" in printed and not printed.startswith("-"):
+            printed = "-" + printed.rsplit("-", 1)[1]
+        alternatives = [plain(a).replace("`", "").lstrip("-").strip(" .") for a in re.split(r"\s+і\s+", printed)]
+        if all(alt and any(g.endswith(alt) for g in genitives) for alt in alternatives):
+            return None
+        return {
+            "kind": "printed_genitive_not_in_vesum_entry",
+            "printed": printed,
+            "locator": dic._locator(source, start, end),
+            "vesum_genitive_singular": sorted(genitives),
+        }
+
+    segment = text[h_start:h_end]
+    if source["table"] == "slovnyk_me_entries":
+        match = re.match(r"[IVX]+\s+([^,]+),", segment)
+    else:
+        match = re.match(r"\S+?,\s*([^,]+),", segment)
+    if match:
+        printed = match.group(1).strip()
+        if not re.match(r"^(?:ч|ж|с|мн|невідм)\.", printed, re.IGNORECASE):
+            return _check_printed(printed, h_start + match.start(1), h_start + match.end(1))
+
+    for sp in sense_spans:
+        s_start, s_end = sp["body"]
+        sm = re.match(r"\s*(?:[^.]{0,40},\s*)?род\.\s*([^.,;]+)", text[s_start:s_end], re.IGNORECASE)
+        if sm:
+            conflict = _check_printed(sm.group(1), s_start + sm.start(1), s_start + sm.end(1))
+            if conflict is not None:
+                return conflict
+    return None
 
 
 def decided_dictionary_block(
@@ -489,7 +502,7 @@ def decided_dictionary_block(
     block = dic.senses(source, part)
     clean_senses, omitted_damaged = _filter_damaged_senses(readers, printed_as, source, part, block["senses"])
     if omitted_damaged:
-        if len(clean_senses) <= len(omitted_damaged):
+        if sum(1 for s in clean_senses if s.get("definition")) <= len(omitted_damaged):
             return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}, None
         block["senses"] = clean_senses
         block["omitted_damaged_senses"] = omitted_damaged
@@ -1314,7 +1327,7 @@ def dictionary_block(
     printed_as = redirect["to"] if redirect else lemma
     clean_senses, omitted_damaged = _filter_damaged_senses(readers, printed_as, source, part, block["senses"])
     if omitted_damaged:
-        if len(clean_senses) <= len(omitted_damaged):
+        if sum(1 for s in clean_senses if s.get("definition")) <= len(omitted_damaged):
             return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}
         block["senses"] = clean_senses
         block["omitted_damaged_senses"] = omitted_damaged
