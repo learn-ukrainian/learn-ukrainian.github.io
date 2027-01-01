@@ -233,6 +233,27 @@ DECIDED_ROWS: dict[str, list[dict[str, Any]]] = {
             "why": "Lesson 3 stress contrast ('Сі́м'я і сім'я́'): neuter noun 359285 beside feminine сім'я́ (W-138).",
         },
     ],
+    "замок": [
+        {
+            "entry": 128973,
+            "pos": "noun",
+            "lemma": "замок",
+            "kind": "word",
+            "reason": None,
+            "why": "Lesson 3 stress contrast ('За́мок і замо́к'): castle (VESUM 128973, gen. замку), keeping bound wc_5vceavqz3pwa.",
+        },
+        {
+            "add": True,
+            "word": "замок",
+            "entry": 128972,
+            "pos": "noun",
+            "lemma": "замок",
+            "kind": "word",
+            "lesson": 3,
+            "reason": None,
+            "why": "Lesson 3 stress contrast ('За́мок і замо́к'): lock (VESUM 128972, gen. замка) beside castle (128973).",
+        },
+    ],
     "скільки": [
         {
             "entry": 360599,
