@@ -856,7 +856,8 @@ def marked_word_gloss(readers: Any, above: dict[str, Any]) -> dict[str, Any] | N
         head = target["target"]
         pointer = {"source": note[0], "text": note[1], "locator": meaning["pointer"]["locator"], "target": head}
     found = _printed(readers, head, meaning)
-    if found is None or parse_cross_reference_detail(found[1], None):
+    bare = parse_cross_reference_detail(found[1], None) if found else None
+    if found is None or (bare and not bare["explained"]):
         return None
     return {
         "lemma": lemma,

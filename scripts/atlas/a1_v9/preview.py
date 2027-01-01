@@ -77,7 +77,11 @@ REASONS = {
     "example_marked_word_meaning_changed": "пояснення слова вище рівня змінилося у словнику після схвалення рішення",
     "example_tatoeba_not_needed_approved_book": "уже є перевірений приклад із книжки",
     "example_tatoeba_whole_sentence_required": "потрібне повне речення з Tatoeba",
-    "proper_name_excluded": "власна назва не входить до загальномовного набору карток",
+    "proper_name_vesum_mismatch": "ВЕСУМ не позначає цю статтю як власну назву",
+    "proper_name_identity_mismatch": "запис списку вказує на іншу статтю ВЕСУМ, ніж ця власна назва",
+    "proper_name_citation_missing": "у словниках немає початкової форми цієї власної назви",
+    "proper_name_ulif_unconfirmed": "УМІФ не подає власної назви цього виду, роду та істоти",
+    "proper_name_ulif_ambiguous": "УМІФ подає кілька таких власних назв із різним наголосом, потрібен вибір",
     "no_vesum_entry": "слово не прив'язано до статті ВЕСУМ",
     "decision_definition_digest_mismatch": "текст значення у словнику змінився після затвердження рішення",
     "decision_sense_aspect_mismatch": "вибране значення стосується лише недоконаного виду і не підходить для дієслова доконаного виду",
@@ -283,7 +287,7 @@ def reason_text(code: str) -> str:
     if code.startswith("held:redirect_"):
         return "стаття-посилання у словнику веде на непідтверджене слово"
     if code.startswith("refusal:"):
-        return "компілятор не зміг зібрати картку за правилами джерел"
+        return REASONS.get(code.removeprefix("refusal:"), "компілятор не зміг зібрати картку за правилами джерел")
     if code.startswith("error:"):
         return "під час складання картки сталася помилка"
     return "потребує додаткової перевірки"
@@ -740,7 +744,7 @@ def _cross_ref_html(sense: dict[str, Any]) -> str:
         src = _human_source_label(str(ref.get("source") or ref.get("source_label") or ""))
         src_html = f" <span class='wc-ref-src'>({escape(src)})</span>" if src else ""
         return (
-            f"<p class='wc-ref-def'><strong>{escape(str(ref['target']))}</strong> — "
+            f"<p class='wc-ref-def'><strong>{escape(' → '.join(filter(None, (ref.get('via'), ref['target']))))}</strong> — "
             f"{escape(str(ref['definition']))}{src_html}</p>"
         )
     return ""
@@ -925,6 +929,9 @@ def render_card(
     dic_src = SOURCE_NAMES.get(dic_info.get("source") or "", "")
 
     facts: list[tuple[str, str]] = [("Частина мови", grammar["pos_label"])]
+    name_kind = card.get("name_kind") or {}
+    if name_kind:
+        facts.append(("Власна назва", " ".join(filter(None, (name_kind["label"], name_kind.get("note"))))))
     if grammar.get("aspect_label"):
         facts.append(("Вид", grammar["aspect_label"]))
     if grammar.get("conjugation"):
@@ -1103,8 +1110,8 @@ def render_card(
                     f"<summary>Рідкісні та історичні значення ({len(rare_senses)})</summary>"
                     f"<ol class='wc-senses wc-other-senses'>{rare_items}</ol></details>"
                 )
-    elif senses:
-        # Bound «Док. до X» candidates stay hidden until an approved lesson decision chooses one with an example.
+    elif senses or name_kind:
+        # A name needs no meaning. Bound «Док. до X» candidates stay hidden until an approved lesson decision chooses one with an example.
         sense_html = ""
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
@@ -1174,7 +1181,7 @@ def render_card(
         examples_html = f"<h3>{heading}</h3>" + "".join(blocks)
     else:
         pending = [reason_text(n) for n in publication["notices"] if n.startswith("example_")]
-        if pending:
+        if pending and not name_kind:
             text = "; ".join(dict.fromkeys(pending))
             examples_html = f"<h3>Приклад</h3><p class='wc-unresolved'>{escape(text[0].upper() + text[1:])}.</p>"
 
@@ -1199,6 +1206,9 @@ def render_card(
     if redirect_audit_row:
         audit_rows.append(redirect_audit_row)
     audit_rows.append(f"<li>Форми: ВЕСУМ; наголос: {escape(stress_src)}.</li>")
+    name_sources = [str(name_kind[key]) for key in ("source", "note_source") if name_kind.get(key)]
+    if name_sources:
+        audit_rows.append(f"<li>Вид власної назви: {escape('; '.join(name_sources))}.</li>")
     if head_stress_note:
         audit_rows.append(f"<li data-check='headword-stress'>{escape(head_stress_note)}</li>")
     cell_unres_notes, source_disagreements = _collect_cell_audit_notes(card["paradigm"])

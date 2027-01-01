@@ -1533,6 +1533,7 @@ POINTERS = {
     3: ("ЧМІЛЬ", "ЧМІЛЬ, я, ч. Те саме, що комаха."),
     4: ("СТІЛ", f"СТІЛ, а, ч. {GLOSS}"),
     5: ("ДЖМІЛЬ", "ДЖМІЛЬ, я, ч. Волохатий чміль."),
+    6: ("ДЖМІЛЬ", "ДЖМІЛЬ, я, ч. Підсил. до чміль; волохатий чміль."),
 }
 
 
@@ -1554,6 +1555,7 @@ def _place(row_id: int, text: str) -> dict[str, str]:
         (_place(2, GLOSS), {**_place(1, "див. чмі́ль."), "definition_sha256": "0" * 64}, False),
         (_place(1, "див. чмі́ль."), None, False),  # a bare pointer explains nothing
         (_place(3, "Те саме, що комаха."), _place(1, "див. чмі́ль."), False),  # a pointer to a pointer
+        (_place(6, "Підсил. до чміль; волохатий чміль."), None, True),  # it points and then explains
     ],
 )
 def test_marked_word_takes_the_meaning_of_another_word_only_where_its_own_article_points(
@@ -1565,7 +1567,7 @@ def test_marked_word_takes_the_meaning_of_another_word_only_where_its_own_articl
     assert examples.above_level_flag(above) == above
     gloss = examples.marked_word_gloss(readers, above)
     assert (gloss is not None) is explained
-    if explained:
+    if explained and pointer:
         assert (gloss["definition"], gloss["pointer"]["text"], gloss["pointer"]["target"]) == (
             GLOSS,
             "див. чмі́ль.",

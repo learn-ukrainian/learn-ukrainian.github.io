@@ -9433,6 +9433,20 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
     assert ref["status"] == "resolved"
     assert ref["sense_number"] == 2
     assert "Знімок" in ref["definition"] and "Спосіб" not in ref["definition"]
+    assert "via" not in ref
+
+    # A pointer to a pointer keeps the word that the dictionary prints on this card.
+    class _ChainReaders(_FotoReaders):
+        def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+            text = "світлина СВІТЛИ́НА, и, ж. Те саме, що фотогра́фія 2. Джерело: СУМ-20"
+            row = {"table": "sum20_mirror_articles", "id": 7, "headword": key, "article_text": text, "sha256": "c" * 64}
+            return [row] if key == "світлина" else super().sum20_mirror(key)
+
+    foto_rec["senses"][0]["definition"] = "Те саме, що світли́на."
+    build.resolve_cross_references(foto_rec, _ChainReaders())
+    ref = foto_rec["senses"][0]["cross_reference"]
+    assert (ref["via"], ref["target"], ref["sense_number"]) == ("світлина", "фотографія", 2)
+    assert "світлина → фотографія" in preview._cross_ref_html(foto_rec["senses"][0])
 
     sup_rec: dict[str, Any] = {
         "headword": "ходити",
