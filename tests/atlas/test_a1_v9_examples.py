@@ -1319,7 +1319,9 @@ def test_tatoeba_refuses_missing_native_declaration_unknown_or_russian_hop_and_c
     from scripts.atlas.a1_v9 import sources
 
     path = tmp_path / "source.jsonl"
-    raw = (Path(__file__).resolve().parents[2] / sources.TATOEBA_FILE).read_text()
+    committed_rows = Path(__file__).resolve().parents[2] / sources.TATOEBA_FILE
+    with committed_rows.open(encoding="utf-8", newline="\n") as stream:
+        raw = next(line for line in stream if json.loads(line)["id"] == 11105487)
     row = json.loads(raw)
     assert row["text"] == "Кіт побіг під стіл."
     assert row["chunk_sha256"] == "340b81f39caa29263a368d2c59988e92715f7b45288e98cedee905231d136aa3"

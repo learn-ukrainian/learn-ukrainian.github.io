@@ -1,0 +1,243 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "64a112a49defd1426100977695d29d7e520ebefb57ab1ba8cf34d62534598fb4",
+  "review_sha256": "31a5436eff8786a7fec94d5cfd5b215401058c1cb7614599a5172c2983822b32",
+  "carry_over": {
+    "on": "2026-12-31",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged.",
+    "files": [
+      {
+        "from": "2026-12-16-approve-k1.json",
+        "from_sha256": "f720e7211144360fd2c7af4a23b72ee148278bd5f0c2562c19574c92a85ea37d",
+        "picks_sha256": "64a112a49defd1426100977695d29d7e520ebefb57ab1ba8cf34d62534598fb4",
+        "review_sha256": "31a5436eff8786a7fec94d5cfd5b215401058c1cb7614599a5172c2983822b32",
+        "cards": [
+          "wc_jzwyg99syq7m",
+          "wc_kpafsy0mfg2a",
+          "wc_sbk22znyh3jz",
+          "wc_vb00tf5hm7zg"
+        ],
+        "bindings": []
+      }
+    ]
+  },
+  "cards": {
+    "wc_jzwyg99syq7m": {
+      "word": "дешевший",
+      "entry": 94105,
+      "sense_id": "s1",
+      "definition_sha256": "fc5947d613fd416ef4197103052ca13bff27974794baab7fa1380324609ab162",
+      "meaning_form_link_sha256": "253cc7aa602b19b627ba3d8ff321a8d4f63b8217b07ec44a0272dbf336809117",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-k1"
+      },
+      "examples": [
+        {
+          "text": "Ручка у 2 рази дешевша за зошит.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80089,
+            "span": [
+              130,
+              162
+            ],
+            "chunk_sha256": "4288d4420f36dc0dd43a6200fcf3aedd8716af18dcb300f6fcdbec1a66fbcdcf"
+          },
+          "value_sha256": "10fbe3fd12cab6f0009e166531fc49a08ba38fee5d0473d0f704618c978cb727"
+        }
+      ],
+      "pos": "adj",
+      "cross_reference": {
+        "target": "дешевий",
+        "source": "slovnyk_me_entries",
+        "id": 2019,
+        "sense_number": 1,
+        "locator": "slovnyk_me_entries:2019 [28:56]",
+        "definition_sha256": "08f853876450c6f429985c86c4f406af20bd0101e824d95d858681f0c8116feb"
+      }
+    },
+    "wc_kpafsy0mfg2a": {
+      "word": "український",
+      "entry": 397346,
+      "sense_id": "s1",
+      "definition_sha256": "042cdd73a16b375a841a0441ce37a0b2cc6f27c2fc41ef79ea649aa0b06b6e82",
+      "meaning_form_link_sha256": "760df00156f6bcfafbb8628bdc339009d0460a8d1d8f721c945a27e3b0664402",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-k1"
+      },
+      "examples": [
+        {
+          "text": "Я люблю́ украї́нську ку́хню.",
+          "passage": {
+            "table": "textbooks",
+            "id": 56100,
+            "span": [
+              114,
+              142
+            ],
+            "chunk_sha256": "d625ad89d93241066a695f1481d2aa9ff68c14bd78e7cbdf992485d4aa4703a8"
+          },
+          "value_sha256": "c9c391c1e389d190898ee062c219b5429f2884f0a25947bf79dbdce88f67db4a"
+        },
+        {
+          "text": "В українській абетці 33 букви.",
+          "passage": {
+            "table": "textbooks",
+            "id": 80249,
+            "span": [
+              318,
+              348
+            ],
+            "chunk_sha256": "78ef9964551dd296b96d7eaee9185dac26aeebfef6355be85499260a47ed38bb"
+          },
+          "value_sha256": "05c86ee677852e7d4d6d6d91bd5d511eaec72415ba30ab82bb578816b41b9d24"
+        }
+      ],
+      "pos": "adj",
+      "cross_reference": {
+        "target": "українці",
+        "source": "sum20_mirror_articles",
+        "id": 145068,
+        "sense_number": 1,
+        "locator": "sum20_mirror_articles:145068 [111:181]",
+        "definition_sha256": "bc090f91efe64aea823363d72645a3880dc19cfb5fb08602132db712d851e6d0"
+      }
+    },
+    "wc_sbk22znyh3jz": {
+      "word": "молодший",
+      "entry": 206558,
+      "sense_id": "s1",
+      "definition_sha256": "ea4c6442121dfb4adc1776a40b474414b1313757914e8611ffff6ef4e8793411",
+      "meaning_form_link_sha256": "d751a651eca8946dfae331ce5dec7216b6727e317e31518c2ad0cc129f2d7dad",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-k1"
+      },
+      "examples": [
+        {
+          "text": "Ви всі молодші від мене.",
+          "passage": {
+            "table": "literary_texts",
+            "id": 18330,
+            "span": [
+              39,
+              63
+            ],
+            "chunk_sha256": "97419e992bb87542e9bfc6931223106dfcfe9c2f77f1078ea11a24059616a1a7"
+          },
+          "value_sha256": "a0beee45e71f1847cdcb324742630a4a70d8c71c79420af9cfef39be453035b6"
+        },
+        {
+          "text": "Я молодша за тебе!",
+          "passage": {
+            "table": "literary_texts",
+            "id": 44106,
+            "span": [
+              390,
+              408
+            ],
+            "chunk_sha256": "2f0c827e989a657f55ebea060a84252956673fd9a2642f2fb29b19054382e735"
+          },
+          "value_sha256": "4293c86bd5ef8b4e7064757f207400aa969248d79485dda448cd351211969b28"
+        },
+        {
+          "text": "Вона за тата набагато молодша була.",
+          "passage": {
+            "table": "textbooks",
+            "id": 78436,
+            "span": [
+              202,
+              237
+            ],
+            "chunk_sha256": "6ec4217aa4080709894187ad736612d31a5e68b14cd1a8b9c8fc92107733a1b9"
+          },
+          "value_sha256": "92069e59aa8d9a8e62edc23b985fe3725208d04414fb450dcd6d275bb15d414e"
+        }
+      ],
+      "pos": "adj",
+      "cross_reference": {
+        "target": "молодий",
+        "source": "sum20_mirror_articles",
+        "id": 55030,
+        "sense_number": 1,
+        "locator": "sum20_mirror_articles:55030 [64:117]",
+        "definition_sha256": "fe8a42315d821547f88356d7c9f6afcfac82a4b04129b0de6c135119192633c8"
+      }
+    },
+    "wc_vb00tf5hm7zg": {
+      "word": "оцей",
+      "entry": 259012,
+      "sense_id": "s1",
+      "definition_sha256": "a8cafa276faba7cb14a8de0347619d4d56d27715ed082f38292e306e373976b1",
+      "meaning_form_link_sha256": "d09ad4d5481053e07b643636f6c6c0ecd44666d681311aad8129ddadd1ec2164",
+      "picked_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-pick"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-approve-k1"
+      },
+      "examples": [
+        {
+          "text": "Оця́ кві́тка найкра́ща.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115152,
+            "span": [
+              986,
+              1009
+            ],
+            "chunk_sha256": "b79077b7efd152402486683dde26428f895b791f38792f81f23d150093008f17"
+          },
+          "value_sha256": "6784fecbc51dd7c292c3ac0e8d24453e55a142de98d10dad6883d56ca264756d"
+        },
+        {
+          "text": "Оце́ мі́сто мале́ньке.",
+          "passage": {
+            "table": "textbooks",
+            "id": 115152,
+            "span": [
+              1039,
+              1061
+            ],
+            "chunk_sha256": "b79077b7efd152402486683dde26428f895b791f38792f81f23d150093008f17"
+          },
+          "value_sha256": "2e493340be3032fb83fe5706a6d32cbcba9b2c85cad8cb04ed878a5d2bea547e"
+        }
+      ],
+      "pos": "adj",
+      "cross_reference": {
+        "target": "цей",
+        "source": "slovnyk_me_entries",
+        "id": 12476,
+        "sense_number": 1,
+        "locator": "slovnyk_me_entries:12476 [27:163]",
+        "definition_sha256": "9300f3d215d6e746d2da258467a4341458571e342f66127eba2e495c65a2ff01"
+      }
+    }
+  },
+  "bindings": {}
+}
