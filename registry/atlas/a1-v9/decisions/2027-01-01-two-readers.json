@@ -14463,24 +14463,6 @@
       ],
       "vesum_entry_sha256": "3eec8e4b4902b62f641518e7a96a51393b54b0df2925ca2758c110132d78adb6"
     },
-    "wc_rqnzzbcjwdbn": {
-      "entry": 65760,
-      "ulif": [],
-      "partition": null,
-      "decided_by": [
-        {
-          "model": "gemini-4-neon-high",
-          "family": "google",
-          "task": "a1read-neon"
-        },
-        {
-          "model": "gpt-6.2-sol",
-          "family": "openai",
-          "task": "a1read-sol"
-        }
-      ],
-      "vesum_entry_sha256": "313e33c8849bae0cbd3e7e1f4fe39a6c301e325586fc0e625001b18f9ddc6d69"
-    },
     "wc_t9kzg4zwm5m9": {
       "entry": 420118,
       "ulif": [
