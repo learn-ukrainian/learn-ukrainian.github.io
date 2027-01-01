@@ -728,6 +728,10 @@
                 "estimator"
               ]
             },
+            "method": {
+              "enum": ["rule", "model"],
+              "description": "How a generator produced this value. Earlier generators without a method are withheld."
+            },
             "name": {
               "type": "string"
             },
@@ -743,7 +747,9 @@
               "pattern": "^wd_[0-9a-f]{24}$",
               "description": "For generated/estimated assertions: the derivation record (word-card-derivation-v1) that produced this assertion; its inputs are the assertions read, so invalidation walks source -> generated assertion -> consumer (schema.md §11, §12.2)."
             }
-          }
+          },
+          "if": {"required": ["method"]},
+          "then": {"properties": {"kind": {"const": "generator"}}}
         },
         "review": {
           "$ref": "#/$defs/review"

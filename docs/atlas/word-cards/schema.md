@@ -224,6 +224,16 @@ Per assertion (`review`) and per card (`quality.linguistic_review`): `none`, `sa
 
 Every derived item inherits the `licence_ref`s of the assertions it used (§11), so a dataset row can print its full attribution list and a takedown can find it.
 
+### 10.1 Destination admission
+
+Use `scripts.atlas.word_card_admission.admit(cards, destination="site", derivations=ledger)` with the complete input inventory. The result indexes admitted fields and refusals by assertion id. The dataset projector uses this same check for `dataset` and `site`. Upstream, `word_card_assertion_check.source_permission` checks extraction roles and facets. Use the register's exact id for each source, including mirrors and dictionary editions. An alias alone cannot authorize an assertion.
+
+Admission asks certification for the requested destination, then checks the pinned register, current source scope, citation, mapping, review and withdrawals. Only explicitly labelled private previews may opt into `allow_candidates`. Legacy free-form `known_gaps` annotations survive only on original private dataset candidates. Site rows, certified rows and withdrawal replacements omit these notes. Admission grants no practice eligibility. A missing register or mismatched citation stops the projection. A source without permission contributes no field.
+
+Generated assertions need `producer.method` (`rule` or `model`) and a matching active §11 record in the companion supplied via `derivations` or the dataset CLI's `--derivations`. Older generators with missing lineage and dependency cycles stay withheld. Model output carries its model name, revision, configuration and output hashes, and a destination-specific review. Its `source_meaning` points to one separately admitted dictionary definition on the same active sense. Display the output as “Written by a model” and attribute the definition separately.
+
+Pass the same companion to `apply_suppressions` when rebuilding generated cards. This updates the ledger in place and reports affected derivation ids, including downstream pages and other consumers. The dataset withdrawal command instead rebuilds a replacement from the original inventory and cumulative selectors. Follow §12.3 for retiring prior releases.
+
 ## 11. Dependency records from derived items
 
 Schema `word-card-derivation-v1`; example `examples/companion/derivations.json`. `derivations[]`: `{derived_id, kind: exercise|distractor|gloss|generated_assertion|relation|dataset_row|atlas_page|search_doc|curriculum_embed, generator, generator_version, rules_version, configuration: {ref, sha256}, build_id, inputs: {assertion_ids[], card_ids[], card_versions{card_id: cv_…}}, output: {kind, key, content_sha256}, status: active|draft|invalidated, unpublished_reason?, invalidated_by?}`.
