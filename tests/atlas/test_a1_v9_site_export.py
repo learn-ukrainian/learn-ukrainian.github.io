@@ -427,7 +427,16 @@ def test_a_name_is_exported_from_the_word_list_without_a_decision(
     ]
 
 
-@pytest.mark.parametrize("doc", [[], {"rows": {}}, {"rows": [None]}, {"rows": [{"word": "Київ", "kind": "name"}]}])
+@pytest.mark.parametrize(
+    "doc",
+    [
+        [],
+        {"rows": {}},
+        {"rows": [None]},
+        {"rows": [{"word": "Київ", "kind": "name"}]},
+        {"rows": [{"card_id": "wc_form", "word": "Києві", "form_of": []}]},
+    ],
+)
 def test_a_malformed_word_list_is_refused_by_name(tmp_path: Path, doc: object) -> None:
     """Defect class: a broken word list ends in a traceback, or a name without an ID is passed over."""
     path = tmp_path / "words.json"
