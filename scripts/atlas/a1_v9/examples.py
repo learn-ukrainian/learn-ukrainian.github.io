@@ -732,13 +732,47 @@ def a1_readable(readers: Any, words: list[str]) -> bool:
     return True
 
 
-def _is_name(readers: Any, written: str, *, opens: bool, number: bool = False, then: str = "") -> bool:
+def _blocks_subject_name(readers: Any, then: str) -> bool:
+    """True when `then` marks a sentence-initial word as a head noun or non-subject rather than a
+    singular subject name: an oblique-only non-pronoun noun («Роман Франка», «Том поезій»,
+    «Слава Україні») or a plural-only verb («Роман купили», «Том відкрили»)."""
+    if not then:
+        return False
+    analyses = [r for r in readers.analyses(then) if not nonstandard(r["tags"])]
+    if not analyses:
+        return False
+    if all(
+        tag_parts(r["tags"])[0] == "noun" and "pron" not in tag_parts(r["tags"]) and "v_naz" not in tag_parts(r["tags"])
+        for r in analyses
+    ):
+        return True
+    return all(
+        tag_parts(r["tags"])[0] == "verb" and "p" in tag_parts(r["tags"]) and "s" not in tag_parts(r["tags"])
+        for r in analyses
+    )
+
+
+def _is_name(
+    readers: Any,
+    written: str,
+    *,
+    opens: bool,
+    number: bool = False,
+    then: str = "",
+    after_numeral: bool = False,
+) -> bool:
     """A name: VESUM prints the capitalised spelling with a `prop` tag, or knows the word in neither case.
 
     A word VESUM does not know is no name after a number («800 Н») or in capitals only.
     Where any word takes a capital (`opens`), an ordinary reading of the spelling wins («Віра», «Риби»),
-    unless it is only an oblique noun form while the name stands in its citation form («Київ» / кий),
-    or a first name in its citation form stands before the next name in the nominative («Мері Кей»).
+    unless:
+    - the ordinary reading is only an oblique noun form while the name stands in its citation form
+      («Київ» / кий, «Адамі» / адам);
+    - a first name in its nominative citation form stands before the next name in the nominative
+      («Мері Кей»); or
+    - a first name in its nominative citation form («Том», «Мері») has only non-pronoun noun ordinary
+      readings and is not followed by a numeral («Том 2», «Том II»), an oblique-only noun modifier
+      («Роман Франка», «Том поезій», «Слава Україні»), or a plural-only verb («Роман купили»).
     """
     lower = written.lower()
     if written == lower:
@@ -750,9 +784,17 @@ def _is_name(readers: Any, written: str, *, opens: bool, number: bool = False, t
         return bool(names) or (unknown and not number and written[1:].islower())
     if not ordinary:
         return bool(names)
-    if then[:1].isupper() and any(r["lemma"] == written and "fname" in tag_parts(r["tags"]) for r in names):
-        following = readers.analyses(then)
-        if not following or any({"prop", "v_naz"} <= set(tag_parts(r["tags"])) for r in following):
+    fnames = [r for r in names if r["lemma"] == written and {"prop", "fname", "v_naz"} <= set(tag_parts(r["tags"]))]
+    if fnames:
+        if then[:1].isupper():
+            following = readers.analyses(then)
+            if not following or any({"prop", "v_naz"} <= set(tag_parts(r["tags"])) for r in following):
+                return True
+        if (
+            not after_numeral
+            and all(tag_parts(r["tags"])[0] == "noun" and "pron" not in tag_parts(r["tags"]) for r in ordinary)
+            and not _blocks_subject_name(readers, then)
+        ):
             return True
     oblique = all(
         tag_parts(r["tags"])[0] == "noun" and not {"pron", "v_naz"} & set(tag_parts(r["tags"])) for r in ordinary
@@ -768,11 +810,20 @@ def _words_to_know(readers: Any, text: str, forms: set[str]) -> list[str]:
         [written] = _written(m[0])
         before = plain_text[: m.start()].rstrip(" —–-")
         opens = not before or before[-1] in '.!?:«"“„'
-        after = WORD.match(plain_text, m.end() + 1) if plain_text[m.end() : m.end() + 1] == " " else None
+        rest = plain_text[m.end() :]
+        after = WORD.match(plain_text, m.end() + 1) if rest.startswith(" ") else None
         then = _written(after[0])[0] if after else ""
+        after_numeral = bool(re.match(r"\s+(?:\d|[IVXLCDM]+\b)", rest))
         if {written, written.lower()} & forms or written in MEASURE_SIGNS:
             continue
-        if _is_name(readers, written, opens=opens, number=before[-1:].isdigit(), then=then):
+        if _is_name(
+            readers,
+            written,
+            opens=opens,
+            number=before[-1:].isdigit(),
+            then=then,
+            after_numeral=after_numeral,
+        ):
             continue
         out.append(written.lower())
     return out

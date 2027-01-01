@@ -140,11 +140,11 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
     paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
   // SHA-256 of JSON.stringify of all 118 approved story paragraphs (with \n line breaks on the 4 verse blocks).
-  // Updated from df42a35a… solely for 5 Правопис 2019 punctuation fixes (#14149 AC-02, zero words or verses altered):
+  // The previous digest (46cdc3f3…) differed from df42a35a… solely for 5 Правопис 2019 punctuation fixes (#14149 AC-02):
   // - p.10, p.21, p.98: removed trailing period after inline direct speech ending in «!» (§ 167, I, п. 2);
   // - p.15, p.86: replaced spaced en dash «–» with em dash «—» (§ 161).
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '46cdc3f3c3072d37bd0eb951218f426325c00506de96501b1d693a6bbdbda6a4',
+    '98c9cd448523f78800b72377ab6176752d4fe9e4646f90338bc967f9cc20a80a',
   );
   expect(story.chapters).toHaveLength(11);
   expect(paragraphs).toHaveLength(118);

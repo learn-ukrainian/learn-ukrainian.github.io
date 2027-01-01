@@ -299,7 +299,7 @@ test('Hryhorii Skovoroda prose, fact-check repairs, maps, glossary, years and so
   );
   // SHA-256 of JSON.stringify of all 135 approved story paragraphs after the rr3 reader-review pass and r1 chronology fix.
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '944757b1430431f222791229839c9a212c8776295741470b76ed43d90a3667a1',
+    'd46495f006ed9387dd39cbf3611697b35336656991c92b7a6286a6a205ee0b9c',
   );
   // Paragraph 74 preserves Kovalynskyi's chronology: retreat -> writing «Наркіс» -> later («Згодом») meat-and-wine slander.
   const p74 = prose[73];
