@@ -399,12 +399,12 @@
           "point": "ФФ10",
           "authority": "У Ф90 Франко згадує тиждень удома, а Арсенич називає 13 червня днем звільнення і 15 червня днем повернення до Коломиї. Кілька тижнів у Ф09 стосуються повернення до Березова, а тиждень в абзаці 54 — перебування в коломийському готелі. [Ф90](https://www.i-franko.name/uk/Biography/CurriculumVitae1890.html) · [Арсенич](https://lib.if.ua/franko/1310568978.html) · [Ф09](https://i-franko.name/uk/Biography/CurriculumVitae1909.html)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
           }
         },
         {
@@ -413,12 +413,12 @@
           "point": "ФФ19",
           "authority": "У спогаді Трегубової йдеться про те, як Ольга сама оцінювала свої сили. Саме це пояснює, чому в попередньому реченні вона просить подругу допомагати Іванові. [Тихолоз, с. 205–206, примітка 60](https://publications.lnu.edu.ua/collections/index.php/ukrliterary/article/download/5320/5972)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
           }
         },
         {
@@ -427,12 +427,12 @@
           "point": "ФФ23",
           "authority": "Мельник пише про три роки, а за Тихолоз і післямовою «Хто повернувся додому» виходить близько двох із половиною. Примітка 81 уже подає обидва свідчення, тож в оповіді досить сказати про повторне лікування. [Мельник](https://photo-lviv.in.ua/ivan-franko-i-moskovska-invaziia-v-halychyni/) · [Тихолоз, О2](https://localhistory.org.ua/texts/statti/pravdiva-istoriia-pani-frankovoyi-chastina-2/)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
           }
         },
         {
@@ -441,12 +441,12 @@
           "point": "ФФ18",
           "authority": "За УМІФ, «причинити» означає «зачинити нещільно». Ремарка «запирає злегка двері» передає легкість руху, а чи лишилися двері прочиненими, з неї неясно. [Дія четверта, ява друга, примітка 56](https://www.i-franko.name/uk/Dramas/UkradeneSchastja/Act4.html) · [УМІФ, «причинити»](https://lcorp.ulif.org.ua/dictua)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
           }
         }
       ]

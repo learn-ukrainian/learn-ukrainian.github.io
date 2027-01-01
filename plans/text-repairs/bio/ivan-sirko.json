@@ -209,12 +209,12 @@
           "point": "ФІ10",
           "authority": "Мицик датує вступ на посаду 1664 роком і залишає спосіб її набуття невідомим. Абзац 25 одразу пояснює, чому в джерелах трапляється й назва «зміївський полковник». [Юрій Мицик, «Отаман Іван Сірко»](https://spadok.org.ua/ukrayinske-kozatstvo/uriy-mytsyk-otaman-ivan-sirko)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4c-sirko",
+            "sha256": "6782b3c9dcc7934bd061f5d2367782bb975251d27312cd1aa1b3bb22a966b366"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -223,12 +223,12 @@
           "point": "ФІ12",
           "authority": "Про родину мовчить оприлюднений опис відписки, а повний текст відписки перевірити не вдалося. У § 31 можна прямо покликатися на опис із § 30, а в примітці й розділі невідомого його варто назвати архівним. [ЦДІАК України, ф. 1791, оп. 2, спр. 69, арк. 17](https://cdiak.archives.gov.ua/v_Ivan_Sirko_otaman.php)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4c-sirko",
+            "sha256": "6782b3c9dcc7934bd061f5d2367782bb975251d27312cd1aa1b3bb22a966b366"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -237,12 +237,12 @@
           "point": "ФІ12",
           "authority": "Про родину мовчить оприлюднений опис відписки, а повний текст відписки перевірити не вдалося. У § 31 можна прямо покликатися на опис із § 30, а в примітці й розділі невідомого його варто назвати архівним. [ЦДІАК України, ф. 1791, оп. 2, спр. 69, арк. 17](https://cdiak.archives.gov.ua/v_Ivan_Sirko_otaman.php)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4c-sirko",
+            "sha256": "6782b3c9dcc7934bd061f5d2367782bb975251d27312cd1aa1b3bb22a966b366"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -251,12 +251,12 @@
           "point": "ФІ12",
           "authority": "Про родину мовчить оприлюднений опис відписки, а повний текст відписки перевірити не вдалося. У § 31 можна прямо покликатися на опис із § 30, а в примітці й розділі невідомого його варто назвати архівним. [ЦДІАК України, ф. 1791, оп. 2, спр. 69, арк. 17](https://cdiak.archives.gov.ua/v_Ivan_Sirko_otaman.php)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4c-sirko",
+            "sha256": "6782b3c9dcc7934bd061f5d2367782bb975251d27312cd1aa1b3bb22a966b366"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -265,8 +265,8 @@
           "point": "ФІ14",
           "authority": "Обидва джерела в примітці до § 34 описують загибель Брюховецького та піднесення Дорошенка й залишають підсумок повстання на Слобожанщині поза викладом. Після вилучення абзац природно переходить до повернення Сірка на Січ. [Наталя Яковенко, с. 388](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_DOWNLOAD=0#page=390) [Дмитро Дорошенко, т. 2, розд. 4](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=87)",
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -275,12 +275,12 @@
           "point": "ФІ15",
           "authority": "Яковенко пише про обрання Петра Суховія й підтримку хана, а обставин, за яких він її дістав, у цьому місці не подає. Нове речення готує розповідь про участь татар у війні проти Дорошенка. [Наталя Яковенко, с. 388](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_DOWNLOAD=0#page=390)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4c-sirko",
+            "sha256": "6782b3c9dcc7934bd061f5d2367782bb975251d27312cd1aa1b3bb22a966b366"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -289,8 +289,8 @@
           "point": "ФІ17",
           "authority": "Наливайко пов’язує бій на переправах з успіхом війська Собеського 1671 року. Дорошенко згадує службу Сірка цареві у зв’язку з арештом Многогрішного навесні 1672 року, про що вже сказано далі в § 39. [Дмитро Дорошенко, т. 2, розд. 4](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=94)",
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -299,8 +299,8 @@
           "point": "ФІ19",
           "authority": "Мицик і Сегеда дають відомості про родину й обставини загибелі сина, але за їхніми працями не можна встановити, чи збереглися слова батька про Петра. Після вилучення § 44 природно переходить до розповіді про думу в § 45. [Юрій Мицик, «Отаман Іван Сірко»](https://spadok.org.ua/ukrayinske-kozatstvo/uriy-mytsyk-otaman-ivan-sirko) [Сергій Сегеда, с. 786, прим. 1](https://jnas.nbuv.gov.ua/j-pdf/NaZo_2015_4_7.pdf#page=1)",
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -309,12 +309,12 @@
           "point": "ФІ22",
           "authority": "Величко згадує один лист до хана, а Яковенко говорить про Дорошенкові листи без уточнення всіх адресатів. Заміна узгоджується з одним прочитаним листом у § 47 і з листами, які передали Самойловичеві в § 48. [Самійло Величко, т. 2, розд. XIV](https://litopys.org.ua/velichko/vel31.htm) [Наталя Яковенко, с. 401](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_DOWNLOAD=0#page=403)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4c-sirko",
+            "sha256": "6782b3c9dcc7934bd061f5d2367782bb975251d27312cd1aa1b3bb22a966b366"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         },
         {
@@ -323,12 +323,12 @@
           "point": "ФІ25",
           "authority": "Примітка до § 51 засвідчує, звідки взято подробиці, а винятковість цього викладу лишається неперевіреною. Коротше формулювання зберігає перехід до самої розповіді. [Олена Апанович, с. 267–268](https://history.org.ua/LiberUA/Apanovich_zaporizka_sich/Apanovich_zaporizka_sich.pdf#page=268)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp4c-sirko",
+            "sha256": "6782b3c9dcc7934bd061f5d2367782bb975251d27312cd1aa1b3bb22a966b366"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd4-sirko",
+            "sha256": "c29ef3a56f7c1ac6ba3623db27de7ae378d4a82a6ae122c7598fe6c5603132b2"
           }
         }
       ]
