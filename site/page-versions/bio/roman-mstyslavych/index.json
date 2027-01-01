@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/roman-mstyslavych",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-29",
     "change": "Уточнили назви й посилання, пояснили п’ять слів.",
-    "sha256": "6668d1f5001a8945b03fa0cecf7a9ed12b78ad7b404437b772d08b96385bae5e"
+    "sha256": "6668d1f5001a8945b03fa0cecf7a9ed12b78ad7b404437b772d08b96385bae5e",
+    "proof": {
+      "head": "193e777e4d3fac23c63312e4632b4f03a5db50ee",
+      "sha256": "9a9e6419a118f9ef6f1522a3c6fe30e2c100b3ef2a85c0e127e0a2a7bfcaab96",
+      "inputs_sha256": "92b7ea65beb2651284f0a66a6eac7e127d5912a94d85b8a6e40b5d6b8215cb0a"
+    }
   },
   "kept": [
     {

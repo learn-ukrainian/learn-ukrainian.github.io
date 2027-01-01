@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/petro-doroshenko",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Оновили посилання на сторінку Сосницького краєзнавчого музею.",
-    "sha256": "9ad35677c603eced183b9bb902aaccb93fad88bbf4cc907c16057bb5ce83eef6"
+    "sha256": "9ad35677c603eced183b9bb902aaccb93fad88bbf4cc907c16057bb5ce83eef6",
+    "proof": {
+      "head": "193e777e4d3fac23c63312e4632b4f03a5db50ee",
+      "sha256": "a638273cc472094f552762a44eb764bc21898596288b30454188ead6655671aa",
+      "inputs_sha256": "5125299139d266504c91d346bab4ff6f9dd2782238e5d8e85193b3015e2b8aba"
+    }
   },
   "kept": [
     {
