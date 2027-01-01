@@ -15,6 +15,7 @@ export const A1_V9_SITE_IDIOMS_SCHEMA = 'a1-v9-site-idioms.v1';
 /** A card may have hundreds of idioms, an idiom a hundred variants: the page shows the first ones and the number. */
 const IDIOMS_SHOWN = 10;
 const VARIANTS_SHOWN = 10;
+const TATOEBA_LICENSE = 'CC BY 2.0 FR';
 export const A1_V9_ROUTE_PREFIX = '/lexicon/a1/';
 
 const ALLOWED_DICTIONARY_TABLES = new Set([
@@ -36,10 +37,12 @@ export class A1V9SiteCardError extends Error {
 export interface A1V9FormItem {
   plain: string;
   display: string;
-  origin: 'vesum' | 'synthesized';
+  origin: 'vesum' | 'synthesized' | 'ulif';
   stress_state: string;
   stress_evidence: string[];
   vesum_form_id?: number;
+  /** The row of the bound ULIF table, for a form that VESUM does not have at this entry. */
+  ulif_form_id?: number;
   rule?: string;
   condition?: string;
 }
@@ -64,8 +67,26 @@ export interface A1V9ParadigmTable {
   rows: A1V9TableRow[];
 }
 
+/** The one harder word of a sentence, with its dictionary meaning. */
+export interface A1V9MarkedWord {
+  word: string;
+  /** The sentence in pieces: every second piece is the marked word. */
+  text_parts: string[];
+  gloss: {
+    lemma: string;
+    definition: string;
+    definition_locator: string;
+    source_label: string;
+    /** The note («див. …») of an article that only points to `target`, the word that `definition` explains. */
+    pointer?: { text: string; target: string; source_label: string };
+  };
+}
+
 export interface A1V9Example {
   text: string;
+  above_level?: A1V9MarkedWord;
+  /** Only for a sentence from Tatoeba. Its number is `passage.id`. */
+  tatoeba?: { contributor: string; license: string };
   sense_id: string;
   source_label: string;
   attribution: string;
@@ -96,6 +117,8 @@ export interface A1V9OtherSense {
 /** The word that a printed definition points to («Те саме, що …»), with the meaning found in its own article. */
 export interface A1V9MeaningReference {
   target: string;
+  /** The word that is printed, where its own article only points on to `target`. */
+  via?: string;
   number: number | null;
   definition: string;
   definition_locator: string;
@@ -259,6 +282,12 @@ function isSha256(value: unknown): value is string {
 export const isA1V9PrepositionalForm = (item: A1V9FormItem) =>
   item.origin === 'synthesized' && item.rule === 'ulif_prepositional_variant' && isNonEmptyString(item.condition);
 
+/** A form that only ULIF prints at this entry («лю́ті»): it names its row, and its stress comes from that row. */
+export const isA1V9UlifForm = (item: A1V9FormItem) =>
+  item.origin === 'ulif' &&
+  isPositiveInt(item.ulif_form_id) &&
+  item.stress_evidence.every((row) => row === `ulif_forms:${item.ulif_form_id}`);
+
 /** Validate that one exported A1 v9 card retains verified sources for every field. */
 export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
   assertCondition(raw !== null && typeof raw === 'object', 'card_malformed');
@@ -288,6 +317,12 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
     }
   }
 
+  validateMeaningAndExamples(card);
+  validateFormsAndProvenance(card);
+  return card;
+}
+
+function validateMeaningAndExamples(card: A1V9SiteCard): void {
   // Meaning and named dictionary source (#14025)
   const meaning = card.meaning;
   assertCondition(meaning && typeof meaning === 'object', 'meaning_source_missing');
@@ -347,8 +382,36 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
         isNonEmptyString(ex.review.id),
       'example_review_missing',
     );
+    if (ex.passage.table === 'tatoeba') {
+      assertCondition(
+        isNonEmptyString(ex.tatoeba?.contributor) && ex.tatoeba.license === TATOEBA_LICENSE,
+        'tatoeba_credit_missing',
+      );
+    }
+    if (ex.above_level !== undefined) validateMarkedWord(ex.text, ex.above_level);
   }
+}
 
+function validateMarkedWord(text: string, marked: A1V9MarkedWord): void {
+  const { gloss, text_parts: parts } = marked;
+  assertCondition(
+    isNonEmptyString(gloss?.lemma) &&
+      isNonEmptyString(gloss.definition) &&
+      isNonEmptyString(gloss.definition_locator) &&
+      isNonEmptyString(gloss.source_label),
+    'marked_word_meaning_missing',
+  );
+  if (gloss.pointer !== undefined) {
+    const { text: note, target, source_label: source } = gloss.pointer;
+    assertCondition([note, target, source].every(isNonEmptyString), 'marked_word_pointer_missing');
+  }
+  assertCondition(
+    Array.isArray(parts) && parts.length >= 3 && parts.length % 2 === 1 && parts.join('') === text,
+    'marked_word_not_in_the_sentence',
+  );
+}
+
+function validateFormsAndProvenance(card: A1V9SiteCard): void {
   // VESUM forms and per-form stress sources
   const forms = card.forms;
   assertCondition(forms && typeof forms === 'object', 'forms_source_missing');
@@ -387,7 +450,9 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
           if (cell.state === 'attested') {
             attestedForms += 1;
             assertCondition(
-              (item.origin === 'vesum' && isPositiveInt(item.vesum_form_id)) || isA1V9PrepositionalForm(item),
+              (item.origin === 'vesum' && isPositiveInt(item.vesum_form_id)) ||
+                isA1V9PrepositionalForm(item) ||
+                isA1V9UlifForm(item),
               'forms_source_missing',
             );
           } else {
@@ -435,8 +500,6 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
       prov.decision.picked_by.family !== prov.decision.approved_by.family,
     'decision_provenance_missing',
   );
-
-  return card;
 }
 
 /** Validate and load an `a1-v9-site-cards.v1` document. */

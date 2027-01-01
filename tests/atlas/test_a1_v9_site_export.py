@@ -282,18 +282,90 @@ def test_the_impersonal_form_of_a_chosen_homonym_keeps_the_stress_that_ulif_prin
 
 
 def test_the_word_above_a1_reaches_the_page_with_its_meaning_or_the_card_is_refused() -> None:
-    """Defect class: the page shows a sentence with a word above A1 and does not say so."""
+    """Defect class: the page shows a sentence with a word above A1 and does not say so, or cannot find the word in it."""
     record = _valid_word_card_v3()
     [example] = [ex for ex in record["examples"] if ex["state"] == "admitted"]
-    gloss = {"lemma": "джміль", "definition": "(комаха)", "definition_locator": "x", "source": "ulif_dictua_entries"}
-    example["above_level"] = {"word": "джміль", "recognisable": False, "gloss": gloss}
+    gloss = {"lemma": "вікно", "definition": "(отвір)", "definition_locator": "x", "source": "ulif_dictua_entries"}
+    example["text"] = "Я його у ві́кно бачила."
+    example["above_level"] = {"word": "вікно", "recognisable": False, "gloss": gloss}
     [shown] = site_export.project_site_card(record, decision_file_sha256="0" * 64)["examples"]
-    assert shown["above_level"]["word"] == "джміль"
-    assert shown["above_level"]["gloss"]["definition"] == "(комаха)" and shown["above_level"]["gloss"]["source_label"]
-    gloss["pointer"] = {"text": "див. чміль", "source": "sum20_articles", "target": "чміль", "locator": "x"}
+    assert shown["above_level"]["text_parts"] == ["Я його у ", "ві́кно", " бачила."]
+    assert shown["above_level"]["gloss"]["definition"] == "(отвір)" and shown["above_level"]["gloss"]["source_label"]
+    gloss["pointer"] = {"text": "див. віконце", "source": "sum20_articles", "target": "віконце", "locator": "x"}
     [shown] = site_export.project_site_card(record, decision_file_sha256="0" * 64)["examples"]
-    assert shown["above_level"]["gloss"]["pointer"]["text"] == "див. чміль"
+    assert shown["above_level"]["gloss"]["pointer"]["text"] == "див. віконце"
     assert "СУМ-20" in shown["above_level"]["gloss"]["pointer"]["source_label"]
-    del example["above_level"]["gloss"]
-    with pytest.raises(Refusal, match="marked_word_meaning_missing"):
+    for key in gloss.keys() - {"pointer"}:
+        example["above_level"]["gloss"] = {k: v for k, v in gloss.items() if k != key}
+        with pytest.raises(Refusal, match="marked_word_meaning_missing"):
+            site_export.project_site_card(record, decision_file_sha256="0" * 64)
+    example["above_level"] = {"word": "джміль", "recognisable": False, "gloss": gloss}
+    with pytest.raises(Refusal, match="marked_word_not_in_the_sentence"):
         site_export.project_site_card(record, decision_file_sha256="0" * 64)
+
+
+def _tatoeba() -> dict[str, Any]:
+    """`лінивий` has an example from Tatoeba, here on the fixture card."""
+    record = _valid_word_card_v3()
+    [example] = [ex for ex in record["examples"] if ex["state"] == "admitted"]
+    example["text"] = "Він розумний, але лінивий."
+    sha256 = text_sha256(example["text"])
+    example["passage"] = {"table": "tatoeba", "id": 6928296, "span": [0, 26], "chunk_sha256": sha256}
+    example["attribution"] = "Tatoeba, речення 6928296, deniko, CC BY 2.0 FR"
+    example["tatoeba"] = {
+        "id": 6928296,
+        "chunk_sha256": sha256,
+        "contributor": "deniko",
+        "license": "CC BY 2.0 FR",
+        "native_language": "ukr",
+        "origin": "translation",
+        "trail": [{"id": 6928296, "lang": "ukr"}, {"id": 2460180, "lang": "eng", "original": True}],
+    }
+    return record
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {},
+        {"tatoeba": None},
+        {"contributor": ""},
+        {"contributor": "brambury"},
+        {"license": "CC0"},
+        {"id": 1, "trail": [{"id": 1, "lang": "ukr", "original": True}], "origin": "original"},
+    ],
+    ids=["sourced", "no_row", "no_contributor", "credit_names_another", "other_licence", "other_sentence"],
+)
+def test_a_tatoeba_sentence_needs_its_contributor_and_its_licence(change: dict[str, Any]) -> None:
+    """Defect class: a sentence under CC BY goes out without the contributor, or with the credit of another sentence."""
+    record = _tatoeba()
+    [example] = [ex for ex in record["examples"] if ex["state"] == "admitted"]
+    if "tatoeba" in change:
+        del example["tatoeba"]
+    else:
+        example["tatoeba"].update(change)
+    if "id" in change:
+        example["attribution"] = "Tatoeba, речення 1, deniko, CC BY 2.0 FR"
+    if change:
+        with pytest.raises(Refusal, match="tatoeba_credit_missing"):
+            site_export.validate_finished_card_sources(record)
+        return
+    [shown] = site_export.project_site_card(record, decision_file_sha256="0" * 64)["examples"]
+    assert shown["source_label"] == "Tatoeba, речення 6928296, deniko, CC BY 2.0 FR"
+    assert shown["tatoeba"] == {"contributor": "deniko", "license": "CC BY 2.0 FR"}
+
+
+def test_a_form_that_only_ulif_prints_names_its_own_row() -> None:
+    """Defect class: `лю́ті` refuses the whole card, or a form without a row, or with the stress of another row, passes."""
+    record = _valid_word_card_v3()
+    stress = {"state": "marked", "readings": [{"reading": "лю́ті", "evidence": ["ulif_forms:1890796"]}]}
+    form = {"origin": "ulif", "plain": "люті", "vesum_form_id": None, "ulif_form_id": 1890796, "stress": stress}
+    _cell(record)["forms"].append(form)
+    table = site_export.project_site_card(record, decision_file_sha256="0" * 64)["forms"]["tables"][0]
+    shown = table["rows"][0]["cells"][0]["forms"][-1]
+    assert (shown["display"], shown["origin"], shown["ulif_form_id"]) == ("лю́ті", "ulif", 1890796)
+    one_syllable = {"stress": {"state": "none", "readings": []}}
+    for change in ({"ulif_form_id": None, **one_syllable}, {"ulif_form_id": 1890797}, {"origin": "guessed"}):
+        _cell(record)["forms"][-1] = {**form, **change}
+        with pytest.raises(Refusal, match="forms_source_missing"):
+            site_export.validate_finished_card_sources(record)
