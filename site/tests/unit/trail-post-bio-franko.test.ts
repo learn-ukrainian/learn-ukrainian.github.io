@@ -124,7 +124,7 @@ test('Ivan Franko prose, verse blocks, fact-check repairs, glossary, map stops a
   );
   // SHA-256 of JSON.stringify of all 152 approved story paragraphs (with \n line breaks on the 2 verse blocks).
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '3723a2ea6a7b44ec6c3ff65e3f02f6f5697b9f65ddb1224bba316edca1e48e46',
+    'af9da927fc78d88dc342dcb0643d135d99dba04cfbc21e8c06cd567ff3da4fb3',
   );
   expect(story.chapters).toHaveLength(7);
   expect(paragraphs).toHaveLength(152);
