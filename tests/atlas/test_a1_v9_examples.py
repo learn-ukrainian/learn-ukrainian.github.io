@@ -1449,10 +1449,23 @@ VESUM_NAMES = {
     "києві": [],
     "Мері": [{"lemma": "Мері", "tags": "noun:anim:f:v_naz:nv:prop:fname"}],
     "мері": [{"lemma": "мер", "tags": "noun:anim:m:v_mis"}, {"lemma": "меря", "tags": "noun:anim:p:v_naz:xp1"}],
+    "Том": [{"lemma": "Том", "tags": "noun:anim:m:v_naz:prop:fname"}],
+    "том": [{"lemma": "том", "tags": "noun:inanim:m:v_naz"}],
     "Кей": [{"lemma": "Кей", "tags": "noun:anim:f:v_naz:nv:prop:fname"}],
     "Франка": [{"lemma": "Франко", "tags": "noun:anim:m:v_rod:prop:lname"}],
     "Роман": [{"lemma": "Роман", "tags": "noun:anim:m:v_naz:prop:fname"}],
     "роман": [{"lemma": "роман", "tags": "noun:inanim:m:v_naz"}],
+    "поезій": [{"lemma": "поезія", "tags": "noun:inanim:p:v_rod"}],
+    "Слава": [{"lemma": "Слава", "tags": "noun:anim:f:v_naz:prop:fname"}],
+    "слава": [{"lemma": "слава", "tags": "noun:inanim:f:v_naz"}],
+    "Україні": [{"lemma": "Україна", "tags": "noun:inanim:f:v_dav:prop:geo"}],
+    "Зоряна": [{"lemma": "Зоряна", "tags": "noun:anim:f:v_naz:prop:fname"}],
+    "зоряна": [{"lemma": "зоряний", "tags": "adj:f:v_naz"}],
+    "Книга": [],
+    "книга": [{"lemma": "книга", "tags": "noun:inanim:f:v_naz"}],
+    "купив": [{"lemma": "купити", "tags": "verb:perf:past:m"}],
+    "купила": [{"lemma": "купити", "tags": "verb:perf:past:f"}],
+    "купили": [{"lemma": "купити", "tags": "verb:perf:past:p"}],
     "Адамі": [{"lemma": "Адамі", "tags": "noun:anim:m:v_naz:nv:prop:lname"}],
     "адамі": [{"lemma": "адам", "tags": "noun:inanim:m:v_mis"}],
     "Н": [],
@@ -1479,8 +1492,16 @@ VESUM_NAMES = {
         ("Ми купили хліб у Києві.", True),
         ("Адамі купила хліб.", True),  # адам stands only in an oblique case; Адамі is the name's own form
         ("Мері Кей купила хліб.", True),  # меря has a nominative, but the next name settles it
-        ("Мері купила хліб.", False),
-        ("Роман Франка купили.", False),  # a book by Франко, not a person: the next name is not a nominative
+        ("Мері купила хліб.", True),  # first name in nominative citation form before singular verb
+        ("Том купив хліб.", True),  # first name in nominative citation form (not a numbered volume)
+        ("Роман Франка купили.", False),  # a book by Франко, not a person: the next noun is oblique
+        ("Том поезій купили.", False),  # a volume of poetry: oblique noun follows
+        ("Том 2 купили.", False),  # a numbered volume: digit follows
+        ("Том II купили.", False),  # a numbered volume: Roman numeral follows
+        ("Роман купили.", False),  # plural verb cannot have singular animate first name as subject
+        ("Слава Україні.", False),  # oblique dative noun follows
+        ("Зоряна купила хліб.", False),  # ordinary reading includes an adjective
+        ("Книга купила хліб.", False),  # common noun at sentence start that is no name
         ("Пан Егон купив хліб.", True),  # VESUM has the word in neither case
         ("Ми купили 2 кг хліба.", True),
         ("Ми купили 2 ц хліба.", False),  # a sign outside the closed list
@@ -1495,8 +1516,11 @@ VESUM_NAMES = {
     ],
 )
 def test_names_and_measure_signs_are_known_words_but_an_ordinary_word_is_not_a_name(sentence: str, readable: bool):
+    """Defect class: sentence-initial first names (Том, Мері) are misread as common nouns, or common nouns / volume phrases at sentence start slip through as names."""
     hard = {"мер": "C1", "риба": "C1", "віра": "C1", "українець": "B1", "егон": "C1", "ц": "C1"}
-    hard |= dict.fromkeys(("меря", "адам", "роман", "н", "гц", "ням"), "B2")
+    hard |= dict.fromkeys(
+        ("меря", "адам", "роман", "том", "поезія", "слава", "зоряний", "книга", "н", "гц", "ням"), "B2"
+    )
     readers = _FakeReaders(vesum=VESUM_NAMES, puls=hard)
     words = examples._words_to_know(readers, sentence, {"хліб", "хліба"})
     assert (examples.level_problem(readers, words) is None) is readable
@@ -1662,6 +1686,8 @@ def puls_reader() -> sources.SourceReaders:
             ("рука", "A1"),
             ("рука", "B2"),
             ("Європа", "A1"),
+            ("Cпасибі!", "A2"),  # Latin C (U+0043) stored in puls_cefr
+            ("OK!", "A1"),  # pure Latin must not be transliterated into Cyrillic
         ],
     )
     reader = sources.SourceReaders.__new__(sources.SourceReaders)
@@ -1673,14 +1699,15 @@ def puls_reader() -> sources.SourceReaders:
     ("word", "level"),
     [
         *((word, "A1") for word in ("вже", "уже", "іти", "йти", "й", "п'ять", "п’ять", "пʼять", "привіт")),
+        ("спасибі", "A2"),
         # A word with its own row keeps that level; several own rows still give the lowest one.
         ("йтися", "B1"),
         ("люкс", "A2"),
         ("рука", "A1"),
         ("Європа", "A1"),
         ("камера схову", "B1"),
-        # Only inside a phrase, or only the beginning of a variant: no level.
-        *((word, None) for word in ("камера", "схову", "як", "перед", "перед тим", "вж", "йт", "п", "європа")),
+        # Only inside a phrase, only the beginning of a variant, or pure Latin: no level.
+        *((word, None) for word in ("камера", "схову", "як", "перед", "перед тим", "вж", "йт", "п", "європа", "ок")),
     ],
 )
 def test_puls_level_reads_stored_spellings(puls_reader: sources.SourceReaders, word: str, level: str | None) -> None:
