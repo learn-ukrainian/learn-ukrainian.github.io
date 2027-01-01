@@ -26,6 +26,7 @@ def _make_mini_stores(tmp_path: Path) -> tuple[sqlite3.Connection, sqlite3.Conne
             (1, 30318, "буду", "бу́ду"),
             (10, 100, "писати", "писа́ти"),
             (11, 100, "пишу", "пишу́"),
+            (12, 101, "хвалити", "хвали́ти"),
         ],
     )
     src.execute("INSERT INTO sum20_mirror_articles VALUES (85858, 'ПИСА́ТИ. 1. Зображувати графічні знаки. Писати текст.')")
@@ -115,6 +116,13 @@ def test_ac01_rejects_unattested_form_and_wrong_stress(tmp_path: Path) -> None:
     res_form = mc.verify_forms_and_stresses(bad_form, src, ves)
     assert res_form["different"] >= 1
 
+    # Wrong stress inside a rendered usage mark (хва́лити instead of ULIF хвали́ти) must fail AC-01
+    bad_mark = copy.deepcopy(good)
+    bad_mark["cards"][0]["extra_idioms"] = [{"note": "зі словами «хва́лити» тощо"}]
+    assert mc.verify_forms_and_stresses(bad_mark, src, ves)["different"] == 1
+    bad_mark["cards"][0]["extra_idioms"][0]["note"] = "зі словами «хвали́ти» тощо"
+    assert mc.verify_forms_and_stresses(bad_mark, src, ves)["different"] == 0
+
 
 def test_ac02_rejects_fabricated_definition_and_missing_qualifier(tmp_path: Path) -> None:
     """Defect class: invented Ukrainian sentence/definition or dropped dictionary usage mark."""
@@ -161,6 +169,14 @@ def test_ac02_rejects_fabricated_definition_and_missing_qualifier(tmp_path: Path
     bad_merged = copy.deepcopy(good)
     bad_merged["cards"][0]["senses"][0]["examples"][0]["text"] = "Ти пишеш слова ручкою (приказка); Ти пишеш слова ручкою."
     assert mc.verify_texts(bad_merged, src, None, None, {}, {}, built_path=built)["different"] >= 1
+
+    # Expanded idiom note moving stress away from raw source_note (хвали́ти -> хва́лити) must fail AC-02
+    idioms_db = {"idioms": {"k1": {"phrase": "на всі боки", "note": "зі сл. хвали́ти і т.ін"}}}
+    bad_note = copy.deepcopy(good)
+    bad_note["cards"][0]["extra_idioms"] = [{"phrase": "на всі боки", "source_note": "зі сл. хвали́ти і т.ін", "note": "зі словами «хва́лити» тощо", "source_locator": "ulif_idioms:k1"}]
+    assert mc.verify_texts(bad_note, src, None, None, idioms_db, {}, built_path=built)["different"] == 1
+    bad_note["cards"][0]["extra_idioms"][0]["note"] = "зі словами «хвали́ти» тощо"
+    assert mc.verify_texts(bad_note, src, None, None, idioms_db, {}, built_path=built)["different"] == 0
 
 
 def test_ac04_ac05_rejects_english_cefr_folding_internal_jargon_monosyllable_stress_and_external_url() -> None:

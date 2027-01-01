@@ -99,8 +99,7 @@ def collect_all(out_path: Path, built_path: Path = BUILT_CARDS_DEFAULT) -> dict[
                 "movne": [{"id": r[0], "issue": r[1], "q": r[2], "verdict": r[3]} for r in movne.execute("SELECT id, issue_number, questioned_form, verdict_form FROM movne_word_pairs WHERE lower(questioned_form) LIKE ? OR lower(verdict_form) LIKE ? LIMIT 10", (f"%{lemma}%", f"%{lemma}%"))] if movne else [],
             }
     for c in (movaua, movne):
-        if c:
-            c.close()
+        c.close() if c else None
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(packet, ensure_ascii=False, indent=2), encoding="utf-8")
     return packet
@@ -121,16 +120,12 @@ def _fetch_source_text(locator: str, con: Any, movaua: Any, movne: Any, idioms_d
         row = db.execute(q, (int(raw_id),)).fetchone()
         return " ".join(x for x in row if x) if row else None
     sql_map = {
-        "pravopys_paragraphs": ("SELECT text_normalized FROM pravopys_paragraphs WHERE number=?", str),
-        "sum20_articles": ("SELECT article_text FROM sum20_articles WHERE id=?", int),
-        "sum20_mirror_articles": ("SELECT article_text FROM sum20_mirror_articles WHERE id=?", int),
-        "slovnyk_me_entries": ("SELECT text FROM slovnyk_me_entries WHERE id=?", int),
-        "ulif_dictua_sections": ("SELECT payload_json FROM ulif_dictua_sections WHERE id=?", int),
+        "pravopys_paragraphs": ("SELECT text_normalized FROM pravopys_paragraphs WHERE number=?", str), "textbook_sections": ("SELECT full_text FROM textbook_sections WHERE section_id=?", str),
+        "sum20_articles": ("SELECT article_text FROM sum20_articles WHERE id=?", int), "sum20_mirror_articles": ("SELECT article_text FROM sum20_mirror_articles WHERE id=?", int),
+        "slovnyk_me_entries": ("SELECT text FROM slovnyk_me_entries WHERE id=?", int), "ulif_dictua_sections": ("SELECT payload_json FROM ulif_dictua_sections WHERE id=?", int),
+        "textbooks": ("SELECT text FROM textbooks WHERE id=?", int), "literary_texts": ("SELECT text FROM literary_texts WHERE id=?", int),
         "ulif_dictua_entries": ("SELECT canonical_headword || ' ' || grammatical_label || ' ' || COALESCE(sense_gloss,'') FROM ulif_dictua_entries WHERE id=?", int),
         "esum_etymology_meta": ("SELECT lemma || ' ' || etymology_text FROM esum_etymology_meta WHERE id=?", int),
-        "textbooks": ("SELECT text FROM textbooks WHERE id=?", int),
-        "textbook_sections": ("SELECT full_text FROM textbook_sections WHERE section_id=?", str),
-        "literary_texts": ("SELECT text FROM literary_texts WHERE id=?", int),
     }
     spec = sql_map.get(table)
     if not spec:
@@ -200,6 +195,11 @@ def verify_forms_and_stresses(cards_data: dict[str, Any], sources_con: Any, vesu
                         check(cid, slot, f, exp_pos, lemmas)
                         if f.get("pair"):
                             check(cid, slot, f["pair"], exp_pos, lemmas)
+        for mk in [m for s in card.get("senses", []) for m in s.get("marks", [])] + [i["note"] for i in card.get("extra_idioms", []) if i.get("note")]:
+            for w in (tok for tok in WORD_RE.findall(mk) if ACUTE in tok):
+                compared += 1
+                if not sources_con.execute("SELECT 1 FROM ulif_forms WHERE lower(form_stressed)=? LIMIT 1", (w.lower(),)).fetchone():
+                    different.append({"card": cid, "slot": "usage_mark", "form": w, "reason": f"mark_stress_unattested:{w}"})
     return {"compared": compared, "different": len(different), "errors": different}
 
 
@@ -247,7 +247,12 @@ def verify_texts(cards_data: dict[str, Any], sources_con: Any, movaua: Any, movn
             if idm.get("meaning"):
                 check_q(cid, "idiom_meaning", idm["meaning"], idm.get("meaning_locator") or idm["source_locator"])
             if idm.get("source_note") or idm.get("note"):
-                check_q(cid, "idiom_note", idm.get("source_note") or idm["note"], idm["source_locator"])
+                raw_n, disp_n = idm.get("source_note") or idm["note"], idm.get("note") or ""
+                check_q(cid, "idiom_note", raw_n, idm["source_locator"])
+                raw_st = {plain(w).lower(): w.lower() for w in WORD_RE.findall(raw_n) if ACUTE in w}
+                for w in (tok for tok in WORD_RE.findall(disp_n) if ACUTE in tok):
+                    if plain(w).lower() in raw_st and raw_st[plain(w).lower()] != w.lower():
+                        missing.append({"card": cid, "kind": "idiom_note_stress_mismatch", "locator": idm["source_locator"], "text": w})
         for prv in c.get("proverbs", []):
             check_q(cid, "proverb", prv["text"], prv["source_locator"])
         for nk in ("invariable_notes", "orthoepy_notes", "usage_notes", "etymology", "paronyms"):
@@ -343,8 +348,7 @@ def main(argv: list[str] | None = None) -> int:
             r = SourceReaders(PRIMARY_DATA.parent if PRIMARY_DATA.exists() else ROOT, stack)
             report["ac01"], report["ac02"] = verify_forms_and_stresses(cards_data, r.sources, r.vesum), verify_texts(cards_data, r.sources, movaua, movne, idioms_db, r.tatoeba)
         for c in (movaua, movne):
-            if c:
-                c.close()
+            c.close() if c else None
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 1 if (report["ac03_04_05"]["errors"] or report.get("ac01", {}).get("different", 0) or report.get("ac02", {}).get("different", 0)) else 0
 
