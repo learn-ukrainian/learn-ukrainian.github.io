@@ -3632,6 +3632,75 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
 
 
 @pytest.mark.usefixtures("published_order")
+@pytest.mark.parametrize(
+    ("order", "bindings", "expected"),
+    [
+        (("first", "own"), {"first": 359284, "own": 359284}, {"own": ["first"]}),
+        (("own", "first"), {"first": 359284, "own": 359284}, {"own": ["first"]}),
+        (("first", "own"), {"first": 359284}, {"own": ["first"]}),
+        # Each row bound to the entry of the other: both stay cards of their own.
+        (("first", "own"), {"first": 359284, "own": 359285}, {"first": [], "own": []}),
+        # No row has the entry as its own: the first bound row is its card.
+        (("open_a", "open_b"), {"open_a": 359284, "open_b": 359284}, {"open_a": ["open_b"]}),
+    ],
+)
+def test_bound_row_never_displaces_the_row_whose_own_entry_it_names(
+    tmp_path: Path, order: tuple[str, ...], bindings: dict[str, int], expected: dict[str, list[str]]
+) -> None:
+    """Defect class: a row bound to another row's VESUM entry (`сім'я` 359285 -> 359284) stands earlier in the
+    word list, takes the place of the row whose own entry it is, and the finished card of that row is lost."""
+    sample = next(r for r in _committed_records() if r["publication"]["status"] == "ready")
+    own_entries = {"first": 359285, "own": 359284, "open_a": None, "open_b": None}
+    ids = {
+        "first": "wc_8bkxfzzfcmjn",
+        "own": "wc_jz7kgbr5tpbx",
+        "open_a": "wc_simja0000003",
+        "open_b": "wc_simja0000004",
+    }
+    names = {cid: name for name, cid in ids.items()}
+    rows = [
+        {"card_id": ids[n], "word": "сім'я", "pos": "noun", "entry": own_entries[n], "kind": "word", "lesson": 3}
+        for n in order
+    ]
+    words_path = tmp_path / "words.json"
+    words_path.write_text(json.dumps({"schema": "a1-v9-words.v1", "rows": rows}, ensure_ascii=False))
+    decided_by = [
+        {"model": "gemini-4-neon-high", "family": "google", "task": "t1"},
+        {"model": "gpt-6.2-sol", "family": "openai", "task": "t2"},
+    ]
+    decisions_dir = tmp_path / "decisions"
+    decisions_dir.mkdir()
+    bound = {ids[n]: {"entry": e, "ulif": [], "partition": None, "decided_by": decided_by} for n, e in bindings.items()}
+    (decisions_dir / "b.json").write_text(json.dumps({"schema": decisions.SCHEMA, "cards": {}, "bindings": bound}))
+    forms = [{"form": "сім'я", "lemma": "сім'я", "tags": "noun:inanim:f:v_naz"}]
+    compiled: dict[str, int] = {}
+
+    def fake_compile(selection: dict[str, Any], *_args: Any) -> dict[str, Any]:
+        compiled[names[selection["card_id"]]] = selection["entry"]["entry_id"]
+        rec = copy.deepcopy(sample)
+        rec.update(card_id=selection["card_id"], headword=selection["text"])
+        rec["identity"]["vesum_entry_ids"] = [selection["entry"]["entry_id"]]
+        return rec
+
+    out_dir = tmp_path / "out"
+    summary = build.build_course(
+        tmp_path,
+        _FakeReaders(passages={}, forms_by_entry={359284: forms, 359285: forms}),
+        out_dir,
+        words_path=words_path,
+        decisions_dir=decisions_dir,
+        compile_fn=fake_compile,
+    )
+    assert compiled == {n: bindings.get(n, own_entries[n]) for n in expected}
+    assert summary["linked_forms"] == sum(len(linked) for linked in expected.values())
+    page = _parse_html((out_dir / "index.html").read_text())
+    for head, linked in expected.items():
+        article = page.find(tag="article", elem_id=ids[head])
+        assert article is not None
+        assert {n.attrs.get("id") for n in article.find_all()} >= {ids[name] for name in linked}
+
+
+@pytest.mark.usefixtures("published_order")
 def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym(tmp_path: Path) -> None:
     """Defect class: `decide` never writes `bindings` or reads senses from the default unbound article,
     so a sense of a bound second homonym is refused, answer-file `decided_by` leaks into `bindings`,

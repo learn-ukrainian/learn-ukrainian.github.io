@@ -1094,19 +1094,25 @@ def build_course(
             binding, cid, word_key, row["word"], row.get("entry"), readers
         )
 
+    # An entry belongs to the row whose own entry it is. A row that only a binding leads there takes the
+    # place when no such row exists, whatever the order of the list (`сім'я` 359285 bound to 359284).
     head_by_key_entry: dict[tuple[str, int], dict[str, Any]] = {}
     heads_by_key: dict[str, list[dict[str, Any]]] = {}
+    bound_heads: list[tuple[tuple[str, int], dict[str, Any]]] = []
     for row in all_rows:
         if row.get("form_of"):
             continue
-        cid = row["card_id"]
         rkey = normalize_key(row["word"])
         heads_by_key.setdefault(rkey, []).append(row)
-        if row.get("entry") is not None:
-            head_by_key_entry.setdefault((rkey, int(row["entry"])), row)
-        res_b = resolved_bindings.get(cid, (None, None))[0]
-        if res_b is not None and res_b["bound_entry"] is not None and normalize_key(res_b["lemma_text"]) == rkey:
-            head_by_key_entry.setdefault((rkey, int(res_b["bound_entry"])), row)
+        own_entry = parse_id(row.get("entry"))
+        res_b = resolved_bindings.get(row["card_id"], (None, None))[0]
+        bound_to = res_b["bound_entry"] if res_b is not None else None
+        if own_entry is not None and bound_to in (None, own_entry):
+            head_by_key_entry.setdefault((rkey, own_entry), row)
+        elif res_b is not None and bound_to is not None and normalize_key(res_b["lemma_text"]) == rkey:
+            bound_heads.append(((rkey, int(bound_to)), row))
+    for head_key, row in bound_heads:
+        head_by_key_entry.setdefault(head_key, row)
 
     bound_form_target: dict[str, dict[str, Any]] = {}
     bound_headword_missing: set[str] = set()
