@@ -1,0 +1,147 @@
+"""Contract and defect-catching tests for the ten model word cards (#14568)."""
+
+from __future__ import annotations
+
+import copy
+import json
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from scripts.atlas import model_cards as mc
+from scripts.atlas.model_cards_page import render_page
+
+
+def _make_mini_stores(tmp_path: Path) -> tuple[sqlite3.Connection, sqlite3.Connection]:
+    src = sqlite3.connect(":memory:")
+    src.execute("CREATE TABLE ulif_forms (id INT, entry_id INT, form_unstressed TEXT, form_stressed TEXT)")
+    src.execute("CREATE TABLE sum20_mirror_articles (id INT, article_text TEXT)")
+    src.execute("CREATE TABLE pravopys_paragraphs (number TEXT, text_normalized TEXT)")
+    src.execute("CREATE TABLE textbooks (id INT, text TEXT)")
+    src.executemany(
+        "INSERT INTO ulif_forms VALUES (?,?,?,?)",
+        [
+            (1, 30318, "буду", "бу́ду"),
+            (10, 100, "писати", "писа́ти"),
+            (11, 100, "пишу", "пишу́"),
+        ],
+    )
+    src.execute("INSERT INTO sum20_mirror_articles VALUES (85858, 'ПИСА́ТИ. 1. Зображувати графічні знаки. Писати текст.')")
+    src.execute("INSERT INTO pravopys_paragraphs VALUES ('44', 'Частки пишемо окремо.')")
+    src.execute("INSERT INTO textbooks VALUES (1, 'Ти пишеш слова ручкою.')")
+
+    ves = sqlite3.connect(":memory:")
+    ves.execute("CREATE TABLE forms_all (id INT, word_form TEXT)")
+    ves.executemany("INSERT INTO forms_all VALUES (?,?)", [(100, "писати"), (101, "пишу"), (102, "буду")])
+    return src, ves
+
+
+def test_registry_data_and_rendered_html_satisfy_ac03_ac04_ac05(tmp_path: Path) -> None:
+    """Defect class: missing POS/field, stale open.tsv, duplicate label, English/CEFR/folding/internal jargon."""
+    data = json.loads(mc.DEFAULT_CARDS.read_text(encoding="utf-8"))
+    html = render_page(data)
+    res = mc.verify_completeness_and_labels(data, mc.DEFAULT_LABELS, mc.DEFAULT_OPEN, html)
+    assert res["errors"] == [], res["errors"]
+    assert res["label_count"] >= 60
+    assert res["html"]["external_refs"] == 0
+    assert res["html"]["details_tags"] == 0
+    assert res["html"]["cefr_hits"] == []
+    assert res["html"]["exception_hits"] == []
+    assert res["html"]["english_hits"] == []
+    assert res["html"]["internal_hits"] == []
+    assert res["html"]["monosyllable_stress_hits"] == []
+    assert res["html"]["size_bytes"] <= 6 * 1024 * 1024
+    # AC-06: verb card carries Anna comparison; cross-references rendered for pointers
+    verb = next(c for c in data["cards"] if c["pos"] == "дієслово")
+    assert verb["display_headword"] == "писа́ти | написа́ти"
+    assert len(verb["anna_comparison"]["groups"]) == 3
+    assert "поганий, знач. 3:" in html and "одинак, знач. 1:" in html
+
+
+def test_ac01_rejects_unattested_form_and_wrong_stress(tmp_path: Path) -> None:
+    """Defect class: fabricated inflection form or wrong stress slips past ULIF/VESUM check."""
+    src, ves = _make_mini_stores(tmp_path)
+    good: dict[str, Any] = {
+        "cards": [{
+            "id": "pysaty",
+            "headword_forms": [{"plain": "писати", "stressed": "писа́ти", "origin": "vesum", "vesum_form_id": 100, "ulif_form_ids": [10]}],
+            "tables": [{"caption": "Теперішній час", "rows": [{"label": "я", "cells": [{"forms": [
+                {"plain": "пишу", "stressed": "пишу́", "origin": "vesum", "vesum_form_id": 101, "ulif_form_ids": [11]},
+                {"plain": "буду писати", "stressed": "бу́ду писа́ти", "origin": "synthesized"},
+            ]}]}]}],
+        }],
+    }
+    assert mc.verify_forms_and_stresses(good, src, ves)["different"] == 0
+
+    bad_stress = copy.deepcopy(good)
+    bad_stress["cards"][0]["tables"][0]["rows"][0]["cells"][0]["forms"][0]["stressed"] = "пи́шу"
+    bad_stress["cards"][0]["tables"][0]["rows"][0]["cells"][0]["forms"][0]["ulif_form_ids"] = []
+    res_stress = mc.verify_forms_and_stresses(bad_stress, src, ves)
+    assert res_stress["different"] == 1
+    assert res_stress["errors"][0]["reason"] == "ulif_stress_unattested"
+
+    bad_form = copy.deepcopy(good)
+    bad_form["cards"][0]["headword_forms"][0]["plain"] = "писатии"
+    res_form = mc.verify_forms_and_stresses(bad_form, src, ves)
+    assert res_form["different"] >= 1
+
+
+def test_ac02_rejects_fabricated_definition_and_missing_qualifier(tmp_path: Path) -> None:
+    """Defect class: invented Ukrainian sentence/definition or dropped dictionary usage mark."""
+    src, _ = _make_mini_stores(tmp_path)
+    built = tmp_path / "built.jsonl"
+    built.write_text(
+        json.dumps({"headword": "писати", "senses": [{"sense_id": "s1", "qualifier": "перен.", "qualifier_locator": "sum20_mirror_articles:85858 [0:6]"}]}, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    good: dict[str, Any] = {
+        "cards": [{
+            "id": "pysaty",
+            "headword_forms": [{"plain": "писати"}],
+            "senses": [{
+                "number": "1", "sense_id": "s1", "marks": ["переносно"],
+                "definition": "Зображувати графічні знаки.", "source_locator": "sum20_mirror_articles:85858",
+                "examples": [{"text": "Ти пишеш слова ручкою.", "source_locator": "textbooks:1"}],
+            }],
+        }],
+    }
+    ok = mc.verify_texts(good, src, None, None, {}, {}, built_path=built)
+    assert ok["different"] == 0
+    assert ok["qualifiers_in_input"] == 1 and ok["qualifiers_on_page"] == 1
+
+    # Fabricated sentence must fail AC-02
+    bad_sent = copy.deepcopy(good)
+    bad_sent["cards"][0]["senses"][0]["examples"][0]["text"] = "Вигадане речення без джерела."
+    assert mc.verify_texts(bad_sent, src, None, None, {}, {}, built_path=built)["different"] == 1
+
+    # Dropped qualifier must fail AC-02
+    bad_qual = copy.deepcopy(good)
+    bad_qual["cards"][0]["senses"][0]["marks"] = []
+    res_q = mc.verify_texts(bad_qual, src, None, None, {}, {}, built_path=built)
+    assert res_q["different"] == 1
+    assert res_q["qualifiers_on_page"] == 0
+
+    # Merged two-source quotation must fail AC-02
+    bad_merged = copy.deepcopy(good)
+    bad_merged["cards"][0]["senses"][0]["examples"][0]["text"] = "Ти пишеш слова ручкою (приказка); Ти пишеш слова ручкою."
+    assert mc.verify_texts(bad_merged, src, None, None, {}, {}, built_path=built)["different"] >= 1
+
+
+def test_ac04_ac05_rejects_english_cefr_folding_internal_jargon_monosyllable_stress_and_external_url() -> None:
+    """Defect class: forbidden English, CEFR level, folded <details>, internal mirror tag, monosyllable stress, or external URL."""
+    data = json.loads(mc.DEFAULT_CARDS.read_text(encoding="utf-8"))
+    html = render_page(data)
+    poisoned = html.replace("</body>", '<details><summary>A1 noun (дзеркало) де́нь</summary><img src="https://example.com/x.png"></details></body>')
+    res = mc.verify_completeness_and_labels(data, mc.DEFAULT_LABELS, mc.DEFAULT_OPEN, poisoned)
+    tags = " ".join(res["errors"])
+    for expected in ("html_not_offline", "html_has_folded_details", "html_has_cefr", "html_has_english", "html_has_internal_jargon", "html_has_monosyllable_stress"):
+        assert expected in tags, f"Missing {expected} in {res['errors']}"
+
+
+def test_render_page_only_unknown_id_fails_closed() -> None:
+    """Defect class: unknown card ID silently renders an empty page instead of raising."""
+    data = json.loads(mc.DEFAULT_CARDS.read_text(encoding="utf-8"))
+    with pytest.raises(ValueError, match="card_not_found:missing"):
+        render_page(data, only_id="missing")
