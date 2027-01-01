@@ -21,6 +21,7 @@
       "registry/atlas/identity/a1-v1-slice4.json": "7b60dccb3c8b5f9220aaaa5ec9a191a1bcfbbbaa426ea6aa4ddf2865fd7f6158",
       "registry/atlas/identity/a1-v1-slice5.json": "5676be50107b9136b953cdf669eefb1f04a7cf034fa35a6023db5065805cd5e7",
       "registry/atlas/identity/a1-v1-slice6.json": "d5e44d16363b73336c809774857543f67d261c2f4a3e03212f3ca90dd4bc6cbc",
+      "registry/atlas/identity/a1-v9-senses.json": "ba0d1ba92f89ae1c3b5738d59b90389ffb61fba5c5d6a95a87f2be8c364335c5",
       "registry/atlas/identity/registry.json": "681be77e60edbe621ca68e680db2bffbbd9e99267b011fb0515e090fe8d8a06d"
     },
     "selection": "registry/atlas/a1/selection.json",
