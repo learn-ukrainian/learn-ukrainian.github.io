@@ -181,52 +181,6 @@
       ],
       "pos": "noun"
     },
-    "wc_ff19r4yyc22d": {
-      "word": "м'яч",
-      "entry": 210131,
-      "sense_id": "s1",
-      "definition_sha256": "1d03437219d82bf485729c3f0e6297f82e455c80f27f62a84fcddcd454c747a0",
-      "meaning_form_link_sha256": "d653d97f754e3b03271b6adc20879249123184a44c2620f622e8f26a8ebbdf45",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-g1"
-      },
-      "examples": [
-        {
-          "text": "У магазині було 70 м’ячів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 81381,
-            "span": [
-              735,
-              761
-            ],
-            "chunk_sha256": "f0a173547cf3936d4c7da9bf9b91d1b3a1a7bab633ff30fd7781e40395124ef8"
-          },
-          "value_sha256": "a0861151a42486f7e443c03662edbcd7469aacb7a40387b14c7d53a1924e6f27"
-        },
-        {
-          "text": "Всі стоять, дивляться, що собака робитиме з м'ячем.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 44935,
-            "span": [
-              1132,
-              1183
-            ],
-            "chunk_sha256": "d92224c66be42d4a0d58234650c99c74465dce6c50823aa84e61e8ec722a1bab"
-          },
-          "value_sha256": "1724445882bac2cb430b024ee1cf9d4d6545be4805df79031c8474f56ed2a3bf"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_j1kxzm11q7d0": {
       "word": "гарно",
       "entry": 73541,
@@ -689,39 +643,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_yy4bd5q4tdyy": {
-      "word": "чорний",
-      "entry": 421202,
-      "sense_id": "s1",
-      "definition_sha256": "78fc37fd471d49ea70ea9844f22da81a1d662522da70f283715f6f2f9063956c",
-      "meaning_form_link_sha256": "d23ae5aed5d9de21a1a2d766b69be75d1271cb1ed21d28ecb572d235daf1590f",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-g1"
-      },
-      "examples": [
-        {
-          "text": "Один вовк — чорний.",
-          "passage": {
-            "table": "textbooks",
-            "id": 87722,
-            "span": [
-              1236,
-              1255
-            ],
-            "chunk_sha256": "a4947d1751c9bb58fc072619c6e713b5db25363da6e564f51a43adf1abc05202"
-          },
-          "value_sha256": "7419e1830c16d670852f8df91a3b218264af29ad2d1764171e550d3c7604c380"
-        }
-      ],
-      "pos": "adj"
     }
   },
   "bindings": {}

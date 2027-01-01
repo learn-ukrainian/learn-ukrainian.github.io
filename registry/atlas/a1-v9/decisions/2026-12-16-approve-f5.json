@@ -359,65 +359,6 @@
       ],
       "pos": "part"
     },
-    "wc_ct26h54kmxbr": {
-      "word": "іще",
-      "entry": 157179,
-      "sense_id": "s2",
-      "definition_sha256": "c8d59dad5215ec64ea594dd2645b48bd666ce24c4802eaff226887071ad48408",
-      "meaning_form_link_sha256": "daeddde618bead6f2e09174e10680c0b124011aff5cefb56c6f92605f71451e5",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f5"
-      },
-      "examples": [
-        {
-          "text": "Мій учень іще не вставав.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 20359,
-            "span": [
-              1165,
-              1190
-            ],
-            "chunk_sha256": "f7573be93cb055fb5841dd303b1db19ae1e0f2c2ae891290fe2333625e155922"
-          },
-          "value_sha256": "043255ab85e2ac1ff8120d09b972f89c66d16078b61fe0fcbe8a6f15e085f663"
-        },
-        {
-          "text": "А тепер іще маєш час.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 4958,
-            "span": [
-              123,
-              144
-            ],
-            "chunk_sha256": "61821c54ebb8da6669e12e1a1c92faaf7890ecc045d7bc818bbd6807fe6c66d6"
-          },
-          "value_sha256": "cc30e5c39fcafe3079708a3303c26035cfcafd00a7c4d68b34878e0d5ca4e6f6"
-        },
-        {
-          "text": "Тепер іще не зовсім безпечно.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 5638,
-            "span": [
-              2014,
-              2043
-            ],
-            "chunk_sha256": "e6cdca7e32466348c1e0a76ffbeb7cb6dbf74440de4accae268f0159a7e377f1"
-          },
-          "value_sha256": "39df08eab18045ef66082367868b44893a7d1db92aec4b569ea3669073fab657"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_et5wqctgxsmx": {
       "word": "свій",
       "entry": 353716,
@@ -707,52 +648,6 @@
       ],
       "pos": "noun"
     },
-    "wc_mpwj0hhy71b0": {
-      "word": "дошка",
-      "entry": 104629,
-      "sense_id": "s2",
-      "definition_sha256": "df6e50b0ed395f31206002c185b9dd22d0f51fdddd4fb828a8e167f66f6d2856",
-      "meaning_form_link_sha256": "fdecbfe9e8846105aab047479d134e0a829763dec6312923ca72829a05040f12",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f5"
-      },
-      "examples": [
-        {
-          "text": "На дошці записано число 12 345.",
-          "passage": {
-            "table": "textbooks",
-            "id": 73829,
-            "span": [
-              1453,
-              1484
-            ],
-            "chunk_sha256": "fec0e79a11b4af203bb55c8558fe0b0dce48cc663241bb818c8c4e7beb64fe3a"
-          },
-          "value_sha256": "d9352ffe45da6f64669d6d85d32d9676972d8f067c23533c3900b3135befcba1"
-        },
-        {
-          "text": "На дошці записано десять плюсів і сімнадцять мінусів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 114348,
-            "span": [
-              528,
-              581
-            ],
-            "chunk_sha256": "bcf53176968b7d60ae01930539949237596bda89eadc248daa8a2dfde17564fb"
-          },
-          "value_sha256": "633e5ba1bb98d45e0de6f176a8bdf976cec1d5d114920cd8c939d07ac171a81d"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_mwvwf46gv8m6": {
       "word": "зо",
       "entry": 148740,
@@ -782,52 +677,6 @@
             "chunk_sha256": "94eef85a71216adbc8f8809429221df5d91516a6d9ff55aaadacd44ca6fc6ebe"
           },
           "value_sha256": "c62c243c1ae3b4a7058a1377262f3984beb6317d925890b5f70f63114f1fec69"
-        }
-      ],
-      "pos": "prep"
-    },
-    "wc_pct9kpg6zb3a": {
-      "word": "над",
-      "entry": 212130,
-      "sense_id": "s1",
-      "definition_sha256": "8895e59686623bbe08432c2aaa2555776b6bf6d90e2d83308c9f92cbe6520e29",
-      "meaning_form_link_sha256": "717dcc419bdb0d2ea4dc728c981d60af983c2e1d9de62837456536c9f2171232",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f5"
-      },
-      "examples": [
-        {
-          "text": "Адже ми над морем летимо.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 4014,
-            "span": [
-              1987,
-              2012
-            ],
-            "chunk_sha256": "d4e8d6050691312a6a7fdd5c6acdb41467b29b74a18bfd8e29538d66e3f1cb98"
-          },
-          "value_sha256": "c0fa452b64e9d0e2c29b003312b167c292377105324ce0802fb29b1ad5c9756f"
-        },
-        {
-          "text": "Над городами безшумно пролетів пугач",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 58536,
-            "span": [
-              270,
-              306
-            ],
-            "chunk_sha256": "ef5096c094b32a376d247fc4b88def11d6be6158c56c08018722d6e0d1fbeed0"
-          },
-          "value_sha256": "34597434946e02e078ebcfaf37b92fdb3959625a9e5c557593a73ead344d042d"
         }
       ],
       "pos": "prep"
@@ -897,39 +746,6 @@
         }
       ],
       "pos": "prep"
-    },
-    "wc_va9z5zm60y4s": {
-      "word": "юрист",
-      "entry": 436286,
-      "sense_id": "s1",
-      "definition_sha256": "77b7f29fb301a73ce60a1a7b40c5cc5a5e0f35f3cc6a5324599bc14d64b45d08",
-      "meaning_form_link_sha256": "960590fb50410481cb33e35bbe456be349e30a3054ba165de8ab0b062d0cbb40",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f5"
-      },
-      "examples": [
-        {
-          "text": "Ні, пані, я юрист.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 7615,
-            "span": [
-              1881,
-              1899
-            ],
-            "chunk_sha256": "ed964564c897452b2f15e02c850b650541b8a3a35cebbd94785fe062a728b1be"
-          },
-          "value_sha256": "e9b1ff1a32ccc4c435810c446f0e82914ed0fb40632e64de01c6b0eeaebe4cbf"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_vh6m2cat8bq5": {
       "word": "щука",
@@ -1186,39 +1002,6 @@
         }
       ],
       "pos": "part"
-    },
-    "wc_xqw0a1593rz9": {
-      "word": "равлик",
-      "entry": 329002,
-      "sense_id": "s1",
-      "definition_sha256": "c2c176f80c519455eaab474ae29bfa6e5ae9cca3b94aefe7c79ebe92bfc525f5",
-      "meaning_form_link_sha256": "f6278ca6311db6f5daa5e25fe9008b4076108b024a26278f6a3c6b69fb127b7a",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f5"
-      },
-      "examples": [
-        {
-          "text": "Весною равлики люблять дощ.",
-          "passage": {
-            "table": "textbooks",
-            "id": 67800,
-            "span": [
-              619,
-              646
-            ],
-            "chunk_sha256": "5fbb32e8cf05d81bd129ba69aaedf53e7221da5cb7af17442ff1cb21c576e82f"
-          },
-          "value_sha256": "30e14b94dfc437d8cf692fe7dfd4b0122675f4b868827b8b7c49ec99d21419ec"
-        }
-      ],
-      "pos": "noun"
     }
   },
   "bindings": {}

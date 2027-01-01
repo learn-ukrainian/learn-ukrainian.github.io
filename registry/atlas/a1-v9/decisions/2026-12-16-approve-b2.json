@@ -457,52 +457,6 @@
       ],
       "pos": "numr"
     },
-    "wc_a6nfbf7qrnb8": {
-      "word": "опівдні",
-      "entry": 254370,
-      "sense_id": "s1",
-      "definition_sha256": "c1d89d9c69e3cb7371907f973419e3cbd3f90564b6a5833b8e553d6c7d401532",
-      "meaning_form_link_sha256": "2db36315587ddc82a5eab4dd4a4a781404cb8ad537c025e314de90c4b77ed271",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b2"
-      },
-      "examples": [
-        {
-          "text": "У саму спеку, опівдні, сідаю в човен",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 76043,
-            "span": [
-              78,
-              114
-            ],
-            "chunk_sha256": "b9f62dcfb4e5c0c44d4b8154b92748f5ff84f455b59a79cf95646a37add9996c"
-          },
-          "value_sha256": "924233444ebf61eaa9bea75af014ac4983ffa681fa68e5e4a099da03cd36e2dd"
-        },
-        {
-          "text": "Опівдні піски так розпеклися, що обпікали босі ноги до пухирів",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 76043,
-            "span": [
-              134,
-              196
-            ],
-            "chunk_sha256": "b9f62dcfb4e5c0c44d4b8154b92748f5ff84f455b59a79cf95646a37add9996c"
-          },
-          "value_sha256": "0b9657db432a80a09940c1b21fa0e1f1cf2d77379e6c2de0d21f22941d12fdd0"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_avxk3ppj822e": {
       "word": "рано",
       "entry": 330848,
@@ -661,52 +615,6 @@
       ],
       "pos": "noun"
     },
-    "wc_m7j5pphze4na": {
-      "word": "ходити",
-      "entry": 413583,
-      "sense_id": "s1",
-      "definition_sha256": "3b9eb26ebc346c9772c04fcdc51ae4806e5115d6a7750249de1168c59bf1fe08",
-      "meaning_form_link_sha256": "59f167ffcd9c57231813ff6a45b767d20125a04ec2e7dbdbf0ef8d65434ef033",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b2"
-      },
-      "examples": [
-        {
-          "text": "Я хочу ходити.",
-          "passage": {
-            "table": "textbooks",
-            "id": 102389,
-            "span": [
-              2,
-              16
-            ],
-            "chunk_sha256": "ef6c3c8c8eecc574e2b4bad9f08ddb47ec05dda89a605d87823bc8503fe90d64"
-          },
-          "value_sha256": "69bd1571d9570ebde681fdde1b811cc3b7c1e3a4cbf6c137818f888c1e6f977a"
-        },
-        {
-          "text": "Довго щось ходив я по городу.",
-          "passage": {
-            "table": "textbooks",
-            "id": 78381,
-            "span": [
-              508,
-              537
-            ],
-            "chunk_sha256": "3df18e0c42da0f911e8ca3ac44d0ab2a1a1632c8da36de89ac2e3e5fe1a33211"
-          },
-          "value_sha256": "c3d446c64bc38d3179c08a628539c6d7c0f0b1145c15be99640e977edc1754a5"
-        }
-      ],
-      "pos": "verb"
-    },
     "wc_n14601g9kp09": {
       "word": "літо",
       "entry": 188945,
@@ -752,39 +660,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_n97mevxfrr7f": {
-      "word": "завжди",
-      "entry": 119616,
-      "sense_id": "s1",
-      "definition_sha256": "87b356e89711cd68672c80f8caed9edd08ca4d993a1927f4f3ef96318acac336",
-      "meaning_form_link_sha256": "dd6243392b7161f75215726c5c883fc41fb9271eab9edb38d7cedd5a53e66b03",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b2"
-      },
-      "examples": [
-        {
-          "text": "У нашому класі завжди прибрано.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80468,
-            "span": [
-              253,
-              284
-            ],
-            "chunk_sha256": "f6112d7cf7c74909f600df77eeefd6a993bd6adb7072f00638977729ef4e19e8"
-          },
-          "value_sha256": "87a3b164bb44ea695006b2f830afc33320ccc2111679bb3c059d7b94d6f61ea4"
-        }
-      ],
-      "pos": "adv"
     },
     "wc_njd8qrgpez0d": {
       "word": "грудень",
@@ -848,72 +723,6 @@
             "chunk_sha256": "71bf29bb8e25a3efe119d687cceb8be1233968437462b7dea3bac638cb19723d"
           },
           "value_sha256": "6cbb9491be98d9ceb623e9332ba6f9ad5158fd159fb87311b6e5112fb3276e5d"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_thv7ks4c453t": {
-      "word": "сімнадцять",
-      "entry": 359238,
-      "sense_id": "s1",
-      "definition_sha256": "ccee293337d1bf579be8f4658e4b37d35a9174987769a8a456ff342a01470aa9",
-      "meaning_form_link_sha256": "fd410e35f2343b204ffb7b662e70d20dddddf98936d9d2210a85361d3d9f4e13",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b2"
-      },
-      "examples": [
-        {
-          "text": "На дошці записано десять плюсів і сімнадцять мінусів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 114348,
-            "span": [
-              528,
-              581
-            ],
-            "chunk_sha256": "bcf53176968b7d60ae01930539949237596bda89eadc248daa8a2dfde17564fb"
-          },
-          "value_sha256": "fc4e47990a5c58a0d91b48cbc9f34f7b9636f152b85db3ab7f07f5acef05720b"
-        }
-      ],
-      "pos": "numr"
-    },
-    "wc_vk8sh6re8ywa": {
-      "word": "риба",
-      "entry": 334929,
-      "sense_id": "s1",
-      "definition_sha256": "256ed22cf037e40c1b7c080dd2d8198e7b4e3fd27e88ca0aec001cc042780692",
-      "meaning_form_link_sha256": "857f5df7a71d5473ea261dc2a3900ea5dd47cd360531bbcd25ba6f7a3b9564b1",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b2"
-      },
-      "examples": [
-        {
-          "text": "Я бу́ду ри́бу.",
-          "passage": {
-            "table": "textbooks",
-            "id": 51514,
-            "span": [
-              1155,
-              1169
-            ],
-            "chunk_sha256": "6e97a8a7ab7c38631e1442f9be41e7c3dadb59c971242603f615b2b18b9cbe1a"
-          },
-          "value_sha256": "ea22ece0eba686139bff51f9ed4b0d74fd83035c26afeba46727b69593135faf"
         }
       ],
       "pos": "noun"

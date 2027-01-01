@@ -76,52 +76,6 @@
       ],
       "pos": "noun"
     },
-    "wc_2m7ckvpehwzw": {
-      "word": "літак",
-      "entry": 188792,
-      "sense_id": "s1",
-      "definition_sha256": "5d65b7f844a6baf4467839e8dbcbcd0da7e214dc43daa3bfb5b1481be3a99f13",
-      "meaning_form_link_sha256": "eaa9fb768ff615c11e4956cd29d400b083e5621f753701697a31266fba5463f4",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f3"
-      },
-      "examples": [
-        {
-          "text": "Ви можете легко взяти його з собою в літак!",
-          "passage": {
-            "table": "textbooks",
-            "id": 53124,
-            "span": [
-              325,
-              368
-            ],
-            "chunk_sha256": "f4338223f423e3c4d3623d4345157df435fb3c898f4fcf0afcbc8dd04acdf950"
-          },
-          "value_sha256": "1423f4f3810d7c77fd68c28b9c9a2896539ec0669208a364aa990932cf713205"
-        },
-        {
-          "text": "Літак мчав собі далі, пробиваючи хмари",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 51193,
-            "span": [
-              256,
-              294
-            ],
-            "chunk_sha256": "c2c833bea63d2fc0cdcf0ebf7676b961e748623e457671464ee23d2403832508"
-          },
-          "value_sha256": "c5235de736b848783da5cdef83a4b2760697ec49a9e1a030d0126e119110d216"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_2q6j2kfsx9nh": {
       "word": "бути",
       "entry": 32902,
@@ -615,52 +569,6 @@
       ],
       "pos": "adv"
     },
-    "wc_cv5pxzdgaydz": {
-      "word": "поверх",
-      "entry": 286379,
-      "sense_id": "s1",
-      "definition_sha256": "21cfe5a95e3c793b4e159d17eb6b06d9ea2c399779b1594115922852a8ab7a3f",
-      "meaning_form_link_sha256": "cd30c2a707c39116437340370280959830d0b6d5c9b1d52dc335273a938c91f3",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f3"
-      },
-      "examples": [
-        {
-          "text": "Перший поверх — це іграшки.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 532,
-            "span": [
-              0,
-              27
-            ],
-            "chunk_sha256": "017bc758ab690d8e40ed541d230132e1b9220a22409ee758a5bd130893ac0180"
-          },
-          "value_sha256": "8649bf48caabd25571f486b1df6a8c3ae9933abde60e3ddbad78cda34697d4c6"
-        },
-        {
-          "text": "З сіней направо й наліво йшли сходи на перший поверх",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 87424,
-            "span": [
-              98,
-              150
-            ],
-            "chunk_sha256": "0b7bc22ac2a1352db4cb4f2181ed548857855e50fbd808324cb4bc594afcc0f7"
-          },
-          "value_sha256": "1a5081feaed690a8b87544fe17a2f306589bd868454bfcfab4a5514f2b193197"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_dkby5brr8x0s": {
       "word": "пасажир",
       "entry": 262751,
@@ -752,39 +660,6 @@
         }
       ],
       "pos": "adv"
-    },
-    "wc_fgy7j6amz988": {
-      "word": "стадіон",
-      "entry": 371580,
-      "sense_id": "s1",
-      "definition_sha256": "8ced61d5c661fcbaaf1e7fa77f19d85ef9b13c3ea0191965ff41902b3c586717",
-      "meaning_form_link_sha256": "afaa65b7e82f15e95dd04aef3a4befff2a35329779ad1bb4edd183d970569466",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f3"
-      },
-      "examples": [
-        {
-          "text": "Ще сніг на стадіоні!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 43449,
-            "span": [
-              356,
-              376
-            ],
-            "chunk_sha256": "9c801b274c9986a833c4a3fe0ac8cd2de6248ccc848fa7bbdfb2649148f5dd79"
-          },
-          "value_sha256": "0dd650ee997a17a4cc87ded7eb28c09be75eac375a5133c11557de3c27ee6f7e"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_g59eyf8q3f8b": {
       "word": "дістатися",
@@ -983,52 +858,6 @@
       ],
       "pos": "noun"
     },
-    "wc_j6m9049wznyd": {
-      "word": "навесні",
-      "entry": 210796,
-      "sense_id": "s1",
-      "definition_sha256": "e20511552ca353cbe908a7b3d9a701ac1194e1b552ca1784df094420bedfec9b",
-      "meaning_form_link_sha256": "8baa7c58fd03d80989f5b2a6ce92e08b8e63fc7ad84fc2a815473fabc0e510d7",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f3"
-      },
-      "examples": [
-        {
-          "text": "Навесні прийшов по мене музикант, але запізнився.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 14253,
-            "span": [
-              150,
-              199
-            ],
-            "chunk_sha256": "c7220b39611d58f4f823e257768cec26d854a5d668273abc4a47428c5e2f8f3b"
-          },
-          "value_sha256": "620c3e8b1970379f9c17a1a26d75e9f0a8a0c21373b67d89ee2de2fe2744fe63"
-        },
-        {
-          "text": "Було це навесні.",
-          "passage": {
-            "table": "textbooks",
-            "id": 72000,
-            "span": [
-              1539,
-              1555
-            ],
-            "chunk_sha256": "a63234b888180835e09560bcbb95235997720623c82e54d7e0249cc82165df32"
-          },
-          "value_sha256": "a61d87fc1de377b27652cf7c1c67c98bf3dce33f91f5f4bc20a90071550c3aa4"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_k7kdptwf32ph": {
       "word": "липень",
       "entry": 186743,
@@ -1071,52 +900,6 @@
             "chunk_sha256": "9af4bba6786f8781faf2ff54412183fd3cae862174a4f3cba935ecb90a9ab164"
           },
           "value_sha256": "046100580fd920c6e8651a8f3c417aad8a7a513db93a8790ded5eb1334329600"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_pxx3y28rqmat": {
-      "word": "гурток",
-      "entry": 85900,
-      "sense_id": "s2",
-      "definition_sha256": "447defaca4a54afcec8b92ea1c916c65cb728c0815af2ee555bc42272dd6bada",
-      "meaning_form_link_sha256": "18d38c805cd8042de68eb5894523fa9dd23780deaf24ce3987ee21e64d53910c",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f3"
-      },
-      "examples": [
-        {
-          "text": "У театральному гуртку займається 27 дітей.",
-          "passage": {
-            "table": "textbooks",
-            "id": 81238,
-            "span": [
-              227,
-              269
-            ],
-            "chunk_sha256": "002ab02f36099fb08c62dd8687d6591ee5358d2bdbd50b4aa95f7788c5a0e830"
-          },
-          "value_sha256": "af026209dd241eb889d69e83038ba952e1f10d631bb790fdae07c2d48bc6018c"
-        },
-        {
-          "text": "Гурток шахів відвідує 12 дітей, з яких 5 – дівчата.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80002,
-            "span": [
-              377,
-              428
-            ],
-            "chunk_sha256": "f7399a1fe35326908e30f4e2ea8b8db1e8394ffb38694bce735212bb9cf21bbb"
-          },
-          "value_sha256": "07f3276ea7438895574f873039a4a087dbbe7831f5632d745a1acd8cf15aab37"
         }
       ],
       "pos": "noun"
@@ -1347,85 +1130,6 @@
             "chunk_sha256": "a0956ff4b818e5e7f29c8260d2c2d9a56bb3df59a899f646df38a0bea13391b0"
           },
           "value_sha256": "8e3ec1f5cd1eb2869d40b192956908fb90ea1593fc215bd226e6b9aaee4b71ba"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_xhzws68qph50": {
-      "word": "кав'ярня",
-      "entry": 158130,
-      "sense_id": "s1",
-      "definition_sha256": "b104611a3a4a7e91bc0fe12be19b40ee5b24fdc51f13ea48fdd36745305302cd",
-      "meaning_form_link_sha256": "5008cd0433ac39e5d65308754ac4372b8e2ecc258fe6a84bdc79f04365bb1763",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f3"
-      },
-      "examples": [
-        {
-          "text": "У кав’ярні є 8 різних видів напоїв та 6 видів тістечок.",
-          "passage": {
-            "table": "textbooks",
-            "id": 107248,
-            "span": [
-              784,
-              839
-            ],
-            "chunk_sha256": "db81e1a5c3c2c09458238b2d75394364ec4fe74fdd6e32dafc5c3fc1fcc4260e"
-          },
-          "value_sha256": "82f4767e897586b22063d0445f452c8edac24865073cf5957cfe45dfd18b7341"
-        },
-        {
-          "text": "Я зайшов до кав’ярні і взяв читати газети.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 6235,
-            "span": [
-              732,
-              774
-            ],
-            "chunk_sha256": "e7296e1909f927acb4c26bb2f3691ccb29b4fba71373d85edb1b7d4e8a55d88a"
-          },
-          "value_sha256": "25e9453e300990a9125456f7ba23cd6dfb6055cb03b8758f954b48b8e98978ff"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_xqkzj8ph4xsy": {
-      "word": "знижка",
-      "entry": 148451,
-      "sense_id": "s1",
-      "definition_sha256": "93ee5b92e2422494005a37c7c66d0ee82860c99a3df8e6e30c280964c2ac59bb",
-      "meaning_form_link_sha256": "be71dbba864e5e32998c238281d82b485d0d6d91cda2994f8c8e6684bfdd6967",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f3"
-      },
-      "examples": [
-        {
-          "text": "Намагався попросити знижку.",
-          "passage": {
-            "table": "textbooks",
-            "id": 92964,
-            "span": [
-              200,
-              227
-            ],
-            "chunk_sha256": "7e885dc94700ac8de9318b7bed2d64d03fb5d37ff53918446c2290ea698e183d"
-          },
-          "value_sha256": "48938d41259a5eb26a86bf310276cba50e329dd92527e0399f62fe830c4022d3"
         }
       ],
       "pos": "noun"

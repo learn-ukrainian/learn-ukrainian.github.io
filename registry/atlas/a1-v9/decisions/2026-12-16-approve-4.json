@@ -10,52 +10,6 @@
     "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
   },
   "cards": {
-    "wc_01xyq71mcrcy": {
-      "word": "брат",
-      "entry": 29314,
-      "sense_id": "s1",
-      "definition_sha256": "5a350ddc1f04de994d16c598a6a5f57c120d79d2bfbb4960b4a4bfb83862f5b3",
-      "meaning_form_link_sha256": "a0bfcfdebb5ed15356ed48b0b00dfcdd51a842ead69e8dd5e61e26b93b6fde6d",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-4"
-      },
-      "examples": [
-        {
-          "text": "Піду і я туди, куди брати пішли!",
-          "passage": {
-            "table": "textbooks",
-            "id": 84467,
-            "span": [
-              195,
-              227
-            ],
-            "chunk_sha256": "6c708615a3758b68167cae780f806dae953d7c2b05468eaf0240216c9b0f2b0f"
-          },
-          "value_sha256": "89972b965f101cf32834a0f68e298b2a120c944f84b541c8f0c8df4dba7c8c49"
-        },
-        {
-          "text": "Випроводжала сестра свого брата",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 8762,
-            "span": [
-              88,
-              119
-            ],
-            "chunk_sha256": "3a5c4d2dff5bc35f3341d24d07e81d85677d1276fa83777ff004c85368444779"
-          },
-          "value_sha256": "b50d1dee11301bf41333430d766127ac3452ba0573aa07df25b810500630fe8f"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_04tmbj6y1v3y": {
       "word": "тарілка",
       "entry": 381931,
@@ -398,72 +352,6 @@
       ],
       "pos": "prep"
     },
-    "wc_e7m163zkwvvq": {
-      "word": "грім",
-      "entry": 84094,
-      "sense_id": "s1",
-      "definition_sha256": "7ceb8c54ea7ae0abf1727fd3eb33f5c3461664598b60a137d09ff74a5e93762f",
-      "meaning_form_link_sha256": "d0414f654e6158a5ce3995a04e61ccf89106a2df3ea07b0241e8504bc1dbafb5",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-4"
-      },
-      "examples": [
-        {
-          "text": "Грім, дощ, вітер у кожну пору року — особливі.",
-          "passage": {
-            "table": "textbooks",
-            "id": 100037,
-            "span": [
-              374,
-              420
-            ],
-            "chunk_sha256": "b0e9a70dd0219defd602abf86feca0984daf59314e68cc83df82d9a463f933aa"
-          },
-          "value_sha256": "421a3bf23e151e7be5f6c181ba5903dacc875c7eb8619ad00caae7a6a9ee4c9b"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_gn9j4k4701nf": {
-      "word": "ваш",
-      "entry": 35684,
-      "sense_id": "s1",
-      "definition_sha256": "683043ab71dbe30ff0310f2dde30ba914b622c2d9133f5ccf6e51bb5cacb0dbe",
-      "meaning_form_link_sha256": "e7fa5b061ddc8dcd64221d5e54423539892b48aeade7a2f74035cbc911edb12f",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-4"
-      },
-      "examples": [
-        {
-          "text": "Ось моє серце – воно ваше!",
-          "passage": {
-            "table": "textbooks",
-            "id": 102521,
-            "span": [
-              35,
-              61
-            ],
-            "chunk_sha256": "ce58d5d43ebdf0bbe4162b15eccc9daca693664e8b5bd7fd51705293cd339dc1"
-          },
-          "value_sha256": "abfd9005e9cc75f19162c0c0303ec8c2ce3982752fb1add73279d15cc46f3009"
-        }
-      ],
-      "pos": "adj"
-    },
     "wc_n6nyzrerzhf5": {
       "word": "підручник",
       "entry": 280719,
@@ -506,39 +394,6 @@
             "chunk_sha256": "c205b6230b159a2a3ce3187a611009eac3f9a3116634aae02a16dfe5f81a013d"
           },
           "value_sha256": "37f2c4a6d5bbb9957e822b6459520a07c9b9374b1cd268dbc5a2e0faa21c00e3"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_pxnjjqsgjfqf": {
-      "word": "номер",
-      "entry": 240968,
-      "sense_id": "s1",
-      "definition_sha256": "a2121af7c01b7fa61164f1aa47706da9e6a4731fad011b5d3d44e099a429ffa4",
-      "meaning_form_link_sha256": "cdd1a8af814ae2aa92fb96ecf30b1e67ec0a356730a513119443ec77beb7ebeb",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-4"
-      },
-      "examples": [
-        {
-          "text": "У ме́не є твій но́мер.",
-          "passage": {
-            "table": "textbooks",
-            "id": 51880,
-            "span": [
-              657,
-              679
-            ],
-            "chunk_sha256": "31b75aaa5a1dbf1122982b6d2db8828f703e3f56140a2c83735f0a1b66f9617e"
-          },
-          "value_sha256": "f7bbf9e74ef893d5ffec1a8ffefa476adee3872d176374a899d944b43a5c6514"
         }
       ],
       "pos": "noun"
@@ -680,98 +535,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_y62460pxjta7": {
-      "word": "бувати",
-      "entry": 31043,
-      "sense_id": "s1",
-      "definition_sha256": "049c33e51fb746374af11f29d4b3a22009d1c2ed782071e00279566318d286a0",
-      "meaning_form_link_sha256": "e3ebd56a2c978d835963c9ab8ec4e9c814135e7592289e6488dae5ce50fc0670",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-4"
-      },
-      "examples": [
-        {
-          "text": "Свята бувають не тільки в людей, а й у річок.",
-          "passage": {
-            "table": "textbooks",
-            "id": 82591,
-            "span": [
-              2,
-              47
-            ],
-            "chunk_sha256": "c051d7d15a0da92359c2ef56b5d584a4f130af975ff152ab66a3dcc1a148baf2"
-          },
-          "value_sha256": "9c6c5bea42ae40d489977a7a1e34137a21cbb951ed846990784f32b3a29dba7f"
-        }
-      ],
-      "pos": "verb"
-    },
-    "wc_y9rnpkc1zxqc": {
-      "word": "чудовий",
-      "entry": 422190,
-      "sense_id": "s1",
-      "definition_sha256": "66ab4bf5a958fe86ebbdb4f228ae2de586c228952e77e7937bec9dbd79a8869e",
-      "meaning_form_link_sha256": "c2498853723d7839e6d9b43337208d39bde529e266099ce22c5e4ed25311ab07",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-4"
-      },
-      "examples": [
-        {
-          "text": "Просто чудовий мій синок!",
-          "passage": {
-            "table": "textbooks",
-            "id": 67823,
-            "span": [
-              2,
-              27
-            ],
-            "chunk_sha256": "9eaf0f0b2b062ad2066b6a285fd4efea66b5295bedc5fb711aaa00ae7ba70a91"
-          },
-          "value_sha256": "2ecc89d066fe6baed0c328d4fec6dcaa56e54bcd2e5ea60a278f293d09641273"
-        },
-        {
-          "text": "Таке чудове це свято!",
-          "passage": {
-            "table": "textbooks",
-            "id": 81577,
-            "span": [
-              111,
-              132
-            ],
-            "chunk_sha256": "a937f84a8ae3c968d4b1570ecacdabf59b1a18507253665a45f8b3e5b516b05d"
-          },
-          "value_sha256": "8dbe88673cbaa241d29f1422ab9551d2ada5ade73359f4921361e61702990e89"
-        },
-        {
-          "text": "Стояла чудова тиха та тепла весняна погода",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 158026,
-            "span": [
-              69,
-              111
-            ],
-            "chunk_sha256": "38561121b1f41ec3922d7881ed3f18525224c37fcb5f7299a9f5a15eba2c8e2c"
-          },
-          "value_sha256": "d216a870d354cc45c83a582fdfede1a042bba521dbbb7f351692488d241a476e"
-        }
-      ],
-      "pos": "adj"
     },
     "wc_zqdf8ank7bq3": {
       "word": "смачний",

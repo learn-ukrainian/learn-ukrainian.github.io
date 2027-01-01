@@ -102,52 +102,6 @@
       ],
       "pos": "noun"
     },
-    "wc_ba91apknbpkm": {
-      "word": "однак",
-      "entry": 249360,
-      "sense_id": "s1",
-      "definition_sha256": "bf9feed2e236bdb1915d9e6892fff1b6314b4ec35bb4361a0bc540407451a671",
-      "meaning_form_link_sha256": "442a8f42df4ad45e075397f09bebc16d6a61558742d6fb81d129ed1af49de688",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-e2"
-      },
-      "examples": [
-        {
-          "text": "Однак вітер може бути й корисним.",
-          "passage": {
-            "table": "textbooks",
-            "id": 68141,
-            "span": [
-              61,
-              94
-            ],
-            "chunk_sha256": "adcd103927b7a4d1fa5600a429fd29b03c97a06938f6bad64da3a64890ef411e"
-          },
-          "value_sha256": "89758410098a2962a43e191560d7929a0777f512cad0b5d901a1f357bc811356"
-        },
-        {
-          "text": "Однак я мушу йти!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 18932,
-            "span": [
-              332,
-              349
-            ],
-            "chunk_sha256": "63e4b1e014685073586383bc3c6f3c7cdf54a6863b54f2991f704e7ee9898af6"
-          },
-          "value_sha256": "92babeb654bbee6c35221215c8cbd0e7ab21688ff86b4d729325670c339d8e8a"
-        }
-      ],
-      "pos": "conj"
-    },
     "wc_bn25dzcyp6px": {
       "word": "саме",
       "entry": 349712,
@@ -273,52 +227,6 @@
       ],
       "pos": "noun"
     },
-    "wc_npxdxswb1mm1": {
-      "word": "дах",
-      "entry": 88001,
-      "sense_id": "s1",
-      "definition_sha256": "8a41377394350b9111082bcd3d00cbbe4264e3d3e95b73afd1ff6b07a37a2403",
-      "meaning_form_link_sha256": "86846495329576408eb0cb7c29ab4951d277d2c71f6e14e7db165699f6b94907",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-e2"
-      },
-      "examples": [
-        {
-          "text": "На даху будинку лежать\nмлинці.",
-          "passage": {
-            "table": "textbooks",
-            "id": 85271,
-            "span": [
-              393,
-              423
-            ],
-            "chunk_sha256": "c0b9010bba93b3c96b3a85483c1ea808712d394e901b2a81d5b0f675248ef1ba"
-          },
-          "value_sha256": "c8441777c96409bc899e5cb44d0f8182b5328fd907a0fd3cbe531da0d92173c9"
-        },
-        {
-          "text": "Стіни в\nнього були плетені, а дах — з листя кокосів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 78220,
-            "span": [
-              2051,
-              2103
-            ],
-            "chunk_sha256": "ba91cecc22615bdd3c942e3bac3f56207e78bf79362e99fcaec1881f0155448b"
-          },
-          "value_sha256": "5b05622d6cf6e0b1deb81262e927849f057b0e0fc0fcae68c156aabd18a03000"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_p9w1f1tb1jax": {
       "word": "вдома",
       "entry": 37069,
@@ -361,39 +269,6 @@
             "chunk_sha256": "c6350fa40c8be55d7c833657cc1d2eafad17da95a63474bac03149f444a5e72c"
           },
           "value_sha256": "386ccad718b715a3afea002137bca24519158d9cedb187ba628fa0d317fff478"
-        }
-      ],
-      "pos": "adv"
-    },
-    "wc_qv26p84e5s2a": {
-      "word": "праворуч",
-      "entry": 308917,
-      "sense_id": "s1",
-      "definition_sha256": "c7462bc1c38314f3b0037f2da15d35144e0185866d075d73e9310c795657ef39",
-      "meaning_form_link_sha256": "5016a9b3fa50fac7742ab74c178c179795db2b4ead6a33ff18929ac4300f24f7",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-e2"
-      },
-      "examples": [
-        {
-          "text": "Праворуч будинок і ліворуч будинок.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 43017,
-            "span": [
-              508,
-              543
-            ],
-            "chunk_sha256": "22ba91f5aa3ed5e0c1e13d332bf6576911a53ae89fc27df5f1c2f49aa35d1362"
-          },
-          "value_sha256": "8904293622d949ca3ec31fccbb3146018d602a67e9edd5cfd57d47a3c163bff2"
         }
       ],
       "pos": "adv"
@@ -620,52 +495,6 @@
         }
       ],
       "pos": "prep"
-    },
-    "wc_yzbzta7v5f50": {
-      "word": "ліворуч",
-      "entry": 187623,
-      "sense_id": "s1",
-      "definition_sha256": "ec5b132b6a84f0c5b2375c7afadaa349fe56d7f853163d247798cc4a45a3da1d",
-      "meaning_form_link_sha256": "bf2828c74852ffde15279e2b7aa6b9d7eac31f02ec65a3a34c6b89d7b5e22e47",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-e2"
-      },
-      "examples": [
-        {
-          "text": "Праворуч будинок і ліворуч будинок.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 43017,
-            "span": [
-              508,
-              543
-            ],
-            "chunk_sha256": "22ba91f5aa3ed5e0c1e13d332bf6576911a53ae89fc27df5f1c2f49aa35d1362"
-          },
-          "value_sha256": "deb0a85cf75a6f2e68c83e174d07dd4fa832783d8eceaf4ebf41cd0f387f3df3"
-        },
-        {
-          "text": "Ліворуч у вас яр!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 42613,
-            "span": [
-              653,
-              670
-            ],
-            "chunk_sha256": "47e6853ca8c1991bf3dcf42846cd24427b341fea597a46c833314306d7cc3759"
-          },
-          "value_sha256": "c72df87ebb45a6527daaae1ea768be1171200d58104086d5831cf51e85ad17d6"
-        }
-      ],
-      "pos": "adv"
     }
   },
   "bindings": {}

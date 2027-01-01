@@ -10,39 +10,6 @@
     "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
   },
   "cards": {
-    "wc_1t3gq4v5k4pa": {
-      "word": "градус",
-      "entry": 82828,
-      "sense_id": "s2",
-      "definition_sha256": "6a4337938e9a5536076e4d521a8330e0a2259672d49900e9c3d69da98d57f0f2",
-      "meaning_form_link_sha256": "c31de3b4365a62012e6f73fd7ea90c4ab58e3e8b4d491a939e9ab35dd283925c",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b3"
-      },
-      "examples": [
-        {
-          "text": "У центрі Сонця температура близько 13 мільйонів градусів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 95814,
-            "span": [
-              0,
-              57
-            ],
-            "chunk_sha256": "02d502cedcca4ee34225b5ec810970f5d8cc1b6c3b30acf13b7460ea8c88ab4b"
-          },
-          "value_sha256": "ffa6b4d4e720153039a0caec7dd5838a0b4a9ce76b0975144ac26d1380169866"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_1zy1e0xbd5am": {
       "word": "відпочивати",
       "entry": 56877,
@@ -378,39 +345,6 @@
       ],
       "pos": "noun"
     },
-    "wc_ak01vygyp3a9": {
-      "word": "фотографувати",
-      "entry": 408497,
-      "sense_id": "s1",
-      "definition_sha256": "40db8c2944cd58d36f6a7dd9dea512d52b30d059974c3bf21f44cca08fd10c9e",
-      "meaning_form_link_sha256": "b797b27252561dc87d63adce6393339364ee817bac3d036b063d8a8b40093490",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b3"
-      },
-      "examples": [
-        {
-          "text": "Усю компанію знову й знову фотографували.",
-          "passage": {
-            "table": "textbooks",
-            "id": 102480,
-            "span": [
-              766,
-              807
-            ],
-            "chunk_sha256": "6648573463a1c71f031c23927f9d73e779fd67e5624ecc141b87fa2670970358"
-          },
-          "value_sha256": "cd7089f15b045c300c343df62d86fccbab813d22f47bb2ab3f1e7deead9129af"
-        }
-      ],
-      "pos": "verb"
-    },
     "wc_c9sqf9qp789y": {
       "word": "університет",
       "entry": 399130,
@@ -503,52 +437,6 @@
       ],
       "pos": "noun"
     },
-    "wc_d7ry67zc2hd1": {
-      "word": "театр",
-      "entry": 382610,
-      "sense_id": "s3",
-      "definition_sha256": "bc2bb6c5800c01307a43b1099df74108eb54dd5c0ea0ba4fd0a2e13b7da3c077",
-      "meaning_form_link_sha256": "0bfe94856b77014ee7b5d9b30a273330fedc103e3c75b2cbf25ac36d37871eb5",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b3"
-      },
-      "examples": [
-        {
-          "text": "В кінці вулиці стояв високий будинок; то був театр",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 138053,
-            "span": [
-              836,
-              886
-            ],
-            "chunk_sha256": "538ec0c0bc7a3dbcad10477eff666f5c0f9c3a5802fc56e3accea9ab25e1d05f"
-          },
-          "value_sha256": "4aee8a5ea39685bbded7e112cf9088b737ff603f4a9818c8ab67fe6fc3c6355f"
-        },
-        {
-          "text": "Щось мало бути цікаве в театрі, бо люди йшли",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 138053,
-            "span": [
-              909,
-              953
-            ],
-            "chunk_sha256": "538ec0c0bc7a3dbcad10477eff666f5c0f9c3a5802fc56e3accea9ab25e1d05f"
-          },
-          "value_sha256": "29bc9762e44b8d1aabb2ffc324293d84aebe70a54778f08b50275a2e9a1a589f"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_ddk4vzr3v9xd": {
       "word": "концерт",
       "entry": 174084,
@@ -578,52 +466,6 @@
             "chunk_sha256": "087931a2190f01cefcc21671eeb48c3714e5d449a64a9070ae47233f09089f99"
           },
           "value_sha256": "7e6e3bb381bf0ad5850e0e0b5723aab4db4b9ceba0ed87d67031105703d08d72"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_gfj772dsjrj6": {
-      "word": "готель",
-      "entry": 82385,
-      "sense_id": "s1",
-      "definition_sha256": "6858560c979a3f136c062f65c74076548a008d36d9003e61858d4411c0a9bb23",
-      "meaning_form_link_sha256": "eca919a650c3480c93e5869622a157c1d0f11a356e6a865e02125e16cc0e9d98",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b3"
-      },
-      "examples": [
-        {
-          "text": "У готелі є тільки одномісні та двомісні номери.",
-          "passage": {
-            "table": "textbooks",
-            "id": 88187,
-            "span": [
-              157,
-              204
-            ],
-            "chunk_sha256": "dbc6fbf4e862e3d23c3a0e89c686657ab45912a6ab6e9439d343d59daa67c950"
-          },
-          "value_sha256": "4c85195462a15361c904d48b7ef9822e5db6062f42bcfe73b715eb8442931cc0"
-        },
-        {
-          "text": "В розкішному номері готелю на ліжку лежав Лейстон",
-          "passage": {
-            "table": "sum20_mirror_articles",
-            "id": 30751,
-            "span": [
-              197,
-              246
-            ],
-            "chunk_sha256": "3283540a445610a5d119fd70501ed1e8c201c61c9124ce15ba117a4bc7fe37b2"
-          },
-          "value_sha256": "a788dc571ff0fed9a977af5445a67573dc3b470850bf8a7b811cdb7d06c58ec2"
         }
       ],
       "pos": "noun"
@@ -749,85 +591,6 @@
             "chunk_sha256": "193de8ef52c1231fb7d8e7fbb462a0603efde370b6026e9a74f23b6d87e620ff"
           },
           "value_sha256": "d5594b6d636877ebf60ebe5143eac0354dd5cbf8cdc92e5a3d04a50e521b643e"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_n2m7cvpfktaw": {
-      "word": "супермаркет",
-      "entry": 378248,
-      "sense_id": "s1",
-      "definition_sha256": "74c6a0de25045d8f43d0ec112b52eb1669b10677f18a6bd4df13fc6fe7ba425c",
-      "meaning_form_link_sha256": "a884ab4d3d05672fc19c13b893c0a8ef573953f0f22cc4f081617609151fa640",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b3"
-      },
-      "examples": [
-        {
-          "text": "Споча́тку я купува́ла проду́кти в суперма́ркеті.",
-          "passage": {
-            "table": "textbooks",
-            "id": 52463,
-            "span": [
-              485,
-              533
-            ],
-            "chunk_sha256": "3ff79950e2e2646cf745b5dfa01170c9e987c052e6377c7d92e3097033ac8e0a"
-          },
-          "value_sha256": "9625f55d539879796db5aead885701fa1f2cb38ac14683f7b0abd0d71ed3ba26"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_ne6q0cq3akdn": {
-      "word": "озеро",
-      "entry": 251465,
-      "sense_id": "s1",
-      "definition_sha256": "958ce02bfc76c3f1da2ae6fca6fc08ebc8ce5612acac159e8e7822ebb00246e6",
-      "meaning_form_link_sha256": "9106c22b4099589c9d6ae8b3649744618ac65ec26ed0b9837110f0932d7c7568",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-b3"
-      },
-      "examples": [
-        {
-          "text": "Турист подорожує до озера велосипедом.",
-          "passage": {
-            "table": "textbooks",
-            "id": 107230,
-            "span": [
-              295,
-              333
-            ],
-            "chunk_sha256": "93b84f60f5ab556505f4e6838c73194254ce04a0c26938c9ed2ce1db6b422643"
-          },
-          "value_sha256": "48e6523c0993c32d1d915e2042d289171fddb5c3cfc8b1027a1ba16656d0f99f"
-        },
-        {
-          "text": "Спочатку це озеро було солоне.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80288,
-            "span": [
-              706,
-              736
-            ],
-            "chunk_sha256": "269437c7d5611ad2425bdd9b8292d3b13c0161b8a3b0bdc1792392f3b7afa2ab"
-          },
-          "value_sha256": "25269ca322a60f9304e09118ef5708d5534f2c438717d5fef6ad1e6aafa59cb0"
         }
       ],
       "pos": "noun"

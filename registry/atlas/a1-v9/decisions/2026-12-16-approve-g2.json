@@ -279,39 +279,6 @@
       ],
       "pos": "adv"
     },
-    "wc_2vp593w3xwmn": {
-      "word": "просити",
-      "entry": 322436,
-      "sense_id": "s1",
-      "definition_sha256": "5c75cbb1326aa6a034fd4e9238fc18496d97f042965a91418bc3c6c20b0a1353",
-      "meaning_form_link_sha256": "6bc75e837d80f520e45b32c35874d3f1fccf21e36cfced11ca31abcb89956668",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-g2"
-      },
-      "examples": [
-        {
-          "text": "Просив лише почекати до завтра.",
-          "passage": {
-            "table": "textbooks",
-            "id": 93274,
-            "span": [
-              1215,
-              1246
-            ],
-            "chunk_sha256": "8ae33e349cdb42c73270500434c789dc0c3f6c98630a88811ef050e2417918e5"
-          },
-          "value_sha256": "9aca01fa56516769f66f9f79148cf3ea40b8c208ed9b780fec66b14921c1af7e"
-        }
-      ],
-      "pos": "verb"
-    },
     "wc_6akqnb52ahfh": {
       "word": "футбол",
       "entry": 410311,
@@ -403,39 +370,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_7dbh05d8eafd": {
-      "word": "коштувати",
-      "entry": 177290,
-      "sense_id": "s1",
-      "definition_sha256": "22ba50c671ebc4030f16fbac2596993ba103da6b96aa2c3f81617a3d194e8a60",
-      "meaning_form_link_sha256": "175a8f23da12a6d388086fd2991f60bba8d39231a0c2b2d9ed0ffaf6fe5dbf33",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-g2"
-      },
-      "examples": [
-        {
-          "text": "А скільки ж вона коштує?",
-          "passage": {
-            "table": "literary_texts",
-            "id": 42505,
-            "span": [
-              1196,
-              1220
-            ],
-            "chunk_sha256": "8964f138378b7e4e144696499c4d21a5861ef4c200e8c91c272a573c53e981c0"
-          },
-          "value_sha256": "2ca38be4b84e7208fb00bdd25b255450be522f609fbbdd41d374babeca453fc1"
-        }
-      ],
-      "pos": "verb"
     },
     "wc_dg3s4g0srnsk": {
       "word": "сонце",
@@ -604,39 +538,6 @@
             "chunk_sha256": "9d54fd6f6f82f3921914e978f606e39add4fdf4a3f1d0a0384988e0cd4b3818f"
           },
           "value_sha256": "20579e037925e18568ba7466da407c13a8e776c58040fa39deee13b6a13b1e88"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_v3nzetykq0v7": {
-      "word": "намисто",
-      "entry": 220208,
-      "sense_id": "s1",
-      "definition_sha256": "e8f5d0857053946f3c2f8be82c5615c31156ff95014d9d4f753f669b1cdd2962",
-      "meaning_form_link_sha256": "66d5e5e38f815f74a11a2d536935e2ceafea57783b667ceec3b912e318a010f6",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-g2"
-      },
-      "examples": [
-        {
-          "text": "Намиста свого шукала.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 23095,
-            "span": [
-              990,
-              1011
-            ],
-            "chunk_sha256": "9e283a8cf510326c5f1f126d94d2bebb19c6f20034bed8edd3d77e3719c2a9e4"
-          },
-          "value_sha256": "b3b2a3611e644c1178e31242e1367415ea17d8a3f1e5317e256552e94ef97bf2"
         }
       ],
       "pos": "noun"

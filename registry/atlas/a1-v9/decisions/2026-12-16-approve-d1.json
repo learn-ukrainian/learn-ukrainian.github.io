@@ -10,52 +10,6 @@
     "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
   },
   "cards": {
-    "wc_1b30hynpavyp": {
-      "word": "гість",
-      "entry": 78162,
-      "sense_id": "s1",
-      "definition_sha256": "041e755ce8d033fb013592e99287a071d206a587925ef04752adb4dda1a560fc",
-      "meaning_form_link_sha256": "3e3121f0628ae039cd058f9e4a1f4abbcd6940f7bf87f349d24df9117afa064e",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-d1"
-      },
-      "examples": [
-        {
-          "text": "Це Сергій, мій гість.",
-          "passage": {
-            "table": "textbooks",
-            "id": 98613,
-            "span": [
-              594,
-              615
-            ],
-            "chunk_sha256": "d035bb1968d66336ecd034f4409524ac9f91ddd6e1149532e088aef78c1b9e2d"
-          },
-          "value_sha256": "0322e4cc45ae251a684a3244f750e1bf52c1fa1ffa4bc962739896eae8d69082"
-        },
-        {
-          "text": "Дорога пані, у мене гість!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 139,
-            "span": [
-              954,
-              980
-            ],
-            "chunk_sha256": "f994a099144d50398da69936de09fc92cbafb37ba7d3e0d3f68ac9118cc2967e"
-          },
-          "value_sha256": "6687a5a40db4ba595dd2ddb93b8d391cdb0a6dd034c37dc1341a9364077f8932"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_2m74fw0bz4kj": {
       "word": "дорогий",
       "entry": 102962,
@@ -214,39 +168,6 @@
       ],
       "pos": "noun"
     },
-    "wc_707t4mcr09xj": {
-      "word": "текст",
-      "entry": 382788,
-      "sense_id": "s4",
-      "definition_sha256": "5e36a32a0d3b5b48b262af77761b7e5a7be838e55d9de7741358bf2a3ac36893",
-      "meaning_form_link_sha256": "de792f26ede69df9c9f5ea1006ac290766e9350e73010400de0accebdba6ad00",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-d1"
-      },
-      "examples": [
-        {
-          "text": "Я чита́тиму текст, диви́тимуся ві́део \nй роби́тиму впра́ви з грама́тики.",
-          "passage": {
-            "table": "textbooks",
-            "id": 115245,
-            "span": [
-              1358,
-              1430
-            ],
-            "chunk_sha256": "60bc6c94b7a16098830eaa423eeaad1d11c047537f1da77de4faede481781e57"
-          },
-          "value_sha256": "6099c478699bf2267855361e40c4c3f8329ae64471239f1d0ea170ff66dfbb13"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_76vs7kdw5jmm": {
       "word": "дитина",
       "entry": 96584,
@@ -372,52 +293,6 @@
       ],
       "pos": "noun"
     },
-    "wc_8vhf27ccgxtg": {
-      "word": "колядка",
-      "entry": 171271,
-      "sense_id": "s1",
-      "definition_sha256": "2276550dde07a799ccfb3710204250552df37633cab47adbb682943e748b3fb1",
-      "meaning_form_link_sha256": "55732cc2ff6b00676035f6569e122ffcef6cf37d7eddca66923fe98fae453bf8",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-d1"
-      },
-      "examples": [
-        {
-          "text": "За традицією, у різдвяні дні співають вітальні пісні —\nколядки.",
-          "passage": {
-            "table": "textbooks",
-            "id": 68021,
-            "span": [
-              101,
-              164
-            ],
-            "chunk_sha256": "4d749e6d02218c5bd4d8f2c554e58157777e48dc319be04016e25011d7d18595"
-          },
-          "value_sha256": "3f12db98d7505de97c2414f45d5084fd2c20d0a2b6df4add3eb3b0ee7807be1a"
-        },
-        {
-          "text": "Я ходила колядувати — співати колядки.",
-          "passage": {
-            "table": "textbooks",
-            "id": 53942,
-            "span": [
-              116,
-              154
-            ],
-            "chunk_sha256": "cfcb2c9b852a5e370e771948f591d4ec8b1ace9851cca4421bb46039784b6e84"
-          },
-          "value_sha256": "d4cbd27c0d75b8a34e3942c45b16f387689d49bb3cfd71601d136182e158dd3c"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_9bjqdrzaet8g": {
       "word": "голодний",
       "entry": 80351,
@@ -476,65 +351,6 @@
         }
       ],
       "pos": "adj"
-    },
-    "wc_afn0q6qjzfgc": {
-      "word": "подруга",
-      "entry": 290085,
-      "sense_id": "s1",
-      "definition_sha256": "89eac6c7d3e8fe5364b7436a5c1a9908f4c68fa73815906dbbd0204472f3049e",
-      "meaning_form_link_sha256": "85cc3ccd768e0054bb6fc6a4d6fe8b77a6b47901ec67dc40bcdb92c315df1865",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-d1"
-      },
-      "examples": [
-        {
-          "text": "Це моя\nподруга Зося.",
-          "passage": {
-            "table": "textbooks",
-            "id": 67803,
-            "span": [
-              158,
-              178
-            ],
-            "chunk_sha256": "9481457539841718349e787b38377b1faced0ccf3b5c9aa57c79dc2881730d93"
-          },
-          "value_sha256": "02b441411ab745772130753cdc4cc6fe6c402b333a3bd948620b809cc6b2583e"
-        },
-        {
-          "text": "Дівчина не має подруг і друзів.",
-          "passage": {
-            "table": "textbooks",
-            "id": 99271,
-            "span": [
-              960,
-              991
-            ],
-            "chunk_sha256": "9527697b61adb25c206202840362d9274ef774f188cd782ad08247fcde7b7b65"
-          },
-          "value_sha256": "83628a0dc490a40a186a84f829c3cd8498829e290e3f2bebac55afcb2015d628"
-        },
-        {
-          "text": "Він ди́виться на годи́нник і чека́є на по́другу.",
-          "passage": {
-            "table": "textbooks",
-            "id": 115192,
-            "span": [
-              1108,
-              1156
-            ],
-            "chunk_sha256": "15011512f8a4b11846b82016d0f08c28455fef67e71b5fe47914a185ce9e83db"
-          },
-          "value_sha256": "a39aec43b132ce9dfc6bd3901ec56416fdde4ac3bf2e2f8603b77bfc3d792dae"
-        }
-      ],
-      "pos": "noun"
     },
     "wc_gazdjhenkfq4": {
       "word": "радіти",

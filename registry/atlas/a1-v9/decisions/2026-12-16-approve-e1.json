@@ -10,65 +10,6 @@
     "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
   },
   "cards": {
-    "wc_11fc8v9t2fnv": {
-      "word": "увечері",
-      "entry": 394925,
-      "sense_id": "s1",
-      "definition_sha256": "8ca13ffc63884aa4c9086e63484a66ac5036df0c548b33657df5b0fc83bfca22",
-      "meaning_form_link_sha256": "455ead1a66647391697cf074d937001ad5bf6682adfa95d3e468c1713f50e180",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-e1"
-      },
-      "examples": [
-        {
-          "text": "Учора йшов увечері дощ.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 43738,
-            "span": [
-              0,
-              23
-            ],
-            "chunk_sha256": "bb68987a31b18574abb882d9891c372c586e27c1c7572a213e2fd1a1f0285a8c"
-          },
-          "value_sha256": "0bc93b48c488a9bc431e5bfb51cb20ec1a9f9278a8f549c1a7c09889f0d56202"
-        },
-        {
-          "text": "Увечері я сьогодні вільний, – передав він їй одного разу.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 43991,
-            "span": [
-              26,
-              83
-            ],
-            "chunk_sha256": "20e2a6e19660ccb3b85f5c7f4a936e871b28bd17c5dde074ccf1ae94235c428c"
-          },
-          "value_sha256": "87683f127a68f50803ddd9ce34b54d5f9b9bc88496815ce6919de0dfc11bf426"
-        },
-        {
-          "text": "Увечері ми повернулися до палацу.",
-          "passage": {
-            "table": "textbooks",
-            "id": 85245,
-            "span": [
-              319,
-              352
-            ],
-            "chunk_sha256": "e742227205e5dcc9be285192e60b305ca53668fdc3bf51bf1b308779c2bc950f"
-          },
-          "value_sha256": "0100c86e1aeb055a57fd969a78c6c35744a1a7e784ecf7423519d60b1514fd51"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_34wwds2jf67g": {
       "word": "там",
       "entry": 381389,
@@ -173,39 +114,6 @@
         }
       ],
       "pos": "verb"
-    },
-    "wc_5btr8jkdzvd1": {
-      "word": "ясно",
-      "entry": 442128,
-      "sense_id": "s2",
-      "definition_sha256": "e10bc628f698ad3329b450cb4ae4d77bf3ef68ccd3180d2f990b78903a794a1e",
-      "meaning_form_link_sha256": "8bf2716758022094e5c0ab88af5567c8de1263d8ba928a6a3d392b622d65ef97",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-e1"
-      },
-      "examples": [
-        {
-          "text": "Але надворі, ах, надворі так ясно, так тепло!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 6606,
-            "span": [
-              1473,
-              1518
-            ],
-            "chunk_sha256": "c36da1526c3a445b93e679ec5f7e38cc3933b01e15f8e47dcccf2bddc4ce8f96"
-          },
-          "value_sha256": "6a7d83af8f63fe6b8c0878d1d03d910059cdf48515ae08488a3fca8bce0ac344"
-        }
-      ],
-      "pos": "adv"
     },
     "wc_5c349pzzgarg": {
       "word": "де",
@@ -522,52 +430,6 @@
       ],
       "pos": "adv"
     },
-    "wc_ecy5bmvsvmcr": {
-      "word": "вранці",
-      "entry": 67480,
-      "sense_id": "s1",
-      "definition_sha256": "2749536b1ce8f0a67b51b0fbd8f962e0ab3e55bce7f08429d5668ee4a1f37be1",
-      "meaning_form_link_sha256": "affca183ca7b6d0c6aea98fa9778c8cd73b34ff505da3083a821d4c4a2697cbd",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-e1"
-      },
-      "examples": [
-        {
-          "text": "Дівчинка прокинулася вранці до сходу сонця.",
-          "passage": {
-            "table": "textbooks",
-            "id": 101256,
-            "span": [
-              259,
-              302
-            ],
-            "chunk_sha256": "aad09430ebe47d37bb2443378de016803ea4d8698bf1e67f951a83697dc5b76b"
-          },
-          "value_sha256": "daf1d3aca79c7df8d270c54500c120d5be5a903c217f0dedbd1a9c134b5a590e"
-        },
-        {
-          "text": "Немає вранці роси — буде дощ.",
-          "passage": {
-            "table": "textbooks",
-            "id": 100416,
-            "span": [
-              1561,
-              1590
-            ],
-            "chunk_sha256": "74dfaa883a29bb516cb8f351ddeb35e5c7ed693db485d8e369abca58c5a1ff1e"
-          },
-          "value_sha256": "d2862b9e5292143734bbbe89ea8a76ce7617f64472df351f8e5678afb2f3b31b"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_f2xad8rbzgv2": {
       "word": "вмиватися",
       "entry": 62978,
@@ -613,52 +475,6 @@
         }
       ],
       "pos": "verb"
-    },
-    "wc_g6mrfdmrzvhk": {
-      "word": "ввечері",
-      "entry": 36114,
-      "sense_id": "s1",
-      "definition_sha256": "8ca13ffc63884aa4c9086e63484a66ac5036df0c548b33657df5b0fc83bfca22",
-      "meaning_form_link_sha256": "37b377d4f0152bea8c9e8c1719c9a6bf4f94efa3204eb1c8ffb6449f97b7535d",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "claude-opus-5-5",
-        "family": "anthropic",
-        "task": "cards-a1-approve-e1"
-      },
-      "examples": [
-        {
-          "text": "Воно відбудеться сьогодні ввечері.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 16783,
-            "span": [
-              122,
-              156
-            ],
-            "chunk_sha256": "51d336939b929e21fa92ef58795aa1ebf3cf4e7e851a55c0125bbbc33a3865f0"
-          },
-          "value_sha256": "f357929fc795205c5551c09dd7ff27609ebf71f61e38c8343901d3894672cff2"
-        },
-        {
-          "text": "Це було в неділю ввечері.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 13057,
-            "span": [
-              1103,
-              1128
-            ],
-            "chunk_sha256": "3ea1d14dbef0ffc8a1ffb6e85d202b684c084589950c61e4f2723419067ffa24"
-          },
-          "value_sha256": "3f69adf16fa2020774cb153cfd5273fa345624c777b9e7f5d887ba28cc4d6edf"
-        }
-      ],
-      "pos": "adv"
     },
     "wc_jgstvqec0syv": {
       "word": "вставати",

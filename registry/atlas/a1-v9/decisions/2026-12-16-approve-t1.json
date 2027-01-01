@@ -43,38 +43,6 @@
       ],
       "pos": "adj"
     },
-    "wc_a3q7pdg0vj7m": {
-      "word": "ніколи",
-      "entry": 239396,
-      "sense_id": "s1",
-      "definition_sha256": "e69250810a162538a3dced86e89a9dacda3fe88181076eb0af7a141f785768ab",
-      "meaning_form_link_sha256": "9256b7a3c2eeebc047bec0d0e979f4419c5f94f3e77665dcb50dedae059c1c34",
-      "picked_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-picks"
-      },
-      "approved_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-approve-t1"
-      },
-      "examples": [
-        {
-          "text": "Я ніколи нікого не боявся!",
-          "passage": {
-            "table": "textbooks",
-            "id": 67825,
-            "span": [
-              2,
-              28
-            ],
-            "chunk_sha256": "b57a9f78ca80c214aa1b86fabb6dd60707a45981895bb53fe1a5b17cb04b7338"
-          },
-          "value_sha256": "2b5832028e09fad6fce11560b34fce11832848f656c8855245e8801ec00dcdf0"
-        }
-      ]
-    },
     "wc_j6hbwb1yvcka": {
       "word": "музика",
       "entry": 208893,
@@ -151,39 +119,6 @@
           "value_sha256": "0c8230ac94037c050d7691a2bf0a5fe5985903be5af677e6fe22d717dde9cd3f"
         }
       ]
-    },
-    "wc_jkpwb90mg592": {
-      "word": "типовий",
-      "entry": 386490,
-      "sense_id": "s2",
-      "definition_sha256": "104386a051c639e57494e20e26426856154369fed702f69c5dc65b513ca71872",
-      "meaning_form_link_sha256": "50da896f7ebfdd3b89ae4073f273d69b5ebfa42e59d93e30a121798db2661677",
-      "picked_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-picks"
-      },
-      "approved_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-approve-t1"
-      },
-      "examples": [
-        {
-          "text": "Одного разу — це типовий початок якоїсь історії чи казки.",
-          "passage": {
-            "table": "textbooks",
-            "id": 53324,
-            "span": [
-              460,
-              517
-            ],
-            "chunk_sha256": "1c4aed884d86ba47755d5a92554bd5342e658afeac3d865d69420113f890299d"
-          },
-          "value_sha256": "8c65c664e4b54e2d06d6a1ce20d970e66ee7f893cc1051539132d3d911d8700a"
-        }
-      ],
-      "pos": "adj"
     },
     "wc_jz7kgbr5tpbx": {
       "word": "сім'я",
@@ -276,38 +211,6 @@
         }
       ],
       "pos": "noun"
-    },
-    "wc_xb698cjjgde9": {
-      "word": "ніде",
-      "entry": 239203,
-      "sense_id": "s1",
-      "definition_sha256": "00ccad96be8d311f4619b913c89e474e414b231b785d964ac493a5c6c64df02c",
-      "meaning_form_link_sha256": "56faa71a83e46e5cee5320c082d2e20ae8176136c8fa9d32d1487050860d9bcf",
-      "picked_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-picks"
-      },
-      "approved_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-approve-t1"
-      },
-      "examples": [
-        {
-          "text": "Бабуся каже, що таких яблук ніде немає.",
-          "passage": {
-            "table": "textbooks",
-            "id": 82691,
-            "span": [
-              217,
-              256
-            ],
-            "chunk_sha256": "c4ffbd65ab653043e73e734437e4fe36a8818575e5360267f107be42e5f3b7bf"
-          },
-          "value_sha256": "37142fd92270380a2a9a0eb21b9e29b2e439b4e7bb17743dfde7e65eff4edc37"
-        }
-      ]
     }
   },
   "bindings": {}

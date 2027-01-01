@@ -10,85 +10,6 @@
     "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged."
   },
   "cards": {
-    "wc_1a4m9tfhcfm4": {
-      "word": "спина",
-      "entry": 368308,
-      "sense_id": "s1",
-      "definition_sha256": "109b306de5ff413bfb15607d9d14323eae16d3dbe58f683ab6ed1ec673b98391",
-      "meaning_form_link_sha256": "5c4bbef1a762a146efc637428d3d395b14d347f82802f81a54f9631b6cf6406e",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f4"
-      },
-      "examples": [
-        {
-          "text": "У мене ж спина болить.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 33467,
-            "span": [
-              679,
-              701
-            ],
-            "chunk_sha256": "cdd0650b107b38e499e9f1b5bee51291869febe2b185f4d360672df9b85400a8"
-          },
-          "value_sha256": "acf18f67b5df0aa1d4cf41d5bd46ff6863a398fa67a96d460fada725382f1665"
-        },
-        {
-          "text": "Під моєю спиною земля.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 37085,
-            "span": [
-              126,
-              148
-            ],
-            "chunk_sha256": "7a74cc56f200b85157df8ad858645d8d913fd4950db961b1d4b4c0ed44205904"
-          },
-          "value_sha256": "51caa804ed2ffbfb5de0b914738661c5dbc9fb0a40ffdbbbb3d51c542ab5ed94"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_3nrs3e0j3ze0": {
-      "word": "святкувати",
-      "entry": 354349,
-      "sense_id": "s1",
-      "definition_sha256": "e01d099caf4d67aa6540af1033a85a313fe67771c63d8da46525e57697fabf77",
-      "meaning_form_link_sha256": "b109089cc6c9358c174067cb3dc8ed428929a9606072a7713240276af5de00ee",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f4"
-      },
-      "examples": [
-        {
-          "text": "Усі ще святкують.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 33732,
-            "span": [
-              1061,
-              1078
-            ],
-            "chunk_sha256": "c1e3e276fbf3253f366b4b37a732c01296d09cd8005e137b7a6903aa6fae779d"
-          },
-          "value_sha256": "d4f04c3fa42568179fd72f33b62bb81b82c0a8f59e9083cbeff75abeb7571eda"
-        }
-      ],
-      "pos": "verb"
-    },
     "wc_4n0s3gvc3t7g": {
       "word": "наступний",
       "entry": 224573,
@@ -543,98 +464,6 @@
       ],
       "pos": "verb"
     },
-    "wc_jahdg20ckgar": {
-      "word": "колега",
-      "entry": 170249,
-      "sense_id": "s1",
-      "definition_sha256": "94ce4e243f69582787b54dc0641dc1ba1473aaaab9302a1d1fed81a4d83581d9",
-      "meaning_form_link_sha256": "6def8c58c0bdb106ed51b04c8c9f2c3418dccc45e5349511c41230ddbab1dbc4",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f4"
-      },
-      "examples": [
-        {
-          "text": "Будьмо краще добрими друзями, товаришами, колегами.",
-          "passage": {
-            "table": "literary_texts",
-            "id": 36367,
-            "span": [
-              890,
-              941
-            ],
-            "chunk_sha256": "91a5d0f014fca52f1d54e697d587e69134607404201a4e9203438a3bc43bcf58"
-          },
-          "value_sha256": "1de23066c179a8445bdb6f771e1071f40fb2a95ac8bf9fc2fbd796f7e697dd7e"
-        },
-        {
-          "text": "Ви, може, й знаєте, а колеги мої не всі знають!",
-          "passage": {
-            "table": "literary_texts",
-            "id": 15256,
-            "span": [
-              488,
-              535
-            ],
-            "chunk_sha256": "f8287687e4942427309ddc2aff9dedbb083fd38a0c1f992318e7e9f4ef5cfa89"
-          },
-          "value_sha256": "01998b28bf2457e6928aff0f2caaae56d47db83fe0da43a7bbf58cf16a925219"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_jgzajasd9rbz": {
-      "word": "погано",
-      "entry": 288467,
-      "sense_id": "s4.1",
-      "definition_sha256": "0db8c330d83a4870cc6f40bc0ff421428f24770d46736387ed2e7dd685d68a3f",
-      "meaning_form_link_sha256": "7245400fbbd86633cac0ae9ac5518559614a9d7c8c28909e1f5359dbf5d48a0c",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f4"
-      },
-      "examples": [
-        {
-          "text": "Ви ж бачите: йому погано.",
-          "passage": {
-            "table": "textbooks",
-            "id": 89929,
-            "span": [
-              1373,
-              1398
-            ],
-            "chunk_sha256": "03f64c4e752166819a40694541049ed194b7cc3e28b5adb218730367b288a0d5"
-          },
-          "value_sha256": "dc2e4263ee0afb427482f52ae2676e21285c13748d3833a408ba17ef74e348af"
-        },
-        {
-          "text": "Так, мені погано.",
-          "passage": {
-            "table": "textbooks",
-            "id": 84982,
-            "span": [
-              775,
-              792
-            ],
-            "chunk_sha256": "1dec116eb5b54e0a64d4e40ca56247f7dfb0ba605cc196242e369e9aa7b9d878"
-          },
-          "value_sha256": "5aeec3cea5f3a2d90cfc6db5ef31acde6cdebbdd4b586b1c0d7c737360cf3d2e"
-        }
-      ],
-      "pos": "adv"
-    },
     "wc_jzzzhhz6gbkd": {
       "word": "писанка",
       "entry": 275822,
@@ -793,39 +622,6 @@
       ],
       "pos": "verb"
     },
-    "wc_q9n7n6hp9z1q": {
-      "word": "страва",
-      "entry": 374681,
-      "sense_id": "s1",
-      "definition_sha256": "47f1d9ec14262274e0389c2d9b19b74895b0be5ebea0e0d4dc7fedecd0b10b1c",
-      "meaning_form_link_sha256": "d4806a16e4b4ec42b4849daad61c3837359634901d202c752f24eefee5f9c151",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f4"
-      },
-      "examples": [
-        {
-          "text": "Закуска ― це тип страви.",
-          "passage": {
-            "table": "textbooks",
-            "id": 54143,
-            "span": [
-              410,
-              434
-            ],
-            "chunk_sha256": "a56d6d444f6e84027531ab2854d5e2f682e312db8cc772ceef69ddf8ea76bb30"
-          },
-          "value_sha256": "ce2276b72a967f0a7276f25a0e399226ba3a00a57ee116804b0b25b643b0ccca"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_qk2mq450hb6g": {
       "word": "вечірка",
       "entry": 39973,
@@ -892,39 +688,6 @@
       ],
       "pos": "adv"
     },
-    "wc_sgm7a78b1g9m": {
-      "word": "живіт",
-      "entry": 115923,
-      "sense_id": "s1",
-      "definition_sha256": "2914b162520cbe814ddaab6580674512158c33358947ff5db6b3caa06f778425",
-      "meaning_form_link_sha256": "57eed0d26804154f95a5b8428448bd5675a8e7bebf4f334c4145d037a8c5bfcb",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f4"
-      },
-      "examples": [
-        {
-          "text": "Точно, живіт болить.",
-          "passage": {
-            "table": "textbooks",
-            "id": 89939,
-            "span": [
-              1899,
-              1919
-            ],
-            "chunk_sha256": "01de84c7d1884fae7f1f552087f3111a9443d9fd65a25d08f64a9cf2a1868053"
-          },
-          "value_sha256": "0cf35491a18c16453fbcfca5ab392f1c4dc9d6b714d16ca3216e7b7f478d0180"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_vq34ms5wtfev": {
       "word": "ярмарок",
       "entry": 441799,
@@ -980,39 +743,6 @@
             "chunk_sha256": "fcdcab3ea810337a310916d0b3885d494ca1d4d3a72c04e98f15437a587d04f7"
           },
           "value_sha256": "c18b664659d3c49504c1300df640f42f93727cd4578c3ce22edf485e4d00bea8"
-        }
-      ],
-      "pos": "noun"
-    },
-    "wc_w51re3cq863m": {
-      "word": "серіал",
-      "entry": 356647,
-      "sense_id": "s1",
-      "definition_sha256": "181efd12927331b0a7e5c78e7b904022e878aab5b8e39878e0012e7756b62dc9",
-      "meaning_form_link_sha256": "32ef5647015efc12e50e7756fdaf90d632bf8312e7476993a754dafc366ddc95",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-f4"
-      },
-      "examples": [
-        {
-          "text": "Важко повірити, що цей серіал закінчився.",
-          "passage": {
-            "table": "textbooks",
-            "id": 53148,
-            "span": [
-              1385,
-              1426
-            ],
-            "chunk_sha256": "5345f82eb5e13bf2f4c76070035e5fcc67602504b14a2752edd2d102f07e88a3"
-          },
-          "value_sha256": "1c5edaa83c90b73eb723e48f8b3726c054c7fefbfa2f73d7ceda2fa0c0ba5efc"
         }
       ],
       "pos": "noun"

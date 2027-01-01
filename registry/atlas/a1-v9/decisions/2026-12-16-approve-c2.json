@@ -148,39 +148,6 @@
       ],
       "pos": "adj"
     },
-    "wc_ds23p8yhb0mk": {
-      "word": "пюре",
-      "entry": 328423,
-      "sense_id": "s1",
-      "definition_sha256": "cba01cf9ce246f1e481dc64733cdaaebbd8fab12e18878c2448953fe9a06cd14",
-      "meaning_form_link_sha256": "14d4bd9b0929e3c4b7b4b7730c0338379417607ee32ae2ad3ab41f46ddd44033",
-      "picked_by": {
-        "model": "gemini-4-neon-high",
-        "family": "google",
-        "task": "cards-a1-pick"
-      },
-      "approved_by": {
-        "model": "gpt-6.2-sol",
-        "family": "openai",
-        "task": "cards-a1-approve-c2"
-      },
-      "examples": [
-        {
-          "text": "Мама з картоплі зробила картопляне\nпюре.",
-          "passage": {
-            "table": "textbooks",
-            "id": 80311,
-            "span": [
-              213,
-              253
-            ],
-            "chunk_sha256": "1d704a334780eb0b3a9062e4b9cbcb0407d914ad389f3315916fe83cadb95a5e"
-          },
-          "value_sha256": "e23c21479006943089305033718bbfeaf83848a8b814ac3b9a1cfa6579b18438"
-        }
-      ],
-      "pos": "noun"
-    },
     "wc_nymmen8y09sc": {
       "word": "дизайнер",
       "entry": 95481,
