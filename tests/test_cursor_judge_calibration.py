@@ -15,7 +15,8 @@ from scripts.audit import cursor_judge_calibration as calibration
         ("auto", "cursor_no_approved_model_pin"),
         ("Auto", "cursor_no_approved_model_pin"),
         ("cursor:auto", "cursor_no_approved_model_pin"),
-        ("composer-2.5-fast", "CURSOR_MODEL_NOT_APPROVED"),
+        ("composer-2.5-fast", "FAST_MODEL_REFUSED"),
+        ("composer-2.5-heavy", "CURSOR_MODEL_NOT_APPROVED"),
         ("", "cursor_no_approved_model_pin"),
     ],
 )
@@ -23,7 +24,7 @@ def test_call_cursor_refuses_before_spawn(monkeypatch, model, code):
     monkeypatch.setattr(
         calibration.subprocess, "run", lambda *_a, **_k: pytest.fail("spawned the provider before refusing")
     )
-    code_pattern = rf"\({code}\)" if code.startswith("cursor_") else rf"{code}: model"
+    code_pattern = rf"\({code}\)" if code.startswith("cursor_") else rf"{code}: (?:model )?'{model}'"
     with pytest.raises(SystemExit, match=rf"^cursor_judge_calibration: refused: .*{code_pattern}"):
         calibration.call_cursor("judge this", model)
 
