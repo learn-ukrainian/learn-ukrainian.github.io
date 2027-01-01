@@ -544,6 +544,22 @@ function formatCell(cell: A1V9TableCell): string {
     color: var(--lu-text-muted, #6b7280);
   }
 
+  /* On a phone singular and plural fit side by side; only wider tables scroll. */
+  @media (max-width: 480px) {
+    .a1-word-card__table-wrap {
+      margin-inline: -1.75rem;
+    }
+
+    .a1-word-card__table-wrap table {
+      font-size: 0.85rem;
+    }
+
+    .a1-word-card__table-wrap table :is(th, td) {
+      min-width: 0;
+      padding: 0.4rem 0.3rem;
+    }
+  }
+
   .a1-word-card__details {
     margin-top: 1rem;
   }

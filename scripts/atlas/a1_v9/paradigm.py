@@ -600,6 +600,33 @@ def with_ulif_forms(
     return items + [ulif_form_item(row) for row in rows if row["form"].lower() not in marked]
 
 
+def note_unshown_ulif_forms(
+    cell: dict[str, Any], stress: StressContext, tags: str, withheld: list[dict[str, Any]]
+) -> None:
+    """Record in the cell the forms that ULIF prints beside ours and the table does not show («чита́єм»).
+
+    Each has its ULIF row and the reason: the mark of the VESUM form withheld from this cell, or no such form in
+    VESUM. Only a ULIF cell with one of our forms counts: a verb of both aspects has two cells for one person.
+    """
+    if getattr(stress, "binding", {}).get("state") != "bound":
+        return
+    known = {item["plain"].lower() for item in cell["forms"]}
+    rows = stress.printed(tags)
+    shared = [set(row["tags"]) for row in rows if row["form"].lower() in known]
+    slot = set(tag_parts(tags)) & SLOT_TAGS
+    marked = {form["plain"].lower(): form for form in withheld if slot <= set(tag_parts(form["tags"]))}
+    unshown = []
+    for row in rows:
+        if row["form"].lower() in known or set(row["tags"]) not in shared:
+            continue
+        item = ulif_form_item(row)
+        if ours := marked.get(row["form"].lower()):
+            item |= {"vesum_form_id": ours["vesum_form_id"], "note": ours["reason"]}
+        unshown.append(item)
+    if unshown:
+        cell["unshown_ulif_forms"] = unshown
+
+
 def open_ulif_gap(cell: dict[str, Any]) -> None:
     """The bound ULIF table prints this slot empty: a VESUM form stays, unstressed; no form is no gap."""
     if cell["forms"] and not (cell["stress_state"] or "").startswith("unresolved:"):
@@ -905,6 +932,7 @@ def verb_column(
                 cell["obligation"] = "optional"
     for section, tense in VERB_SECTION_BLOCKS.items():
         for cell in sections.get(section, []):
+            note_unshown_ulif_forms(cell, stress, f"verb:{tense}:{cell['slot'].split(':', 1)[1]}", withheld)
             if (tense, cell["slot"].split(":", 1)[1]) in empty and not cell["form_state"].startswith("structurally"):
                 open_ulif_gap(cell)
     return {"aspect": aspect, "sections": sections, "withheld": withheld}
@@ -1300,6 +1328,8 @@ def nominal_table(
             states = {item["stress"]["state"] for item in items}
             if teaching == "pron" and not tied and states == {"marked", "unresolved:ulif_entry_unparsed"}:
                 open_ulif_gap(cell)
+            if raw and same_entry:
+                note_unshown_ulif_forms(cell, stress, raw[0]["tags"], withheld)
             rows.append(cell)
         table[column] = rows
     return {

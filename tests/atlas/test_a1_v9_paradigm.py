@@ -129,6 +129,7 @@ def _noun(
     bad=(),
     page_end=None,
     printed_end=None,
+    second=(),
 ):
     vesum = {("m", c): compiler.plain(f) for c, f in SINGULAR.items()}
     vesum |= {("p", c): compiler.plain(f) for c, f in PLURAL.items()} if vesum_plural else {}
@@ -144,7 +145,7 @@ def _noun(
     labels = dict(paradigm.CASES)
     page = [["відмінок", "однина", "множина"]]
     page += [[labels[c], SINGULAR[c], printed_plural.get(c, "")] for c in CASE_TAGS]
-    readers = _Readers(_rows(printed), {"rows": page[:page_end]})
+    readers = _Readers(_rows([*second, *printed]), {"rows": page[:page_end]})
     binding = _binding(label)
     stress = paradigm.StressContext(readers, "тато", binding)
     table = paradigm.nominal_table(forms, "noun", "noun", stress, ulif_page=readers.page)
@@ -198,6 +199,41 @@ def test_form_that_vesum_marks_bad_does_not_come_back_through_ulif():
     _, cells, _, _ = _noun({("p", "v_zna"): "татів"}, bad=[("v_zna", "тат")])
     assert [f["plain"] for f in cells["p:v_zna"]["forms"]] == ["татів"]
     assert paradigm.blockers(cells["p:v_zna"]) == ["required_stress_unresolved"]
+
+
+def test_second_form_of_ulif_stays_in_the_record_with_both_sources():
+    """Fault: «та́тові» or a marked «татам» beside our form joins the table, or vanishes from the record."""
+    _, cells, _, _ = _noun(
+        second=[("v_dav:s", "та́тові"), ("v_zna:p", "та́тів")], bad=[("v_zna", "татів"), ("v_rod", "татів")]
+    )
+    assert [[f["plain"] for f in cells[slot]["forms"]] for slot in ("s:v_dav", "p:v_zna")] == [["тату"], ["тат"]]
+    (only,), (marked,) = (cells[slot]["unshown_ulif_forms"] for slot in ("s:v_dav", "p:v_zna"))
+    assert (only["plain"], only["ulif_form_id"], only["vesum_form_id"]) == ("татові", 1, None)
+    assert only["note"] == "vesum_entry_lacks_form" and only["stress"]["readings"][0]["reading"] == "та́тові"
+    assert (marked["plain"], marked["ulif_form_id"], marked["vesum_form_id"]) == ("татів", 2, 90)
+    assert marked["note"] == "vesum_bad"
+    assert [slot for slot, cell in cells.items() if "unshown_ulif_forms" in cell] == ["s:v_dav", "p:v_zna"]
+
+
+@pytest.mark.parametrize(
+    ("second", "label"),
+    [(("v_dav", "та́тові"), "іменник чоловічого роду, істота"), (("v_dav:s", "та́тові"), "іменник чоловічого роду")],
+)
+def test_form_of_another_cell_or_entry_is_no_second_form(second, label):
+    """Fault: the record takes a form of another ULIF cell, or of the thing with the name of the animal, for ours."""
+    _, cells, _, _ = _noun(second=[second], label=label)
+    assert not any("unshown_ulif_forms" in cell for cell in cells.values())
+
+
+def test_second_person_form_of_a_verb_is_recorded_within_its_own_tense():
+    """Fault: «звучи́м» reaches the table, or the future of a two-aspect verb gets its present as a second form."""
+    vesum = [*VESUM_VERB, ("pres:p:1", "звучимо"), ("pres:p:1:subst", "звучим"), ("futr:p:1", "звучатимемо")]
+    printed = [("pres:p:1", "звучимо́"), ("pres:p:1", "звучи́м"), ("p:1", "звучимо́"), ("futr:p:1", "звуча́тимемо")]
+    cells = _verb(vesum, [*printed, *ULIF_VERB])
+    assert [f["plain"] for f in cells["pres:p:1"]["forms"]] == ["звучимо"]
+    [second] = cells["pres:p:1"]["unshown_ulif_forms"]
+    assert (second["plain"], second["ulif_form_id"], second["note"]) == ("звучим", 2, "vesum_subst")
+    assert "unshown_ulif_forms" not in cells["futr_synthetic:p:1"]
 
 
 def test_plural_that_only_ulif_prints_is_shown_with_its_source():

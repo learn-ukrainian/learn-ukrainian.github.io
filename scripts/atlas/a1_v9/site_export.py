@@ -658,7 +658,8 @@ def _word_rows(path: Path) -> list[dict[str, Any]]:
     rows = doc.get("rows") if isinstance(doc, dict) else None
     require(
         isinstance(rows, list)
-        and all(isinstance(row, dict) and all(_nonempty_str(row.get(k)) for k in ("card_id", "word")) for row in rows),
+        and all(isinstance(row, dict) and all(_nonempty_str(row.get(k)) for k in ("card_id", "word")) for row in rows)
+        and all(_nonempty_str(row.get("form_of", "-")) for row in rows),
         "word_list_malformed",
     )
     return list(rows or [])
