@@ -36,12 +36,21 @@ const single = page.cards.length === 1 && page.linkedForms.length === 0;
 
 const pageTitle = `${single ? page.cards[0]!.display_headword : page.slug} — картка слова`;
 const pageDescription = [
-  ...page.cards.map((card) => `${card.display_headword}: ${card.meaning.definition} (${card.meaning.source.label})`),
+  ...page.cards.map(({ display_headword, meaning, name_kind }) =>
+    meaning
+      ? `${display_headword}: ${meaning.definition} (${meaning.source.label})`
+      : `${display_headword}: ${nameKindText(name_kind)}`,
+  ),
   ...page.linkedForms.map(({ word, target }) => `${word} — форма слова «${target.display_headword}»`),
 ].join('; ');
 
 // With several entries the spelling is the page heading, so every card heading moves one level down.
 const [CardHeading, SectionHeading, TableHeading] = single ? ['h1', 'h2', 'h3'] : ['h2', 'h3', 'h4'];
+
+/** «географічна назва (місто в Україні)»: the label and the note as the sources give them. */
+function nameKindText(kind: A1V9SiteCard['name_kind']): string {
+  return [kind?.label, kind?.note].filter(Boolean).join(' ');
+}
 
 function grammarParts(card: A1V9SiteCard): string[] {
   return [
@@ -49,6 +58,7 @@ function grammarParts(card: A1V9SiteCard): string[] {
     card.grammar.aspect_label,
     ...card.grammar.conjugation,
     card.grammar.gender_label,
+    nameKindText(card.name_kind),
   ].filter((part): part is string => Boolean(part && part.trim()));
 }
 
@@ -60,9 +70,9 @@ function glossLines({ lemma, pointer, definition, source_label }: A1V9MarkedWord
   ];
 }
 
-function meaningSources({ meaning, examples }: A1V9SiteCard): string {
+function meaningSources({ meaning, examples = [] }: A1V9SiteCard): string {
   const glosses = examples.flatMap(({ above_level }) => (above_level ? glossLines(above_level.gloss) : []));
-  const labels = [meaning.source.label, meaning.reference?.source.label, ...glosses.map(({ source }) => source)];
+  const labels = [meaning?.source.label, meaning?.reference?.source.label, ...glosses.map(({ source }) => source)];
   return [...new Set(labels.filter(Boolean))].join('; ');
 }
 
@@ -148,6 +158,7 @@ function formatCell(cell: A1V9TableCell): string {
       </p>
     </header>
 
+    {card.meaning && (
     <section class="a1-word-card__section" aria-labelledby={headingId('meaning')} data-meaning-section>
       <SectionHeading id={headingId('meaning')}>Значення</SectionHeading>
       {card.meaning.government && (
@@ -191,7 +202,9 @@ function formatCell(cell: A1V9TableCell): string {
         </details>
       )}
     </section>
+    )}
 
+    {card.examples && (
     <section class="a1-word-card__section" aria-labelledby={headingId('examples')} data-examples-section>
       <SectionHeading id={headingId('examples')}>Приклад уживання</SectionHeading>
       {card.examples.map((example) => (
@@ -224,6 +237,7 @@ function formatCell(cell: A1V9TableCell): string {
         </figure>
       ))}
     </section>
+    )}
 
     {coreTables.length > 0 && (
       <section class="a1-word-card__section" aria-labelledby={headingId('forms')} data-forms-section>
@@ -332,10 +346,17 @@ function formatCell(cell: A1V9TableCell): string {
     <section class="a1-word-card__section a1-word-card__provenance" aria-labelledby={headingId('sources')} data-sources-section>
       <SectionHeading id={headingId('sources')}>Джерела картки</SectionHeading>
       <dl class="a1-word-card__source-list">
-        <div>
-          <dt>Тлумачення</dt>
-          <dd>{meaningSources(card)}</dd>
-        </div>
+        {card.name_kind ? (
+          <div>
+            <dt>Власна назва</dt>
+            <dd>{[VESUM_SOURCE, ...(card.name_kind.note ? [ULIF_SOURCE] : [])].join('; ')}</dd>
+          </div>
+        ) : (
+          <div>
+            <dt>Тлумачення</dt>
+            <dd>{meaningSources(card)}</dd>
+          </div>
+        )}
         <div>
           <dt>Форми слова</dt>
           <dd>{formsSourceText}</dd>
@@ -344,10 +365,12 @@ function formatCell(cell: A1V9TableCell): string {
           <dt>Наголос</dt>
           <dd>{stressSourceText}</dd>
         </div>
-        <div>
-          <dt>Приклад</dt>
-          <dd>{card.examples.map((example) => example.source_label).join('; ')}</dd>
-        </div>
+        {card.examples && (
+          <div>
+            <dt>Приклад</dt>
+            <dd>{card.examples.map((example) => example.source_label).join('; ')}</dd>
+          </div>
+        )}
         {idioms && (
           <div>
             <dt>Фразеологізми</dt>
