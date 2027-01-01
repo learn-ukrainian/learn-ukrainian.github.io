@@ -20,7 +20,7 @@ from scripts.atlas.ulif_idioms.clean import FRAZ_2003_SOURCE_ID, ULIF_SOURCE_ID
 from scripts.atlas.ulif_idioms.extract import FormStresses, _fit, _idiom_words, _lower_stressed, _split_stress
 
 from .preview import SOURCE_NAMES
-from .sources import require
+from .sources import Refusal, require
 
 SITE_IDIOMS_SCHEMA = "a1-v9-site-idioms.v1"
 SITE_IDIOMS_NAME = "a1-v9-word-idioms.json"
@@ -121,15 +121,26 @@ def _undecided_by_form(readers: Any, word: dict[str, Any]) -> set[str]:
     }
 
 
-def attach_idioms(cards: list[dict[str, Any]], readers: Any, build_path: Path) -> dict[str, Any]:
-    """Set `idioms` on every card that has some and return the document that holds each idiom once."""
+def collect_idioms(entry_ids: set[int], readers: Any, build_path: Path) -> dict[str, Any]:
+    """Collect placed and waiting idiom links for a set of ULIF entry ids without dropping per-entry wait reasons."""
     require(build_path.is_file(), f"idioms_build_missing:{build_path.name}")
+    loc = ["file"]
+    try:
+        return _collect_idioms_body(entry_ids, readers, build_path, loc)
+    except Refusal:
+        raise
+    except (OSError, TypeError, AttributeError, KeyError, IndexError, ValueError) as exc:
+        raise Refusal(f"malformed_input:{build_path.name}:{loc[0]}") from exc
+
+
+def _collect_idioms_body(entry_ids: set[int], readers: Any, build_path: Path, loc: list[str]) -> dict[str, Any]:
     raw = build_path.read_bytes()
-    build = json.loads(raw)
+    build = json.loads(raw.decode("utf-8"))
     require(build.get("schema_version") == BUILD_SCHEMA, "idioms_build_schema_mismatch")
 
     entry_of: dict[int, tuple[str, str]] = {}
-    for entry_id in {entry["ulif_entry_id"] for card in cards for entry in card["provenance"]["ulif_entries"]}:
+    for entry_id in sorted(entry_ids):
+        loc[0] = f"entry:{entry_id}"
         row = readers.sources.execute(
             "SELECT normalized_query, homonym_index, canonical_headword, grammatical_label, sense_gloss "
             "FROM ulif_dictua_entries WHERE id = ?",
@@ -137,45 +148,76 @@ def attach_idioms(cards: list[dict[str, Any]], readers: Any, build_path: Path) -
         ).fetchone()
         require(row is not None, f"idioms_ulif_entry_missing:{entry_id}")
         key = f"{row[0]}#{row[1]}"
+        loc[0] = key
         word = build["words"].get(key)
         # A renumbered homonym would silently hand its idioms to the other word.
-        printed = word and (word["canonical_headword"], word["grammatical_label"], word["sense_gloss"])
-        require(not word or printed == tuple(row[2:]), f"idioms_build_stale:{key}")
+        if word is not None:
+            printed = (word["canonical_headword"], word["grammatical_label"], word["sense_gloss"])
+            require(printed == tuple(row[2:]), f"idioms_build_stale:{key}")
         entry_of[entry_id] = (row[0], key)
 
     owned = {key for _spelling, key in entry_of.values()}
     placed: dict[str, list[str]] = defaultdict(list)
+    waiting_by_entry: dict[str, list[dict[str, Any]]] = defaultdict(list)
     idioms: dict[str, dict[str, Any]] = {}
     variants: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     waiting: Counter[str] = Counter()
     spellings = sorted({spelling for spelling, _key in entry_of.values()})
-    for key in (key for spelling in spellings for key in build["words_by_spelling"].get(spelling, [])):
-        word = build["words"][key]
-        undecided = _undecided_by_form(readers, word) if key in owned else set()
-        for link in word["idioms"]:
-            idiom_key = link["idiom_key"]
-            idiom = build["idioms"][idiom_key]
-            if key not in owned:
-                reason = "entry_has_no_card"
-            elif link["place"] != "card":
-                reason = str(link["wait_reason"])
-            elif withheld := _withheld(idiom):
-                reason = withheld
-            elif idiom_key in undecided:
-                reason = "homonym_undecided"
-            else:
-                record_id = _record_id(idiom)
-                if record_id not in idioms:
-                    idioms[record_id] = _project_article(idiom)
-                variant = {"text": idiom["display_name"], "entries": [], "uses": idiom["corpus_chunks"]}
-                variants[record_id].setdefault(idiom_key, variant)["entries"].append(key)
-                placed[key].append(record_id)
-                continue
-            waiting[reason] += 1
+    for spelling in spellings:
+        loc[0] = spelling
+        keys = build["words_by_spelling"].get(spelling, [])
+        if not isinstance(keys, list):
+            raise TypeError(f"words_by_spelling[{spelling}]: expected list")
+        for key in keys:
+            loc[0] = str(key)
+            word = build["words"][key]
+            if not isinstance(word["idioms"], list):
+                raise TypeError(f"word[{key}].idioms: expected list")
+            undecided = _undecided_by_form(readers, word) if key in owned else set()
+            for link in word["idioms"]:
+                idiom_key = link["idiom_key"]
+                loc[0] = f"{key}:{idiom_key}"
+                idiom = build["idioms"][idiom_key]
+                if key not in owned:
+                    reason = "entry_has_no_card"
+                elif link["place"] != "card":
+                    reason = str(link["wait_reason"])
+                elif withheld := _withheld(idiom):
+                    reason = withheld
+                elif idiom_key in undecided:
+                    reason = "homonym_undecided"
+                else:
+                    record_id = _record_id(idiom)
+                    if record_id not in idioms:
+                        idioms[record_id] = _project_article(idiom)
+                    variant = {"text": idiom["display_name"], "entries": [], "uses": idiom["corpus_chunks"]}
+                    variants[record_id].setdefault(idiom_key, variant)["entries"].append(key)
+                    placed[key].append(record_id)
+                    continue
+                waiting[reason] += 1
+                if key in owned:
+                    waiting_by_entry[key].append({
+                        "entry": key, "idiom_key": idiom_key, "display_name": idiom["display_name"],
+                        "source": idiom["source_id"], "wait_reason": reason,
+                    })
 
+    loc[0] = "sources"
     for record_id, record in idioms.items():
         by_use = sorted(variants[record_id].values(), key=lambda variant: (-variant.pop("uses"), variant["text"]))
         record["variants"] = by_use
+    return {
+        "build_sha256": hashlib.sha256(raw).hexdigest(),
+        "sources": {source: {"label": label, "citation": build["sources"][source]} for source, label in SOURCE_LABELS.items()},
+        "entry_of": entry_of, "placed": dict(placed), "waiting_by_entry": dict(waiting_by_entry),
+        "waiting": waiting, "idioms": idioms, "variants": variants,
+    }
+
+
+def attach_idioms(cards: list[dict[str, Any]], readers: Any, build_path: Path) -> dict[str, Any]:
+    """Set `idioms` on every card that has some and return the document that holds each idiom once."""
+    entry_ids = {entry["ulif_entry_id"] for card in cards for entry in card["provenance"]["ulif_entries"]}
+    collected = collect_idioms(entry_ids, readers, build_path)
+    entry_of, placed = collected["entry_of"], collected["placed"]
     for card in cards:
         # The build lists the variants of an entry by how often our texts use them, so the first one ranks the idiom.
         entries = [entry_of[entry["ulif_entry_id"]][1] for entry in card["provenance"]["ulif_entries"]]
@@ -183,16 +225,14 @@ def attach_idioms(cards: list[dict[str, Any]], readers: Any, build_path: Path) -
             card["idioms"] = [{"key": record_id, "entry": key} for record_id, key in links.items()]
     return {
         "schema": SITE_IDIOMS_SCHEMA,
-        "build": {"schema": BUILD_SCHEMA, "sha256": hashlib.sha256(raw).hexdigest()},
-        "sources": {
-            source: {"label": label, "citation": build["sources"][source]} for source, label in SOURCE_LABELS.items()
-        },
+        "build": {"schema": BUILD_SCHEMA, "sha256": collected["build_sha256"]},
+        "sources": collected["sources"],
         "counts": {
             "cards_with_idioms": sum("idioms" in card for card in cards),
             "links_placed": sum(map(len, placed.values())),
-            "links_waiting": dict(sorted(waiting.items())),
-            "idioms": len(idioms),
-            "variants": sum(map(len, variants.values())),
+            "links_waiting": dict(sorted(collected["waiting"].items())),
+            "idioms": len(collected["idioms"]),
+            "variants": sum(map(len, collected["variants"].values())),
         },
-        "idioms": idioms,
+        "idioms": collected["idioms"],
     }
