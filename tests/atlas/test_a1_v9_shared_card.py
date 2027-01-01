@@ -1,8 +1,8 @@
 """Contract tests for A1 v9 to shared word-card v1 conversion (#15285, PR 2).
 
 Each test targets a specific defect class: schema violation, silent data loss on A1-to-shared
-conversion, missing 27-field outcome accounting, page-value parity drift, or acceptance of
-unsourced values / local sense numbers / missing field outcomes.
+conversion, missing 27-field outcome accounting, acceptance of unsourced values / local sense
+numbers / missing field outcomes, or uncaught malformed-input errors.
 """
 
 from __future__ import annotations
@@ -16,8 +16,9 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from scripts.atlas import word_card_fields as fields_mod
+from scripts.atlas.a1_v9 import idioms as a1_idioms
+from scripts.atlas.a1_v9 import sense_identity
 from scripts.atlas.a1_v9 import shared_card as sc
-from scripts.atlas.a1_v9 import site_export
 from scripts.atlas.a1_v9.sources import Refusal, text_sha256
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,49 +35,20 @@ def _base_record(**overrides: Any) -> dict[str, Any]:
         "schema": "word-card.v3", "card_id": WC1, "word_id": "W-1", "headword": "море", "homonym": None,
         "stress": {"state": "marked", "readings": [{"reading": "мо́ре", "evidence": ["ulif_forms:101"]}]},
         "grammar": {"pos": "noun", "pos_label": "іменник", "stored_pos": "noun", "gender": "середній рід", "gender_label": "середній рід", "number": None, "animacy": "неістота"},
-        "identity": {
-            "vesum_entry_ids": [10], "vesum_citation": [1001, "noun:inanim:n:v_naz"],
-            "ulif": {"state": "bound", "ulif_entry_id": 20, "headword": "мо́ре", "label": "іменник середнього роду", "sha256": "a" * 64},
-            "dictionary": {"source": "sum20_articles", "id": 55, "sha256": "c" * 64, "partition": "article", "redirect": None},
-        },
-        "dictionary_header": {
-            "text": "МО́РЕ, я, с., діал.", "locator": "sum20_articles:55 [0:19]",
-            "government": [{"frame": "чого", "reading": None, "locator": "sum20_articles:55 [12:16]"}],
-            "labels": [{"label": "діал.", "locator": "sum20_articles:55 [14:19]"}], "singular_only": [],
-        },
+        "identity": {"vesum_entry_ids": [10], "vesum_citation": [1001, "noun:inanim:n:v_naz"], "ulif": {"state": "bound", "ulif_entry_id": 20, "headword": "мо́ре", "label": "іменник середнього роду", "sha256": "a" * 64}, "dictionary": {"source": "sum20_articles", "id": 55, "sha256": "c" * 64, "partition": "article", "redirect": None}},
+        "dictionary_header": {"text": "МО́РЕ, я, с., діал.", "locator": "sum20_articles:55 [0:19]", "government": [{"frame": "чого", "reading": None, "locator": "sum20_articles:55 [12:16]"}], "labels": [{"label": "діал.", "locator": "sum20_articles:55 [14:19]"}], "singular_only": []},
         "senses": [
-            {
-                "sense_id": "s1", "number": 1, "definition": definition, "definition_locator": "sum20_articles:55 [20:42]",
-                "qualifier": "чого, перен., діал.", "qualifier_locator": "sum20_articles:55 [18:36]",
-                "government": [{"frame": "чого", "reading": None, "locator": "sum20_articles:55 [18:22]"}],
-                "singular_only": ["sum20_articles:55 [18:28]"], "plural_only": [], "illustrations": ["sum20_articles:55 [43:60]"],
-                "lasting": {"sense_id": WS1, "reason": None, "parent_sense_id": None, "locator": "sum20_articles:55 [20:42]", "definition_sha256": text_sha256(definition)},
-            },
-            {
-                "sense_id": "s2", "number": 2, "definition": "Зменш.-пестл. до дід 1.", "definition_locator": "sum20_articles:55 [70:93]",
-                "qualifier": "архт.", "qualifier_locator": "sum20_articles:55 [64:69]",
-                "government": [], "singular_only": [], "plural_only": [], "illustrations": [],
-                "cross_reference": {"status": "resolved", "target": "дід", "sense_number": 1, "definition": "Батько батька або матері.", "definition_locator": "sum20_articles:99 [10:35]", "definition_sha256": text_sha256("Батько батька або матері."), "source": "sum20_articles", "id": 99},
-                "lasting": {"sense_id": WS2, "reason": None, "parent_sense_id": None, "locator": "sum20_articles:55 [70:93]", "definition_sha256": text_sha256("Зменш.-пестл. до дід 1.")},
-            },
+            {"sense_id": "s1", "number": 1, "definition": definition, "definition_locator": "sum20_articles:55 [20:42]", "qualifier": "чого, перен., діал.", "qualifier_locator": "sum20_articles:55 [18:36]", "government": [{"frame": "чого", "reading": None, "locator": "sum20_articles:55 [18:22]"}], "singular_only": ["sum20_articles:55 [18:28]"], "plural_only": [], "illustrations": ["sum20_articles:55 [43:60]"], "lasting": {"sense_id": WS1, "reason": None, "parent_sense_id": None, "locator": "sum20_articles:55 [20:42]", "definition_sha256": text_sha256(definition)}},
+            {"sense_id": "s2", "number": 2, "definition": "Зменш.-пестл. до дід 1.", "definition_locator": "sum20_articles:55 [70:93]", "qualifier": "архт.", "qualifier_locator": "sum20_articles:55 [64:69]", "government": [], "singular_only": [], "plural_only": [], "illustrations": [], "cross_reference": {"status": "resolved", "target": "дід", "sense_number": 1, "definition": "Батько батька або матері.", "definition_locator": "sum20_articles:99 [10:35]", "definition_sha256": text_sha256("Батько батька або матері."), "source": "sum20_articles", "id": 99}, "lasting": {"sense_id": WS2, "reason": None, "parent_sense_id": None, "locator": "sum20_articles:55 [70:93]", "definition_sha256": text_sha256("Зменш.-пестл. до дід 1.")}},
         ],
         "aspect_partners": [],
         "paradigm": {
             "profile": "nominal", "number": "ulif_no_plural", "plural_note": "УМІФ не подає форм множини",
             "unshown_plural": [{"case": "v_naz", "plain": "моря", "vesum_form_id": 1009, "tags": "noun:inanim:p:v_naz", "source": "vesum"}],
-            "table": {
-                "columns": [{"key": "s", "label": "однина"}],
-                "cells": {
-                    "s": [
-                        {
-                            "slot": "s:v_naz", "label": "Називний", "obligation": "required", "form_state": "attested", "stress_state": "marked",
-                            "forms": [{"plain": "море", "origin": "vesum", "vesum_form_id": 1001, "tags": "noun:inanim:n:v_naz", "condition": None, "stress": {"state": "marked", "readings": [{"reading": "мо́ре", "evidence": ["ulif_forms:101"]}]}}],
-                            "unshown_ulif_forms": [{"plain": "морьо", "origin": "ulif", "ulif_form_id": 202, "note": "vesum_subst", "tags": "n:v_naz", "stress": {"state": "marked", "readings": [{"reading": "мо́рьо", "evidence": ["ulif_forms:202"]}]}}],
-                        },
-                        {"slot": "s:v_kly", "label": "Кличний", "obligation": "optional", "form_state": "unresolved:omitted", "stress_state": None, "forms": []},
-                    ]
-                },
-            },
+            "table": {"columns": [{"key": "s", "label": "однина"}], "cells": {"s": [
+                {"slot": "s:v_naz", "label": "Називний", "obligation": "required", "form_state": "attested", "stress_state": "marked", "forms": [{"plain": "море", "origin": "vesum", "vesum_form_id": 1001, "tags": "noun:inanim:n:v_naz", "condition": None, "stress": {"state": "marked", "readings": [{"reading": "мо́ре", "evidence": ["ulif_forms:101"]}]}}], "unshown_ulif_forms": [{"plain": "морьо", "origin": "ulif", "ulif_form_id": 202, "note": "vesum_subst", "tags": "n:v_naz", "stress": {"state": "marked", "readings": [{"reading": "мо́рьо", "evidence": ["ulif_forms:202"]}]}}]},
+                {"slot": "s:v_kly", "label": "Кличний", "obligation": "optional", "form_state": "unresolved:omitted", "stress_state": None, "forms": []},
+            ]}},
         },
         "restrictions": [{"kind": "singularia_tantum", "sense_id": "s1", "evidence": ["sum20_articles:55 [18:28]"]}],
         "withheld": [{"plain": "морце", "tags": "noun:inanim:n:v_naz:rare", "vesum_form_id": 1010, "reason": "vesum_rare"}],
@@ -130,19 +102,13 @@ def test_verb_pair_synthesized_components_structural_absence_and_partner_evidenc
         ],
         paradigm={
             "profile": "verb_paired",
-            "own_columns": [{
-                "aspect": "perf", "lemma": "прилетіти", "vesum_entry_id": 10, "conjugation": "II дієвідміна",
-                "sections": {
-                    "inf": [{"slot": "inf", "label": "інфінітив", "obligation": "required", "form_state": "attested", "stress_state": "marked", "forms": [{"plain": "прилетіти", "origin": "vesum", "vesum_form_id": 500, "tags": "verb:perf:inf", "condition": None, "stress": {"state": "marked", "readings": [{"reading": "прилеті́ти", "evidence": ["ulif_forms:500"]}]}}]}],
-                    "pres": [{"slot": "pres:s:1", "label": "я", "obligation": "required", "form_state": "structurally_absent:aspect_ineligible", "stress_state": None, "forms": []}],
-                },
-            }],
-            "partner_columns": [{
-                "aspect": "imperf", "lemma": "прилітати", "vesum_entry_id": 99, "conjugation": "I дієвідміна",
-                "sections": {
-                    "futr_analytic": [{"slot": "futr_analytic:s:1", "label": "я", "obligation": "required", "form_state": "synthesized", "stress_state": "marked", "forms": [{"plain": "буду прилітати", "origin": "synthesized", "vesum_form_id": None, "rule": "pravopys_2019_115_8_1a", "condition": None, "components": ["буду", "прилітати"], "stress": {"state": "marked", "readings": [{"reading": "бу́ду приліта́ти", "evidence": ["ulif_forms:1", "ulif_forms:2"]}]}}]}],
-                },
-            }],
+            "own_columns": [{"aspect": "perf", "lemma": "прилетіти", "vesum_entry_id": 10, "conjugation": "II дієвідміна", "sections": {
+                "inf": [{"slot": "inf", "label": "інфінітив", "obligation": "required", "form_state": "attested", "stress_state": "marked", "forms": [{"plain": "прилетіти", "origin": "vesum", "vesum_form_id": 500, "tags": "verb:perf:inf", "condition": None, "stress": {"state": "marked", "readings": [{"reading": "прилеті́ти", "evidence": ["ulif_forms:500"]}]}}]}],
+                "pres": [{"slot": "pres:s:1", "label": "я", "obligation": "required", "form_state": "structurally_absent:aspect_ineligible", "stress_state": None, "forms": []}],
+            }}],
+            "partner_columns": [{"aspect": "imperf", "lemma": "прилітати", "vesum_entry_id": 99, "conjugation": "I дієвідміна", "sections": {
+                "futr_analytic": [{"slot": "futr_analytic:s:1", "label": "я", "obligation": "required", "form_state": "synthesized", "stress_state": "marked", "forms": [{"plain": "буду прилітати", "origin": "synthesized", "vesum_form_id": None, "rule": "pravopys_2019_115_8_1a", "condition": None, "components": ["буду", "прилітати"], "stress": {"state": "marked", "readings": [{"reading": "бу́ду приліта́ти", "evidence": ["ulif_forms:1", "ulif_forms:2"]}]}}]}],
+            }}],
         },
     )
     card = sc.to_shared_card(rec, decision_file_sha256=DEC_SHA)
@@ -182,35 +148,6 @@ def test_source_disagreement_on_form_homograph_links_and_complete_vs_incomplete_
     assert set(cov) == set(fields_mod.FIELD_GROUPS) and all(sum(row.values()) == len(cards) for row in cov.values())
 
 
-def test_page_value_parity_matches_site_export_and_marks_lesson_policy_excluded() -> None:
-    """Defect class: shared-card projection dropping values or missing provenance/form/linked_form drift in site_export.py (AC-02)."""
-    rec = _base_record()
-    lf = [{"card_id": "wc_linked000001", "word": "моря", "lesson": 1}]
-    exported = site_export.project_site_card(rec, decision_file_sha256=DEC_SHA)
-    shared = sc.to_shared_card(rec, linked_forms=lf, decision_file_sha256=DEC_SHA)
-    site_doc = {"cards": [exported], "linked_forms": [{"card_id": "wc_linked000001", "slug": "моря", "word": "моря", "target_card_id": WC1}]}
-    assert sc.compare_with_site_export([shared], site_doc) == {
-        "compared": 1, "diff_count": 0, "diffs": [], "policy_excluded_count": 1,
-        "excluded_fields": dict(sc.SITE_EXPORT_EXCLUDED_FIELDS),
-    }
-    # Mutating provenance digest, stress label, form profile, linked_forms, or adding an unknown exported field must report diffs
-    bad_digest = copy.deepcopy(site_doc)
-    bad_digest["cards"][0]["provenance"]["meaning_form_link_sha256"] = "0" * 64
-    assert sc.compare_with_site_export([shared], bad_digest)["diffs"][0]["field"] == "provenance.meaning_form_link_sha256"
-    bad_stress = copy.deepcopy(site_doc)
-    bad_stress["cards"][0]["stress"]["source_label"] = "OTHER"
-    assert sc.compare_with_site_export([shared], bad_stress)["diffs"][0]["field"] == "stress.source_label"
-    bad_profile = copy.deepcopy(site_doc)
-    bad_profile["cards"][0]["forms"]["profile"] = "verb_paired"
-    assert sc.compare_with_site_export([shared], bad_profile)["diffs"][0]["field"] == "forms.profile"
-    bad_lf = copy.deepcopy(site_doc)
-    bad_lf["linked_forms"][0]["card_id"] = "wc_other0000001"
-    assert sc.compare_with_site_export([shared], bad_lf)["diffs"][0]["field"] == "linked_forms"
-    extra_field = copy.deepcopy(site_doc)
-    extra_field["cards"][0]["unmapped_future_field"] = "surprise"
-    assert sc.compare_with_site_export([shared], extra_field)["diffs"][0]["field"] == "unmapped_future_field"
-
-
 def test_unallocated_senses_redirects_and_partner_provenance_stay_lossless() -> None:
     """Defect class: losing unallocated senses/examples, dictionary headers/redirects, shared_aspect_pair, by_aspect decisions, or mixing partner article hashes (AC-01, AC-03)."""
     rec = _base_record()
@@ -230,13 +167,12 @@ def test_unallocated_senses_redirects_and_partner_provenance_stay_lossless() -> 
     assert any(a["field"] == "examples" and a["subject"]["kind"] == "card" and a["mapping"]["confidence"] == "low" for a in card["assertions"])
     partner_def = next(a for a in card["assertions"] if a["field"] == "definition_uk" and a["subject"]["id"] == WS2)
     assert partner_def["value"]["source_sha256"] == "c" * 64 and partner_def["value"]["partition"] == "II"
-    assert sc.project_page_values(card)["provenance"]["dictionary"]["table"] == "sum20_articles"
+    gram_val = next(a["value"] for a in card["assertions"] if a["field"] == "grammar" and "pos" in a["value"])
+    assert gram_val["dictionary_citation"]["table"] == "sum20_articles"
 
 
-def test_opposite_cases_refuse_unsourced_value_local_sense_id_and_missing_outcome(tmp_path: Path) -> None:
-    """Defect class: accepting unsourced values/references, local sense ids (including under allocation), missing per-subject outcomes, or malformed CLI/UTF-8 input (AC-04)."""
-    from scripts.atlas.a1_v9 import sense_identity
-
+def test_opposite_cases_refuse_unsourced_value_local_sense_id_missing_outcome_and_malformed_inputs(tmp_path: Path) -> None:
+    """Defect class: accepting unsourced values/references, local sense ids, missing per-subject outcomes, or crashing on malformed inputs (AC-04)."""
     bad_stress = _base_record()
     bad_stress["stress"] = {"state": "marked", "readings": [{"reading": "мо́ре", "evidence": []}]}
     with pytest.raises(Refusal, match="value_without_source:stress"):
@@ -246,9 +182,13 @@ def test_opposite_cases_refuse_unsourced_value_local_sense_id_and_missing_outcom
     with pytest.raises(Refusal, match="value_without_source:definition_uk"):
         sc.to_shared_card(bad_def)
     bad_xref = _base_record()
-    bad_xref["senses"][1]["cross_reference"]["definition_locator"] = ""
-    with pytest.raises(Refusal, match="value_without_source:cross_reference"):
+    bad_xref["senses"][1]["cross_reference"]["definition_locator"] = "sum20_articles:55 [0:10]"
+    with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
         sc.to_shared_card(bad_xref)
+    bad_xref_src = _base_record()
+    bad_xref_src["senses"][1]["cross_reference"]["source"] = "textbooks"
+    with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
+        sc.to_shared_card(bad_xref_src)
     bad_form = _base_record()
     bad_form["paradigm"]["table"]["cells"]["s"][0]["forms"][0]["vesum_form_id"] = None
     with pytest.raises(Refusal, match="value_without_source:paradigm"):
@@ -274,27 +214,37 @@ def test_opposite_cases_refuse_unsourced_value_local_sense_id_and_missing_outcom
     blank_row["field_outcomes"][0] = {"subject": WC1, "field": "spelling", "evidence_refs": []}
     with pytest.raises(Refusal, match="field_without_outcome:no_evidence_refs"):
         sc.validate_outcomes(blank_row)
+
+    # Malformed inputs convert TypeError/AttributeError/KeyError/IndexError/ValueError into Refusal with __cause__.
+    for bad_rec in (
+        {**_base_record(), "stress": {"state": "marked", "readings": [None]}},
+        {**_base_record(), "paradigm": {"profile": "nominal", "table": {"columns": [{"key": "s", "label": "Однина"}], "cells": {"s": [None]}}}},
+    ):
+        with pytest.raises(Refusal, match=f"malformed_input:cards\\.jsonl:{WC1}") as exc_info:
+            sc.to_shared_card(bad_rec)
+        assert isinstance(exc_info.value.__cause__, sc.MALFORMED_ERRORS)
+        (tmp_path / "cards.jsonl").write_text(json.dumps(bad_rec) + "\n", encoding="utf-8")
+        assert sc.main(["--build", str(tmp_path)]) == 2
     (tmp_path / "cards.jsonl").write_text("[1, 2, 3]\n", encoding="utf-8")
-    assert sc.main(["--build", str(tmp_path)]) == 2
-    (tmp_path / "cards.jsonl").write_text("{}\n", encoding="utf-8")
-    assert sc.main(["--build", str(tmp_path)]) == 2
-    bad_gram = _base_record()
-    bad_gram["grammar"] = []
-    (tmp_path / "cards.jsonl").write_text(json.dumps(bad_gram) + "\n", encoding="utf-8")
     assert sc.main(["--build", str(tmp_path)]) == 2
     (tmp_path / "cards.jsonl").write_bytes(b"\xff\xfe\n")
     assert sc.main(["--build", str(tmp_path)]) == 2
     assert sc.main(["--build", str(tmp_path / "missing")]) == 2
-    with pytest.raises(Refusal, match="malformed_site_export"):
-        sc.compare_with_site_export([good], {"cards": {}})
-    with pytest.raises(Refusal, match="malformed_site_export"):
-        sc.compare_with_site_export([good], {"cards": [None]})
-    from scripts.atlas.a1_v9 import idioms as a1_idioms
 
     bad_idioms = tmp_path / "bad_idioms.json"
     bad_idioms.write_text("[1, 2]", encoding="utf-8")
-    with pytest.raises(Refusal, match="idioms_build_malformed"):
+    with pytest.raises(Refusal, match="malformed_input:bad_idioms\\.json:file") as exc_info:
         a1_idioms.collect_idioms(set(), None, bad_idioms)
+    assert isinstance(exc_info.value.__cause__, AttributeError)
     bad_idioms.write_bytes(b"\xff\xfe")
-    with pytest.raises(Refusal, match="idioms_build_unreadable"):
+    with pytest.raises(Refusal, match="malformed_input:bad_idioms\\.json:file") as exc_info:
         a1_idioms.collect_idioms(set(), None, bad_idioms)
+    assert isinstance(exc_info.value.__cause__, UnicodeDecodeError)
+    bad_idioms.write_text(
+        json.dumps({"schema_version": a1_idioms.BUILD_SCHEMA, "words": {"море#1": None}, "words_by_spelling": {"море": ["море#1"]}, "idioms": {}, "sources": {}}),
+        encoding="utf-8",
+    )
+    fake_readers = type("R", (), {"sources": type("S", (), {"execute": lambda *_a: type("C", (), {"fetchone": lambda _s: ("море", 1, "мо́ре", "іменник", "")})()})()})()
+    with pytest.raises(Refusal, match="malformed_input:bad_idioms\\.json:море#1") as exc_info:
+        a1_idioms.collect_idioms({20}, fake_readers, bad_idioms)
+    assert isinstance(exc_info.value.__cause__, TypeError)

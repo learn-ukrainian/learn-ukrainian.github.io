@@ -124,22 +124,23 @@ def _undecided_by_form(readers: Any, word: dict[str, Any]) -> set[str]:
 def collect_idioms(entry_ids: set[int], readers: Any, build_path: Path) -> dict[str, Any]:
     """Collect placed and waiting idiom links for a set of ULIF entry ids without dropping per-entry wait reasons."""
     require(build_path.is_file(), f"idioms_build_missing:{build_path.name}")
+    loc = ["file"]
     try:
-        raw = build_path.read_bytes()
-        build = json.loads(raw.decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise Refusal(f"idioms_build_unreadable:{build_path.name}") from exc
-    require(isinstance(build, dict), f"idioms_build_malformed:{build_path.name}")
+        return _collect_idioms_body(entry_ids, readers, build_path, loc)
+    except Refusal:
+        raise
+    except (OSError, TypeError, AttributeError, KeyError, IndexError, ValueError) as exc:
+        raise Refusal(f"malformed_input:{build_path.name}:{loc[0]}") from exc
+
+
+def _collect_idioms_body(entry_ids: set[int], readers: Any, build_path: Path, loc: list[str]) -> dict[str, Any]:
+    raw = build_path.read_bytes()
+    build = json.loads(raw.decode("utf-8"))
     require(build.get("schema_version") == BUILD_SCHEMA, "idioms_build_schema_mismatch")
-    require(
-        isinstance(build.get("words"), dict)
-        and isinstance(build.get("words_by_spelling"), dict)
-        and isinstance(build.get("idioms"), dict),
-        f"idioms_build_malformed:{build_path.name}",
-    )
 
     entry_of: dict[int, tuple[str, str]] = {}
     for entry_id in sorted(entry_ids):
+        loc[0] = f"entry:{entry_id}"
         row = readers.sources.execute(
             "SELECT normalized_query, homonym_index, canonical_headword, grammatical_label, sense_gloss "
             "FROM ulif_dictua_entries WHERE id = ?",
@@ -147,6 +148,7 @@ def collect_idioms(entry_ids: set[int], readers: Any, build_path: Path) -> dict[
         ).fetchone()
         require(row is not None, f"idioms_ulif_entry_missing:{entry_id}")
         key = f"{row[0]}#{row[1]}"
+        loc[0] = key
         word = build["words"].get(key)
         # A renumbered homonym would silently hand its idioms to the other word.
         printed = word and (word["canonical_headword"], word["grammatical_label"], word["sense_gloss"])
@@ -161,10 +163,12 @@ def collect_idioms(entry_ids: set[int], readers: Any, build_path: Path) -> dict[
     waiting: Counter[str] = Counter()
     spellings = sorted({spelling for spelling, _key in entry_of.values()})
     for key in (key for spelling in spellings for key in build["words_by_spelling"].get(spelling, [])):
+        loc[0] = str(key)
         word = build["words"][key]
         undecided = _undecided_by_form(readers, word) if key in owned else set()
         for link in word["idioms"]:
             idiom_key = link["idiom_key"]
+            loc[0] = f"{key}:{idiom_key}"
             idiom = build["idioms"][idiom_key]
             if key not in owned:
                 reason = "entry_has_no_card"
@@ -184,30 +188,20 @@ def collect_idioms(entry_ids: set[int], readers: Any, build_path: Path) -> dict[
                 continue
             waiting[reason] += 1
             if key in owned:
-                waiting_by_entry[key].append(
-                    {
-                        "entry": key,
-                        "idiom_key": idiom_key,
-                        "display_name": idiom["display_name"],
-                        "source": idiom["source_id"],
-                        "wait_reason": reason,
-                    }
-                )
+                waiting_by_entry[key].append({
+                    "entry": key, "idiom_key": idiom_key, "display_name": idiom["display_name"],
+                    "source": idiom["source_id"], "wait_reason": reason,
+                })
 
+    loc[0] = "sources"
     for record_id, record in idioms.items():
         by_use = sorted(variants[record_id].values(), key=lambda variant: (-variant.pop("uses"), variant["text"]))
         record["variants"] = by_use
     return {
         "build_sha256": hashlib.sha256(raw).hexdigest(),
-        "sources": {
-            source: {"label": label, "citation": build["sources"][source]} for source, label in SOURCE_LABELS.items()
-        },
-        "entry_of": entry_of,
-        "placed": dict(placed),
-        "waiting_by_entry": dict(waiting_by_entry),
-        "waiting": waiting,
-        "idioms": idioms,
-        "variants": variants,
+        "sources": {source: {"label": label, "citation": build["sources"][source]} for source, label in SOURCE_LABELS.items()},
+        "entry_of": entry_of, "placed": dict(placed), "waiting_by_entry": dict(waiting_by_entry),
+        "waiting": waiting, "idioms": idioms, "variants": variants,
     }
 
 
