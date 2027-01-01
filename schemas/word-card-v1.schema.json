@@ -5,6 +5,10 @@
   "description": "One assembled word card: an opaque stable id, senses, canonical typed links, every retained assertion with its source locator and persistent source-record identity, and the materialised field resolutions with per-proposition evidence and quality state. Spec: docs/atlas/word-cards/schema.md (r3). Cards are derived: atlas.db = build(S sources, V vesum, I frozen identity registry, O overlay, R rules); assembly never mints ids. Companion schemas: word-card-identity-registry-v1, word-card-overlay-v1, word-card-suppression-v1, word-card-derivation-v1.",
   "type": "object",
   "additionalProperties": false,
+  "dependentRequired": {
+    "field_ledger": ["field_outcomes"],
+    "field_outcomes": ["field_ledger"]
+  },
   "required": [
     "schema_version",
     "card_id",
@@ -157,6 +161,52 @@
       },
       "additionalProperties": {
         "$ref": "#/$defs/field_resolution"
+      }
+    },
+    "field_ledger": {
+      "description": "Replay facts from extraction. Absent together with field_outcomes on earlier v1 cards.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dispositions", "empty_lookups", "held_slots"],
+      "properties": {
+        "dispositions": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": ["not_applicable", "not_in_frozen_inputs", "source_absent", "held", "unresolved"]
+          }
+        },
+        "empty_lookups": {"$ref": "#/$defs/references"},
+        "held_slots": {"$ref": "#/$defs/references"}
+      }
+    },
+    "field_outcomes": {
+      "description": "Computed per subject, field and optional slot. Populated rows reference assertions or links.",
+      "type": "array",
+      "minItems": 27,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject", "field", "evidence_refs"],
+        "properties": {
+          "subject": {"oneOf": [{"$ref": "#/$defs/card_id"}, {"$ref": "#/$defs/sense_id"}]},
+          "field": {
+            "anyOf": [
+              {"$ref": "#/$defs/card_field_name"}, {"$ref": "#/$defs/sense_field_name"},
+              {"$ref": "#/$defs/link/properties/type"}, {"const": "excluded"}
+            ]
+          },
+          "slot": {"type": "string", "minLength": 1},
+          "reason": {
+            "enum": ["does_not_apply", "no_evidence", "source_not_available", "extraction_not_finished", "sources_disagree"]
+          },
+          "evidence_refs": {"$ref": "#/$defs/references"}
+        },
+        "if": {"not": {"required": ["reason"]}},
+        "then": {"properties": {"evidence_refs": {
+          "minItems": 1,
+          "items": {"oneOf": [{"$ref": "#/$defs/assertion_id"}, {"$ref": "#/$defs/link_id"}]}
+        }}}
       }
     },
     "assertions": {
@@ -377,6 +427,11 @@
         }
       }
     },
+    "references": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
     "card_field_name": {
       "enum": [
         "spelling",
@@ -393,7 +448,8 @@
         "english_gloss",
         "spelling_variants",
         "mwe_form",
-        "mwe_frame"
+        "mwe_frame",
+        "grammar", "linked_forms", "aspect_pair", "etymology", "orthoepy", "orthography", "audio", "picture"
       ]
     },
     "sense_field_name": {
@@ -406,7 +462,8 @@
         "antonyms",
         "examples",
         "russification_exposed",
-        "collocations"
+        "collocations",
+        "government", "idioms", "proverbs", "style", "regional", "paronyms", "job_names", "diminutives", "word_family"
       ]
     },
     "sense": {

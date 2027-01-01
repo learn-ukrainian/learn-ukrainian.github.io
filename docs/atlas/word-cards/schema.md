@@ -79,6 +79,34 @@ An assertion is one (subject, field, value) claim by one source at one locator. 
 
 Suppression is a status, not a deletion: the internal store keeps the row so the takedown report (#8980) can say what was removed and reimport cannot bring it back (the overlay entry outlives the snapshot).
 
+### 4.1. Field coverage (#15285)
+
+For private inspection of one v1 card, run
+`.venv/bin/python -m scripts.atlas.word_card_fields docs/atlas/word-cards/examples/vybihaty-imperf.json`.
+The 27 JSON keys follow the master table in `fields-v10.md`. The ordered
+[`FIELD_GROUPS`](../../../scripts/atlas/word_card_fields.py) inventory maps each key to its
+related assertion and link names. A grammar group can have several values, each with its own
+source. A definition, a label and a synonym keep their sense ids. Paradigm slots resolve separately.
+
+The shared assembler records the compact extraction facts in `field_ledger` and computes
+`field_outcomes[]` after withdrawals. Each row has a subject id, field, optional slot and
+`evidence_refs`. Populated rows point to assertions or typed links. Follow a link's
+`assertion_ids` across the build for evidence held by the other endpoint. The original resolver
+states, alternatives and non-voting evidence stay in the card. Missing rows give one reason.
+
+| Reason | Evidence |
+| --- | --- |
+| `does_not_apply` | Explicit inapplicability, a non-verb's aspect partner or group 27's excluded content |
+| `sources_disagree` | A conflict in this subject and proposition, with its competing assertion ids |
+| `source_not_available` | The extraction ledger records no source in the frozen inputs |
+| `extraction_not_finished` | Missing adapter, held slot, unresolved evidence or incomplete search |
+| `no_evidence` | The pilot definition search has explicit empty results for every required dictionary and a pinned read log |
+
+The last result applies only to the searched snapshots. A bare `source_absent` disposition
+cannot establish it. Earlier v1 cards can omit both new properties. Inspection recomputes their
+resolutions with no negative search evidence. New builds include both properties in the card
+version. Output eligibility and deliberate omissions are separate decisions.
+
 ## 5. Cards, opaque ids, the identity registry, splits and redirects
 
 - `card_id`: `wc_` + 12 Crockford base32 characters (`[0-9a-hjkmnp-tv-z]`), random at minting, no semantics, never reused. `sense_id`: `ws_` + 12. Link ids `wl_` and assertion ids `wa_` are content-derived (§4, §7.2). One namespace for lexemes, MWEs and proper names, distinguished by `card_kind` (Q2, adopted).
