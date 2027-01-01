@@ -857,20 +857,20 @@ def _load_json_dict(path: Path, label: str) -> dict[str, Any]:
 
 
 def _load_jsonl_dicts(path: Path, label: str) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        with path.open(encoding="utf-8", newline="\n") as fh:
+            for idx, line in enumerate(fh, start=1):
+                if not line.strip():
+                    continue
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise Refusal(f"malformed_{label}:line_{idx}") from exc
+                require(isinstance(obj, dict), f"malformed_{label}:line_{idx}_expected_object")
+                rows.append(obj)
     except OSError as exc:
         raise Refusal(f"unreadable_{label}:{path.name}") from exc
-    rows: list[dict[str, Any]] = []
-    for idx, line in enumerate(lines, start=1):
-        if not line.strip():
-            continue
-        try:
-            obj = json.loads(line)
-        except json.JSONDecodeError as exc:
-            raise Refusal(f"malformed_{label}:line_{idx}") from exc
-        require(isinstance(obj, dict), f"malformed_{label}:line_{idx}_expected_object")
-        rows.append(obj)
     return rows
 
 
