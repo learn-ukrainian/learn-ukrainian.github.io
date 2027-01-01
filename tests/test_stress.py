@@ -5,6 +5,7 @@ sentence tests use the captured read-only ULIF/VESUM snapshot in ``tests/fixture
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from pathlib import Path
 from types import SimpleNamespace
@@ -524,3 +525,45 @@ def test_verify_stress_batch_uses_mapped_ulif_labels_and_guarded_same_lemma_join
     # Caller passing explicit plural numeral tags must also resolve via ULIF.
     obydva_ctx = stress.verify_stress("обидва", lemma="обидва", tags="numr:p:v_naz")
     assert obydva_ctx["status"] == "ok" and obydva_ctx["stress_source"] == "ulif"
+
+
+def _without_paragraph(entries: list[dict]) -> list[str]:
+    """Forms whose reading names the Правопис without a paragraph or without the words printed there."""
+    return [
+        entry["form"]
+        for entry in entries
+        for source in entry["sources"]
+        if re.search(r"\bправопис\b", source["dictionary"].casefold())
+        and not (re.search(r"§ \d+", source["dictionary"]) and entry["stressed_form"] in source.get("evidence", ""))
+    ]
+
+
+def test_override_from_the_orthography_names_its_paragraph() -> None:
+    """Fault: a stress is settled by «Правопис 2019» and nobody can look up where it is printed."""
+    entries = stress._load_override_data()["scoped_overrides"]
+    assert _without_paragraph(entries) == []
+    (namy,) = [entry for entry in entries if entry["form"] == "нами"]
+    (source,) = namy["sources"]
+    unplaced = ("Український правопис (Наукова думка, 2019)", "Український правопис, 2019", "Правопис")
+    for broken in (*({"dictionary": name} for name in unplaced), {"evidence": "Ор."}):
+        assert _without_paragraph([{**namy, "sources": [{**source, **broken}]}]) == ["нами"]
+    assert all(entry["sources"] for entry in entries)
+
+
+@pytest.mark.parametrize(
+    ("form", "analyses", "expected"),
+    [
+        ("нами", ["ми noun:anim:p:v_oru:pron:pers:1"], "на́ми"),
+        ("вами", ["ви noun:anim:p:v_oru:pron:pers:2"], "ва́ми"),
+        ("нею", ["вона noun:unanim:f:v_oru:pron:pers:3"], "не́ю"),
+        ("ними", ["вони noun:unanim:p:v_oru:pron:pers:3"], "ни́ми"),
+        ("ньому", ["він noun:unanim:m:v_mis:pron:pers:3"], "ньо́му"),
+        ("ньому", ["воно noun:unanim:n:v_mis:pron:pers:3"], "ньо́му"),
+        ("ніким", ["ніхто noun:anim:m:v_oru:pron:neg"], "ніки́м"),
+    ],
+)
+def test_pronoun_forms_that_only_the_orthography_prints(monkeypatch, form, analyses, expected) -> None:
+    """Fault: a pronoun whose ULIF article is empty stays without stress, or has it from the trie only."""
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda word: [_analysis(a) for a in analyses])
+    result = stress.verify_stress(form)
+    assert [(m["stressed_form"], m["source"]) for m in result["matches"]] == [(expected, "override")]

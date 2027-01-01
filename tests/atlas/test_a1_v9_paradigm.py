@@ -224,3 +224,33 @@ def test_cut_marked_or_foreign_plural_is_not_taken(change):
     number, cells, _, _ = _noun(vesum_plural=False, **change)
     assert number == "plural_unverified"
     assert paradigm.blockers(cells["noun_plural:v_naz"]) == ["noun_number_restriction_unreviewed"]
+
+
+@pytest.mark.parametrize(
+    ("case", "teaching", "sourced", "blocked"),
+    [
+        ("v_mis", "pron", {"нікому": "ніко́му"}, []),
+        ("v_mis", "pron", {}, ["required_stress_unresolved"]),  # no form of the case has a source
+        ("v_rod", "pron", {"нікому": "ніко́му"}, ["required_stress_unresolved"]),  # the genitive is never relaxed
+        ("v_mis", "noun", {"нікому": "ніко́му"}, ["required_stress_unresolved"]),  # an unread article, not an empty one
+    ],
+)
+def test_unstressed_variant_of_a_pronoun_with_an_empty_ulif_article(case, teaching, sourced, blocked):
+    """Fault: «нікім» stops the card beside a sourced «ніко́му», or a case without any sourced stress passes."""
+    unparsed = {"state": "unresolved:ulif_entry_unparsed"}
+    stress = paradigm.StressContext(None, "ніхто", unparsed)
+    stress.helper = lambda form, tags, lemma=None: (
+        {"state": "marked", "readings": [{"reading": sourced[form], "evidence": ["test"]}]}
+        if form in sourced
+        else {**unparsed, "readings": []}
+    )
+    forms = [
+        {"id": i, "form": form, "lemma": "ніхто", "pos": "noun", "tags": f"noun:anim:m:{c}:pron:neg"}
+        for i, (c, form) in enumerate([("v_naz", "ніхто"), (case, "нікім"), (case, "нікому")], start=1)
+    ]
+    rows = paradigm.nominal_table(forms, "noun", teaching, stress)["cells"]["x"]
+    cell = next(cell for cell in rows if cell["slot"] == f"x:{case}")
+    assert paradigm.blockers(cell) == blocked
+    assert [(f["plain"], f["origin"]) for f in cell["forms"]] == [("нікім", "vesum"), ("нікому", "vesum")]
+    if not blocked:
+        assert cell["forms"][0]["stress"] == {"state": "unresolved:ulif_slot_omitted", "readings": []}
