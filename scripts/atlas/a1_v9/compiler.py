@@ -584,7 +584,10 @@ def printed_article(
     for row in [row for row in served if not dic.is_empty_stub(row)]:
         for at in dic.partitions(row, spelling) or [{"head": None, "span": [0, len(row["article_text"])]}]:
             found.setdefault((row["id"], label(at)), (row, []))[1].append(at)
-    mine = (source["id"], label(part))
+    # A recorded decision may name our article by another label («¹» for «КОСА́¹»), so its place in the row finds it.
+    at = part["span"][0]
+    spans = {key: [edge for p in parts for edge in p["span"]] for key, (_, parts) in found.items()}
+    mine = next((k for k, s in spans.items() if k[0] == source["id"] and min(s) <= at < max(s)), (source["id"], "?"))
     found.setdefault(mine, (source, [part]))
     candidates = []
     for (_, name), (row, parts) in found.items():

@@ -215,8 +215,10 @@ def compare(
     for ws, old in latest.items():
         with_text.setdefault(old["definition_sha256"], []).append(ws)
     texts = Counter(unit["definition_sha256"] for unit in units)
-    # A quotation that moved from a meaning to a new one shows that the old one was divided, though its text stayed.
-    moved = {quote for unit in units if unit["definition_sha256"] not in earlier for quote in unit["quotes"]}
+    places = Counter((unit["article"], unit["number"]) for unit in units)
+    # A quotation that moved to a meaning that the card did not have last shows that the old one was divided, though
+    # its text stayed.
+    moved = {quote for unit in units if unit["definition_sha256"] not in with_text for quote in unit["quotes"]}
     divided = {ws for ws, old in latest.items() if old["definition_sha256"] in texts and moved & {*old["quotes"]}}
     verdicts: dict[tuple[str, str], tuple[str | None, bool]] = {}
 
@@ -236,9 +238,10 @@ def compare(
         if text is None:
             return None, "definition_missing"
         if len(found) > 1 or texts[text] > 1:
-            # Only in an unchanged article does the printed number show which of two equal texts is meant.
+            # Only in an unchanged article does the printed number show which of two equal texts is meant, and only
+            # when the card does not show that one meaning twice, as two references to a partner verb can.
             found = [ws for ws in found if latest[ws]["number"] == unit["number"] and article(ws, unit) == (None, True)]
-            if len(found) != 1:
+            if len(found) != 1 or places[unit["article"], unit["number"]] > 1:
                 return None, "two_candidates"
         if not found:
             if text in earlier:

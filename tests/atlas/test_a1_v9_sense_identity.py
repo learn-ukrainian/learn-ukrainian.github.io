@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from scripts.atlas.a1_v9 import build, certify, compiler, decisions, sense_identity
+from scripts.atlas.a1_v9 import build, certify, compiler, sense_identity
 from scripts.atlas.a1_v9 import dictionary as dic
 from scripts.atlas.a1_v9.sources import Refusal, canonical, text_sha256
 
@@ -380,6 +380,23 @@ def test_evidence_of_an_article_is_read_from_the_store_text() -> None:
     assert printed["own"] == 1 and len({c["sha256"] for c in printed["candidates"]}) == 3
 
 
+@pytest.mark.parametrize("sole", [False, True])
+def test_an_article_named_by_another_label_is_counted_once(sole: bool) -> None:
+    """Defect class: a decision names our article «¹», the parser «ЗА́МОК¹», and the article competes with itself."""
+    articles = [(CASTLE.format("¹"), AB)] + ([] if sole else [(LOCK.format("²"), AC)])
+    text = "замок " + " ".join(f"{head} {numbered(texts)}" for head, texts in articles) + " Джерело: СУМ-20"
+    source = {"table": "sum20_mirror_articles", "id": 1, "headword": "замок", "article_text": text}
+
+    class Readers:
+        sum20_official = sum20_mirror = vts = staticmethod(lambda _spelling: [source])
+
+    for label in ("¹", "ЗА́МОК¹"):
+        part = dic.explicit_partition(source, "замок", label)
+        assert part is not None
+        printed = compiler.printed_article(Readers(), "замок", source, part, [])
+        assert printed["own"] == 0 and [c["homonym"] for c in printed["candidates"]] == [1, 2][: len(articles)]
+
+
 def test_two_meanings_with_one_text_get_their_own_numbers_by_decision() -> None:
     """Defect class: a repeated definition can never be numbered, or its two numbers change places later."""
     first = allocate(EMPTY, TWICE)
@@ -399,6 +416,27 @@ def test_two_meanings_with_one_text_get_their_own_numbers_by_decision() -> None:
     after = allocate(registry, TWICE_CHANGED, *again)
     found = {row["sense_id"]: row["readings"][-1]["number"] for row in after["cards"][CARD["card_id"]]}
     assert (found[ws(ids[0])], found[ws(ids[1])]) == ("4", "3") and len(found) == 4
+
+
+def test_one_meaning_shown_at_two_places_is_held() -> None:
+    """Defect class: a second reference to the same partner meaning comes in, and both places get one number."""
+    first, second = read(A, B), read(A, B)
+    second["senses"].insert(0, {**second["senses"][1], "sense_id": "s1:s2"})
+    after = allocate(allocate(EMPTY, first), second)
+    assert outcomes(after, first, second) == ("s1", "two_candidates")
+    sense_identity.attach(after, second)
+    assert [s["lasting"]["sense_id"] for s in second["senses"]] == [None, ws(1), None]
+    assert len(after["cards"][CARD["card_id"]]) == 2
+
+
+def test_a_returning_text_does_not_hide_a_split() -> None:
+    """Defect class: a quotation moved to a text that an earlier reading had, and the divided meaning stays."""
+    first, second, third = read(A, BOTH, C, D), read(A, BOTH, C, E), read(A, *KEPT, C, E)
+    registry = allocate(allocate(EMPTY, first), second, settle("sense_rebind", [4], second, "s4"))
+    assert outcomes(registry, first, third) == ("s1", "split_suspected", "s4", "s5")
+    after = allocate(registry, third)
+    assert outcomes(after, first, third) == ("s1", "split_suspected", "s4", "s5")
+    assert len(after["cards"][CARD["card_id"]]) == 4
 
 
 def test_a_submeaning_stores_its_parent_and_follows_its_merger() -> None:
@@ -560,34 +598,6 @@ def test_command_refuses_a_malformed_decisions_file(
     decided.write_text(decisions_text)
     assert command(tmp_path, monkeypatch, [read(A)], "--decisions", str(decided)) == 2
     assert "refused: input_malformed" in capsys.readouterr().err
-
-
-def decide(record: dict[str, Any], text: str, printed: str) -> tuple[dict[str, Any], str | None]:
-    record = copy.deepcopy(record)
-    link = decisions.meaning_form_link(record["identity"])
-    actors = {
-        "picked_by": {"model": "claude-opus-5-5", "family": "anthropic", "task": "t1"},
-        "approved_by": {"model": "gpt-6.2-sol", "family": "openai", "task": "t2"},
-    }
-    decision = {"entry": 18381, "meaning_form_link_sha256": link, "sense_id": printed, **actors}
-    decision["definition_sha256"] = text_sha256(text)
-    outcome = decisions.apply_decision(record, decision, object(), set())
-    return outcome, record["views"]["a1"]["sense_id"]
-
-
-def test_decision_follows_its_text_and_never_its_number() -> None:
-    """Defect class: an outdated decision approves whatever meaning now carries its printed number."""
-    record = copy.deepcopy(CARD)
-    first, second = record["senses"][:2]
-    first["sense_id"], second["sense_id"] = second["sense_id"], first["sense_id"]
-    outcome, chosen = decide(record, B, "s2")
-    assert outcome["sense_approved"] and chosen == "s1"
-    second["definition"] = D + D
-    outcome, chosen = decide(record, B, "s2")
-    assert outcome["reasons"] == ["decision_definition_digest_mismatch"] and chosen is None
-    first["definition"] = second["definition"] = B
-    outcome, chosen = decide(record, B, "s2")
-    assert outcome["reasons"] == ["decision_sense_ambiguous"] and chosen is None
 
 
 def test_both_compile_paths_attach_the_number(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

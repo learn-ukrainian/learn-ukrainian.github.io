@@ -1869,18 +1869,13 @@ def apply_decision(
     if not isinstance(dec_link, str) or dec_link != live_link:
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_meaning_form_link_changed"]}
 
-    # The printed number may have moved since the decision: its definition hash finds the meaning, never the number.
-    decided_id = str(decision.get("sense_id") or "")
+    sense_id = str(decision.get("sense_id") or "")
     def_sha = str(decision.get("definition_sha256") or "")
-    defined = [s for s in record.get("senses") or [] if s.get("definition")]
-    same_text = [s for s in defined if text_sha256(s["definition"]) == def_sha]
-    if not decided_id or not (same_text or any(s.get("sense_id") == decided_id for s in defined)):
+    sense = next((s for s in record.get("senses") or [] if s.get("sense_id") == sense_id), None)
+    if sense is None or not sense.get("definition"):
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_sense_missing"]}
-    if len(same_text) != 1:
-        reason = "decision_sense_ambiguous" if same_text else "decision_definition_digest_mismatch"
-        return {"sense_approved": False, "admitted_examples": 0, "reasons": [reason]}
-    sense = same_text[0]
-    sense_id = str(sense["sense_id"])
+    if text_sha256(sense["definition"]) != def_sha:
+        return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_definition_digest_mismatch"]}
 
     if _perfective_sense_rejected(
         readers,
@@ -2033,7 +2028,7 @@ def apply_decision(
             reasons.append("decision_passage_malformed")
             continue
         above = ex.get("above_level")
-        expected_val = decision_example_digest(digest_card_id, entry, decided_id, def_sha, text, passage, dec_link, above)
+        expected_val = decision_example_digest(digest_card_id, entry, sense_id, def_sha, text, passage, dec_link, above)
         if ex.get("value_sha256") != expected_val:
             reasons.append("decision_example_digest_mismatch")
             continue
