@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Original drawings for listening. The words appear only on the street signs. -->
+  <symbol id="taxi" viewBox="0 0 160 110">
+    <g stroke="#472a23" stroke-width="3" stroke-linejoin="round">
+      <path d="M66 31L70 20H90L94 31" fill="#fff1cf"/>
+      <path d="M9 85V69Q9 59 24 58L48 31H105L129 57Q151 60 151 71V85Z" fill="#efab32"/>
+      <path d="M36 57L52 38H73V57ZM81 38H102L119 57H81Z" fill="#29766b"/>
+      <path d="M12 71H148" stroke-dasharray="7 7" stroke-width="6"/>
+      <circle cx="40" cy="85" r="13" fill="#472a23"/><circle cx="121" cy="85" r="13" fill="#472a23"/>
+      <circle cx="40" cy="85" r="6" fill="#fff1cf"/><circle cx="121" cy="85" r="6" fill="#fff1cf"/>
+    </g>
+  </symbol>
+  <symbol id="train" viewBox="0 0 160 110">
+    <g stroke="#472a23" stroke-width="3" stroke-linejoin="round">
+      <path d="M65 70L32 105M95 70L128 105M47 93H113M38 102H122" fill="none"/>
+      <rect x="36" y="12" width="88" height="70" rx="14" fill="#2265a2"/>
+      <path d="M43 48V29Q43 23 51 23H109Q117 23 117 29V48ZM80 23V48" fill="#fff1cf"/>
+      <path d="M38 57H122" stroke="#efab32" stroke-width="6"/>
+      <circle cx="53" cy="69" r="6" fill="#fce098"/><circle cx="107" cy="69" r="6" fill="#fce098"/>
+    </g>
+  </symbol>
+  <symbol id="cup" viewBox="0 0 160 110">
+    <g stroke="#472a23" stroke-linecap="round" stroke-width="3" fill="#fff1cf">
+      <ellipse cx="80" cy="90" rx="56" ry="9"/>
+      <path d="M113 46C149 26 148 79 105 76" fill="none" stroke-width="8"/>
+      <path d="M35 42Q37 90 76 90T117 42Z"/>
+      <ellipse cx="76" cy="42" rx="41" ry="9" fill="#9b4b28"/>
+      <path d="M48 61L60 71L73 61L85 71L99 61" stroke="#ad2136" stroke-width="5" fill="none"/>
+      <path d="M62 27C70 18 53 16 62 6M87 27C95 18 78 16 87 6" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="stage" viewBox="0 0 160 110">
+    <g stroke="#472a23" stroke-width="3" stroke-linejoin="round">
+      <path d="M16 12H144V97H16Z" fill="#176353"/>
+      <path d="M80 27L85 41L101 41L88 51L93 65L80 57L67 65L72 51L59 41H75Z" fill="#efab32"/>
+      <path d="M16 12H70Q68 47 35 59Q50 68 49 97H16ZM144 12H90Q92 47 125 59Q110 68 111 97H144Z" fill="#ad2136"/>
+      <path d="M16 57L36 59M144 57L124 59" stroke="#efab32" stroke-width="6"/>
+      <path d="M10 8H150V18H10ZM9 95H151V102H9Z" fill="#efab32"/>
+    </g>
+  </symbol>
+  <symbol id="dinner" viewBox="0 0 160 110">
+    <g stroke="#472a23" stroke-width="3" stroke-linejoin="round">
+      <path d="M10 27H150V97H10Z" fill="#176353"/>
+      <circle cx="80" cy="62" r="33" fill="#fff1cf"/><circle cx="80" cy="62" r="23" fill="#f7dda4"/>
+      <path d="M62 57Q83 40 95 62Q82 84 60 68Z" fill="#dc842c"/>
+      <path d="M24 39V56Q31 67 38 56V39M31 39V87M130 39Q117 63 130 63V87" fill="none" stroke="#fff1cf" stroke-width="4" stroke-linecap="round"/>
+      <path d="M9 11H151V28H9Z" fill="#fff1cf"/>
+      <path d="M19 12V27M43 12V27M67 12V27M91 12V27M115 12V27M139 12V27" stroke="#ad2136" stroke-width="12"/>
+    </g>
+  </symbol>
+</svg>
