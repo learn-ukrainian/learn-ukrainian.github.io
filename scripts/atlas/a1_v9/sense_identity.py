@@ -168,11 +168,8 @@ def another_article(old: dict[str, Any], new: dict[str, Any]) -> str | None:
     over on both sides nothing is decided. Definitions are no evidence here, because two homonyms can share one.
     """
 
-    def key_conflict(a: dict[str, Any], b: dict[str, Any]) -> bool:
-        return bool(a["key"] and b["key"] and a["key"] != b["key"])
-
     def fits(a: dict[str, Any], b: dict[str, Any]) -> bool:
-        return not key_conflict(a, b) and bool(a["head"]) and (a["head"], a["header"]) == (b["head"], b["header"])
+        return bool(a["head"]) and all(a[name] == b[name] for name in ("key", "head", "header"))
 
     if old == new:
         return None
@@ -185,15 +182,14 @@ def another_article(old: dict[str, Any], new: dict[str, Any]) -> str | None:
         a["sha256"]
         for a in before
         for b in after
-        if (a["sha256"], a["homonym"]) == (b["sha256"], b["homonym"])
-        and not key_conflict(a, b)
+        if all(a[name] == b[name] for name in ("sha256", "homonym", "key"))
         and texts[0][a["sha256"]] == texts[1][a["sha256"]] == 1
     }
     if mine["sha256"] in same or yours["sha256"] in same:
         return None if mine["sha256"] == yours["sha256"] else "another_homonym"
     before, after = ([a for a in side if a["sha256"] not in same] for side in (before, after))
     if not fits(mine, yours):
-        changed = key_conflict(mine, yours) and "source_key_changed"
+        changed = mine["key"] != yours["key"] and "source_key_changed"
         return changed or (
             "headword_changed" if not mine["head"] or mine["head"] != yours["head"] else "article_header_changed"
         )

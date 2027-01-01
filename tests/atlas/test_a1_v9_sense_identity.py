@@ -315,7 +315,12 @@ def test_homonyms_are_told_apart_together_or_held(case: str) -> None:
 
 @pytest.mark.parametrize(
     ("keys", "expected"),
-    [(("7", "8"), FOUND), (("8", "7"), ("source_key_changed",) * 2), (("7", ""), OPEN), (("", ""), OPEN)],
+    [
+        (("7", "8"), FOUND),
+        (("8", "7"), ("source_key_changed",) * 2),
+        (("7", ""), OPEN),
+        (("", "7"), ("source_key_changed",) * 2),
+    ],
 )
 def test_the_article_number_of_the_source_settles_two_equal_homonyms(
     keys: tuple[str, str], expected: tuple[str, str]
@@ -325,6 +330,12 @@ def test_the_article_number_of_the_source_settles_two_equal_homonyms(
     first = read(A, B, header=CASTLE, others=((plain, AC),), keys=("7", "8"))
     second = read(A, B, D, header=CASTLE, others=((plain, (A, C, E)),), keys=keys)
     assert outcomes(allocate(EMPTY, first), first, second) == expected
+
+
+def test_equal_text_under_another_article_number_of_the_source_is_held() -> None:
+    """Defect class: a second article that prints the same text is taken for the old one against the source's number."""
+    first, second = (read(A, B, header=CASTLE, keys=(key,)) for key in ("7", "8"))
+    assert outcomes(allocate(EMPTY, first), first, second) == ("source_key_changed",) * 2
 
 
 def test_an_article_whose_heading_cannot_be_read_leaves_the_others_open() -> None:
