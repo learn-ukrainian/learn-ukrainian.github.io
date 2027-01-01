@@ -11,7 +11,7 @@
  * - A level or lesson number stands on the page; a pointed-to meaning, a form after a preposition or an
  *   unattested stress is shown without its source or note.
  * - The harder word of a sentence is not marked or has no meaning under it, a Tatoeba sentence goes without its
- *   contributor and licence, or a form of ULIF without its source.
+ *   contributor and licence, a form of ULIF without its source, or a name has empty headings or no kind.
  * - An idiom without its meaning or source is shown, a coarse one stands among the first ten, or their number is wrong.
  * - Of two cards with one spelling, one hides the other, has no lasting address, or stops the build (#15283).
  */
@@ -47,7 +47,7 @@ const prepositional = {
   stress_evidence: ['ulif_forms:4351973'],
 };
 
-// Values as the export writes them for «касирка», «лінивий» and «лютий».
+// Values as the export writes them for «касирка», «лінивий», «лютий» and «Харків».
 const markedWord = {
   word: 'довідатися',
   text_parts: ['Касирка біжить ', 'довідатися', ', в чому справа.'],
@@ -69,16 +69,23 @@ const ulifForm = {
   stress_evidence: ['ulif_forms:1890796'],
 };
 const markWord = (card: A1V9SiteCard) =>
-  Object.assign(card.examples[0]!, {
+  Object.assign(card.examples![0]!, {
     text: markedWord.text_parts.join(''),
     above_level: structuredClone(markedWord),
   }).above_level;
 const fromTatoeba = (card: A1V9SiteCard) => {
-  const [example] = card.examples;
+  const [example] = card.examples!;
   Object.assign(example!, { tatoeba: { ...tatoeba }, source_label: 'Tatoeba, речення 6928296, deniko, CC BY 2.0 FR' });
   Object.assign(example!.passage, { table: 'tatoeba', id: 6928296 });
   return example!.tatoeba!;
 };
+const makeName = (card: A1V9SiteCard) => {
+  for (const key of ['meaning', 'examples'] as const) delete card[key];
+  for (const key of ['dictionary', 'decision'] as const) delete card.provenance[key];
+  const name_kind = { label: 'географічна назва', source: 'vesum:1', note: '(місто в Україні)', note_source: 'ulif:1' };
+  return Object.assign(card, { card_kind: 'name' as const, name_kind }).name_kind;
+};
+
 describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
   test('renders the committed exemplar card with all sourced fields visible', async () => {
     const paths = a1V9StaticPaths();
@@ -112,7 +119,7 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
 
   test('shows a pointed-to meaning with its source, and marks a stress that is not attested', async () => {
     const card = structuredClone(loadA1V9SiteCards()[0]!);
-    Object.assign(card.meaning, { definition: 'Те саме, що кав\'я́рня.', reference: { ...reference, via: 'ресторан' } });
+    Object.assign(card.meaning!, { definition: 'Те саме, що кав\'я́рня.', reference: { ...reference, via: 'ресторан' } });
     const cell = card.forms.tables[0]!.rows[0]!.cells[0]!;
     const [form] = cell.forms;
     cell.obligation = 'optional';
@@ -179,6 +186,14 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     expect(formSources(await renderCard(() => undefined))).not.toContain('УМІФ');
   });
 
+  test('shows a name by its kind and forms, without a heading for a meaning or an example', async () => {
+    const dom = await renderCard(makeName);
+    expect(dom.querySelector('[data-grammar-meta]')!.textContent).toContain('географічна назва (місто в Україні)');
+    expect(dom.querySelector('title')!.textContent).toContain('ба́чити');
+    expect([...dom.querySelectorAll('article h2')].map((h2) => h2.textContent)).toEqual(['Форми слова', 'Джерела картки']);
+    expect([...dom.querySelectorAll('dt')].map((dt) => dt.textContent)).toEqual(['Власна назва', 'Форми слова', 'Наголос']);
+  });
+
   test('names no level and no lesson', async () => {
     const container = await AstroContainer.create({ astroConfig: { site: 'https://learn-ukrainian.github.io' } });
     const html = await container.renderToString(A1WordCardPage as never, {
@@ -194,14 +209,14 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     [
       'missing named dictionary source',
       (card: A1V9SiteCard) => {
-        card.meaning.source.table = 'unsourced';
+        card.meaning!.source.table = 'unsourced';
       },
       'meaning_source_missing',
     ],
     [
       'missing meaning definition locator',
       (card: A1V9SiteCard) => {
-        card.meaning.definition_locator = '';
+        card.meaning!.definition_locator = '';
       },
       'meaning_locator_missing',
     ],
@@ -215,14 +230,14 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     [
       'missing example passage digest',
       (card: A1V9SiteCard) => {
-        card.examples[0]!.passage.chunk_sha256 = '';
+        card.examples![0]!.passage.chunk_sha256 = '';
       },
       'example_provenance_missing',
     ],
     [
       'unapproved example review',
       (card: A1V9SiteCard) => {
-        card.examples[0]!.review.verdict = 'PENDING';
+        card.examples![0]!.review.verdict = 'PENDING';
       },
       'example_review_missing',
     ],
@@ -266,7 +281,7 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     [
       'a pointed-to meaning without its article',
       (card: A1V9SiteCard) => {
-        card.meaning.reference = { ...reference, source: { ...reference.source, id: 0 } };
+        card.meaning!.reference = { ...reference, source: { ...reference.source, id: 0 } };
       },
       'meaning_reference_source_missing',
     ],
@@ -288,7 +303,7 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
       'a marked word of another sentence',
       (card: A1V9SiteCard) => {
         markWord(card);
-        card.examples[0]!.text = 'Касирка біжить.';
+        card.examples![0]!.text = 'Касирка біжить.';
       },
       'marked_word_not_in_the_sentence',
     ],
@@ -314,6 +329,20 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
       'forms_source_missing',
     ],
     [
+      'a name whose kind has no source',
+      (card: A1V9SiteCard) => {
+        makeName(card).source = '';
+      },
+      'name_kind_source_missing',
+    ],
+    [
+      'a name whose note has no source',
+      (card: A1V9SiteCard) => {
+        makeName(card).note_source = '';
+      },
+      'name_note_source_missing',
+    ],
+    [
       'missing ULIF identity entry',
       (card: A1V9SiteCard) => {
         card.provenance.ulif_entries = [];
@@ -323,7 +352,7 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     [
       'same-family decision approval',
       (card: A1V9SiteCard) => {
-        card.provenance.decision.approved_by.family = card.provenance.decision.picked_by.family;
+        card.provenance.decision!.approved_by.family = card.provenance.decision!.picked_by.family;
       },
       'decision_provenance_missing',
     ],
@@ -342,7 +371,7 @@ describe('A1 v9 page of a spelling with several words (#15283)', () => {
     const card = structuredClone(loadA1V9SiteCards()[0]!);
     Object.assign(card, { card_id, slug, headword: slug, display_headword: slug, lesson });
     card.grammar.pos_label = pos_label;
-    Object.assign(card.meaning, { definition: `${slug}, ${pos_label}`, qualifier: '' });
+    Object.assign(card.meaning!, { definition: `${slug}, ${pos_label}`, qualifier: '' });
     return card;
   };
   const control = loadA1V9SiteCards()[0]!;

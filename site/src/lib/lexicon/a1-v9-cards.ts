@@ -132,6 +132,9 @@ export interface A1V9SiteCard {
   headword: string;
   display_headword: string;
   lesson: number | null;
+  /** A proper name has no meaning, no example and no decision, but the kind of name: a VESUM tag and a ULIF note. */
+  card_kind?: 'name';
+  name_kind?: { label: string; source: string; note?: string; note_source?: string };
   grammar: {
     pos: string | null;
     pos_label: string | null;
@@ -147,7 +150,7 @@ export interface A1V9SiteCard {
     readings: Array<{ reading: string; evidence: string[] }>;
     source_label: string;
   };
-  meaning: {
+  meaning?: {
     sense_id: string;
     number: number | string | null;
     qualifier: string;
@@ -165,7 +168,7 @@ export interface A1V9SiteCard {
     other_senses: A1V9OtherSense[];
     reference?: A1V9MeaningReference;
   };
-  examples: A1V9Example[];
+  examples?: A1V9Example[];
   forms: {
     profile: string;
     vesum_entry_ids: number[];
@@ -181,7 +184,7 @@ export interface A1V9SiteCard {
       label: string;
       sha256: string;
     }>;
-    dictionary: {
+    dictionary?: {
       table: string;
       label: string;
       id: number;
@@ -189,7 +192,7 @@ export interface A1V9SiteCard {
       partition: string;
     };
     meaning_form_link_sha256: string;
-    decision: {
+    decision?: {
       source_file: string;
       file_sha256: string;
       picked_by: { model: string; family: string; task: string };
@@ -317,7 +320,16 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
     }
   }
 
-  validateMeaningAndExamples(card);
+  if (card.card_kind === 'name') {
+    const kind = card.name_kind;
+    assertCondition(isNonEmptyString(kind?.label) && isNonEmptyString(kind.source), 'name_kind_source_missing');
+    assertCondition(
+      kind.note === undefined || (isNonEmptyString(kind.note) && isNonEmptyString(kind.note_source)),
+      'name_note_source_missing',
+    );
+  } else {
+    validateMeaningAndExamples(card);
+  }
   validateFormsAndProvenance(card);
   return card;
 }
@@ -489,6 +501,7 @@ function validateFormsAndProvenance(card: A1V9SiteCard): void {
     'ulif_source_missing',
   );
   assertCondition(isSha256(prov.meaning_form_link_sha256), 'provenance_missing');
+  if (card.card_kind === 'name') return;
   assertCondition(
     prov.decision &&
       isNonEmptyString(prov.decision.source_file) &&
