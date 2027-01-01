@@ -396,13 +396,19 @@ function validateMeaningAndExamples(card: A1V9SiteCard): void {
     );
     if (ex.passage.table === 'tatoeba') {
       assertCondition(
-        isNonEmptyString(ex.tatoeba?.contributor) && ex.tatoeba.license === TATOEBA_LICENSE,
+        isNonEmptyString(ex.tatoeba?.contributor) &&
+          ex.tatoeba.license === TATOEBA_LICENSE &&
+          ex.attribution === `Tatoeba, речення ${ex.passage.id}, ${ex.tatoeba.contributor}, ${ex.tatoeba.license}`,
         'tatoeba_credit_missing',
       );
     }
     if (ex.above_level !== undefined) validateMarkedWord(ex.text, ex.above_level);
   }
 }
+
+/** A word as the builder compares it: no stress mark, one apostrophe, small letters. */
+const bareWord = (printed: string): string =>
+  printed.replaceAll('\u0301', '').replace(/[’ʼ]/g, "'").toLowerCase();
 
 function validateMarkedWord(text: string, marked: A1V9MarkedWord): void {
   const { gloss, text_parts: parts } = marked;
@@ -418,7 +424,11 @@ function validateMarkedWord(text: string, marked: A1V9MarkedWord): void {
     assertCondition([note, target, source].every(isNonEmptyString), 'marked_word_pointer_missing');
   }
   assertCondition(
-    Array.isArray(parts) && parts.length >= 3 && parts.length % 2 === 1 && parts.join('') === text,
+    Array.isArray(parts) &&
+      parts.length >= 3 &&
+      parts.length % 2 === 1 &&
+      parts.join('') === text &&
+      parts.every((part, idx) => idx % 2 === 0 || bareWord(part) === marked.word),
     'marked_word_not_in_the_sentence',
   );
 }

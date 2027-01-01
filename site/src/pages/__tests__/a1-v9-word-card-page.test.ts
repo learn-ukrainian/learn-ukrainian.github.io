@@ -75,7 +75,8 @@ const markWord = (card: A1V9SiteCard) =>
   }).above_level;
 const fromTatoeba = (card: A1V9SiteCard) => {
   const [example] = card.examples!;
-  Object.assign(example!, { tatoeba: { ...tatoeba }, source_label: 'Tatoeba, речення 6928296, deniko, CC BY 2.0 FR' });
+  const credit = 'Tatoeba, речення 6928296, deniko, CC BY 2.0 FR';
+  Object.assign(example!, { tatoeba: { ...tatoeba }, source_label: credit, attribution: credit });
   Object.assign(example!.passage, { table: 'tatoeba', id: 6928296 });
   return example!.tatoeba!;
 };
@@ -163,6 +164,15 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
       /довідатися — див\. довідуватися\..*ВТС.*довідуватися — Одержувати.*СУМ-20/s,
     );
     expect(dom.querySelector('[data-sources-section]')!.textContent).toContain('ВТС');
+  });
+
+  test('accepts the marked word as the sentence prints it: capital, stress mark, curly apostrophe', async () => {
+    const dom = await renderCard((card) => {
+      const marked = markWord(card);
+      Object.assign(marked, { word: "з'явитися", text_parts: ['', 'З’яви́тися', ' — '] });
+      card.examples![0]!.text = 'З’яви́тися — ';
+    });
+    expect(dom.querySelector('mark')!.textContent).toBe('З’яви́тися');
   });
 
   test('credits a Tatoeba sentence with its number, contributor and licence', async () => {
@@ -308,9 +318,32 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
       'marked_word_not_in_the_sentence',
     ],
     [
+      'a mark on another word of the sentence',
+      (card: A1V9SiteCard) => {
+        markWord(card).text_parts = ['Касирка ', 'біжить', ' довідатися, в чому справа.'];
+      },
+      'marked_word_not_in_the_sentence',
+    ],
+    [
+      'a Tatoeba sentence credited to somebody else',
+      (card: A1V9SiteCard) => {
+        fromTatoeba(card).contributor = 'other';
+      },
+      'tatoeba_credit_missing',
+    ],
+    [
+      'a Tatoeba sentence with the number of another one',
+      (card: A1V9SiteCard) => {
+        fromTatoeba(card);
+        card.examples![0]!.passage.id = 1;
+      },
+      'tatoeba_credit_missing',
+    ],
+    [
       'a Tatoeba sentence without its contributor',
       (card: A1V9SiteCard) => {
         fromTatoeba(card).contributor = '';
+        card.examples![0]!.attribution = 'Tatoeba, речення 6928296, , CC BY 2.0 FR';
       },
       'tatoeba_credit_missing',
     ],
@@ -318,6 +351,7 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
       'a Tatoeba sentence under another licence',
       (card: A1V9SiteCard) => {
         fromTatoeba(card).license = 'CC0';
+        card.examples![0]!.attribution = 'Tatoeba, речення 6928296, deniko, CC0';
       },
       'tatoeba_credit_missing',
     ],
