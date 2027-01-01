@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -14,41 +15,41 @@ ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE_PATH = Path(__file__).resolve().with_name("model_cards_template.html")
 DEFAULT_CARDS = ROOT / "registry" / "atlas" / "model-cards" / "cards.json"
 MARKS = ("tp-m-rose", "tp-m-star", "tp-m-acorn", "tp-m-oak", "tp-m-flower")
+SUBPT_RE = re.compile(r"\s+(?=[абвгґ]\)\s)")
 
 
 def _fmt_forms(forms: list[dict[str, Any]]) -> str:
-    return "—" if not forms else ", ".join(escape(f.get("stressed") or f["plain"]) for f in forms)
+    if not forms:
+        return "—"
+    return ", ".join(
+        f'{escape(f.get("stressed") or f["plain"])} ({escape(f["pair"].get("stressed") or f["pair"]["plain"])})' if f.get("pair") else escape(f.get("stressed") or f["plain"])
+        for f in forms
+    )
+
+
+def _fmt_quote(ex: dict[str, Any]) -> str:
+    mk = f'<span class="mark-pill">{escape(ex["mark"])}</span>' if ex.get("mark") else ""
+    return f'<blockquote class="quote">{mk}{escape(ex["text"])}<span class="src-cite">{escape(ex["source_label"])}</span></blockquote>'
 
 
 def _render_audio(card: dict[str, Any], audio_dir: Path | None) -> str:
-    parts: list[str] = []
-    items = card.get("audio") or []
+    parts, items = [], card.get("audio") or []
     for idx, rec in enumerate(items):
         uri = rec.get("data_uri")
-        if not uri and audio_dir and rec.get("local_file"):
-            fp = audio_dir / rec["local_file"]
-            if fp.exists():
-                uri = f"data:audio/mpeg;base64,{base64.b64encode(fp.read_bytes()).decode('ascii')}"
-        if not uri:
-            continue
-        aid = f"aud-{card['id']}-{idx}"
-        lbl = f"Послухати: {rec['word']}" if len(items) > 1 else "Послухати"
-        parts.append(
-            f'<div class="audio-row"><button type="button" class="play-btn" data-audio-id="{escape(aid)}">'
-            f'&#9654; {escape(lbl)}</button><audio id="{escape(aid)}" preload="none" src="{uri}"></audio>'
-            f'<span class="audio-credit">{escape(rec["credit"])}</span></div>'
-        )
+        if not uri and audio_dir and rec.get("local_file") and (audio_dir / rec["local_file"]).exists():
+            uri = f"data:audio/mpeg;base64,{base64.b64encode((audio_dir / rec['local_file']).read_bytes()).decode('ascii')}"
+        if uri:
+            aid, lbl = f"aud-{card['id']}-{idx}", (f"Послухати: {rec['word']}" if len(items) > 1 else "Послухати")
+            parts.append(f'<div class="audio-row"><button type="button" class="play-btn" data-audio-id="{escape(aid)}">&#9654; {escape(lbl)}</button><audio id="{escape(aid)}" preload="none" src="{uri}"></audio><span class="audio-credit">{escape(rec["credit"])}</span></div>')
     return "".join(parts)
 
 
 def _render_tables(card: dict[str, Any]) -> str:
-    tables = card.get("tables") or []
-    cid = card["id"]
+    tables, cid = card.get("tables") or [], card["id"]
     if not tables:
         boxes = "".join(
-            f'<div class="note-box"><strong>{escape(n["label"])}:</strong> {escape(n.get("summary") or n.get("text", ""))}'
-            f'<span class="src-cite">{escape(n["source_label"])}</span>'
-            + (f'<blockquote class="quote">{escape(n["example"])}<span class="src-cite">{escape(n["example_source_label"])}</span></blockquote>' if n.get("example") else "")
+            f'<div class="note-box"><strong>{escape(n["label"])}:</strong> {escape(n.get("summary") or n.get("text", ""))}<span class="src-cite">{escape(n["source_label"])}</span>'
+            + (_fmt_quote({"text": n["example"], "source_label": n["example_source_label"]}) if n.get("example") else "")
             + "</div>"
             for n in (card.get("invariable_notes") or [])
         )
@@ -88,20 +89,20 @@ def _render_senses(card: dict[str, Any]) -> str:
         sub = ' class="is-sub"' if "." in num else ""
         marks = "".join(f'<span class="mark-pill">{escape(m)}</span>' for m in (s.get("marks") or []))
         xref_items = (s.get("cross_reference") or {}).get("meanings") or []
-        xref = (
-            '<div class="xref-box">'
-            + "".join(f'<p><strong>{escape(m["target"])}, знач. {escape(str(m["sense_number"]))}:</strong> {escape(m["definition"])}</p>' for m in xref_items)
-            + "</div>"
-        ) if xref_items else ""
-        exs = "".join(
-            '<blockquote class="quote">'
-            + (f'<span class="mark-pill">{escape(ex["mark"])}</span>' if ex.get("mark") else "")
-            + f'{escape(ex["text"])}<span class="src-cite">{escape(ex["source_label"])}</span></blockquote>'
-            for ex in s.get("examples", [])
-        )
+        xref = '<div class="xref-box">' + "".join(f'<p><strong>{escape(m["target"])}, знач. {escape(str(m["sense_number"]))}:</strong> {escape(m["definition"])}</p>' for m in xref_items) + "</div>" if xref_items else ""
+        parts = SUBPT_RE.split(s["definition"])
+        if len(parts) > 1:
+            by_pt: dict[str, list[str]] = {}
+            rest_ex: list[str] = []
+            for ex in s.get("examples", []):
+                (by_pt.setdefault(ex["subpoint"], []) if ex.get("subpoint") else rest_ex).append(_fmt_quote(ex))
+            lis = "".join(f'<li>{escape(pt.replace(".;", ";"))}{"".join(by_pt.get(pt[0], []))}</li>' for pt in parts[1:])
+            def_html, exs = f'<p class="sense-def">{escape(parts[0])}</p><ul class="subpts">{lis}</ul>', "".join(rest_ex)
+        else:
+            def_html, exs = f'<p class="sense-def">{escape(s["definition"])}</p>', "".join(_fmt_quote(ex) for ex in s.get("examples", []))
         syns = f'<p class="rel-line"><span class="rel-label">Синоніми:</span> {escape(", ".join(s["synonyms"]))}</p>' if s.get("synonyms") else ""
         ants = f'<p class="rel-line"><span class="rel-label">Антоніми:</span> {escape(", ".join(s["antonyms"]))}</p>' if s.get("antonyms") else ""
-        items.append(f'<li{sub}><span class="snum">{escape(num)}</span><div>{marks}<p class="sense-def">{escape(s["definition"])}</p>{xref}{exs}{syns}{ants}</div></li>')
+        items.append(f'<li{sub}><span class="snum">{escape(num)}</span><div>{marks}{def_html}{xref}{exs}{syns}{ants}</div></li>')
     return f'<section class="sec" id="senses-{card["id"]}"><h3>Значення</h3>{src_note}<ol class="sense-list">{"".join(items)}</ol></section>'
 
 
@@ -111,7 +112,12 @@ def _render_extra(card: dict[str, Any]) -> str:
     if card.get("extra_idioms"):
         tot, shown = card.get("idioms_total", len(card["extra_idioms"])), len(card["extra_idioms"])
         cnt = f'<p class="sec-note">Показано {shown} із {tot} фразеологізмів у джерелі.</p>' if (tot > shown and tot > 8 and not card.get("hide_idioms_count")) else ""
-        rows = "".join(f'<li class="idiom-item"><div class="idiom-head">{escape(i["phrase"])}</div><div>{escape(i["meaning"])}</div><span class="src-cite">{escape(i["source_label"])}</span></li>' for i in card["extra_idioms"])
+        rows = "".join(
+            f'<li class="idiom-item"><div class="idiom-head">{escape(i["phrase"])}</div>'
+            + (f'<span class="mark-pill">{escape(i["note"])}</span>' if i.get("note") else "")
+            + f'<div>{escape(i["meaning"])}</div><span class="src-cite">{escape(i["source_label"])}</span></li>'
+            for i in card["extra_idioms"]
+        )
         parts.append(f'<section class="sec" id="idioms-{cid}"><h3>Фразеологізми</h3>{cnt}<ul class="idiom-list">{rows}</ul></section>')
     for key, title in (("collocations", "Сполучуваність"), ("word_family", "Словотвірне гніздо"), ("diminutives", "Зменшено-пестливі форми")):
         vals = card.get(key) or []
@@ -124,7 +130,12 @@ def _render_extra(card: dict[str, Any]) -> str:
     for key, title in (("etymology", "Походження"), ("orthoepy_notes", "Вимова й правопис"), ("usage_notes", "Культура мови та вживання"), ("paronyms", "Пароніми")):
         notes = card.get(key) or []
         if notes:
-            boxes = "".join(f'<div class="note-box">{escape(n["text"])}<span class="src-cite">{escape(n["source_label"])}</span></div>' for n in notes)
+            boxes = "".join(
+                f'<div class="note-box">{escape(n["text"])}<span class="src-cite">{escape(n["source_label"])}</span>'
+                + (f'<div class="abbr-line"><strong>Скорочення:</strong> {escape(n["abbreviations"])}</div>' if n.get("abbreviations") else "")
+                + "</div>"
+                for n in notes
+            )
             parts.append(f'<section class="sec"><h3>{title}</h3>{boxes}</section>')
     if card.get("anna_comparison"):
         cmp = card["anna_comparison"]
@@ -179,19 +190,8 @@ def render_page(cards_data: dict[str, Any], *, only_id: str | None = None, audio
         raise ValueError(f"card_not_found:{only_id}")
     if len(cards) > 1:
         band = '<div class="band" aria-hidden="true">' + "".join(f'<svg><use href="#{m}"/></svg>' for m in MARKS) + "</div>"
-        toc_items = "".join(
-            f'<li><a href="#card-{c["id"]}"><svg aria-hidden="true"><use href="#{MARKS[i % len(MARKS)]}"/></svg>'
-            f'<span><span class="toc-word">{escape(c["display_headword"])}</span>'
-            f'<span class="toc-pos">{escape(c["pos"])}</span></span></a></li>'
-            for i, c in enumerate(cards)
-        )
-        toc = (
-            f'<section class="toc" aria-label="Зміст"><div class="toc-head"><div>'
-            f'<h1>Десять зразкових словникових карток</h1>'
-            f'<p class="toc-sub">По одному слову кожної з десяти частин мови української мови.</p></div>{band}</div>'
-            f'<ol class="toc-grid">{toc_items}</ol></section>'
-        )
-        title = "Десять зразкових словникових карток"
+        toc_items = "".join(f'<li><a href="#card-{c["id"]}"><svg aria-hidden="true"><use href="#{MARKS[i % len(MARKS)]}"/></svg><span><span class="toc-word">{escape(c["display_headword"])}</span><span class="toc-pos">{escape(c["pos"])}</span></span></a></li>' for i, c in enumerate(cards))
+        toc, title = f'<section class="toc" aria-label="Зміст"><div class="toc-head"><div><h1>Десять зразкових словникових карток</h1><p class="toc-sub">По одному слову кожної з десяти частин мови української мови.</p></div>{band}</div><ol class="toc-grid">{toc_items}</ol></section>', "Десять зразкових словникових карток"
     else:
         toc, title = "", f"{cards[0]['display_headword']} — словникова картка"
     body = "".join(render_card(c, i, audio_dir, show_back=len(cards) > 1) for i, c in enumerate(cards))

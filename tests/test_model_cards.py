@@ -75,12 +75,18 @@ def test_ac01_rejects_unattested_form_and_wrong_stress(tmp_path: Path) -> None:
     }
     assert mc.verify_forms_and_stresses(good, src, ves)["different"] == 0
 
+    # Wrong stress WITH original ulif_form_ids intact must still fail AC-01
     bad_stress = copy.deepcopy(good)
     bad_stress["cards"][0]["tables"][0]["rows"][0]["cells"][0]["forms"][0]["stressed"] = "пи́шу"
-    bad_stress["cards"][0]["tables"][0]["rows"][0]["cells"][0]["forms"][0]["ulif_form_ids"] = []
     res_stress = mc.verify_forms_and_stresses(bad_stress, src, ves)
     assert res_stress["different"] == 1
-    assert res_stress["errors"][0]["reason"] == "ulif_stress_unattested"
+    assert "ulif_stress_mismatch" in res_stress["errors"][0]["reason"]
+
+    # Missing stress on polysyllabic form WITH original ulif_form_ids intact must fail AC-01
+    missing_stress = copy.deepcopy(good)
+    missing_stress["cards"][0]["headword_forms"][0]["stressed"] = "писати"
+    res_miss = mc.verify_forms_and_stresses(missing_stress, src, ves)
+    assert res_miss["different"] == 1
 
     bad_form = copy.deepcopy(good)
     bad_form["cards"][0]["headword_forms"][0]["plain"] = "писатии"
@@ -93,7 +99,7 @@ def test_ac02_rejects_fabricated_definition_and_missing_qualifier(tmp_path: Path
     src, _ = _make_mini_stores(tmp_path)
     built = tmp_path / "built.jsonl"
     built.write_text(
-        json.dumps({"headword": "писати", "senses": [{"sense_id": "s1", "qualifier": "перен.", "qualifier_locator": "sum20_mirror_articles:85858 [0:6]"}]}, ensure_ascii=False) + "\n",
+        json.dumps({"headword": "писати", "senses": [{"sense_id": "s1", "qualifier": "перен.", "plural_only": True, "qualifier_locator": "sum20_mirror_articles:85858 [0:6]"}]}, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     good: dict[str, Any] = {
@@ -101,7 +107,7 @@ def test_ac02_rejects_fabricated_definition_and_missing_qualifier(tmp_path: Path
             "id": "pysaty",
             "headword_forms": [{"plain": "писати"}],
             "senses": [{
-                "number": "1", "sense_id": "s1", "marks": ["переносно"],
+                "number": "1", "sense_id": "s1", "marks": ["переносно", "тільки в множині"],
                 "definition": "Зображувати графічні знаки.", "source_locator": "sum20_mirror_articles:85858",
                 "examples": [{"text": "Ти пишеш слова ручкою.", "source_locator": "textbooks:1"}],
             }],
@@ -109,19 +115,19 @@ def test_ac02_rejects_fabricated_definition_and_missing_qualifier(tmp_path: Path
     }
     ok = mc.verify_texts(good, src, None, None, {}, {}, built_path=built)
     assert ok["different"] == 0
-    assert ok["qualifiers_in_input"] == 1 and ok["qualifiers_on_page"] == 1
+    assert ok["qualifiers_in_input"] == 2 and ok["qualifiers_on_page"] == 2
 
     # Fabricated sentence must fail AC-02
     bad_sent = copy.deepcopy(good)
     bad_sent["cards"][0]["senses"][0]["examples"][0]["text"] = "Вигадане речення без джерела."
     assert mc.verify_texts(bad_sent, src, None, None, {}, {}, built_path=built)["different"] == 1
 
-    # Dropped qualifier must fail AC-02
+    # Partial qualifier loss (dropping plural_only while keeping another mark) must fail AC-02
     bad_qual = copy.deepcopy(good)
-    bad_qual["cards"][0]["senses"][0]["marks"] = []
+    bad_qual["cards"][0]["senses"][0]["marks"] = ["переносно"]
     res_q = mc.verify_texts(bad_qual, src, None, None, {}, {}, built_path=built)
     assert res_q["different"] == 1
-    assert res_q["qualifiers_on_page"] == 0
+    assert res_q["qualifiers_on_page"] == 1
 
     # Merged two-source quotation must fail AC-02
     bad_merged = copy.deepcopy(good)

@@ -347,9 +347,9 @@
           "source_locator": "slovnyk_me_entries:1958",
           "examples": [
             {
-              "text": "О котрі́й ви вече́ряєте в бу́дні дні?",
-              "source_locator": "textbook_sections:6541",
-              "source_label": "Анна Огойко, «500 українських дієслів», № 25"
+              "text": "До лікарні не впустили. День відвідування — завтра",
+              "source_locator": "slovnyk_me_entries:44632",
+              "source_label": "Є. Кравченко (Словник синонімів української мови, УМІФ)"
             }
           ],
           "synonyms": [
@@ -409,15 +409,16 @@
           "number": "4.1",
           "sense_id": "s4.1",
           "marks": [
+            "тільки в множині",
             "у сполученні з присвійним займенником (чиї)"
           ],
           "definition": "Життя.",
           "source_locator": "slovnyk_me_entries:1958",
           "examples": [
             {
-              "text": "Франко, як кажуть, «запатентував» відкриття, але «впровадити», зреалізувати його повністю не встиг, хоча й працював над літописом до останніх днів свого життя.",
-              "source_locator": "literary_texts:66638",
-              "source_label": "«Літопис руський» (передмова, 1990)"
+              "text": "А потім Кларіс зникла, і без неї його дні стали якимись порожніми.",
+              "source_locator": "textbook_sections:38274",
+              "source_label": "Ю. Ковбасенко, «Зарубіжна література», 9 клас, 2026"
             }
           ],
           "synonyms": [
@@ -469,13 +470,15 @@
           "phrase": "чо́рний день",
           "meaning": "Дуже важкий час, сповнений неприємних клопотів, страждань, нужди і т.ін.",
           "source_locator": "ulif_idioms:чорний день",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "для кого-чого і без додатка"
         },
         {
           "phrase": "як день",
           "meaning": "Цілком, абсолютно.",
           "source_locator": "ulif_idioms:як день",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "зі сл. я́сно і под"
         }
       ],
       "idioms_total": 108,
@@ -552,7 +555,8 @@
           "text": "псл. dьnь «день»; — походить з іє. *di-n- «ясний, блискучий», що є суфіксальним поширенням слабкого ступеня кореня *dei- «ясніти, блищати», представленого в лит. dienà «день», лтс. diena, прус. deinan (зн. в.) «тс.»; […] іє. *dei-/di- з іншими суфіксами (-eu-, -u- і т. д.) засвідчене в назвах неба та богів: дінд. dyāuḥ «небо», лат. deus «бог», […] а також у кімр. dyw «день», псл. diviti sę, укр. диви́тися.",
           "source_locator": "esum_scan:2:34",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 2, с. 34",
-          "scan_url": "https://archive.org/download/etslukrmov2/page/n33.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov2/page/n33.jpg",
+          "abbreviations": "псл. — праслов’янська мова; іє. — індоєвропейська прамова; укр. — українська мова; лат. — латинська мова; лит. — литовська мова; лтс. — латиська мова; прус. — давньопрусська мова; дінд. — давньоіндійська (санскрит); кімр. — кімрська (валлійська) мова; зн. в. — знахідний відмінок; тс. — те саме; і т. д. — і так далі"
         }
       ],
       "orthoepy_notes": [],
@@ -1239,12 +1243,12 @@
             }
           ],
           "synonyms": [
-            "безме́жний",
-            "безконе́чний",
-            "безкра́йній",
-            "нескінче́нний",
-            "неогля́дний",
-            "неося́жний"
+            "безме́жний (про простір)",
+            "безконе́чний (про простір)",
+            "безкра́йній (про простір)",
+            "нескінче́нний (про простір)",
+            "неогля́дний (про простір)",
+            "неося́жний (про простір)"
           ],
           "antonyms": []
         },
@@ -1451,8 +1455,6 @@
           ],
           "synonyms": [
             "висо́кий",
-            "благоро́дний",
-            "святи́й",
             "істори́чний",
             "епоха́льний"
           ],
@@ -1567,13 +1569,15 @@
           "phrase": "вели́кий пан",
           "meaning": "Поважна особа, яка має великий вплив і з якою треба рахуватися.",
           "source_locator": "ulif_idioms:великий пан",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "заст., перев. ірон"
         },
         {
           "phrase": "о́чі вели́кі",
           "meaning": "Хтось занадто цікавий (перев. до чужих справ); безцеремонний.",
           "source_locator": "ulif_idioms:очі великі",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "в кого"
         },
         {
           "phrase": "вели́ка різни́ця",
@@ -1585,7 +1589,8 @@
           "phrase": "вели́ке се́рце",
           "meaning": "Хто-небудь дуже добрий, чуйний, здатний пройматися чиїмись переживаннями, горем.",
           "source_locator": "ulif_idioms:велике серце",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "у кого"
         }
       ],
       "idioms_total": 35,
@@ -1678,7 +1683,8 @@
           "text": "псл. *velьjь «міцний, сильний, могутній», velikъ; — споріднене з тох. А wäl «князь, цар», […] лат. valēre «бути сильним», validus «сильний» і, можливо, з укр. велі́ти, во́ля; velikъ вважається формою займенникового походження, як і kolikъ, tolikъ, jelikъ, або пояснюється як утворення за аналогією до висо́кий, глибо́кий, дале́кий, широ́кий, тобто прикметників, що означають розміри.",
           "source_locator": "esum_scan:1:346-347",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 1, с. 346-347",
-          "scan_url": "https://archive.org/download/etslukrmov1/page/n345.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov1/page/n345.jpg",
+          "abbreviations": "псл. — праслов’янська мова; укр. — українська мова; лат. — латинська мова; тох. А — тохарська А мова"
         }
       ],
       "orthoepy_notes": [],
@@ -2221,14 +2227,15 @@
           "source_locator": "sum20_mirror_articles:73393",
           "examples": [
             {
-              "text": "Вона́ годува́ла до́ньку грудьми́ оди́н рік.",
-              "source_locator": "textbook_sections:6619",
-              "source_label": "Анна Огойко, «500 українських дієслів», № 103"
+              "text": "До одного додати два",
+              "mark": "словосполучення",
+              "source_locator": "sum20_mirror_articles:73393",
+              "source_label": "СУМ-20"
             },
             {
-              "text": "У братів був один кінь.",
-              "source_locator": "literary_texts:45242",
-              "source_label": "Майк Йогансен, «Кос Чагил на Ембі»"
+              "text": "Багато ж тих корінців – страх як багато. Один, два, три... десять, ціла жменя, ціла купа...",
+              "source_locator": "sum20_mirror_articles:73393",
+              "source_label": "М. Коцюбинський"
             }
           ],
           "synonyms": [],
@@ -2242,14 +2249,19 @@
           "source_locator": "sum20_mirror_articles:73393",
           "examples": [
             {
+              "text": "Вона́ годува́ла до́ньку грудьми́ оди́н рік.",
+              "source_locator": "textbook_sections:6619",
+              "source_label": "Анна Огойко, «500 українських дієслів», № 103"
+            },
+            {
+              "text": "У братів був один кінь.",
+              "source_locator": "literary_texts:45242",
+              "source_label": "Майк Йогансен, «Кос Чагил на Ембі»"
+            },
+            {
               "text": "Репута́ція втрача́ється оди́н раз.",
               "source_locator": "textbook_sections:6612",
               "source_label": "Анна Огойко, «500 українських дієслів», № 96"
-            },
-            {
-              "text": "Багато ж тих корінців – страх як багато. Один, два, три... десять, ціла жменя, ціла купа...",
-              "source_locator": "sum20_mirror_articles:73393",
-              "source_label": "М. Коцюбинський"
             }
           ],
           "synonyms": [],
@@ -2347,7 +2359,7 @@
               {
                 "target": "одинак",
                 "sense_number": 2,
-                "definition": "Той, хто не має сім'ї, рідних;",
+                "definition": "Той, хто не має сім'ї, рідних",
                 "definition_locator": "sum20_mirror_articles:73404 [562:592]",
                 "source_label": "СУМ-20"
               }
@@ -2518,11 +2530,6 @@
           "source_locator": "sum20_mirror_articles:73393",
           "examples": [
             {
-              "text": "Це оди́н із його́ найбі́льш обгово́рюваних до́писів.",
-              "source_locator": "textbook_sections:6792",
-              "source_label": "Анна Огойко, «500 українських дієслів», № 276"
-            },
-            {
               "text": "Серед пасіки десь взялася кавуняча огудина .. і побігла до одного вулика довгою зеленою стежкою",
               "source_locator": "sum20_mirror_articles:73393",
               "source_label": "І. Нечуй-Левицький"
@@ -2628,13 +2635,15 @@
           "phrase": "до о́дного",
           "meaning": "Без винятку, абсолютно всі.",
           "source_locator": "ulif_idioms:до одного",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "перев. зі сл. всі"
         },
         {
           "phrase": "не оди́н",
           "meaning": "Значна кількість кого-, чого-небудь; багато.",
           "source_locator": "ulif_idioms:не один",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кого, чого"
         },
         {
           "phrase": "одне́ сло́во",
@@ -2646,7 +2655,8 @@
           "phrase": "як оди́н",
           "meaning": "Одностайно, дружно.",
           "source_locator": "ulif_idioms:як один",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "перев. з дієсл"
         },
         {
           "phrase": "одни́м сло́вом",
@@ -2658,13 +2668,15 @@
           "phrase": "в одну́ мить",
           "meaning": "Дуже швидко, миттєво.",
           "source_locator": "ulif_idioms:в одну мить",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "перев. з дієсл"
         },
         {
           "phrase": "в одне́",
           "meaning": "Одностайно, дружно і т.ін.",
           "source_locator": "ulif_idioms:в одне",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "зі сл. запевня́ти і под"
         }
       ],
       "idioms_total": 270,
@@ -2745,7 +2757,8 @@
           "text": "псл. *edinъ, *edьnъ, складне утворення з елементів *ed- і *inъ (*inь); — псл. *ed- походить від індоєвропейської займенникової основи *e-, що виступає в лат. ecce «он», […] псл. *inъ виступає в укр. інший, […] споріднених з лат. ūnus < oinos «один», […] лит. víenas «один», […] що зводяться до іє. *oi-nos.",
           "source_locator": "esum_scan:4:159",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 4, с. 159",
-          "scan_url": "https://archive.org/download/etslukrmov4/page/n158.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov4/page/n158.jpg",
+          "abbreviations": "псл. — праслов’янська мова; іє. — індоєвропейська прамова; укр. — українська мова; лат. — латинська мова; лит. — литовська мова"
         }
       ],
       "orthoepy_notes": [
@@ -2874,16 +2887,16 @@
                       "stressed": "весь",
                       "origin": "vesum",
                       "vesum_form_id": 650247,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "увесь",
-                      "stressed": "уве́сь",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184272,
-                      "ulif_form_ids": [
-                        4225308
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "увесь",
+                        "stressed": "уве́сь",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184272,
+                        "ulif_form_ids": [
+                          4225308
+                        ]
+                      }
                     }
                   ]
                 },
@@ -2894,16 +2907,16 @@
                       "stressed": "вся",
                       "origin": "vesum",
                       "vesum_form_id": 650255,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "уся",
-                      "stressed": "уся́",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184282,
-                      "ulif_form_ids": [
-                        4225309
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "уся",
+                        "stressed": "уся́",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184282,
+                        "ulif_form_ids": [
+                          4225309
+                        ]
+                      }
                     }
                   ]
                 },
@@ -2914,16 +2927,16 @@
                       "stressed": "все",
                       "origin": "vesum",
                       "vesum_form_id": 650263,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усе",
-                      "stressed": "усе́",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184292,
-                      "ulif_form_ids": [
-                        4225310
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усе",
+                        "stressed": "усе́",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184292,
+                        "ulif_form_ids": [
+                          4225310
+                        ]
+                      }
                     }
                   ]
                 }
@@ -2941,16 +2954,16 @@
                       "vesum_form_id": 650248,
                       "ulif_form_ids": [
                         449036
-                      ]
-                    },
-                    {
-                      "plain": "усього",
-                      "stressed": "усьо́го",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184273,
-                      "ulif_form_ids": [
-                        4225312
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усього",
+                        "stressed": "усьо́го",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184273,
+                        "ulif_form_ids": [
+                          4225312
+                        ]
+                      }
                     }
                   ]
                 },
@@ -2963,16 +2976,16 @@
                       "vesum_form_id": 650256,
                       "ulif_form_ids": [
                         449037
-                      ]
-                    },
-                    {
-                      "plain": "усієї",
-                      "stressed": "усіє́ї",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184284,
-                      "ulif_form_ids": [
-                        4225313
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усієї",
+                        "stressed": "усіє́ї",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184284,
+                        "ulif_form_ids": [
+                          4225313
+                        ]
+                      }
                     }
                   ]
                 },
@@ -2985,16 +2998,16 @@
                       "vesum_form_id": 650264,
                       "ulif_form_ids": [
                         449038
-                      ]
-                    },
-                    {
-                      "plain": "усього",
-                      "stressed": "усьо́го",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184273,
-                      "ulif_form_ids": [
-                        4225314
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усього",
+                        "stressed": "усьо́го",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184273,
+                        "ulif_form_ids": [
+                          4225314
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3012,16 +3025,16 @@
                       "vesum_form_id": 650249,
                       "ulif_form_ids": [
                         449040
-                      ]
-                    },
-                    {
-                      "plain": "усьому",
-                      "stressed": "усьо́му",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184274,
-                      "ulif_form_ids": [
-                        4225316
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усьому",
+                        "stressed": "усьо́му",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184274,
+                        "ulif_form_ids": [
+                          4225316
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3032,16 +3045,16 @@
                       "stressed": "всій",
                       "origin": "vesum",
                       "vesum_form_id": 650259,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усій",
-                      "stressed": "усі́й",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184287,
-                      "ulif_form_ids": [
-                        4225317
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усій",
+                        "stressed": "усі́й",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184287,
+                        "ulif_form_ids": [
+                          4225317
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3054,16 +3067,16 @@
                       "vesum_form_id": 650265,
                       "ulif_form_ids": [
                         449042
-                      ]
-                    },
-                    {
-                      "plain": "усьому",
-                      "stressed": "усьо́му",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184274,
-                      "ulif_form_ids": [
-                        4225318
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усьому",
+                        "stressed": "усьо́му",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184274,
+                        "ulif_form_ids": [
+                          4225318
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3081,32 +3094,32 @@
                       "vesum_form_id": 650250,
                       "ulif_form_ids": [
                         449045
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усього",
+                        "stressed": "усьо́го",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184273,
+                        "ulif_form_ids": [
+                          4225321
+                        ]
+                      }
                     },
                     {
                       "plain": "весь",
                       "stressed": "весь",
                       "origin": "vesum",
                       "vesum_form_id": 650251,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "увесь",
-                      "stressed": "уве́сь",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184272,
-                      "ulif_form_ids": [
-                        4225320
-                      ]
-                    },
-                    {
-                      "plain": "усього",
-                      "stressed": "усьо́го",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184273,
-                      "ulif_form_ids": [
-                        4225321
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "увесь",
+                        "stressed": "уве́сь",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184272,
+                        "ulif_form_ids": [
+                          4225320
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3117,16 +3130,16 @@
                       "stressed": "всю",
                       "origin": "vesum",
                       "vesum_form_id": 650260,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усю",
-                      "stressed": "усю́",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184288,
-                      "ulif_form_ids": [
-                        4225322
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усю",
+                        "stressed": "усю́",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184288,
+                        "ulif_form_ids": [
+                          4225322
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3137,16 +3150,16 @@
                       "stressed": "все",
                       "origin": "vesum",
                       "vesum_form_id": 650266,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усе",
-                      "stressed": "усе́",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184292,
-                      "ulif_form_ids": [
-                        4225323
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усе",
+                        "stressed": "усе́",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184292,
+                        "ulif_form_ids": [
+                          4225323
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3162,16 +3175,16 @@
                       "stressed": "всім",
                       "origin": "vesum",
                       "vesum_form_id": 650252,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усім",
-                      "stressed": "усі́м",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184277,
-                      "ulif_form_ids": [
-                        4225326
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усім",
+                        "stressed": "усі́м",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184277,
+                        "ulif_form_ids": [
+                          4225326
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3184,16 +3197,16 @@
                       "vesum_form_id": 650261,
                       "ulif_form_ids": [
                         449051
-                      ]
-                    },
-                    {
-                      "plain": "усією",
-                      "stressed": "усіє́ю",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184290,
-                      "ulif_form_ids": [
-                        4225327
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усією",
+                        "stressed": "усіє́ю",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184290,
+                        "ulif_form_ids": [
+                          4225327
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3204,16 +3217,16 @@
                       "stressed": "всім",
                       "origin": "vesum",
                       "vesum_form_id": 650267,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усім",
-                      "stressed": "усі́м",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184277,
-                      "ulif_form_ids": [
-                        4225328
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усім",
+                        "stressed": "усі́м",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184277,
+                        "ulif_form_ids": [
+                          4225328
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3229,7 +3242,16 @@
                       "stressed": "всім",
                       "origin": "vesum",
                       "vesum_form_id": 650253,
-                      "ulif_form_ids": []
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усім",
+                        "stressed": "усі́м",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184277,
+                        "ulif_form_ids": [
+                          4225331
+                        ]
+                      }
                     },
                     {
                       "plain": "всьому",
@@ -3238,25 +3260,16 @@
                       "vesum_form_id": 650254,
                       "ulif_form_ids": [
                         449054
-                      ]
-                    },
-                    {
-                      "plain": "усьому",
-                      "stressed": "усьо́му",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184274,
-                      "ulif_form_ids": [
-                        4225330
-                      ]
-                    },
-                    {
-                      "plain": "усім",
-                      "stressed": "усі́м",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184277,
-                      "ulif_form_ids": [
-                        4225331
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усьому",
+                        "stressed": "усьо́му",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184274,
+                        "ulif_form_ids": [
+                          4225330
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3267,16 +3280,16 @@
                       "stressed": "всій",
                       "origin": "vesum",
                       "vesum_form_id": 650262,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усій",
-                      "stressed": "усі́й",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184287,
-                      "ulif_form_ids": [
-                        4225332
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усій",
+                        "stressed": "усі́й",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184287,
+                        "ulif_form_ids": [
+                          4225332
+                        ]
+                      }
                     }
                   ]
                 },
@@ -3287,7 +3300,16 @@
                       "stressed": "всім",
                       "origin": "vesum",
                       "vesum_form_id": 650268,
-                      "ulif_form_ids": []
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усім",
+                        "stressed": "усі́м",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184277,
+                        "ulif_form_ids": [
+                          4225334
+                        ]
+                      }
                     },
                     {
                       "plain": "всьому",
@@ -3296,25 +3318,16 @@
                       "vesum_form_id": 650269,
                       "ulif_form_ids": [
                         449057
-                      ]
-                    },
-                    {
-                      "plain": "усьому",
-                      "stressed": "усьо́му",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184274,
-                      "ulif_form_ids": [
-                        4225333
-                      ]
-                    },
-                    {
-                      "plain": "усім",
-                      "stressed": "усі́м",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184277,
-                      "ulif_form_ids": [
-                        4225334
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усьому",
+                        "stressed": "усьо́му",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184274,
+                        "ulif_form_ids": [
+                          4225333
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3339,16 +3352,16 @@
                       "stressed": "всі",
                       "origin": "vesum",
                       "vesum_form_id": 650270,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усі",
-                      "stressed": "усі́",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184303,
-                      "ulif_form_ids": [
-                        4225311
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усі",
+                        "stressed": "усі́",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184303,
+                        "ulif_form_ids": [
+                          4225311
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3364,16 +3377,16 @@
                       "stressed": "всіх",
                       "origin": "vesum",
                       "vesum_form_id": 650271,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усіх",
-                      "stressed": "усі́х",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184305,
-                      "ulif_form_ids": [
-                        4225315
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усіх",
+                        "stressed": "усі́х",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184305,
+                        "ulif_form_ids": [
+                          4225315
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3389,16 +3402,16 @@
                       "stressed": "всім",
                       "origin": "vesum",
                       "vesum_form_id": 650272,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усім",
-                      "stressed": "усі́м",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184277,
-                      "ulif_form_ids": [
-                        4225319
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усім",
+                        "stressed": "усі́м",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184277,
+                        "ulif_form_ids": [
+                          4225319
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3414,32 +3427,32 @@
                       "stressed": "всіх",
                       "origin": "vesum",
                       "vesum_form_id": 650273,
-                      "ulif_form_ids": []
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усіх",
+                        "stressed": "усі́х",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184305,
+                        "ulif_form_ids": [
+                          4225325
+                        ]
+                      }
                     },
                     {
                       "plain": "всі",
                       "stressed": "всі",
                       "origin": "vesum",
                       "vesum_form_id": 650274,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усі",
-                      "stressed": "усі́",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184303,
-                      "ulif_form_ids": [
-                        4225324
-                      ]
-                    },
-                    {
-                      "plain": "усіх",
-                      "stressed": "усі́х",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184305,
-                      "ulif_form_ids": [
-                        4225325
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усі",
+                        "stressed": "усі́",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184303,
+                        "ulif_form_ids": [
+                          4225324
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3457,16 +3470,16 @@
                       "vesum_form_id": 650275,
                       "ulif_form_ids": [
                         449053
-                      ]
-                    },
-                    {
-                      "plain": "усіма",
-                      "stressed": "усіма́",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184313,
-                      "ulif_form_ids": [
-                        4225329
-                      ]
+                      ],
+                      "pair": {
+                        "plain": "усіма",
+                        "stressed": "усіма́",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184313,
+                        "ulif_form_ids": [
+                          4225329
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3482,16 +3495,16 @@
                       "stressed": "всіх",
                       "origin": "vesum",
                       "vesum_form_id": 650276,
-                      "ulif_form_ids": []
-                    },
-                    {
-                      "plain": "усіх",
-                      "stressed": "усі́х",
-                      "origin": "vesum",
-                      "vesum_form_id": 6184305,
-                      "ulif_form_ids": [
-                        4225335
-                      ]
+                      "ulif_form_ids": [],
+                      "pair": {
+                        "plain": "усіх",
+                        "stressed": "усі́х",
+                        "origin": "vesum",
+                        "vesum_form_id": 6184305,
+                        "ulif_form_ids": [
+                          4225335
+                        ]
+                      }
                     }
                   ]
                 }
@@ -3620,7 +3633,7 @@
           "number": "2",
           "sense_id": "s2",
           "marks": [
-            "у значенні іменника (все, середній рід)"
+            "у значенні іменника (все, всього́, середній рід; у СУМ-20 наголос іменникового вживання відрізняється від займенникового всьо́го)"
           ],
           "definition": "Вичерпне охоплення, сукупність предметів, явищ, дій, понять; те, що є, без винятку.",
           "source_locator": "sum20_mirror_articles:13463",
@@ -3705,7 +3718,8 @@
           "phrase": "на всі бо́ки",
           "meaning": "Дуже сильно, всіляко.",
           "source_locator": "ulif_idioms:на всі боки",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "зі сл. ла́яти, сла́вити, хвали́ти і т.ін"
         },
         {
           "phrase": "по всьо́му сві́ту",
@@ -3717,7 +3731,8 @@
           "phrase": "на весь світ",
           "meaning": "Несамовито.",
           "source_locator": "ulif_idioms:на весь світ",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "зі сл. крича́ти і под"
         },
         {
           "phrase": "на всю ха́ту",
@@ -3729,7 +3744,8 @@
           "phrase": "всім се́рцем",
           "meaning": "Щиро, гаряче.",
           "source_locator": "ulif_idioms:всім серцем",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "зі сл. люби́ти і под"
         },
         {
           "phrase": "по всіх усю́дах",
@@ -3741,7 +3757,8 @@
           "phrase": "на весь го́лос",
           "meaning": "Дуже голосно, з усієї сили.",
           "source_locator": "ulif_idioms:на весь голос",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "зі сл. крича́ти, співа́ти і т.ін"
         }
       ],
       "idioms_total": 148,
@@ -3799,7 +3816,8 @@
           "text": "псл. vьsь < *vьxъ; — споріднене з лит. vìsas «весь, цілий», лтс. viss, прус. wissa- «тс.», дінд. víṣu «в різні (в усі) боки», ví- «роз-, в усі боки», víśva «кожний, весь», ав. дперс. vispa- «тс.»; іє. *u̯i (*du̯i) «два».",
           "source_locator": "esum_scan:1:365",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 1, с. 365",
-          "scan_url": "https://archive.org/download/etslukrmov1/page/n364.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov1/page/n364.jpg",
+          "abbreviations": "псл. — праслов’янська мова; іє. — індоєвропейська прамова; лит. — литовська мова; лтс. — латиська мова; прус. — давньопрусська мова; дінд. — давньоіндійська (санскрит); ав. — авестійська мова; дперс. — давньоперська мова; тс. — те саме"
         }
       ],
       "orthoepy_notes": [
@@ -5317,11 +5335,13 @@
           "examples": [
             {
               "text": "Писати крейдою",
+              "mark": "словосполучення",
               "source_locator": "sum20_mirror_articles:85858",
               "source_label": "СУМ-20"
             },
             {
               "text": "Писати олівцем",
+              "mark": "словосполучення",
               "source_locator": "sum20_mirror_articles:85858",
               "source_label": "СУМ-20"
             },
@@ -5360,6 +5380,7 @@
           "examples": [
             {
               "text": "Писати текст кирилицею",
+              "mark": "словосполучення",
               "source_locator": "sum20_mirror_articles:85858",
               "source_label": "СУМ-20"
             }
@@ -5392,6 +5413,7 @@
           "examples": [
             {
               "text": "Писати нотні знаки",
+              "mark": "словосполучення",
               "source_locator": "sum20_mirror_articles:85858",
               "source_label": "СУМ-20"
             },
@@ -5485,11 +5507,6 @@
               "text": "Я напишу́ йому́ на електро́нну адре́су.",
               "source_locator": "textbook_sections:6829",
               "source_label": "Анна Огойко, «500 українських дієслів», № 313"
-            },
-            {
-              "text": "Пиші́ть листи́ і надсила́йте вча́сно",
-              "source_locator": "textbook_sections:6829",
-              "source_label": "Ліна Костенко (Анна Огойко, «500 українських дієслів», № 313)"
             },
             {
               "text": "Щось мене забули Шраг і Шрамченко, я до них писав.., а вони не одповідають",
@@ -5692,6 +5709,7 @@
           "examples": [
             {
               "text": "Писати в армію.",
+              "mark": "словосполучення",
               "source_locator": "sum20_mirror_articles:85858",
               "source_label": "СУМ-20"
             }
@@ -5723,31 +5741,36 @@
           "phrase": "на роду́ напи́сано",
           "meaning": "Кому-небудь судилося щось заздалегідь або від народження.",
           "source_locator": "ulif_idioms:на роду написано",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кому і без додатка"
         },
         {
           "phrase": "на ло́бі напи́сано",
           "meaning": "Відразу видно, помітно що-небудь із зовнішнього вигляду когось.",
           "source_locator": "ulif_idioms:на лобі написано",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "у кого"
         },
         {
           "phrase": "як на доло́ні напи́сано",
           "meaning": "Відразу зрозуміло, помітно.",
           "source_locator": "ulif_idioms:як на долоні написано",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кому"
         },
         {
           "phrase": "і ні сказа́ти, і ні написа́ти",
           "meaning": "Надзвичайно гарний, вродливий; чудовий.",
           "source_locator": "ulif_idioms:і ні сказати, і ні написати",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "перев. з словосп. таки́й, що; так, що, фольк"
         },
         {
           "phrase": "писа́ти кре́нделі нога́ми",
           "meaning": "Іти нетвердою ходою, хитаючись, плутаючи ногами (про п'яного).",
           "source_locator": "ulif_idioms:писати кренделі ногами",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "жарт"
         },
         {
           "phrase": "ви́лами пи́сано",
@@ -5873,7 +5896,8 @@
           "text": "псл. pьsati, пов’язане з pьstrъ «перістий»; — споріднене з лит. piẽšti «малювати», […] лат. pingere «малювати», гр. ποικίλος «перістий»; іє. *pei̯k̑-, *pik̑- «прикрашати, робити строкатим»; відбулося перенесення значення від «малювати, пестрити, фарбувати» (яке зберігається в переважній більшості слов’янських мов, напр. укр. пи́санка «крашанка» та ін.) до «писати».",
           "source_locator": "esum_scan:4:375-376",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 4, с. 375-376",
-          "scan_url": "https://archive.org/download/etslukrmov4/page/n375.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov4/page/n375.jpg",
+          "abbreviations": "псл. — праслов’янська мова; іє. — індоєвропейська прамова; укр. — українська мова; лат. — латинська мова; гр. — давньогрецька мова; лит. — литовська мова; напр. — наприклад; та ін. — та інші"
         }
       ],
       "orthoepy_notes": [],
@@ -5960,8 +5984,8 @@
               },
               {
                 "item": "Усі інші форми та наголоси",
-                "ours": "Теперішній, минулий, майбутній, умовний, наказовий, пасивний дієприкметник (пи́саний | напи́саний), дієприслівники (пи́шучи, писа́вши | написа́вши), безособові форми (пи́сано | напи́сано), особові підписи «він (я, ти)», «вона (я, ти)», «вони (ми, ви)».",
-                "anna": "Повний збіг усіх форм, наголосів і підписів осіб (підтверджено УМІФ і ВЕСУМ)."
+                "ours": "Теперішній, минулий і майбутній часи; умовний і наказовий способи; пасивний дієприкметник (пи́саний | напи́саний), дієприслівники (пи́шучи, писа́вши | написа́вши), безособові форми (пи́сано | напи́сано), позначення осіб «він (я, ти)», «вона (я, ти)», «вони (ми, ви)».",
+                "anna": "Повний збіг усіх форм, наголосів і позначень осіб (підтверджено УМІФ і ВЕСУМ)."
               }
             ]
           }
@@ -6181,11 +6205,6 @@
           "definition": "Не повною мірою, не до кінця, не зовсім, мало.",
           "source_locator": "sum20_mirror_articles:88368",
           "examples": [
-            {
-              "text": "Він пога́но сприйма́є кри́тику.",
-              "source_locator": "textbook_sections:6960",
-              "source_label": "Анна Огойко, «500 українських дієслів», № 444"
-            },
             {
               "text": "Люди з .. погано схованою цікавістю поглядають на чужинця",
               "source_locator": "sum20_mirror_articles:88368",
@@ -6409,7 +6428,8 @@
           "text": "давнє запозичення з латинської мови; лат. pāgānus «сільський; селянський, простий, неосвічений; язичницький» є похідним від pāgus «сільська громада, село; сільське населення; область, район, округ» […] розвиток значень типу «брудний, бридкий; забруднювати, неславити, безчестити, псувати» були підтримані на слов’янському мовному ґрунті фонетично близькими власне слов’янськими утвореннями, пов’язаними з псл. gana «образа», ganiti «докоряти», укр. га́на «осуд, ганьба, сором», га́нити «гудити; докоряти, лаяти».",
           "source_locator": "esum_scan:4:472",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 4, с. 472",
-          "scan_url": "https://archive.org/download/etslukrmov4/page/n471.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov4/page/n471.jpg",
+          "abbreviations": "псл. — праслов’янська мова; укр. — українська мова; лат. — латинська мова"
         }
       ],
       "orthoepy_notes": [],
@@ -6463,27 +6483,28 @@
       ],
       "head_meanings": [
         {
-          "text": "Уживається для позначення: а) розташування, перебування і…",
+          "text": "… розташування, перебування і т. ін. на деякій…",
           "source_locator": "slovnyk_me_entries:8355"
         },
         {
-          "text": "Уживається для позначення: а) стикання кого-, чого-небудь…",
+          "text": "… стикання кого-, чого-небудь із кимсь, чимсь під…",
           "source_locator": "slovnyk_me_entries:8355"
         },
         {
-          "text": "Уживається для позначення: а) розташування у безпосередній…",
+          "text": "… розташування у безпосередній близькості від кого-, чого-небудь…",
           "source_locator": "slovnyk_me_entries:8355"
         }
       ],
-      "meanings_source_label": "Тлумачення за Великим тлумачним словником сучасної української мови (ВТС).",
+      "meanings_source_label": "Тлумачення за Великим тлумачним словником сучасної української мови (ВТС); стилістичні позначки застарілого вживання звірено за СУМ-20.",
       "grammar_summary": "незмінюване слово; непохідний прийменник просторових, об'єктних і часових відношень",
       "variants": [
         {
           "plain": "переді",
-          "stressed": "переді",
+          "stressed": "пе́реді",
           "origin": "vesum",
           "vesum_form_id": 4194663,
-          "ulif_form_ids": []
+          "ulif_form_ids": [],
+          "stress_source": "sum20_mirror_articles:81714"
         },
         {
           "plain": "передо",
@@ -6515,11 +6536,11 @@
         },
         {
           "label": "Місце в реченні",
-          "summary": "стоїть перед іменником чи займенником; перед формою «мною» має варіанти «переді», «пе́редо»",
+          "summary": "стоїть перед іменником чи займенником; перед формою «мною» має варіанти «пе́реді», «пе́редо»",
           "source_label": "СУМ-20",
-          "example": "Вийняв із шапки гроші та й положив старому перед очі.",
-          "example_source_locator": "textbook_sections:37789",
-          "example_source_label": "О. Заболотний, «Українська література», 9 клас, 2026"
+          "example": "І в той же момент раптом переді мною підводиться образ моєї матері...",
+          "example_source_locator": "textbook_sections:20424",
+          "example_source_label": "М. Хвильовий («Українська література», 11 клас, 2019)"
         }
       ],
       "government_patterns": [
@@ -6554,6 +6575,7 @@
           "examples": [
             {
               "text": "Я чека́ю пе́ред буди́нком.",
+              "subpoint": "а",
               "source_locator": "textbooks:56298",
               "source_label": "Анна Огойко, «1000 найуживаніших українських слів»"
             }
@@ -6572,6 +6594,7 @@
           "examples": [
             {
               "text": "Сіроманець минув пошту, контору, зупинився перед хатою Шевчука.",
+              "subpoint": "а",
               "source_locator": "textbook_sections:39931",
               "source_label": "М. Вінграновський («Українська література», 7 клас, 2024)"
             }
@@ -6583,13 +6606,14 @@
           "number": "3",
           "sense_id": "s3",
           "marks": [
-            "з орудним і знахідним відмінками"
+            "з орудним і застарілим знахідним відмінками"
           ],
           "definition": "Уживається для позначення: а) розташування у безпосередній близькості від кого-, чого-небудь, що має до когось, чогось певне відношення; б) розташування, зупинки в безпосередній близькості від кого-, чого-небудь із метою подивитися, звернутися і т. ін.; в) зупинки, відступу і т. ін. під тиском кого-, чого-небудь, внаслідок зіткнення з кимсь, чимсь і т. ін.",
           "source_locator": "slovnyk_me_entries:8355",
           "examples": [
             {
               "text": "Потрену́йся пе́ред дзе́ркалом.",
+              "subpoint": "б",
               "source_locator": "textbook_sections:6987",
               "source_label": "Анна Огойко, «500 українських дієслів», № 471"
             }
@@ -6631,6 +6655,7 @@
           "examples": [
             {
               "text": "Виступаючи перед аудиторією, пам’ятайте про рухи.",
+              "subpoint": "в",
               "source_locator": "textbook_sections:41793",
               "source_label": "О. Авраменко, «Українська мова», 10 клас, 2018"
             }
@@ -6649,6 +6674,7 @@
           "examples": [
             {
               "text": "Росія, інакше Московія, бере на себе завелику моральну відповідальність перед історією і своїм сумлінням.",
+              "subpoint": "а",
               "source_locator": "literary_texts:36457",
               "source_label": "Улас Самчук"
             }
@@ -6667,6 +6693,7 @@
           "examples": [
             {
               "text": "А через те перед вами стоїть дилема...",
+              "subpoint": "а",
               "source_locator": "literary_texts:2143",
               "source_label": "Іван Багряний"
             }
@@ -6678,13 +6705,14 @@
           "number": "8",
           "sense_id": "s8",
           "marks": [
-            "з орудним і знахідним відмінками"
+            "з орудним і застарілим знахідним відмінками"
           ],
           "definition": "Уживається для позначення: а) випередження в чому-небудь; б) порівняння кого-, чого-небудь із кимсь, чимсь; надання переваги кому-, чому-небудь над кимсь, чимсь.",
           "source_locator": "slovnyk_me_entries:8355",
           "examples": [
             {
               "text": "Я тепер маю, сказати б так, перевагу перед іншими.",
+              "subpoint": "б",
               "source_locator": "literary_texts:32653",
               "source_label": "Валер'ян Підмогильний"
             }
@@ -6703,11 +6731,13 @@
           "examples": [
             {
               "text": "Ця гра вто́мить ва́шу дити́ну пе́ред сном.",
+              "subpoint": "а",
               "source_locator": "textbook_sections:6611",
               "source_label": "Анна Огойко, «500 українських дієслів», № 95"
             },
             {
               "text": "Я за́вжди́ зачиня́ю всі ві́кна пе́ред ви́ходом.",
+              "subpoint": "а",
               "source_locator": "textbook_sections:6697",
               "source_label": "Анна Огойко, «500 українських дієслів», № 181"
             }
@@ -6721,6 +6751,7 @@
           "number": "10",
           "sense_id": "s10",
           "marks": [
+            "застаріле",
             "з орудним відмінком"
           ],
           "definition": "Уживається для позначення минулого часу.",
@@ -6741,13 +6772,15 @@
           "phrase": "пе́ред очи́ма",
           "meaning": "Зовсім близько від когось, поряд з кимсь.",
           "source_locator": "ulif_idioms:перед очима",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "перев. чиїми"
         },
         {
           "phrase": "пе́ред лице́м",
           "meaning": "У присутності когось, безпосередньо перед ким-, чим-небудь; при комусь.",
           "source_locator": "ulif_idioms:перед лицем",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кого, чого"
         },
         {
           "phrase": "пе́ред но́сом",
@@ -6765,7 +6798,8 @@
           "phrase": "стоя́ти пе́ред очи́ма",
           "meaning": "Постійно з'являтися в уяві, не зникати (про образи, картини і т.ін.).",
           "source_locator": "ulif_idioms:стояти перед очима",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кому"
         },
         {
           "phrase": "оди́н пе́ред о́дного",
@@ -6777,7 +6811,8 @@
           "phrase": "поста́вити пе́ред фа́ктом",
           "meaning": "Повідомляти про те, що вже відбулося, сталося.",
           "source_locator": "ulif_idioms:поставити перед фактом",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кого"
         },
         {
           "phrase": "одна́ пе́ред дру́гою",
@@ -6836,7 +6871,8 @@
           "text": "псл. *perdъ, утворене з *per та компонента -dъ, того самого, що й у прийменниках nadъ «над», podъ «під».",
           "source_locator": "esum_scan:4:340",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 4, с. 340",
-          "scan_url": "https://archive.org/download/etslukrmov4/page/n339.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov4/page/n339.jpg",
+          "abbreviations": "псл. — праслов’янська мова"
         }
       ],
       "orthoepy_notes": [],
@@ -6903,7 +6939,7 @@
         }
       ],
       "meanings_source_label": "Тлумачення за Словником української мови у 20 томах (СУМ-20).",
-      "grammar_summary": "незмінюване слово; підрядний сполучник (мети, з'ясувальний, міри й ступеня, наслідковий)",
+      "grammar_summary": "незмінюване слово; підрядний сполучник мети й з'ясувальний (у СУМ-20 також охоплює підрядні міри й ступеня, способу дії, підметові, присудкові й умовні)",
       "variants": [
         {
           "plain": "щоби",
@@ -6928,8 +6964,7 @@
         },
         {
           "label": "Кома",
-          "text": "Для відокремлення частин складнопідрядного речення (підрядну частину відокремлюємо комою з одного боку або, якщо вона розташована в середині головної частини, з обох боків)",
-          "source_locator": "pravopys_paragraphs:158",
+          "summary": "кома перед підрядною частиною (або з обох боків, якщо підрядна частина стоїть усередині головної)",
           "source_label": "Український правопис 2019, § 158",
           "example": "Чолові́к вимага́в, щоб дити́на зали́шилась із ним.",
           "example_source_locator": "textbook_sections:6559",
@@ -6953,14 +6988,9 @@
           "source_locator": "sum20_mirror_articles:161954",
           "examples": [
             {
-              "text": "Він му́сив прода́ти маши́ну, щоб ви́платити креди́т.",
-              "source_locator": "textbook_sections:6770",
-              "source_label": "Анна Огойко, «500 українських дієслів», № 254"
-            },
-            {
-              "text": "Вони, щоб тільки погубити, То будуть все тебе манити",
+              "text": "Зібрала мати гроші, зараз однесла священикові, щоб переслав Катрі",
               "source_locator": "sum20_mirror_articles:161954",
-              "source_label": "І. Котляревський"
+              "source_label": "Т. Шевченко"
             }
           ],
           "synonyms": [],
@@ -6975,6 +7005,11 @@
           "definition": "Приєднує інфінітивні конструкції, які виражають мету.",
           "source_locator": "sum20_mirror_articles:161954",
           "examples": [
+            {
+              "text": "Він му́сив прода́ти маши́ну, щоб ви́платити креди́т.",
+              "source_locator": "textbook_sections:6770",
+              "source_label": "Анна Огойко, «500 українських дієслів», № 254"
+            },
             {
               "text": "Вони́ полі́зли на дах, щоб подиви́тися на мі́сто.",
               "source_locator": "textbook_sections:6752",
@@ -7293,7 +7328,8 @@
           "text": "результат лексико-семантичної конденсації словосполучення что бы (< *чьто бы, что бъ), успадкованого з давньоруської мови; др. (пізнє) что бы, что бъ складається зі сполучника что (< чьто) «що» і частки бы (> бъ) «би, б».",
           "source_locator": "esum_scan:6:513",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 6, с. 513",
-          "scan_url": "https://archive.org/download/etslukrmov6/page/n512.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov6/page/n512.jpg",
+          "abbreviations": "др. — давньоруська мова"
         }
       ],
       "orthoepy_notes": [
@@ -7571,7 +7607,8 @@
           "phrase": "не оди́н",
           "meaning": "Значна кількість кого-, чого-небудь; багато.",
           "source_locator": "ulif_idioms:не один",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кого, чого"
         },
         {
           "phrase": "не то що",
@@ -7583,13 +7620,15 @@
           "phrase": "не дай Бо́же",
           "meaning": "Уживається для вираження бажання уникнути чого-небудь небажаного, застерегтися від чогось.",
           "source_locator": "ulif_idioms:не дай боже",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "чого і без додатка, вставн. словосп"
         },
         {
           "phrase": "не пита́й",
           "meaning": "Поготів, тим більше.",
           "source_locator": "ulif_idioms:не питай",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "розм"
         },
         {
           "phrase": "чим не",
@@ -7601,13 +7640,15 @@
           "phrase": "не гріх",
           "meaning": "Можна, варто, треба б і т.ін.",
           "source_locator": "ulif_idioms:не гріх",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "перев. з інфін"
         },
         {
           "phrase": "не свої́м го́лосом",
           "meaning": "Дуже голосно, надривно.",
           "source_locator": "ulif_idioms:не своїм голосом",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "зі сл. крича́ти, вереща́ти і т.ін"
         }
       ],
       "idioms_total": 2141,
@@ -7663,7 +7704,8 @@
           "text": "псл. ne; — споріднене з лит. nè «не», ne- «не, не-», лтс. ne «не; ні», гот. двн. ni «не», ірл. ne- в nech «хто-небудь», лат. ne- «не, не-» (в nesciō, -īre «не знати», neuter «жоден з двох, ні той ні інший», nefās «беззаконня, нечестя» тощо), дінд. ná «не»; іє. *nĕ.",
           "source_locator": "esum_scan:4:56",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 4, с. 56",
-          "scan_url": "https://archive.org/download/etslukrmov4/page/n55.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov4/page/n55.jpg",
+          "abbreviations": "псл. — праслов’янська мова; іє. — індоєвропейська прамова; лат. — латинська мова; лит. — литовська мова; лтс. — латиська мова; дінд. — давньоіндійська (санскрит); гот. — готська мова; двн. — давньоверхньонімецька мова; ірл. — ірландська мова"
         }
       ],
       "orthoepy_notes": [
@@ -7755,12 +7797,11 @@
         },
         {
           "label": "Кома",
-          "text": "Після вигуків, якщо вони вимовляються з окличною інтонацією меншої сили, ніж наступні слова в реченні, і інтонаційно досить тісно пов’язані з реченням у цілому",
-          "source_locator": "pravopys_paragraphs:158",
-          "source_label": "Український правопис 2019, § 158 (кома після вигука)",
-          "example": "Ой, спасибі вам, хлопчики!",
-          "example_source_locator": "textbooks:101168",
-          "example_source_label": "О. Заболотний, «Українська література», 7 клас, 2024, с. 123"
+          "summary": "кома після вигука, коли він вимовляється з меншою окличною інтонацією й тісно пов’язаний із реченням",
+          "source_label": "Український правопис 2019, § 158",
+          "example": "Спасибі, мамо, що ви мене жалуєте, що за нелюба не оддаєте!",
+          "example_source_locator": "sum20_mirror_articles:130642",
+          "example_source_label": "СУМ-20"
         }
       ],
       "government_patterns": [
@@ -7839,7 +7880,8 @@
           "phrase": "сказа́ти спаси́бі",
           "meaning": "Бути вдячним за що-небудь, задоволеним чимсь.",
           "source_locator": "ulif_idioms:сказати спасибі",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "кому і без додатка"
         },
         {
           "phrase": "ні за спаси́бі",
@@ -7851,13 +7893,15 @@
           "phrase": "спаси́бі ва́шому ба́тькові",
           "meaning": "Уживається для вираження незадоволення тим, з чим хто-небудь не може погодитися або чогось не може прийняти.",
           "source_locator": "ulif_idioms:спасибі вашому батькові",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "ірон"
         },
         {
           "phrase": "спаси́бі ва́шій тьо́ті",
           "meaning": "Уживається для вираження незадоволення тим, з чим хто-небудь не може погодитися або чого не може прийняти.",
           "source_locator": "ulif_idioms:спасибі вашій тьоті",
-          "source_label": "Словник фразеологізмів української мови (2003)"
+          "source_label": "Словник фразеологізмів української мови (2003)",
+          "note": "ірон"
         }
       ],
       "idioms_total": 6,
@@ -7912,7 +7956,8 @@
           "text": "результат злиття і фонетичної видозміни виразу др. съпаси Богъ «нехай спасе Бог».",
           "source_locator": "esum_scan:5:366",
           "source_label": "Етимологічний словник української мови (ЕСУМ), т. 5, с. 366",
-          "scan_url": "https://archive.org/download/etslukrmov5/page/n365.jpg"
+          "scan_url": "https://archive.org/download/etslukrmov5/page/n365.jpg",
+          "abbreviations": "др. — давньоруська мова"
         }
       ],
       "orthoepy_notes": [],

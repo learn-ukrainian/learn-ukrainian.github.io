@@ -75,9 +75,16 @@ def _text_in_source(snippet: str, haystack: str) -> bool:
     return True
 
 
+def _load_built_cards(built_path: Path | None) -> dict[str, Any]:
+    if not built_path or not built_path.exists():
+        return {}
+    with built_path.open(encoding="utf-8") as fh:
+        return {rec["headword"]: rec for ln in fh if ln.strip() for rec in (json.loads(ln),)}
+
+
 def collect_all(out_path: Path, built_path: Path = BUILT_CARDS_DEFAULT) -> dict[str, Any]:
     """Collect every local source record for all eleven lemmas into one raw packet."""
-    built = {json.loads(ln)["headword"]: json.loads(ln) for ln in built_path.read_text(encoding="utf-8").splitlines() if ln.strip()} if built_path.exists() else {}
+    built = _load_built_cards(built_path)
     idioms_db = json.loads(ULIF_IDIOMS_PATH.read_text(encoding="utf-8")) if ULIF_IDIOMS_PATH.exists() else {}
     movaua, movne = _ro_connect(PRIMARY_DATA / "movaua.db"), _ro_connect(PRIMARY_DATA / "movne_pytannya.db")
     packet: dict[str, Any] = {"lemmas": {}}
@@ -89,10 +96,7 @@ def collect_all(out_path: Path, built_path: Path = BUILT_CARDS_DEFAULT) -> dict[
         for lemma in ELEVEN_LEMMAS:
             ue = readers.ulif_entries(lemma)
             eids = [e["id"] for e in ue if e["status"] == "ok"]
-            secs = [
-                {"id": r[0], "entry_id": r[1], "kind": r[2], "group": r[3], "payload": json.loads(r[4])}
-                for r in (src.execute(f"SELECT id, entry_id, kind, sense_or_group_id, payload_json FROM ulif_dictua_sections WHERE entry_id IN ({','.join('?' * len(eids))}) AND kind!='paradigm' ORDER BY kind, source_order", eids) if eids else [])
-            ]
+            secs = [{"id": r[0], "entry_id": r[1], "kind": r[2], "group": r[3], "payload": json.loads(r[4])} for r in (src.execute(f"SELECT id, entry_id, kind, sense_or_group_id, payload_json FROM ulif_dictua_sections WHERE entry_id IN ({','.join('?' * len(eids))}) AND kind!='paradigm' ORDER BY kind, source_order", eids) if eids else [])]
             packet["lemmas"][lemma] = {
                 "built_card": built.get(lemma), "ulif_entries": ue, "ulif_sections": secs,
                 "sum20_official": readers.sum20_official(lemma), "sum20_mirror": readers.sum20_mirror(lemma),
@@ -121,11 +125,9 @@ def _fetch_source_text(locator: str, con: Any, movaua: Any, movne: Any, idioms_d
         return json.dumps(item, ensure_ascii=False) if item else None
     if table == "tatoeba":
         return tatoeba[int(raw_id)]["text"] if int(raw_id) in tatoeba else None
-    if table == "movaua_usage_pairs" and movaua:
-        row = movaua.execute("SELECT questioned_form, recommended_form, reasoning, source_title FROM movaua_usage_pairs WHERE id=?", (int(raw_id),)).fetchone()
-        return " ".join(x for x in row if x) if row else None
-    if table == "movne_word_pairs" and movne:
-        row = movne.execute("SELECT questioned_form, verdict_form, reasoning FROM movne_word_pairs WHERE id=?", (int(raw_id),)).fetchone()
+    if table in ("movaua_usage_pairs", "movne_word_pairs") and (movaua if table == "movaua_usage_pairs" else movne):
+        db, q = (movaua, "SELECT questioned_form, recommended_form, reasoning, source_title FROM movaua_usage_pairs WHERE id=?") if table == "movaua_usage_pairs" else (movne, "SELECT questioned_form, verdict_form, reasoning FROM movne_word_pairs WHERE id=?")
+        row = db.execute(q, (int(raw_id),)).fetchone()
         return " ".join(x for x in row if x) if row else None
     sql_map = {
         "pravopys_paragraphs": ("SELECT text_normalized FROM pravopys_paragraphs WHERE number=?", str),
@@ -175,12 +177,18 @@ def verify_forms_and_stresses(cards_data: dict[str, Any], sources_con: Any, vesu
         if not v_ok or v_ok[0] != pf:
             different.append({"card": cid, "slot": slot, "form": pf, "reason": f"vesum_mismatch:{v_id}"})
         u_ids = item.get("ulif_form_ids") or []
-        if ACUTE in st:
-            if u_ids:
-                u_forms = [r[0] for r in sources_con.execute(f"SELECT form_stressed FROM ulif_forms WHERE id IN ({','.join('?' * len(u_ids))})", [int(x) for x in u_ids])]
-                if st not in u_forms and not any(plain(u) == pf and ACUTE in u for u in u_forms):
-                    different.append({"card": cid, "slot": slot, "form": st, "reason": f"ulif_stress_mismatch:{u_ids}"})
-            elif not sources_con.execute("SELECT 1 FROM ulif_forms WHERE form_unstressed=? AND form_stressed=? LIMIT 1", (pf, st)).fetchone():
+        is_poly = sum(ch in VOWELS for ch in pf) > 1
+        if item.get("stress_source"):
+            if ACUTE not in st and is_poly:
+                different.append({"card": cid, "slot": slot, "form": st, "reason": "fallback_stress_missing"})
+            return
+        if u_ids:
+            u_forms = [r[0] for r in sources_con.execute(f"SELECT form_stressed FROM ulif_forms WHERE id IN ({','.join('?' * len(u_ids))})", [int(x) for x in u_ids])]
+            if is_poly and st not in u_forms:
+                different.append({"card": cid, "slot": slot, "form": st, "reason": f"ulif_stress_mismatch:{u_ids}"})
+        elif is_poly:
+            has_u = sources_con.execute("SELECT 1 FROM ulif_forms WHERE form_unstressed=? AND instr(form_stressed, ?) > 0 LIMIT 1", (pf, ACUTE)).fetchone()
+            if has_u and (ACUTE not in st or not sources_con.execute("SELECT 1 FROM ulif_forms WHERE form_unstressed=? AND form_stressed=? LIMIT 1", (pf, st)).fetchone()):
                 different.append({"card": cid, "slot": slot, "form": st, "reason": "ulif_stress_unattested"})
 
     for card in cards_data["cards"]:
@@ -190,9 +198,12 @@ def verify_forms_and_stresses(cards_data: dict[str, Any], sources_con: Any, vesu
                 check(cid, k, item)
         for tbl in card.get("tables", []):
             for row in tbl.get("rows", []):
+                slot = f"{tbl.get('caption', '')}:{row.get('label', '')}"
                 for cell in row.get("cells", []):
                     for f in cell.get("forms", []):
-                        check(cid, f"{tbl.get('caption', '')}:{row.get('label', '')}", f)
+                        check(cid, slot, f)
+                        if f.get("pair"):
+                            check(cid, slot, f["pair"])
     return {"compared": compared, "different": len(different), "errors": different}
 
 
@@ -220,8 +231,7 @@ def verify_texts(cards_data: dict[str, Any], sources_con: Any, movaua: Any, movn
         for hm in c.get("head_meanings", []):
             check_q(cid, "head_meaning", hm["text"], hm["source_locator"])
         if c.get("comparison_note"):
-            cn = c["comparison_note"]
-            check_q(cid, "comparison_note", cn["text"], cn["source_locator"])
+            check_q(cid, "comparison_note", c["comparison_note"]["text"], c["comparison_note"]["source_locator"])
         for gp in c.get("government_patterns", []):
             if gp.get("example"):
                 check_q(cid, "government_example", gp["example"], gp["source_locator"])
@@ -233,10 +243,15 @@ def verify_texts(cards_data: dict[str, Any], sources_con: Any, movaua: Any, movn
                 if MERGED_QUOTE_RE.search(ex["text"]):
                     missing.append({"card": cid, "kind": f"merged_quote:{s['number']}", "locator": ex["source_locator"], "text": ex["text"][:100]})
                 check_q(cid, f"example:{s['number']}", ex["text"], ex["source_locator"])
+        for v in c.get("variants", []):
+            if v.get("stress_source"):
+                check_q(cid, "variant_stress", v["stressed"], v["stress_source"])
         for idm in c.get("extra_idioms", []):
             check_q(cid, "idiom", idm["phrase"], idm["source_locator"])
             if idm.get("meaning"):
                 check_q(cid, "idiom_meaning", idm["meaning"], idm.get("meaning_locator") or idm["source_locator"])
+            if idm.get("note"):
+                check_q(cid, "idiom_note", idm["note"], idm["source_locator"])
         for prv in c.get("proverbs", []):
             check_q(cid, "proverb", prv["text"], prv["source_locator"])
         for nk in ("invariable_notes", "orthoepy_notes", "usage_notes", "etymology", "paronyms"):
@@ -247,30 +262,28 @@ def verify_texts(cards_data: dict[str, Any], sources_con: Any, movaua: Any, movn
                     check_q(cid, f"{nk}_example", n["example"], n["example_source_locator"])
 
     q_in, q_on = 0, 0
-    if built_path and built_path.exists():
-        built = {json.loads(ln)["headword"]: json.loads(ln) for ln in built_path.read_text(encoding="utf-8").splitlines() if ln.strip()}
-        for c in cards_data["cards"]:
-            bc = built.get(c["headword_forms"][0]["plain"])
-            if not bc:
-                continue
-            by_sid = {s["sense_id"]: s for s in c.get("senses", [])}
-            for bs in bc.get("senses", []):
-                if (bs.get("qualifier") or "").strip() or bs.get("singular_only") or bs.get("plural_only"):
+    built = _load_built_cards(built_path)
+    for bs_c in cards_data["cards"]:
+        bc = built.get(bs_c["headword_forms"][0]["plain"])
+        if not bc:
+            continue
+        by_sid = {s["sense_id"]: s for s in bs_c.get("senses", [])}
+        for bs in bc.get("senses", []):
+            mj = " ".join(by_sid.get(bs["sense_id"], {}).get("marks") or []).lower()
+            for rname, needed, ok_m in (("qualifier", bool((bs.get("qualifier") or "").strip()), bool(mj)), ("plural_only", bool(bs.get("plural_only")), "множин" in mj), ("singular_only", bool(bs.get("singular_only")), "однин" in mj)):
+                if needed:
                     q_in += 1
-                    if by_sid.get(bs["sense_id"], {}).get("marks"):
-                        q_on += 1
-                    else:
-                        missing.append({"card": c["id"], "kind": f"missing_qualifier:{bs['sense_id']}", "locator": bs.get("qualifier_locator", ""), "text": bs.get("qualifier", "")})
+                    q_on += int(ok_m)
+                    if not ok_m:
+                        missing.append({"card": bs_c["id"], "kind": f"missing_{rname}:{bs['sense_id']}", "locator": bs.get("qualifier_locator", ""), "text": bs.get("qualifier", rname)})
     return {"checked": checked, "checked_db": checked - checked_esum_scan, "checked_esum_scan": checked_esum_scan, "different": len(missing), "qualifiers_in_input": q_in, "qualifiers_on_page": q_on, "errors": missing}
 
 
 def verify_completeness_and_labels(cards_data: dict[str, Any], labels_path: Path, open_path: Path, html_text: str | None = None) -> dict[str, Any]:
     """AC-03 & AC-04 (+ AC-05 HTML checks)."""
     errors, cards = [], cards_data["cards"]
-    if len(cards) != 10:
-        errors.append(f"expected_10_cards:{len(cards)}")
-    if set(c["pos"] for c in cards) != set(TEN_POS) or len(cards) != 10:
-        errors.append("pos_mismatch")
+    if len(cards) != 10 or set(c["pos"] for c in cards) != set(TEN_POS):
+        errors.append(f"pos_or_count_mismatch:{len(cards)}")
     open_rows: dict[tuple[str, str], dict[str, str]] = {}
     with open_path.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
@@ -280,47 +293,30 @@ def verify_completeness_and_labels(cards_data: dict[str, Any], labels_path: Path
             open_rows[key] = row
     matrix = []
     for c in cards:
-        comp = c.get("completeness", {})
-        row_out = {"card_id": c["id"], "word": c["display_headword"], "pos": c["pos"]}
+        comp, row_out = c.get("completeness", {}), {"card_id": c["id"], "word": c["display_headword"], "pos": c["pos"]}
         for f in ALL_FIELDS:
             st = comp.get(f)
             if st not in ("value", "does_not_apply", "open"):
                 errors.append(f"completeness_invalid:{c['id']}:{f}:{st}")
-            if st == "open" and (c["id"], f) not in open_rows:
-                errors.append(f"open_missing_from_tsv:{c['id']}:{f}")
-            if st != "open" and (c["id"], f) in open_rows:
-                errors.append(f"open_tsv_stale:{c['id']}:{f}")
+            elif (st == "open") != ((c["id"], f) in open_rows):
+                errors.append(f"open_tsv_mismatch:{c['id']}:{f}:{st}")
             row_out[f] = str(st)
         matrix.append(row_out)
     labels: list[str] = []
     with labels_path.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             lbl = row["label"].strip()
-            if lbl in labels:
-                errors.append(f"duplicate_label:{lbl}")
-            if not row.get("source", "").strip():
-                errors.append(f"label_missing_source:{lbl}")
+            if lbl in labels or not row.get("source", "").strip():
+                errors.append(f"label_invalid:{lbl}")
             labels.append(lbl)
     html_checks: dict[str, Any] = {}
     if html_text is not None:
         size_bytes = len(html_text.encode("utf-8"))
         vis = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_text, flags=re.S | re.I))
-        ext = re.findall(r"""(?:src|href)=["']https?://""", html_text, re.I)
-        det = re.findall(r"<details\b", html_text, re.I)
+        ext, det = re.findall(r"""(?:src|href)=["']https?://""", html_text, re.I), re.findall(r"<details\b", html_text, re.I)
         cefr, exc, en, intr = CEFR_RE.findall(vis), EXCEPTION_RE.findall(vis), ENGLISH_UI_RE.findall(vis), INTERNAL_RE.findall(vis)
         mono = sorted({m.group(0) for m in WORD_RE.finditer(vis) if ACUTE in m.group(0) and sum(ch in VOWELS for ch in m.group(0)) <= 1})
-        for cond, tag in (
-            (size_bytes > 6 * 1024 * 1024, f"html_too_large:{size_bytes}"),
-            (bool(ext), f"html_not_offline:{len(ext)}"),
-            (bool(det), f"html_has_folded_details:{len(det)}"),
-            (bool(cefr), f"html_has_cefr:{cefr[:5]}"),
-            (bool(exc), f"html_has_exception_word:{exc[:5]}"),
-            (bool(en), f"html_has_english:{en[:10]}"),
-            (bool(intr), f"html_has_internal_jargon:{intr[:5]}"),
-            (bool(mono), f"html_has_monosyllable_stress:{mono[:10]}"),
-        ):
-            if cond:
-                errors.append(tag)
+        errors.extend(tag for cond, tag in ((size_bytes > 6 * 1024 * 1024, f"html_too_large:{size_bytes}"), (bool(ext), f"html_not_offline:{len(ext)}"), (bool(det), f"html_has_folded_details:{len(det)}"), (bool(cefr), f"html_has_cefr:{cefr[:5]}"), (bool(exc), f"html_has_exception_word:{exc[:5]}"), (bool(en), f"html_has_english:{en[:10]}"), (bool(intr), f"html_has_internal_jargon:{intr[:5]}"), (bool(mono), f"html_has_monosyllable_stress:{mono[:10]}")) if cond)
         html_checks = {"size_bytes": size_bytes, "external_refs": len(ext), "details_tags": len(det), "cefr_hits": cefr, "exception_hits": exc, "english_hits": en, "internal_hits": intr, "monosyllable_stress_hits": mono}
     return {"errors": errors, "matrix": matrix, "label_count": len(labels), "open_count": len(open_rows), "html": html_checks}
 
