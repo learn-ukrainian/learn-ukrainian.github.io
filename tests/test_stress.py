@@ -533,7 +533,7 @@ def _without_paragraph(entries: list[dict]) -> list[str]:
         entry["form"]
         for entry in entries
         for source in entry["sources"]
-        if "правопис " in source["dictionary"].casefold()
+        if re.search(r"\bправопис\b", source["dictionary"].casefold())
         and not (re.search(r"§ \d+", source["dictionary"]) and entry["stressed_form"] in source.get("evidence", ""))
     ]
 
@@ -544,7 +544,8 @@ def test_override_from_the_orthography_names_its_paragraph() -> None:
     assert _without_paragraph(entries) == []
     (namy,) = [entry for entry in entries if entry["form"] == "нами"]
     (source,) = namy["sources"]
-    for broken in ({"dictionary": source["dictionary"].split(", §")[0]}, {"evidence": "Ор."}):
+    unplaced = ("Український правопис (Наукова думка, 2019)", "Український правопис, 2019", "Правопис")
+    for broken in (*({"dictionary": name} for name in unplaced), {"evidence": "Ор."}):
         assert _without_paragraph([{**namy, "sources": [{**source, **broken}]}]) == ["нами"]
     assert all(entry["sources"] for entry in entries)
 
