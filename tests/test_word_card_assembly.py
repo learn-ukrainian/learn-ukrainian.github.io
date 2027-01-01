@@ -991,6 +991,21 @@ def test_ledger_covers_every_applicable_field(result):
         assert names <= set(item["fields"])
 
 
+def test_assembly_materializes_only_supported_outcomes(result):
+    for card in result["cards"].values():
+        rows = card["field_outcomes"]
+        keys = {(r["subject"], r["field"], r.get("slot")) for r in rows}
+        assert len(keys) == len(rows)
+        assert {r["reason"] for r in rows if r["field"] == "collocations"} == {"source_not_available"}
+        assert {r["reason"] for r in rows if r["field"] == "aspect_pair"} == {"does_not_apply"}
+        assert not any(r.get("reason") == "no_evidence" for r in rows if r["field"] == "synonyms")
+        for r in rows:
+            if "reason" not in r:
+                assert set(r["evidence_refs"]) <= {
+                    a["assertion_id"] for a in card["assertions"] if a["status"] == "active"
+                } | {link["link_id"] for link in card["links"] if link["state"] == "active"}
+
+
 def gloss_item(result, spelling="бета"):
     card = card_of(result, spelling)
     return card, next(i for i in result["queue"]["items"]

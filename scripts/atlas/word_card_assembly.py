@@ -2416,14 +2416,13 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
         raise JudgmentRefusal("judgment_unknown_card_or_field", *unknown[0])
     attach_unmatched_phraseology(inputs, ledger, cards)
     homograph_links(cards)
-    for card in cards.values():
-        _recompute(card)
     takedown = apply_suppressions(cards, suppressions, inputs.registry["source_records"])
     consumed = inputs.sources.consumed_digest()
     build_id = build_id_of(inputs, suppressions, consumed)
     block = build_block(inputs, suppressions, build_id, consumed, len(inputs.sources.consumed))
     for card in cards.values():
         card["build"] = json.loads(json.dumps(block))
+        _recompute(card, ledger=ledger.cards[card["card_id"]])
         card["build"]["card_version"] = card_version(_project(card))
     decision_queue = {"schema_version": QUEUE_VERSION, "build_id": build_id, "judgments_sha256": inputs.judgments_sha256,
                       "items": sorted(queue, key=lambda q: (q["card_id"], q["field"]))}
@@ -2523,8 +2522,9 @@ def build_range(frozen: dict, registry: dict, sources: dict, register: dict, sup
             ledger.field(card_id, "definition_uk", "asserted", receipt_id=receipt["receipt_id"])
         else:
             ledger.field(card_id, "definition_uk", "held", "source_suppressed")
-        card["build"] = {"build_id": build_id, "rules_version": RANGE_VERSION, "inputs": build_inputs,
-                         "card_version": card_version(_project(card))}
+        card["build"] = {"build_id": build_id, "rules_version": RANGE_VERSION, "inputs": build_inputs}
+        _recompute(card, ledger=ledger.cards[card_id])
+        card["build"]["card_version"] = card_version(_project(card))
     report = {"build_id": build_id, "units_in": len(units), "cards": len(cards), "holds": len(holds)}
     return {"cards": cards, "receipts": receipts, "report": report, "takedown": takedown,
             "ledger": {"build_id": build_id, "cards": ledger.cards, "holds": holds, "excluded_cards": {}}}
@@ -2602,6 +2602,7 @@ def learner_cards(cards: dict[str, dict]) -> dict[str, dict]:
         links = [link for link in card["links"] if all(e["id"] in selected for e in link["endpoints"])]
         if links != card["links"]:
             card = {**card, "links": links, "build": dict(card["build"])}
+            _recompute(card)
             card["build"]["card_version"] = card_version(_project(card))
             selected[key] = card
     return selected

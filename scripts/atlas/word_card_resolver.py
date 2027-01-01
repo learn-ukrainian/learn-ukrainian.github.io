@@ -13,6 +13,7 @@ import json
 from collections.abc import Iterable
 
 from scripts.atlas.word_card_contrasts import sum11_quotations, validate_card_contrasts
+from scripts.atlas.word_card_fields import PARALLEL_FIELDS, extraction_facts, field_outcomes
 
 
 def canonical(obj) -> str:
@@ -63,7 +64,7 @@ STATE_RANK = {"verified": 0, "variant": 1, "single-source": 2, "unverified": 3, 
 def comparison_class(field: str) -> str:
     if field in KEYED_FIELDS:
         return "keyed"
-    if field in TEXT_FIELDS:
+    if field in TEXT_FIELDS or field in PARALLEL_FIELDS:
         return "text"
     return "scalar"
 
@@ -320,7 +321,7 @@ def card_version(card_public: dict) -> str:
     return "cv_" + hashlib.sha256(canonical(body).encode()).hexdigest()[:24]
 
 
-def _recompute(c: dict) -> None:
+def _recompute(c: dict, *, ledger: dict | None = None) -> None:
     """Field resolutions and link states from the assertions as they are NOW (schema.md §12.2): called at
     assembly and again before every public projection, so a suppression is reflected everywhere."""
     asr = c["assertions"]
@@ -338,6 +339,10 @@ def _recompute(c: dict) -> None:
         ]  # cross-card evidence is checked at build level
         if cited and all(st != "active" for st in cited):
             link_rec["state"] = "suppressed"
+    if ledger is not None:
+        c["field_ledger"] = extraction_facts(ledger)
+    if "field_ledger" in c:
+        c["field_outcomes"] = field_outcomes(c)
 
 
 def _project(c: dict, *, sum11_texts: Iterable[str] = ()) -> dict:
