@@ -124,6 +124,111 @@
           }
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "before_sha256": "a391ecb0ac4c0bc6a310b6667805b1c4e66812d3724b0953cc3e48bb7d3686c5",
+      "after_sha256": "1c17f3ac1b52efcdaa61918be9af05c5a27be32c165c93d0b41b3eea053e26d0",
+      "sentences": [
+        {
+          "old": "Саме це, згадувала Софія Челяк, і підказало Вікторії думку влаштувати там фестиваль.",
+          "new": "Це, згадувала Софія Челяк, і підштовхнуло Вікторію влаштувати там фестиваль.",
+          "point": "ФА3 (paragraph 49)",
+          "authority": "Челяк говорить про поштовх до проведення фестивалю, а сама Амеліна згадує, що обговорювала задум із місцевими активістами ще в травні, до перейменування. «Це» відсилає до щойно згаданого повернення назви. [Суспільне Донбас](https://suspilne.media/donbas/1054691-buti-na-doneccini-stalo-sposobom-ii-borotbi-ak-zberigaut-festivalnij-spadok-viktorii-amelinoi-ta-pamat-pro-nei/), [інтерв’ю Амеліної «Новій Польщі»](https://novapolshcha.pl/article/viktoriya-amelina-zaraz-chas-koli-potribno-osoblivo-beregti-odne-odnogo/)",
+          "comparison": {
+            "task": "hist29-cmp3c-amelina",
+            "sha256": "1f3cd7d5a90f27fa8de93a2f6ab516c94d046a0d2e943d01eaa1b53261dcfda2"
+          },
+          "reading": {
+            "task": "hist29-rd3-amelina",
+            "sha256": "999844a2c294b758dda989e4ea838cde546a6a2dceec8ff673998dedd5b27226"
+          }
+        },
+        {
+          "old": "Вікторія довго вчилася розповідати американським читачам про те, про що вже давно говорила з українцями.",
+          "new": "Вікторія довго налаштовувалася писати есеї. З американськими читачами треба було говорити інакше.",
+          "point": "ФА1 (paragraph 37)",
+          "authority": "Амеліна каже, що довго налаштовувалася на писання, а тривалості самого навчання не називає. Після згадки про запрошення писати есеї цей варіант підводить і до тем, і до її слів про читача. [Інтерв’ю Українському ПЕН](https://pen.org.ua/viktoriya-amelina-literatura-maye-zalyshaty-prostir-dlya-sumniviv-spogadiv-zlosti-j-lyubovi)",
+          "comparison": {
+            "task": "hist29-cmp3c-amelina",
+            "sha256": "1f3cd7d5a90f27fa8de93a2f6ab516c94d046a0d2e943d01eaa1b53261dcfda2"
+          },
+          "reading": {
+            "task": "hist29-rd3-amelina",
+            "sha256": "999844a2c294b758dda989e4ea838cde546a6a2dceec8ff673998dedd5b27226"
+          }
+        },
+        {
+          "old": "На конкурс вони мали надіслати есеї про те, як їхнє рідне містечко повернуло собі ім’я.",
+          "new": "На конкурс вони мали надіслати есеї з роздумами про назву рідного містечка та її повернення.",
+          "point": "ФА4 (paragraph 51)",
+          "authority": "Завдання охоплювало і повернення назви, і те, що вона означає для самих підлітків. «Есеї з роздумами» передає обидві частини теми й продовжує попереднє речення про запрошення писати. [Суспільне Донбас](https://suspilne.media/donbas/1054691-buti-na-doneccini-stalo-sposobom-ii-borotbi-ak-zberigaut-festivalnij-spadok-viktorii-amelinoi-ta-pamat-pro-nei/), [Читомо](https://chytomo.com/spravzhni-istorii-iak-projshov-pershyj-literaturnyj-festyval-v-ukrainskomu-niu-jorku/)",
+          "comparison": {
+            "task": "hist29-cmp3c-amelina",
+            "sha256": "1f3cd7d5a90f27fa8de93a2f6ab516c94d046a0d2e943d01eaa1b53261dcfda2"
+          },
+          "reading": {
+            "task": "hist29-rd3-amelina",
+            "sha256": "999844a2c294b758dda989e4ea838cde546a6a2dceec8ff673998dedd5b27226"
+          }
+        },
+        {
+          "old": "Тридцять шість сторінок.",
+          "new": "За повідомленням Українського ПЕН, тридцять шість сторінок.",
+          "point": "ФА6 (paragraph 77)",
+          "authority": "Український ПЕН називає 36 сторінок, Truth Hounds — 35 рукописних, а LB.ua — близько 30 щільно заповнених. Посилання в самому абзаці уточнює, звідки взято число, і зберігає коротку паузу між знахідкою зошита та розповіддю про його фотографування. [Український ПЕН](https://pen.org.ua/na-knyzhkovomu-arsenali-prezentuvaly-knyzhku-volodymyra-vakulenka-k-ya-peretvoryuyus-scshodennyk-okupaciyi-vybrani-virshi), [Truth Hounds](https://truth-hounds.org/cases/rozsliduvannya-prychetnosti-rosijskyh-vijskovyh-do-vbyvstva-pysmennyka-volodymyra-vakulenka/), [LB.ua](https://lb.ua/culture/2022/10/09/531826_viyna_proti_kulturi_volodimir.html)",
+          "comparison": {
+            "task": "hist29-cmp3c-amelina",
+            "sha256": "1f3cd7d5a90f27fa8de93a2f6ab516c94d046a0d2e943d01eaa1b53261dcfda2"
+          },
+          "reading": {
+            "task": "hist29-rd3-amelina",
+            "sha256": "999844a2c294b758dda989e4ea838cde546a6a2dceec8ff673998dedd5b27226"
+          }
+        },
+        {
+          "old": "Серед її героїнь були журналістки, адвокатки й жінки, з якими вона їздила збирати свідчення про воєнні злочини.",
+          "new": "Серед її героїнь були журналістки, адвокатки й документаторки воєнних злочинів із Truth Hounds.",
+          "point": "ФА7 (paragraph 83)",
+          "authority": "Амеліна називає серед героїнь документаторок, а спільних поїздок саме з ними в цьому переліку не засвідчено. Перелік добре підводить до її слів про те, що вона теж героїня книжки. [Читомо](https://chytomo.com/vyjde-drukom-knyzhka-viktorii-amelinoi-war-justice-diary-looking-at-women-looking-at-war/)",
+          "comparison": {
+            "task": "hist29-cmp3c-amelina",
+            "sha256": "1f3cd7d5a90f27fa8de93a2f6ab516c94d046a0d2e943d01eaa1b53261dcfda2"
+          },
+          "reading": {
+            "task": "hist29-rd3-amelina",
+            "sha256": "999844a2c294b758dda989e4ea838cde546a6a2dceec8ff673998dedd5b27226"
+          }
+        },
+        {
+          "old": "На прощанні письменниця з Донецька Олена Стяжкіна сказала про подругу:",
+          "new": "На прощанні письменниця з Донецька Олена Стяжкіна сказала:",
+          "point": "ФА9 (paragraph 107)",
+          "authority": "Саша Довжик називає Стяжкіну й наводить її слова, але окремо не засвідчує дружби між нею та Амеліною. Обидві правки зберігають відомості про виступ, а цитата в наступному абзаці лишається дослівною. [Спогад Саші Довжик в Українському ПЕН](https://pen.org.ua/yak-u-svit-pronykaye-svitlo-pam-yati-viktoriyi-amelinoyi)",
+          "comparison": {
+            "task": "hist29-cmp3c-amelina",
+            "sha256": "1f3cd7d5a90f27fa8de93a2f6ab516c94d046a0d2e943d01eaa1b53261dcfda2"
+          },
+          "reading": {
+            "task": "hist29-rd3-amelina",
+            "sha256": "999844a2c294b758dda989e4ea838cde546a6a2dceec8ff673998dedd5b27226"
+          }
+        },
+        {
+          "old": "Говорила про подругу на прощанні у Львові.",
+          "new": "Говорила про Вікторію на прощанні у Львові.",
+          "point": "ФА9 (family)",
+          "authority": "Саша Довжик називає Стяжкіну й наводить її слова, але окремо не засвідчує дружби між нею та Амеліною. Обидві правки зберігають відомості про виступ, а цитата в наступному абзаці лишається дослівною. [Спогад Саші Довжик в Українському ПЕН](https://pen.org.ua/yak-u-svit-pronykaye-svitlo-pam-yati-viktoriyi-amelinoyi)",
+          "comparison": {
+            "task": "hist29-cmp3c-amelina",
+            "sha256": "1f3cd7d5a90f27fa8de93a2f6ab516c94d046a0d2e943d01eaa1b53261dcfda2"
+          },
+          "reading": {
+            "task": "hist29-rd3-amelina",
+            "sha256": "999844a2c294b758dda989e4ea838cde546a6a2dceec8ff673998dedd5b27226"
+          }
+        }
+      ]
     }
   ]
 }
