@@ -3127,6 +3127,9 @@ def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
     assert build.evaluate_card(card, {}) == (True, [])
     cells = card["paradigm"]["table"]["cells"]["s"]
     assert {f["plain"] for f in cells[5]["forms"]} == {"Максимові", "Максимі"}
+    left_out = {f["slot"]: (f["plain"], f["reason"]) for f in card["omitted_variants"]}
+    assert left_out == {"s:v_mis": ("Максиму", "omitted_unverified_variant")}
+    assert [(f["plain"], f["reason"]) for f in card["withheld"]] == [("Максимо", "vesum_arch")]
     assert [f["stress"]["readings"][0]["reading"] for f in cells[6]["forms"]] == ["Макси́ме"]
     page = preview.render_card(card, finished=True)
     assert "ім’я (ім&#x27;я)" in page and "vesum:8" in page
@@ -3304,8 +3307,48 @@ def test_redirect_pos_mismatch_resolves_only_when_target_header_lists_variant():
     assert lysh_blk["state"] == "bound" and lysh_blk["partition"] == "ЛИШЕ́¹"
 
 
+def _vocatives(*extra):
+    rows = [("кислий", "adj:m:v_naz"), ("кислого", "adj:m:v_rod"), *extra]
+    return [{"id": i, "form": form, "tags": tags} for i, (form, tags) in enumerate(rows, 1)]
+
+
+def _shown(*forms):
+    cells = [{"forms": [{"plain": f["form"], "tags": f["tags"]}]} for f in forms]
+    return {"profile": "nominal", "table": {"cells": {"m": cells}}}
+
+
+def test_every_vesum_form_that_the_card_leaves_out_has_a_reason():
+    """Defect class: a form of the VESUM entry is missing from the table and the card does not say so."""
+    forms = _vocatives(("кислий", "adj:m:v_kly"), ("кислому", "adj:m:v_mis:rare"))
+    withheld, omitted = [], []
+    compiler.note_left_out_forms(forms, "adj", _shown(*forms[:2]), withheld, omitted)
+    assert [(f["vesum_form_id"], f["slot"], f["reason"]) for f in omitted] == [
+        (3, "m:v_kly", "omitted_vocative_outside_nouns")
+    ]
+    assert [(f["vesum_form_id"], f["reason"]) for f in withheld] == [(4, "vesum_rare")]
+    # A second pass finds nothing new: what has a reason is not recorded twice.
+    compiler.note_left_out_forms(forms, "adj", _shown(*forms[:2]), withheld, omitted)
+    assert (len(omitted), len(withheld)) == (1, 1)
+
+    # One form stands for all cases of an indeclinable noun.
+    photo = [{"id": i, "form": "фото", "tags": f"noun:inanim:n:{c}:nv"} for i, c in enumerate(("v_naz", "v_rod"), 1)]
+    cell = {"forms": [{"plain": "фото", "tags": photo[0]["tags"]}]}
+    compiler.note_left_out_forms(photo, "noun", {"profile": "indeclinable", "cells": [cell]}, [], rest := [])
+    assert rest == []
+
+
+@pytest.mark.parametrize(
+    ("form", "tags", "stored"),
+    [("кислому", "adj:m:v_mis", "adj"), ("мамо", "noun:anim:f:v_kly", "noun"), ("кисло", "adv", "adj")],
+)
+def test_a_form_left_out_for_no_known_reason_refuses_the_card(form, tags, stored):
+    """Defect class: a form that the table lost by a fault of the program gets a general excuse instead of a stop."""
+    with pytest.raises(compiler.Refusal, match=f"vesum_form_left_out:{form}"):
+        compiler.note_left_out_forms(_vocatives((form, tags)), stored, _shown(*_vocatives()), [], [])
+
+
 def test_unresolved_mirror_falls_back_to_vts_and_per_sense_genitives_are_checked():
-    """Defect class: unpartitionable mirror stops VTS fallback (косяк), or header without genitive (О́РГАН, ч.) skips per-sense genitive conflicts (род. у.) while still accepting headerless entries with no conflicting genitive."""
+    """Defect class: unpartitionable mirror stops VTS fallback (косяк); a header without genitive (О́РГАН, ч.) lends the forms of органа to the senses with род. у., or those senses take the whole card away from the sense with род. а."""
     kosyak_mirror = _mirror(
         45123,
         "косяк",
@@ -3323,19 +3366,30 @@ def test_unresolved_mirror_falls_back_to_vts_and_per_sense_genitives_are_checked
         == "unresolved:dictionary_partition_unresolved"
     )
 
-    # О́РГАН, ч. has no header genitive, but senses 2–4 print род. у., which conflicts with VESUM 255511 (органа).
+    # О́РГАН, ч. has no header genitive: sense 1 prints род. а (VESUM 255511, органа), sense 2 род. у.
     organ = _mirror(
         76146,
         "орган",
         "орган О́РГАН, ч. 1. род. а. Складова частина організму, яка має певну будову. "
-        "2. род. у. Установа, що виконує певні функції. "
+        "2. род. у. Установа, що виконує певні функції. // Установи державної безпеки. "
         "ОРГА́Н, а, ч. Музичний інструмент. Джерело: СУМ-20",
     )
     part = compiler.dic.explicit_partition(organ, "орган", "О́РГАН")
     assert part is not None
     forms_a = [{"form": "органа", "tags": "noun:inanim:m:v_rod:xp1"}]
-    conflict = compiler.printed_genitive_conflict(organ, part, forms_a)
-    assert conflict is not None and conflict["printed"] == "у"
+    forms_u = [{"form": "органу", "tags": "noun:inanim:m:v_rod:xp2"}]
+    for forms, kept, left in ((forms_a, ["s1"], ["s2", "s2.1"]), (forms_u, ["s2", "s2.1"], ["s1"])):
+        assert compiler.printed_genitive_conflict(organ, part, forms) is None
+        senses, omitted = compiler.senses_of_other_genitive(
+            organ, part, forms, compiler.dic.senses(organ, part)["senses"]
+        )
+        assert [s["sense_id"] for s in senses] == kept
+        assert [s["sense_id"] for s in omitted] == left
+        assert {s["reason"] for s in omitted} == {"printed_genitive_not_in_vesum_entry"}
+    # No sense agrees: the whole homonym is in conflict.
+    forms_i = [{"form": "органі", "tags": "noun:inanim:m:v_rod"}]
+    conflict = compiler.printed_genitive_conflict(organ, part, forms_i)
+    assert conflict is not None and conflict["printed"] == "а"
 
     # A headerless noun whose senses print no genitive (or only matching genitives) has no conflict.
     headerless_ok = _mirror(
