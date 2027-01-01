@@ -69,6 +69,10 @@ VIEW_FILES = {
     "quality_filter": "quality-filter.jsonl",
     "heldout_evaluation": "heldout-evaluation.jsonl",
 }
+LEARNING_VIEWS = ("faithful_source", "modern_learning", "silver_correction", "preference")
+LEARNING_TEXT_FIELDS = ("text", "source_span", "replacement", "chosen", "rejected")
+FROZEN_REGISTRY = "frozen_evaluation_artifacts"
+INPUT_EVALUATION_REGISTRY = "input_evaluation_only"
 BUILTIN_EVIDENCE_LOCATOR = {
     "kind": "urn",
     "uri": "urn:learn-ukrainian:foundry:language-contact-config-v1",
@@ -402,15 +406,81 @@ def _is_modern_context(record: Mapping[str, Any], evidence: Sequence[Mapping[str
     )
 
 
+def _evaluation_text_registry(texts: Iterable[str]) -> tuple[exporter.EvaluationExclusionRegistry, int]:
+    """Register evaluation-only texts with the exporter's exact and near matching."""
+    registry = exporter.empty_text_registry()
+    count = 0
+    for text in texts:
+        registry.add_text(text, explicit_evaluation_text=True)
+        count += 1
+    return registry, count
+
+
+def _firewall_match(
+    values: Iterable[str],
+    registries: Mapping[str, exporter.EvaluationExclusionRegistry],
+) -> tuple[str | None, exporter.ExclusionMatch]:
+    """Return the first registry that matches any value, in registry order."""
+    values = tuple(values)
+    for name, registry in registries.items():
+        match = exporter.any_contamination(values, registry)
+        if match.matched:
+            return name, match
+    return None, exporter.ExclusionMatch(False)
+
+
+def _learning_view_matches(
+    views: Mapping[str, Iterable[Mapping[str, Any]]],
+    registries: Mapping[str, exporter.EvaluationExclusionRegistry],
+) -> dict[str, int]:
+    """Count learning-view rows whose text fields match an evaluation text."""
+    counts: dict[str, int] = {}
+    for name in LEARNING_VIEWS:
+        counts[name] = 0
+        for row in views[name]:
+            values = (str(row[field]) for field in LEARNING_TEXT_FIELDS if field in row)
+            if _firewall_match(values, registries)[1].matched:
+                counts[name] += 1
+    return counts
+
+
+def _read_view(path: Path) -> list[dict[str, Any]]:
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        rows = [json.loads(line) for line in lines if line]
+    except (OSError, json.JSONDecodeError) as exc:
+        raise FoundryError("FNDY-E007", f"cannot read view: {path.name}") from exc
+    if not all(isinstance(row, dict) for row in rows):
+        raise FoundryError("FNDY-E007", f"view row is not an object: {path.name}")
+    return rows
+
+
+def _written_learning_view_matches(
+    directory: Path,
+    registries: Mapping[str, exporter.EvaluationExclusionRegistry],
+) -> dict[str, int]:
+    views = {name: _read_view(directory / VIEW_FILES[name]) for name in LEARNING_VIEWS}
+    return _learning_view_matches(views, registries)
+
+
 def _build_views(
     records: Sequence[Mapping[str, Any]],
     registry: exporter.EvaluationExclusionRegistry,
 ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any]]:
     views = {name: [] for name in VIEW_FILES}
     contaminated = Counter()
+    by_registry: Counter[str] = Counter()
     normalized_seen: dict[str, str] = {}
     duplicate_records: dict[str, str] = {}
     evidence_counts: Counter[str] = Counter()
+    removed: Counter[str] = Counter()
+
+    # Every evaluation-only input text is registered before any view row is
+    # built, so the input order cannot decide whether a copy leaks.
+    input_registry, input_evaluation_records = _evaluation_text_registry(
+        str(record["text"]) for record in records if record["usage_role"] == "evaluation_only"
+    )
+    registries = {FROZEN_REGISTRY: registry, INPUT_EVALUATION_REGISTRY: input_registry}
 
     for record in records:
         record_id = str(record["record_id"])
@@ -422,9 +492,15 @@ def _build_views(
             normalized_seen[normalized_hash] = record_id
         else:
             duplicate_records[record_id] = duplicate_of
-        match = registry.match(text)
+        # An evaluation-only record is held out anyway; matching it against
+        # its own registration would only report itself.
+        active = {FROZEN_REGISTRY: registry} if record["usage_role"] == "evaluation_only" else registries
+        matched_registry, match = _firewall_match((text,), active)
         if match.matched:
             contaminated[str(match.method)] += 1
+            by_registry[str(matched_registry)] += 1
+            if _learning_allowed(record, False):
+                removed["records"] += 1
         evidence = contextual_evidence(record, read_json(DETECTOR_CONFIG))
         evidence_counts.update(str(item["track"]) for item in evidence)
         canonical = {
@@ -436,7 +512,11 @@ def _build_views(
             "context": record["context"],
             "capabilities": record["capabilities"],
             "usage_role": record["usage_role"],
-            "evaluation_firewall": {"matched": match.matched, "method": match.method},
+            "evaluation_firewall": {
+                "matched": match.matched,
+                "method": match.method,
+                "registry": matched_registry,
+            },
             "duplicate_of": duplicate_of,
         }
         views["canonical_records"].append(canonical)
@@ -489,6 +569,11 @@ def _build_views(
             start = int(correction["start_char"])
             end = int(correction["end_char"])
             source_span = text[start:end]
+            replacement = str(correction["replacement"])
+            corrected_text = text[:start] + replacement + text[end:]
+            if _firewall_match((corrected_text, source_span, replacement), registries)[1].matched:
+                removed["correction_records"] += 1
+                continue
             correction_id = f"correction:{sha256_text(canonical_json([record_id, correction_index, correction]))}"
             base = {
                 "record_id": correction_id,
@@ -558,9 +643,18 @@ def _build_views(
         "matched_by_method": dict(sorted(contaminated.items())),
         "intra_input_duplicate_records": len(duplicate_records),
         "duplicates": dict(sorted(duplicate_records.items())),
-        "learning_views_contain_matched_records": False,
+        "matched_by_registry": dict(sorted(by_registry.items())),
+        "input_evaluation_records": input_evaluation_records,
+        "removed_from_learning": {
+            "records": removed["records"],
+            "correction_records": removed["correction_records"],
+        },
     }
-    return views, {"firewall": firewall, "evidence_counts": dict(sorted(evidence_counts.items()))}
+    return views, {
+        "firewall": firewall,
+        "evidence_counts": dict(sorted(evidence_counts.items())),
+        "registries": registries,
+    }
 
 
 def _tokenizer_receipt(
@@ -757,6 +851,23 @@ def _limitations() -> dict[str, Any]:
     }
 
 
+def _frozen_registry(evaluation_artifacts: Sequence[Path]) -> exporter.EvaluationExclusionRegistry:
+    try:
+        return exporter.build_exclusion_registry(
+            v011_manifest=DEFAULT_V011_MANIFEST,
+            v02_packet=DEFAULT_V02_PACKET,
+            extra_artifacts=evaluation_artifacts,
+        )
+    except exporter.ExportError as exc:
+        raise FoundryError("FNDY-E003", str(exc)) from exc
+
+
+def _refuse_learning_view_matches(matches: Mapping[str, int]) -> None:
+    found = {name: count for name, count in matches.items() if count}
+    if found:
+        raise FoundryError("FNDY-E008", f"evaluation text found in learning views: {canonical_json(found)}")
+
+
 def prepare(
     *,
     input_path: Path,
@@ -775,20 +886,17 @@ def prepare(
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=f".{output_dir.name}-", dir=output_dir.parent))
     try:
-        try:
-            registry = exporter.build_exclusion_registry(
-                v011_manifest=DEFAULT_V011_MANIFEST,
-                v02_packet=DEFAULT_V02_PACKET,
-                extra_artifacts=evaluation_artifacts,
-            )
-        except exporter.ExportError as exc:
-            raise FoundryError("FNDY-E003", str(exc)) from exc
+        registry = _frozen_registry(evaluation_artifacts)
         view_rows, summaries = _build_views(records, registry)
         artifacts: dict[str, dict[str, Any]] = {}
         for name, filename in VIEW_FILES.items():
             path = staging / filename
             _write_jsonl(path, view_rows[name])
             artifacts[name] = _artifact(path, len(view_rows[name]))
+        written_matches = _written_learning_view_matches(staging, summaries["registries"])
+        summaries["firewall"]["learning_view_matched_rows"] = written_matches
+        summaries["firewall"]["learning_views_contain_matched_records"] = any(written_matches.values())
+        _refuse_learning_view_matches(written_matches)
 
         tokenizer = _tokenizer_receipt(
             view_rows,
@@ -878,10 +986,16 @@ def verify(output_dir: Path) -> dict[str, Any]:
         if path.stat().st_size != artifact["bytes"] or sha256_file(path) != artifact["sha256"]:
             raise FoundryError("FNDY-E007", f"reproduction artifact hash mismatch: {path.name}")
         checked += 1
+    heldout = _read_view(output_dir / VIEW_FILES["heldout_evaluation"])
+    input_registry, _count = _evaluation_text_registry(str(row["text"]) for row in heldout if "text" in row)
+    registries = {FROZEN_REGISTRY: _frozen_registry(()), INPUT_EVALUATION_REGISTRY: input_registry}
+    matches = _written_learning_view_matches(output_dir, registries)
+    _refuse_learning_view_matches(matches)
     return {
         "schema_version": "foundry_verification_receipt_v1",
         "status": "passed",
         "artifacts_checked": checked,
+        "learning_view_matched_rows": matches,
         "run_receipt_sha256": sha256_file(receipt_path),
         "training_performed": False,
         "model_call_performed": False,

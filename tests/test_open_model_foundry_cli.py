@@ -163,3 +163,111 @@ def test_allowed_capability_requires_its_own_evidence(tmp_path: Path) -> None:
     with pytest.raises(foundry.FoundryError, match="allows dataset_publication without evidence") as exc_info:
         foundry.read_records(input_path, max_records=1)
     assert exc_info.value.code == "FNDY-E002"
+
+
+def _records_by_id() -> dict[str, dict[str, object]]:
+    return {str(row["record_id"]): row for row in sample_records()}
+
+
+def _evaluation_copy(record: dict[str, object], *, text: str) -> dict[str, object]:
+    held_out = copy.deepcopy(record)
+    held_out["record_id"] = f"{record['record_id']}.heldout"
+    held_out["text"] = text
+    held_out["usage_role"] = "evaluation_only"
+    held_out["evidence"] = []
+    held_out.pop("corrections", None)
+    return held_out
+
+
+def _learning_view_texts(output_dir: Path) -> list[str]:
+    values: list[str] = []
+    for name in foundry.LEARNING_VIEWS:
+        for row in read_jsonl(output_dir / foundry.VIEW_FILES[name]):
+            values.extend(str(row[field]) for field in foundry.LEARNING_TEXT_FIELDS if field in row)
+    return values
+
+
+@pytest.mark.parametrize("evaluation_first", [False, True], ids=["learning-first", "evaluation-first"])
+@pytest.mark.parametrize(
+    ("record_id", "near_copy"),
+    [
+        ("example.clean-modern", False),
+        ("example.clean-modern", True),
+        ("example.calque", False),
+    ],
+    ids=["exact", "near-one-character-more", "exact-with-corrections"],
+)
+def test_input_evaluation_text_never_reaches_a_learning_view(
+    tmp_path: Path, record_id: str, near_copy: bool, evaluation_first: bool
+) -> None:
+    """An evaluation-only input text and its near copy leave every learning view, in either order."""
+    learning = copy.deepcopy(_records_by_id()[record_id])
+    evaluation_text = str(learning["text"])
+    if near_copy:
+        learning["text"] = evaluation_text + "!"
+    held_out = _evaluation_copy(learning, text=evaluation_text)
+    rows = [held_out, learning] if evaluation_first else [learning, held_out]
+    input_path = tmp_path / "input.jsonl"
+    write_jsonl(input_path, rows)
+
+    result = foundry.prepare(
+        input_path=input_path,
+        output_dir=tmp_path / "out",
+        max_records=2,
+        evaluation_artifacts=(),
+        tokenizer_path=None,
+        tokenizer_identifier=None,
+        tokenizer_revision=None,
+        cost_path=None,
+    )
+
+    normalized = {exporter.normalize_text(evaluation_text), exporter.normalize_text(str(learning["text"]))}
+    assert not normalized & {exporter.normalize_text(value) for value in _learning_view_texts(result.output_dir)}
+    for name in foundry.LEARNING_VIEWS:
+        assert result.receipt["views"][name]["records"] == 0
+    canonical = {row["record_id"]: row for row in read_jsonl(result.output_dir / "canonical-records.jsonl")}
+    assert canonical[learning["record_id"]]["evaluation_firewall"]["matched"] is True
+    assert canonical[learning["record_id"]]["evaluation_firewall"]["registry"] == foundry.INPUT_EVALUATION_REGISTRY
+    firewall = result.receipt["evaluation_firewall"]
+    assert firewall["input_evaluation_records"] == 1
+    assert firewall["removed_from_learning"]["records"] == 1
+    assert firewall["learning_views_contain_matched_records"] is False
+    assert [row["record_id"] for row in read_jsonl(result.output_dir / "heldout-evaluation.jsonl")] == [
+        held_out["record_id"]
+    ]
+    assert foundry.verify(result.output_dir)["status"] == "passed"
+
+
+def _rehash_view(output_dir: Path, name: str) -> None:
+    receipt_path = output_dir / "run-receipt.json"
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    path = output_dir / foundry.VIEW_FILES[name]
+    artifact = {
+        "logical_path": path.name,
+        "bytes": path.stat().st_size,
+        "records": len(read_jsonl(path)),
+        "sha256": foundry.sha256_file(path),
+    }
+    receipt["views"][name] = artifact
+    receipt["reproduction"]["artifacts"][name] = artifact
+    receipt_path.write_text(foundry.canonical_json(receipt) + "\n", encoding="utf-8")
+
+
+@pytest.mark.parametrize("source", ["heldout-view", "frozen-registry"])
+def test_verify_fails_when_a_learning_view_holds_an_evaluation_text(tmp_path: Path, source: str) -> None:
+    """A consistently hashed output that still carries an evaluation text fails verification."""
+    result = run_example(tmp_path, "run")
+    if source == "heldout-view":
+        text = str(read_jsonl(result.output_dir / "heldout-evaluation.jsonl")[0]["text"])
+    else:
+        text = str(exporter.v011_items(foundry.DEFAULT_V011_MANIFEST)[0]["source"])
+    rows = read_jsonl(result.output_dir / "faithful-source.jsonl")
+    leaked = copy.deepcopy(rows[0])
+    leaked["record_id"] = "tampered.evaluation-text"
+    leaked["text"] = text
+    write_jsonl(result.output_dir / "faithful-source.jsonl", [*rows, leaked])
+    _rehash_view(result.output_dir, "faithful_source")
+
+    with pytest.raises(foundry.FoundryError, match="evaluation text found in learning views") as exc_info:
+        foundry.verify(result.output_dir)
+    assert exc_info.value.code == "FNDY-E008"
