@@ -43,7 +43,7 @@ GROUP_OF = {name: key for key, others in FIELD_GROUPS.items() for name in (key, 
 SENSE_FIELDS = frozenset({"definition_uk", "gloss_en", "examples", "government", "collocations", "synonyms",
                           "antonyms", "idioms", "proverbs", "style", "regional", "paronyms", "job_names",
                           "diminutives", "word_family"})
-PARALLEL_FIELDS = SENSE_FIELDS | {"linked_forms", "aspect_pair", "audio", "picture", "orthoepy", "orthography"}
+PARALLEL_FIELDS = SENSE_FIELDS | {"grammar", "linked_forms", "aspect_pair", "audio", "picture", "orthoepy", "orthography"}
 
 
 def extraction_facts(ledger: dict) -> dict:

@@ -212,17 +212,17 @@ def test_page_value_parity_matches_site_export_and_marks_lesson_policy_excluded(
 
 
 def test_unallocated_senses_redirects_and_partner_provenance_stay_lossless() -> None:
-    """Defect class: losing unallocated senses/examples, dictionary redirects, shared_aspect_pair, or mixing partner article hashes (AC-01, AC-03)."""
+    """Defect class: losing unallocated senses/examples, dictionary headers/redirects, shared_aspect_pair, by_aspect decisions, or mixing partner article hashes (AC-01, AC-03)."""
     rec = _base_record()
     rec["identity"]["dictionary"]["redirect"] = {"from": "sum20_mirror_articles:999 [0:42]", "to": "моряк"}
-    rec["dictionary_header"]["shared_aspect_pair"] = {"imperf": "прилітати", "perf": "прилетіти", "locator": "sum20_mirror_articles:101 [10:39]"}
+    rec["identity"]["ulif"] = {"by_aspect": [{"aspect": "imperf", "ulif_entry_id": 1001, "headword": "море", "label": "іменник", "sha256": "a" * 64, "decided_by": "ulif_dictua_entries:1001 sense_gloss"}]}
+    rec["dictionary_header"].update({"text": "МО́РЕ , я, с.", "locator": "sum20_articles:55 [0:12]", "source_note": "стаття про множину", "shared_aspect_pair": {"imperf": "прилітати", "perf": "прилетіти", "locator": "sum20_mirror_articles:101 [10:39]"}})
     rec["senses"][0]["lasting"] = {"sense_id": None, "reason": "registry_missing"}
-    rec["senses"][1]["partner_ref"] = {
-        "target": "прилітати", "target_source": "slovnyk_me_entries", "target_id": 777,
-        "target_partition": "II", "target_sha256": "c" * 64, "target_sense_id": "s1",
-    }
+    rec["senses"][1]["partner_ref"] = {"target": "прилітати", "target_source": "slovnyk_me_entries", "target_id": 777, "target_partition": "II", "target_sha256": "c" * 64, "target_sense_id": "s1"}
     card = sc.to_shared_card(rec, decision_file_sha256=DEC_SHA)
     assert list(SCHEMA.iter_errors(card)) == []
+    assert any(a["field"] == "grammar" and a["value"].get("kind") == "dictionary_header" and a["value"].get("source_note") == "стаття про множину" and a["locator"] == "sum20_articles:55 [0:12]" for a in card["assertions"])
+    assert any(ov["kind"] == "identity" and "ulif_dictua_entries:1001" in ov["evidence"] for ov in card["overlay_applied"])
     assert any(a["field"] == "definition_uk" and a["subject"]["kind"] == "card" and a["value"].get("kind") == "dictionary_redirect" and a["locator"] == "sum20_mirror_articles:999 [0:42]" for a in card["assertions"])
     assert any(a["field"] == "aspect_pair" and a["value"].get("kind") == "shared_aspect_pair" and a["locator"] == "sum20_mirror_articles:101 [10:39]" for a in card["assertions"])
     unalloc_def = next(a for a in card["assertions"] if a["field"] == "definition_uk" and a["subject"]["kind"] == "card" and a["value"].get("local_sense_id") == "s1")

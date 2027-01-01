@@ -518,9 +518,15 @@ def to_shared_card(
         require(_nonempty(lf.get("card_id")) and _nonempty(lf.get("word")), "value_without_source:linked_forms")
         add("card", card_id, "linked_forms", lf, f"{lf['card_id']}:{normalize_key(lf['word'])}", primary_src, f"{primary_loc}#linked:{lf['card_id']}")
 
-    # 9, 16, 17. Header government, style/dialect labels, and shared aspect pair
+    # 9, 16, 17. Header text/note, government, style/dialect labels, and shared aspect pair
     header = _expect_dict(record.get("dictionary_header"), "dictionary_header")
     if dict_src and header:
+        hdr_note = str(header["source_note"]) if _nonempty(header.get("source_note")) else None
+        if _nonempty(header.get("text")):
+            require(_nonempty(header.get("locator")), "value_without_source:dictionary_header")
+            add("card", card_id, "grammar", {"kind": "dictionary_header", "text": str(header["text"]), **({"source_note": hdr_note} if hdr_note else {})}, _norm(str(header["text"])), dict_src, str(header["locator"]), snapshot=dict_snap)
+        elif hdr_note is not None:
+            add("card", card_id, "grammar", {"kind": "dictionary_header", "source_note": hdr_note}, _norm(hdr_note), dict_src, str(header.get("locator") or f"{dict_table}:{dict_id} [header]"), snapshot=dict_snap)
         for gov in _expect_list(header.get("government"), "dictionary_header.government"):
             gov_obj = _expect_dict(gov, "dictionary_header.government", allow_none=False)
             require(_nonempty(gov_obj.get("frame")) and _nonempty(gov_obj.get("locator")), "value_without_source:government")
@@ -679,8 +685,13 @@ def to_shared_card(
             "author": str(picked.get("model") or ""), "lane": str(approved.get("model") or ""),
             "evidence": json.dumps({"source_file": decision_in["source_file"], "file_sha256": decision_file_sha256, "local_sense_id": chosen_local, "lasting_sense_id": local_to_ws.get(str(chosen_local or "")), "picked_by": picked, "approved_by": approved, "meaning_form_link_sha256": record.get("meaning_form_link_sha256")}, ensure_ascii=False, sort_keys=True),
         })
-    if _nonempty((identity_in.get("ulif") or {}).get("decided_by")):
-        overlays.append({"overlay_id": f"a1-binding:{card_id}", "kind": "identity", "evidence": str(identity_in["ulif"]["decided_by"])})
+    ulif_raw = _expect_dict(identity_in.get("ulif"), "identity.ulif")
+    if _nonempty(ulif_raw.get("decided_by")):
+        overlays.append({"overlay_id": f"a1-binding:{card_id}", "kind": "identity", "evidence": str(ulif_raw["decided_by"])})
+    for b_idx, b_item in enumerate(_expect_list(ulif_raw.get("by_aspect"), "identity.ulif.by_aspect")):
+        if isinstance(b_item, dict) and _nonempty(b_item.get("decided_by")):
+            tag = str(b_item.get("aspect") or b_item.get("ulif_entry_id") or b_idx)
+            overlays.append({"overlay_id": f"a1-binding:{card_id}:{tag}", "kind": "identity", "evidence": str(b_item["decided_by"])})
 
     if is_name:
         for fname in NAME_NA:
@@ -819,7 +830,7 @@ def project_page_values(card: dict[str, Any]) -> dict[str, Any]:
         if a["status"] == "active":
             by_f[(a["subject"]["kind"], a["subject"]["id"], a["field"])].append(a)
     cid, headword = card["card_id"], card["key_at_creation"]["spelling"]
-    gv = by_f[("card", cid, "grammar")][0]["value"]
+    gv = next(a["value"] for a in by_f[("card", cid, "grammar")] if "pos" in a["value"])
 
     seen_r: dict[str, list[str]] = {}
     for a in by_f.get(("card", cid, "stress")) or []:
