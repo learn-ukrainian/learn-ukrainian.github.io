@@ -6202,23 +6202,18 @@ _GRAC_FREQUENCY_CACHE_DIRTY = False
 _CEFR_ESTIMATE_LEVEL_BY_KEY: dict[str, dict[str, Any]] = {}
 
 
-def _puls_cefr(conn: SQLiteConnection, lemma: str) -> dict[str, str] | None:
+def _puls_cefr(conn: SQLiteConnection, lemma: str, *, pos: str | None = None) -> dict[str, str] | None:
+    from scripts.lexicon.puls_levels import puls_index_for_connection
+
+    index = puls_index_for_connection(conn)
     for variant in _split_lemma_variants(lemma):
-        try:
-            row = conn.execute(
-                "SELECT level, pos, text FROM puls_cefr WHERE word = ? COLLATE NOCASE AND level != '' LIMIT 1",
-                (variant,),
-            ).fetchone()
-        except sqlite3.OperationalError as exc:
-            if _missing_table(exc):
-                return None
-            raise
-        if row and row[0]:
-            block = {"level": str(row[0]).strip().upper(), "source": _CEFR_SOURCE}
-            if row[1]:
-                block["pos"] = clean_html_entities(str(row[1]).strip())
-            if row[2]:
-                block["text"] = clean_html_entities(str(row[2]).strip())
+        row = index.best_row(variant, pos=pos)
+        if row and row.get("level"):
+            block = {"level": str(row["level"]).strip().upper(), "source": _CEFR_SOURCE}
+            if row.get("pos"):
+                block["pos"] = clean_html_entities(str(row["pos"]).strip())
+            if row.get("text"):
+                block["text"] = clean_html_entities(str(row["text"]).strip())
             return block
     return None
 

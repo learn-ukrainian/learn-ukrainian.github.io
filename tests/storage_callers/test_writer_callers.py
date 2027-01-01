@@ -220,6 +220,8 @@ EXPLICIT_TARGET_SITES = {
     "ohoiko_to_jsonl": ("scripts.ingest.ohoiko_to_jsonl", "ingest_jsonl",
                         lambda m, r, t: m.ingest_jsonl(t / "x.jsonl", db_path=None, force=False, db_role=r)),
     "ohoiko_verbs": ("scripts.ingest.ohoiko_verbs_ingest", "main", lambda m, r, t: m.main(["--db-role", r])),
+    "puls_ingest": ("scripts.ingest.puls_ingest", "ingest_puls",
+                    lambda m, r, t: m.ingest_puls(t / "entries.jsonl", None, db_role=r)),
     "slovnyk_me_words": ("scripts.ingest.slovnyk_me_ingest", "ingest_words",
                          lambda m, r, t: m.ingest_words(None, [], dictionaries=[], dry_run=False, sleep_s=0,
                                                         user_agent="test", max_text_chars=1, db_role=r)),

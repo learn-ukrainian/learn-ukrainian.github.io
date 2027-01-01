@@ -1666,28 +1666,29 @@ def test_exactly_one_marked_word_above_a1_with_its_dictionary_meaning(sentence, 
 def puls_reader() -> sources.SourceReaders:
     """Real lookup over rows spelled exactly as the downloaded PULS table stores them."""
     conn = sqlite3.connect(":memory:")
-    conn.execute("CREATE TABLE puls_cefr (word TEXT, level TEXT)")
+    conn.execute("CREATE TABLE puls_cefr (word TEXT, level TEXT, pos TEXT DEFAULT '')")
     conn.executemany(
-        "INSERT INTO puls_cefr VALUES (?, ?)",
+        "INSERT INTO puls_cefr VALUES (?, ?, ?)",
         [
-            ("вже, уже", "A1"),
-            ("іти, йти", "A1"),
-            ("і, й", "B1"),
-            ("і, й", "A1"),
-            ("п&#39;ять", "A1"),
-            ("Привіт!", "A1"),
-            ("люкс", "A2"),
-            ("Люкс!", "A1"),
-            ("ітися, йтися", "A1"),
-            ("йтися", "B1"),
-            ("перед тим, як", "B1"),
-            ("камера схову", "B1"),
-            ("рука", "B1"),
-            ("рука", "A1"),
-            ("рука", "B2"),
-            ("Європа", "A1"),
-            ("Cпасибі!", "A2"),  # Latin C (U+0043) stored in puls_cefr
-            ("OK!", "A1"),  # pure Latin must not be transliterated into Cyrillic
+            ("вже, уже", "A1", "прислівник"),
+            ("іти, йти", "A1", "дієслово (недок.)"),
+            ("і, й", "B1", "сполучник"),
+            ("і, й", "A1", "сполучник"),
+            ("п&#39;ять", "A1", "числівник"),
+            ("Привіт!", "A1", "вигук"),
+            ("люкс", "A2", "іменник"),
+            ("Люкс!", "B2", "вигук"),
+            ("ітися, йтися", "A1", "дієслово"),
+            ("йтися", "B1", "дієслово"),
+            ("перед тим, як", "B1", "сполучник"),
+            ("камера схову", "B1", "іменник"),
+            ("рука", "B1", "іменник"),
+            ("рука", "A1", "іменник"),
+            ("рука", "B2", "іменник"),
+            ("Європа", "A1", "іменник"),
+            ("Cпасибі!", "A2", "вигук"),  # Latin C (U+0043) stored in puls_cefr
+            ("спасибі", "B2", "іменник"),
+            ("OK!", "A1", "вигук"),  # pure Latin must not be transliterated into Cyrillic
         ],
     )
     reader = sources.SourceReaders.__new__(sources.SourceReaders)
@@ -1700,7 +1701,7 @@ def puls_reader() -> sources.SourceReaders:
     [
         *((word, "A1") for word in ("вже", "уже", "іти", "йти", "й", "п'ять", "п’ять", "пʼять", "привіт")),
         ("спасибі", "A2"),
-        # A word with its own row keeps that level; several own rows still give the lowest one.
+        # A word with its own row keeps that level over a shared variant row; several own rows give the lowest one.
         ("йтися", "B1"),
         ("люкс", "A2"),
         ("рука", "A1"),
@@ -1714,6 +1715,16 @@ def test_puls_level_reads_stored_spellings(puls_reader: sources.SourceReaders, w
     """Defect class: a word stored as a variant, with a coded apostrophe or with its mark has no level,
     or a word gets a level that PULS does not print for it."""
     assert puls_reader.puls_level(word) == level
+
+
+def test_puls_level_respects_word_class_on_multiple_own_rows(puls_reader: sources.SourceReaders) -> None:
+    """Defect class: a word with noun and interjection own rows ignores the caller's word class."""
+    assert puls_reader.puls_level("спасибі") == "A2"
+    assert puls_reader.puls_level("спасибі", pos="вигук") == "A2"
+    assert puls_reader.puls_level("спасибі", pos="іменник") == "B2"
+    assert puls_reader.puls_level("люкс") == "A2"
+    assert puls_reader.puls_level("люкс", pos="іменник") == "A2"
+    assert puls_reader.puls_level("люкс", pos="вигук") == "B2"
 
 
 def test_sentence_with_variant_and_apostrophe_words_is_readable(puls_reader: sources.SourceReaders) -> None:

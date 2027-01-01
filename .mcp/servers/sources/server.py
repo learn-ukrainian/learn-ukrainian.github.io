@@ -4812,9 +4812,18 @@ async def handle_dict_search(args: dict, collection: str, label: str):
     # Map dictionary collection names to sources_db functions
     from wiki import sources_db as sdb
 
+    def _query_puls_cefr(word: str, max_hits: int) -> list[dict]:
+        from scripts.lexicon.puls_levels import puls_index_for_connection
+
+        try:
+            conn = sdb._get_conn()
+        except FileNotFoundError:
+            return []
+        return puls_index_for_connection(conn).rows_for(word)[:max_hits]
+
     _LOOKUP = {
         "style_guide": sdb.search_style_guide,
-        "puls_cefr": sdb.query_cefr_level,
+        "puls_cefr": _query_puls_cefr,
         "grinchenko_dict": sdb.search_grinchenko_1907,
         "frazeolohichnyi": sdb.search_idioms,
         "ukrajinet": sdb.search_synonyms,
@@ -4835,16 +4844,6 @@ async def handle_dict_search(args: dict, collection: str, label: str):
         return [TextContent(type="text", text=prose)], envelope
 
     hits = await asyncio.to_thread(func, query, limit)
-    if collection == "puls_cefr":
-        # The shared dictionary helper falls through to a prefix LIKE. A CEFR
-        # level counts only when the folded headword is the folded query
-        # (будь must not report будь-який). Any other row is not-found.
-        folded_query = sdb._fold_dict_key(query)
-        hits = [
-            hit
-            for hit in hits
-            if sdb._fold_dict_key(str(hit.get("word") or "")) == folded_query
-        ]
 
     if not hits:
         prose = f'No results in {label} for: "{query}"'

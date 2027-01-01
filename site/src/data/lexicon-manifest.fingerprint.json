@@ -107,7 +107,7 @@
       },
       {
         "path": "scripts/lexicon/curated_seed_atlas_admission.py",
-        "sha256": "b550cc28903feecb0ae37b2e1c50f189ccb388a1f2cbd6d835c3b51830996993"
+        "sha256": "fa7583f2ed14922e6763f2287c8c51da92a8a9d7e5b89668a93491334ce8949d"
       },
       {
         "path": "scripts/lexicon/curated_textbook_jsonl_repromote.py",
@@ -135,7 +135,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
-        "sha256": "ad2108bf97830adc5abdb6ad88aa54195ef2e3673c0914e3844ffb798b2f41f0"
+        "sha256": "d4d8a54653b8aa81ad4926c50749ed4a8d3993df5a37a7f9021c742d3c3c2fe5"
       },
       {
         "path": "scripts/lexicon/esum_garbled.py",
@@ -296,6 +296,10 @@
       {
         "path": "scripts/lexicon/published_record_dispositions.py",
         "sha256": "d18384ffc1784bdda48fb146e08ab3bf1b556ee29979dd293c7ceb5a2c36f68d"
+      },
+      {
+        "path": "scripts/lexicon/puls_levels.py",
+        "sha256": "7be6b1f401f40f69bc132e70be0eedbf962a019fc62bf89a8adc675a43d9b22a"
       },
       {
         "path": "scripts/lexicon/reconcile_calque_clusters.py",

@@ -34,16 +34,6 @@
     },
     {
       "path": "scripts/analytics/vocab_progression.py",
-      "code": "arg-type",
-      "message": "Argument \"key\" to \"sorted\" has incompatible type overloaded function; expected \"Callable[[str], SupportsDunderGT[Any] | SupportsDunderLT[Any]]\""
-    },
-    {
-      "path": "scripts/analytics/vocab_progression.py",
-      "code": "arg-type",
-      "message": "Argument \"key\" to \"sorted\" has incompatible type overloaded function; expected \"Callable[[str], SupportsDunderGT[Any] | SupportsDunderLT[Any]]\""
-    },
-    {
-      "path": "scripts/analytics/vocab_progression.py",
       "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"NonVesumRecord\", variable has type \"PrematureRecord\")"
     },

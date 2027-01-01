@@ -273,57 +273,28 @@ class PulsLookup:
     """Thin cached PULS CEFR lookup layer."""
 
     def __init__(self, db_path: Path):
+        from scripts.lexicon.puls_levels import PulsIndex
+
         if not db_path.exists():
             raise FileNotFoundError(f"Sources database not found at {db_path}")
         self._conn = _open_readonly(_store_path('sources', db_path, required=True))
+        self._index = PulsIndex.from_connection(self._conn)
         self._cache: dict[str, str | None] = {}
 
     def close(self) -> None:
         self._conn.close()
 
     def prefetch(self, lemmas: Iterable[str]) -> None:
-        pending = sorted(
-            {
-                normalize_surface(lemma)
-                for lemma in lemmas
-                if normalize_surface(lemma) and normalize_surface(lemma) not in self._cache
-            }
-        )
-        for chunk in _chunked(pending):
-            placeholders = ",".join("?" for _ in chunk)
-            rows = self._conn.execute(
-                f"SELECT word, level FROM puls_cefr WHERE word IN ({placeholders})",
-                chunk,
-            ).fetchall()
-            bucket: dict[str, list[str]] = defaultdict(list)
-            for word, level in rows:
-                normalized_word = normalize_surface(word)
-                normalized_level = str(level).upper()
-                if normalized_level in CEFR_ORDER:
-                    bucket[normalized_word].append(normalized_level)
-            for lemma in chunk:
-                levels = sorted(set(bucket.get(lemma, [])), key=CEFR_ORDER.get)
-                self._cache[lemma] = levels[0] if levels else None
+        for lemma in lemmas:
+            normalized = normalize_surface(lemma)
+            if normalized and normalized not in self._cache:
+                self._cache[normalized] = self._index.level_for(normalized)
 
     def level_for(self, lemma: str) -> str | None:
         normalized = normalize_surface(lemma)
         if normalized in self._cache:
-            cached = self._cache[normalized]
-            if cached is not None:
-                return cached
-        rows = self._conn.execute(
-            "SELECT level FROM puls_cefr WHERE word = ? COLLATE NOCASE",
-            (normalized,),
-        ).fetchall()
-        levels = sorted(
-            {
-                str(row[0]).upper()
-                for row in rows
-                if str(row[0]).upper() in CEFR_ORDER
-            },
-            key=CEFR_ORDER.get,
-        )
-        result = levels[0] if levels else None
+            return self._cache[normalized]
+        result = self._index.level_for(normalized) if normalized else None
         self._cache[normalized] = result
         return result
 
