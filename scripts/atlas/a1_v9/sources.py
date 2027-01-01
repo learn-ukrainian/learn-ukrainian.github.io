@@ -391,7 +391,7 @@ class SourceReaders:
                 "headword": r[1],
                 "article_text": r[2],
                 "sha256": text_sha256(r[2]),
-                "key": str(r[3]),
+                "key": str(r[3]) if r[3] else None,
             }
             for r in rows
         ]

@@ -282,6 +282,13 @@ SWAPS: dict[str, tuple[Any, Any, tuple[int, int], tuple[tuple[str, ...], tuple[s
         (0, 1),
         (FOUND, FOUND),
     ),
+    "both print the same and one left": ([(CASTLE, AB), (CASTLE, AB)], [(CASTLE, AB)], (0, 0), (OPEN, OPEN)),
+    "both printed the same and one changed": (
+        [(CASTLE, AB), (CASTLE, AB)],
+        [(CASTLE, AB), (CASTLE, CHANGED)],
+        (0, 1),
+        (OPEN, OPEN),
+    ),
     "the card took the unchanged other article": (
         [(CASTLE, AB), (CASTLE, AC)],
         [(CASTLE, CHANGED), (CASTLE, AC)],
@@ -326,6 +333,12 @@ def test_an_article_whose_heading_cannot_be_read_leaves_the_others_open() -> Non
     second = read(A, B, D, header=CASTLE, others=(("ЗАМКИ́, ів, мн.", AC),), keys=("", ""))
     assert [c["head"] for c in second["identity"]["dictionary"]["printed"]["candidates"]] == ["за́мок", None]
     assert outcomes(allocate(EMPTY, first), first, second) == OPEN
+
+
+def test_an_article_that_the_store_serves_twice_stays_known_while_nothing_changes() -> None:
+    """Defect class: a doubled row makes every later build of an unchanged dictionary lose its numbers."""
+    first = read(A, B, header=CASTLE, others=((CASTLE.format(""), AB),), keys=("7", "7"))
+    assert outcomes(allocate(EMPTY, first), first, copy.deepcopy(first)) == FOUND
 
 
 def test_another_part_of_one_article_is_held() -> None:
@@ -491,6 +504,11 @@ def test_registry_with_an_impossible_history_is_refused(damage: dict[str, Any]) 
     row |= {"readings": [{**row["readings"][0], "parent_sense_id": damage["parent"]}]} if "parent" in damage else damage
     with pytest.raises(Refusal, match=r"sense_lineage|sense_row_malformed|sense_parent_unknown"):
         sense_identity.check(registry)
+    circle = allocate(EMPTY, THREE)
+    for row, target in zip(circle["cards"][CARD["card_id"]], (2, 1), strict=False):
+        row |= {"state": "redirected", "merged_into": ws(target)}
+    with pytest.raises(Refusal, match="sense_lineage"):
+        sense_identity.check(circle)
     with pytest.raises(Refusal, match="sense_registry_schema"):
         sense_identity.check({**EMPTY, "events": {}})
 

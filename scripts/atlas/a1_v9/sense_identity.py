@@ -53,10 +53,11 @@ def normal(text: str) -> str:
 def article_evidence(
     text: str | None, head: str | None, header: str | None, homonym: int | None, key: str | None
 ) -> dict[str, Any]:
-    """What tells one article of a dictionary from another. The homonym number can move, so it is never evidence."""
-    header = re.sub(r"[¹²³⁴⁵⁶⁷⁸⁹]|^\s*[IVX]+\s", "", header or "")
-    sha = text_sha256(canonical([homonym, normal(text or "")]).decode())
-    return {"key": key, "head": head or None, "homonym": homonym, "header": normal(header), "sha256": sha}
+    """What tells one article of a dictionary from another: `header` and the `text` after it, without the homonym
+    number. The number can move to another word, so it is kept beside them and is never evidence."""
+    header = normal(re.sub(r"[¹²³⁴⁵⁶⁷⁸⁹]|^\s*[IVX]+\s", "", header or ""))
+    sha = text_sha256(f"{header}\n{normal(text or '')}")
+    return {"key": key, "head": head or None, "homonym": homonym, "header": header, "sha256": sha}
 
 
 def empty() -> dict[str, Any]:
@@ -100,6 +101,7 @@ def check(registry: dict[str, Any]) -> None:
         own = {row["sense_id"] for row in rows}
         require(len(own) == len(rows) and not own & seen, f"sense_id_repeated:{card_id}")
         seen |= own
+        merged = {row["sense_id"]: row.get("merged_into") for row in rows}
         for row in rows:
             parts, whole = row.get("split_into", []), row.get("merged_into")
             lineage = {"active": not parts and not whole, "split": len(set(parts)) > 1 and not whole}
@@ -108,6 +110,9 @@ def check(registry: dict[str, Any]) -> None:
             require(SENSE_ID.fullmatch(row["sense_id"]) and readings, f"sense_row_malformed:{card_id}")
             others = own - {row["sense_id"]}
             require(lineage[row["state"]] and {*parts, *filter(None, [whole])} <= others, f"sense_lineage:{card_id}")
+            for _ in rows:
+                whole = merged.get(whole)
+            require(not whole, f"sense_lineage:{card_id}")
             parents = {reading["parent_sense_id"] for reading in readings} - {None}
             require(parents <= others, f"sense_parent_unknown:{card_id}")
             require(all(reading["article"] in articles for reading in readings), f"sense_row_malformed:{card_id}")
@@ -158,9 +163,9 @@ def parents_first(units: list[dict[str, Any]]) -> list[int]:
 def another_article(old: dict[str, Any], new: dict[str, Any]) -> str | None:
     """Why `new` is not proven to be the article `old`; None when it is.
 
-    An article whose text did not change is known by it. All the others of both readings are decided together: each
-    may fit at most one, and when articles are left over on both sides nothing is decided. Definitions are no
-    evidence here, because two homonyms can share one.
+    An article whose text and homonym number did not change is known by its text, if no other article prints the
+    same. All the others of both readings are decided together: each may fit at most one, and when articles are left
+    over on both sides nothing is decided. Definitions are no evidence here, because two homonyms can share one.
     """
 
     def key_conflict(a: dict[str, Any], b: dict[str, Any]) -> bool:
@@ -169,6 +174,8 @@ def another_article(old: dict[str, Any], new: dict[str, Any]) -> str | None:
     def fits(a: dict[str, Any], b: dict[str, Any]) -> bool:
         return not key_conflict(a, b) and bool(a["head"]) and (a["head"], a["header"]) == (b["head"], b["header"])
 
+    if old == new:
+        return None
     if old["table"] != new["table"]:
         return "dictionary_changed"
     before, after = old["candidates"], new["candidates"]
@@ -178,7 +185,9 @@ def another_article(old: dict[str, Any], new: dict[str, Any]) -> str | None:
         a["sha256"]
         for a in before
         for b in after
-        if a["sha256"] == b["sha256"] and not key_conflict(a, b) and texts[0][a["sha256"]] == texts[1][a["sha256"]] == 1
+        if (a["sha256"], a["homonym"]) == (b["sha256"], b["homonym"])
+        and not key_conflict(a, b)
+        and texts[0][a["sha256"]] == texts[1][a["sha256"]] == 1
     }
     if mine["sha256"] in same or yours["sha256"] in same:
         return None if mine["sha256"] == yours["sha256"] else "another_homonym"

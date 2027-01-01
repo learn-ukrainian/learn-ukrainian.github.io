@@ -592,7 +592,7 @@ def printed_article(
         (h_start, h_end), _ = dic.split_senses(row, [start, end])
         text, number = row["article_text"], _partition_homonym_index(row, {**parts[0], "partition": name})
         header, head = text[h_start:h_end], parts[0].get("head")
-        candidates.append(sense_identity.article_evidence(text[start:end], head, header, number, row.get("key")))
+        candidates.append(sense_identity.article_evidence(text[h_end:end], head, header, number, row.get("key")))
     for sense in senses:
         quotes = [sense_identity.normal(quote["text"]) for quote in sense["illustrations"]]
         sense["quotes"] = [text_sha256(quote)[:12] for quote in quotes]
