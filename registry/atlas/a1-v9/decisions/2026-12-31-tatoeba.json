@@ -1,0 +1,1714 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "86778f4c8ebff9b71ce3a6ab9ece076cbfff0352d7bdaed0ce8edbd79ffb3969",
+  "review_sha256": "8d35d49d376404cab720444f83ab5b63dca1bc5694945c26620072b473724c7d",
+  "carry_over": {
+    "on": "2026-12-31",
+    "note": "meaning_form_link_sha256 is today's value, added without a new reading: entry, definition digest and page digests equal those both readers approved. value_sha256 recomputed because it contains the link. Readers and models unchanged.",
+    "files": [
+      {
+        "from": "2026-12-16-approve-t1.json",
+        "from_sha256": "e93d72d6aef782b501b3b6d75046634af5890c1faa70f613b01c34920e77d393",
+        "picks_sha256": "86778f4c8ebff9b71ce3a6ab9ece076cbfff0352d7bdaed0ce8edbd79ffb3969",
+        "review_sha256": "8d35d49d376404cab720444f83ab5b63dca1bc5694945c26620072b473724c7d",
+        "cards": [
+          "wc_0133n45abd7p",
+          "wc_07wx0ytt03qh",
+          "wc_0jj7h4yc4ybb",
+          "wc_1p5p4tstj3d3",
+          "wc_3ng1ty42mb7d",
+          "wc_4653n4fkgz2n",
+          "wc_5kzra8q9qjkq",
+          "wc_7edehzqd24wz",
+          "wc_7j9s7cpkc5m9",
+          "wc_93km532p777a",
+          "wc_bsb9zwqptzpy",
+          "wc_btt9xcs658dr",
+          "wc_bw7xnxq3bcfc",
+          "wc_c260pw0y07kq",
+          "wc_cc9et92rbwy7",
+          "wc_d0xg7qef12zs",
+          "wc_d15q478m0kcn",
+          "wc_d578br9yyv83",
+          "wc_dc21g7hhs2x5",
+          "wc_e4k85rw13arn",
+          "wc_es0d3y9the61",
+          "wc_f279g050k6hg",
+          "wc_gd2gsaxytgzp",
+          "wc_gp2ppkebmbn0",
+          "wc_haywky8f2p5f",
+          "wc_kwtw6zsd6ht3",
+          "wc_q42kraaak076",
+          "wc_q75qpgvzb05h",
+          "wc_t5mkqe7v31x3",
+          "wc_v5rz7edga7fv",
+          "wc_wwme9a9temxy",
+          "wc_x88rb37sz9mg",
+          "wc_xn3arhknpah1",
+          "wc_ycs4jxsz4fzm",
+          "wc_z51jsc6x378d"
+        ],
+        "bindings": []
+      },
+      {
+        "from": "2026-12-16-approve-u1.json",
+        "from_sha256": "3a1c495f7c258019ae72e23ad91a28d8e807a7795bc25b4747dfbb65d05bcddc",
+        "picks_sha256": "8e8bfbd211a549491a6ec2c19780d3daada1319a4136b7a5597b4355e8ee43a8",
+        "review_sha256": "b793e986da4b12e5115fdd9052a982877d8602b313c4199a9b17946be4625658",
+        "cards": [
+          "wc_1hf3dzyb5b8c",
+          "wc_74ym5cfzpmwt",
+          "wc_8797em0kt8ts",
+          "wc_9rnyq5t27t9h",
+          "wc_ehsprnh0g7jv",
+          "wc_nfec4syd3zhe"
+        ],
+        "bindings": []
+      }
+    ]
+  },
+  "cards": {
+    "wc_0133n45abd7p": {
+      "word": "кислий",
+      "entry": 164946,
+      "sense_id": "s1",
+      "definition_sha256": "3f096e9145d3744e3cdf8a548cfcad99cd4e95768afbfc754f4953d3de340bce",
+      "meaning_form_link_sha256": "c4bcb2c76a0f483c3ca08f3162d5dcd3e65f858a453636c16dab9c3db99d63d4",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Лимони зазвичай кислі.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 9450853,
+            "span": [
+              0,
+              22
+            ],
+            "chunk_sha256": "f008fdb26951af8e662f7727558cc264bdde8b3c66667eb34d818533cf931165"
+          },
+          "value_sha256": "608d2505d810e350c0726b89c99a5c92e2f1dfae9cd8e1de46990fc2400f909a"
+        },
+        {
+          "text": "Цей апельсин кислий.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7870269,
+            "span": [
+              0,
+              20
+            ],
+            "chunk_sha256": "fe6dda15082a190191dc51cf5ec20ef431b3d44bd51c5ce91fc3f2d0a168a160"
+          },
+          "value_sha256": "1857a0866559455d4aa190c2261a5ee179bd4f18b9f4583db691e2d1fc39fb94"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_07wx0ytt03qh": {
+      "word": "п'ятдесят",
+      "entry": 328528,
+      "sense_id": "s1.1",
+      "definition_sha256": "aea627c10b8a47ec64b6e46869447a606386fe4ffe3d456d4af7339658c6afc7",
+      "meaning_form_link_sha256": "19e66d2bded5ad98d180b2e256c5fff07975855415f3152ca3263059b2ffa70e",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Йому майже п'ятдесят.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5133213,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "422e2e7a85c282add5432a7ec7e5f0603f0b57c04deba1008c2332b7ef161233"
+          },
+          "value_sha256": "8a1df858ecec1d38aa2c4b3883943d23361f0f13785889c55cf705ddbdfdb380"
+        }
+      ],
+      "pos": "numr"
+    },
+    "wc_0jj7h4yc4ybb": {
+      "word": "пір'я",
+      "entry": 283111,
+      "sense_id": "s1",
+      "definition_sha256": "af46cc83a300eef8df986ba0d9c3265693346f18e1efe9a79457ce23e09063e2",
+      "meaning_form_link_sha256": "4ec7d8e80bf19f0d8ee8f55402a17ada709ae6f291e5853266625308b067871d",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Чи всі птахи мають пір'я?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7908769,
+            "span": [
+              0,
+              25
+            ],
+            "chunk_sha256": "d94e6cd041dd2c3b6c82365d5e2ae083daeace4fd22f2068e5df0a6169a599a8"
+          },
+          "value_sha256": "be7ac3ea5c66eeaacb99fbb46f626dbaf6a40c8166c6165c8515430b8fd95552"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_1hf3dzyb5b8c": {
+      "word": "щітка",
+      "entry": 429002,
+      "sense_id": "s1",
+      "definition_sha256": "055a833564cd0c6527365006c8c4f7dc1518cd722708c6361ace9f32553cc5e2",
+      "meaning_form_link_sha256": "2d120c40cf38ac4cce1776aab3c804bf7816030bd355c565975868c6164ccc1d",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-u1"
+      },
+      "examples": [
+        {
+          "text": "Де можна купити зубну щітку?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7147431,
+            "span": [
+              0,
+              28
+            ],
+            "chunk_sha256": "8196065f9e7a7c05dfd1e90804b3b9fd49d5264db69b46408c391fb331fa47f0"
+          },
+          "value_sha256": "28d721fa00da6a03f5402d557b5ecd27b809c1342a5b2dd95a8512f8aaf8a790"
+        },
+        {
+          "text": "Де моя щітка?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 9686895,
+            "span": [
+              0,
+              13
+            ],
+            "chunk_sha256": "ff151b42a749d1323629b7036065d94ecb3b54c181406f95d60dcdf1f4b9eae0"
+          },
+          "value_sha256": "7e271bd6367d0d9fd613fdb01b4eca5bfb50ede2aaf103bae243d439adca6918"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_1p5p4tstj3d3": {
+      "word": "рис",
+      "entry": 335541,
+      "sense_id": "s2.1",
+      "definition_sha256": "01f45a73a0c840557d90703d304c3027931d8a6429133706f5d0711b26d17f50",
+      "meaning_form_link_sha256": "5e1d0b6cbb81913f5a5a2e1c2f1119803c18f439e2d7aa79e8912f796cf7741e",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Ти хотів би ще рису?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6067600,
+            "span": [
+              0,
+              20
+            ],
+            "chunk_sha256": "02d71460ed28dbb0bec0000fbcbc17bb247ffa626b94b86d214c66b3544118fc"
+          },
+          "value_sha256": "400f73b7cdfdd9862ddca8eb647340b0f7ab554b44b63f750a347600ac5dea48"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_3ng1ty42mb7d": {
+      "word": "дев'яносто",
+      "entry": 89619,
+      "sense_id": "s1.1",
+      "definition_sha256": "f0a3f003ab1fed6add2c7ec8c08a4557eef32851928cb6a0b056a1a7ae326ade",
+      "meaning_form_link_sha256": "79f864bfd8bf6977dd83f0b472bff80ddc4fffbfeb80c8abc797e1ad859c52b6",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Ми повернемось за дев'яносто секунд.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6896046,
+            "span": [
+              0,
+              36
+            ],
+            "chunk_sha256": "03f8cc341fa34ffd819cba84c6d74e1a403e6f17941e7cdcf11e357ae2c1ace7"
+          },
+          "value_sha256": "4eee920b9eda23bdb3f381426485879e4552c77b34f1b91bd06f6cd6c00bb393"
+        }
+      ],
+      "pos": "numr"
+    },
+    "wc_4653n4fkgz2n": {
+      "word": "як",
+      "entry": 436942,
+      "sense_id": "s1.1",
+      "definition_sha256": "8de879bc452d6466bd0a8cd35c6e161f6e24e8644367aa0f0e82d433881a6c68",
+      "meaning_form_link_sha256": "1716acf68e673aa8a5efbf0d78f7fb735dac67535568d121ce49dd3ac7e355b8",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Як справи в моєї дружини?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 4456690,
+            "span": [
+              0,
+              25
+            ],
+            "chunk_sha256": "7e768d52aeec71983413174f72c6bac300524ca83cc6c15bc26ea4910a4d6a9e"
+          },
+          "value_sha256": "ca6e6e067d06f63b1c37d6811c66c41b05ab3b18ba037145aa636911ac0e0905"
+        }
+      ],
+      "pos": "adv"
+    },
+    "wc_5kzra8q9qjkq": {
+      "word": "тринадцять",
+      "entry": 391436,
+      "sense_id": "s1.1",
+      "definition_sha256": "5c20419d09eef0513ae7b53ecd59b63969a40f3ae7e5fbb45f0b2f5f16e63dea",
+      "meaning_form_link_sha256": "ee8f65c17a63ee265faeee7fb8592a1d166b2a709c5255a5eabfcc564b088a5f",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Наступного тижня мені буде тринадцять.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 9450869,
+            "span": [
+              0,
+              38
+            ],
+            "chunk_sha256": "91e255b1fa84cb0c41ab896bb449913c4b4aa929ca1a1df057e2fa4f7e6824ab"
+          },
+          "value_sha256": "ac80e76040c3b7d13d38b11695c57bfc1552df9e7934aff174c467a5f9d75e9e"
+        }
+      ],
+      "pos": "numr"
+    },
+    "wc_74ym5cfzpmwt": {
+      "word": "шапка",
+      "entry": 423084,
+      "sense_id": "s1",
+      "definition_sha256": "aa498953d4fc158151a09ca65f957ed0d7119fe7442afa70c223cfc2aa2e32a6",
+      "meaning_form_link_sha256": "374b9f06679ea41b5367c29ee76d4dd6b35e48104ffafdb411213eb05a740cac",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-u1"
+      },
+      "examples": [
+        {
+          "text": "Я шукаю свою шапку.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7973081,
+            "span": [
+              0,
+              19
+            ],
+            "chunk_sha256": "d26515109d484105ae1200ad91f58a6b5adc8739fed32a43f7c1db704964c325"
+          },
+          "value_sha256": "26500db4f5de1dd50d491b650de4e7d6a806fd73c744645f5280dbee66a585f4"
+        },
+        {
+          "text": "Мені подобається ваша шапка.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 8084174,
+            "span": [
+              0,
+              28
+            ],
+            "chunk_sha256": "18765b251067a3b1c50a3872e89c263a16b84abb5e8d8586610a0f47fbd37718"
+          },
+          "value_sha256": "9fd62139954100d42fb465c6f0d5cc8450413fc26eac1926505c4aaeeee5c119"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_7edehzqd24wz": {
+      "word": "гострий",
+      "entry": 82239,
+      "sense_id": "s6",
+      "definition_sha256": "72f06b620015a557774e8c485d622993d5608b23d80df4aae60b839b648995a3",
+      "meaning_form_link_sha256": "c9e14f51f9c6fa2f162936daae4765974ed854f7445f9ac1005451a8f90c4c8d",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Мені подобається гостра їжа.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5863097,
+            "span": [
+              0,
+              28
+            ],
+            "chunk_sha256": "6bac4eb60a766e085ce8dffafdfd1ec4b56185b53c1e79bf7ce5054f1efd9446"
+          },
+          "value_sha256": "291db042659c01092f3aa4f49a78b10e974fffd2232b8f931e2331c2691d658b"
+        },
+        {
+          "text": "Я не люблю гостру їжу.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6362301,
+            "span": [
+              0,
+              22
+            ],
+            "chunk_sha256": "d1051a1baf01637eb30aa616bbd481e141c4620bbf552ea681684107934e0bb7"
+          },
+          "value_sha256": "83563fd88fa13b847e9c1dc5dc517495e99a23e2cc3c21ec56d34efe6a560ce0"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_7j9s7cpkc5m9": {
+      "word": "лінивий",
+      "entry": 188235,
+      "sense_id": "s1",
+      "definition_sha256": "caac315800d45e809dbc3d94660dbe388125a0b3988055d42d74d40e34a0cdab",
+      "meaning_form_link_sha256": "ef13b0b914e5be6f2c5bd7845a2ed002706c8ad052408b7365ce572b9c40b9a1",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Він розумний, але лінивий.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6928296,
+            "span": [
+              0,
+              26
+            ],
+            "chunk_sha256": "905c0e780c51cf7e0a938a83be0e5a3d587a2d5b2946a00dde6ef43c617a2c4b"
+          },
+          "value_sha256": "46f0265b05195646926904c8333cd1caf0fc6f5d63ab889193dc7333e1b661c1"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_8797em0kt8ts": {
+      "word": "ананас",
+      "entry": 7446,
+      "sense_id": "s2",
+      "definition_sha256": "e8d864fe0ea4793ccf552a709ef0e5bdd777c13c81d26ed6b697558d39a4b642",
+      "meaning_form_link_sha256": "e6a0f3e0ae81b39c584bbb2e438280808b712450ae81f2458d3007552dc82310",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-u1"
+      },
+      "examples": [
+        {
+          "text": "Скільки коштує кілограм ананасів?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 499704,
+            "span": [
+              0,
+              33
+            ],
+            "chunk_sha256": "c6c2fd8cc33d123993a13d497dc5017c9d7624ae22a96c9f35678caeb3dfeb3c"
+          },
+          "value_sha256": "9cc4fafebea439cbdbaa3eb01626b9e87e5fc2a3e1fdfdfa320439ae1b95f37a"
+        },
+        {
+          "text": "Я хочу купити ананас.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5777033,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "e2044c3f22a4fcec22685a57a1beb435d2c824b8472b9940cca2eb9db150d371"
+          },
+          "value_sha256": "62ab69b06e31cb41531e9f8102be3cae77e3724f67315e83eb7e9c8cb7ee3463"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_93km532p777a": {
+      "word": "викладачка",
+      "entry": 43969,
+      "sense_id": "s1",
+      "definition_sha256": "e870a72bd19d28eed5a3359ea4f6954232d6e9216561134e33ffd4c4b3f835e2",
+      "meaning_form_link_sha256": "d4c59b0d902e6ea1779d92257e9ae7a69de1427c7a49c6fd2de4c4f76327e4ca",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Усі люблять цю викладачку.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 11586557,
+            "span": [
+              0,
+              26
+            ],
+            "chunk_sha256": "93dfd9303a7fd52dae1fc2e98e82bb5573a64f76537e924b160df22b90d8cfac"
+          },
+          "value_sha256": "4ee2b3bdd947c4a1fda4ab9a641db799ad1bd4e0debcc8a956057e5202777eb9"
+        }
+      ],
+      "pos": "noun",
+      "cross_reference": {
+        "target": "викладач",
+        "source": "sum20_mirror_articles",
+        "id": 15183,
+        "sense_number": 1,
+        "locator": "sum20_mirror_articles:15183 [27:132]",
+        "definition_sha256": "73eb178153c17a4d689d4addf644727dd37932b832440629f228319d243b12e2"
+      }
+    },
+    "wc_9rnyq5t27t9h": {
+      "word": "барабан",
+      "entry": 17194,
+      "sense_id": "s1",
+      "definition_sha256": "04737105139eb7a84b78f7100de34314bf385fcfd68f8ab85dd24cde95a2e06e",
+      "meaning_form_link_sha256": "28b0540900f92b40a06c281c1f0799478705993fa14d7a880b9d62fbdc1bc278",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-u1"
+      },
+      "examples": [
+        {
+          "text": "Я граю на барабанах.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5876668,
+            "span": [
+              0,
+              20
+            ],
+            "chunk_sha256": "e5045415410deed81e5a7f8825b2ffd54fd2f86f280f98137758c3b27c32c2e9"
+          },
+          "value_sha256": "eb077e63117ae7162b27793324f888c59a0cbf1abc94aab5ef630133e469caf4"
+        },
+        {
+          "text": "Ти дуже добре граєш на барабані.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 8735301,
+            "span": [
+              0,
+              32
+            ],
+            "chunk_sha256": "52a03f3c2ad1507c660700ca1b0f595e04572b79b2a2867fbed9c48bc298386b"
+          },
+          "value_sha256": "960ee4cce970c00ddf29ca50802804a80ff0f744560e9bf0c413a3c4fa9f9218"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_bsb9zwqptzpy": {
+      "word": "апельсин",
+      "entry": 10334,
+      "sense_id": "s2",
+      "definition_sha256": "c5b53978d9662661c62ac2780d7369fe8faa8ca8f0e69917b50e2739be38f393",
+      "meaning_form_link_sha256": "e4489862c8300cd7d05af0050e5c4ef780573a7cfe02658638ab0e9422d58b8f",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я не люблю апельсини.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7684162,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "c9d2fd4b1deaf644ddffaf3b8eafa945e5fe159cb50b926c7cfdc0e8af386f30"
+          },
+          "value_sha256": "8c8728d48874c96ddefa7d6b760a9c76cfe38c4463db974ca8196ffa249bac7d"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_btt9xcs658dr": {
+      "word": "дешевше",
+      "entry": 94104,
+      "sense_id": "s1.1",
+      "definition_sha256": "93e9d642065a4c24838984cb8d32aef0ef1a933249ccbe834cc3e072c977c0f1",
+      "meaning_form_link_sha256": "84029ac7c74f30738fd44bfc5f1dd4a8ae889f290bbfb4c635a2787bf521c9a0",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Поїздом буде дешевше.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 10248050,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "bb152a33889dcac139a571cb42e3f4e70b48ac110c77a47ef085b2ac6a2d857e"
+          },
+          "value_sha256": "807e92f30e1d839071dd630b74772b9b8b9e1bd88b0a6fc3978ddc001e06f4e8"
+        }
+      ],
+      "pos": "adv"
+    },
+    "wc_bw7xnxq3bcfc": {
+      "word": "коричневий",
+      "entry": 175053,
+      "sense_id": "s1",
+      "definition_sha256": "5345d32c3669eec84b33078827c68614804731338eff2e592996933ec3762e6a",
+      "meaning_form_link_sha256": "4fea0cbd620ffb8ce2590bb0854e728a05c066761cd238c262bbf60d87d14c7c",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Ця квітка коричнева.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7327889,
+            "span": [
+              0,
+              20
+            ],
+            "chunk_sha256": "28651f7e0abdc7ddd3fcc89cbd06c5e2ade689c9c01d417295f72a812424f9cb"
+          },
+          "value_sha256": "83f8bca764cb3b4b6a7bb5d68e7dfc7d3f92c329ce2abfd7f137ec9f6885076b"
+        },
+        {
+          "text": "Коричневий капелюх старий.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6822511,
+            "span": [
+              0,
+              26
+            ],
+            "chunk_sha256": "1505a0b91996de51072050d5adf67aaf28b8c489e049c753f85d82712084d597"
+          },
+          "value_sha256": "22a0bba79a89728b35d2d8c815382e4bfba5b378c9e4363ec0f8414060a7c935"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_c260pw0y07kq": {
+      "word": "дієта",
+      "entry": 97451,
+      "sense_id": "s1",
+      "definition_sha256": "e99b0f93d86498191415ec0f429c98c78020035ff2cc3031957e60c5b802cd7a",
+      "meaning_form_link_sha256": "aff845be017fb3baf4d03320d18c05da14b38866c701e8e552b649ae86e62139",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Ти все ще на дієті?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5887321,
+            "span": [
+              0,
+              19
+            ],
+            "chunk_sha256": "1404c02ab1a693629ba6730753315d904de77a2691e83ec93723773e9947b263"
+          },
+          "value_sha256": "526f36c59c71e6dd02ad68a65047459a3a69ea8bfdaf8067f11fd67990aae273"
+        },
+        {
+          "text": "Я завтра сяду на дієту.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7078989,
+            "span": [
+              0,
+              23
+            ],
+            "chunk_sha256": "a8d12218660972dbefafac98ad0a34117e31b13debf54e01bcaae181e44316b4"
+          },
+          "value_sha256": "a088462d4715a2e6be4e3cc2e044492ebbbb54b06c4c5bae02b0f19de9dd6daa"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_cc9et92rbwy7": {
+      "word": "картопляний",
+      "entry": 161787,
+      "sense_id": "s1.2",
+      "definition_sha256": "bb8947d5107f6beb70db087dc39cc246d6ef2bccfc7c67b64f6a57d705d2839b",
+      "meaning_form_link_sha256": "dd2d617ccf57342fb798030193f0f9e371777e78012a8257f804bb248b97b105",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Бажаєте ще картопляного пюре?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5707034,
+            "span": [
+              0,
+              29
+            ],
+            "chunk_sha256": "97e47383ea17eecb3208fac64baf20d48175fd4a48372543320aae4e2ee5346d"
+          },
+          "value_sha256": "d2e423e56cf721b98f3f5b4a306268203328ca15e9516a0c5c0c470039988ca9"
+        },
+        {
+          "text": "Мама часто робить картопляний салат.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 9794124,
+            "span": [
+              0,
+              36
+            ],
+            "chunk_sha256": "52621b890eef59d40b36533b00275060bae5f5f9692486d316166cae943be33a"
+          },
+          "value_sha256": "a760930f880aced33c3b04f336f60640bd529aa121eaf23bc0d8c86647a2411d"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_d0xg7qef12zs": {
+      "word": "меню",
+      "entry": 199761,
+      "sense_id": "s2",
+      "definition_sha256": "82292a7a812893db899aee6d13b40da4a893da3648d5b92a8534d49cedd61520",
+      "meaning_form_link_sha256": "2aa63429fc0a4ca9fd12851a226e9d52fe174539542d6ac555ca8f066a4a1a20",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Можна подивитися меню?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6771187,
+            "span": [
+              0,
+              22
+            ],
+            "chunk_sha256": "d302ca4b43d6e553a0293f7b94ba2ffee0e39d5adaa21d188b60ea93b8f78dc1"
+          },
+          "value_sha256": "e0278499bb1b1ed3b2ccd29f72e857002ca472ca099871ce82eb52ea8e41eff1"
+        },
+        {
+          "text": "Ось ваше меню.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 489961,
+            "span": [
+              0,
+              14
+            ],
+            "chunk_sha256": "20beceff703aa4a212257987eaf3376e8ac072870cce0bcd0afa850260227245"
+          },
+          "value_sha256": "3cc9206cde67dc607552d12bbdae4230d0c9b98ed3855dffda35ed0b12d803ea"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_d15q478m0kcn": {
+      "word": "горло",
+      "entry": 81664,
+      "sense_id": "s1.1",
+      "definition_sha256": "900c323f76cf3fdea22e77cd630e922e14740b6613cb7f5e34bb7237d6a78d0c",
+      "meaning_form_link_sha256": "3d84393834e7b273591b7fa708b58b28730b5c6a97480e9abd59808294bb277a",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "У мене боліло горло.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6038111,
+            "span": [
+              0,
+              20
+            ],
+            "chunk_sha256": "43c5978d8e6eb02ac91f6447018bb3eeb21b0da88c37907ea702cb6f6d16b37f"
+          },
+          "value_sha256": "402785f97d481400efac166b21249d4fa11b5b834058ad119624a9914886cc8b"
+        },
+        {
+          "text": "У мене не болить горло.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6580390,
+            "span": [
+              0,
+              23
+            ],
+            "chunk_sha256": "8963d61a6baa8ac034febe82e1c440eba3a1c9d09eb0c68f01c1ac8847110940"
+          },
+          "value_sha256": "3c9ff7c0b96fa4c262e8568ceba96b12d6936e2ba399ae5122138d03b605d14d"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_d578br9yyv83": {
+      "word": "чайові",
+      "entry": 418279,
+      "sense_id": "s1",
+      "definition_sha256": "20425e16b9ec217b1d76db532672de5ba25a4fb3a4a4a91086141ec568c59493",
+      "meaning_form_link_sha256": "22ef4dd7a052d45191b74a214707acf50128b74fecf151316e5d6bf2723b7184",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Чайові залишіть собі.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 555725,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "7919c02a00c28aec0690fe1735938b31639c877d02948b168fbaa5f97b35f5c5"
+          },
+          "value_sha256": "24208713611e66ef1a03e23c6de20f49037fd90703f18943fd68f40ae7fe925a"
+        },
+        {
+          "text": "Я забув дати чайові офіціанту.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5861806,
+            "span": [
+              0,
+              30
+            ],
+            "chunk_sha256": "e6b407da3c4129a40358ebece2c0ac78546094108be3b8ada6ddffb37982713b"
+          },
+          "value_sha256": "03b4a84b15bb2faef9106b66ccd197c278debea536e7b692080623e40fa61853"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_dc21g7hhs2x5": {
+      "word": "східний",
+      "entry": 380042,
+      "sense_id": "s1",
+      "definition_sha256": "e797f35258e067ff4ff9599ef0a32f8d0e60b43795e8c1029b00c916dbf218cb",
+      "meaning_form_link_sha256": "d984f46967e49ef3f2e5dcbe958db6a6826e41027f2f6b1bfec5027c3f47e1fb",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Україна — країна у Центральній та Східній Європі.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5164276,
+            "span": [
+              0,
+              49
+            ],
+            "chunk_sha256": "83d519c16d59dc64d67065dca18a50cf8aa6c6be1769548e2751be57a3c28402"
+          },
+          "value_sha256": "7642211a451364ae457c279540d5a9cf10a99af57095abae61d492ffc1151954"
+        },
+        {
+          "text": "\"Токіо\" в перекладі означає \"східна столиця\".",
+          "passage": {
+            "table": "tatoeba",
+            "id": 8052041,
+            "span": [
+              0,
+              45
+            ],
+            "chunk_sha256": "fa2dd3087b593a3084b881afab83e76f89b227c54ea2e14cd7cba01688ecceb9"
+          },
+          "value_sha256": "5ccb7b733159e657a4df74b15390c859e27d8010c2537a5183f9cead8559dd60"
+        }
+      ],
+      "pos": "adj",
+      "cross_reference": {
+        "target": "схід",
+        "source": "sum20_mirror_articles",
+        "id": 136434,
+        "sense_number": 1,
+        "locator": "sum20_mirror_articles:136434 [26:73]",
+        "definition_sha256": "6ff6089bd8e966b2b6543ac99d79cf9775dc6368a67ffbac40868eb4d4228a5b"
+      }
+    },
+    "wc_e4k85rw13arn": {
+      "word": "офіціант",
+      "entry": 258576,
+      "sense_id": "s1",
+      "definition_sha256": "5b0e69d556e3729e7ebc21025e72017cbf53e5cefd2b097fed8e935649dcf5d9",
+      "meaning_form_link_sha256": "1dda1a6f4bdf4c725457cc6864748d3f1855119802db80fb060116ce04519824",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я ваш офіціант.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6955126,
+            "span": [
+              0,
+              15
+            ],
+            "chunk_sha256": "85832d6d761e3019019866a89c615d13aa1bd56e42aef7b62a925fa34cd13b95"
+          },
+          "value_sha256": "601c686eb331882dccf895be72ac51c9fcfce1fe176442b601be264824555a26"
+        },
+        {
+          "text": "Ти все ще працюєш офіціантом?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6025246,
+            "span": [
+              0,
+              29
+            ],
+            "chunk_sha256": "bf54169d4c2d99e5c8c2637e2ed74de76c678c64afa90d620d8dae70d7e098fe"
+          },
+          "value_sha256": "0653d54710ecae8a4ab01faea473802a5a09243d2218e472ea07707c6616532f"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_ehsprnh0g7jv": {
+      "word": "енергія",
+      "entry": 111440,
+      "sense_id": "s3",
+      "definition_sha256": "b4c813d10696d90484f83e5602015f4110d528c3522829d191f06440088d7c74",
+      "meaning_form_link_sha256": "327b3dc69a132b44fdf8ecdfc516b38413f9e406bd3eeb22e8a35e5c52fa7e9c",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-u1"
+      },
+      "examples": [
+        {
+          "text": "У мене багато енергії.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 11600796,
+            "span": [
+              0,
+              22
+            ],
+            "chunk_sha256": "66ed92a8255e1de96c4575e995ec046f36fe93dace556a7928dab64768451809"
+          },
+          "value_sha256": "ede9591e0efe3b568332baee1345fb0f0270d9ecab1cc48a5729df9347f7d375"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_es0d3y9the61": {
+      "word": "алергія",
+      "entry": 5833,
+      "sense_id": "s1",
+      "definition_sha256": "29932ad89f3db470364b84ba087ca4529c91829b9dcc3ffb7981e24d8c4a4379",
+      "meaning_form_link_sha256": "b3a4c03908153ce2aa6a1a4efc73e9f25e91af910360cba6e205b8d06b4e608e",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Маєш якусь алергію?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 10163172,
+            "span": [
+              0,
+              19
+            ],
+            "chunk_sha256": "676dab34da083c678fba213618be6dda575bb0627c66e31930504cf931c9391e"
+          },
+          "value_sha256": "00071e70ee9dd4345a20fe48e5a6cec50763eed8edaefa27f9916ecc8da8c019"
+        },
+        {
+          "text": "У мене алергія на собак.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6489217,
+            "span": [
+              0,
+              24
+            ],
+            "chunk_sha256": "62c141803549443473a51b776201cdb338765ca692198bf1fdb1323984a5c299"
+          },
+          "value_sha256": "7f4e135853af4a3beb054f22e1c856cf1f94dc739839e61b1752bf7dd458a125"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_f279g050k6hg": {
+      "word": "газ",
+      "entry": 71268,
+      "sense_id": "s1.1",
+      "definition_sha256": "1f6eef542b91bb0382ad14da69277d9a03aa0d19b9dfc5896ce256317249de36",
+      "meaning_form_link_sha256": "244117953fff7065641846e41e1a06675c6c6c97d528a042b5feb24c8771f179",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я чую запах газу.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5948694,
+            "span": [
+              0,
+              17
+            ],
+            "chunk_sha256": "b4039afdcc84bdbe13bdd3f4e547294e9c5305853ca7aacb0f4dfe890043a019"
+          },
+          "value_sha256": "a14d46261e9be3dc566b375c3fbd7993581bb2133cafb8dd3ba6443152d7bea7"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_gd2gsaxytgzp": {
+      "word": "кашель",
+      "entry": 162781,
+      "sense_id": "s1.1",
+      "definition_sha256": "891aef443142f7e1c81e1e967faf191b1ae467c2584e092315293d1a5c098084",
+      "meaning_form_link_sha256": "a3881e26dc885862cf9a17192eba0f46aefaff232ac29fa85f1183a8eeea1ae3",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "У Тома кашель.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 1566432,
+            "span": [
+              0,
+              14
+            ],
+            "chunk_sha256": "efaaa860177e05e676e95a6f09b3518f9ecb592b976a71be9d6c3375db1c6d63"
+          },
+          "value_sha256": "a7b225e11d06adbd00395b7d7db51f9d4049a5fa25c87c0f9eab341340293cc1"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_gp2ppkebmbn0": {
+      "word": "американець",
+      "entry": 6807,
+      "sense_id": "s1",
+      "definition_sha256": "4698a1dff470e377d6bd265038ae6344ab043b638f5b633dc3b2993a981287aa",
+      "meaning_form_link_sha256": "df4d8804f47683bab549141db06e00e469da3bcd81ad93fc8df8ed2808636d4c",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Хіба ти не американець?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 13771172,
+            "span": [
+              0,
+              23
+            ],
+            "chunk_sha256": "96463b8fc458aa527ef35a3a8f5c6ab4d5bafa6cd436a09bfffa1a04d5df86ad"
+          },
+          "value_sha256": "314df0c84d775fd5969e90bc8c1679eb02c5f36a45c9f8ccb67b169372853042"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_haywky8f2p5f": {
+      "word": "служба",
+      "entry": 363685,
+      "sense_id": "s5",
+      "definition_sha256": "12be12858744c380939acee1e8e1155cebedfce149a609f9cf524fbf6c3eca2d",
+      "meaning_form_link_sha256": "8a922e72d2a9cd48d464ca4598bd7a76d9c1c8b64c241fe7d803aa50ff243f6e",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я зателефонувала до служби 911.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 10817137,
+            "span": [
+              0,
+              31
+            ],
+            "chunk_sha256": "c587be70588393c27faf5f1a61f64c4a1bc7dcf4756f8f902fa08e0701ac2519"
+          },
+          "value_sha256": "9df9ac25d500df5955447d9bda23ff788a7f8f0639b905567b690138f6140877"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_kwtw6zsd6ht3": {
+      "word": "американка",
+      "entry": 6826,
+      "sense_id": "s1",
+      "definition_sha256": "4698a1dff470e377d6bd265038ae6344ab043b638f5b633dc3b2993a981287aa",
+      "meaning_form_link_sha256": "44526f95f5e87d6e108d10e90d7c0442103af5f93a726f71bcbb657331b7c3f1",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Хіба ви не американка?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 13771175,
+            "span": [
+              0,
+              22
+            ],
+            "chunk_sha256": "c90f0dee327be2554f5b504b7e3aad3063b6df6f63ad1e8b4fef57674ea85bf4"
+          },
+          "value_sha256": "da193de926fe17a0a30aa91e04c5a40aac363259115d6d34caaeef38768b8c06"
+        },
+        {
+          "text": "Він одружений з американкою.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6361854,
+            "span": [
+              0,
+              28
+            ],
+            "chunk_sha256": "77b9b4844afccb93e504292422292c1080f7b64bb4c8ef176a213e60548c7a55"
+          },
+          "value_sha256": "35260b9d1390f1912b72dcddb05b574f1ea9af2486adb207813647121fc6b6e6"
+        }
+      ]
+    },
+    "wc_nfec4syd3zhe": {
+      "word": "ножиці",
+      "entry": 240880,
+      "sense_id": "s1",
+      "definition_sha256": "df2c9a8158c97599443409fd750a490c918f976605afabcc054e99eeb3552592",
+      "meaning_form_link_sha256": "41f88ef020741e83fad0d813d6fb7ceec3d1ca95740010b533dc2c3f3673c60d",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-u1"
+      },
+      "examples": [
+        {
+          "text": "Це нові ножиці.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 11034083,
+            "span": [
+              0,
+              15
+            ],
+            "chunk_sha256": "8b2f21ebf9c887e5f06d8df524b8a2358816d015124d2db78a43452a2c9aca11"
+          },
+          "value_sha256": "03e21bf2ffaabe0da60904049680d84660b8aa607fe388d2ecd661994bbdd610"
+        },
+        {
+          "text": "Я куплю ножиці.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7219650,
+            "span": [
+              0,
+              15
+            ],
+            "chunk_sha256": "e6f97f074773ce28e4b243658e287f2f9fdaa6e5e2ef4e2ea73bccda3cba0035"
+          },
+          "value_sha256": "8609329f024afa9610630ae1796b718880ee9bea837bdc8839bc6712875ad985"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_q42kraaak076": {
+      "word": "порятунок",
+      "entry": 303415,
+      "sense_id": "s2",
+      "definition_sha256": "91a6018167403db8e80462e397164cb5da6d176aeb554bf850d237c4cec15e8e",
+      "meaning_form_link_sha256": "fe5a72ae81db803f7c068875d303b0831f590f97549f98bf4f77854eef4d0daa",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Вони чекали на порятунок.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6314965,
+            "span": [
+              0,
+              25
+            ],
+            "chunk_sha256": "2ac9d06cbc43bf52cec7d00d18125daac7994e750ff67d69e7476db772935c78"
+          },
+          "value_sha256": "a1fd5c9c5a78c5ed31a10761c18dcb273f7ba2635aaaff549746496b7ac5259a"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_q75qpgvzb05h": {
+      "word": "триста",
+      "entry": 391628,
+      "sense_id": "s1.1",
+      "definition_sha256": "2ecf95c6c569bd33678e4f3ca13b7df4e241139eb7a2b2218ec0b7da75cb036d",
+      "meaning_form_link_sha256": "eabd50b3cfbebaafcc67394e813f4686de6669d736e89e12d1e5c49d5d95a413",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я маю триста доларів.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5954272,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "a68e344fa346e1f91e1101998b7340a019cbe8b3f50c38b3752f8d07c568ad46"
+          },
+          "value_sha256": "7d103ad3cec546c5e2c38211aac42cd02d9eadeb8676484f187c19afc8a6cbcc"
+        },
+        {
+          "text": "Я за цю гітару заплатила триста доларів.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7680331,
+            "span": [
+              0,
+              40
+            ],
+            "chunk_sha256": "5c4d1bdefb2af585f5a55fdb192885ea26a79665adb4712d694cf1cfe22ede5f"
+          },
+          "value_sha256": "47c378825c83c14d503d60ecd0878b0ba9ddbb881b08ba59e765d80240993063"
+        }
+      ],
+      "pos": "numr"
+    },
+    "wc_t5mkqe7v31x3": {
+      "word": "знайомство",
+      "entry": 147514,
+      "sense_id": "s1",
+      "definition_sha256": "617fd3771225fee621f85dc8d82c6e63bd0dd1064b112c2224caf931f0dedbd3",
+      "meaning_form_link_sha256": "4196e8d0927c10cc2bd6fd18e7261f23672be44852cf30d6f510c0da6edeaa0d",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Дуже радий знайомству.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 1639745,
+            "span": [
+              0,
+              22
+            ],
+            "chunk_sha256": "3ee4af3bcc28447682ca2ae694705a805ef07ac277540c2fd14e6c3526f77df5"
+          },
+          "value_sha256": "9d3d9be000f5145c40e50a6e3b6b5017fbe6a75dae6409f4f629f787668ec7ee"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_v5rz7edga7fv": {
+      "word": "дешевий",
+      "entry": 94089,
+      "sense_id": "s1",
+      "definition_sha256": "08f853876450c6f429985c86c4f406af20bd0101e824d95d858681f0c8116feb",
+      "meaning_form_link_sha256": "51fd339525a19ccff7561d859e2c33a70af29140ab13c8a37d42d34ac88348a1",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Цей фотоапарат дешевий.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 508221,
+            "span": [
+              0,
+              23
+            ],
+            "chunk_sha256": "72c8e7db63ead598c524d9ecf0cf2648ebd138ea64e74c134e4dcb63385b1260"
+          },
+          "value_sha256": "9e2ae38c0d1a7d22069cf0685c5b3caa36dda26c91d8ea2185e20405923034d5"
+        },
+        {
+          "text": "Я зупинився у дешевому готелі.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6359491,
+            "span": [
+              0,
+              30
+            ],
+            "chunk_sha256": "2e3ab6ba2f0fc0af6190634e63760dab665d27b72708a4d441c7adfb62fbecb8"
+          },
+          "value_sha256": "8fe81b33e75acca11dbfbfd480a4165e2fa20ec8e22f312443fc60877426a553"
+        }
+      ],
+      "pos": "adj"
+    },
+    "wc_wwme9a9temxy": {
+      "word": "біб",
+      "entry": 23245,
+      "sense_id": "s2",
+      "definition_sha256": "8dc5568ae4077505ccc1f6c254fd8ddcc7eac6d5fa10bad5b0149d63d4470959",
+      "meaning_form_link_sha256": "19bada2892ec9ec111be10739415e6a37f8e9d6e0d30f5dc911590ccaefb21be",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Скільки в банці бобів?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5891661,
+            "span": [
+              0,
+              22
+            ],
+            "chunk_sha256": "0930a8e3e16ee0be4bd05139ec6be2ec3598bda35f488c31973e3e4671b5ddbd"
+          },
+          "value_sha256": "18a992af31d9f76526cbd92c31b5386be90727d74a4d212bec75d6039fbde649"
+        },
+        {
+          "text": "Я люблю боби.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 8832687,
+            "span": [
+              0,
+              13
+            ],
+            "chunk_sha256": "2eaae25e4084362f4f669bc98a979e619d7d99b77bdad530da3a8c06f2095b1c"
+          },
+          "value_sha256": "c2ef312a611c4c3216752e36efb140e4c39c0b5dfa7f9bb573f0e3469210d429"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_x88rb37sz9mg": {
+      "word": "білка",
+      "entry": 23913,
+      "sense_id": "s1",
+      "definition_sha256": "b8f4e29569e2c541b013e3f4e51d3d0c73620390b7c4e57076bd56d202bd5618",
+      "meaning_form_link_sha256": "32d487603d54185695bb868c5358d54ed2dd51224555b36fd664356c1b4a6114",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Ця білка боїться висоти.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 5718808,
+            "span": [
+              0,
+              24
+            ],
+            "chunk_sha256": "6b4b211c3decb9599ed2a0b528a89f3113d6113ee61dc050d6d5d8ab0b2d63e7"
+          },
+          "value_sha256": "5375b7c28629a7e1e5bc1edfba3bea1d853c1951a6dc122515f5891adb88abd7"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_xn3arhknpah1": {
+      "word": "офіс",
+      "entry": 258552,
+      "sense_id": "s2",
+      "definition_sha256": "421c0b3c4c525f13e157a1c7b2f7e01df9860ad43764d643a7e940296b38b691",
+      "meaning_form_link_sha256": "2941619f73bec24286136d461ae632fb0638f5611b4e9e773c5c247931fbf335",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я залишила свої ключі в офісі.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6956212,
+            "span": [
+              0,
+              30
+            ],
+            "chunk_sha256": "480717a66f593091f5cc4d676b887492dfedbc837449a246d9f0105eec239ea4"
+          },
+          "value_sha256": "38b710705666393d2aefb54c59af554e7850902c610cb2223b38422fa5f88939"
+        },
+        {
+          "text": "Зустрінемося в офісі.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6157762,
+            "span": [
+              0,
+              21
+            ],
+            "chunk_sha256": "e3c17d3fd92749e41d85d4dfaf36a6c069e1ea2b4b25578138dd80bbd196ddc6"
+          },
+          "value_sha256": "8365e858e51c3c7b152f1d6d9f2fee93e3de9f1e63c14a215bd9200b171f5c99"
+        }
+      ],
+      "pos": "noun"
+    },
+    "wc_ycs4jxsz4fzm": {
+      "word": "прилетіти",
+      "entry": 312771,
+      "sense_id": "s1.1",
+      "definition_sha256": "d17639d19f4f93f4f34c6858093323dab66a1e5cb65f68a2155dac2ba2c7255e",
+      "meaning_form_link_sha256": "e4d40259993681b23911513fff68a46c86cc2465cca63feffeaba413a150b9c3",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Я прилетів до Бостона минулого місяця.",
+          "passage": {
+            "table": "tatoeba",
+            "id": 7743779,
+            "span": [
+              0,
+              38
+            ],
+            "chunk_sha256": "7fe3b5450bc03bd4210e7ef2a1dce85f9c5a80b36a3f7812cb2eb39a5609e1a4"
+          },
+          "value_sha256": "5b275464dae370f48874d93021f273ba352720688fd08b2359e1c049461a78ff"
+        }
+      ],
+      "pos": "verb"
+    },
+    "wc_z51jsc6x378d": {
+      "word": "нежить",
+      "entry": 231090,
+      "sense_id": "s1",
+      "definition_sha256": "9805079f2769f6810af70e40639383f654aacc6149a5b8e2dab56388769a90f8",
+      "meaning_form_link_sha256": "2c6016ffa8ac5668a0e6e591a379660ddf8297a83acc182db343946a2f2d862c",
+      "picked_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "cards-a1-picks"
+      },
+      "approved_by": {
+        "model": "gemini-4-neon-high",
+        "family": "google",
+        "task": "cards-a1-approve-t1"
+      },
+      "examples": [
+        {
+          "text": "Що ти робиш, коли у тебе нежить?",
+          "passage": {
+            "table": "tatoeba",
+            "id": 6027351,
+            "span": [
+              0,
+              32
+            ],
+            "chunk_sha256": "91ae13d2bdc8561e159ae793f4772760bc8477e1cf738e2f79331a6762bc8a84"
+          },
+          "value_sha256": "ca8418632047e57ad99be496dd65c337501c3219dcadf143bb5a51c14550ab4a"
+        }
+      ],
+      "pos": "noun"
+    }
+  },
+  "bindings": {}
+}
