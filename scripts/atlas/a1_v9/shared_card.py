@@ -62,6 +62,23 @@ REASON_ORDER = ("sources_disagree", "does_not_apply", "no_evidence", "source_not
 ALL_DICT_SOURCES = ("sum20", "sum20_slovnyk_mirror", "vts_busel_slovnyk_me")
 UNRESOLVED_HOLDS = frozenset({"held:meaning_form_link_unreviewed", "held:meaning_form_link_unresolved", "held:homonym_ulif_entry_missing", "held:ulif_homonyms_unseparated"})
 MALFORMED_ERRORS = (TypeError, AttributeError, KeyError, IndexError, ValueError)
+RECORD_FIELD_TYPES: dict[str, type | tuple[type, ...]] = {
+    "card_id": str, "headword": str, "card_kind": (str, type(None)), "meaning_form_link_sha256": str,
+    "grammar": dict, "identity": dict, "stress": dict, "paradigm": dict, "publication": dict, "views": dict, "name_kind": dict,
+    "dictionary_header": (dict, type(None)), "homonym": (dict, type(None)),
+    "senses": list, "examples": list, "aspect_partners": list, "omitted_senses": list,
+    "omitted_variants": list, "restrictions": list, "withheld": list,
+}
+
+
+def _check_record_types(record: dict[str, Any]) -> None:
+    if not isinstance(record, dict):
+        raise TypeError(f"record: expected dict, got {type(record).__name__}")
+    for key, expected in RECORD_FIELD_TYPES.items():
+        if key in record and not isinstance(record[key], expected):
+            raise TypeError(f"{key}: expected {expected}, got {type(record[key]).__name__}")
+    if record.get("card_kind") is not None and record["card_kind"] not in ("lexeme", "name", "phrase"):
+        raise ValueError(f"card_kind: unexpected {record['card_kind']!r}")
 
 
 def _norm(text: str) -> str:
@@ -181,6 +198,7 @@ def _to_shared_card_body(
     record: dict[str, Any], *, pins: dict[str, Any] | None, idioms: dict[str, Any] | None,
     linked_forms: list[dict[str, Any]] | None, decision_file_sha256: str | None, sense_ids: dict[str, str] | None,
 ) -> dict[str, Any]:
+    _check_record_types(record)
     raw_cid, raw_hw = record.get("card_id"), record.get("headword")
     require(isinstance(raw_cid, str) and CARD_ID_RE.fullmatch(raw_cid), f"card_id_invalid:{raw_cid}")
     grammar = _opt(record, "grammar", dict)
@@ -237,6 +255,7 @@ def _to_shared_card_body(
         source_keys.append({"source_id": r_src, "key": f"{r_loc.split()[0]}:redirect", "match_note": f"redirect_to:{dict_redirect['to']}"})
 
     pub = _opt(record, "publication", dict)
+    require(_nonempty(pub.get("status")), "malformed_publication:status_missing")
     holds, blockers, notices = list(_opt(pub, "holds", list)), list(_opt(pub, "blockers", list)), list(_opt(pub, "notices", list))
     notes = [f"publication_status:{pub.get('status') or 'unknown'}", *(f"hold:{h}" for h in holds), *(f"blocker:{b}" for b in blockers), *(f"notice:{n}" for n in notices)]
     if hom := record.get("homonym"):
@@ -264,7 +283,8 @@ def _to_shared_card_body(
 
     # 2. Stress
     stress = _opt(record, "stress", dict)
-    stress_state, stress_patterns = str(stress.get("state") or ""), []
+    require(_nonempty(stress.get("state")), "malformed_stress:state_missing")
+    stress_state, stress_patterns = str(stress["state"]), []
     if stress_state == "marked":
         readings = _opt(stress, "readings", list)
         require(bool(readings), "value_without_source:stress")
@@ -487,10 +507,13 @@ def _to_shared_card_body(
     # 6, 8, 9, 16, 17, 21, 22. Senses & examples
     views_a1 = _opt(_opt(record, "views", dict), "a1", dict)
     chosen_local, decision_in = views_a1.get("sense_id"), _opt(views_a1, "decision", dict)
+    senses_in = _opt(record, "senses", list)
+    if chosen_local is not None:
+        require(any(s.get("sense_id") == chosen_local for s in senses_in), f"chosen_sense_missing:{chosen_local}")
     sense_rows: list[dict[str, Any]] = []
     local_to_ws: dict[str, str] = {}
     unallocated: list[dict[str, Any]] = []
-    for idx, sense in enumerate(_opt(record, "senses", list), 1):
+    for idx, sense in enumerate(senses_in, 1):
         local_sid, lasting = str(sense.get("sense_id") or ""), _opt(sense, "lasting", dict)
         raw_ws = sense_ids.get(local_sid) if (sense_ids and local_sid in sense_ids) else lasting.get("sense_id")
         ws = _check_lasting_id(raw_ws, local_sid or f"index:{idx}")
@@ -522,7 +545,10 @@ def _to_shared_card_body(
             **({"allocation_reason": alloc_reason} if ws is None else {}),
         }
         add(subj_kind, subj_id, "definition_uk", def_val, _norm(def_text), s_src, def_loc, snapshot=s_snap_l, mapping=unalloc_map)
-        if qual := str(sense.get("qualifier") or ""):
+        raw_qual = sense.get("qualifier")
+        if raw_qual is not None and not isinstance(raw_qual, str):
+            raise TypeError(f"qualifier: expected str, got {type(raw_qual).__name__}")
+        if qual := (raw_qual or ""):
             qloc = sense.get("qualifier_locator")
             require(_nonempty(qloc), f"value_without_source:sense_label:{local_sid}")
             assert isinstance(qloc, str)
@@ -649,6 +675,7 @@ def convert_build(
     for idx, rec in enumerate(records, 1):
         label = str(rec.get("card_id")) if isinstance(rec, dict) and rec.get("card_id") else str(idx)
         try:
+            _check_record_types(rec)
             _validate_supplied_lasting_ids(rec)
             raw_cid = rec.get("card_id")
             require(isinstance(raw_cid, str) and CARD_ID_RE.fullmatch(raw_cid), f"card_id_invalid:{raw_cid}")
@@ -757,6 +784,7 @@ def main(argv: list[str] | None = None) -> int:
             sense_reg = sense_identity.empty()
             for idx, rec in enumerate(records, 1):
                 try:
+                    _check_record_types(rec)
                     _validate_supplied_lasting_ids(rec)
                     require(isinstance(rec.get("card_id"), str) and CARD_ID_RE.fullmatch(rec["card_id"]), f"card_id_invalid:row_{idx}:{rec.get('card_id')}")
                     sense_reg = sense_identity.update(sense_reg, [rec])

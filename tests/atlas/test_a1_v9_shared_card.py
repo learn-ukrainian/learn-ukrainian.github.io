@@ -232,7 +232,28 @@ def test_opposite_cases_refuse_unsourced_value_local_sense_id_missing_outcome_an
         assert sc.main(["--build", str(tmp_path)]) == 2
         assert sc.main(["--build", str(tmp_path), "--allocate-senses"]) == 2
     (tmp_path / "cards.jsonl").write_text(json.dumps(bad_qual) + "\n", encoding="utf-8")
+    assert sc.main(["--build", str(tmp_path)]) == 2
     assert sc.main(["--build", str(tmp_path), "--allocate-senses"]) == 2
+    # Fuzz every top-level field with wrong-type values (None, {}, [], "", 0): every case must refuse or leave card unchanged.
+    base_rec = _base_record()
+    base_card = sc.to_shared_card(base_rec)
+    base_defs = sum(1 for a in base_card["assertions"] if a["field"] == "definition_uk")
+    base_exs = sum(1 for a in base_card["assertions"] if a["field"] == "examples")
+    bad_vals: tuple[Any, ...] = (None, {}, [], "", 0)
+    for key in sorted(base_rec):
+        for bad_val in bad_vals:
+            if base_rec[key] == bad_val or (isinstance(bad_val, type(base_rec[key])) and not isinstance(bad_val, bool)):
+                continue
+            probe = copy.deepcopy(base_rec)
+            probe[key] = bad_val
+            try:
+                out = sc.to_shared_card(probe)
+            except Refusal:
+                continue
+            assert out == base_card or (
+                sum(1 for a in out["assertions"] if a["field"] == "definition_uk") >= base_defs
+                and sum(1 for a in out["assertions"] if a["field"] == "examples") >= base_exs
+            ), f"field {key}={bad_val!r} silently dropped meanings or examples"
     (tmp_path / "cards.jsonl").write_text("[1, 2, 3]\n", encoding="utf-8")
     assert sc.main(["--build", str(tmp_path)]) == 2
     (tmp_path / "cards.jsonl").write_bytes(b"\xff\xfe\n")
