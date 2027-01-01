@@ -470,6 +470,13 @@ def _mirror_headers_valid(headers: list[re.Match[str]]) -> bool:
             offset = SUPERSCRIPTS.index(nums[0])
             if nums == list(SUPERSCRIPTS[offset : offset + len(nums)]):
                 return True
+        stresses = [m.group(1).lower() for m in headers]
+        if len(set(stresses)) >= 2 and all(ACUTE in s for s in stresses):
+            grouped: dict[str, list[str]] = {}
+            for stress, num in zip(stresses, nums, strict=True):
+                grouped.setdefault(stress, []).append(num)
+            if all(g == list(SUPERSCRIPTS[: len(g)]) for g in grouped.values()):
+                return True
         return False
     if all(not n for n in nums):
         # Unnumbered multiple headers must all carry distinct explicit stresses.
@@ -1077,7 +1084,7 @@ _PREP_SECTION_HEAD = re.compile(
 LIST_FIRST_POINT = re.compile(r"\s*(?:[–—]\s*)?(?:[Аа]\)|1\)|\(1\))\s+")
 LIST_SECOND_POINT = re.compile(r"[.;]?\s+(?:[–—]\s*)?(?:[Бб]\)|2\)|\(2\))\s+")
 REPEATED_WORD = re.compile(
-    r"(?<![А-Яа-яЄєІіЇїҐґ'’ʼ-])([А-Яа-яЄєІіЇїҐґ]+)\s+\1(?![А-Яа-яЄєІіЇїҐґ'’ʼ-])",
+    r"(?<![А-Яа-яЄєІіЇїҐґ'’ʼ\u0301-])([А-Яа-яЄєІіЇїҐґ]+)\s+\1(?![А-Яа-яЄєІіЇїҐґ'’ʼ\u0301-])",
     re.IGNORECASE,
 )
 OPENING_TWO_WORDS = re.compile(r"^([А-ЯІЇЄҐ][а-яіїєґ'’ʼ]+)\s+([а-яіїєґ'’ʼ]+)(?![А-Яа-яЄєІіЇїҐґ'’ʼ-])")
@@ -2117,6 +2124,18 @@ def aspect_references(source: dict[str, Any], span: list[int]) -> list[dict[str,
         {"target": _head_key(m.group(1)), "locator": _locator(source, m.start(), m.end())}
         for m in ASPECT_REFERENCE.finditer(text, span[0], span[1])
     ]
+
+
+def header_lists_variant(source: dict[str, Any], part: dict[str, Any], lemma: str) -> bool:
+    """True when `part`'s header explicitly prints `lemma` as a variant spelling («I (після голосних) ж, част.»)."""
+    (h_start, h_end), _ = split_senses(source, part["span"])
+    hdr = plain(source["article_text"][h_start:h_end]).replace("`", "").replace("’", "'").replace("ʼ", "'").casefold()
+    hdr = PREP_GOV_COMBO.sub(" ", hdr)
+    hdr = PREP_GOV.sub(" ", hdr)
+    hdr = IN_MEANING_POS.sub(" ", hdr)
+    hdr = COMBINED_POS_NOTE.sub(" ", hdr)
+    key = plain(lemma).replace("’", "'").replace("ʼ", "'").casefold()
+    return bool(key and re.search(rf"(?<![\w'-]){re.escape(key)}(?![\w'.-])", hdr))
 
 
 def redirect_target(source: dict[str, Any]) -> str | None:
