@@ -77,7 +77,7 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  expect(digest(prose)).toBe('2a5bd6e39f7bdaf4282ce0ecfc8223036af6794e95873afc56599682a39e9e99');
+  expect(digest(prose)).toBe('2f6bb398862c7bb7f2cd0598b9e17b10af8e04d09556b37298841ad032df61f9');
   expect(paragraphs.every((p) => p.evidence === undefined && Boolean(p.evidenceRefs?.length))).toBe(
     true,
   );
@@ -144,7 +144,7 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
         'сказала так',
         'говорила так',
         'Вікторія відповіла',
-        'сказала про подругу',
+        'Олена Стяжкіна сказала',
       ]) {
         expect(text).toContain(clause + ':');
       }
