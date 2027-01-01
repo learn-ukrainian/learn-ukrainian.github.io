@@ -292,6 +292,7 @@ def test_russian_interference_evidence_and_allowed_sources(tmp_path: Path) -> No
     assert not ({"совєтбаїт", "вантажівка", "башта", "ніякий", "наскільки", "втілювати", "збігати", "паддінг"} & set(by_sp))
     assert manifest["russian_interference_excluded"] == {
         "ambiguous_editorial": 2,
+        "conflicting_editorial": 2,
         "no_ru_uagec": 2,
         "recommended_editorial": 2,
         "single_doc_uagec": 1,

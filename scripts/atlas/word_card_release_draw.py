@@ -535,6 +535,7 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         "ed_excluded_lemmas": ed_recommended | ed_ambiguous,
         "ri_excluded": {
             "ambiguous_editorial": len((ed_ambiguous - ed_recommended) & set(nonprop_by_lf)),
+            "conflicting_editorial": len((set(editorial_ev) & (ed_recommended | ed_ambiguous)) & set(nonprop_by_lf)),
             "no_ru_uagec": uagec_no_ru_count,
             "recommended_editorial": len(ed_recommended & set(nonprop_by_lf)),
             "single_doc_uagec": uagec_single_doc_count,
@@ -1020,12 +1021,19 @@ def verify_draw(
     """Verify frozen draw.json + words.jsonl against live stores, quotas, and invariants."""
     if not draw_path.exists() or not words_path.exists():
         raise DrawVerificationError("missing_draw_artifact")
-    manifest: Any = json.loads(draw_path.read_text(encoding="utf-8"))
+    try:
+        manifest: Any = json.loads(draw_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise DrawVerificationError("invalid_manifest_shape") from exc
     if (
         not isinstance(manifest, dict)
         or not isinstance(manifest.get("stores"), dict)
         or not isinstance(manifest.get("seeds"), dict)
         or not isinstance(manifest.get("totals"), dict)
+        or not all(
+            isinstance(manifest["seeds"].get(k), int) and not isinstance(manifest["seeds"].get(k), bool)
+            for k in ("draw", "reading", "eval_split")
+        )
     ):
         raise DrawVerificationError("invalid_manifest_shape")
     words_bytes = words_path.read_bytes()
@@ -1092,8 +1100,16 @@ def verify_draw(
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
     with path.open(encoding="utf-8") as stream:
-        return [json.loads(line) for line in stream if line.strip()]
+        for line in stream:
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            if not isinstance(obj, dict):
+                raise DrawVerificationError("invalid_words_jsonl_shape")
+            rows.append(obj)
+    return rows
 
 
 def _md_cell(value: str) -> str:

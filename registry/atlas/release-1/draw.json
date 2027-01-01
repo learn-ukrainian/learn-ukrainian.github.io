@@ -101,6 +101,7 @@
   },
   "russian_interference_excluded": {
     "ambiguous_editorial": 204,
+    "conflicting_editorial": 1,
     "no_ru_uagec": 119,
     "recommended_editorial": 1,
     "single_doc_uagec": 320
