@@ -64,12 +64,12 @@ _REGISTER_OR_ENDING_ABBREVS = frozenset({
     "дав", "ор", "місц", "дод", "перен", "рідк", "зменш", "пестл", "згруб",
     "підсил", "евфем", "канц", "публ", "офіц", "етн", "фольк", "арх", "обл",
     "жарг", "прост", "дієсл", "ім", "прикм", "присл", "прийм", "спол", "част",
-    "займ", "числ", "виг", "тощо", "інш",
+    "займ", "числ", "виг", "тощо", "інш", "словосп", "словоспол", "перев",
 })
 
 # Abbreviations that stay non-terminal even before uppercase (initials, "т." in "т.ін.", "сл.", "Укр.").
 _STRICT_NON_TERMINAL_ABBREVS = frozenset({
-    "т", "сл", "словосп", "перев", "нар", "укр", "рос", "лат", "гр", "фр", "нім", "англ",
+    "т", "сл", "протил", "нар", "укр", "рос", "лат", "гр", "фр", "нім", "англ",
     "пол", "ст", "р", "рр", "м", "с", "тв", "вид", "пор", "див", "напр", "с.-г",
 })
 
@@ -117,12 +117,12 @@ _TRAILING_VALENCY_START_RE = re.compile(
 
 # Leading sense-level grammar/valency/register starter right after "1." / "2.".
 _SENSE_GRAMMAR_STARTER_RE = re.compile(
-    rf"^(?:(?:також\s+)?(?:(?:{_VALENCY_PREPS})(?:\s*\([^()]*\))?\s+)?"
-    rf"(?:{_VALENCY_PRONOUNS})(?:[\s,/().—–-]|$)|"
-    r"(?:також\s+)?(?:зі\s+сл\.|зі\s+словосп\.|з\s+(?:дієсл|ім|прикм|присл|інфін|інф|прийм)\.)|"
-    r"перев\.|перен\.|розм\.|книжн\.|жарт\.|діал\.|заст\.|грубо|зневажл\.|лайл\.|несхв\.|ірон\.|"
-    r"фам\.|вульг\.|нар\.-поет\.|уроч\.|поет\.|безос\.|рідко|рідше|частіше|осудл\.|знев\.|"
-    r"у\s+знач\.|із\s+запереч\.|у\s+формі|тільки\s+(?:док|недок|наказ|мин|теп|майб|в|у|зі|з|одн|мн)|"
+    rf"^(?![а-яіїє]+-небудь)(?:(?:також\s+)?(?:(?:{_VALENCY_PREPS})(?:\s*\([^()]*\))?\s+)?"
+    rf"(?:{_VALENCY_PRONOUNS}|якими|чиєю)(?:[\s,/().—–-]|$)|"
+    r"(?:також,?\s+)?(?:(?:зі?|із)\s+(?:сл|словосп(?:ол)?)\.|з\s+(?:дієсл|ім|прикм|присл|інфін|інф|прийм)\.)|"
+    r"перев\.|перен\.|фольк\.|у\s+наказ\.|розм\.|книжн\.|жарт\.|діал\.|заст\.|грубо|зневажл\.|лайл\.|несхв\.|ірон\.|"
+    r"фам\.|вульг\.|нар\.-поет\.|уроч\.|поет\.|безос\.|рідко|рідше|часто|частіше|осудл\.|знев\.|"
+    r"у\s+знач\.|із\s+запереч\.|у\s+формі|тільки\s|"
     r"лише\s+(?:знах|род|дав|ор|місц|док|недок|наказ|в|у|зі|з|одн|мн)|"
     r"іноді\s+(?:жарт|ірон|розм|зневажл|книжн|перен|діал|заст)|"
     r"і\s+без\s+додатка|без\s+додатка)",
@@ -333,8 +333,21 @@ _AUTHOR_CITE_RE = re.compile(
     r")[.,\s\d-]*$"
 )
 
-# Numbered sense boundary: ". 1. " or ") 2. " or ". 2. " (not an abbreviation like "1." inside a date).
-_SENSE_NUM_RE = re.compile(r"(?:^|(?<=[.!?)]\s)|(?<=[.!?)]))(\d+)\.\s+")
+# Number of a sense: at the start or after the end of a sentence or example («…; 2. Дуже», «2.перед ким»).
+_SENSE_NUM_RE = re.compile(r"(?:^|(?<=[.!?…;)»”])|(?<=[.!?…;)»”]\s))(\d+)\.(?:\s+|(?=[А-Яа-яІЇЄҐіїєґ]))")
+_OPENS_SENTENCE = "—–-«\"„“["
+# A form of the idiom that stands as a sentence of its own before its example: «над голова́ми. Цілий день…».
+_SUB_VARIANT_RE = re.compile(r"(\[?[а-яіїєґ][^!?…]{2,95}?[.!?…])\s*(?=[А-ЯІЇЄҐ—–\[«„“\"-]|$)")
+# Traces of an example inside a meaning: quotation marks, a cut «..», speech after a dash, a speaker, an author.
+_EXAMPLE_TRACE_RE = re.compile(
+    r"[“”„]|\.\.(?!\.?$)|[.!?…]\s?[—–]|^[—–]|\[[^\]]*:\]|\([А-ЯІЇЄҐ][^()]*\)|[а-яіїєґ\u0301][.!?…][А-ЯІЇЄҐ]"
+)
+# How the dictionaries word a meaning, and what stands only in quotations. Checked on every example of 2003.
+_MEANING_WORDING_RE = re.compile(
+    r"(?!(?:Мати|Свати|Відбиватися руками|[А-Яа-яіїєґ]+нти)\b)[А-ЯІЇЄҐ][а-яіїєґ'’\u0301]+(?:ти|тися)\b|Уживається\b|(?:Хтось|Такий|Той)\b"
+    r"|(?:Який|Яка|Яке|Які)\b|(?:Дуже|Зовсім|Повністю|Швидко)\b|[^.]*-небудь\b"
+)
+_NARRATION_RE = re.compile(r"[!?…\[“«—]|\s[А-ЯІЇЄҐ]|\b(?:я|ми|мені|він|вона|вони|б|би|бо|хочеться)\b")
 
 
 @dataclass(frozen=True)
@@ -432,9 +445,11 @@ def clean_frazeolohichnyi_definition(raw_definition: str) -> list[str]:
         part = part.replace("≤", "[").replace("≥", "]")
         part = _XML_TAG_RE.sub(" ", part)
         part = part.replace("{", "").replace("}", "")
-        part = _normalize_whitespace_and_stress(part)
-        if part:
-            cleaned_articles.append(part)
+        # Misprints of the store: a Hebrew point for a full stop, a full stop inside the idiom «як (мов…). Мама́й пройшо́в».
+        part = _normalize_whitespace_and_stress(part.replace("\u05b4", "."))
+        part = re.sub(r"^([а-яіїєґ]+ \([^()]*\))\.(?= [А-ЯІЇЄҐ])", r"\1", part)
+        # Three times the separator itself is missing: «…(О. Гончар). 2 о́ко за о́ко; зуб за зуб. Уживається…».
+        cleaned_articles += [article for article in re.split(r"(?<=\)\.) (?=2 [а-яіїєґ])", part) if article]
     return cleaned_articles
 
 
@@ -480,46 +495,75 @@ def _is_non_terminal_period(text: str, dot_pos: int, next_non_space: str) -> boo
             # ("1.") or an uppercase definition sentence ("Ні за яких..."), NOT before lowercase notes.
             return not (
                 next_non_space
-                and (next_non_space[0].isupper() or next_non_space[0].isdigit() or next_non_space[0] in '—–-«"„[')
+                and (next_non_space[0].isupper() or next_non_space[0].isdigit() or next_non_space[0] in _OPENS_SENTENCE)
             )
     return False
 
 
-def _find_sentence_end(text: str, start: int = 0) -> int | None:
-    """Find the index of the first real sentence-ending punctuation (. / ! / ?) from *start*."""
-    depth_paren = 0
-    depth_bracket = 0
+def _sub_variant_at(text: str) -> str | None:
+    """Return the variant sentence at the start of *text*: short, in small letters and with stress marks."""
+    m = _SUB_VARIANT_RE.match(text)
+    if m is None or ACUTE not in m.group(1) or len(m.group(1).split()) > 12:
+        return None
+    inner = (dot.start() for dot in re.finditer(r"\.(?=\s)", m.group(1)))
+    return m.group(1) if all(_is_non_terminal_period(text, dot, "а") for dot in inner) else None
+
+
+def _unmatched_openers(text: str) -> frozenset[int]:
+    stacks: dict[str, list[int]] = {")": [], "]": []}
+    for i, ch in enumerate(text):
+        if ch in "([":
+            stacks[")" if ch == "(" else "]"].append(i)
+        elif ch in ")]" and stacks[ch]:
+            stacks[ch].pop()
+    return frozenset(stacks[")"] + stacks["]"])
+
+
+def _find_sentence_end(
+    text: str, start: int = 0, *, variants: bool = False, unmatched: frozenset[int] = frozenset()
+) -> int | None:
+    """Find the index of the first real sentence-ending punctuation from *start*.
+
+    With *variants* a variant of the idiom in small letters also begins a new sentence. The print sometimes
+    forgets a closing bracket; such an opening one (*unmatched*) does not hide the rest of the article.
+    """
+    depth = {")": 0, "]": 0}
     i = start
     n = len(text)
     while i < n:
         ch = text[i]
-        if ch == "(":
-            depth_paren += 1
-        elif ch == ")" and depth_paren > 0:
-            depth_paren -= 1
-        elif ch == "[":
-            depth_bracket += 1
-        elif ch == "]" and depth_bracket > 0:
-            depth_bracket -= 1
-        elif depth_paren == 0 and depth_bracket == 0 and ch in ".!?":
-            # Skip multi-dot ellipsis like ".." or "..."
-            if ch == "." and i + 1 < n and text[i + 1] == ".":
-                while i + 1 < n and text[i + 1] == ".":
-                    i += 1
-                i += 1
-                continue
-            rest = text[i + 1 :].lstrip() if i + 1 < n else ""
-            if ch == "." and _is_non_terminal_period(text, i, rest):
-                i += 1
-                continue
-            # Must be end of string or followed by whitespace + uppercase/digit/dash/quote/bracket
-            if i + 1 == n:
+        if ch in "([" and i not in unmatched:
+            depth[")" if ch == "(" else "]"] += 1
+        elif ch in ")]" and depth[ch] > 0:
+            depth[ch] -= 1
+            # «(… і т.ін.) Холодним потом…»: the only full stop stands inside the brackets.
+            if variants and not any(depth.values()) and re.match(r"\.\)\s+[А-ЯІЇЄҐ]", text[i - 1 :]):
                 return i
-            if text[i + 1].isspace() and (
-                not rest or rest[0].isupper() or rest[0].isdigit() or rest[0] in '—–-«"„['
+        elif not any(depth.values()) and ch in ".!?…":
+            end = i
+            while end + 1 < n and text[end + 1] in ".…":
+                end += 1
+            rest = text[end + 1 :].lstrip()
+            opens = not rest or rest[0].isupper() or rest[0].isdigit() or rest[0] in _OPENS_SENTENCE or rest[:2] == ".."
+            variant = variants and _sub_variant_at(rest) is not None
+            # The print also forgets the space: «без додатка.Згадуючи», «такий же.— Не минеш».
+            glued = i > 0 and (text[i - 1].islower() or text[i - 1] in ACUTE + ")") and rest[:1] != "-"
+            if end + 1 < n and not text[end + 1].isspace() and not glued:
+                opens = False
+            if end > i or ch == "…":
+                cut_quote = text[i : end + 1] == ".."  # «…співців і т. ін.).. У народі»: the quotation begins with a cut
+                if opens and end + 1 < n and (glued or not cut_quote):
+                    return i if cut_quote else end
+            elif ch == "." and _is_non_terminal_period(text, i, rest) and not (
+                variant and re.search(r"(?:ін|под|тощо)$", text[:i])
             ):
+                pass
+            elif opens or variant:
                 return i
+            i = end
         i += 1
+    if any(depth.values()) and not unmatched:
+        return _find_sentence_end(text, start, variants=variants, unmatched=_unmatched_openers(text))
     return None
 
 
@@ -613,14 +657,10 @@ def _split_examples_block(examples_text: str) -> tuple[list[ParsedExample], list
         if not seg:
             continue
 
-        # Check if segment starts with an embedded sub-variant headword (lowercase/stressed + ". " + quote)
-        sub_m = re.match(r"^([а-яіїєґА-ЯІЇЄҐ][^.!?]{2,95}?)\.\s+(?=[А-ЯІЇЄҐ—–\[«\"-])", seg)
-        if sub_m and ACUTE in sub_m.group(1) and not seg.startswith(("—", "–", "[")):
-            cand_head = sub_m.group(1).strip()
-            # Sub-variant headwords are short phraseological forms, not full narrative sentences.
-            if len(cand_head.split()) <= 10 and cand_head[0].islower():
-                current_sub_head = cand_head
-                seg = seg[sub_m.end() :].strip()
+        variant = _sub_variant_at(seg)
+        if variant is not None:
+            current_sub_head = variant.rstrip(".")
+            seg = seg[len(variant) :].strip()
 
         ex = ParsedExample(text=seg, author=author_cand)
         if current_sub_head is not None:
@@ -630,7 +670,11 @@ def _split_examples_block(examples_text: str) -> tuple[list[ParsedExample], list
 
     # Never drop trailing text if an example had no parenthetical author!
     remainder = text[cursor:].lstrip("; ").strip()
-    if remainder:
+    variant = _sub_variant_at(remainder)
+    if variant is not None:
+        current_sub_head = variant.rstrip(".")
+        remainder = remainder[len(variant) :].strip()
+    if remainder or variant:
         if current_sub_head is not None:
             sub_variants.append(
                 {"variant_headword": current_sub_head, "example": ParsedExample(text=remainder, author=None).to_dict()}
@@ -659,7 +703,32 @@ def _extract_sense_grammar_prefix(text: str) -> tuple[str, str]:
     return note, rest
 
 
-def _parse_single_sense_body(number: int | None, body: str) -> ParsedSense:
+def _shade_end(text: str) -> int | None:
+    """Return the end of the shade of meaning, with its grammar note, at the start of *text*."""
+    _note, shade = _extract_sense_grammar_prefix(text)
+    end = _find_sentence_end(shade, variants=True)
+    cut = len(shade) if end is None else end + 1
+    if not shade[:1].isupper() or _EXAMPLE_TRACE_RE.search(shade[:cut]):
+        return None  # only a label («// безос.»), or a quotation follows at once
+    return len(text) - len(shade) + cut
+
+
+def _mark_shades(examples_text: str) -> str:
+    """Put back the sign «//» that our copy of the 2003 dictionary lost: «…(О. Довженко); Який відрізняється…»."""
+
+    def mark(m: re.Match[str]) -> str:
+        tail = examples_text[m.end() :].strip()
+        end = _shade_end(tail)
+        if end is None or end == len(tail):
+            return m.group()
+        note, shade = _extract_sense_grammar_prefix(tail)
+        quoted = _NARRATION_RE.search(tail[len(tail) - len(shade) + 1 : end])
+        return f"{m.group()}// " if not quoted and (note or _MEANING_WORDING_RE.match(shade)) else m.group()
+
+    return re.sub(r"\([^()]{2,90}\);\s*", mark, examples_text)
+
+
+def _parse_single_sense_body(number: int | None, body: str, *, lost_shade_signs: bool = False) -> ParsedSense:
     """Parse one sense body into ``(grammar_note, sense_definition, examples, sub_variants)``."""
     text = body.strip()
     grammar_note, text = _extract_sense_grammar_prefix(text)
@@ -670,24 +739,28 @@ def _parse_single_sense_body(number: int | None, body: str) -> ParsedSense:
     # Strategy: locate the sentence boundary right after the definition sentence(s).
     # Usually the definition is the FIRST sentence; if no author citation exists in the
     # remainder, check whether there is a second sentence that's an unattributed example.
-    end_idx = _find_sentence_end(text, 0)
+    end_idx = _find_sentence_end(text, variants=True)
     if end_idx is None:
         return ParsedSense(number=number, grammar_note=grammar_note, sense=text, examples=[], sub_variants=[])
 
     sense_def = text[: end_idx + 1].strip()
-    rest = text[end_idx + 1 :].strip()
+    rest = re.sub(r"^\.\s+", "", text[end_idx + 1 :].strip())
     if not rest:
         return ParsedSense(number=number, grammar_note=grammar_note, sense=sense_def, examples=[], sub_variants=[])
 
-    # Check if rest starts with a second definition clause (e.g. "// Nuance. Example (Author).")
-    if rest.startswith("//"):
-        # Keep the nuance inside sense_def if followed by examples, splitting at its sentence end.
-        nuance_end = _find_sentence_end(rest, 2)
-        if nuance_end is not None:
-            sense_def = f"{sense_def} {rest[: nuance_end + 1].strip()}"
-            rest = rest[nuance_end + 1 :].strip()
-
-    examples, sub_variants = _split_examples_block(rest)
+    # «// Забутися. Все, що снилось…»: a shade of the meaning, printed after the examples, stays with the meaning.
+    examples: list[ParsedExample] = []
+    sub_variants: list[dict[str, Any]] = []
+    if lost_shade_signs:
+        rest = _mark_shades(rest)
+    for part in re.split(r"(?<=[.!?…;)])\s*(?=//)", rest):
+        shade = part.removeprefix("//").strip()
+        if part.startswith("//") and (shade_end := _shade_end(shade)) is not None:
+            sense_def = f"{sense_def} // {shade[:shade_end]}"
+            part = shade[shade_end:]
+        part_examples, part_variants = _split_examples_block(part)
+        examples += part_examples
+        sub_variants += part_variants
     return ParsedSense(
         number=number,
         grammar_note=grammar_note,
@@ -728,9 +801,9 @@ def parse_idiom_article(
     # Split headword+grammar block from senses/body at the first terminal period/exclamation/question,
     # OR before a numbered sense " 1. " when the 2003 source omitted the period after the headword.
     head_end = _find_sentence_end(working, 0)
-    sense1_m = re.search(r"(?<![.\d])\s+(?=1\.\s+)", working)
+    sense1_m = re.search(r"(?<!\d)\s+(?=1\.(?:\s|[А-ЯІЇЄҐ]))", working)
     if sense1_m is not None and (head_end is None or sense1_m.start() < head_end):
-        head_block = working[: sense1_m.start()].strip()
+        head_block = working[: sense1_m.start()].strip().removesuffix(".")
         body = working[sense1_m.end() :].strip()
     elif head_end is None:
         headword_formula, grammar_note = _split_headword_and_grammar(working, known_headwords=known_headwords)
@@ -746,31 +819,31 @@ def parse_idiom_article(
     else:
         head_block = working[:head_end].strip()
         # Keep terminal ! or ? as part of the headword formula (e.g. "а там хоч і не розвидняйсь!")
-        if working[head_end] in "!?":
+        if working[head_end] in "!?…" or working[: head_end + 1].endswith("..."):
             head_block = working[: head_end + 1].strip()
-        body = working[head_end + 1 :].strip()
+        body = working[head_end + 1 :].lstrip(" .")
 
     headword_formula, grammar_note = _split_headword_and_grammar(head_block, known_headwords=known_headwords)
 
     # Check for numbered senses: "1. ... 2. ... 3. ..."
     senses: list[ParsedSense] = []
-    if re.match(r"^1\.\s+", body):
-        # Find ascending sense numbers 1., 2., 3., ... outside quotes/parentheses
+    lost_signs = source_id == FRAZ_2003_SOURCE_ID
+    if body and not re.match(r"1\.(?:\s|[А-ЯІЇЄҐ])", body) and re.search(r"\)[.;]\s*2\.\s*[А-Яа-яІЇЄҐіїєґ]", body):
+        body = f"1. {body}"  # the print forgot the first number
+    if re.match(r"1\.(?:\s|[А-ЯІЇЄҐ])", body):
+        # Ascending sense numbers 1., 2., 3., ... outside parentheses
         markers: list[tuple[int, int, int]] = []
-        expected = 1
         for m in _SENSE_NUM_RE.finditer(body):
             num = int(m.group(1))
-            if num == expected:
-                # Ensure not inside parentheses
-                prefix = body[: m.start()]
-                if prefix.count("(") == prefix.count(")"):
-                    markers.append((m.start(), m.end(), num))
-                    expected += 1
+            expected = len(markers) + 1  # the print also repeats a number: «1. … 2. … 2. …»
+            in_order = num == expected or num == len(markers) > 1
+            if in_order and body.rfind("(", 0, m.start()) <= body.rfind(")", 0, m.start()):
+                markers.append((m.start(), m.end(), expected))
         for idx, (_s, content_start, num) in enumerate(markers):
             content_end = markers[idx + 1][0] if idx + 1 < len(markers) else len(body)
-            senses.append(_parse_single_sense_body(num, body[content_start:content_end]))
+            senses.append(_parse_single_sense_body(num, body[content_start:content_end], lost_shade_signs=lost_signs))
     elif body:
-        senses.append(_parse_single_sense_body(None, body))
+        senses.append(_parse_single_sense_body(None, body, lost_shade_signs=lost_signs))
 
     return ParsedIdiomArticle(
         headword_formula=headword_formula,
@@ -781,6 +854,24 @@ def parse_idiom_article(
         source_id=source_id,
         source_citation=citation,
     )
+
+
+def meaning_is_damaged(article: ParsedIdiomArticle) -> bool:
+    """Say whether the parser failed to take whole meanings out of the article, so that no card may show them."""
+    if not article.senses:
+        return True
+    for sense in article.senses:
+        # Small letters begin a grammar note that the parser did not know, or a meaning that the print itself begins so.
+        plain_words = len(sense.sense.split()) >= 5 and not re.search(rf"{ACUTE}|\.\s", sense.sense)
+        if not (sense.sense.lstrip("[")[:1].isupper() or plain_words) or _EXAMPLE_TRACE_RE.search(sense.sense):
+            return True
+        if re.search(rf"(?<!протил)(?<!\sт)\.\s[а-яіїєґ][^.]*{ACUTE}", sense.sense.split(" // ")[0]):
+            return True  # a variant of the idiom hangs behind the meaning
+        texts = [e.text for e in sense.examples] + [v["example"]["text"] for v in sense.sub_variants]
+        lost = rf"(?:^|[.;)]\s?){(sense.number or 1) + 1}\.\s?[А-Яа-яІЇЄҐіїєґ]"
+        if any(re.search(lost, text) for text in texts):
+            return True
+    return False
 
 
 def article_to_dict(article: ParsedIdiomArticle) -> dict[str, Any]:

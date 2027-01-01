@@ -1296,6 +1296,10 @@ def nominal_table(
             )
             if free and items and (cond_info or {}).get("empty"):
                 open_ulif_gap(cell)
+            # ULIF prints an empty article for «ніхто»: «нікім» stays unstressed beside «ніко́му», which has a source.
+            states = {item["stress"]["state"] for item in items}
+            if teaching == "pron" and not tied and states == {"marked", "unresolved:ulif_entry_unparsed"}:
+                open_ulif_gap(cell)
             rows.append(cell)
         table[column] = rows
     return {
