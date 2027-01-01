@@ -54,7 +54,7 @@
     {
       "date": "2027-01-01",
       "before_sha256": "248977c55c87de0e4f74bce798feee08dd24dadbc5a388b0e68c202539669649",
-      "after_sha256": "eb0a9183f146222040e35b22d2d71e0490eceed8ba6dee8cbc09d1f84b2a644c",
+      "after_sha256": "10add4d7605af250165d1927dc41ab0c943a0aa449a1ee9a595f1063a9296828",
       "sentences": [
         {
           "old": "Так називали й будівлю, де жили козаки, і самих козаків, що жили в ній під проводом свого отамана.",
@@ -62,12 +62,12 @@
           "point": "ФІ6 (paragraph 13)",
           "authority": "До куреня належали й козаки, які жили поза Січчю. У словнику сторінки такого обмеження вже немає, а в абзаці 13 обидва значення готують перехід до оповіді про кіш. [Віра Панашенко, «Курені запорозькі 18 ст.»](https://holodomor-era.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Kureni_Zaporozki&Z21ID=)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -76,12 +76,12 @@
           "point": "ФІ36 (paragraph 81)",
           "authority": "У Величка військо виходить із замку, а вогонь дістається пороху згодом. Яковенко подає ту саму послідовність і далі описує заграву, про яку йдеться в наступному реченні. [Самійло Величко, т. 2, розд. XIX](https://litopys.org.ua/velichko/vel36.htm) [Наталя Яковенко, с. 396](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_DOWNLOAD=0#page=398)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -90,12 +90,12 @@
           "point": "ФІ1 (paragraph 1)",
           "authority": "Рудницький відносить нікопольський запис до переказу про шаблю, а історію про кулю подає окремо. Це розрізнення потрібне і в абзаці 1, і в його примітці. [Юрій Рудницький, міф № 2](https://localhistory.org.ua/texts/statti/neperemozhnii-geroi-diunkerka-sim-mifiv-pro-ivana-sirka/)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -104,12 +104,12 @@
           "point": "ФІ1 (paragraph 1)",
           "authority": "Рудницький відносить нікопольський запис до переказу про шаблю, а історію про кулю подає окремо. Це розрізнення потрібне і в абзаці 1, і в його примітці. [Юрій Рудницький, міф № 2](https://localhistory.org.ua/texts/statti/neperemozhnii-geroi-diunkerka-sim-mifiv-pro-ivana-sirka/)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -118,12 +118,12 @@
           "point": "ФІ2 (paragraph 9)",
           "authority": "Горобець описує Сірка як противника політики Виговського й називає цілі походу, тож уточнення пасує і до абзацу 9, і до розділу «Двоє про одного». Написання «Аккерман» засвідчують УМІФ і ВЕСУМ. [Віктор Горобець, «Енциклопедія історії України»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Sirko_I&Z21ID=) [«Словники України»](https://lcorp.ulif.org.ua/dictua)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -132,12 +132,12 @@
           "point": "ФІ2 (exercises)",
           "authority": "Горобець описує Сірка як противника політики Виговського й називає цілі походу, тож уточнення пасує і до абзацу 9, і до розділу «Двоє про одного». Написання «Аккерман» засвідчують УМІФ і ВЕСУМ. [Віктор Горобець, «Енциклопедія історії України»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Sirko_I&Z21ID=) [«Словники України»](https://lcorp.ulif.org.ua/dictua)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -146,26 +146,26 @@
           "point": "ФІ3 (paragraph 11)",
           "authority": "Юрій погодився на підписання, від його імені трактат підписав Петро Дорошенко, а попередня угода втратила чинність за самим трактатом. Назва угоди пов’язує цей епізод із наступним реченням про Сірка. [Щупак та інші, с. 155, 163](https://znayshov.com/FR/47489/istor_ukr_8_Shupak_2025.pdf#page=155)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
           "old": "До кінця року Сірко покинув і цього гетьмана та подався на Січ.",
-          "new": "Сірко не погодився з цією угодою.",
+          "new": "Сірко не погодився зі Слободищенською угодою.",
           "point": "ФІ4 (paragraph 11)",
-          "authority": "Горобець датує перебування Сірка на Січі весною, а Мицик залишає відкритим питання про його роль в осінньому поході. Тому згадку про пізніший відхід слід прибрати і з оповіді, і з примітки. [Віктор Горобець, «Енциклопедія історії України»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Sirko_I&Z21ID=) [Юрій Мицик, «Отаман Іван Сірко»](https://spadok.org.ua/ukrayinske-kozatstvo/uriy-mytsyk-otaman-ivan-sirko)",
+          "authority": "Горобець і Мицик називають Слободищенську угоду (Чуднівський договір), тож її названо прямо. Горобець датує перебування Сірка на Січі весною, а Мицик залишає відкритим питання про його роль в осінньому поході. Тому згадку про пізніший відхід слід прибрати і з оповіді, і з примітки. [Віктор Горобець, «Енциклопедія історії України»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Sirko_I&Z21ID=) [Юрій Мицик, «Отаман Іван Сірко»](https://spadok.org.ua/ukrayinske-kozatstvo/uriy-mytsyk-otaman-ivan-sirko)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -174,12 +174,12 @@
           "point": "ФІ4 (paragraph 11)",
           "authority": "Горобець датує перебування Сірка на Січі весною, а Мицик залишає відкритим питання про його роль в осінньому поході. Тому згадку про пізніший відхід слід прибрати і з оповіді, і з примітки. [Віктор Горобець, «Енциклопедія історії України»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Sirko_I&Z21ID=) [Юрій Мицик, «Отаман Іван Сірко»](https://spadok.org.ua/ukrayinske-kozatstvo/uriy-mytsyk-otaman-ivan-sirko)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         },
         {
@@ -188,12 +188,12 @@
           "point": "ФІ4 (paragraph 11)",
           "authority": "Горобець датує перебування Сірка на Січі весною, а Мицик залишає відкритим питання про його роль в осінньому поході. Тому згадку про пізніший відхід слід прибрати і з оповіді, і з примітки. [Віктор Горобець, «Енциклопедія історії України»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Sirko_I&Z21ID=) [Юрій Мицик, «Отаман Іван Сірко»](https://spadok.org.ua/ukrayinske-kozatstvo/uriy-mytsyk-otaman-ivan-sirko)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3c-sirko",
+            "sha256": "2a90ebba6f6b2df0e4cb3591d69313ecd0148e2e80c7eba59902e4cb86a9adfe"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3c-sirko",
+            "sha256": "d568849ae77a72fb7554013d721991ffa8e46ba7d1390b9a7dd6a86f61229aed"
           }
         }
       ]

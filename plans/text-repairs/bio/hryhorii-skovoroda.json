@@ -62,12 +62,12 @@
           "point": "ФК6 (paragraph 22)",
           "authority": "Ковалинський передає відповідь Сковороди про суд знавців і далі наводить латинське прислів’я. Про пропозицію передати книжку він не пише. [К, с. 2](https://skovoroda.man.gov.ua/storage/files/kovalinski-jitja-grigirija-skovorodi.pdf#page=2)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -76,12 +76,12 @@
           "point": "ФК14 (paragraph 53)",
           "authority": "«Ти мене вчора питав» указує, коли Сковорода писав відповідь, а день одержання листа невідомий. Нове речення підводить до слів учителя про радісні очі Михайла. [Л, т. 2, лист 9, с. 233](https://izbornyk.org.ua/skovoroda/skov211.htm)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -90,12 +90,12 @@
           "point": "ФК19 (paragraph 61)",
           "authority": "Сковорода наводить людське тіло й розум як приклад видимої та невидимої природи. Наступні два речення розкривають цей приклад, а прохання до учнів у першому розділі немає. [А, с. 214](https://skovoroda.man.gov.ua/storage/files/Povna_akademichna_zbirka_tvoriv_zbirka.pdf#page=215)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -104,12 +104,12 @@
           "point": "ФК3 (paragraph 17)",
           "authority": "Ушкалов називає Федора, але Ковалинський подає лише прізвище, а Назаренко прямо пише, що невідомо, чи йшлося про Федора, чи про його сина Гаврила. В абзаці 18 досить прізвища, а в примітці до абзацу 17 ім’я Федора належить до цитати. [К, с. 2](https://skovoroda.man.gov.ua/storage/files/kovalinski-jitja-grigirija-skovorodi.pdf#page=2) · [Вадим Назаренко, «Неспійманий філософ»](https://localhistory.org.ua/texts/statti/nespiimanii-filosof-mifi-i-fakti-pro-grigoriia-skovorodu/)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -118,12 +118,12 @@
           "point": "ФК4 (paragraph 18)",
           "authority": "Ковалинський називає Токайські сади місцем відрядження генерала, а про Сковороду пише, що той мав нагоду поїхати «з Угорщини до Відня». У розділі «Хто це розповідає» теж варто уточнити, що саме сказано в життєписі. [К, с. 2](https://skovoroda.man.gov.ua/storage/files/kovalinski-jitja-grigirija-skovorodi.pdf#page=2)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -132,12 +132,12 @@
           "point": "ФК4 (exercises)",
           "authority": "Ковалинський називає Токайські сади місцем відрядження генерала, а про Сковороду пише, що той мав нагоду поїхати «з Угорщини до Відня». У розділі «Хто це розповідає» теж варто уточнити, що саме сказано в життєписі. [К, с. 2](https://skovoroda.man.gov.ua/storage/files/kovalinski-jitja-grigirija-skovorodi.pdf#page=2)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -146,12 +146,12 @@
           "point": "ФК5 (paragraph 19)",
           "authority": "Ковалинський не називає тривалості подорожі, а запис про скаргу 1749 року ставить під сумнів п’ятирічну мандрівку за версією Ушкалова. «Згодом» добре поєднує повернення з розповіддю про життя в приятелів в абзаці 20. [К, с. 2](https://skovoroda.man.gov.ua/storage/files/kovalinski-jitja-grigirija-skovorodi.pdf#page=2) · [Я, с. 25–26, 31–32](https://ka.ukma.edu.ua/article/download/272671/268194/628618)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -160,12 +160,12 @@
           "point": "ФК13 (paragraph 53)",
           "authority": "У листі Сковорода пояснює, що лише злегка посміхнувся, а Михайлові здалося, що він сміявся. «Усміхнувся і ніби» узгоджується з дальшими запитаннями про усмішку та з Правописом. [Л, т. 2, лист 9, с. 233–234](https://izbornyk.org.ua/skovoroda/skov211.htm) · [Правопис 2019, § 23, п. 1, § 24, п. 4](https://www.ulif.org.ua/system/files/pravopus-new.pdf)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -174,12 +174,12 @@
           "point": "ФК15 (paragraph 58)",
           "authority": "У листі 75 Сковорода пише, що посилає пісню, а про її одержання Михайлом тут свідчення немає. Так само про надсилання сказано в розділі «Роки» під 1767 роком. [А, с. 1180](https://skovoroda.man.gov.ua/storage/files/Povna_akademichna_zbirka_tvoriv_zbirka.pdf#page=1181)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         },
         {
@@ -188,12 +188,12 @@
           "point": "ФК17 (paragraph 60)",
           "authority": "Ковалинський пише, що Сковороду запросило начальство, а наказ Щербиніна від 8 липня 1768 року засвідчує призначення. Назва предмета тут уточнює, що викладав Сковорода, а в абзаці 61 йдеться про книжку для цих учнів. [К, с. 13](https://skovoroda.man.gov.ua/storage/files/kovalinski-jitja-grigirija-skovorodi.pdf#page=13) · [Ушкалов, «Ловитва невловного птаха», с. 259–261](https://skovoroda.man.gov.ua/storage/files/lov1.pdf#page=131)",
           "comparison": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-cmp3-skovoroda",
+            "sha256": "e3699f97582cc72c8c9b282935e14a46001ec979eb3567c813fb83d1d0e78be4"
           },
           "reading": {
-            "task": "",
-            "sha256": ""
+            "task": "hist29-rd3-skovoroda",
+            "sha256": "f797743fd068409047b16f5e3afde7674800cfe3e2c436b2139037cf9a277aae"
           }
         }
       ]
