@@ -560,6 +560,7 @@ def _reviewed_reference(resolved: dict[str, Any], pick: Any, review: Any) -> tup
     if resolved["status"] != "resolved":
         return None, "cross_reference_target_missing"
     left = resolved["meanings"]
+    signed = 0
     for side, declared in (("pick", pick), ("review", review)):
         if declared is None:
             continue
@@ -582,13 +583,13 @@ def _reviewed_reference(resolved: dict[str, Any], pick: Any, review: Any) -> tup
         ]
         if not left:
             return None, mismatch
+        signed += bool(values["meanings_sha256"] and values["locator"])
         if side == "pick" and not (values["definition_sha256"] and values["locator"]):
             return None, "cross_reference_target_not_reviewed"
     if pick is None:
         return None, "cross_reference_target_not_reviewed"
-    signed = [side.get("meanings_sha256") and side.get("locator") for side in (pick, review) if side is not None]
     stored = {"target": left[0]["target"], **_reference_record(left[0])}
-    if len(signed) == 2 and all(signed):
+    if signed == 2:
         stored["meanings_sha256"] = resolved["meanings_sha256"]
     return stored, None
 
@@ -1433,13 +1434,12 @@ def decide(
                 store_sense["definition"], store_pos, normalize_key(word_row["word"]), readers
             )
             if resolved is not None:
-                sides = [side.get("cross_reference") for side in (pick, review)]
-                # `«Поїзд (у 1 знач.).»` is a meaning by itself: the readers may approve it without its articles.
-                if sides != [None, None] or not resolved.get("synonyms_only"):
-                    cross_reference, ref_reason = _reviewed_reference(resolved, *sides)
-                    if ref_reason is not None:
-                        skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": ref_reason})
-                        continue
+                cross_reference, ref_reason = _reviewed_reference(
+                    resolved, pick.get("cross_reference"), review.get("cross_reference")
+                )
+                if ref_reason is not None:
+                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": ref_reason})
+                    continue
             else:
                 if pick.get("cross_reference") is not None:
                     skipped.append(
@@ -2104,6 +2104,8 @@ def apply_decision(
     if sense.get("candidate_only") and not admitted_list:
         # Imported «Док. до X» candidate senses are accepted only together with an admitted example
         # sentence in which the perfective verb itself stands in this meaning.
+        if live_ref is not None:
+            sense["cross_reference"] = live_ref
         if prev_views_a1:
             record["views"]["a1"] = prev_views_a1
         else:

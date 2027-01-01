@@ -2238,6 +2238,9 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
     ("definition", "named"),
     [
         ("Присл. до холо́дний 1–3, 9, 10.", [("холодний", None, [1, 2, 3, 9, 10])]),
+        ("Зменш.-пестл. до магази́н 1 — 3.", [("магазин", None, [1, 2, 3])]),
+        ("Те саме, що коли́1 (у 2 знач.).", [("коли", "1", [2])]),
+        ("Те саме, що коли́1", [("коли", "1", None)]),
         ("Вищ. ст. до далеко 1), 3), 4).", [("далеко", None, [1, 3, 4])]),
         ("Пестл. до ба́ба 1 1, 2 .", [("баба", "1", [1, 2])]),
         ("Те саме, що коли́1 1.", [("коли", "1", [1])]),
@@ -2344,6 +2347,26 @@ def test_a_pointer_carries_every_named_meaning_and_says_what_it_cannot_show() ->
     ]
     phrase = _pointer("Те саме, що холо́дний ві́тер.")
     assert phrase["status"] == "missing" and phrase["not_shown"][0]["reason"] == "phrase_without_article"
+    second = _pointer("Те саме, що про́тяг і холо́дний ві́тер.")
+    assert numbers(second) == [("протяг", 1), ("протяг", 2)]
+    assert second["not_shown"] == [{"target": "холодний", "reason": "phrase_without_article"}]
+    # A word of another part of speech is not what the pointer names, even if it has the number.
+    two = _PointerReaders()
+    two._dict_articles["мати"] = [
+        _sum20_article(70, "МАТИ", "МА́ТИ, тері, ж. 1. Жінка, яка має дітей."),
+        _sum20_article(71, "МАТИ", "МА́ТИ, ма́ю, ма́єш, недок. 1. Володіти чимось. 2. Вважати за когось."),
+    ]
+    noun = build.resolve_cross_reference("Те саме, що ма́ти 2.", "noun", "слово", two)
+    assert noun is not None and noun["meanings"] == []
+    assert noun["not_shown"] == [{"target": "мати", "sense_number": 2, "reason": "number_not_in_article"}]
+    verb = build.resolve_cross_reference("Те саме, що ма́ти 2.", "verb", "слово", two)
+    assert verb is not None and [m["definition"] for m in verb["meanings"]] == ["Вважати за когось."]
+    two._dict_articles["мати"].append(_sum20_article(72, "МАТИ", "МА́ТИ, тері, ж. 1. Матриця."))
+    unnamed = build.resolve_cross_reference("Те саме, що ма́ти.", "noun", "слово", two)
+    assert unnamed is not None and unnamed["meanings"] == []
+    assert unnamed["not_shown"] == [{"target": "мати", "reason": "homonym_not_named"}]
+    # A diminutive keeps the part of speech, so «старенький» finds the adjective.
+    assert build.named_references("Пестл. до стари́й 1–3.", "adj")[0][0]["preferred_pos"] == "adj"
     # The article prints no homonym number: its meanings stay, each with the doubt.
     assert [m["homonym_not_printed"] for m in _pointer("Те саме, що про́тяг I.")["meanings"]] == ["I", "I"]
 
@@ -2380,16 +2403,21 @@ def test_the_readers_choice_among_pointed_to_meanings_is_kept_and_checked() -> N
     for pick, rev in ((plain, signed), (signed, plain), (signed, None), (plain, None)):
         one_sided, reason = review(resolved, pick, rev)
         assert reason is None and one_sided is not None and "meanings_sha256" not in one_sided
+    # Blank text is no signature.
+    blank = {**plain, "meanings_sha256": "  "}
+    for pick, rev in ((signed, blank), (blank, signed), (blank, blank)):
+        stored_blank, reason = review(resolved, pick, rev)
+        assert reason is None and stored_blank is not None and "meanings_sha256" not in stored_blank
     third = resolved["meanings"][2]
     other = {"locator": third["definition_locator"], "definition_sha256": third["definition_sha256"]}
     assert review(resolved, signed, other) == (None, "review_cross_reference_mismatch")
     assert review(resolved, {**signed, "meanings_sha256": "0" * 64}, None) == (None, "pick_cross_reference_mismatch")
 
-    def approve(reference: dict[str, Any] | None, definition: str, pos: str = "adv", **changed: str) -> tuple[Any, Any]:
+    def approve(reference: dict[str, Any] | None, definition: str, pos: str = "adv", **extra: Any) -> tuple[Any, Any]:
         record = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
-        record.update(headword="слово", senses=[{"sense_id": "s1", "number": 1, "definition": definition}])
+        record.update(headword="слово", senses=[{"sense_id": "s1", "number": 1, "definition": definition, **extra}])
         record["grammar"]["pos"] = pos
-        readers = _PointerReaders(**changed)
+        readers = _PointerReaders()
         build.resolve_cross_references(record, readers)
         decision = {
             "entry": record["identity"]["vesum_entry_ids"][0],
@@ -2407,6 +2435,9 @@ def test_the_readers_choice_among_pointed_to_meanings_is_kept_and_checked() -> N
     verdict, reference = approve(stored, cold)
     assert verdict["sense_approved"] is True
     assert (reference["choice"], reference["chosen"]) == ("chosen", second["definition_locator"])
+    # The sense is refused after all (no example for a borrowed sense): the choice does not stay on the card.
+    verdict, reference = approve(stored, cold, candidate_only=True)
+    assert verdict["sense_approved"] is False and reference["choice"] == "not_chosen" and "chosen" not in reference
     # A stored decision of before names one of the meanings: it stays, and the card shows all as not chosen.
     old = {key: value for key, value in stored.items() if key != "meanings_sha256"}
     verdict, reference = approve(old, cold)
@@ -2419,6 +2450,43 @@ def test_the_readers_choice_among_pointed_to_meanings_is_kept_and_checked() -> N
     verdict, reference = approve(None, "Про́тяг (у 1 знач.).", "noun")
     assert verdict["sense_approved"] is True and reference["meanings"][0]["target"] == "протяг"
     assert approve(None, cold)[0]["reasons"] == ["decision_cross_reference_unbound"]
+
+
+@pytest.mark.parametrize(
+    ("number", "reason"),
+    [(1, "cross_reference_target_not_reviewed"), (9, "cross_reference_target_missing")],
+)
+def test_a_new_decision_on_a_numbered_synonym_names_its_meaning(tmp_path: Path, number: int, reason: str) -> None:
+    """Defect class: `decide` stores «Про́тяг (у N знач.).» without the meaning that the page will show, or although
+    that meaning does not exist."""
+    definition = f"Про́тяг (у {number} знач.)."
+    article = _sum20_article(10, "КАФЕ", f"КАФЕ́, невідм., с. 1. {definition}")
+    readers = _PointerReaders()
+    readers._dict_articles["кафе"] = [article]
+    row = {"card_id": "wc_000000000010", "word": "кафе", "entry": 200, "pos": "noun", "kind": "word", "lesson": 1}
+    pick = {
+        "entry": 200,
+        "word": "кафе",
+        "sense_id": "s1",
+        "definition_sha256": sources.text_sha256(definition),
+        "meaning_form_link_sha256": _fake_link(200, article),
+        "examples": [],
+    }
+    picks, review = tmp_path / "picks.json", tmp_path / "review.json"
+    picks.write_text(json.dumps({"picked_by": {"model": "gemini-4-neon-high", "task": "p1"}, "rows": [pick]}))
+    approved = {"entry": 200, "sense": "approve", "sense_id": "s1", "examples": []}
+    review.write_text(json.dumps({"approved_by": {"model": "gpt-6.2-sol", "task": "r1"}, "rows": [approved]}))
+    doc, skipped = decisions.decide(
+        picks,
+        review,
+        tmp_path / "out.json",
+        readers,
+        {"rows": [row]},
+        picked_by_override={"model": "gemini-4-neon-high"},
+        approved_by_override={"model": "gpt-6.2-sol"},
+        picks_sha256=hashlib.sha256(picks.read_bytes()).hexdigest(),
+    )
+    assert doc["cards"] == {} and [s["reason"] for s in skipped] == [reason]
 
 
 def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian() -> None:

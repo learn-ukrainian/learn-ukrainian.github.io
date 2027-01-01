@@ -43,13 +43,13 @@ CROSS_REF_RE = re.compile(
     re.IGNORECASE,
 )
 _REF_WORD = r"[А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+"
-_REF_NUM = r"\d{1,2}\)?(?:\s*[–-]\s*\d{1,2}\)?)?"
+_REF_NUM = r"\d{1,2}\)?(?:\s*[—–-]\s*\d{1,2}\)?)?"
 _REF_NUMS = rf"{_REF_NUM}(?:\s*,\s*{_REF_NUM})*"
 REF_IN_SENSES_RE = re.compile(rf"\s*\(\s*[ув]\s+({_REF_NUMS})\s+знач\.\)?", re.IGNORECASE)
-REF_BARE_NUMS_RE = re.compile(rf"\s*({_REF_NUMS})(?=\s*(?:[;,.(–-]|[ій]\s|$))")
+REF_BARE_NUMS_RE = re.compile(rf"\s*({_REF_NUMS})(?=\s*(?:[;,.(—–-]|[ій]\s|$))")
 REF_HOM_SUP_RE = re.compile(r"([¹²³⁴⁵⁶⁷⁸⁹])$")
 # «гурт I.», «коли́1 1.», «ба́ба 1 1, 2.»: a homonym number stands before the meaning numbers.
-REF_TAIL_HOMONYM_RE = re.compile(r"\s+([IVX]+)(?=[\s,).;–-]|$)|(\d)(?=\s+\d|\s*[.;])|\s+(\d)(?=\s+\d)")
+REF_TAIL_HOMONYM_RE = re.compile(r"\s+([IVX]+)(?=[\s,).;—–-]|$)|(\d)(?=\s|[.;(]|$)|\s+(\d)(?=\s+\d)")
 REF_ALSO_RE = re.compile(rf"\s*[ій]\s+({_REF_WORD}[¹²³⁴⁵⁶⁷⁸⁹]?)(.*)$", re.IGNORECASE)
 REF_NUMBERED_WORD = rf"({_REF_WORD})\s*(?:\(\s*[ув]\s+({_REF_NUMS})\s+знач\.\)|({_REF_NUMS}))"
 REF_SYNONYM_RE = re.compile(rf"\s*;\s*(?:{REF_NUMBERED_WORD}|({_REF_WORD}))\s*\.?\s*$", re.IGNORECASE)
@@ -66,10 +66,10 @@ DIV_OPEN_RE = re.compile(r"^\s*див\.\s+", re.IGNORECASE)
 
 
 def _reference_numbers(text: str) -> list[int]:
-    """«1–3, 9, 10» -> [1, 2, 3, 9, 10]; «1), 3)» -> [1, 3]."""
+    """«1–3, 9, 10» and «1 — 3, 9, 10» -> [1, 2, 3, 9, 10]; «1), 3)» -> [1, 3]."""
     numbers: list[int] = []
     for part in text.replace(")", "").split(","):
-        first, _, last = (p.strip() for p in part.replace("–", "-").partition("-"))
+        first, _, last = (p.strip() for p in re.sub("[—–]", "-", part).partition("-"))
         numbers += [n for n in range(int(first), int(last or first) + 1) if n not in numbers]
     return numbers
 
@@ -125,7 +125,10 @@ def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[s
         preferred_pos: str | None = "adj"
     elif prefix in ("док", "недок", "пас"):
         preferred_pos = "verb"
-    elif prefix in ("зменш", "зменш.-пестл", "зменш-пестл", "пестл", "збірн", "жін"):
+    elif prefix in ("зменш", "зменш.-пестл", "зменш-пестл", "пестл"):
+        # A diminutive keeps the part of speech: «старенький» comes from the adjective «старий».
+        preferred_pos = own_pos or "noun"
+    elif prefix in ("збірн", "жін"):
         preferred_pos = "noun"
     else:
         preferred_pos = own_pos
@@ -134,6 +137,10 @@ def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[s
         named, rest = _reference_word(more.group(1), more.group(2))
         if named is not None:
             also.append({**named, "preferred_pos": preferred_pos})
+    # «Те саме, що вуглеки́слий газ.»: the last named word opens a phrase that has no article.
+    last = also[-1] if also else word
+    if not prefix and last["numbers"] is None and REF_PHRASE_RE.match(rest):
+        last["unread"] = "phrase_without_article"
     # After «;» a word with a number is a second pointer; without one it explains («іноді; часом»).
     if not prefix and (synonym := REF_SYNONYM_RE.match(rest)):
         plain_word = synonym.group(4)
@@ -146,10 +153,6 @@ def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[s
     return {
         **word,
         "preferred_pos": preferred_pos,
-        # «Те саме, що вуглеки́слий газ.» names two words that have no article together.
-        "unread": "phrase_without_article"
-        if not prefix and word["numbers"] is None and REF_PHRASE_RE.match(rest)
-        else None,
         "also": also,
         # «Підсил. до цей; ось цей.» points and then explains.
         "explained": bool(re.search(r";\s*\w", tail)),
@@ -220,6 +223,10 @@ def _named_meanings(
         else:
             block = compiler.dictionary_block(readers, target, pos, named["head_readings"])
         senses = block.get("senses") or []
+        if block.get("state") == "unresolved:dictionary_homonym_unbound" and pos == named["preferred_pos"]:
+            # Several articles of this part of speech: a word of another one is not what the pointer names.
+            reason = "homonym_not_named"
+            break
         if block.get("state") != "bound" or not senses:
             continue
         # Shades (1.1, 1.2) belong to their meaning: they are counted, not named.
@@ -237,7 +244,7 @@ def _named_meanings(
                     }
                     for n in numbers
                 ]
-                continue
+                break
             numbered = [s for s in numbered if s.get("number") in numbers]
         meanings: list[dict[str, Any]] = []
         not_shown: list[dict[str, Any]] = []
