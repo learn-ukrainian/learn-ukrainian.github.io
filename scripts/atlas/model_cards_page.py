@@ -96,7 +96,7 @@ def _render_senses(card: dict[str, Any]) -> str:
             rest_ex: list[str] = []
             for ex in s.get("examples", []):
                 (by_pt.setdefault(ex["subpoint"], []) if ex.get("subpoint") else rest_ex).append(_fmt_quote(ex))
-            lis = "".join(f'<li>{escape(pt.replace(".;", ";"))}{"".join(by_pt.get(pt[0], []))}</li>' for pt in parts[1:])
+            lis = "".join(f'<li>{escape(re.sub(r"(?<!ін)\.;", ";", pt))}{"".join(by_pt.get(pt[0], []))}</li>' for pt in parts[1:])
             def_html, exs = f'<p class="sense-def">{escape(parts[0])}</p><ul class="subpts">{lis}</ul>', "".join(rest_ex)
         else:
             def_html, exs = f'<p class="sense-def">{escape(s["definition"])}</p>', "".join(_fmt_quote(ex) for ex in s.get("examples", []))

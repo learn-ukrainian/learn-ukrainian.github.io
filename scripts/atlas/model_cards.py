@@ -24,24 +24,15 @@ PRIMARY_DATA = Path("/home/ops/learn-ukrainian/data")
 ULIF_IDIOMS_PATH = PRIMARY_DATA / "datasets/word-cards/builds/ulif-idioms/ulif_idioms.json"
 
 TEN_POS = ("іменник", "прикметник", "числівник", "займенник", "дієслово", "прислівник", "прийменник", "сполучник", "частка", "вигук")
+POS_VESUM = {"іменник": "noun", "прикметник": "adj", "числівник": "numr", "займенник": "pron", "дієслово": "verb", "прислівник": "adv", "прийменник": "prep", "сполучник": "conj", "частка": "part", "вигук": "intj"}
+Q_TOKENS = (("перен.", "переносн"), ("заст.", "застаріл"), ("розм.", "розмовн"), ("ірон.", "іронічн"), ("у знач.", "у значенні"), ("з оруд.", "орудн"), ("із знах.", "знахідн"), ("з'ясув", "з'ясувальн"), ("умовн", "умовн"))
 ELEVEN_LEMMAS = ("день", "великий", "один", "весь", "писати", "написати", "погано", "перед", "щоб", "не", "спасибі")
-ALL_FIELDS = (
-    "headword_stress", "pos_grammar", "paradigm", "aspect_partner", "comparison", "variants",
-    "meanings", "government", "examples", "synonyms", "antonyms", "idioms", "collocations",
-    "proverbs", "diminutives", "word_family", "etymology", "orthoepy_orthography",
-    "usage_russianism_notes", "paronyms", "audio",
-)
+ALL_FIELDS = ("headword_stress", "pos_grammar", "paradigm", "aspect_partner", "comparison", "variants", "meanings", "government", "examples", "synonyms", "antonyms", "idioms", "collocations", "proverbs", "diminutives", "word_family", "etymology", "orthoepy_orthography", "usage_russianism_notes", "paronyms", "audio")
 BUTY_ULIF_ID = 30318
 CEFR_RE = re.compile(r"\b(?:A1|A2|B1|B2|C1|C2)\b")
 EXCEPTION_RE = re.compile(r"(?<!без )\b(?:виняток|винятки|винятку|винятком|винятків|exception)\b", re.I)
 INTERNAL_RE = re.compile(r"(?:\(дзеркало\)|Словник\.me|УМІФ\s+\d+)", re.I)
-ENGLISH_UI_RE = re.compile(
-    r"\b(?:noun|verb|adjective|adverb|pronoun|numeral|preposition|conjunction|particle|interjection|"
-    r"present|past|future|imperative|conditional|meaning|example|examples|synonyms|antonyms|idioms|"
-    r"proverbs|usage|notes|forms|singular|plural|nominative|genitive|dative|accusative|instrumental|"
-    r"locative|vocative|search|light|dark|theme|close|open|source|sources|word|card|cards)\b",
-    re.I,
-)
+ENGLISH_UI_RE = re.compile(r"\b(?:noun|verb|adjective|adverb|pronoun|numeral|preposition|conjunction|particle|interjection|present|past|future|imperative|conditional|meaning|example|examples|synonyms|antonyms|idioms|proverbs|usage|notes|forms|singular|plural|nominative|genitive|dative|accusative|instrumental|locative|vocative|search|light|dark|theme|close|open|source|sources|word|card|cards)\b", re.I)
 WS_RE = re.compile(r"\s+")
 CUT_RE = re.compile(r"\s*(?:\[\.\.\.\]|\[…\]|…)\s*")
 VOWELS = set("аеєиіїоуюяАЕЄИІЇОУЮЯ")
@@ -158,7 +149,7 @@ def verify_forms_and_stresses(cards_data: dict[str, Any], sources_con: Any, vesu
     buty = {r[0] for r in sources_con.execute("SELECT form_stressed FROM ulif_forms WHERE entry_id=?", (BUTY_ULIF_ID,))} | {"був"}
     compared, different = 0, []
 
-    def check(cid: str, slot: str, item: dict[str, Any]) -> None:
+    def check(cid: str, slot: str, item: dict[str, Any], exp_pos: str | None = None, allowed_lemmas: set[str] | None = None) -> None:
         nonlocal compared
         compared += 1
         pf, st = item["plain"], item.get("stressed") or item["plain"]
@@ -173,14 +164,18 @@ def verify_forms_and_stresses(cards_data: dict[str, Any], sources_con: Any, vesu
                     different.append({"card": cid, "slot": slot, "form": st, "reason": f"synth_form_missing:{bare}"})
             return
         v_id = item.get("vesum_form_id")
-        v_ok = vesum_con.execute("SELECT word_form FROM forms_all WHERE id=?", (int(v_id),)).fetchone() if v_id is not None else vesum_con.execute("SELECT word_form FROM forms_all WHERE word_form=? LIMIT 1", (pf,)).fetchone()
-        if not v_ok or v_ok[0] != pf:
+        v_row = vesum_con.execute("SELECT word_form, lemma, pos, tags FROM forms_all WHERE id=?", (int(v_id),)).fetchone() if v_id is not None else vesum_con.execute("SELECT word_form, lemma, pos, tags FROM forms_all WHERE word_form=? LIMIT 1", (pf,)).fetchone()
+        v_pos, v_tags = (v_row[2], v_row[3] or "") if v_row else ("", "")
+        pos_ok = bool(v_row) and (not exp_pos or v_pos == exp_pos or (exp_pos == "pron" and v_pos == "adj" and ":pron" in v_tags) or (exp_pos == "verb" and (v_pos == "advp" or (v_pos == "adj" and ":adjp" in v_tags))))
+        lem_ok = bool(v_row) and (not allowed_lemmas or v_row[1] in allowed_lemmas or (exp_pos == "verb" and v_pos in ("advp", "adj")))
+        if not v_row or v_row[0] != pf or not pos_ok or not lem_ok:
             different.append({"card": cid, "slot": slot, "form": pf, "reason": f"vesum_mismatch:{v_id}"})
         u_ids = item.get("ulif_form_ids") or []
         is_poly = sum(ch in VOWELS for ch in pf) > 1
         if item.get("stress_source"):
-            if ACUTE not in st and is_poly:
-                different.append({"card": cid, "slot": slot, "form": st, "reason": "fallback_stress_missing"})
+            src_txt = _fetch_source_text(item["stress_source"], sources_con, None, None, {}, {})
+            if (ACUTE not in st and is_poly) or not src_txt or unicodedata.normalize("NFC", st).lower() not in _norm_ws(src_txt).lower():
+                different.append({"card": cid, "slot": slot, "form": st, "reason": "fallback_stress_unattested"})
             return
         if u_ids:
             u_forms = [r[0] for r in sources_con.execute(f"SELECT form_stressed FROM ulif_forms WHERE id IN ({','.join('?' * len(u_ids))})", [int(x) for x in u_ids])]
@@ -192,18 +187,19 @@ def verify_forms_and_stresses(cards_data: dict[str, Any], sources_con: Any, vesu
                 different.append({"card": cid, "slot": slot, "form": st, "reason": "ulif_stress_unattested"})
 
     for card in cards_data["cards"]:
-        cid = card["id"]
+        cid, exp_pos = card["id"], POS_VESUM.get(card.get("pos", ""))
+        lemmas = {f["plain"] for f in card.get("headword_forms", []) + card.get("variants", [])}
         for k in ("headword_forms", "comparison", "variants", "extra_verified_forms"):
             for item in card.get(k, []):
-                check(cid, k, item)
+                check(cid, k, item, exp_pos, lemmas if k in ("headword_forms", "variants") else None)
         for tbl in card.get("tables", []):
             for row in tbl.get("rows", []):
                 slot = f"{tbl.get('caption', '')}:{row.get('label', '')}"
                 for cell in row.get("cells", []):
                     for f in cell.get("forms", []):
-                        check(cid, slot, f)
+                        check(cid, slot, f, exp_pos, lemmas)
                         if f.get("pair"):
-                            check(cid, slot, f["pair"])
+                            check(cid, slot, f["pair"], exp_pos, lemmas)
     return {"compared": compared, "different": len(different), "errors": different}
 
 
@@ -250,8 +246,8 @@ def verify_texts(cards_data: dict[str, Any], sources_con: Any, movaua: Any, movn
             check_q(cid, "idiom", idm["phrase"], idm["source_locator"])
             if idm.get("meaning"):
                 check_q(cid, "idiom_meaning", idm["meaning"], idm.get("meaning_locator") or idm["source_locator"])
-            if idm.get("note"):
-                check_q(cid, "idiom_note", idm["note"], idm["source_locator"])
+            if idm.get("source_note") or idm.get("note"):
+                check_q(cid, "idiom_note", idm.get("source_note") or idm["note"], idm["source_locator"])
         for prv in c.get("proverbs", []):
             check_q(cid, "proverb", prv["text"], prv["source_locator"])
         for nk in ("invariable_notes", "orthoepy_notes", "usage_notes", "etymology", "paronyms"):
@@ -269,8 +265,11 @@ def verify_texts(cards_data: dict[str, Any], sources_con: Any, movaua: Any, movn
             continue
         by_sid = {s["sense_id"]: s for s in bs_c.get("senses", [])}
         for bs in bc.get("senses", []):
-            mj = " ".join(by_sid.get(bs["sense_id"], {}).get("marks") or []).lower()
-            for rname, needed, ok_m in (("qualifier", bool((bs.get("qualifier") or "").strip()), bool(mj)), ("plural_only", bool(bs.get("plural_only")), "множин" in mj), ("singular_only", bool(bs.get("singular_only")), "однин" in mj)):
+            m_list = by_sid.get(bs["sense_id"], {}).get("marks") or []
+            mj, non_num = " ".join(m_list).lower(), [m for m in m_list if m.lower() not in ("тільки в множині", "тільки в однині")]
+            q_raw = (bs.get("qualifier") or "").strip().lower()
+            q_ok = bool(non_num) and all(exp in mj for tok, exp in Q_TOKENS if tok in q_raw)
+            for rname, needed, ok_m in (("qualifier", bool(q_raw), q_ok), ("plural_only", bool(bs.get("plural_only")), "множин" in mj), ("singular_only", bool(bs.get("singular_only")), "однин" in mj)):
                 if needed:
                     q_in += 1
                     q_on += int(ok_m)

@@ -29,12 +29,23 @@ def _make_mini_stores(tmp_path: Path) -> tuple[sqlite3.Connection, sqlite3.Conne
         ],
     )
     src.execute("INSERT INTO sum20_mirror_articles VALUES (85858, 'ПИСА́ТИ. 1. Зображувати графічні знаки. Писати текст.')")
+    src.execute("INSERT INTO sum20_mirror_articles VALUES (81714, 'ПЕРЕД (ПЕ́РЕДІ, ПЕ́РЕДО), прийм.')")
     src.execute("INSERT INTO pravopys_paragraphs VALUES ('44', 'Частки пишемо окремо.')")
     src.execute("INSERT INTO textbooks VALUES (1, 'Ти пишеш слова ручкою.')")
 
     ves = sqlite3.connect(":memory:")
-    ves.execute("CREATE TABLE forms_all (id INT, word_form TEXT)")
-    ves.executemany("INSERT INTO forms_all VALUES (?,?)", [(100, "писати"), (101, "пишу"), (102, "буду")])
+    ves.execute("CREATE TABLE forms_all (id INT, word_form TEXT, lemma TEXT, pos TEXT, tags TEXT)")
+    ves.executemany(
+        "INSERT INTO forms_all VALUES (?,?,?,?,?)",
+        [
+            (100, "писати", "писати", "verb", "verb:imperf:inf"),
+            (101, "пишу", "писати", "verb", "verb:imperf:pres:s:1"),
+            (102, "буду", "бути", "verb", "verb:imperf:futr:s:1"),
+            (200, "перед", "перед", "noun", "noun:inanim:m:v_naz"),
+            (201, "перед", "перед", "prep", "prep"),
+            (202, "переді", "переді", "prep", "prep"),
+        ],
+    )
     return src, ves
 
 
@@ -65,7 +76,7 @@ def test_ac01_rejects_unattested_form_and_wrong_stress(tmp_path: Path) -> None:
     src, ves = _make_mini_stores(tmp_path)
     good: dict[str, Any] = {
         "cards": [{
-            "id": "pysaty",
+            "id": "pysaty", "pos": "дієслово",
             "headword_forms": [{"plain": "писати", "stressed": "писа́ти", "origin": "vesum", "vesum_form_id": 100, "ulif_form_ids": [10]}],
             "tables": [{"caption": "Теперішній час", "rows": [{"label": "я", "cells": [{"forms": [
                 {"plain": "пишу", "stressed": "пишу́", "origin": "vesum", "vesum_form_id": 101, "ulif_form_ids": [11]},
@@ -74,6 +85,17 @@ def test_ac01_rejects_unattested_form_and_wrong_stress(tmp_path: Path) -> None:
         }],
     }
     assert mc.verify_forms_and_stresses(good, src, ves)["different"] == 0
+
+    # Wrong POS VESUM ID (noun row cited for prep card) must fail AC-01
+    bad_pos: dict[str, Any] = {"cards": [{"id": "pered", "pos": "прийменник", "headword_forms": [{"plain": "перед", "stressed": "пе́ред", "origin": "vesum", "vesum_form_id": 200, "ulif_form_ids": []}]}]}
+    assert mc.verify_forms_and_stresses(bad_pos, src, ves)["different"] == 1
+
+    # Wrong fallback stress (переді́ instead of пе́реді in mirror article) must fail AC-01
+    bad_fb: dict[str, Any] = {"cards": [{"id": "pered", "pos": "прийменник", "headword_forms": [{"plain": "перед", "stressed": "пе́ред", "origin": "vesum", "vesum_form_id": 201, "ulif_form_ids": []}], "variants": [{"plain": "переді", "stressed": "переді́", "origin": "vesum", "vesum_form_id": 202, "ulif_form_ids": [], "stress_source": "sum20_mirror_articles:81714"}]}]}
+    assert mc.verify_forms_and_stresses(bad_fb, src, ves)["different"] == 1
+    good_fb = copy.deepcopy(bad_fb)
+    good_fb["cards"][0]["variants"][0]["stressed"] = "пе́реді"
+    assert mc.verify_forms_and_stresses(good_fb, src, ves)["different"] == 0
 
     # Wrong stress WITH original ulif_form_ids intact must still fail AC-01
     bad_stress = copy.deepcopy(good)
@@ -122,12 +144,18 @@ def test_ac02_rejects_fabricated_definition_and_missing_qualifier(tmp_path: Path
     bad_sent["cards"][0]["senses"][0]["examples"][0]["text"] = "Вигадане речення без джерела."
     assert mc.verify_texts(bad_sent, src, None, None, {}, {}, built_path=built)["different"] == 1
 
-    # Partial qualifier loss (dropping plural_only while keeping another mark) must fail AC-02
+    # Partial qualifier loss in BOTH directions must fail AC-02
     bad_qual = copy.deepcopy(good)
     bad_qual["cards"][0]["senses"][0]["marks"] = ["переносно"]
     res_q = mc.verify_texts(bad_qual, src, None, None, {}, {}, built_path=built)
     assert res_q["different"] == 1
     assert res_q["qualifiers_on_page"] == 1
+
+    bad_qual_rev = copy.deepcopy(good)
+    bad_qual_rev["cards"][0]["senses"][0]["marks"] = ["тільки в множині"]
+    res_q_rev = mc.verify_texts(bad_qual_rev, src, None, None, {}, {}, built_path=built)
+    assert res_q_rev["different"] == 1
+    assert res_q_rev["qualifiers_on_page"] == 1
 
     # Merged two-source quotation must fail AC-02
     bad_merged = copy.deepcopy(good)
