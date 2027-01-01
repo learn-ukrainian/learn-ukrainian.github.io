@@ -72,7 +72,11 @@ function glossLines({ lemma, pointer, definition, source_label }: A1V9MarkedWord
 
 function meaningSources({ meaning, examples = [] }: A1V9SiteCard): string {
   const glosses = examples.flatMap(({ above_level }) => (above_level ? glossLines(above_level.gloss) : []));
-  const labels = [meaning?.source.label, meaning?.reference?.source.label, ...glosses.map(({ source }) => source)];
+  const labels = [
+    meaning?.source.label,
+    ...(meaning?.references ?? []).map(({ source }) => source.label),
+    ...glosses.map(({ source }) => source),
+  ];
   return [...new Set(labels.filter(Boolean))].join('; ');
 }
 
@@ -173,15 +177,21 @@ function formatCell(cell: A1V9TableCell): string {
       <p class="a1-word-card__source" data-meaning-source>
         Джерело: <strong>{card.meaning.source.label}</strong>
       </p>
-      {card.meaning.reference && (
+      {card.meaning.references && (
         <div class="a1-word-card__reference" data-meaning-reference>
-          <p class="a1-word-card__definition">
-            {card.meaning.reference.via && <><strong>{card.meaning.reference.via}</strong> → </>}
-            <strong>{card.meaning.reference.target}</strong> — {card.meaning.reference.definition}
-          </p>
-          <p class="a1-word-card__source">
-            Джерело: <strong>{card.meaning.reference.source.label}</strong>
-          </p>
+          {card.meaning.references.map(({ via, target, number, definition, source }, index, all) => (
+            <>
+              <p class="a1-word-card__definition">
+                {via && <><strong>{via}</strong> → </>}
+                <strong>{all.length > 1 ? `${target} ${number}` : target}</strong> — {definition}
+              </p>
+              {source.label !== all[index + 1]?.source.label && (
+                <p class="a1-word-card__source">
+                  Джерело: <strong>{source.label}</strong>
+                </p>
+              )}
+            </>
+          ))}
         </div>
       )}
 

@@ -114,12 +114,14 @@ export interface A1V9OtherSense {
   definition_locator: string;
 }
 
-/** The word that a printed definition points to («Те саме, що …»), with the meaning found in its own article. */
+/** One meaning that a printed definition points to («Присл. до холо́дний 1–3»), as its own article prints it. */
 export interface A1V9MeaningReference {
   target: string;
   /** The word that is printed, where its own article only points on to `target`. */
   via?: string;
   number: number | null;
+  /** How many shades (1.1, 1.2) the article puts under this meaning; the card names them, the page does not. */
+  shades: number;
   definition: string;
   definition_locator: string;
   definition_sha256: string;
@@ -166,7 +168,8 @@ export interface A1V9SiteCard {
       partition: string;
     };
     other_senses: A1V9OtherSense[];
-    reference?: A1V9MeaningReference;
+    /** Every meaning that the definition names, in print order. */
+    references?: A1V9MeaningReference[];
   };
   examples?: A1V9Example[];
   forms: {
@@ -351,16 +354,23 @@ function validateMeaningAndExamples(card: A1V9SiteCard): void {
     'meaning_source_missing',
   );
 
-  if (meaning.reference !== undefined) {
-    const { reference } = meaning;
+  if (meaning.references !== undefined) {
+    const { references } = meaning;
     assertCondition(
-      isNonEmptyString(reference?.target) &&
-        isNonEmptyString(reference.definition) &&
-        isNonEmptyString(reference.definition_locator) &&
-        isSha256(reference.definition_sha256) &&
-        ALLOWED_DICTIONARY_TABLES.has(reference.source?.table) &&
-        isNonEmptyString(reference.source.label) &&
-        isPositiveInt(reference.source.id),
+      Array.isArray(references) &&
+        references.length > 0 &&
+        references.every(
+          (reference) =>
+            isNonEmptyString(reference?.target) &&
+            isNonEmptyString(reference.definition) &&
+            isNonEmptyString(reference.definition_locator) &&
+            isSha256(reference.definition_sha256) &&
+            ALLOWED_DICTIONARY_TABLES.has(reference.source?.table) &&
+            isNonEmptyString(reference.source.label) &&
+            isPositiveInt(reference.source.id) &&
+            // Of several meanings each needs its number: without it the learner cannot tell them apart.
+            (references.length === 1 || isPositiveInt(reference.number)),
+        ),
       'meaning_reference_source_missing',
     );
   }

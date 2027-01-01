@@ -24,7 +24,7 @@ from lu_machinery.common.scratch import ensure_scratch_root
 
 from scripts.curriculum.evidence.lock import atomic_write
 
-from .build import build_course, parse_cross_reference_detail
+from .build import build_course, named_references
 from .decisions import DECISIONS_DIR, load_decisions
 from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, WORD, _words, attribution, display_text
 from .idioms import SITE_IDIOMS_NAME, attach_idioms
@@ -124,25 +124,26 @@ def _extract_ulif_entries(ulif: Any) -> list[dict[str, Any]]:
 
 
 def _valid_cross_reference(sense: dict[str, Any], own_pos: str | None) -> None:
-    """Require the word that the printed definition names, with the definition and the source of its own article."""
+    """Require the words that the printed definition names, each meaning with its text and the source of its article."""
     ref = sense.get("cross_reference")
     if ref is None:
         return
-    printed = parse_cross_reference_detail(str(sense["definition"]), own_pos)
-    require(
-        isinstance(ref, dict)
-        and ref.get("status") == "resolved"
-        and printed is not None
-        and ref.get("via", ref.get("target")) == printed["target"]
-        and _nonempty_str(ref.get("definition"))
-        and ref.get("definition_sha256") == text_sha256(ref["definition"])
-        and isinstance(ref.get("source"), str)
-        and ref["source"] in ALLOWED_DICTIONARY_SOURCES
-        and isinstance(ref.get("id"), int)
-        and ref["id"] > 0
-        and str(ref.get("definition_locator") or "").startswith(f"{ref['source']}:{ref['id']} ["),
-        "cross_reference_sense_not_projected",
-    )
+    printed = {word["target"] for word in named_references(str(sense["definition"]), own_pos)[0]}
+    meanings = ref.get("meanings") if isinstance(ref, dict) and ref.get("status") == "resolved" else None
+    require(isinstance(meanings, list) and bool(meanings), "cross_reference_sense_not_projected")
+    for meaning in meanings or []:
+        source, entry_id = meaning.get("source"), meaning.get("id")
+        require(
+            meaning.get("via", meaning.get("target")) in printed
+            and _nonempty_str(meaning.get("definition"))
+            and meaning.get("definition_sha256") == text_sha256(meaning["definition"])
+            and isinstance(source, str)
+            and source in ALLOWED_DICTIONARY_SOURCES
+            and isinstance(entry_id, int)
+            and entry_id > 0
+            and str(meaning.get("definition_locator") or "").startswith(f"{source}:{entry_id} ["),
+            "cross_reference_sense_not_projected",
+        )
 
 
 def _is_sourced_prepositional_form(form: dict[str, Any], forms: list[dict[str, Any]]) -> bool:
@@ -471,19 +472,21 @@ def _project_paradigm_tables(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
     return tables
 
 
-def _project_reference(sense: dict[str, Any]) -> dict[str, Any] | None:
-    ref = sense.get("cross_reference")
-    if ref is None:
-        return None
-    return {
-        "target": ref["target"],
-        **({"via": ref["via"]} if "via" in ref else {}),
-        "number": ref.get("sense_number"),
-        "definition": ref["definition"],
-        "definition_locator": ref["definition_locator"],
-        "definition_sha256": ref["definition_sha256"],
-        "source": {"table": ref["source"], "label": _human_source_label(ref["source"]), "id": int(ref["id"])},
-    }
+def _project_references(sense: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every meaning that the definition points to, in print order; an empty list for a definition of its own."""
+    return [
+        {
+            "target": ref["target"],
+            **({"via": ref["via"]} if "via" in ref else {}),
+            "number": ref.get("sense_number"),
+            "shades": ref["shades"],
+            "definition": ref["definition"],
+            "definition_locator": ref["definition_locator"],
+            "definition_sha256": ref["definition_sha256"],
+            "source": {"table": ref["source"], "label": _human_source_label(ref["source"]), "id": int(ref["id"])},
+        }
+        for ref in (sense.get("cross_reference") or {}).get("meanings", [])
+    ]
 
 
 def _project_marked_word(above: dict[str, Any], text: str) -> dict[str, Any]:
@@ -567,7 +570,7 @@ def _project_meaning(record: dict[str, Any]) -> dict[str, Any]:
         for ex in admitted
     ]
 
-    reference = _project_reference(chosen)
+    references = _project_references(chosen)
     return {
         "meaning": {
             "sense_id": chosen["sense_id"],
@@ -585,7 +588,7 @@ def _project_meaning(record: dict[str, Any]) -> dict[str, Any]:
                 "partition": str(dictionary.get("partition") or "article"),
             },
             "other_senses": other_senses,
-            **({"reference": reference} if reference else {}),
+            **({"references": references} if references else {}),
         },
         "examples": projected_examples,
     }

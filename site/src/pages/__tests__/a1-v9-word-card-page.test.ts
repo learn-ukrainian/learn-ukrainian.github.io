@@ -12,6 +12,7 @@
  *   unattested stress is shown without its source or note.
  * - The harder word of a sentence is not marked or has no meaning under it, a Tatoeba sentence goes without its
  *   contributor and licence, a form of ULIF without its source, or a name has empty headings or no kind.
+ * - A definition names several meanings of another word and the page shows one of them, or several without numbers.
  * - An idiom without its meaning or source is shown, a coarse one stands among the first ten, or their number is wrong.
  * - Of two cards with one spelling, one hides the other, has no lasting address, or stops the build (#15283).
  */
@@ -32,6 +33,7 @@ import {
 const reference = {
   target: "кав'ярня",
   number: 1,
+  shades: 0,
   definition: 'Невеличкий ресторан, де подають відвідувачам каву, чай, закуски тощо; кафе.',
   definition_locator: 'slovnyk_me_entries:195015 [26:101]',
   definition_sha256: 'b104611a3a4a7e91bc0fe12be19b40ee5b24fdc51f13ea48fdd36745305302cd',
@@ -118,9 +120,36 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     expect(html).toContain('3.');
   });
 
+  test('shows every meaning that a definition names, in order, with its number', async () => {
+    const card = structuredClone(loadA1V9SiteCards()[0]!);
+    // Values as the export writes them for «класно».
+    const good = { ...reference, target: 'класний', number: 4, definition: 'Який досяг високого рівня майстерності.' };
+    const nice = { ...good, number: 5, definition: 'Дуже гарний; чудовий.' };
+    const other = { ...nice, number: 6, source: { ...good.source, label: 'СУМ-20' } };
+    Object.assign(card.meaning!, { definition: 'Присл. до кла́сний 4, 5.', references: [good, nice, other] });
+    const container = await AstroContainer.create({ astroConfig: { site: 'https://learn-ukrainian.github.io' } });
+    const html = await container.renderToString(A1WordCardPage as never, {
+      props: a1V9StaticPaths({ schema: 'a1-v9-site-cards.v1', cards: [card] })[0]!.props,
+      request: new Request('https://learn-ukrainian.github.io/lexicon/a1/бачити/'),
+    });
+    const dom = new (new Window().DOMParser)().parseFromString(html, 'text/html');
+    const lines = [...dom.querySelectorAll('[data-meaning-reference] p')].map((p) =>
+      p.textContent!.replace(/\s+/g, ' ').trim(),
+    );
+    expect(lines).toEqual([
+      'класний 4 — Який досяг високого рівня майстерності.',
+      'класний 5 — Дуже гарний; чудовий.',
+      'Джерело: Великий тлумачний словник (ВТС)',
+      'класний 6 — Дуже гарний; чудовий.',
+      'Джерело: СУМ-20',
+    ]);
+    delete (nice as { number?: number }).number;
+    expect(() => validateA1V9SiteCard(card)).toThrow('meaning_reference_source_missing');
+  });
+
   test('shows a pointed-to meaning with its source, and marks a stress that is not attested', async () => {
     const card = structuredClone(loadA1V9SiteCards()[0]!);
-    Object.assign(card.meaning!, { definition: 'Те саме, що кав\'я́рня.', reference: { ...reference, via: 'ресторан' } });
+    Object.assign(card.meaning!, { definition: 'Те саме, що кав\'я́рня.', references: [{ ...reference, via: 'ресторан' }] });
     const cell = card.forms.tables[0]!.rows[0]!.cells[0]!;
     const [form] = cell.forms;
     cell.obligation = 'optional';
@@ -291,7 +320,7 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     [
       'a pointed-to meaning without its article',
       (card: A1V9SiteCard) => {
-        card.meaning!.reference = { ...reference, source: { ...reference.source, id: 0 } };
+        card.meaning!.references = [reference, { ...reference, source: { ...reference.source, id: 0 } }];
       },
       'meaning_reference_source_missing',
     ],

@@ -539,6 +539,60 @@ def _core_government_was_inflection_repaired(header: dict[str, Any] | None, sens
     return bool(qual_text and dic.stripped_inflection_government(qual_text, 0, len(qual_text), is_header=False))
 
 
+def _reference_record(meaning: dict[str, Any]) -> dict[str, Any]:
+    """What a decision stores of one meaning that a pointer names: its article, number, place and digest."""
+    return {
+        "source": meaning["source"],
+        "id": meaning["id"],
+        "sense_number": meaning["sense_number"],
+        "locator": str(meaning.get("definition_locator") or ""),
+        "definition_sha256": meaning["definition_sha256"],
+    }
+
+
+def _reviewed_reference(resolved: dict[str, Any], pick: Any, review: Any) -> tuple[dict[str, Any] | None, str | None]:
+    """`(reference to store, reason to skip)` for a sense that points to other words.
+
+    The picker names the meaning with its digest and place; the reviewer may repeat it, never differ. With
+    `meanings_sha256` a reader says that the sentence shows this one meaning out of the whole offered list. The
+    choice is stored only when both say so; else the card keeps every meaning as not chosen.
+    """
+    if resolved["status"] != "resolved":
+        return None, "cross_reference_target_missing"
+    left = resolved["meanings"]
+    for side, declared in (("pick", pick), ("review", review)):
+        if declared is None:
+            continue
+        mismatch = f"{side}_cross_reference_mismatch"
+        if not isinstance(declared, dict):
+            return None, mismatch
+        values: dict[str, str | None] = {}
+        for key in ("definition_sha256", "locator", "target", "meanings_sha256"):
+            values[key], ok = _opt_str(declared.get(key))
+            if not ok:
+                return None, mismatch
+        if values["meanings_sha256"] and values["meanings_sha256"] != resolved.get("meanings_sha256"):
+            return None, mismatch
+        left = [
+            meaning
+            for meaning in left
+            if values["definition_sha256"] in (None, meaning["definition_sha256"])
+            and values["locator"] in (None, meaning.get("definition_locator"))
+            and (not values["target"] or normalize_key(values["target"]) == normalize_key(meaning["target"]))
+        ]
+        if not left:
+            return None, mismatch
+        if side == "pick" and not (values["definition_sha256"] and values["locator"]):
+            return None, "cross_reference_target_not_reviewed"
+    if pick is None:
+        return None, "cross_reference_target_not_reviewed"
+    signed = [side.get("meanings_sha256") and side.get("locator") for side in (pick, review) if side is not None]
+    stored = {"target": left[0]["target"], **_reference_record(left[0])}
+    if len(signed) == 2 and all(signed):
+        stored["meanings_sha256"] = resolved["meanings_sha256"]
+    return stored, None
+
+
 def _perfective_sense_rejected(
     readers: Any,
     lemma: str,
@@ -1375,73 +1429,17 @@ def decide(
                 continue
 
             cross_reference: dict[str, Any] | None = None
-            parsed_ref = build_mod.parse_cross_reference_detail(store_sense["definition"], store_pos)
-            if parsed_ref is not None and parsed_ref["target"] != normalize_key(word_row["word"]):
-                resolved = build_mod._lookup_reference_sense(
-                    readers,
-                    parsed_ref["target"],
-                    parsed_ref["preferred_pos"],
-                    parsed_ref["sense_num"],
-                    homonym=parsed_ref["homonym"],
-                    head_readings=parsed_ref["head_readings"],
-                )
-                if resolved is None:
-                    skipped.append(
-                        {"card_id": card_id, "entry": entry, "word": word, "reason": "cross_reference_target_missing"}
-                    )
-                    continue
-                cross_reference = {
-                    "target": resolved["target"],
-                    "source": resolved["source"],
-                    "id": int(resolved["id"]),
-                    "sense_number": int(resolved["sense_number"]),
-                    "locator": str(resolved.get("definition_locator") or ""),
-                    "definition_sha256": text_sha256(resolved["definition"]),
-                }
-                ref_mismatch_reason: str | None = None
-                target_reviewed = False
-                for side_name, declared_ref, satisfies_review in (
-                    ("pick", pick.get("cross_reference"), True),
-                    ("review", review.get("cross_reference"), False),
-                ):
-                    if declared_ref is None:
+            resolved = build_mod.resolve_cross_reference(
+                store_sense["definition"], store_pos, normalize_key(word_row["word"]), readers
+            )
+            if resolved is not None:
+                sides = [side.get("cross_reference") for side in (pick, review)]
+                # `«Поїзд (у 1 знач.).»` is a meaning by itself: the readers may approve it without its articles.
+                if sides != [None, None] or not resolved.get("synonyms_only"):
+                    cross_reference, ref_reason = _reviewed_reference(resolved, *sides)
+                    if ref_reason is not None:
+                        skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": ref_reason})
                         continue
-                    if not isinstance(declared_ref, dict):
-                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
-                        break
-                    decl_sha, sha_ok = _opt_str(declared_ref.get("definition_sha256"))
-                    decl_loc, loc_ok = _opt_str(declared_ref.get("locator"))
-                    decl_target, target_ok = _opt_str(declared_ref.get("target"))
-                    if not (sha_ok and loc_ok and target_ok):
-                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
-                        break
-                    if (
-                        (decl_sha and decl_sha != cross_reference["definition_sha256"])
-                        or (decl_loc and decl_loc != cross_reference["locator"])
-                        or (decl_target and normalize_key(decl_target) != normalize_key(cross_reference["target"]))
-                    ):
-                        ref_mismatch_reason = f"{side_name}_cross_reference_mismatch"
-                        break
-                    if (
-                        satisfies_review
-                        and decl_sha == cross_reference["definition_sha256"]
-                        and bool(decl_loc)
-                        and decl_loc == cross_reference["locator"]
-                    ):
-                        target_reviewed = True
-                if ref_mismatch_reason is not None:
-                    skipped.append({"card_id": card_id, "entry": entry, "word": word, "reason": ref_mismatch_reason})
-                    continue
-                if not target_reviewed:
-                    skipped.append(
-                        {
-                            "card_id": card_id,
-                            "entry": entry,
-                            "word": word,
-                            "reason": "cross_reference_target_not_reviewed",
-                        }
-                    )
-                    continue
             else:
                 if pick.get("cross_reference") is not None:
                     skipped.append(
@@ -1647,7 +1645,6 @@ def decide(
                 )
                 verified_examples.append({"text": text, "passage": passage, **flag, "value_sha256": val_sha})
 
-            resolved_ref_def = resolved["definition"] if cross_reference is not None and resolved is not None else None
             if _perfective_sense_rejected(
                 readers,
                 word_row["word"],
@@ -1655,12 +1652,7 @@ def decide(
                 (store_block or {}).get("header"),
                 (store_block or {}).get("dictionary"),
                 compiled_entries,
-                {
-                    **store_sense,
-                    "cross_reference": {"status": "resolved", "definition": resolved_ref_def, **cross_reference},
-                }
-                if cross_reference is not None
-                else store_sense,
+                store_sense if resolved is None else {**store_sense, "cross_reference": resolved},
             ):
                 skipped.append(
                     {"card_id": card_id, "entry": entry, "word": word, "reason": "decision_sense_aspect_mismatch"}
@@ -1897,23 +1889,30 @@ def apply_decision(
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_government_reopened"]}
 
     live_ref = sense.get("cross_reference")
+    chosen_meaning: str | None = None
     dec_ref = decision.get("cross_reference")
     if live_ref is not None:
-        if live_ref.get("status") != "resolved" or not live_ref.get("definition"):
+        if live_ref.get("status") != "resolved" or not live_ref.get("meanings"):
             return {"sense_approved": False, "admitted_examples": 0, "reasons": ["sense_reference_missing"]}
-        if not isinstance(dec_ref, dict):
-            return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_unbound"]}
-        live_sha = text_sha256(live_ref["definition"])
-        live_loc = str(live_ref.get("definition_locator") or "")
-        dec_loc = str(dec_ref.get("locator") or "")
-        if (
-            dec_ref.get("source") != live_ref.get("source")
-            or dec_ref.get("id") != live_ref.get("id")
-            or dec_ref.get("sense_number") != live_ref.get("sense_number")
-            or dec_ref.get("definition_sha256") != live_sha
-            or ((live_loc or dec_loc) and dec_loc != live_loc)
-        ):
-            return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_changed"]}
+        if dec_ref is not None or not live_ref.get("synonyms_only"):
+            if not isinstance(dec_ref, dict):
+                return {
+                    "sense_approved": False,
+                    "admitted_examples": 0,
+                    "reasons": ["decision_cross_reference_unbound"],
+                }
+            # The decision names one meaning that its readers saw: it must still be among those the pointer names.
+            signed = dec_ref.get("meanings_sha256")
+            named = {k: v for k, v in dec_ref.items() if k not in ("target", "meanings_sha256")}
+            if named not in [_reference_record(m) for m in live_ref["meanings"]] or (
+                signed is not None and signed != live_ref.get("meanings_sha256")
+            ):
+                return {
+                    "sense_approved": False,
+                    "admitted_examples": 0,
+                    "reasons": ["decision_cross_reference_changed"],
+                }
+            chosen_meaning = dec_ref["locator"] if signed is not None else None
     elif dec_ref is not None:
         return {"sense_approved": False, "admitted_examples": 0, "reasons": ["decision_cross_reference_changed"]}
 
@@ -1931,6 +1930,8 @@ def apply_decision(
         pub["holds"] = [h for h in holds_list if h != "held:perfective_sense_missing"]
         if not pub.get("blockers") and not pub["holds"]:
             pub["status"] = "ready"
+    if chosen_meaning is not None:
+        sense["cross_reference"] = {**live_ref, "choice": "chosen", "chosen": chosen_meaning}
     record.setdefault("views", {}).setdefault("a1", {})["sense_id"] = sense_id
     record["views"]["a1"]["decision"] = {
         "picked_by": picked_by,

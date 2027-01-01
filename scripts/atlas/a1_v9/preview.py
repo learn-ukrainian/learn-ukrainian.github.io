@@ -740,14 +740,16 @@ def _cross_ref_html(sense: dict[str, Any]) -> str:
     ref = sense.get("cross_reference")
     if not isinstance(ref, dict):
         return ""
-    if ref.get("status") == "resolved" and ref.get("definition"):
-        src = _human_source_label(str(ref.get("source") or ref.get("source_label") or ""))
+    lines: list[str] = []
+    for meaning in ref.get("meanings") or []:
+        src = _human_source_label(str(meaning.get("source") or meaning.get("source_label") or ""))
         src_html = f" <span class='wc-ref-src'>({escape(src)})</span>" if src else ""
-        return (
-            f"<p class='wc-ref-def'><strong>{escape(' → '.join(filter(None, (ref.get('via'), ref['target']))))}</strong> — "
-            f"{escape(str(ref['definition']))}{src_html}</p>"
+        number = f" {meaning['sense_number']}" if len(ref["meanings"]) > 1 and meaning.get("sense_number") else ""
+        lines.append(
+            f"<p class='wc-ref-def'><strong>{escape(' → '.join(filter(None, (meaning.get('via'), meaning['target']))))}"
+            f"{number}</strong> — {escape(str(meaning['definition']))}{src_html}</p>"
         )
-    return ""
+    return "".join(lines)
 
 
 def _is_rare_or_historical_sense(sense: dict[str, Any]) -> bool:
@@ -1000,7 +1002,7 @@ def render_card(
     )
     chosen_ref = (chosen_obj.get("cross_reference") or {}) if chosen_obj is not None else {}
     div_ref_unresolved = bool(
-        chosen_div_target is not None and (chosen_ref.get("status") != "resolved" or not chosen_ref.get("definition"))
+        chosen_div_target is not None and (chosen_ref.get("status") != "resolved" or not chosen_ref.get("meanings"))
     )
 
     reasons_for_banner = list(waiting_reasons or [])
@@ -1042,26 +1044,28 @@ def render_card(
             qualifier = f"<em class='wc-gov'>{escape(chosen['qualifier'])}</em> " if chosen.get("qualifier") else ""
             if chosen_div_target is not None:
                 ref = chosen.get("cross_reference") if isinstance(chosen.get("cross_reference"), dict) else None
-                if ref is not None and ref.get("status") == "resolved" and ref.get("definition"):
-                    ref_src = _human_source_label(str(ref.get("source") or ref.get("source_label") or ""))
+                meanings = (ref or {}).get("meanings") or []
+                if meanings:
+                    ref_src = _human_source_label(str(meanings[0].get("source") or meanings[0]["source_label"]))
                     ref_src_html = f" <span class='wc-ref-src'>({escape(ref_src)})</span>" if ref_src else ""
                     sense_html = (
                         f"<h3>Значення для уроку</h3>{label_html}"
                         f"<div class='wc-lesson-sense' data-redirect-lead='resolved'>"
-                        f"<p class='wc-lesson-def'>{qualifier}{escape(str(ref['definition']))}</p>"
+                        f"<p class='wc-lesson-def'>{qualifier}"
+                        f"{'<br>'.join(escape(str(m['definition'])) for m in meanings)}</p>"
                         f"<p class='wc-ref-def'>{escape(chosen['definition'])}{ref_src_html}</p>"
                         f"</div>"
                     )
                     origin_src = dic_src or "словник"
                     target_src = ref_src or "словник"
-                    target_label = str(ref.get("target") or chosen_div_target)
+                    target_label = str(meanings[0].get("target") or chosen_div_target)
                     redirect_audit_row = (
                         f"<li data-check='redirect-sense' data-citations='2'>"
                         f"Переадресація значення: «{escape(chosen['definition'])}» ({escape(origin_src)}) "
                         f"→ «{escape(target_label)}» ({escape(target_src)}).</li>"
                     )
                 else:
-                    missing_target = str((ref or {}).get("target") or chosen_div_target)
+                    missing_target = str(chosen_div_target)
                     sense_html = (
                         f"<h3>Значення для уроку</h3>{label_html}"
                         f"<div class='wc-lesson-sense' data-redirect-lead='unresolved'>"
@@ -1220,11 +1224,10 @@ def render_card(
     for d_note in source_disagreements:
         audit_rows.append(f"<li data-check='source-norm'>{escape(d_note)}</li>")
     missing_refs = [
-        str(s["cross_reference"]["target"])
+        str(item["target"])
         for s in senses
         if isinstance(s.get("cross_reference"), dict)
-        and s["cross_reference"].get("status") == "missing"
-        and s["cross_reference"].get("target")
+        for item in s["cross_reference"].get("not_shown") or []
     ]
     if missing_refs:
         audit_rows.append(
