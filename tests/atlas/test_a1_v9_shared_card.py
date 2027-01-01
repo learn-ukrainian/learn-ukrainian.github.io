@@ -216,15 +216,23 @@ def test_opposite_cases_refuse_unsourced_value_local_sense_id_missing_outcome_an
         sc.validate_outcomes(blank_row)
 
     # Malformed inputs convert TypeError/AttributeError/KeyError/IndexError/ValueError into Refusal with __cause__.
+    bad_qual = _base_record()
+    bad_qual["senses"][0]["qualifier"] = ["list"]
     for bad_rec in (
         {**_base_record(), "stress": {"state": "marked", "readings": [None]}},
         {**_base_record(), "paradigm": {"profile": "nominal", "table": {"columns": [{"key": "s", "label": "Однина"}], "cells": {"s": [None]}}}},
+        {**_base_record(), "identity": [None]},
+        {**_base_record(), "examples": {}},
+        {**_base_record(), "senses": {}},
     ):
         with pytest.raises(Refusal, match=f"malformed_input:cards\\.jsonl:{WC1}") as exc_info:
             sc.to_shared_card(bad_rec)
         assert isinstance(exc_info.value.__cause__, sc.MALFORMED_ERRORS)
         (tmp_path / "cards.jsonl").write_text(json.dumps(bad_rec) + "\n", encoding="utf-8")
         assert sc.main(["--build", str(tmp_path)]) == 2
+        assert sc.main(["--build", str(tmp_path), "--allocate-senses"]) == 2
+    (tmp_path / "cards.jsonl").write_text(json.dumps(bad_qual) + "\n", encoding="utf-8")
+    assert sc.main(["--build", str(tmp_path), "--allocate-senses"]) == 2
     (tmp_path / "cards.jsonl").write_text("[1, 2, 3]\n", encoding="utf-8")
     assert sc.main(["--build", str(tmp_path)]) == 2
     (tmp_path / "cards.jsonl").write_bytes(b"\xff\xfe\n")

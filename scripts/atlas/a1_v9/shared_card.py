@@ -72,10 +72,27 @@ def _nonempty(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _opt(obj: dict[str, Any], key: str, typ: type) -> Any:
+    val = obj.get(key)
+    if val is None:
+        return typ()
+    if not isinstance(val, typ):
+        raise TypeError(f"{key}: expected {typ.__name__}, got {type(val).__name__}")
+    return val
+
+
 def _ulif_entries(ulif: Any) -> list[dict[str, Any]]:
-    if not ulif:
+    if ulif is None:
         return []
-    raw = ulif.get("by_aspect") or ulif.get("entries") or ([ulif] if ulif.get("ulif_entry_id") else [])
+    if not isinstance(ulif, dict):
+        raise TypeError(f"ulif: expected dict, got {type(ulif).__name__}")
+    raw = ulif.get("by_aspect")
+    if raw is None:
+        raw = ulif.get("entries")
+    if raw is None:
+        raw = [ulif] if ulif.get("ulif_entry_id") else []
+    elif not isinstance(raw, list):
+        raise TypeError(f"ulif entries: expected list, got {type(raw).__name__}")
     return [
         {"ulif_entry_id": int(x["ulif_entry_id"]), "headword": str(x["headword"]), "label": str(x.get("label") or ""), "sha256": str(x["sha256"])}
         for x in raw
@@ -104,8 +121,8 @@ def _source_from_evidence(ev: str) -> tuple[str, str]:
 
 
 def _form_display(form: dict[str, Any]) -> str:
-    stress = form.get("stress") or {}
-    return " / ".join(str(r["reading"]) for r in stress["readings"]) if stress.get("state") == "marked" and stress.get("readings") else str(form["plain"])
+    stress = _opt(form, "stress", dict)
+    return " / ".join(str(r["reading"]) for r in stress["readings"]) if stress.get("state") == "marked" and _opt(stress, "readings", list) else str(form["plain"])
 
 
 def _canonical_link(link_type: str, endpoints: list[dict[str, Any]], basis: str, assertion_ids: list[str], *, derived_by: str | None = None) -> dict[str, Any]:
@@ -154,8 +171,8 @@ def _validate_supplied_lasting_ids(record: dict[str, Any], sense_ids: dict[str, 
     if sense_ids is not None:
         for local_sid, raw_ws in sense_ids.items():
             _check_lasting_id(raw_ws, str(local_sid))
-    for idx, sense in enumerate(record.get("senses") or [], 1):
-        local_sid, lasting = str(sense.get("sense_id") or f"index:{idx}"), sense.get("lasting") or {}
+    for idx, sense in enumerate(_opt(record, "senses", list), 1):
+        local_sid, lasting = str(sense.get("sense_id") or f"index:{idx}"), _opt(sense, "lasting", dict)
         _check_lasting_id(lasting.get("sense_id"), local_sid)
         _check_lasting_id(lasting.get("parent_sense_id"), f"{local_sid}:parent")
 
@@ -166,7 +183,7 @@ def _to_shared_card_body(
 ) -> dict[str, Any]:
     raw_cid, raw_hw = record.get("card_id"), record.get("headword")
     require(isinstance(raw_cid, str) and CARD_ID_RE.fullmatch(raw_cid), f"card_id_invalid:{raw_cid}")
-    grammar = record.get("grammar") or {}
+    grammar = _opt(record, "grammar", dict)
     raw_pos = grammar.get("pos")
     require(_nonempty(raw_hw) and _nonempty(raw_pos), "headword_or_pos_missing")
     assert isinstance(raw_cid, str) and isinstance(raw_hw, str) and isinstance(raw_pos, str)
@@ -175,10 +192,10 @@ def _to_shared_card_body(
 
     is_name = record.get("card_kind") == "name"
     card_kind = "proper_name" if is_name else ("mwe" if record.get("card_kind") == "phrase" else "lexeme")
-    identity_in = record.get("identity") or {}
-    vesum_ids = [int(e) for e in (identity_in.get("vesum_entry_ids") or []) if isinstance(e, int) and e > 0]
+    identity_in = _opt(record, "identity", dict)
+    vesum_ids = [int(e) for e in _opt(identity_in, "vesum_entry_ids", list) if isinstance(e, int) and e > 0]
     citation, ulif_list = identity_in.get("vesum_citation"), _ulif_entries(identity_in.get("ulif"))
-    dict_in = identity_in.get("dictionary") or {}
+    dict_in = _opt(identity_in, "dictionary", dict)
     dict_table, dict_id, dict_sha = dict_in.get("source"), dict_in.get("id"), dict_in.get("sha256")
     dict_src = TABLE_TO_SOURCE.get(str(dict_table)) if dict_table else None
     dict_has_row = dict_src is not None and isinstance(dict_id, int) and dict_id > 0
@@ -219,8 +236,8 @@ def _to_shared_card_body(
         r_src, r_loc = _source_from_evidence(str(dict_redirect["from"]))
         source_keys.append({"source_id": r_src, "key": f"{r_loc.split()[0]}:redirect", "match_note": f"redirect_to:{dict_redirect['to']}"})
 
-    pub = record.get("publication") or {}
-    holds, blockers, notices = list(pub.get("holds") or []), list(pub.get("blockers") or []), list(pub.get("notices") or [])
+    pub = _opt(record, "publication", dict)
+    holds, blockers, notices = list(_opt(pub, "holds", list)), list(_opt(pub, "blockers", list)), list(_opt(pub, "notices", list))
     notes = [f"publication_status:{pub.get('status') or 'unknown'}", *(f"hold:{h}" for h in holds), *(f"blocker:{b}" for b in blockers), *(f"notice:{n}" for n in notices)]
     if hom := record.get("homonym"):
         notes.append(f"homonym:{hom.get('key')}:{hom.get('label')}")
@@ -246,14 +263,14 @@ def _to_shared_card_body(
         add("card", card_id, "definition_uk", {"kind": "dictionary_redirect", "from": str(dict_redirect["from"]), "to": str(dict_redirect["to"])}, _norm(f"redirect:{dict_redirect['to']}"), r_src, r_loc, mapping={"confidence": "high", "basis": "entry", "note": "dictionary_redirect"})
 
     # 2. Stress
-    stress = record.get("stress") or {}
+    stress = _opt(record, "stress", dict)
     stress_state, stress_patterns = str(stress.get("state") or ""), []
     if stress_state == "marked":
-        readings = stress.get("readings") or []
+        readings = _opt(stress, "readings", list)
         require(bool(readings), "value_without_source:stress")
         by_src: dict[str, list[tuple[str, str]]] = defaultdict(list)
         for rd in readings:
-            txt, evs = rd.get("reading"), rd.get("evidence") or []
+            txt, evs = rd.get("reading"), _opt(rd, "evidence", list)
             require(_nonempty(txt) and bool(evs) and all(_nonempty(e) for e in evs), "value_without_source:stress")
             assert isinstance(txt, str)
             stress_patterns.append(txt)
@@ -267,10 +284,10 @@ def _to_shared_card_body(
     elif stress_state == "none":
         ledger_fields["stress"] = {"disposition": "not_applicable"}
     elif stress_state == "unresolved:dictionary_stress_conflict":
-        conflicts = stress.get("conflicts") or []
+        conflicts = _opt(stress, "conflicts", list)
         require(len(conflicts) >= 2, "value_without_source:stress_conflict")
         for c_item in conflicts:
-            evs = c_item.get("evidence") or []
+            evs = _opt(c_item, "evidence", list)
             require(_nonempty(c_item.get("reading")) and bool(evs) and _nonempty(evs[0]), "value_without_source:stress_conflict")
             src_id, loc = _source_from_evidence(str(evs[0]))
             rd_s = str(c_item["reading"])
@@ -291,7 +308,7 @@ def _to_shared_card_body(
         if _nonempty(u["label"]):
             add("card", card_id, "grammatical_label", u["label"], _norm(u["label"]), "ulif", f"ulif_dictua_entries:{u['ulif_entry_id']} [grammatical_label]", snapshot=f"ulif@sha256:{u['sha256'][:16]}")
     if is_name:
-        nk = record.get("name_kind") or {}
+        nk = _opt(record, "name_kind", dict)
         if nk.get("label") is not None:
             require(_nonempty(nk.get("label")) and _nonempty(nk.get("source")), "value_without_source:name_kind")
             add("card", card_id, "grammatical_label", {"name_kind": nk["label"]}, _norm(nk["label"]), "vesum", str(nk["source"]))
@@ -303,7 +320,7 @@ def _to_shared_card_body(
         add("card", card_id, "gender", {"code": g_code, "label": g_label}, g_code, primary_src, primary_loc)
     if asp := grammar.get("aspect"):
         add("card", card_id, "aspect", {"code": asp, "label": grammar.get("aspect_label")}, str(asp), primary_src, primary_loc)
-    paradigm = record.get("paradigm") or {}
+    paradigm = _opt(record, "paradigm", dict)
     dict_citation = {"table": str(dict_table), "id": int(dict_id), "sha256": str(dict_sha or ""), "partition": str(dict_in.get("partition") or "article")} if dict_has_row and isinstance(dict_id, int) else None
 
     # 4. Paradigm (slots, synthesized components, conflicts, empty slot reasons, unshown/withheld forms)
@@ -312,7 +329,7 @@ def _to_shared_card_body(
         if fstate.startswith(("structurally_absent:", "unresolved:")):
             ledger_held.append({"kind": "paradigm_absent" if fstate.startswith("structurally_absent:") else "paradigm_slot", "slot": slot_key, "reason": fstate})
             return
-        forms = cell.get("forms") or []
+        forms = _opt(cell, "forms", list)
         require(bool(forms), f"value_without_source:paradigm:{slot_key}")
         v_forms, u_forms, s_forms = [f for f in forms if f.get("origin") == "vesum"], [f for f in forms if f.get("origin") == "ulif"], [f for f in forms if f.get("origin") == "synthesized"]
         require(len(v_forms) + len(u_forms) + len(s_forms) == len(forms), f"value_without_source:paradigm_origin:{slot_key}")
@@ -328,19 +345,19 @@ def _to_shared_card_body(
                     require(isinstance(f.get("ulif_form_id"), int) and f["ulif_form_id"] > 0, f"value_without_source:paradigm:{b_slot}")
                 else:
                     require(_nonempty(f.get("rule")), f"value_without_source:paradigm:{b_slot}")
-                f_stress = f.get("stress") or {}
+                f_stress = _opt(f, "stress", dict)
                 if f_stress.get("state") == "marked":
-                    rds = f_stress.get("readings") or []
-                    require(bool(rds) and all(_nonempty(r.get("reading")) and bool(r.get("evidence")) for r in rds), f"value_without_source:paradigm_stress:{b_slot}")
+                    rds = _opt(f_stress, "readings", list)
+                    require(bool(rds) and all(_nonempty(r.get("reading")) and bool(_opt(r, "evidence", list)) for r in rds), f"value_without_source:paradigm_stress:{b_slot}")
             val: dict[str, Any] = {
                 "slot": b_slot, "raw_slot": cell["slot"], "label": cell.get("label"), "obligation": cell.get("obligation"),
                 "form_state": fstate, "stress_state": cell.get("stress_state"), "forms": b_forms,
                 **({"column": col_meta} if col_meta else {}), **({"section": section} if section else {}),
                 **({"unshown_ulif_forms": cell["unshown_ulif_forms"]} if b_slot == slot_key and cell.get("unshown_ulif_forms") else {}),
             }
-            if disagree := next((f["stress"]["source_disagreement"] for f in b_forms if (f.get("stress") or {}).get("source_disagreement")), None):
+            if disagree := next((f["stress"]["source_disagreement"] for f in b_forms if _opt(f, "stress", dict).get("source_disagreement")), None):
                 norm_id, norm_rd = str(disagree["norm"]), str(disagree["norm_reading"])
-                u_rds, u_evs = list(disagree.get("ulif_readings") or []), list(disagree.get("ulif_evidence") or [])
+                u_rds, u_evs = list(_opt(disagree, "ulif_readings", list)), list(_opt(disagree, "ulif_evidence", list))
                 require(bool(u_rds) and bool(u_evs), f"value_without_source:paradigm_disagreement:{b_slot}")
                 prod = {"kind": "generator", "method": "rule", "name": norm_id, "version": "1"} if b_forms[0]["origin"] == "synthesized" else None
                 add("card", card_id, "paradigm", val, f"{b_slot}={norm_rd}", "pravopys_2019", f"pravopys_2019:{norm_id}:{b_slot}", producer=prod)
@@ -354,31 +371,33 @@ def _to_shared_card_body(
             else:
                 rule = str(first["rule"])
                 src_id = "pravopys_2019" if rule.startswith("pravopys_2019") or rule == "analytical_3p_nekhai" else "ulif"
-                evs = [ev for r in (first.get("stress") or {}).get("readings") or [] for ev in r.get("evidence") or []]
+                evs = [ev for r in _opt(_opt(first, "stress", dict), "readings", list) for ev in _opt(r, "evidence", list)]
                 loc = f"{rule}:{b_slot}:" + (",".join(evs) if evs else "+".join(first.get("components") or [first["plain"]]))
                 prod = {"kind": "generator", "method": "rule", "name": rule, "version": "1"}
             add("card", card_id, "paradigm", val, f"{b_slot}=" + "|".join(sorted({_form_display(f) for f in b_forms})), src_id, loc, producer=prod)
-        for uf in cell.get("unshown_ulif_forms") or []:
+        for uf in _opt(cell, "unshown_ulif_forms", list):
             require(isinstance(uf.get("ulif_form_id"), int) and uf["ulif_form_id"] > 0, f"value_without_source:unshown_ulif:{slot_key}")
             add("card", card_id, "paradigm", {"slot": slot_key, "unshown_ulif_form": uf}, f"{slot_key}:unshown:{uf['ulif_form_id']}={uf['plain']}", "ulif", f"ulif_forms:{uf['ulif_form_id']}", mapping={"confidence": "low", "basis": "entry", "note": f"unshown_ulif:{uf.get('note') or 'secondary'}"})
 
     profile = paradigm.get("profile")
     if profile == "verb_paired":
-        for role, cols in (("own", paradigm.get("own_columns") or []), ("partner", paradigm.get("partner_columns") or [])):
+        for role, cols in (("own", _opt(paradigm, "own_columns", list)), ("partner", _opt(paradigm, "partner_columns", list))):
             for col in cols:
                 cmeta = {"role": role, "aspect": col["aspect"], "lemma": col["lemma"], "vesum_entry_id": col.get("vesum_entry_id"), "conjugation": col.get("conjugation")}
-                for sec_key, sec_cells in (col.get("sections") or {}).items():
+                for sec_key, sec_cells in _opt(col, "sections", dict).items():
+                    if sec_cells is not None and not isinstance(sec_cells, list):
+                        raise TypeError(f"sections.{sec_key}: expected list, got {type(sec_cells).__name__}")
                     for cell in sec_cells or []:
                         _emit_cell(f"{col['aspect']}:{cell['slot']}", cell, cmeta, sec_key)
     elif profile == "nominal":
-        table = paradigm.get("table") or {}
-        cells_by_col = table.get("cells") or {}
-        for col_def in table.get("columns") or []:
+        table = _opt(paradigm, "table", dict)
+        cells_by_col = _opt(table, "cells", dict)
+        for col_def in _opt(table, "columns", list):
             cmeta = {"key": col_def["key"], "label": col_def["label"]}
-            for cell in cells_by_col.get(col_def["key"]) or []:
+            for cell in _opt(cells_by_col, col_def["key"], list):
                 _emit_cell(str(cell["slot"]), cell, cmeta)
     elif profile in ("invariable", "indeclinable"):
-        for cell in paradigm.get("cells") or []:
+        for cell in _opt(paradigm, "cells", list):
             _emit_cell(str(cell["slot"]), cell, {"profile": profile, "label": paradigm.get("label")})
     elif profile == "withheld":
         ledger_fields["paradigm"] = {"disposition": "held"}
@@ -386,20 +405,21 @@ def _to_shared_card_body(
     else:
         raise Refusal(f"forms_profile_unsupported:{profile}")
 
+    restrictions = _opt(record, "restrictions", list)
     gram_val: dict[str, Any] = {
         **grammar, "profile": profile, "vesum_entry_ids": vesum_ids, "vesum_citation": citation, "ulif_entries": ulif_list,
         **({"meaning_form_link_sha256": str(record["meaning_form_link_sha256"])} if _nonempty(record.get("meaning_form_link_sha256")) else {}),
         **({"dictionary_citation": dict_citation} if dict_citation is not None else {}),
         **({"paradigm_number": paradigm["number"]} if paradigm.get("number") is not None else {}),
         **({"plural_note": paradigm["plural_note"]} if paradigm.get("plural_note") else {}),
-        **({"restrictions": record["restrictions"]} if record.get("restrictions") else {}),
+        **({"restrictions": restrictions} if restrictions else {}),
         **({"name_kind": record["name_kind"]} if is_name and record.get("name_kind") else {}),
     }
     add("card", card_id, "grammar", gram_val, _norm(json.dumps(grammar, sort_keys=True, ensure_ascii=False)), primary_src, primary_loc)
-    for p_item in paradigm.get("unshown_plural") or []:
+    for p_item in _opt(paradigm, "unshown_plural", list):
         require(isinstance(p_item.get("vesum_form_id"), int) and p_item["vesum_form_id"] > 0, "value_without_source:unshown_plural")
         add("card", card_id, "paradigm", {"unshown_plural": p_item, "note": paradigm.get("plural_note")}, f"p:{p_item['case']}:unshown:{p_item['vesum_form_id']}={p_item['plain']}", "vesum", f"vesum:form:{p_item['vesum_form_id']}", mapping={"confidence": "low", "basis": "entry", "note": "unshown_plural:ulif_no_plural"})
-    for tag, w_items in (("withheld_form", record.get("withheld") or []), ("omitted_variant", record.get("omitted_variants") or [])):
+    for tag, w_items in (("withheld_form", _opt(record, "withheld", list)), ("omitted_variant", _opt(record, "omitted_variants", list))):
         for w_item in w_items:
             require(isinstance(w_item.get("vesum_form_id"), int) and w_item["vesum_form_id"] > 0, f"value_without_source:{tag}")
             add("card", card_id, "paradigm", {tag: w_item}, f"{w_item.get('slot', 'withheld')}:{w_item['vesum_form_id']}={w_item['plain']}", "vesum", f"vesum:form:{w_item['vesum_form_id']}", mapping={"confidence": "low", "basis": "entry", "note": str(w_item.get("reason") or tag)})
@@ -410,7 +430,7 @@ def _to_shared_card_body(
         add("card", card_id, "linked_forms", lf, f"{lf['card_id']}:{normalize_key(lf['word'])}", primary_src, f"{primary_loc}#linked:{lf['card_id']}")
 
     # 9, 16, 17. Header text/note, government, style/dialect labels, and shared aspect pair
-    header = record.get("dictionary_header") or {}
+    header = _opt(record, "dictionary_header", dict)
     if dict_src and header:
         hdr_note = str(header["source_note"]) if _nonempty(header.get("source_note")) else None
         if _nonempty(header.get("text")):
@@ -418,10 +438,10 @@ def _to_shared_card_body(
             add("card", card_id, "grammar", {"kind": "dictionary_header", "text": str(header["text"]), **({"source_note": hdr_note} if hdr_note else {})}, _norm(str(header["text"])), dict_src, str(header["locator"]), snapshot=dict_snap)
         elif hdr_note is not None:
             add("card", card_id, "grammar", {"kind": "dictionary_header", "source_note": hdr_note}, _norm(hdr_note), dict_src, str(header.get("locator") or f"{dict_table}:{dict_id} [header]"), snapshot=dict_snap)
-        for gov in header.get("government") or []:
+        for gov in _opt(header, "government", list):
             require(_nonempty(gov.get("frame")) and _nonempty(gov.get("locator")), "value_without_source:government")
             add("card", card_id, "government", {**gov, "scope": "header"}, _norm(gov["frame"]), dict_src, str(gov["locator"]), snapshot=dict_snap)
-        for lbl in header.get("labels") or []:
+        for lbl in _opt(header, "labels", list):
             require(_nonempty(lbl.get("label")) and _nonempty(lbl.get("locator")), "value_without_source:style")
             add("card", card_id, "regional" if REGIONAL_RE.search(str(lbl["label"])) else "style", {**lbl, "scope": "header"}, _norm(lbl["label"]), dict_src, str(lbl["locator"]), snapshot=dict_snap)
         if sap := header.get("shared_aspect_pair"):
@@ -434,7 +454,7 @@ def _to_shared_card_body(
     if pos == "verb":
         if grammar.get("aspect") == "biaspectual":
             ledger_fields["aspect_pair"] = {"disposition": "not_applicable"}
-        for partner in record.get("aspect_partners") or []:
+        for partner in _opt(record, "aspect_partners", list):
             p_state, p_lemma = str(partner.get("state") or ""), str(partner.get("lemma") or "")
             if p_state == "bound":
                 require(_nonempty(partner.get("evidence")), "value_without_source:aspect_pair")
@@ -447,7 +467,7 @@ def _to_shared_card_body(
                 if _nonempty(partner.get("evidence")):
                     p_src, p_loc = _source_from_evidence(str(partner["evidence"]))
                 else:
-                    secs = partner.get("anna_500_cross_check") or []
+                    secs = _opt(partner, "anna_500_cross_check", list)
                     require(bool(secs), "value_without_source:aspect_pair")
                     p_src, p_loc = "textbooks", f"textbook:anna-ohoiko-500-verbs::section:{secs[0]}"
                 add("card", card_id, "aspect_pair", partner, f"{partner.get('aspect')}:{p_lemma}", p_src, p_loc, mapping={"confidence": "unresolved", "basis": "entry", "note": p_state or "held"})
@@ -455,27 +475,29 @@ def _to_shared_card_body(
     # 14. Idioms (placed + waiting with exact reason)
     if idioms:
         i_snap = f"ulif_idioms@sha256:{str(idioms.get('build_sha256') or '0' * 16)[:16]}"
-        for placed in idioms.get("placed") or []:
+        for placed in _opt(idioms, "placed", list):
             i_src = TABLE_TO_SOURCE.get(str(placed.get("source") or ""), str(placed.get("source") or ""))
             require(i_src in LINEAGE and _nonempty(placed.get("key")) and _nonempty(placed.get("entry")), "value_without_source:idioms")
             add("card", card_id, "idioms", placed, f"{placed['entry']}:{placed['key']}", i_src, f"ulif_idioms:{placed['entry']}:{placed['key']}", snapshot=i_snap)
-        for wait in idioms.get("waiting") or []:
+        for wait in _opt(idioms, "waiting", list):
             i_src = TABLE_TO_SOURCE.get(str(wait.get("source") or ""), str(wait.get("source") or ""))
             require(i_src in LINEAGE and _nonempty(wait.get("idiom_key")) and _nonempty(wait.get("wait_reason")), "value_without_source:idioms")
             add("card", card_id, "idioms", wait, f"waiting:{wait['entry']}:{wait['idiom_key']}", i_src, f"ulif_idioms:{wait['entry']}:{wait['idiom_key']}", snapshot=i_snap, mapping={"confidence": "unresolved", "basis": "entry", "note": f"idiom_waiting:{wait['wait_reason']}"})
 
     # 6, 8, 9, 16, 17, 21, 22. Senses & examples
-    views_a1 = (record.get("views") or {}).get("a1") or {}
-    chosen_local, decision_in = views_a1.get("sense_id"), views_a1.get("decision") or {}
+    views_a1 = _opt(_opt(record, "views", dict), "a1", dict)
+    chosen_local, decision_in = views_a1.get("sense_id"), _opt(views_a1, "decision", dict)
     sense_rows: list[dict[str, Any]] = []
     local_to_ws: dict[str, str] = {}
     unallocated: list[dict[str, Any]] = []
-    for idx, sense in enumerate(record.get("senses") or [], 1):
-        local_sid, lasting = str(sense.get("sense_id") or ""), sense.get("lasting") or {}
+    for idx, sense in enumerate(_opt(record, "senses", list), 1):
+        local_sid, lasting = str(sense.get("sense_id") or ""), _opt(sense, "lasting", dict)
         raw_ws = sense_ids.get(local_sid) if (sense_ids and local_sid in sense_ids) else lasting.get("sense_id")
         ws = _check_lasting_id(raw_ws, local_sid or f"index:{idx}")
         _check_lasting_id(lasting.get("parent_sense_id"), f"{local_sid}:parent")
         pref = sense.get("partner_ref")
+        if pref is not None and not isinstance(pref, dict):
+            raise TypeError(f"partner_ref: expected dict, got {type(pref).__name__}")
         s_table = str((pref or {}).get("target_source") or dict_table or "")
         s_src = TABLE_TO_SOURCE.get(s_table) if s_table else None
         s_id, s_sha = ((pref or {}).get("target_id"), (pref or {}).get("target_sha256")) if pref else (dict_id, dict_sha)
@@ -509,7 +531,7 @@ def _to_shared_card_body(
                 add(subj_kind, subj_id, "regional", reg_hits, _norm(", ".join(reg_hits)), s_src, qloc, snapshot=s_snap_l, mapping=unalloc_map)
             if sty_hits := STYLE_RE.findall(qual):
                 add(subj_kind, subj_id, "style", sty_hits, _norm(", ".join(sty_hits)), s_src, qloc, snapshot=s_snap_l, mapping=unalloc_map)
-        for gov in sense.get("government") or []:
+        for gov in _opt(sense, "government", list):
             require(_nonempty(gov.get("frame")) and _nonempty(gov.get("locator")), f"value_without_source:government:{local_sid}")
             add(subj_kind, subj_id, "government", {**gov, "scope": "sense", **({"local_sense_id": local_sid} if ws is None else {})}, _norm(gov["frame"]), s_src, str(gov["locator"]), snapshot=s_snap_l, mapping=unalloc_map)
         if xref_m := a1_build.CROSS_REF_RE.match(def_text):
@@ -523,12 +545,12 @@ def _to_shared_card_body(
             continue
         local_to_ws[local_sid] = ws
         sense_rows.append({"sense_id": ws, "order": len(sense_rows) + 1, "state": "active", "merged_into": None, "sense_map": [{"source_id": s_src, "source_sense_key": f"{s_table}:{s_id}/{local_sid}", "mapped_by": f"rules:{RULES_VERSION}"}], "fields": {}, "seeded_from": f"{s_src}:{s_table}:{s_id}"})
-    notes += ["omitted_sense:" + json.dumps(om, ensure_ascii=False, sort_keys=True) for om in (record.get("omitted_senses") or [])]
+    notes += ["omitted_sense:" + json.dumps(om, ensure_ascii=False, sort_keys=True) for om in _opt(record, "omitted_senses", list)]
     if unallocated:
         notes.append("unallocated_senses:" + json.dumps(unallocated, ensure_ascii=False, sort_keys=True))
 
-    for ex in record.get("examples") or []:
-        ex_local, ex_text, passage = str(ex.get("sense_id") or ""), ex.get("text"), ex.get("passage") or {}
+    for ex in _opt(record, "examples", list):
+        ex_local, ex_text, passage = str(ex.get("sense_id") or ""), ex.get("text"), _opt(ex, "passage", dict)
         require(_nonempty(ex_text), "value_without_source:examples")
         assert isinstance(ex_text, str)
         if passage:
@@ -540,7 +562,7 @@ def _to_shared_card_body(
             p_table, ex_loc = str(ex.get("source") or ""), str(ex.get("locator") or "")
             require(p_table in TABLE_TO_SOURCE and _nonempty(ex_loc), "value_without_source:examples")
             ex_src, ex_snap = TABLE_TO_SOURCE[p_table], f"{TABLE_TO_SOURCE[p_table]}@sha256:{str(ex.get('source_sha256') or '0' * 16)[:16]}"
-        ex_ws, rev = local_to_ws.get(ex_local), ex.get("review") or {}
+        ex_ws, rev = local_to_ws.get(ex_local), _opt(ex, "review", dict)
         rm = str(rev.get("reviewer_model") or "")
         rev_obj = {"status": "reviewed" if rev.get("verdict") == "APPROVE" else "none", "lane": FAMILY_LANE.get(MODEL_FAMILIES.get(rm, ""), rm or "unknown"), "record": str(rev.get("id") or "")} if ex.get("state") == "admitted" else {"status": "none"}
         if ex_ws is None:
@@ -552,16 +574,16 @@ def _to_shared_card_body(
             add("sense", ex_ws, "examples", ex, _norm(display_text(ex_text)), ex_src, ex_loc, snapshot=ex_snap, mapping={"confidence": "low", "basis": "sense", "note": f"candidate:{rev.get('reason') or ex.get('reason') or 'pending_admission'}"})
 
     if decision_in and _nonempty(decision_in.get("source_file")):
-        picked, approved = decision_in.get("picked_by") or {}, decision_in.get("approved_by") or {}
+        picked, approved = _opt(decision_in, "picked_by", dict), _opt(decision_in, "approved_by", dict)
         overlays.append({
             "overlay_id": f"a1-decision:{decision_in['source_file']}:{card_id}", "kind": "sense_map",
             "author": str(picked.get("model") or ""), "lane": str(approved.get("model") or ""),
             "evidence": json.dumps({"source_file": decision_in["source_file"], "file_sha256": decision_file_sha256, "local_sense_id": chosen_local, "lasting_sense_id": local_to_ws.get(str(chosen_local or "")), "picked_by": picked, "approved_by": approved, "meaning_form_link_sha256": record.get("meaning_form_link_sha256")}, ensure_ascii=False, sort_keys=True),
         })
-    ulif_raw = identity_in.get("ulif") or {}
+    ulif_raw = _opt(identity_in, "ulif", dict)
     if _nonempty(ulif_raw.get("decided_by")):
         overlays.append({"overlay_id": f"a1-binding:{card_id}", "kind": "identity", "evidence": str(ulif_raw["decided_by"])})
-    for b_idx, b_item in enumerate(ulif_raw.get("by_aspect") or []):
+    for b_idx, b_item in enumerate(_opt(ulif_raw, "by_aspect", list)):
         if _nonempty(b_item.get("decided_by")):
             overlays.append({"overlay_id": f"a1-binding:{card_id}:{b_item.get('aspect') or b_item.get('ulif_entry_id') or b_idx}", "kind": "identity", "evidence": str(b_item["decided_by"])})
 
@@ -636,7 +658,7 @@ def convert_build(
                 sense_identity.attach(sense_registry, work)
             card_idioms = None
             if idioms_collected is not None:
-                entries = [entry_of[u["ulif_entry_id"]][1] for u in _ulif_entries((work.get("identity") or {}).get("ulif")) if u["ulif_entry_id"] in entry_of]
+                entries = [entry_of[u["ulif_entry_id"]][1] for u in _ulif_entries(_opt(work, "identity", dict).get("ulif")) if u["ulif_entry_id"] in entry_of]
                 seen = {rid: {"key": rid, "entry": ek, **idiom_docs[rid]} for ek in entries for rid in placed_map.get(ek, [])}
                 card_idioms = {"build_sha256": idiom_sha, "placed": list(seen.values()), "waiting": [w for ek in entries for w in waiting_map.get(ek, [])]}
             cards.append(to_shared_card(work, pins=pins, idioms=card_idioms, linked_forms=(linked_forms_by_card or {}).get(raw_cid), decision_file_sha256=(decision_shas or {}).get(raw_cid), _source_label=source_label, _item_label=label))
@@ -732,20 +754,21 @@ def main(argv: list[str] | None = None) -> int:
             raise Refusal("malformed_input:summary.json:pins")
         sense_reg = sense_identity.load(ROOT)
         if sense_reg is None and args.allocate_senses:
+            sense_reg = sense_identity.empty()
             for idx, rec in enumerate(records, 1):
                 try:
                     _validate_supplied_lasting_ids(rec)
                     require(isinstance(rec.get("card_id"), str) and CARD_ID_RE.fullmatch(rec["card_id"]), f"card_id_invalid:row_{idx}:{rec.get('card_id')}")
+                    sense_reg = sense_identity.update(sense_reg, [rec])
                 except Refusal:
                     raise
                 except MALFORMED_ERRORS as exc:
                     raise Refusal(f"malformed_input:{cards_path.name}:{rec.get('card_id') or idx}") from exc
-            sense_reg = sense_identity.update(sense_identity.empty(), records)
         dec_shas = {cid: str(dec["_file_sha256"]) for cid, dec in load_decisions(ROOT / DECISIONS_DIR)[0].items()}
         lf_by_card: dict[str, list[dict[str, Any]]] = defaultdict(list)
         words_path = ROOT / WORDS_FILE
         try:
-            for row in _load_json_dict(words_path).get("rows") or []:
+            for row in _opt(_load_json_dict(words_path), "rows", list):
                 if target := row.get("form_of"):
                     lf_by_card[str(target)].append({"card_id": row["card_id"], "word": row["word"], "lesson": row.get("lesson")})
         except Refusal:
@@ -757,7 +780,7 @@ def main(argv: list[str] | None = None) -> int:
             uids: set[int] = set()
             for idx, rec in enumerate(records, 1):
                 try:
-                    uids.update(u["ulif_entry_id"] for u in _ulif_entries((rec.get("identity") or {}).get("ulif")))
+                    uids.update(u["ulif_entry_id"] for u in _ulif_entries(_opt(rec, "identity", dict).get("ulif")))
                 except MALFORMED_ERRORS as exc:
                     raise Refusal(f"malformed_input:{cards_path.name}:{rec.get('card_id') or idx}") from exc
             with ExitStack() as stack:

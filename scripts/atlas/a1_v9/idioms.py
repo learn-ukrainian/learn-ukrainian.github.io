@@ -151,8 +151,9 @@ def _collect_idioms_body(entry_ids: set[int], readers: Any, build_path: Path, lo
         loc[0] = key
         word = build["words"].get(key)
         # A renumbered homonym would silently hand its idioms to the other word.
-        printed = word and (word["canonical_headword"], word["grammatical_label"], word["sense_gloss"])
-        require(not word or printed == tuple(row[2:]), f"idioms_build_stale:{key}")
+        if word is not None:
+            printed = (word["canonical_headword"], word["grammatical_label"], word["sense_gloss"])
+            require(printed == tuple(row[2:]), f"idioms_build_stale:{key}")
         entry_of[entry_id] = (row[0], key)
 
     owned = {key for _spelling, key in entry_of.values()}
@@ -162,36 +163,43 @@ def _collect_idioms_body(entry_ids: set[int], readers: Any, build_path: Path, lo
     variants: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     waiting: Counter[str] = Counter()
     spellings = sorted({spelling for spelling, _key in entry_of.values()})
-    for key in (key for spelling in spellings for key in build["words_by_spelling"].get(spelling, [])):
-        loc[0] = str(key)
-        word = build["words"][key]
-        undecided = _undecided_by_form(readers, word) if key in owned else set()
-        for link in word["idioms"]:
-            idiom_key = link["idiom_key"]
-            loc[0] = f"{key}:{idiom_key}"
-            idiom = build["idioms"][idiom_key]
-            if key not in owned:
-                reason = "entry_has_no_card"
-            elif link["place"] != "card":
-                reason = str(link["wait_reason"])
-            elif withheld := _withheld(idiom):
-                reason = withheld
-            elif idiom_key in undecided:
-                reason = "homonym_undecided"
-            else:
-                record_id = _record_id(idiom)
-                if record_id not in idioms:
-                    idioms[record_id] = _project_article(idiom)
-                variant = {"text": idiom["display_name"], "entries": [], "uses": idiom["corpus_chunks"]}
-                variants[record_id].setdefault(idiom_key, variant)["entries"].append(key)
-                placed[key].append(record_id)
-                continue
-            waiting[reason] += 1
-            if key in owned:
-                waiting_by_entry[key].append({
-                    "entry": key, "idiom_key": idiom_key, "display_name": idiom["display_name"],
-                    "source": idiom["source_id"], "wait_reason": reason,
-                })
+    for spelling in spellings:
+        loc[0] = spelling
+        keys = build["words_by_spelling"].get(spelling, [])
+        if not isinstance(keys, list):
+            raise TypeError(f"words_by_spelling[{spelling}]: expected list")
+        for key in keys:
+            loc[0] = str(key)
+            word = build["words"][key]
+            if not isinstance(word["idioms"], list):
+                raise TypeError(f"word[{key}].idioms: expected list")
+            undecided = _undecided_by_form(readers, word) if key in owned else set()
+            for link in word["idioms"]:
+                idiom_key = link["idiom_key"]
+                loc[0] = f"{key}:{idiom_key}"
+                idiom = build["idioms"][idiom_key]
+                if key not in owned:
+                    reason = "entry_has_no_card"
+                elif link["place"] != "card":
+                    reason = str(link["wait_reason"])
+                elif withheld := _withheld(idiom):
+                    reason = withheld
+                elif idiom_key in undecided:
+                    reason = "homonym_undecided"
+                else:
+                    record_id = _record_id(idiom)
+                    if record_id not in idioms:
+                        idioms[record_id] = _project_article(idiom)
+                    variant = {"text": idiom["display_name"], "entries": [], "uses": idiom["corpus_chunks"]}
+                    variants[record_id].setdefault(idiom_key, variant)["entries"].append(key)
+                    placed[key].append(record_id)
+                    continue
+                waiting[reason] += 1
+                if key in owned:
+                    waiting_by_entry[key].append({
+                        "entry": key, "idiom_key": idiom_key, "display_name": idiom["display_name"],
+                        "source": idiom["source_id"], "wait_reason": reason,
+                    })
 
     loc[0] = "sources"
     for record_id, record in idioms.items():
