@@ -92,7 +92,10 @@ The shared assembler records the compact extraction facts in `field_ledger` and 
 `field_outcomes[]` after withdrawals. Each row has a subject id, field, optional slot and
 `evidence_refs`. Populated rows point to assertions or typed links. Follow a link's
 `assertion_ids` across the build for evidence held by the other endpoint. The original resolver
-states, alternatives and non-voting evidence stay in the card. Missing rows give one reason.
+states, alternatives and non-voting evidence stay in the card. Card-level `government`, `style`,
+`regional` and `idioms` carry article-header or entry-scoped facts when no single sense owns them;
+synthesized forms set `producer.method = rule`, and empty paradigm slots record their reason via
+`field_ledger.absent_slots` / `held_slots` and `slot_reasons`. Missing rows give one reason.
 
 | Reason | Evidence |
 | --- | --- |

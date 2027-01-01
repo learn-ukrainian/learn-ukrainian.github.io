@@ -52,13 +52,21 @@ def extraction_facts(ledger: dict) -> dict:
     facts = {name: item["disposition"] for name, item in fields.items()
              if name in GROUP_OF and item["disposition"] != "asserted"}
     sources = fields.get("definition_uk", {}).get("sources", {})
-    return {
+    out: dict = {
         "dispositions": facts,
         "empty_lookups": sorted(source for source, item in sources.items()
                                 if item.get("has") is False and item.get("used") is False
                                 and item.get("reason") == "source_absent"),
         "held_slots": sorted({r["slot"] for r in ledger.get("held", []) if r["kind"] == "paradigm_slot"}),
     }
+    absent = sorted({r["slot"] for r in ledger.get("held", []) if r["kind"] == "paradigm_absent"})
+    if absent:
+        out["absent_slots"] = absent
+    reasons = {r["slot"]: r["reason"] for r in ledger.get("held", [])
+               if r["kind"] in ("paradigm_slot", "paradigm_absent") and r.get("reason")}
+    if reasons:
+        out["slot_reasons"] = dict(sorted(reasons.items()))
+    return out
 
 
 def _missing(card: dict, field: str) -> dict:
@@ -121,9 +129,20 @@ def field_outcomes(card: dict) -> list[dict]:
                     slots = (resolution or {}).get("propositions", {})
                     for slot, prop in slots.items():
                         found.append(_resolved(card, subject, name, {**prop, "values": resolution["values"]}, slot))
-                    for slot in sorted(set(card["field_ledger"]["held_slots"]) - slots.keys()):
+                    held_slots = set(card["field_ledger"]["held_slots"])
+                    slot_reasons = card["field_ledger"].get("slot_reasons") or {}
+                    for slot in sorted(held_slots - slots.keys()):
+                        refs = ["field_ledger/held_slots"] + (
+                            [f"slot_reason:{slot}:{slot_reasons[slot]}"] if slot in slot_reasons else []
+                        )
                         found.append({"subject": subject, "field": name, "slot": slot,
-                                      "reason": "extraction_not_finished", "evidence_refs": ["field_ledger/held_slots"]})
+                                      "reason": "extraction_not_finished", "evidence_refs": refs})
+                    for slot in sorted(set(card["field_ledger"].get("absent_slots") or ()) - slots.keys() - held_slots):
+                        refs = ["field_ledger/absent_slots"] + (
+                            [f"slot_reason:{slot}:{slot_reasons[slot]}"] if slot in slot_reasons else []
+                        )
+                        found.append({"subject": subject, "field": name, "slot": slot,
+                                      "reason": "does_not_apply", "evidence_refs": refs})
                     if found:
                         continue
                 if resolution:

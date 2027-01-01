@@ -176,7 +176,12 @@
           }
         },
         "empty_lookups": {"$ref": "#/$defs/references"},
-        "held_slots": {"$ref": "#/$defs/references"}
+        "held_slots": {"$ref": "#/$defs/references"},
+        "absent_slots": {"$ref": "#/$defs/references"},
+        "slot_reasons": {
+          "type": "object",
+          "additionalProperties": {"type": "string", "minLength": 1}
+        }
       }
     },
     "field_outcomes": {
@@ -449,7 +454,8 @@
         "spelling_variants",
         "mwe_form",
         "mwe_frame",
-        "grammar", "linked_forms", "aspect_pair", "etymology", "orthoepy", "orthography", "audio", "picture"
+        "grammar", "linked_forms", "aspect_pair", "etymology", "orthoepy", "orthography", "audio", "picture",
+        "government", "idioms", "style", "regional"
       ]
     },
     "sense_field_name": {
