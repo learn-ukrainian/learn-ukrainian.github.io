@@ -3225,3 +3225,149 @@ def test_a_name_form_takes_no_stress_from_the_wrong_case_or_number():
         {1: [{"id": 1, "form": "США", "stressed": "США", "tags": []}]},
     )
     assert "required_stress_unresolved" in usa["publication"]["blockers"]
+
+
+def test_partial_damage_preposition_omits_damaged_sense_while_refusing_truly_damaged():
+    """Defect class: one damaged preposition sense throws away a 40-sense clean article (в/у), or a truly damaged article passes."""
+    v_mirror = _mirror(
+        10936,
+        "в",
+        "в В¹, невідм., с. Третя літера. В² (У), прийм. Просторові відношення "
+        "1. із знах. і місц. в. Уживається на позначення предмета, місця, простору. "
+        "2. із знах. і місц. в. Уживається на позначення напряму. "
+        "3. із знах. в. Уживається на позначення місця, через яке проходить дія. "
+        "4. з род. в. Уживається при вказуванні на кого-небудь. Джерело: СУМ-20",
+    )
+    v_vts_3s = _vts(
+        558,
+        "в I невідм., с. Третя літера. II (у), прийм. Просторові відношення: "
+        "1》 із знах. і місц. в. Уживається на означення предмета, місця, простору: "
+        "а) всередину якого, куди спрямована дія (знах. в.). "
+        "2》 із знах. і місц. в. Уживається на означення напряму. "
+        "3》 із знах. в. Уживається на означення місця, через яке проходить дія. Джерело: ВТС",
+    )
+    u_mirror = _mirror(
+        143528,
+        "у",
+        "у У¹, невідм., с. Літера. У² (В) див. в². У³, виг. Виражає почуття. Джерело: СУМ-20",
+    )
+    readers = _DictReaders(mirror={"в": [v_mirror], "у": [u_mirror]}, vts={"в": [v_vts_3s]})
+    v_blk = compiler.dictionary_block(readers, "в", "prep", [])
+    assert v_blk["state"] == "bound" and v_blk["source"] == "slovnyk_me_entries" and v_blk["id"] == 558
+    assert [s["sense_id"] for s in v_blk["senses"]] == ["s2", "s3"]
+    assert [s["sense_id"] for s in v_blk["omitted_damaged_senses"]] == ["s1"]
+
+    u_blk = compiler.dictionary_block(readers, "у", "prep", [])
+    assert u_blk["state"] == "bound" and u_blk["source"] == "slovnyk_me_entries" and u_blk["id"] == 558
+    assert [s["sense_id"] for s in u_blk["senses"]] == ["s2", "s3"]
+
+    # Truly damaged (majority or all senses damaged) must still refuse.
+    v_vts_bad = _vts(
+        559,
+        "в I невідм., с. Літера. II (у), прийм. "
+        "1》 із знах. і місц. в. Уживається на означення предмета: а) куди (знах. в.). "
+        "2》 із знах. і місц. в. Уживається на означення дії: а) куди (знах. в.). "
+        "3》 із знах. в. Уживається на означення напряму. Джерело: ВТС",
+    )
+    bad_readers = _DictReaders(vts={"в": [v_vts_bad]})
+    assert (
+        compiler.dictionary_block(bad_readers, "в", "prep", [])["state"] == "unresolved:dictionary_definition_damaged"
+    )
+
+
+def test_redirect_pos_mismatch_resolves_only_when_target_header_lists_variant():
+    """Defect class: particle redirect pointing to another POS homonym (ж -> див. же II) fails when target's own particle partition prints the variant, or binds when it does not."""
+    zh_vts = _vts(181455, 'ж I невідм., с. Літера "ж". II див. же II. Джерело: ВТС')
+    zhe_vts = _vts(
+        3096,
+        "же I (після голосних) ж, част. Уживається для підсилення значення слова. "
+        "II (після голосних) ж, спол. 1》 Для протиставлення. Джерело: ВТС",
+    )
+    readers = _DictReaders(vts={"ж": [zh_vts], "же": [zhe_vts]})
+    part_blk = compiler.dictionary_block(readers, "ж", "part", [])
+    assert part_blk["state"] == "bound" and part_blk["partition"] == "I"
+    assert part_blk["senses"][0]["definition"] == "Уживається для підсилення значення слова."
+
+    # Opposite case: target's particle partition does NOT list the source spelling as a variant -> refuse.
+    other_vts = _vts(3097, "же I част. Уживається для підсилення. II спол. 1》 Для протиставлення. Джерело: ВТС")
+    bad_readers = _DictReaders(vts={"ж": [zh_vts], "же": [other_vts]})
+    assert compiler.dictionary_block(bad_readers, "ж", "part", [])["state"] == "unresolved:dictionary_pos_mismatch"
+
+    # Multi-redirect article (лиш: ЛИШ¹ -> лише́¹, ЛИШ² -> лише́²): exact match wins without duplicating via fallback.
+    lysh = _mirror(49760, "лиш", "лиш ЛИШ¹ див. лише́1. ЛИШ² див. лише́2. Джерело: СУМ-20")
+    lyshe = _mirror(
+        49767,
+        "лише",
+        "лише ЛИШЕ́¹, ЛИШ, част. 1. Обмеження. ЛИШЕ́², ЛИШ, спол. 1. Протиставлення. Джерело: СУМ-20",
+    )
+    lysh_blk = compiler.dictionary_block(_DictReaders(mirror={"лиш": [lysh], "лише": [lyshe]}), "лиш", "part", [])
+    assert lysh_blk["state"] == "bound" and lysh_blk["partition"] == "ЛИШЕ́¹"
+
+
+def test_unresolved_mirror_falls_back_to_vts_and_per_sense_genitives_are_checked():
+    """Defect class: unpartitionable mirror stops VTS fallback (косяк), or header without genitive (О́РГАН, ч.) skips per-sense genitive conflicts (род. у.) while still accepting headerless entries with no conflicting genitive."""
+    kosyak_mirror = _mirror(
+        45123,
+        "косяк",
+        "косяк КОСЯ́К¹, а́, ч. Одвірок. КОСЯ́К², а́, ч. Зграя. КОСЯ́К⁴, а́, ч. Помилка. Джерело: СУМ-20",
+    )
+    kosyak_vts = _vts(200745, "косяк кося́к -а, ч. 1》 Те саме, що одвірок. Джерело: ВТС")
+    readers = _DictReaders(mirror={"косяк": [kosyak_mirror]}, vts={"косяк": [kosyak_vts]})
+    blk = compiler.dictionary_block(readers, "косяк", "noun", ["кося́к"])
+    assert blk["state"] == "bound" and blk["source"] == "slovnyk_me_entries" and blk["id"] == 200745
+
+    # Without VTS fallback, unpartitionable mirror still returns dictionary_partition_unresolved.
+    mirror_only = _DictReaders(mirror={"косяк": [kosyak_mirror]})
+    assert (
+        compiler.dictionary_block(mirror_only, "косяк", "noun", ["кося́к"])["state"]
+        == "unresolved:dictionary_partition_unresolved"
+    )
+
+    # О́РГАН, ч. has no header genitive, but senses 2–4 print род. у., which conflicts with VESUM 255511 (органа).
+    organ = _mirror(
+        76146,
+        "орган",
+        "орган О́РГАН, ч. 1. род. а. Складова частина організму, яка має певну будову. "
+        "2. род. у. Установа, що виконує певні функції. "
+        "ОРГА́Н, а, ч. Музичний інструмент. Джерело: СУМ-20",
+    )
+    part = compiler.dic.explicit_partition(organ, "орган", "О́РГАН")
+    assert part is not None
+    forms_a = [{"form": "органа", "tags": "noun:inanim:m:v_rod:xp1"}]
+    conflict = compiler.printed_genitive_conflict(organ, part, forms_a)
+    assert conflict is not None and conflict["printed"] == "у"
+
+    # A headerless noun whose senses print no genitive (or only matching genitives) has no conflict.
+    headerless_ok = _mirror(
+        76147,
+        "орган",
+        "орган О́РГАН, ч. 1. Складова частина організму, яка має певну будову. "
+        "ОРГА́Н, а, ч. Музичний інструмент. Джерело: СУМ-20",
+    )
+    part_ok = compiler.dic.explicit_partition(headerless_ok, "орган", "О́РГАН")
+    assert part_ok is not None
+    assert compiler.printed_genitive_conflict(headerless_ok, part_ok, forms_a) is None
+
+
+def test_ulif_accusative_matches_vesum_distinguishes_mislabelled_animacy():
+    """Defect class: ULIF label misprints «істота» on an inanimate noun whose accusative agrees with VESUM (маркер 115606), while a truly animate homonym (115608) must still conflict."""
+    vesum_forms = [
+        {"form": "маркер", "tags": "noun:inanim:m:v_zna"},
+        {"form": "маркери", "tags": "noun:inanim:p:v_zna"},
+    ]
+
+    class _UlifFormsReaders:
+        def ulif_forms(self, eid: int) -> list[dict]:
+            if eid == 115606:
+                return [
+                    {"form": "маркер", "tags": ["v_zna", "s"]},
+                    {"form": "маркери", "tags": ["v_zna", "p"]},
+                ]
+            return [
+                {"form": "маркера", "tags": ["v_zna", "s"]},
+                {"form": "маркерів", "tags": ["v_zna", "p"]},
+            ]
+
+    readers = _UlifFormsReaders()
+    assert compiler._ulif_accusative_matches_vesum(readers, {"ulif_entry_id": 115606}, vesum_forms) is True
+    assert compiler._ulif_accusative_matches_vesum(readers, {"ulif_entry_id": 115608}, vesum_forms) is False

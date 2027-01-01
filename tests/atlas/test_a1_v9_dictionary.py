@@ -1835,3 +1835,63 @@ def test_explicit_article_requires_a_single_whole_partition(monkeypatch):
     for parts in ([], [numbered], [part, numbered], [part, part]):
         monkeypatch.setattr(dic, "partitions", lambda *_args, parts=parts: parts)
         assert dic.explicit_partition(src, "замок", "article") is None
+
+
+def test_mirror_partitions_accept_interleaved_stress_grouped_superscripts():
+    """Defect class: mirror articles with stress-distinct superscript groups (маркер) stay unpartitioned, while broken same-stress sequences (косяк) must still refuse."""
+    marker = _mirror(
+        52568,
+        "маркер",
+        "маркер МАРКЕ́Р¹, а, ч., спорт. Той, хто прислуговує під час гри на більярді. "
+        "МА́РКЕР¹, а, ч. Письмове приладдя з товстим стрижнем. "
+        "МАРКЕ́Р², а, ч. Сільськогосподарське знаряддя. "
+        "МА́РКЕР², а, ч. Показник, особливість, ознака чого-небудь. Джерело: СУМ-20",
+    )
+    parts = dic.partitions(marker, "маркер")
+    assert [(p["partition"], p["head"]) for p in parts] == [
+        ("МАРКЕ́Р¹", "марке́р"),
+        ("МА́РКЕР¹", "ма́ркер"),
+        ("МАРКЕ́Р²", "марке́р"),
+        ("МА́РКЕР²", "ма́ркер"),
+    ]
+    explicit = dic.explicit_partition(marker, "маркер", "МА́РКЕР¹")
+    assert explicit is not None and explicit["head"] == "ма́ркер"
+    assert dic.senses(marker, explicit)["senses"][0]["definition"] == "Письмове приладдя з товстим стрижнем."
+
+    # Broken same-stress sequence (missing ³) and duplicate same-stress ¹ must still refuse.
+    kosyak = _mirror(
+        45123,
+        "косяк",
+        "косяк КОСЯ́К¹, а́, ч. Одвірок. КОСЯ́К², а́, ч. Зграя. КОСЯ́К⁴, а́, ч. Помилка. Джерело: СУМ-20",
+    )
+    assert dic.partitions(kosyak, "косяк") == []
+    dup = _mirror(
+        93805,
+        "попелюха",
+        "попелюха ПОПЕЛЮ́ХА¹, и, ж. Перше. ПОПЕЛЮ́ХА¹, и, ж. Друге. Джерело: СУМ-20",
+    )
+    assert dic.partitions(dup, "попелюха") == []
+
+
+def test_repeated_word_ignores_stressed_prefix_and_header_variant_ignores_abbreviations():
+    """Defect class: combining acute splits «що́до» into a false repeated-word hit after «що», or variant lookup confuses gender abbreviation «ж.» with particle «ж»."""
+    assert (
+        dic.definition_damaged("Те саме, що що́до.", source_table="sum20_mirror_articles", is_preposition=True) is None
+    )
+    assert (
+        dic.definition_damaged("Те саме, що що.", source_table="sum20_mirror_articles", is_preposition=True)
+        == "repeated_word"
+    )
+
+    zhe = _vts(
+        3096,
+        "же I (після голосних) ж, част. Уживається для підсилення. "
+        "II (після голосних) ж, спол. 1》 Для протиставлення. Джерело: ВТС",
+    )
+    parts = dic.partitions(zhe, "же")
+    assert dic.header_lists_variant(zhe, parts[0], "ж") is True
+    assert dic.header_lists_variant(zhe, parts[0], "а") is False
+
+    kosa = _mirror(1, "коса", "коса КОСА́¹, и́, ж. Знаряддя для косіння. Джерело: СУМ-20")
+    kosa_part = dic.partitions(kosa, "коса")[0]
+    assert dic.header_lists_variant(kosa, kosa_part, "ж") is False
