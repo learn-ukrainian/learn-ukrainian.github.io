@@ -39,6 +39,9 @@ CURRICULUM = "curriculum/l2-uk-en/curriculum.yaml"
 SELECTION = "registry/atlas/a1/selection.json"
 PILOT = "registry/atlas/a1-v9/pilot.json"
 IDENTITY_DIR = "registry/atlas/identity"
+# The lasting meaning numbers follow this list (`sense_identity.REGISTRY`). They hold no card ID that the list
+# reads, so a new number must not make the list stale.
+SENSES_FILE = f"{IDENTITY_DIR}/a1-v9-senses.json"
 SCHEMA = "a1-v9-words.v1"
 
 ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz"
@@ -49,7 +52,8 @@ PHRASE_WORD_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ'ʼ’]+")
 
 # Decided rows where automatic resolution picks the wrong reading for the A1 lesson.
 # Each key maps to a list of specs: an override for the word's own row (`add` omitted/False)
-# and/or any number of added rows (`add: True`).
+# and/or any number of added rows (`add: True`). `stressed` is the headword as ULIF prints it: two rows may share
+# one VESUM entry only when it tells them apart (о́рган and орга́н, both 255511).
 DECIDED_ROWS: dict[str, list[dict[str, Any]]] = {
     "друга": [
         {
@@ -252,6 +256,29 @@ DECIDED_ROWS: dict[str, list[dict[str, Any]]] = {
             "lesson": 3,
             "reason": None,
             "why": "Lesson 3 stress contrast ('За́мок і замо́к'): lock (VESUM 128972, gen. замка) beside castle (128973).",
+        },
+    ],
+    "орган": [
+        {
+            "entry": 255511,
+            "stressed": "о́рган",
+            "pos": "noun",
+            "lemma": "орган",
+            "kind": "word",
+            "reason": None,
+            "why": "Part of a body (ULIF 148982), keeping bound wc_fmhppmhr5c1t; VESUM 255511 names both words.",
+        },
+        {
+            "add": True,
+            "word": "орган",
+            "entry": 255511,
+            "stressed": "орга́н",
+            "pos": "noun",
+            "lemma": "орган",
+            "kind": "word",
+            "lesson": 3,
+            "reason": None,
+            "why": "Musical instrument (ULIF 148983): another everyday word with the same VESUM entry 255511.",
         },
     ],
     "скільки": [
@@ -459,7 +486,10 @@ def read_repo_bytes(root: Path, rel: str) -> bytes:
 
 
 def _list_identity_files(root: Path) -> list[str]:
-    """Return sorted repo-relative paths matching `registry/atlas/identity/*.json` on disk or in `HEAD`."""
+    """Return sorted repo-relative paths matching `registry/atlas/identity/*.json` on disk or in `HEAD`.
+
+    The lasting meaning numbers (`SENSES_FILE`) are no input of the word list and are left out.
+    """
     rels: set[str] = set()
     identity_dir = root / IDENTITY_DIR
     if identity_dir.is_dir():
@@ -479,7 +509,7 @@ def _list_identity_files(root: Path) -> list[str]:
             rel = line.strip()
             if rel.startswith(f"{IDENTITY_DIR}/") and fnmatch.fnmatch(rel.removeprefix(f"{IDENTITY_DIR}/"), "*.json"):
                 rels.add(rel)
-    return sorted(rels)
+    return sorted(rels - {SENSES_FILE})
 
 
 def parse_plan_word_order(root: Path = ROOT) -> dict[int, dict[str, int]]:
@@ -563,7 +593,7 @@ def _load_existing_ids(
 
     by_sp_pos = {key: next(iter(ids)) for key, ids in by_sp_pos_candidates.items() if len(ids) == 1}
 
-    prior_by_sig: dict[tuple[str, str, int | None], str] = {}
+    prior_by_sig: dict[tuple[str, str, int | None, str | None], str] = {}
     prior_by_key_unique: dict[str, set[str]] = defaultdict(set)
     if existing_words:
         for row in existing_words.get("rows") or []:
@@ -572,7 +602,7 @@ def _load_existing_ids(
                 continue
             reserved.add(card_id)
             k = normalize_key(row["word"])
-            prior_by_sig[(k, row.get("pos") or "", row.get("entry"))] = card_id
+            prior_by_sig[(k, row.get("pos") or "", row.get("entry"), row.get("stressed"))] = card_id
             prior_by_key_unique[k].add(card_id)
     prior_by_key = {key: next(iter(ids)) for key, ids in prior_by_key_unique.items() if len(ids) == 1}
 
@@ -849,6 +879,8 @@ def _apply_decided_rows(draft_rows: list[dict[str, Any]]) -> None:
         row["pos"] = own_spec["pos"]
         row["kind"] = own_spec["kind"]
         row["reason"] = own_spec["reason"]
+        if own_spec.get("stressed"):
+            row["stressed"] = own_spec["stressed"]
         row["_lemma"] = own_spec.get("lemma")
         row["_decided"] = True
         if row["entry"] is not None:
@@ -868,6 +900,7 @@ def _apply_decided_rows(draft_rows: list[dict[str, Any]]) -> None:
                     "lesson": spec.get("lesson"),
                     "word_id": None,
                     "reason": spec["reason"],
+                    **({"stressed": spec["stressed"]} if spec.get("stressed") else {}),
                     "_lemma": spec.get("lemma"),
                     "_decided": True,
                 }
@@ -1291,7 +1324,7 @@ def build_word_list(
         for lookup_key in (key, row.get("_prior_key")):
             if not lookup_key:
                 continue
-            prior_cid = id_tables["prior_by_sig"].get((lookup_key, pos, entry))
+            prior_cid = id_tables["prior_by_sig"].get((lookup_key, pos, entry, row.get("stressed")))
             if prior_cid:
                 matched_prior_ids.add(prior_cid)
 
@@ -1333,10 +1366,10 @@ def build_word_list(
         key = normalize_key(row["word"])
         pos = row["pos"] or ""
         entry = row["entry"]
-        cid = claim(id_tables["prior_by_sig"].get((key, pos, entry)))
+        cid = claim(id_tables["prior_by_sig"].get((key, pos, entry, row.get("stressed"))))
         prior_key = row.get("_prior_key")
         if cid is None and prior_key:
-            cid = claim(id_tables["prior_by_sig"].get((prior_key, pos, entry)))
+            cid = claim(id_tables["prior_by_sig"].get((prior_key, pos, entry, row.get("stressed"))))
         if cid is not None:
             row["card_id"] = cid
             minted_count += 1
@@ -1460,6 +1493,13 @@ def check_committed_word_list(root: Path = ROOT, out: Path | None = None) -> dic
         and len(card_ids) == len(set(card_ids)),
         "words_list_invalid_card_ids",
     )
+    heads: dict[tuple[str, int], list[str | None]] = defaultdict(list)
+    for r in rows:
+        if r.get("entry") is not None and not r.get("form_of"):
+            heads[(normalize_key(r["word"]), int(r["entry"]))].append(r.get("stressed"))
+    for (key, entry), stressed in heads.items():
+        told_apart = None not in stressed and len(set(stressed)) == len(stressed)
+        require(len(stressed) == 1 or told_apart, f"words_list_entry_twice:{key}:{entry}")
     counts = doc.get("counts")
     require(isinstance(counts, dict), "words_list_counts_malformed")
     expected_counts = {

@@ -26,7 +26,9 @@ from .paradigm import (
     conjugation_class,
     is_clean,
     make_cell,
+    nominal_layout,
     nominal_table,
+    nonstandard,
     notices,
     tag_parts,
     ulif_plural_cells,
@@ -393,8 +395,38 @@ def printed_genitive_conflict(
     зв'`язок-зка, ч.»; «СТІЛ¹, стола́ і сто́лу, ч.») or per sense when senses differ («О́РГАН, ч.
     1. род. а. … 2. род. у.»). A homonym card shares its VESUM entry only when every printed
     alternative is the ending of one of that entry's genitive singular forms; otherwise the
-    meaning-to-forms link is in conflict (design §4.A.3).
+    meaning-to-forms link is in conflict (design §4.A.3). Where senses print their own genitives and
+    some agree, only the others are in conflict: see `senses_of_other_genitive`.
     """
+    header, senses = _genitive_conflicts(source, part, forms)
+    conflicts = [conflict for conflict in senses.values() if conflict]
+    return header or (conflicts[0] if conflicts and len(conflicts) == len(senses) else None)
+
+
+def senses_of_other_genitive(
+    source: dict[str, Any], part: dict[str, Any], forms: list[dict[str, Any]], senses: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """`(kept, omitted)`: о́рган «установа» (род. у) is no meaning of the card with the forms of `органа`."""
+    other = {number for number, conflict in _genitive_conflicts(source, part, forms)[1].items() if conflict}
+    kept = [s for s in senses if str(s["number"]).split(".")[0] not in other]
+    omitted = [
+        {
+            "sense_id": s["sense_id"],
+            "number": s["number"],
+            "qualifier": s.get("qualifier") or "",
+            "locator": s.get("definition_locator") or "",
+            "reason": "printed_genitive_not_in_vesum_entry",
+        }
+        for s in senses
+        if s not in kept
+    ]
+    return kept, omitted
+
+
+def _genitive_conflicts(
+    source: dict[str, Any], part: dict[str, Any], forms: list[dict[str, Any]]
+) -> tuple[dict[str, Any] | None, dict[str, dict[str, Any] | None]]:
+    """The conflict of the header, or of each sense that prints a genitive (None where it agrees)."""
     text = source["article_text"]
     (h_start, h_end), sense_spans = dic.split_senses(source, part["span"])
     # VESUM marks a singular noun form by its gender (m, f, n), a plural one by `p`.
@@ -426,16 +458,15 @@ def printed_genitive_conflict(
     if match:
         printed = match.group(1).strip()
         if not re.match(r"^(?:ч|ж|с|мн|невідм)\.", printed, re.IGNORECASE):
-            return _check_printed(printed, h_start + match.start(1), h_start + match.end(1))
+            return _check_printed(printed, h_start + match.start(1), h_start + match.end(1)), {}
 
+    per_sense: dict[str, dict[str, Any] | None] = {}
     for sp in sense_spans:
         s_start, s_end = sp["body"]
         sm = re.match(r"\s*(?:[^.]{0,40},\s*)?род\.\s*([^.,;]+)", text[s_start:s_end], re.IGNORECASE)
         if sm:
-            conflict = _check_printed(sm.group(1), s_start + sm.start(1), s_start + sm.end(1))
-            if conflict is not None:
-                return conflict
-    return None
+            per_sense[str(sp["number"])] = _check_printed(sm.group(1), s_start + sm.start(1), s_start + sm.end(1))
+    return None, per_sense
 
 
 def decided_dictionary_block(
@@ -520,11 +551,14 @@ def decided_dictionary_block(
     block["state"] = "bound"
     block["redirect"] = redirect
     check_genitive = (teaching in (None, "noun")) and redirect is None
-    conflict = (
-        printed_genitive_conflict(source, part, readers.entry_forms(decision["vesum_entry_id"]))
-        if check_genitive
-        else None
-    )
+    conflict = None
+    if check_genitive:
+        forms = readers.entry_forms(decision["vesum_entry_id"])
+        conflict = printed_genitive_conflict(source, part, forms)
+        if conflict is None:
+            block["senses"], other = senses_of_other_genitive(source, part, forms, block["senses"])
+            if other:
+                block["omitted_damaged_senses"] = [*(block.get("omitted_damaged_senses") or []), *other]
     return block, conflict
 
 
@@ -1867,6 +1901,42 @@ _REFL_ACTIVE_MARKER = re.compile(
 )
 
 
+def note_left_out_forms(
+    forms: list[dict[str, Any]],
+    stored: str,
+    paradigm: dict[str, Any],
+    withheld: list[dict[str, Any]],
+    omitted: list[dict[str, Any]],
+) -> None:
+    """Record every VESUM form of a non-verb that the card does not show, with the reason.
+
+    The table of a name holds only what ULIF prints, and only nouns have a row for the vocative. A form that fits
+    no known reason refuses the card: a gap is never silent.
+    """
+    shown = {(nominal_layout(f["tags"], stored), f["plain"]) for c in _all_cells(paradigm) for f in c["forms"]}
+    one_form = paradigm["profile"] in ("indeclinable", "invariable")
+    spellings = {plain_form for _, plain_form in shown}
+    recorded = {f.get("vesum_form_id") for f in [*withheld, *omitted, *(paradigm.get("unshown_plural") or [])]}
+    for form in forms:
+        slot, parts = nominal_layout(form["tags"], stored), tag_parts(form["tags"])
+        if form["id"] in recorded or (slot, form["form"]) in shown or (one_form and form["form"] in spellings):
+            continue
+        item = {"plain": form["form"], "vesum_form_id": form["id"]}
+        if mark := nonstandard(form["tags"]):
+            withheld.append({**item, "tags": form["tags"], "reason": "vesum_" + mark})
+            continue
+        require(slot is not None, f"vesum_form_left_out:{form['form']}")
+        assert slot is not None
+        item["slot"] = f"{slot[1]}:{slot[0]}"
+        if "prop" in parts:
+            # The same rule as for a common noun: ULIF does not print the form, so its stress has no source.
+            item |= {"stress": "unresolved:ulif_slot_omitted", "reason": "omitted_unverified_variant"}
+        else:
+            require(slot[0] == "v_kly" and (stored != "noun" or "pron" in parts), f"vesum_form_left_out:{form['form']}")
+            item["reason"] = "omitted_vocative_outside_nouns"
+        omitted.append(item)
+
+
 def _meaningful_reflexive(
     readers: SourceReaders,
     lemma: str,
@@ -2065,7 +2135,7 @@ def compile_card(
     selected spelling); `admission` is the recorded example pick for this card, if any."""
     lemma = selection["text"]
     entry_id = selection["entry"]["entry_id"]
-    forms = readers.entry_forms(entry_id)
+    forms = vesum_forms = readers.entry_forms(entry_id)
     name = selection.get("kind") == "name"
     if name:
         require(homonym is None, "proper_name_identity_mismatch")
@@ -2545,6 +2615,8 @@ def compile_card(
     # A bound non-verb ULIF entry lists forms to compare with (стіл, день, цвях, сонце).
     listing = stress if teaching != "verb" and bound else None
     omitted_variants = omit_unverified_variants(paradigm, bound, listing, block.get("header"))
+    if teaching != "verb" and not withheld_reason:
+        note_left_out_forms(vesum_forms, stored, paradigm, withheld, omitted_variants)
     cells = _all_cells(paradigm)
     blocking = sorted({code for cell in cells for code in blockers(cell)})
     blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]

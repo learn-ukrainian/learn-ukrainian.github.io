@@ -456,6 +456,13 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
         words.check_committed_word_list(tmp_path)
 
     words_path.write_bytes(first_bytes)
+    # The lasting meaning numbers are no input of the list: a new number leaves it current.
+    senses_file = tmp_path / words.SENSES_FILE
+    for numbers in ({}, {"cards": {"wc_000000000001": []}}):
+        senses_file.write_text(json.dumps(numbers))
+        assert words.check_committed_word_list(tmp_path)["inputs_match"] is True
+    assert words.SENSES_FILE == build.sense_identity.REGISTRY
+
     original_order = (tmp_path / words.ORDER).read_bytes()
     orig_pilot = pilot_path.read_bytes()
     orig_id = id_file.read_bytes()
@@ -475,6 +482,28 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
     id_file.write_bytes(orig_id)
 
     assert words.check_committed_word_list(tmp_path)["inputs_match"] is True
+
+
+@pytest.mark.parametrize(
+    ("stressed", "refused"),
+    [(("о́рган", "орга́н"), False), ((None, None), True), (("о́рган", None), True), (("о́рган", "о́рган"), True)],
+)
+def test_one_vesum_entry_has_two_rows_only_for_two_words(
+    tmp_path: Path, stressed: tuple[str | None, str | None], refused: bool
+) -> None:
+    """Defect class: one word gets two rows and two cards, because the list does not say what tells them apart."""
+    doc = json.loads(words.read_repo_bytes(words.ROOT, words.WORDS_FILE))
+    organ = [r for r in doc["rows"] if r.get("entry") == 255511]
+    assert {r["stressed"] for r in organ} == {"о́рган", "орга́н"} and len({r["card_id"] for r in organ}) == 2
+    for row, value in zip(organ, stressed, strict=True):
+        row["stressed"] = value
+    path = tmp_path / "words.json"
+    path.write_text(json.dumps({**doc, "sources": {}}))
+    if refused:
+        with pytest.raises(sources.Refusal, match="words_list_entry_twice:орган:255511"):
+            words.check_committed_word_list(words.ROOT, path)
+    else:
+        words.check_committed_word_list(words.ROOT, path)
 
 
 def test_committed_words_json_matches_git_inputs_and_preserves_selection_ids() -> None:
@@ -3698,6 +3727,73 @@ def test_bound_row_never_displaces_the_row_whose_own_entry_it_names(
         article = page.find(tag="article", elem_id=ids[head])
         assert article is not None
         assert {n.attrs.get("id") for n in article.find_all()} >= {ids[name] for name in linked}
+
+
+ORGAN_ULIF = {
+    "о́рган": {"id": 148982, "headword": "о́рган", "gloss": "(частина організму)", "sha256": "1" * 64, "status": "ok"},
+    "орга́н": {"id": 148983, "headword": "орга́н", "gloss": "(музичний інструмент)", "sha256": "2" * 64, "status": "ok"},
+}
+
+
+@pytest.mark.usefixtures("published_order")
+@pytest.mark.parametrize("order", [("о́рган", "орга́н"), ("орга́н", "о́рган")])
+@pytest.mark.parametrize(
+    ("bound", "ulif", "expected", "refused"),
+    [
+        ({}, ORGAN_ULIF, {"о́рган": 148982, "орга́н": 148983}, {}),
+        ({"о́рган": "о́рган"}, ORGAN_ULIF, {"о́рган": 148982, "орга́н": 148983}, {}),
+        ({"о́рган": "о́рган", "орга́н": "орга́н"}, ORGAN_ULIF, {"о́рган": 148982, "орга́н": 148983}, {}),
+        # The binding names the entry of the other word, or ULIF does not have the word of the row.
+        ({"орга́н": "о́рган"}, ORGAN_ULIF, {"о́рган": 148982}, {"орга́н": "row_stress_not_of_bound_ulif_entry"}),
+        ({}, {"о́рган": ORGAN_ULIF["о́рган"]}, {"о́рган": 148982}, {"орга́н": "row_stress_not_in_ulif"}),
+    ],
+)
+def test_two_words_with_one_vesum_entry_stay_two_cards(
+    tmp_path: Path,
+    order: tuple[str, ...],
+    bound: dict[str, str],
+    ulif: dict[str, dict[str, Any]],
+    expected: dict[str, int],
+    refused: dict[str, str],
+) -> None:
+    """Defect class: `о́рган` and `орга́н` have one VESUM entry (255511), so the second row becomes a form of the
+    first, or a card takes the stress of the other word."""
+    sample = next(r for r in _committed_records() if r["publication"]["status"] == "ready")
+    ids = {"о́рган": "wc_fmhppmhr5c1t", "орга́н": "wc_10mgt14195re"}
+    names = {cid: name for name, cid in ids.items()}
+    row = {"word": "орган", "pos": "noun", "entry": 255511, "kind": "word", "lesson": 3}
+    words_path = tmp_path / "words.json"
+    words_path.write_text(json.dumps({"rows": [{**row, "card_id": ids[n], "stressed": n} for n in order]}))
+    decided_by = [
+        {"model": "gemini-4-neon-high", "family": "google", "task": "t1"},
+        {"model": "gpt-6.2-sol", "family": "openai", "task": "t2"},
+    ]
+    decisions_dir = tmp_path / "decisions"
+    decisions_dir.mkdir()
+    bindings = {}
+    for name, target in bound.items():
+        entry = ORGAN_ULIF[target]
+        pick = {"ulif_entry_id": entry["id"], "sense_gloss": entry["gloss"], "headword": target}
+        bindings[ids[name]] = {"entry": 255511, "ulif": [pick], "partition": None, "decided_by": decided_by}
+    (decisions_dir / "b.json").write_text(json.dumps({"schema": decisions.SCHEMA, "cards": {}, "bindings": bindings}))
+    compiled: dict[str, int] = {}
+
+    def fake_compile(selection: dict[str, Any], *args: Any) -> dict[str, Any]:
+        compiled[names[selection["card_id"]]] = args[3][selection["word_id"]]["ulif_entry_id"]
+        rec = copy.deepcopy(sample)
+        rec.update(card_id=selection["card_id"], headword=selection["text"])
+        return rec
+
+    forms = [{"form": "орган", "lemma": "орган", "tags": "noun:inanim:m:v_naz:xp1"}]
+    readers = _FakeReaders({}, {255511: forms}, ulif_by_lemma={"орган": list(ulif.values())})
+    out_dir = tmp_path / "out"
+    summary = build.build_course(
+        tmp_path, readers, out_dir, words_path=words_path, decisions_dir=decisions_dir, compile_fn=fake_compile
+    )
+    assert compiled == expected
+    assert summary["linked_forms"] == 0
+    waiting = {w["card_id"]: w["reasons"] for w in map(json.loads, (out_dir / "waiting.jsonl").open())}
+    assert {n: waiting[ids[n]] for n in refused} == {n: [f"refusal:{code}:{n}"] for n, code in refused.items()}
 
 
 @pytest.mark.usefixtures("published_order")

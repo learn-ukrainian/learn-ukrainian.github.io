@@ -716,6 +716,8 @@ def _word_compile_inputs(
         return None, None, ctx["homonym"], ctx["h_decisions"]
     display_word = str(ctx["lemma_text"])
     lemma_text = _vesum_entry_lemma(display_word, int(effective_entry), readers)
+    if row.get("stressed"):
+        ctx["h_decisions"] = _stressed_row_ulif(row, resolved_binding, ctx, lemma_text, readers)
     entry_payload: dict[str, Any] = {"entry_id": int(effective_entry), "source": "vesum"}
     if resolved_binding is not None and resolved_binding["bound_entry"] is not None:
         entry_payload["decided_by"] = resolved_binding["decided_by"]
@@ -732,6 +734,25 @@ def _word_compile_inputs(
         require(int(effective_entry) in (row.get("entry"), bound.get("bound_entry")), "proper_name_identity_mismatch")
         entry_payload["ulif"] = [u["ulif_entry_id"] for u in bound.get("verified_ulif") or []]
     return selection, display_word, ctx["homonym"], ctx["h_decisions"]
+
+
+def _stressed_row_ulif(
+    row: dict[str, Any], resolved_binding: dict[str, Any] | None, ctx: dict[str, Any], lemma: str, readers: Any
+) -> dict[str, dict[str, Any]] | None:
+    """The ULIF entry of a row that the word list tells apart by its stress (о́рган and орга́н, one VESUM entry).
+
+    A binding must name the entry of that stress. Without one the single ULIF entry with this headword is taken.
+    """
+    stressed = str(row["stressed"])
+    bound = (resolved_binding or {}).get("verified_ulif") or []
+    if bound:
+        require(all(u.get("headword") == stressed for u in bound), f"row_stress_not_of_bound_ulif_entry:{stressed}")
+        h_decisions: dict[str, dict[str, Any]] | None = ctx["h_decisions"]
+        return h_decisions
+    fits = [e for e in readers.ulif_entries(lemma) if e.get("status") == "ok" and e.get("headword") == stressed]
+    require(len(fits) == 1, f"row_stress_not_in_ulif:{stressed}")
+    pick = {"ulif_entry_id": fits[0]["id"], "sense_gloss": fits[0]["gloss"], "headword": stressed}
+    return {ctx["word_key"]: {**pick, "decided_by": f"{WORDS_FILE} stressed {stressed}"}}
 
 
 def make_aux_loader(readers: Any) -> Any:
@@ -1098,6 +1119,7 @@ def build_course(
     # place when no such row exists, whatever the order of the list (`сім'я` 359285 bound to 359284).
     head_by_key_entry: dict[tuple[str, int], dict[str, Any]] = {}
     heads_by_key: dict[str, list[dict[str, Any]]] = {}
+    stressed_heads: dict[tuple[str, int, str], dict[str, Any]] = {}
     bound_heads: list[tuple[tuple[str, int], dict[str, Any]]] = []
     for row in all_rows:
         if row.get("form_of"):
@@ -1109,6 +1131,8 @@ def build_course(
         bound_to = res_b["bound_entry"] if res_b is not None else None
         if own_entry is not None and bound_to in (None, own_entry):
             head_by_key_entry.setdefault((rkey, own_entry), row)
+            if row.get("stressed"):
+                stressed_heads[(rkey, own_entry, row["stressed"])] = row
         elif res_b is not None and bound_to is not None and normalize_key(res_b["lemma_text"]) == rkey:
             bound_heads.append(((rkey, int(bound_to)), row))
     for head_key, row in bound_heads:
@@ -1126,7 +1150,9 @@ def build_course(
         bound_eid = int(res_b["bound_entry"])
         lemma_key = normalize_key(res_b["lemma_text"])
         row_key = normalize_key(row["word"])
-        target = head_by_key_entry.get((lemma_key, bound_eid))
+        printed = next((u["headword"] for u in res_b["verified_ulif"] if u.get("headword")), "")
+        target = stressed_heads.get((lemma_key, bound_eid, row.get("stressed") or printed))
+        target = target or head_by_key_entry.get((lemma_key, bound_eid))
         if target is not None and target["card_id"] == cid:
             target = None
         if lemma_key != row_key:
