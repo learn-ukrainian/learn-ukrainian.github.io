@@ -387,6 +387,69 @@
           }
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "before_sha256": "7c7c55f4be969dcfcaa37a4b90ef9c6db02f9c726120700c612bd18fa3bb9b21",
+      "after_sha256": "463816c269854024a8a49538738afa72ec24a54e613e979d494ef2791b9fb82f",
+      "sentences": [
+        {
+          "old": "За тиждень повернувся до Коломиї, щоб звідти дістатися до Геника.",
+          "new": "Невдовзі повернувся до Коломиї, щоб звідти дістатися до Геника.",
+          "point": "ФФ10",
+          "authority": "У Ф90 Франко згадує тиждень удома, а Арсенич називає 13 червня днем звільнення і 15 червня днем повернення до Коломиї. Кілька тижнів у Ф09 стосуються повернення до Березова, а тиждень в абзаці 54 — перебування в коломийському готелі. [Ф90](https://www.i-franko.name/uk/Biography/CurriculumVitae1890.html) · [Арсенич](https://lib.if.ua/franko/1310568978.html) · [Ф09](https://i-franko.name/uk/Biography/CurriculumVitae1909.html)",
+          "comparison": {
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
+          },
+          "reading": {
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
+          }
+        },
+        {
+          "old": "Сама вже не мала сили.",
+          "new": "Відчувала, що вже не може бути йому постійною помічницею.",
+          "point": "ФФ19",
+          "authority": "У спогаді Трегубової йдеться про те, як Ольга сама оцінювала свої сили. Саме це пояснює, чому в попередньому реченні вона просить подругу допомагати Іванові. [Тихолоз, с. 205–206, примітка 60](https://publications.lnu.edu.ua/collections/index.php/ukrliterary/article/download/5320/5972)",
+          "comparison": {
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
+          },
+          "reading": {
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
+          }
+        },
+        {
+          "old": "У грудні їй стало так зле, що довелося лягти до психіатричної лікарні — уже не вперше, але цього разу на три роки.",
+          "new": "У грудні їй стало так зле, що довелося знову лягти до психіатричної лікарні.",
+          "point": "ФФ23",
+          "authority": "Мельник пише про три роки, а за Тихолоз і післямовою «Хто повернувся додому» виходить близько двох із половиною. Примітка 81 уже подає обидва свідчення, тож в оповіді досить сказати про повторне лікування. [Мельник](https://photo-lviv.in.ua/ivan-franko-i-moskovska-invaziia-v-halychyni/) · [Тихолоз, О2](https://localhistory.org.ua/texts/statti/pravdiva-istoriia-pani-frankovoyi-chastina-2/)",
+          "comparison": {
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
+          },
+          "reading": {
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
+          }
+        },
+        {
+          "old": "Відступив за двері й злегка їх причинив.",
+          "new": "Відступив за двері й легенько їх зачинив.",
+          "point": "ФФ18",
+          "authority": "За УМІФ, «причинити» означає «зачинити нещільно». Ремарка «запирає злегка двері» передає легкість руху, а чи лишилися двері прочиненими, з неї неясно. [Дія четверта, ява друга, примітка 56](https://www.i-franko.name/uk/Dramas/UkradeneSchastja/Act4.html) · [УМІФ, «причинити»](https://lcorp.ulif.org.ua/dictua)",
+          "comparison": {
+            "task": "hist29-cmp4-franko",
+            "sha256": "fdb231ae5c5d97738ba1c8c12d056e5e1c4554c64d5ebb8309753dd644df6c87"
+          },
+          "reading": {
+            "task": "hist29-rd4-franko",
+            "sha256": "0c0d59af5307783cf60feec41395edbe8b62dd09a2adf51f4b3583f6a8542fb3"
+          }
+        }
+      ]
     }
   ]
 }
