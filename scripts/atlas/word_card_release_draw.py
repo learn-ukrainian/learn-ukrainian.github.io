@@ -44,10 +44,10 @@ GROUP_QUOTAS: dict[str, int] = {
 STRATA_QUOTAS: dict[str, dict[str, int]] = {
     "a1": {"word": 1268, "phrase": 190, "name": 57},
     "russian_interference": {
-        "candidate_editorial_use": 8, "candidate_uagec_bad_word": 64,
-        "candidate_uagec_repeated_use": 53, "candidate_vesum_bad_adjp": 275,
-        "control_matched_editorial_use": 8, "control_matched_uagec_bad_word": 64,
-        "control_matched_uagec_repeated_use": 53, "control_matched_vesum_bad_adjp": 275,
+        "candidate_editorial_use": 8, "candidate_uagec_bad_word": 62,
+        "candidate_uagec_repeated_use": 53, "candidate_vesum_bad_adjp": 277,
+        "control_matched_editorial_use": 8, "control_matched_uagec_bad_word": 62,
+        "control_matched_uagec_repeated_use": 53, "control_matched_vesum_bad_adjp": 277,
     },
     "stress_variation": {
         "vesum_declared_doublet": 50, "ulif_lemma_doublet": 200,
@@ -132,9 +132,22 @@ def _fold(text: str) -> str:
     return unicodedata.normalize("NFC", text).replace(_ACUTE, "").replace("`", "").replace("’", "'").replace("ʼ", "'").strip().lower()
 
 
+_NON_HEADWORD_TAGS: tuple[str, ...] = ("advp", "compc", "comps")
+
+
 def _has_tag(tags: set[str], marker: str) -> bool:
-    needle = f":{marker}"
-    return any(needle in t or t == marker for t in tags)
+    needle = f":{marker}:"
+    return any(needle in f":{t}:" for t in tags)
+
+
+def _ulif_pos_from_label(gl: str) -> str | None:
+    if "дієприслівник" in gl:
+        return "advp"
+    if "дієприкметник" in gl or "прикметник" in gl:
+        return "adj"
+    if "прислівник" in gl or "присудкове слово" in gl:
+        return "adv"
+    return None
 
 
 def _rank_key(seed: int, *parts: str) -> str:
@@ -281,26 +294,6 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             lf = _fold(word)
             grac[lf] = max(grac.get(lf, 0), int(frq))
 
-        std_eids, std_lemmas, bad_adjp_eids, arch_eids, vesum_doublet_eids = set(), set(), set(), set(), set()
-        nonprop_by_lf: dict[str, list[int]] = defaultdict(list)
-        for eid, (_lem, lf, _pos, tset, comments) in entries.items():
-            if _has_tag(tset, "prop"):
-                continue
-            nonprop_by_lf[lf].append(eid)
-            if _has_tag(tset, "adjp") and _has_tag(tset, "actv") and _has_tag(tset, "bad"):
-                bad_adjp_eids.add(eid)
-            if _has_tag(tset, "bad") or _has_tag(tset, "obsc") or _has_tag(tset, "subst"):
-                continue
-            std_eids.add(eid)
-            std_lemmas.add(lf)
-            if _has_tag(tset, "arch"):
-                arch_eids.add(eid)
-            if any(_ACUTE in c and ";" in c and sum(_ACUTE in p for p in c.split(";")) >= 2 for c in sorted(comments)):
-                vesum_doublet_eids.add(eid)
-        for v_list in nonprop_by_lf.values():
-            v_list.sort()
-        std_form_to_eids = {wff: f for wff, eids in form_to_eids.items() if len(f := eids & std_eids) >= 2}
-
         ulif_by_q: dict[str, list[tuple[int, str, str]]] = defaultdict(list)
         biasp_lemmas: set[str] = set()
         for uid, nq, hw, gl in scon.execute(
@@ -317,6 +310,36 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
                 biasp_lemmas.add(q)
         for ul in ulif_by_q.values():
             ul.sort()
+
+        # Outside A1, VESUM advp/compc/comps form lemmas require a matching ULIF headword + word class.
+        excluded_form_eids: set[int] = set()
+        excluded_form_by_tag: dict[str, int] = {t: 0 for t in _NON_HEADWORD_TAGS}
+        std_eids, std_lemmas, bad_adjp_eids, arch_eids, vesum_doublet_eids = set(), set(), set(), set(), set()
+        nonprop_by_lf: dict[str, list[int]] = defaultdict(list)
+        for eid, (_lem, lf, pos, tset, comments) in entries.items():
+            if _has_tag(tset, "prop"):
+                continue
+            if eid not in a1_eids:
+                hit = [t for t in _NON_HEADWORD_TAGS if _has_tag(tset, t)]
+                if hit and not any(_ulif_pos_from_label(gl) == pos for _, _, gl in ulif_by_q.get(lf, ())):
+                    excluded_form_eids.add(eid)
+                    for t in hit:
+                        excluded_form_by_tag[t] += 1
+                    continue
+            nonprop_by_lf[lf].append(eid)
+            if _has_tag(tset, "adjp") and _has_tag(tset, "actv") and _has_tag(tset, "bad"):
+                bad_adjp_eids.add(eid)
+            if _has_tag(tset, "bad") or _has_tag(tset, "obsc") or _has_tag(tset, "subst"):
+                continue
+            std_eids.add(eid)
+            std_lemmas.add(lf)
+            if _has_tag(tset, "arch"):
+                arch_eids.add(eid)
+            if any(_ACUTE in c and ";" in c and sum(_ACUTE in p for p in c.split(";")) >= 2 for c in sorted(comments)):
+                vesum_doublet_eids.add(eid)
+        for v_list in nonprop_by_lf.values():
+            v_list.sort()
+        std_form_to_eids = {wff: f for wff, eids in form_to_eids.items() if len(f := eids & std_eids) >= 2}
 
         ulif_dual_lemma: dict[str, str] = {}
         ulif_dual_infl: dict[str, str] = {}
@@ -439,6 +462,8 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             if len(cand_eids) != 1:
                 continue
             eid = cand_eids[0]
+            if eid in excluded_form_eids:
+                continue
             ts = entries[eid][3]
             rec = (e_s, c_s, int(uid), sl_s, d_s)
             if _has_tag(ts, "bad") or _has_tag(ts, "subst"):
@@ -497,6 +522,7 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         "nonprop_by_lf": nonprop_by_lf, "std_form_to_eids": std_form_to_eids, "ulif_by_q": ulif_by_q,
         "biasp_lemmas": biasp_lemmas, "ulif_dual_lemma": ulif_dual_lemma, "ulif_dual_infl": ulif_dual_infl,
         "editorial_ev": editorial_ev,
+        "excluded_form_by_tag": excluded_form_by_tag,
         "ed_excluded_lemmas": (ed_recommended | ed_ambiguous) - set(editorial_ev),
         "ri_excluded": {
             "ambiguous_editorial": len((ed_ambiguous - set(editorial_ev) - ed_recommended) & set(nonprop_by_lf)),
@@ -937,6 +963,7 @@ def _compute_draw_with_edges(
         "seeds": {"draw": draw_seed, "reading": read_seed, "eval_split": eval_seed},
         "quotas": g_quotas, "strata_quotas": s_quotas, "stores": data["store_digests"],
         "groups": groups_summary,
+        "excluded_form_entries_by_tag": data["excluded_form_by_tag"],
         "russian_interference_excluded": data["ri_excluded"],
         "totals": {
             "quota": sum(g_quotas.values()), "drawn": len(public_rows),

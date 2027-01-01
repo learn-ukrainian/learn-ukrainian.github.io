@@ -1,22 +1,27 @@
 {
+  "excluded_form_entries_by_tag": {
+    "advp": 70771,
+    "compc": 3240,
+    "comps": 13015
+  },
   "groups": {
     "a1": {
       "drawn": 1515,
       "eligible": 1515,
-      "eval_count": 307,
+      "eval_count": 301,
       "for_reading": 60,
       "missing": 0,
       "quota": 1515,
-      "train_count": 1208
+      "train_count": 1214
     },
     "ambiguous_forms": {
       "drawn": 700,
-      "eligible": 53928,
-      "eval_count": 158,
+      "eligible": 36151,
+      "eval_count": 167,
       "for_reading": 60,
       "missing": 0,
       "quota": 700,
-      "train_count": 542
+      "train_count": 533
     },
     "aspect": {
       "drawn": 1000,
@@ -29,7 +34,7 @@
     },
     "complex_meanings": {
       "drawn": 1000,
-      "eligible": 55244,
+      "eligible": 55243,
       "eval_count": 200,
       "for_reading": 60,
       "missing": 0,
@@ -38,39 +43,39 @@
     },
     "general_vocabulary": {
       "drawn": 1085,
-      "eligible": 363742,
-      "eval_count": 219,
+      "eligible": 279013,
+      "eval_count": 222,
       "for_reading": 60,
       "missing": 0,
       "quota": 1085,
-      "train_count": 866
+      "train_count": 863
     },
     "historical": {
       "drawn": 400,
-      "eligible": 14672,
-      "eval_count": 86,
+      "eligible": 12214,
+      "eval_count": 89,
       "for_reading": 60,
       "missing": 0,
       "quota": 400,
-      "train_count": 314
+      "train_count": 311
     },
     "homonyms": {
       "drawn": 900,
-      "eligible": 20380,
-      "eval_count": 178,
+      "eligible": 15735,
+      "eval_count": 168,
       "for_reading": 60,
       "missing": 0,
       "quota": 900,
-      "train_count": 722
+      "train_count": 732
     },
     "russian_interference": {
       "drawn": 800,
-      "eligible": 174879,
-      "eval_count": 144,
+      "eligible": 174724,
+      "eval_count": 145,
       "for_reading": 60,
       "missing": 0,
       "quota": 800,
-      "train_count": 656
+      "train_count": 655
     },
     "stress_variation": {
       "drawn": 600,
@@ -96,9 +101,9 @@
   },
   "russian_interference_excluded": {
     "ambiguous_editorial": 203,
-    "no_ru_uagec": 120,
+    "no_ru_uagec": 119,
     "recommended_editorial": 1,
-    "single_doc_uagec": 327
+    "single_doc_uagec": 320
   },
   "schema": "release-1-draw.v1",
   "seeds": {
@@ -192,13 +197,13 @@
     },
     "russian_interference": {
       "candidate_editorial_use": 8,
-      "candidate_uagec_bad_word": 64,
+      "candidate_uagec_bad_word": 62,
       "candidate_uagec_repeated_use": 53,
-      "candidate_vesum_bad_adjp": 275,
+      "candidate_vesum_bad_adjp": 277,
       "control_matched_editorial_use": 8,
-      "control_matched_uagec_bad_word": 64,
+      "control_matched_uagec_bad_word": 62,
       "control_matched_uagec_repeated_use": 53,
-      "control_matched_vesum_bad_adjp": 275
+      "control_matched_vesum_bad_adjp": 277
     },
     "stress_variation": {
       "competing_stress_entries": 250,
@@ -211,11 +216,11 @@
     "drawn": 8000,
     "eval": 1600,
     "eval_share": 0.2,
-    "families": 6731,
+    "families": 6722,
     "for_reading": 540,
     "missing": 0,
     "quota": 8000,
     "train": 6400
   },
-  "words_jsonl_sha256": "92afcdb01fc2af5ffedb55f545c05271652ad0c4376e4b9e1b7a30cc3ebfb0ba"
+  "words_jsonl_sha256": "bab05a2ce89c770208f6b12224eff52a7369b5699802da8556006ed7d61e8aed"
 }

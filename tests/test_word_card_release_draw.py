@@ -368,3 +368,41 @@ def test_verify_survives_later_a1_commit_and_unread_sources_table(tmp_path: Path
     current = replace(stores, a1_words=tracked_a1, git_root=repo)
     verified = verify_draw(current, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
     assert verified["stores"]["a1_words"]["commit"] == c1
+
+
+def test_non_headword_advp_compc_comps_excluded_without_ulif_headword(tmp_path: Path) -> None:
+    """Defect class: drawing VESUM advp/compc/comps form lemmas that lack a matching ULIF headword."""
+    quotas, sq = _mini_quotas()
+    stores = _build_stores(tmp_path / "s")
+    with sqlite3.connect(stores.vesum_db) as con:
+        con.executemany(
+            "INSERT INTO forms_all VALUES (?,?,?,?,?,?,?,?)",
+            [
+                # Non-headword forms without matching ULIF headwords -> MUST be excluded outside A1
+                (201, "дисциплінувавши", "дисциплінувавши", "дисциплінувавши", "дисциплінувавши", "advp", "advp:perf", None),
+                (202, "густіше", "густіше", "густіше", "густіше", "adv", "adv:compc", None),
+                (203, "щонайкорявіше", "щонайкорявіше", "щонайкорявіше", "щонайкорявіше", "adv", "adv:comps", None),
+                # Mismatched ULIF word class (ULIF has adv, VESUM has advp) -> MUST still be excluded
+                (204, "крокуючи", "крокуючи", "крокуючи", "крокуючи", "advp", "advp:imperf", None),
+                # Genuine ULIF headword with matching word class -> MUST stay eligible & be drawn
+                (205, "молодший", "молодший", "молодший", "молодший", "adj", "adj:m:v_naz:compc", None),
+            ],
+        )
+    with sqlite3.connect(stores.sources_db) as con:
+        con.executemany(
+            "INSERT INTO ulif_dictua_entries VALUES (?,?,?,?,?,?)",
+            [
+                (501, "молодший", "моло́дший", "прикметник, вищий ступінь", "ok", 1),
+                (502, "крокуючи", "кроку́ючи", "прислівник", "ok", 1),
+            ],
+        )
+    sq["general_vocabulary"]["adj_missing_freq"] = 1
+    sq["general_vocabulary"]["adv_missing_freq"] = 2
+    sq["general_vocabulary"]["other_missing_freq"] = 2
+    quotas["general_vocabulary"] = sum(sq["general_vocabulary"].values())
+
+    rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    drawn_spellings = {r["spelling"] for r in rows}
+    assert "молодший" in drawn_spellings
+    assert drawn_spellings.isdisjoint({"дисциплінувавши", "густіше", "щонайкорявіше", "крокуючи"})
+    assert manifest["excluded_form_entries_by_tag"] == {"advp": 2, "compc": 1, "comps": 1}
