@@ -251,11 +251,34 @@ def test_no_duplicates_and_no_split_aspect_or_spelling_families(tmp_path: Path) 
 def test_russian_interference_evidence_and_allowed_sources(tmp_path: Path) -> None:
     """Defect class: missing Russian-interference evidence_kind, recommended/ambiguous leakage, or sovietized bait (AC-04)."""
     quotas, sq = _mini_quotas()
-    # Request 2 editorial candidates when only 1 rejected + 1 sovietized + 1 recommended + 1 ambiguous exist:
-    # open slot must stay unfilled rather than admit recommended, ambiguous, or sovietization_risk=1 rows.
-    sq["russian_interference"]["candidate_editorial_use"] = 2
-    quotas["russian_interference"] += 1
+    # Request 3 editorial candidates: only 1 clean rejection exists alongside sovietized, recommended, ambiguous,
+    # and two conflicting two-article headwords (one rejected+recommended, one rejected+ambiguous).
+    sq["russian_interference"]["candidate_editorial_use"] = 3
+    quotas["russian_interference"] += 2
     stores = _build_stores(tmp_path / "s")
+    with sqlite3.connect(stores.vesum_db) as con:
+        con.executemany(
+            "INSERT INTO forms_all VALUES (?,?,?,?,?,?,?,?)",
+            [
+                (18, "втілювати", "втілювати", "втілювати", "втілювати", "verb", "verb:imperf:inf", None),
+                (19, "збігати", "збігати", "збігати", "збігати", "verb", "verb:imperf:inf", None),
+                (25, "паддінг", "паддінг", "паддінг", "паддінг", "noun", "noun:inanim:m:v_naz:bad", None),
+            ],
+        )
+    with sqlite3.connect(stores.sources_db) as con:
+        con.executemany(
+            "INSERT INTO slovnyk_me_entries VALUES (?,?,?,?,?,?,?)",
+            [
+                # Two-article conflict (rejects_use + ambiguous) -> MUST stay excluded and counted in ambiguous_editorial
+                (107, "khreshchatyk", "втілювати", 1, "неправильно: втілювати у виробництво", "reference", 0),
+                (108, "davydov", "втілювати", 1, "Порівняйте вживання російського слова.", "reference", 0),
+                # Two-article conflict (rejects_use + recommended) -> MUST stay excluded and counted in recommended_editorial
+                (109, "khreshchatyk", "збігати", 1, "неправильно: збігати в магазин", "reference", 0),
+                (110, "linguistic_norm", "збігати", 1, "Збігати — правильна форма (непр. сбігати).", "reference", 0),
+            ],
+        )
+        # Padded source_lang=' ru ' must NOT satisfy raw source_lang == 'ru'
+        con.execute("INSERT INTO ua_gec_errors VALUES (309, 'паддінг', 'відступ', 'F/Calque', ' ru ', 'doc9')")
     rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
 
     cands = [r for r in rows if r["group"] == "russian_interference" and r["stratum"].startswith("candidate_")]
@@ -266,11 +289,11 @@ def test_russian_interference_evidence_and_allowed_sources(tmp_path: Path) -> No
     assert by_sp["охотно"]["evidence_kind"] == "rejects_word"
     assert by_sp["діючий"]["evidence_kind"] == "rejects_word"
     assert all(r["mark"].startswith(("slovnyk_me:", "ua_gec_errors:", "vesum:")) for r in cands)
-    assert not ({"совєтбаїт", "вантажівка", "башта", "ніякий", "наскільки"} & set(by_sp))
+    assert not ({"совєтбаїт", "вантажівка", "башта", "ніякий", "наскільки", "втілювати", "збігати", "паддінг"} & set(by_sp))
     assert manifest["russian_interference_excluded"] == {
-        "ambiguous_editorial": 1,
-        "no_ru_uagec": 1,
-        "recommended_editorial": 1,
+        "ambiguous_editorial": 2,
+        "no_ru_uagec": 2,
+        "recommended_editorial": 2,
         "single_doc_uagec": 1,
     }
     # Sample formatting escapes literal pipes inside source marks so Markdown tables keep all columns.
@@ -301,6 +324,21 @@ def test_verify_fails_on_changed_store(tmp_path: Path) -> None:
         )
     with pytest.raises(DrawVerificationError, match="store_changed"):
         verify_draw(stores2, d2, w2, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
+
+    # Raw UA-GEC whitespace mutation (preserving stripped mark and stratum) must also trip store_changed.
+    stores3 = _build_stores(tmp_path / "s3")
+    rows3, manifest3 = compute_draw(stores3, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    w3, d3 = write_draw(tmp_path / "out3", rows3, manifest3)
+    with sqlite3.connect(stores3.sources_db) as con:
+        con.execute("UPDATE ua_gec_errors SET correct = correct || ' ' WHERE id = 301")
+    with pytest.raises(DrawVerificationError, match="store_changed"):
+        verify_draw(stores3, d3, w3, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
+
+    # Malformed non-object draw.json fails closed with DrawVerificationError rather than AttributeError.
+    bad_draw = tmp_path / "bad_draw.json"
+    bad_draw.write_text("[]\n", encoding="utf-8")
+    with pytest.raises(DrawVerificationError, match="invalid_manifest_shape"):
+        verify_draw(stores, bad_draw, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
 
     with sqlite3.connect(stores.grac_db) as con:
         con.execute("UPDATE items SET frq = 99999 WHERE str = 'башта'")
@@ -351,23 +389,34 @@ def test_verify_survives_later_a1_commit_and_unread_sources_table(tmp_path: Path
     subprocess.run([*env_git, "commit", "-q", "-m", "initial a1"], check=True, timeout=30)
     c1 = subprocess.check_output([*env_git, "rev-parse", "HEAD"], text=True, timeout=30).strip()
 
-    pinned = replace(stores, a1_words=tracked_a1, a1_commit=c1, a1_git_path=a1_rel, git_root=repo)
+    gen1 = repo / "fixture_sources.gen1.sqlite"
+    gen2 = repo / "fixture_sources.gen2.sqlite"
+    stores.sources_db.rename(gen1)
+    active_sources = repo / "fixture_sources_active.sqlite"
+    active_sources.symlink_to(gen1.name)
+
+    pinned = replace(stores, a1_words=tracked_a1, sources_db=active_sources, a1_commit=c1, a1_git_path=a1_rel, git_root=repo)
     rows, manifest = compute_draw(pinned, quotas=quotas, strata_quotas=sq, reading_per_group=1)
     assert manifest["stores"]["a1_words"]["commit"] == c1
+    assert manifest["stores"]["sources"]["generation"] == "fixture_sources.gen1.sqlite"
     w_path, d_path = write_draw(tmp_path / "out", rows, manifest)
 
-    # Later commit mutates a1-v9/words.json AND an unrelated table is added to sources.db.
+    # Later commit mutates a1-v9/words.json AND a new Sources generation adds an unrelated table and flips selector.
     tracked_a1.write_text(json.dumps({"rows": []}), encoding="utf-8")
     subprocess.run([*env_git, "add", a1_rel], check=True, timeout=30)
     subprocess.run([*env_git, "commit", "-q", "-m", "later a1 change"], check=True, timeout=30)
-    with sqlite3.connect(stores.sources_db) as con:
+    gen2.write_bytes(gen1.read_bytes())
+    with sqlite3.connect(gen2) as con:
         con.execute("CREATE TABLE puls_levels_future (word TEXT, level TEXT)")
         con.execute("INSERT INTO puls_levels_future VALUES ('мама', 'A1')")
+    active_sources.unlink()
+    active_sources.symlink_to(gen2.name)
 
-    # Passing current (unpinned) stores with git_root still verifies cleanly via draw.json's pinned commit.
-    current = replace(stores, a1_words=tracked_a1, git_root=repo)
+    # Passing current (unpinned) stores with git_root + switched generation still verifies cleanly.
+    current = replace(stores, a1_words=tracked_a1, sources_db=active_sources, git_root=repo)
     verified = verify_draw(current, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
     assert verified["stores"]["a1_words"]["commit"] == c1
+    assert verified["stores"]["sources"]["generation"] == "fixture_sources.gen1.sqlite"
 
 
 def test_non_headword_advp_compc_comps_excluded_without_ulif_headword(tmp_path: Path) -> None:

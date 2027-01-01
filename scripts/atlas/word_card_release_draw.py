@@ -158,6 +158,10 @@ def _canonical_json(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+def _opt_hash(text: str | None) -> str | None:
+    return None if text is None else hashlib.blake2b(text.encode(), digest_size=16).hexdigest()
+
+
 def _stem_re(word: str) -> re.Pattern[str]:
     stem = re.escape(word[: max(4, len(word) - 2)] if len(word) >= 5 else word)
     return re.compile(rf"(?<![а-яіїєґ]){stem}[а-яіїєґ'ʼ’]*", re.I)
@@ -262,7 +266,10 @@ def _read_a1_bytes(stores: StorePaths) -> bytes:
 
 def _load_stores(stores: StorePaths) -> dict[str, Any]:
     a1_raw = _read_a1_bytes(stores)
-    a1_rows: list[dict[str, Any]] = json.loads(a1_raw.decode())["rows"]
+    a1_obj = json.loads(a1_raw.decode())
+    if not isinstance(a1_obj, dict) or not isinstance(a1_obj.get("rows"), list):
+        raise DrawVerificationError("invalid_a1_words_shape")
+    a1_rows: list[dict[str, Any]] = a1_obj["rows"]
     a1_eids = {int(r["entry"]) for r in a1_rows if r.get("entry") is not None}
     h_vesum, h_sources, h_grac, h_uber = _MultisetHash(), _MultisetHash(), _MultisetHash(), _MultisetHash()
     entries: dict[int, list[Any]] = {}
@@ -276,8 +283,8 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         for eid, wf, wff, lem, lf, pos, tags, comment in vcon.execute(
             "SELECT entry_id, word_form, word_form_folded, lemma, lemma_folded, pos, tags, source_comment FROM forms_all"
         ):
+            h_vesum.add(_canonical_json([eid, wf, wff, lem, lf, pos, tags, comment]))
             c = comment or ""
-            h_vesum.add(f"{eid}\t{wf}\t{wff}\t{lem}\t{lf}\t{pos}\t{tags}\t{c}")
             if wf == lem:
                 prev = entries.get(eid)
                 if prev is None:
@@ -290,7 +297,7 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
 
         grac: dict[str, int] = {}
         for word, frq in gcon.execute("SELECT str, frq FROM items WHERE attr='lemma'"):
-            h_grac.add(f"{word}\t{frq}")
+            h_grac.add(_canonical_json([word, frq]))
             lf = _fold(word)
             grac[lf] = max(grac.get(lf, 0), int(frq))
 
@@ -300,8 +307,8 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             "SELECT id, normalized_query, canonical_headword, grammatical_label "
             "FROM ulif_dictua_entries WHERE status='ok' AND homonym_checked=1"
         ):
+            h_sources.add(_canonical_json(["ue", uid, nq, hw, gl]))
             hw_s, gl_s = hw or "", gl or ""
-            h_sources.add(f"ue\t{uid}\t{nq}\t{hw_s}\t{gl_s}")
             if gl_s in ("прізвище", "власна назва") or (hw_s and hw_s[0].isupper()):
                 continue
             q = _fold(nq)
@@ -348,7 +355,7 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             "FROM ulif_forms f JOIN ulif_dictua_entries e ON e.id = f.entry_id "
             "WHERE e.status='ok' AND e.homonym_checked=1 AND f.dual_stress_flag=1"
         ):
-            h_sources.add(f"uf\t{fid}\t{nq}\t{fs}\t{is_lem}\t{gl or ''}")
+            h_sources.add(_canonical_json(["uf", fid, nq, fs, is_lem, gl]))
             if gl in ("прізвище", "власна назва") or "-" in nq or " " in nq:
                 continue
             q, fs_n = _fold(nq), unicodedata.normalize("NFC", fs or "")
@@ -385,8 +392,8 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             "WHERE use_role='reference' AND sovietization_risk=0 "
             "AND dictionary_slug IN ('vts', 'davydov', 'linguistic_norm', 'khreshchatyk')"
         ):
+            h_sources.add(_canonical_json(["sm", rid, slug, nw, is_ru, _opt_hash(txt)]))
             t = txt or ""
-            h_sources.add(f"sm\t{rid}\t{slug}\t{nw}\t{is_ru}\t{hashlib.blake2b(t.encode(), digest_size=16).hexdigest()}")
             lf = _fold(nw)
             if slug == "vts":
                 head = t[:400]
@@ -423,8 +430,12 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             _scan_asp(lf, txt[:600], s20_asp_edges)
             if sj:
                 d = json.loads(sj)
+                if not isinstance(d, dict):
+                    raise DrawVerificationError("invalid_senses_json")
                 senses = d.get("senses") or []
-                defs = [re.sub(r"\s+", " ", (x.get("definition") or "").strip()) for x in senses if (x.get("definition") or "").strip()]
+                if not isinstance(senses, list):
+                    raise DrawVerificationError("invalid_senses_json")
+                defs = [re.sub(r"\s+", " ", (x.get("definition") or "").strip()) for x in senses if isinstance(x, dict) and (x.get("definition") or "").strip()]
                 row_meta = (len(senses), len(defs) != len(set(defs)), "//" in txt,
                             len(txt.strip()) < 160 or bool(d.get("cross_reference_target")), len(txt.strip()), tag_id)
                 if lf not in s20_meta or tag_id < s20_meta[lf][5]:
@@ -433,28 +444,26 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         for wid, key, txt in scon.execute(
             "SELECT wordid, normalized_lookup_key, article_text FROM sum20_articles WHERE COALESCE(quarantine_reason, '') = ''"
         ):
-            t = txt or ""
-            h_sources.add(f"s20\t{wid}\t{key}\t{hashlib.blake2b(t.encode(), digest_size=16).hexdigest()}")
-            _ingest_s20("sum20", wid, key, t, None)
+            h_sources.add(_canonical_json(["s20", wid, key, _opt_hash(txt)]))
+            _ingest_s20("sum20", wid, key, txt or "", None)
         for rid, key, txt, sj in scon.execute("SELECT id, normalized_lookup_key, article_text, senses_json FROM sum20_mirror_articles"):
-            t, sj_s = txt or "", sj or ""
-            h_sources.add(f"s20m\t{rid}\t{key}\t{hashlib.blake2b(f'{t}\0{sj_s}'.encode(), digest_size=16).hexdigest()}")
-            _ingest_s20("s20m", rid, key, t, sj)
+            h_sources.add(_canonical_json(["s20m", rid, key, _opt_hash(txt), _opt_hash(sj)]))
+            _ingest_s20("s20m", rid, key, txt or "", sj)
 
         grinchenko: dict[str, int] = {}
         for gid, w in scon.execute("SELECT id, word FROM grinchenko"):
-            h_sources.add(f"gr\t{gid}\t{w}")
+            h_sources.add(_canonical_json(["gr", gid, w]))
             lf = _fold(w)
             if lf not in grinchenko or int(gid) < grinchenko[lf]:
                 grinchenko[lf] = int(gid)
 
-        uagec_bad_raw: dict[int, list[tuple[str, str, int, str, str]]] = defaultdict(list)
-        uagec_std_raw: dict[int, list[tuple[str, str, int, str, str]]] = defaultdict(list)
+        uagec_bad_raw: dict[int, list[tuple[str, str, int, str | None, str]]] = defaultdict(list)
+        uagec_std_raw: dict[int, list[tuple[str, str, int, str | None, str]]] = defaultdict(list)
         for uid, err, corr, slang, doc_id in scon.execute(
             "SELECT id, error, correct, source_lang, doc_id FROM ua_gec_errors WHERE error_type='F/Calque'"
         ):
-            e_s, c_s, sl_s, d_s = (err or "").strip(), (corr or "").strip(), (slang or "").strip(), str(doc_id or "")
-            h_sources.add(f"ug\t{uid}\t{e_s}\t{c_s}\t{sl_s}\t{d_s}")
+            h_sources.add(_canonical_json(["ug", uid, err, corr, slang, doc_id]))
+            e_s, c_s, d_s = (err or "").strip(), (corr or "").strip(), str(doc_id or "")
             ef = _fold(e_s)
             if not c_s or not _CYR_TOK_RE.fullmatch(ef):
                 continue
@@ -465,17 +474,17 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
             if eid in excluded_form_eids:
                 continue
             ts = entries[eid][3]
-            rec = (e_s, c_s, int(uid), sl_s, d_s)
+            rec = (e_s, c_s, int(uid), slang, d_s)
             if _has_tag(ts, "bad") or _has_tag(ts, "subst"):
                 uagec_bad_raw[eid].append(rec)
             elif not _has_tag(ts, "obsc"):
                 uagec_std_raw[eid].append(rec)
 
-        def _pick_ru(recs: list[tuple[str, str, int, str, str]]) -> tuple[str, str, int, str, str]:
-            return min(recs, key=lambda r: (0 if r[3] == "ru" else 1, r))
+        def _pick_ru(recs: list[tuple[str, str, int, str | None, str]]) -> tuple[str, str, int, str | None, str]:
+            return min(recs, key=lambda r: (0 if r[3] == "ru" else 1, r[0], r[1], r[2], r[3] or "", r[4]))
 
-        # VESUM :bad/:subst + UA-GEC F/Calque (with >=1 source_lang='ru') are two independent witnesses (1+ doc);
-        # standard VESUM entries (rejects_use) require >=2 distinct UA-GEC docs AND >=1 source_lang='ru'.
+        # VESUM :bad/:subst + UA-GEC F/Calque (with >=1 raw source_lang='ru') are two independent witnesses (1+ doc);
+        # standard VESUM entries (rejects_use) require >=2 distinct UA-GEC docs AND >=1 raw source_lang='ru'.
         uagec_bad_ev = {
             eid: _pick_ru(recs) for eid, recs in uagec_bad_raw.items() if any(r[3] == "ru" for r in recs)
         }
@@ -496,7 +505,7 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
 
         anna_edges: dict[str, set[str]] = defaultdict(set)
         for num, txt in scon.execute("SELECT section_number, full_text FROM textbook_sections WHERE source_file=?", (ANNA_SOURCE,)):
-            h_sources.add(f"an\t{num}\t{hashlib.blake2b((txt or '').encode(), digest_size=16).hexdigest()}")
+            h_sources.add(_canonical_json(["an", num, _opt_hash(txt)]))
             parsed = parse_anna_header(int(num), txt)
             for imp in parsed["imperf"]:
                 for pf in parsed["perf"]:
@@ -511,8 +520,8 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         for row in reader:
             if len(row) < 3:
                 continue
+            h_uber.add(_canonical_json([row[0], row[2]]))
             lem, cnt_s = row[0].lower(), row[2]
-            h_uber.add(f"{lem}\t{cnt_s}")
             if lem in std_lemmas and (cnt := int(cnt_s)) > uber.get(lem, 0):
                 uber[lem] = cnt
 
@@ -523,11 +532,11 @@ def _load_stores(stores: StorePaths) -> dict[str, Any]:
         "biasp_lemmas": biasp_lemmas, "ulif_dual_lemma": ulif_dual_lemma, "ulif_dual_infl": ulif_dual_infl,
         "editorial_ev": editorial_ev,
         "excluded_form_by_tag": excluded_form_by_tag,
-        "ed_excluded_lemmas": (ed_recommended | ed_ambiguous) - set(editorial_ev),
+        "ed_excluded_lemmas": ed_recommended | ed_ambiguous,
         "ri_excluded": {
-            "ambiguous_editorial": len((ed_ambiguous - set(editorial_ev) - ed_recommended) & set(nonprop_by_lf)),
+            "ambiguous_editorial": len((ed_ambiguous - ed_recommended) & set(nonprop_by_lf)),
             "no_ru_uagec": uagec_no_ru_count,
-            "recommended_editorial": len((ed_recommended - set(editorial_ev)) & set(nonprop_by_lf)),
+            "recommended_editorial": len(ed_recommended & set(nonprop_by_lf)),
             "single_doc_uagec": uagec_single_doc_count,
         },
         "uagec_bad_ev": uagec_bad_ev, "uagec_rep_ev": uagec_rep_ev, "vts_hist_ist": vts_hist_ist,
@@ -575,6 +584,8 @@ def _compute_draw_with_edges(
     all_ri_cands: set[int] = set()
     ed_excluded: set[str] = data["ed_excluded_lemmas"]
     for lf, (slug, rid, passage) in sorted(data["editorial_ev"].items()):
+        if lf in ed_excluded:
+            continue
         for eid in data["nonprop_by_lf"].get(lf, []):
             if not _has_tag(entries[eid][3], "obsc"):
                 all_ri_cands.add(eid)
@@ -1009,7 +1020,14 @@ def verify_draw(
     """Verify frozen draw.json + words.jsonl against live stores, quotas, and invariants."""
     if not draw_path.exists() or not words_path.exists():
         raise DrawVerificationError("missing_draw_artifact")
-    manifest: dict[str, Any] = json.loads(draw_path.read_text(encoding="utf-8"))
+    manifest: Any = json.loads(draw_path.read_text(encoding="utf-8"))
+    if (
+        not isinstance(manifest, dict)
+        or not isinstance(manifest.get("stores"), dict)
+        or not isinstance(manifest.get("seeds"), dict)
+        or not isinstance(manifest.get("totals"), dict)
+    ):
+        raise DrawVerificationError("invalid_manifest_shape")
     words_bytes = words_path.read_bytes()
     if manifest.get("words_jsonl_sha256") != hashlib.sha256(words_bytes).hexdigest():
         raise DrawVerificationError("words_digest_mismatch")
@@ -1018,7 +1036,9 @@ def verify_draw(
     if manifest.get("quotas") != exp_q or manifest.get("strata_quotas") != exp_sq:
         raise DrawVerificationError("quota_changed")
 
-    a1_meta = (manifest.get("stores") or {}).get("a1_words") or {}
+    stores_meta: dict[str, Any] = manifest["stores"]
+    a1_meta_raw = stores_meta.get("a1_words")
+    a1_meta: dict[str, Any] = a1_meta_raw if isinstance(a1_meta_raw, dict) else {}
     verify_stores = stores
     if a1_meta.get("commit") and a1_meta.get("path"):
         verify_stores = replace(
@@ -1034,11 +1054,16 @@ def verify_draw(
         draw_seed=int(seeds["draw"]), read_seed=int(seeds["reading"]),
         eval_seed=int(seeds["eval_split"]), reading_per_group=reading_per_group,
     )
-    if manifest.get("stores") != recomputed_manifest["stores"]:
+    # Preserve the draw-time Sources generation filename as provenance while strictly verifying queried content digests.
+    recomputed_cmp: dict[str, Any] = json.loads(_canonical_json(recomputed_manifest))
+    src_meta = stores_meta.get("sources")
+    if isinstance(src_meta, dict) and isinstance(src_meta.get("generation"), str):
+        recomputed_cmp["stores"]["sources"]["generation"] = src_meta["generation"]
+    if stores_meta != recomputed_cmp["stores"]:
         raise DrawVerificationError("store_changed")
     if words_bytes != "".join(_canonical_json(r) + "\n" for r in recomputed_rows).encode():
         raise DrawVerificationError("words_content_mismatch")
-    if manifest != recomputed_manifest:
+    if manifest != recomputed_cmp:
         raise DrawVerificationError("manifest_mismatch")
 
     rows = [json.loads(line) for line in words_bytes.decode().split("\n") if line]

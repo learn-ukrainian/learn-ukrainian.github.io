@@ -35,11 +35,11 @@
     "complex_meanings": {
       "drawn": 1000,
       "eligible": 55243,
-      "eval_count": 200,
+      "eval_count": 201,
       "for_reading": 60,
       "missing": 0,
       "quota": 1000,
-      "train_count": 800
+      "train_count": 799
     },
     "general_vocabulary": {
       "drawn": 1085,
@@ -71,11 +71,11 @@
     "russian_interference": {
       "drawn": 800,
       "eligible": 174724,
-      "eval_count": 145,
+      "eval_count": 144,
       "for_reading": 60,
       "missing": 0,
       "quota": 800,
-      "train_count": 655
+      "train_count": 656
     },
     "stress_variation": {
       "drawn": 600,
@@ -100,7 +100,7 @@
     "stress_variation": 600
   },
   "russian_interference_excluded": {
-    "ambiguous_editorial": 203,
+    "ambiguous_editorial": 204,
     "no_ru_uagec": 119,
     "recommended_editorial": 1,
     "single_doc_uagec": 320
@@ -118,17 +118,17 @@
       "sha256": "9136885354f0b69f3f810c1796101d97fd2a3cdf9f6b0a5c5a1f38500b47d0a8"
     },
     "grac_frequency": {
-      "sha256": "be5bc1ce986c6f58be5c59c478a1f39174f868816c483909829a8610971911ce"
+      "sha256": "ab0989c9650c7aff0fd68a8be426aec21329760ad752e5195acd955a1c665317"
     },
     "sources": {
       "generation": "sources.20261219T173955Z-db66648454b9",
-      "sha256": "9f979dd4e2dd0e28ec982d1c1ed95876a8b5e199c1a502407770a49eb8b3bbed"
+      "sha256": "7c1002086d562d2f016bdc45961059a373e62c314f71f5af8c16724e842b1a01"
     },
     "ubertext_freq": {
-      "sha256": "101ccca679e4ee2b0e10deae11f35faac11bf48cefe219684923df10bc6f1745"
+      "sha256": "85964bb09894d1656841e15a1b97e59e3ab90eb2a319af029b9a95547f25a796"
     },
     "vesum": {
-      "sha256": "1a5b6cb06dc730fb51e2737f4a8568184ea368b7c2a47721bc31eca32404b755"
+      "sha256": "a68b360d1e45d1b32bf1dbedff39b73a483b6a8f6531e848551d951d8e2cf539"
     }
   },
   "strata_quotas": {
@@ -222,5 +222,5 @@
     "quota": 8000,
     "train": 6400
   },
-  "words_jsonl_sha256": "bab05a2ce89c770208f6b12224eff52a7369b5699802da8556006ed7d61e8aed"
+  "words_jsonl_sha256": "10b63a56d15b816fc7b8113e6dd6a88676b0a08d15845a3f1ba0b3e66d6a7da9"
 }
