@@ -1,0 +1,305 @@
+"""Tests for deterministic Release 1 draw and tamper checks (#14568)."""
+
+from __future__ import annotations
+
+import json
+import lzma
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from scripts.atlas.word_card_release_draw import (
+    DrawVerificationError,
+    StorePaths,
+    compute_draw,
+    verify_draw,
+    write_draw,
+)
+
+
+def _mini_quotas() -> tuple[dict[str, int], dict[str, dict[str, int]]]:
+    sq = {
+        "a1": {"word": 2, "phrase": 0, "name": 0},
+        "russian_interference": {
+            "candidate_editorial_use": 1, "candidate_uagec_bad_word": 1,
+            "candidate_uagec_repeated_use": 1, "candidate_vesum_bad_adjp": 1,
+            "control_matched_editorial_use": 1, "control_matched_uagec_bad_word": 1,
+            "control_matched_uagec_repeated_use": 1, "control_matched_vesum_bad_adjp": 1,
+        },
+        "stress_variation": {
+            "vesum_declared_doublet": 1, "ulif_lemma_doublet": 1,
+            "ulif_inflected_doublet": 0, "competing_stress_entries": 0,
+        },
+        "historical": {
+            "historical_ist": 1, "arch_modern_overlap": 0, "obsolete_grinchenko_1907": 0,
+            "obsolete_dict_zast": 0, "vesum_arch": 1,
+        },
+        "homonyms": {
+            "cross_pos_hub": 2, "same_pos_diff_paradigm_diff_stress": 0,
+            "same_pos_diff_paradigm_same_stress": 0, "same_paradigm_diff_stress_ulif": 0,
+            "same_paradigm_same_stress_ulif": 1,
+        },
+        "aspect": {
+            "paired_1to1": 2, "reciprocal_reflexive_pair": 0, "one_to_many": 0,
+            "disputed_link": 0, "biaspectual": 1, "missing_partner": 0,
+        },
+        "ambiguous_forms": {
+            "lemma_collision_3plus": 0, "lemma_collision_2": 2,
+            "inflected_shared_3plus": 0, "inflected_shared_2": 0,
+        },
+        "complex_meanings": {
+            "repeated_definitions": 0, "polysemy_8plus": 0, "conflicting_inventories": 0,
+            "polysemy_4to7": 1, "submeanings": 1, "thin_or_xref": 0,
+        },
+        "general_vocabulary": {
+            "noun_high_freq": 1, "noun_mid_freq": 0, "noun_rare": 1, "noun_missing_freq": 0,
+            "verb_high_freq": 0, "verb_mid_freq": 0, "verb_rare": 0, "verb_missing_freq": 0,
+            "adj_high_freq": 0, "adj_mid_freq": 0, "adj_rare": 0, "adj_missing_freq": 0,
+            "adv_high_freq": 0, "adv_mid_freq": 0, "adv_rare": 0, "adv_missing_freq": 0,
+            "other_high_freq": 0, "other_mid_freq": 0, "other_rare": 0, "other_missing_freq": 0,
+        },
+    }
+    return {g: sum(v.values()) for g, v in sq.items()}, sq
+
+
+def _build_stores(root: Path, *, reverse_rows: bool = False) -> StorePaths:
+    root.mkdir(parents=True, exist_ok=True)
+    order = (lambda seq: list(reversed(seq))) if reverse_rows else (lambda seq: list(seq))
+
+    a1 = {
+        "rows": [
+            {"card_id": "wc_a1_00000001", "word": "мама", "pos": "noun", "entry": 1, "kind": "word"},
+            {"card_id": "wc_a1_00000002", "word": "маму", "pos": "noun", "entry": 1, "kind": "word", "form_of": "wc_a1_00000001"},
+        ]
+    }
+    a1_path = root / "words.json"
+    a1_path.write_text(json.dumps(a1, ensure_ascii=False), encoding="utf-8")
+
+    # VESUM rows: (entry_id, word_form, word_form_folded, lemma, lemma_folded, pos, tags, source_comment)
+    vesum_rows = [
+        (1, "мама", "мама", "мама", "мама", "noun", "noun:anim:f:v_naz", None),
+        (1, "маму", "маму", "мама", "мама", "noun", "noun:anim:f:v_zna", None),
+        # Russian interference candidates: editorial rejects_use, ua_gec :bad, ua_gec >=2 docs, vesum adjp:actv:bad
+        (10, "знаходитися", "знаходитися", "знаходитися", "знаходитися", "verb", "verb:imperf:inf", None),
+        (11, "охотно", "охотно", "охотно", "охотно", "adv", "adv:bad", None),
+        (12, "діючий", "діючий", "діючий", "діючий", "adj", "adj:m:v_naz:adjp:actv:imperf:bad", None),
+        (13, "вірно", "вірно", "вірно", "вірно", "adv", "adv", None),
+        # Editorial recommended (may be control, never candidate), editorial ambiguous, and single-doc UA-GEC
+        (14, "вантажівка", "вантажівка", "вантажівка", "вантажівка", "noun", "noun:inanim:f:v_naz", None),
+        (15, "башта", "башта", "башта", "башта", "noun", "noun:inanim:f:v_naz", None),
+        (16, "ніякий", "ніякий", "ніякий", "ніякий", "adj", "adj:m:v_naz", None),
+        # Stress variation
+        (20, "броня", "броня", "броня", "броня", "noun", "noun:inanim:f:v_naz", "xv2 броня́; бро́ня"),
+        (21, "помилка", "помилка", "помилка", "помилка", "noun", "noun:inanim:f:v_naz", None),
+        # Historical
+        (30, "боярин", "боярин", "боярин", "боярин", "noun", "noun:anim:m:v_naz", None),
+        (31, "ректи", "ректи", "ректи", "ректи", "verb", "verb:imperf:inf:arch", None),
+        # Homonyms (cross-POS hub + ULIF-only homonym)
+        (40, "поза", "поза", "поза", "поза", "noun", "noun:inanim:f:v_naz", None),
+        (41, "поза", "поза", "поза", "поза", "prep", "prep", None),
+        (42, "ключ", "ключ", "ключ", "ключ", "noun", "noun:inanim:m:v_naz", None),
+        # Aspect (paired_1to1 + biaspectual)
+        (50, "писати", "писати", "писати", "писати", "verb", "verb:imperf:inf", None),
+        (51, "написати", "написати", "написати", "написати", "verb", "verb:perf:inf", None),
+        (52, "атакувати", "атакувати", "атакувати", "атакувати", "verb", "verb:imperf:inf", None),
+        # Ambiguous forms (lemma collision: 2 distinct entries share "мати")
+        (60, "мати", "мати", "мати", "мати", "noun", "noun:anim:f:v_naz", None),
+        (61, "мати", "мати", "мати", "мати", "verb", "verb:imperf:inf", None),
+        # Complex meanings
+        (70, "голова", "голова", "голова", "голова", "noun", "noun:inanim:f:v_naz", None),
+        (71, "пень", "пень", "пень", "пень", "noun", "noun:inanim:m:v_naz", None),
+        # Matched controls + general vocabulary + forbidden SUM-11 bait
+        (80, "вежа", "вежа", "вежа", "вежа", "noun", "noun:inanim:f:v_naz", None),
+        (81, "вгору", "вгору", "вгору", "вгору", "adv", "adv", None),
+        (82, "чинний", "чинний", "чинний", "чинний", "adj", "adj:m:v_naz", None),
+        (83, "жити", "жити", "жити", "жити", "verb", "verb:imperf:inf", None),
+        (84, "правильно", "правильно", "правильно", "правильно", "adv", "adv", None),
+        (90, "місто", "місто", "місто", "місто", "noun", "noun:inanim:n:v_naz", None),
+        (91, "криниця", "криниця", "криниця", "криниця", "noun", "noun:inanim:f:v_naz", None),
+        (99, "совєтбаїт", "совєтбаїт", "совєтбаїт", "совєтбаїт", "noun", "noun:inanim:m:v_naz", None),
+    ]
+    vesum_db = root / "vesum.db"
+    with sqlite3.connect(vesum_db) as con:
+        con.execute(
+            "CREATE TABLE forms_all (entry_id INTEGER, word_form TEXT, word_form_folded TEXT, "
+            "lemma TEXT, lemma_folded TEXT, pos TEXT, tags TEXT, source_comment TEXT)"
+        )
+        con.executemany("INSERT INTO forms_all VALUES (?,?,?,?,?,?,?,?)", order(vesum_rows))
+
+    sources_db = root / "sources.db"
+    with sqlite3.connect(sources_db) as con:
+        con.executescript(
+            """
+            CREATE TABLE ulif_dictua_entries (id INTEGER, normalized_query TEXT, canonical_headword TEXT, grammatical_label TEXT, status TEXT, homonym_checked INTEGER);
+            CREATE TABLE ulif_forms (id INTEGER, entry_id INTEGER, form_stressed TEXT, is_lemma INTEGER, dual_stress_flag INTEGER);
+            CREATE TABLE slovnyk_me_entries (id INTEGER, dictionary_slug TEXT, normalized_word TEXT, is_russianism INTEGER, text TEXT, use_role TEXT, sovietization_risk INTEGER);
+            CREATE TABLE sum20_articles (wordid INTEGER, normalized_lookup_key TEXT, article_text TEXT, quarantine_reason TEXT);
+            CREATE TABLE sum20_mirror_articles (id INTEGER, normalized_lookup_key TEXT, article_text TEXT, senses_json TEXT);
+            CREATE TABLE grinchenko (id INTEGER, word TEXT);
+            CREATE TABLE ua_gec_errors (id INTEGER, error TEXT, correct TEXT, error_type TEXT, source_lang TEXT, doc_id TEXT);
+            CREATE TABLE textbook_sections (section_number TEXT, source_file TEXT, full_text TEXT);
+            CREATE TABLE sum11 (id INTEGER, word TEXT, definition TEXT);
+            """
+        )
+        con.executemany(
+            "INSERT INTO ulif_dictua_entries VALUES (?,?,?,?,?,?)",
+            order([
+                (1, "помилка", "по́ми́лка", "іменник жіночого роду", "ok", 1),
+                (2, "ключ", "ключ", "іменник чоловічого роду", "ok", 1),
+                (3, "ключ", "ключ", "іменник чоловічого роду", "ok", 1),
+                (4, "атакувати", "атакува́ти", "дієслово недоконаного і доконаного виду", "ok", 1),
+                (5, "вежа", "ве́жа", "іменник жіночого роду", "ok", 1),
+                (6, "вгору", "вго́ру", "прислівник", "ok", 1),
+                (7, "чинний", "чи́нний", "прикметник", "ok", 1),
+                (8, "місто", "мі́сто", "іменник середнього роду", "ok", 1),
+                (9, "криниця", "крини́ця", "іменник жіночого роду", "ok", 1),
+                (10, "жити", "жи́ти", "дієслово недоконаного виду", "ok", 1),
+                (11, "правильно", "пра́вильно", "прислівник", "ok", 1),
+                (12, "вантажівка", "вантажі́вка", "іменник жіночого роду", "ok", 1),
+            ]),
+        )
+        con.executemany("INSERT INTO ulif_forms VALUES (?,?,?,?,?)", order([(1, 1, "по́ми́лка", 1, 1)]))
+        con.executemany(
+            "INSERT INTO slovnyk_me_entries VALUES (?,?,?,?,?,?,?)",
+            order([
+                (101, "khreshchatyk", "знаходитися", 0, "Тепер докладніше про неправильне використання дієслова знаходитися у російських кальках.", "reference", 0),
+                (102, "davydov", "совєтбаїт", 1, "неправильне використання слова совєтбаїт", "reference", 1),
+                (105, "linguistic_norm", "вантажівка", 1, "Вантажівка — правильна форма (непр. грузовик).", "reference", 0),
+                (106, "davydov", "башта", 1, "Обидва слова відповідають російському іменнику башня.", "reference", 0),
+                (103, "vts", "боярин", 0, "боя́рин, ч., іст. Великий феодал.", "reference", 0),
+                (104, "vts", "писати", 0, "писа́ти, недок., написа́ти, док.", "reference", 0),
+            ]),
+        )
+        con.executemany("INSERT INTO sum11 VALUES (?,?,?)", order([(1, "совєтбаїт", "радянський приклад")]))
+        con.executemany(
+            "INSERT INTO sum20_mirror_articles VALUES (?,?,?,?)",
+            order([
+                (201, "голова", "1. Частина тіла. 2. Розум. 3. Керівник. 4. Одиниця ліку.", json.dumps({"senses": [{"definition": f"d{i}"} for i in range(4)]})),
+                (202, "пень", "1. Частина стовбура // Переносно: некмітлива людина.", json.dumps({"senses": [{"definition": "Частина стовбура"}]})),
+            ]),
+        )
+        con.executemany(
+            "INSERT INTO ua_gec_errors VALUES (?,?,?,?,?,?)",
+            order([
+                (301, "охотно", "охоче", "F/Calque", "ru", "doc1"),
+                (302, "вірно", "правильно", "F/Calque", "ru", "doc1"),
+                (303, "вірно", "правильно", "F/Calque", "ru", "doc2"),
+                (304, "ніякий", "жодний", "F/Calque", "ru", "doc3"),
+            ]),
+        )
+
+    grac_db = root / "grac_frequency.db"
+    with sqlite3.connect(grac_db) as con:
+        con.execute("CREATE TABLE items (attr TEXT, str TEXT, frq INTEGER)")
+        con.executemany("INSERT INTO items VALUES (?,?,?)", order([("lemma", "місто", 25000), ("lemma", "башта", 1500)]))
+
+    uber_xz = root / "ubertext_freq.csv.xz"
+    ub_lines = ["місто,NOUN,60000", "криниця,NOUN,42", "вежа,NOUN,2000"]
+    with lzma.open(uber_xz, "wt", encoding="utf-8") as stream:
+        stream.write("lemma,pos,count\n" + "\n".join(order(ub_lines)) + "\n")
+
+    return StorePaths(a1_words=a1_path, vesum_db=vesum_db, sources_db=sources_db, grac_db=grac_db, ubertext_xz=uber_xz)
+
+
+def test_reproducible_bytes_and_row_order_invariance(tmp_path: Path) -> None:
+    """Defect class: non-deterministic draw or SQLite/CSV row-order sensitivity (AC-02)."""
+    quotas, sq = _mini_quotas()
+    stores_a = _build_stores(tmp_path / "a", reverse_rows=False)
+    stores_b = _build_stores(tmp_path / "b", reverse_rows=True)
+
+    rows1, man1 = compute_draw(stores_a, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    rows2, man2 = compute_draw(stores_a, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    rows_rev, man_rev = compute_draw(stores_b, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+
+    w1, d1 = write_draw(tmp_path / "out1", rows1, man1)
+    w2, d2 = write_draw(tmp_path / "out2", rows2, man2)
+    wr, dr = write_draw(tmp_path / "out_rev", rows_rev, man_rev)
+    assert w1.read_bytes() == w2.read_bytes() == wr.read_bytes()
+    assert d1.read_bytes() == d2.read_bytes() == dr.read_bytes()
+
+
+def test_no_duplicates_and_no_split_aspect_or_spelling_families(tmp_path: Path) -> None:
+    """Defect class: duplicate words or split aspect/spelling families across train and eval (AC-03)."""
+    quotas, sq = _mini_quotas()
+    stores = _build_stores(tmp_path / "s")
+    rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+
+    assert manifest["totals"]["drawn"] == sum(quotas.values())
+    assert manifest["totals"]["missing"] == 0
+    assert len({r["id"] for r in rows}) == len(rows)
+
+    by_spelling: dict[str, list[dict]] = {}
+    for r in rows:
+        by_spelling.setdefault(r["spelling"].lower(), []).append(r)
+    for sp, group_rows in by_spelling.items():
+        assert len({r["split"] for r in group_rows}) == 1, f"spelling {sp} split across train/eval"
+    assert by_spelling["писати"][0]["split"] == by_spelling["написати"][0]["split"]
+    assert by_spelling["мама"][0]["split"] == by_spelling["маму"][0]["split"]
+    assert len(by_spelling["поза"]) == 2
+    assert by_spelling["поза"][0]["family"] == by_spelling["поза"][1]["family"]
+
+
+def test_russian_interference_evidence_and_no_sum11(tmp_path: Path) -> None:
+    """Defect class: missing Russian-interference evidence_kind, recommended/ambiguous leakage, or SUM-11 bait (AC-04)."""
+    quotas, sq = _mini_quotas()
+    # Request 2 editorial candidates when only 1 rejected + 1 sovietized + 1 recommended + 1 ambiguous exist:
+    # open slot must stay unfilled rather than admit recommended, ambiguous, or sovietization_risk=1 rows.
+    sq["russian_interference"]["candidate_editorial_use"] = 2
+    quotas["russian_interference"] += 1
+    stores = _build_stores(tmp_path / "s")
+    rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+
+    cands = [r for r in rows if r["group"] == "russian_interference" and r["stratum"].startswith("candidate_")]
+    assert len(cands) == 4
+    by_sp = {r["spelling"]: r for r in cands}
+    assert by_sp["знаходитися"]["evidence_kind"] == "rejects_use"
+    assert by_sp["вірно"]["evidence_kind"] == "rejects_use"
+    assert by_sp["охотно"]["evidence_kind"] == "rejects_word"
+    assert by_sp["діючий"]["evidence_kind"] == "rejects_word"
+    assert all(r["mark"] and "sum11" not in r["mark"].lower() for r in cands)
+    assert not ({"совєтбаїт", "вантажівка", "башта", "ніякий"} & set(by_sp))
+    assert manifest["russian_interference_excluded"] == {
+        "ambiguous_editorial": 1,
+        "recommended_editorial": 1,
+        "single_doc_uagec": 1,
+    }
+
+
+def test_verify_fails_on_changed_store(tmp_path: Path) -> None:
+    """Defect class: silent store modification passing list verification (AC-05)."""
+    quotas, sq = _mini_quotas()
+    stores = _build_stores(tmp_path / "s")
+    rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    w_path, d_path = write_draw(tmp_path / "out", rows, manifest)
+    verify_draw(stores, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
+
+    with sqlite3.connect(stores.grac_db) as con:
+        con.execute("UPDATE items SET frq = 99999 WHERE str = 'башта'")
+    with pytest.raises(DrawVerificationError, match="store_changed"):
+        verify_draw(stores, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)
+
+
+def test_verify_fails_on_changed_quota(tmp_path: Path) -> None:
+    """Defect class: silent quota change passing list verification (AC-05)."""
+    quotas, sq = _mini_quotas()
+    stores = _build_stores(tmp_path / "s")
+    rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    w_path, d_path = write_draw(tmp_path / "out", rows, manifest)
+
+    altered = {**quotas, "historical": quotas["historical"] + 1}
+    with pytest.raises(DrawVerificationError, match="quota_changed"):
+        verify_draw(stores, d_path, w_path, expected_quotas=altered, expected_strata_quotas=sq, reading_per_group=1)
+
+
+def test_verify_fails_on_removed_word(tmp_path: Path) -> None:
+    """Defect class: silent word removal from words.jsonl passing verification (AC-05)."""
+    quotas, sq = _mini_quotas()
+    stores = _build_stores(tmp_path / "s")
+    rows, manifest = compute_draw(stores, quotas=quotas, strata_quotas=sq, reading_per_group=1)
+    w_path, d_path = write_draw(tmp_path / "out", rows, manifest)
+
+    trimmed = "\n".join(w_path.read_text(encoding="utf-8").splitlines()[:-1]) + "\n"
+    w_path.write_text(trimmed, encoding="utf-8")
+    with pytest.raises(DrawVerificationError, match="words_digest_mismatch"):
+        verify_draw(stores, d_path, w_path, expected_quotas=quotas, expected_strata_quotas=sq, reading_per_group=1)

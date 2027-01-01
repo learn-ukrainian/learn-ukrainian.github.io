@@ -1,0 +1,218 @@
+{
+  "groups": {
+    "a1": {
+      "drawn": 1514,
+      "eligible": 1514,
+      "eval_count": 310,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 1514,
+      "train_count": 1204
+    },
+    "ambiguous_forms": {
+      "drawn": 700,
+      "eligible": 53930,
+      "eval_count": 158,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 700,
+      "train_count": 542
+    },
+    "aspect": {
+      "drawn": 1000,
+      "eligible": 39766,
+      "eval_count": 192,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 1000,
+      "train_count": 808
+    },
+    "complex_meanings": {
+      "drawn": 1000,
+      "eligible": 55244,
+      "eval_count": 201,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 1000,
+      "train_count": 799
+    },
+    "general_vocabulary": {
+      "drawn": 1086,
+      "eligible": 363744,
+      "eval_count": 221,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 1086,
+      "train_count": 865
+    },
+    "historical": {
+      "drawn": 400,
+      "eligible": 14674,
+      "eval_count": 88,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 400,
+      "train_count": 312
+    },
+    "homonyms": {
+      "drawn": 900,
+      "eligible": 20382,
+      "eval_count": 178,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 900,
+      "train_count": 722
+    },
+    "russian_interference": {
+      "drawn": 800,
+      "eligible": 174966,
+      "eval_count": 131,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 800,
+      "train_count": 669
+    },
+    "stress_variation": {
+      "drawn": 600,
+      "eligible": 3835,
+      "eval_count": 121,
+      "for_reading": 60,
+      "missing": 0,
+      "quota": 600,
+      "train_count": 479
+    }
+  },
+  "issue": 14568,
+  "quotas": {
+    "a1": 1514,
+    "ambiguous_forms": 700,
+    "aspect": 1000,
+    "complex_meanings": 1000,
+    "general_vocabulary": 1086,
+    "historical": 400,
+    "homonyms": 900,
+    "russian_interference": 800,
+    "stress_variation": 600
+  },
+  "russian_interference_excluded": {
+    "ambiguous_editorial": 203,
+    "recommended_editorial": 1,
+    "single_doc_uagec": 327
+  },
+  "schema": "release-1-draw.v1",
+  "seeds": {
+    "draw": 14568,
+    "eval_split": 1456802,
+    "reading": 1456801
+  },
+  "stores": {
+    "a1_words": {
+      "sha256": "ef36a3bf5b4c3f27538c0c385bbd0d0c2d269bf57ed9bdf87a04a52edec3e060"
+    },
+    "grac_frequency": {
+      "sha256": "be5bc1ce986c6f58be5c59c478a1f39174f868816c483909829a8610971911ce"
+    },
+    "sources": {
+      "generation": "sources.20261219T173955Z-db66648454b9",
+      "sha256": "2ca6f629f0e474fb67ac460a30c3544727ffa5722139e4ca0f5f195e5f30b48a"
+    },
+    "ubertext_freq": {
+      "sha256": "101ccca679e4ee2b0e10deae11f35faac11bf48cefe219684923df10bc6f1745"
+    },
+    "vesum": {
+      "sha256": "7de379392e28dca4f81a66b60d669b5ffd655d31530b2c566b696a98f63c046d"
+    }
+  },
+  "strata_quotas": {
+    "a1": {
+      "name": 57,
+      "phrase": 190,
+      "word": 1267
+    },
+    "ambiguous_forms": {
+      "inflected_shared_2": 200,
+      "inflected_shared_3plus": 150,
+      "lemma_collision_2": 200,
+      "lemma_collision_3plus": 150
+    },
+    "aspect": {
+      "biaspectual": 100,
+      "disputed_link": 160,
+      "missing_partner": 100,
+      "one_to_many": 140,
+      "paired_1to1": 320,
+      "reciprocal_reflexive_pair": 180
+    },
+    "complex_meanings": {
+      "conflicting_inventories": 200,
+      "polysemy_4to7": 220,
+      "polysemy_8plus": 174,
+      "repeated_definitions": 6,
+      "submeanings": 220,
+      "thin_or_xref": 180
+    },
+    "general_vocabulary": {
+      "adj_high_freq": 60,
+      "adj_mid_freq": 60,
+      "adj_missing_freq": 60,
+      "adj_rare": 60,
+      "adv_high_freq": 35,
+      "adv_mid_freq": 35,
+      "adv_missing_freq": 35,
+      "adv_rare": 35,
+      "noun_high_freq": 90,
+      "noun_mid_freq": 90,
+      "noun_missing_freq": 90,
+      "noun_rare": 90,
+      "other_high_freq": 32,
+      "other_mid_freq": 32,
+      "other_missing_freq": 31,
+      "other_rare": 31,
+      "verb_high_freq": 55,
+      "verb_mid_freq": 55,
+      "verb_missing_freq": 55,
+      "verb_rare": 55
+    },
+    "historical": {
+      "arch_modern_overlap": 80,
+      "historical_ist": 100,
+      "obsolete_dict_zast": 70,
+      "obsolete_grinchenko_1907": 80,
+      "vesum_arch": 70
+    },
+    "homonyms": {
+      "cross_pos_hub": 220,
+      "same_paradigm_diff_stress_ulif": 160,
+      "same_paradigm_same_stress_ulif": 180,
+      "same_pos_diff_paradigm_diff_stress": 160,
+      "same_pos_diff_paradigm_same_stress": 180
+    },
+    "russian_interference": {
+      "candidate_editorial_use": 8,
+      "candidate_uagec_bad_word": 140,
+      "candidate_uagec_repeated_use": 80,
+      "candidate_vesum_bad_adjp": 172,
+      "control_matched_editorial_use": 8,
+      "control_matched_uagec_bad_word": 140,
+      "control_matched_uagec_repeated_use": 80,
+      "control_matched_vesum_bad_adjp": 172
+    },
+    "stress_variation": {
+      "competing_stress_entries": 250,
+      "ulif_inflected_doublet": 100,
+      "ulif_lemma_doublet": 200,
+      "vesum_declared_doublet": 50
+    }
+  },
+  "totals": {
+    "drawn": 8000,
+    "eval": 1600,
+    "eval_share": 0.2,
+    "families": 6729,
+    "for_reading": 540,
+    "missing": 0,
+    "quota": 8000,
+    "train": 6400
+  },
+  "words_jsonl_sha256": "a0275939aa8dfb1489d858baf6c172796c08a251206c3552f16b83d5f1b4f1d4"
+}
