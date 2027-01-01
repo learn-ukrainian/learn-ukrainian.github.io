@@ -316,7 +316,7 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
             },
             {
                 "id": "curriculum/l2-uk-en/a1-v1/mod-2/vocabulary.yaml#/1",
-                "key": "замок",
+                "key": "мука",
                 "mapping": {
                     "kind": "ambiguous",
                     "resolution": "ambiguous",
@@ -324,7 +324,7 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
                     "pos": None,
                     "candidates": [10, 11],
                 },
-                "source": {"word": "замок", "pos": "noun"},
+                "source": {"word": "мука", "pos": "noun"},
             },
             {
                 "id": "curriculum/l2-uk-en/a1-v1/mod-45/vocabulary.yaml#/0",
@@ -423,15 +423,15 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
 
     doc1 = words.write_word_list(tmp_path)
     by_word = {row["word"]: row for row in doc1["rows"]}
-    assert set(by_word) == {"ім'я", "замок", "кіт", "Штати", "Новий рік", "Великдень"}
+    assert set(by_word) == {"ім'я", "мука", "кіт", "Штати", "Новий рік", "Великдень"}
     assert "передо" not in by_word
     assert doc1["counts"]["left_out_old_module_45"] == 1
     assert doc1["left_out_old_module_45"] == ["відтоді"]
     assert by_word["кіт"]["card_id"] == "wc_000000000001"
     assert by_word["кіт"]["lesson"] == 1
     assert by_word["ім'я"]["lesson"] == 1
-    assert by_word["замок"]["entry"] is None
-    assert by_word["замок"]["reason"] == "several_dictionary_entries"
+    assert by_word["мука"]["entry"] is None
+    assert by_word["мука"]["reason"] == "several_dictionary_entries"
     assert by_word["Штати"]["kind"] == "name"
     assert by_word["Новий рік"]["kind"] == "phrase"
     assert by_word["Великдень"]["kind"] == "word" and by_word["Великдень"]["entry"] == 37660
@@ -521,6 +521,23 @@ def test_committed_words_json_matches_git_inputs_and_preserves_selection_ids() -
         if not c["a1_view"]
     }
     assert not (non_a1_homonyms & set(card_ids))
+
+
+def test_zamok_split_has_two_distinct_vesum_rows_and_preserves_castle_card_id() -> None:
+    """Defect class: замок (за́мок castle vs замо́к lock) shares one ambiguous row instead of two
+    VESUM-pinned noun rows, or loses the bound castle card ID wc_5vceavqz3pwa."""
+    doc = json.loads((words.ROOT / words.WORDS_FILE).read_text())
+    zamok_rows = [r for r in doc["rows"] if r["word"] == "замок"]
+    by_entry = {r["entry"]: r for r in zamok_rows}
+    assert set(by_entry) == {128973, 128972}
+    assert by_entry[128973]["card_id"] == "wc_5vceavqz3pwa"
+    assert by_entry[128972]["card_id"] != "wc_5vceavqz3pwa"
+    assert words.CARD_ID_RE.fullmatch(by_entry[128972]["card_id"])
+    for row in zamok_rows:
+        assert row["pos"] == "noun"
+        assert row["kind"] == "word"
+        assert row["lesson"] == 3
+        assert row["reason"] is None
 
 
 class _RecordingConn:

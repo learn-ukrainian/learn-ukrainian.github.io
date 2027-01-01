@@ -12,7 +12,7 @@
       "scripts/atlas/a1_v9/card_placement.json": "79b48a981015cbce0b2628dfb2e029a7d893e17ff862b2a3b0acbfff1ceb8033"
     },
     "curriculum": "curriculum/l2-uk-en/curriculum.yaml",
-    "curriculum_sha256": "60b2c946b6f9c924187a50fb6f4d1c45b654921e273a14f8554b9778d81ef136",
+    "curriculum_sha256": "2b31ab26ea79d0500de33cb7c04c0c1addd44083f17d0288513f047ee3f1ff88",
     "identity_files": {
       "registry/atlas/identity/a1-selection-senses.json": "93a45cf11ade73e66a8514b7b2aa8eb1de10424594b1bbe147b5f289cc34778f",
       "registry/atlas/identity/a1-selection.json": "f310938d1662a6c0b94683fb0cf951a780cdc2728e52385324dd4bc622cab9da",
@@ -29,18 +29,18 @@
     "pilot_sha256": "7acdeb61d7f51aa9b509e2763bec38b6c2353dd10206d085c0ec30edfbc1909a"
   },
   "counts": {
-    "total": 1514,
-    "headwords": 1186,
+    "total": 1515,
+    "headwords": 1187,
     "linked_forms": 328,
-    "words": 1267,
+    "words": 1268,
     "phrases": 190,
     "names": 57,
     "multiword": 184,
-    "without_entry": 249,
-    "several_dictionary_entries": 54,
+    "without_entry": 248,
+    "several_dictionary_entries": 53,
     "left_out_old_module_45": 11,
     "existing_card_ids": 440,
-    "minted_card_ids": 1074
+    "minted_card_ids": 1075
   },
   "left_out_old_module_45": [
     "відтоді",
@@ -850,13 +850,23 @@
     },
     {
       "word": "замок",
-      "pos": null,
-      "entry": null,
+      "pos": "noun",
+      "entry": 128973,
       "kind": "word",
       "lesson": 3,
       "word_id": null,
-      "reason": "several_dictionary_entries",
+      "reason": null,
       "card_id": "wc_5vceavqz3pwa"
+    },
+    {
+      "word": "замок",
+      "pos": "noun",
+      "entry": 128972,
+      "kind": "word",
+      "lesson": 3,
+      "word_id": null,
+      "reason": null,
+      "card_id": "wc_cya9wvc974pp"
     },
     {
       "word": "зима",
