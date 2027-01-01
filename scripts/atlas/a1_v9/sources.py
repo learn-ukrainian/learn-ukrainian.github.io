@@ -250,10 +250,14 @@ class SourceReaders:
         )
         return [self._form(row) for row in rows]
 
+    _LATIN_LOOKALIKES = frozenset("ABCEHIKMOPTXaceiopx")
+    _LATIN_TO_CYRILLIC = str.maketrans("ABCEHIKMOPTXaceiopx", "АВСЕНІКМОРТХасеіорх")
+
     def _puls_levels(self) -> dict[str, str]:
         """PULS word → lowest level. The stored table stays as downloaded; its spellings are read here.
 
-        «п&#39;ять» is п'ять, «вже, уже» gives its level to both variants and «Привіт!» to привіт.
+        «п&#39;ять» is п'ять, «вже, уже» gives its level to both variants, «Привіт!» to привіт,
+        and a Cyrillic word with a stray Latin lookalike letter («Cпасибі!») to its Cyrillic spelling.
         A row with a phrase («камера схову», «перед тим, як») counts only as a whole. A word with
         a row of its own keeps that level, whatever a shared row says.
         """
@@ -263,12 +267,19 @@ class SourceReaders:
             shared: dict[str, str] = {}
             for stored, level in self.sources.execute("SELECT word, level FROM puls_cefr WHERE level != ''"):
                 word = html.unescape(stored)
+                mixed_latin = any("\u0400" <= c <= "\u04ff" for c in word) and any(
+                    c in self._LATIN_LOOKALIKES for c in word
+                )
+                if mixed_latin:
+                    word = word.translate(self._LATIN_TO_CYRILLIC)
                 target, spellings = own, [word]
                 if " " not in word.replace(", ", ","):
                     if ", " in word:
                         target, spellings = shared, word.split(", ")
                     elif word.endswith("!"):
                         target, spellings = shared, [word.rstrip(".!").lower()]
+                if mixed_latin:
+                    target = shared
                 for spelling in spellings:
                     target[spelling] = min(level, target.get(spelling, level))
             levels = self._puls = {**shared, **own}
