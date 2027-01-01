@@ -2289,12 +2289,12 @@
           "hits": [
             {
               "guideword": "",
-              "level": "B1",
+              "level": "A1",
               "pos": "іменник",
               "source": "PULS (puls.peremova.org)",
-              "text": "Земля (B1, іменник)",
+              "text": "земля (A1, іменник)",
               "type": "значення",
-              "word": "Земля"
+              "word": "земля"
             }
           ],
           "match_count": 1,
@@ -2306,10 +2306,10 @@
           },
           "schema": "sources.tool-result.v1",
           "status": "ok",
-          "summary_prose": "Found 1 results in **PULS CEFR** for: \"земля\"\n\n### Result 1\n- **Headword**: Земля\n- **Source**: PULS (puls.peremova.org)\n- **Text**: Земля (B1, іменник)\n",
+          "summary_prose": "Found 1 results in **PULS CEFR** for: \"земля\"\n\n### Result 1\n- **Headword**: земля\n- **Source**: PULS (puls.peremova.org)\n- **Text**: земля (A1, іменник)\n",
           "tool": "dict:puls_cefr"
         },
-        "text": "Found 1 results in **PULS CEFR** for: \"земля\"\n\n### Result 1\n- **Headword**: Земля\n- **Source**: PULS (puls.peremova.org)\n- **Text**: Земля (B1, іменник)\n"
+        "text": "Found 1 results in **PULS CEFR** for: \"земля\"\n\n### Result 1\n- **Headword**: земля\n- **Source**: PULS (puls.peremova.org)\n- **Text**: земля (A1, іменник)\n"
       },
       "verify_lemma": {
         "outcome": {
@@ -6052,8 +6052,18 @@
       },
       "query_cefr_level": {
         "outcome": {
-          "hits": [],
-          "match_count": 0,
+          "hits": [
+            {
+              "guideword": "",
+              "level": "A1",
+              "pos": "іменник",
+              "source": "PULS (puls.peremova.org)",
+              "text": "вчитель, учитель (A1, іменник)",
+              "type": "значення",
+              "word": "вчитель, учитель"
+            }
+          ],
+          "match_count": 1,
           "query": {
             "collection": "puls_cefr",
             "label": "PULS CEFR",
@@ -6061,11 +6071,11 @@
             "query": "учитель"
           },
           "schema": "sources.tool-result.v1",
-          "status": "empty",
-          "summary_prose": "No results in PULS CEFR for: \"учитель\"",
+          "status": "ok",
+          "summary_prose": "Found 1 results in **PULS CEFR** for: \"учитель\"\n\n### Result 1\n- **Headword**: вчитель, учитель\n- **Source**: PULS (puls.peremova.org)\n- **Text**: вчитель, учитель (A1, іменник)\n",
           "tool": "dict:puls_cefr"
         },
-        "text": "No results in PULS CEFR for: \"учитель\""
+        "text": "Found 1 results in **PULS CEFR** for: \"учитель\"\n\n### Result 1\n- **Headword**: вчитель, учитель\n- **Source**: PULS (puls.peremova.org)\n- **Text**: вчитель, учитель (A1, іменник)\n"
       },
       "verify_lemma": {
         "outcome": {

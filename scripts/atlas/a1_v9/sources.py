@@ -9,7 +9,6 @@ display evidence, so a trie-only reading stays unresolved.
 from __future__ import annotations
 
 import hashlib
-import html
 import itertools
 import json
 import re
@@ -20,6 +19,8 @@ from typing import Any
 
 from lu_machinery.lib.readonly_sqlite import open_readonly
 from lu_machinery.storage.topology import StoreRefusal, resolve_store
+
+from scripts.lexicon.puls_levels import PulsIndex
 
 TATOEBA_FILE = "registry/atlas/a1-v9/tatoeba.jsonl"
 TATOEBA_FIELDS = frozenset(
@@ -183,7 +184,7 @@ class SourceReaders:
         self._stress_cache: dict[tuple[str, str | None, str | None], dict[str, Any]] = {}
         self._anna: dict[str, list[dict[str, Any]]] | None = None
         self._entry_ranges: dict[int, tuple[int, int]] | None = None
-        self._puls: dict[str, str] | None = None
+        self._puls: PulsIndex | None = None
 
     def reset_caches(self) -> None:
         self._stress_cache.clear()
@@ -250,44 +251,16 @@ class SourceReaders:
         )
         return [self._form(row) for row in rows]
 
-    _LATIN_LOOKALIKES = frozenset("ABCEHIKMOPTXaceiopx")
-    _LATIN_TO_CYRILLIC = str.maketrans("ABCEHIKMOPTXaceiopx", "АВСЕНІКМОРТХасеіорх")
+    def _puls_index(self) -> PulsIndex:
+        """Shared PULS lookup index over the stored ``puls_cefr`` table."""
+        index: PulsIndex | None = getattr(self, "_puls", None)
+        if index is None:
+            index = self._puls = PulsIndex.from_connection(self.sources)
+        return index
 
-    def _puls_levels(self) -> dict[str, str]:
-        """PULS word → lowest level. The stored table stays as downloaded; its spellings are read here.
-
-        «п&#39;ять» is п'ять, «вже, уже» gives its level to both variants, «Привіт!» to привіт,
-        and a Cyrillic word with a stray Latin lookalike letter («Cпасибі!») to its Cyrillic spelling.
-        A row with a phrase («камера схову», «перед тим, як») counts only as a whole. A word with
-        a row of its own keeps that level, whatever a shared row says.
-        """
-        levels: dict[str, str] | None = getattr(self, "_puls", None)
-        if levels is None:
-            own: dict[str, str] = {}
-            shared: dict[str, str] = {}
-            for stored, level in self.sources.execute("SELECT word, level FROM puls_cefr WHERE level != ''"):
-                word = html.unescape(stored)
-                mixed_latin = any("\u0400" <= c <= "\u04ff" for c in word) and any(
-                    c in self._LATIN_LOOKALIKES for c in word
-                )
-                if mixed_latin:
-                    word = word.translate(self._LATIN_TO_CYRILLIC)
-                target, spellings = own, [word]
-                if " " not in word.replace(", ", ","):
-                    if ", " in word:
-                        target, spellings = shared, word.split(", ")
-                    elif word.endswith("!"):
-                        target, spellings = shared, [word.rstrip(".!").lower()]
-                if mixed_latin:
-                    target = shared
-                for spelling in spellings:
-                    target[spelling] = min(level, target.get(spelling, level))
-            levels = self._puls = {**shared, **own}
-        return levels
-
-    def puls_level(self, lemma: str) -> str | None:
+    def puls_level(self, lemma: str, *, pos: str | None = None) -> str | None:
         """Lowest PULS CEFR level listed for a lemma (A1 < A2 < B1 < B2 < C1), or None."""
-        return self._puls_levels().get(lemma.replace("’", "'").replace("ʼ", "'"))
+        return self._puls_index().level_for(lemma, pos=pos)
 
     # ------------------------------------------------------------------ ULIF
 

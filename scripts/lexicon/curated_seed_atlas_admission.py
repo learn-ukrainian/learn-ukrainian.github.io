@@ -24,7 +24,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from lu_machinery.common.jsonl import jsonl_lines as split_jsonl_lines
-from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
 from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 from scripts.atlas.teacher_vesum_attest import content_tokens
@@ -305,6 +304,8 @@ def _cefr(entry: dict[str, Any]) -> tuple[str, str] | None:
 
 def _puls_cefr_level(word: str, sources_db: Path | None = None) -> tuple[str, str] | None:
     """Lookup PULS CEFR for a single token (deterministic, local sources.db)."""
+    from scripts.lexicon.puls_levels import puls_index_for_db
+
     if sources_db is not None:
         db = sources_db
     else:
@@ -315,22 +316,10 @@ def _puls_cefr_level(word: str, sources_db: Path | None = None) -> tuple[str, st
     if not db.is_file():
         return None
     try:
-        connection = _open_readonly(db.expanduser().resolve())
-    except sqlite3.Error:
+        level = puls_index_for_db(db).level_for(word)
+    except OSError, sqlite3.Error:
         return None
-    try:
-        row = connection.execute(
-            "SELECT level FROM puls_cefr WHERE word = ? COLLATE NOCASE AND level != '' LIMIT 1",
-            (word,),
-        ).fetchone()
-    except sqlite3.Error:
-        return None
-    finally:
-        connection.close()
-    if not row:
-        return None
-    level = _text(row[0])
-    if level not in {"A1", "A2", "B1", "B2", "C1", "C2"}:
+    if not level or level not in {"A1", "A2", "B1", "B2", "C1", "C2"}:
         return None
     return level, "PULS CEFR"
 

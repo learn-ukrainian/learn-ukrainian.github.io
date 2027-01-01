@@ -327,6 +327,16 @@
     ]
   },
   {
+    "path": "scripts/ingest/puls_ingest.py",
+    "reference_count": 1,
+    "kind": "writer",
+    "target_db": "sources.db",
+    "reason": "ingests verbatim PULS CEFR rows from data/puls/entries.jsonl under store_writer (#15303)",
+    "calls": [
+      "sqlite3.connect(binding.sqlite_uri, uri=True)"
+    ]
+  },
+  {
     "path": "scripts/ingest/resource_catalogue_ingest.py",
     "reference_count": 7,
     "kind": "writer",
