@@ -395,8 +395,8 @@ def printed_genitive_conflict(
     singular forms; otherwise the meaning-to-forms link is in conflict (design §4.A.3).
     """
     text = source["article_text"]
-    start, end = part["span"]
-    segment = text[start:end]
+    (h_start, h_end), _ = dic.split_senses(source, part["span"])
+    segment = text[h_start:h_end]
     if source["table"] == "slovnyk_me_entries":
         match = re.match(r"[IVX]+\s+([^,]+),", segment)
     else:
@@ -404,6 +404,8 @@ def printed_genitive_conflict(
     if not match:
         return None
     printed = match.group(1).strip()
+    if re.match(r"^(?:ч|ж|с|мн|невідм)\.", printed, re.IGNORECASE):
+        return None
     if "-" in printed and not printed.startswith("-"):
         printed = "-" + printed.rsplit("-", 1)[1]
     # VESUM marks a singular noun form by its gender (m, f, n), a plural one by `p`.
@@ -418,7 +420,7 @@ def printed_genitive_conflict(
     return {
         "kind": "printed_genitive_not_in_vesum_entry",
         "printed": printed,
-        "locator": dic._locator(source, start + match.start(1), start + match.end(1)),
+        "locator": dic._locator(source, h_start + match.start(1), h_start + match.end(1)),
         "vesum_genitive_singular": sorted(genitives),
     }
 
@@ -455,13 +457,14 @@ def decided_dictionary_block(
         redirect = {"from": dic._locator(source, *part["span"]), "to": target}
         t_readings = dic.part_redirect_readings(source, part)
         t_hom = part.get("redirect_homonym")
-        t_src, t_part, t_reason = choose_partition(
+        t_src, t_part, t_reason = _resolve_redirect_target(
             readers,
+            lemma,
             target,
             teaching or "noun",
             t_readings,
             homonym=t_hom,
-            allow_redirects=False,
+            allow_partial_damage=True,
         )
         if t_src is None or t_part is None or dic.redirect_target(t_src):
             return (
@@ -484,9 +487,13 @@ def decided_dictionary_block(
                         None,
                     )
     block = dic.senses(source, part)
+    clean_senses, omitted_damaged = _filter_damaged_senses(readers, printed_as, source, part, block["senses"])
+    if omitted_damaged:
+        if len(clean_senses) <= len(omitted_damaged):
+            return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}, None
+        block["senses"] = clean_senses
+        block["omitted_damaged_senses"] = omitted_damaged
     block["printed"] = printed_article(readers, printed_as, source, part, block["senses"])
-    if _senses_damaged(readers, lemma, source["table"], block["senses"]):
-        return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}, None
     if source_note:
         block["source_note"] = source_note
         block["source_label"] = f"{block['source_label']} ({source_note})"
@@ -665,7 +672,7 @@ def _vts_definitions(readers: SourceReaders, lemma: str) -> set[str]:
     return out
 
 
-def _senses_damaged(
+def _sense_damage_reasons(
     readers: SourceReaders,
     lemma: str,
     source_table: str,
@@ -673,8 +680,8 @@ def _senses_damaged(
     *,
     source: dict[str, Any] | None = None,
     part: dict[str, Any] | None = None,
-) -> str | None:
-    """First damage reason across `sense_list`, loading ВТС definitions lazily for mirror rows."""
+) -> list[tuple[dict[str, Any], str | None]]:
+    """Per-sense damage reason across `sense_list`, loading ВТС definitions lazily for mirror rows."""
     vts_defs: set[str] | None = None
 
     def is_inf(word: str) -> bool:
@@ -701,9 +708,11 @@ def _senses_damaged(
     else:
         shown_scopes = [None] * len(sense_list)
 
+    out: list[tuple[dict[str, Any], str | None]] = []
     for idx, sense in enumerate(sense_list):
         text = sense.get("definition") or ""
         if not text:
+            out.append((sense, None))
             continue
         if source_table == "sum20_mirror_articles" and vts_defs is None:
             vts_defs = _vts_definitions(readers, lemma)
@@ -727,9 +736,50 @@ def _senses_damaged(
             gov_cases=gov_cases,
             group_text=shown_scopes[idx] if is_prep else None,
         )
+        out.append((sense, reason))
+    return out
+
+
+def _senses_damaged(
+    readers: SourceReaders,
+    lemma: str,
+    source_table: str,
+    sense_list: list[dict[str, Any]],
+    *,
+    source: dict[str, Any] | None = None,
+    part: dict[str, Any] | None = None,
+) -> str | None:
+    """First damage reason across `sense_list`, loading ВТС definitions lazily for mirror rows."""
+    for _, reason in _sense_damage_reasons(readers, lemma, source_table, sense_list, source=source, part=part):
         if reason:
             return reason
     return None
+
+
+def _filter_damaged_senses(
+    readers: SourceReaders,
+    lemma: str,
+    source: dict[str, Any],
+    part: dict[str, Any],
+    sense_list: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Split `sense_list` into `(clean_senses, omitted_damaged_records)`."""
+    clean: list[dict[str, Any]] = []
+    omitted: list[dict[str, Any]] = []
+    for sense, reason in _sense_damage_reasons(readers, lemma, source["table"], sense_list, source=source, part=part):
+        if reason:
+            omitted.append(
+                {
+                    "sense_id": sense["sense_id"],
+                    "number": sense["number"],
+                    "qualifier": sense.get("qualifier") or "",
+                    "locator": sense.get("definition_locator") or "",
+                    "reason": reason,
+                }
+            )
+        else:
+            clean.append(sense)
+    return clean, omitted
 
 
 def _partition_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict[str, Any]]:
@@ -740,6 +790,21 @@ def _partition_senses(source: dict[str, Any], part: dict[str, Any]) -> list[dict
     if part.get("noninfl_senses"):
         return dic.noninfl_senses(source, part)
     return list(dic.senses(source, part)["senses"])
+
+
+def _partition_damage_counts(
+    readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]
+) -> tuple[int, int]:
+    """Return `(damaged_count, clean_count)` of non-empty senses in `part`."""
+    if part.get("partition") == "redirect":
+        return 0, 1
+    senses = [s for s in _partition_senses(source, part) if s.get("definition")]
+    damaged = sum(
+        1
+        for _, reason in _sense_damage_reasons(readers, lemma, source["table"], senses, source=source, part=part)
+        if reason
+    )
+    return damaged, len(senses) - damaged
 
 
 def _partition_damaged(readers: SourceReaders, lemma: str, source: dict[str, Any], part: dict[str, Any]) -> str | None:
@@ -920,6 +985,54 @@ def _partition_has_perfective_sense(
     return _partition_perfective_rank(readers, lemma, source, part) == 4
 
 
+def _resolve_redirect_target(
+    readers: SourceReaders,
+    source_lemma: str,
+    target: str,
+    teaching: str,
+    target_readings: list[str],
+    *,
+    homonym: str | None = None,
+    allow_pron: bool = False,
+    prefer_perfective_for: str | None = None,
+    allow_variant_fallback: bool = True,
+    allow_partial_damage: bool = False,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
+    """Resolve a redirect target; if a named homonym has another POS, accept another partition of `target`
+    only when that partition's header explicitly lists `source_lemma` as a variant spelling."""
+    t_src, t_part, t_reason = choose_partition(
+        readers,
+        target,
+        teaching,
+        target_readings,
+        homonym=homonym,
+        allow_pron=allow_pron,
+        allow_redirects=False,
+        prefer_perfective_for=prefer_perfective_for,
+        allow_partial_damage=allow_partial_damage,
+    )
+    if allow_variant_fallback and t_src is None and homonym is not None and t_reason == "dictionary_pos_mismatch":
+        alt_src, alt_part, _ = choose_partition(
+            readers,
+            target,
+            teaching,
+            target_readings,
+            homonym=None,
+            allow_pron=allow_pron,
+            allow_redirects=False,
+            prefer_perfective_for=prefer_perfective_for,
+            allow_partial_damage=allow_partial_damage,
+        )
+        if (
+            alt_src
+            and alt_part
+            and not dic.redirect_target(alt_src)
+            and dic.header_lists_variant(alt_src, alt_part, source_lemma)
+        ):
+            return alt_src, alt_part, None
+    return t_src, t_part, t_reason
+
+
 def choose_partition(
     readers: SourceReaders,
     lemma: str,
@@ -931,12 +1044,14 @@ def choose_partition(
     allow_pron: bool = False,
     allow_redirects: bool = True,
     prefer_perfective_for: str | None = None,
+    allow_partial_damage: bool = False,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
     """Allowlist precedence; inspect every row in a group, return one partition or a typed hold."""
     wanted_hom = _homonym_index(homonym)
     fallback_reason: str | None = None
     perf_lemma = prefer_perfective_for or (lemma if teaching == "verb" and aspect == "perf" else None)
     perf_fallback: tuple[int, dict[str, Any], dict[str, Any]] | None = None
+    partial_fallback: tuple[tuple[int, int], dict[str, Any], dict[str, Any]] | None = None
     for group in (readers.sum20_official(lemma), readers.sum20_mirror(lemma), readers.vts(lemma)):
         if not group:
             continue
@@ -999,8 +1114,13 @@ def choose_partition(
                         subst_matches.append((source, {**part, "noninfl_senses": True}))
             saw_pos_mismatch = True
         if len(matches) == 1:
-            if _partition_damaged(readers, lemma, matches[0][0], matches[0][1]):
+            dmg_n, clean_n = _partition_damage_counts(readers, lemma, matches[0][0], matches[0][1])
+            if dmg_n > 0:
                 fallback_reason = fallback_reason or "dictionary_definition_damaged"
+                if allow_partial_damage and clean_n > dmg_n:
+                    rank_key = (dmg_n, -clean_n)
+                    if partial_fallback is None or rank_key < partial_fallback[0]:
+                        partial_fallback = (rank_key, matches[0][0], matches[0][1])
                 continue
             if teaching == "verb" and perf_lemma is not None:
                 rank = _partition_perfective_rank(
@@ -1015,25 +1135,30 @@ def choose_partition(
             return None, None, "dictionary_homonym_unbound"
         if redir_candidates:
             resolved_redirects: list[tuple[dict[str, Any], dict[str, Any]]] = []
-            for r_src, r_part in redir_candidates:
-                target = r_part["redirect_to"]
-                t_readings = dic.part_redirect_readings(r_src, r_part)
-                t_hom = r_part.get("redirect_homonym")
-                t_src, t_part, t_reason = choose_partition(
-                    readers,
-                    target,
-                    teaching,
-                    t_readings,
-                    homonym=t_hom,
-                    allow_pron=allow_pron,
-                    allow_redirects=False,
-                    prefer_perfective_for=perf_lemma,
-                )
-                if t_src is not None and t_part is not None and not dic.redirect_target(t_src):
-                    redir_meta = {"from": dic._locator(r_src, *r_part["span"]), "to": target}
-                    resolved_redirects.append((t_src, {**t_part, "_part_redirect": redir_meta}))
-                elif t_reason == "dictionary_definition_damaged":
-                    fallback_reason = fallback_reason or t_reason
+            for allow_fallback in (False, True):
+                for r_src, r_part in redir_candidates:
+                    target = r_part["redirect_to"]
+                    t_readings = dic.part_redirect_readings(r_src, r_part)
+                    t_hom = r_part.get("redirect_homonym")
+                    t_src, t_part, t_reason = _resolve_redirect_target(
+                        readers,
+                        lemma,
+                        target,
+                        teaching,
+                        t_readings,
+                        homonym=t_hom,
+                        allow_pron=allow_pron,
+                        prefer_perfective_for=perf_lemma,
+                        allow_variant_fallback=allow_fallback,
+                        allow_partial_damage=allow_partial_damage,
+                    )
+                    if t_src is not None and t_part is not None and not dic.redirect_target(t_src):
+                        redir_meta = {"from": dic._locator(r_src, *r_part["span"]), "to": target}
+                        resolved_redirects.append((t_src, {**t_part, "_part_redirect": redir_meta}))
+                    elif not allow_fallback and t_reason == "dictionary_definition_damaged":
+                        fallback_reason = fallback_reason or t_reason
+                if resolved_redirects:
+                    break
             if len(resolved_redirects) == 1:
                 if teaching == "verb" and perf_lemma is not None:
                     rank = _partition_perfective_rank(
@@ -1060,15 +1185,20 @@ def choose_partition(
             fallback_reason = fallback_reason or "dictionary_homonym_unbound"
             continue
         if saw_pos_mismatch:
-            if fallback_reason == "dictionary_definition_damaged" or perf_fallback is not None:
+            if (
+                fallback_reason == "dictionary_definition_damaged"
+                or perf_fallback is not None
+                or partial_fallback is not None
+            ):
                 continue
             return None, None, "dictionary_pos_mismatch"
         if saw_unresolved:
-            if fallback_reason == "dictionary_definition_damaged" or perf_fallback is not None:
-                continue
-            return None, None, "dictionary_partition_unresolved"
+            fallback_reason = fallback_reason or "dictionary_partition_unresolved"
+            continue
     if perf_fallback is not None:
         return perf_fallback[1], perf_fallback[2], None
+    if partial_fallback is not None:
+        return partial_fallback[1], partial_fallback[2], None
     return None, None, fallback_reason or "dictionary_entry_missing"
 
 
@@ -1125,7 +1255,7 @@ def dictionary_block(
     is_feminine: bool = False,
 ) -> dict[str, Any]:
     source, part, reason = choose_partition(
-        readers, lemma, teaching, head_readings, aspect=aspect, allow_pron=allow_pron
+        readers, lemma, teaching, head_readings, aspect=aspect, allow_pron=allow_pron, allow_partial_damage=True
     )
     if source is None or part is None:
         if teaching == "noun" and is_feminine and (reason or "dictionary_entry_missing") == "dictionary_entry_missing":
@@ -1140,15 +1270,16 @@ def dictionary_block(
         redirect = {"from": dic._locator(source, 0, len(source["article_text"])), "to": target}
         target_readings = dic.redirect_target_readings(source)
         target_hom = dic.redirect_homonym(source)
-        source, part, t_reason = choose_partition(
+        source, part, t_reason = _resolve_redirect_target(
             readers,
+            lemma,
             target,
             teaching,
             target_readings,
             homonym=target_hom,
             allow_pron=allow_pron,
-            allow_redirects=False,
             prefer_perfective_for=lemma if (teaching == "verb" and aspect == "perf") else None,
+            allow_partial_damage=True,
         )
         if source is None or part is None or dic.redirect_target(source):
             return {"state": "unresolved:redirect_" + (t_reason or "chain"), "senses": [], "redirect": redirect}
@@ -1180,13 +1311,18 @@ def dictionary_block(
         block["head"] = part.get("head") or ""
     else:
         block = dic.senses(source, part)
+    printed_as = redirect["to"] if redirect else lemma
+    clean_senses, omitted_damaged = _filter_damaged_senses(readers, printed_as, source, part, block["senses"])
+    if omitted_damaged:
+        if len(clean_senses) <= len(omitted_damaged):
+            return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}
+        block["senses"] = clean_senses
+        block["omitted_damaged_senses"] = omitted_damaged
     if source_note:
         block["source_note"] = source_note
         block["source_label"] = f"{block['source_label']} ({source_note})"
         block["header"]["source_note"] = source_note
-    block["printed"] = printed_article(
-        readers, redirect["to"] if redirect else lemma, source, part, block["senses"]
-    )
+    block["printed"] = printed_article(readers, printed_as, source, part, block["senses"])
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
     block["aspect_heads"] = dic.aspect_heads(
         source, (h_start, h_end), default_head=part.get("head") or source.get("headword")
@@ -1878,6 +2014,31 @@ def _name_forms(forms: list[dict[str, Any]], ulif: list[dict[str, Any]]) -> list
     return joined
 
 
+def _ulif_accusative_matches_vesum(
+    readers: SourceReaders, binding: dict[str, Any], forms: list[dict[str, Any]]
+) -> bool:
+    """True when every ULIF entry in `binding` prints `v_zna` forms identical to VESUM's clean `v_zna`."""
+    entry_ids = list(
+        binding.get("ulif_entry_ids") or ([binding["ulif_entry_id"]] if binding.get("ulif_entry_id") else [])
+    )
+    vesum_acc = {
+        ("p" if "p" in tag_parts(f["tags"]) else "s", f["form"].lower())
+        for f in forms
+        if is_clean(f["tags"]) and "v_zna" in tag_parts(f["tags"])
+    }
+    if not entry_ids or not vesum_acc:
+        return False
+    return all(
+        {
+            ("p" if "p" in (u.get("tags") or []) else "s", u["form"].lower())
+            for u in readers.ulif_forms(eid)
+            if "v_zna" in (u.get("tags") or [])
+        }
+        == vesum_acc
+        for eid in entry_ids
+    )
+
+
 def compile_card(
     selection: dict[str, Any],
     readers: SourceReaders,
@@ -1972,7 +2133,10 @@ def compile_card(
         if binding["state"] != "bound":
             holds.append("held:homonym_ulif_entry_missing")
         elif (
-            teaching == "noun" and conflict is None and label_facts(binding["label"])["anim"] != ("anim" in cite_parts)
+            teaching == "noun"
+            and conflict is None
+            and label_facts(binding["label"])["anim"] != ("anim" in cite_parts)
+            and not _ulif_accusative_matches_vesum(readers, binding, forms)
         ):
             conflict = {
                 "kind": "ulif_animacy_differs_from_vesum_entry",
@@ -2062,7 +2226,7 @@ def compile_card(
                         for reading in dic.split_stress_readings(head_str)
                     ],
                 }
-    omitted_senses: list[dict[str, Any]] = []
+    omitted_senses: list[dict[str, Any]] = list(block.get("omitted_damaged_senses") or [])
     if block["state"] not in ("bound", "held_identity"):
         holds.append("held:" + block["state"].removeprefix("unresolved:"))
     elif block["state"] == "bound" and not name:
