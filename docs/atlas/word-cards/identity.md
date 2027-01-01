@@ -247,6 +247,26 @@ Overlay `split` with `into` ids (allocated in the identity registry at split tim
 
 Senses are card-owned rows. Source sense units (`ulif:section:<id>` synonym groups, ULIF `sense_gloss[i]`, `sum20:wordid/sense:k`, `vts:<spelling>#<n>/<k>`) are attached via `sense_map`. Automatic alignment only when **both** sides have exactly one unit — the card has one active sense **and** the source has one unit for the card (`schema.md` §6, one rule); one unit on the source side alone never establishes cross-source sense equivalence (the Караванський row for `замок` is one unit against a three-sense card and is held `unsplit`). Otherwise the unit is attached to an `unsplit` sense until an overlay `sense_map` aligns it (Q6 in `schema.md`). Relations are sense-bound: the ULIF group `ЛАНЦЮГО́М … КЛЮЧЕ́М, КЛЮЧА́МИ (перев. про птахів)` attaches to the "flock" sense of `ключ`, not to the card.
 
+### 8.1 A1 v9 meanings across dictionary readings (#15282)
+
+`registry/atlas/identity/a1-v9-senses.json` will give each definition of a finished A1 v9 card one `ws_` number and keep every place where it was read. `scripts/atlas/a1_v9/sense_identity.py` allocates in a separate step for a whole build; builds only read the file. Until the first numbers are given, every meaning says `registry_missing`.
+
+A meaning keeps its number only when all of this is proven. Otherwise it is held with the reason, and no new number is given beside it.
+
+| What is compared | Rule |
+| --- | --- |
+| Article | An article whose text did not change is known by it, in any row. All other articles of the spelling are decided together, by the source's own article number (official СУМ-20 only), the stressed headword and the printed heading. If one fits two, if articles are left over on both sides, or if the evidence contradicts itself, every meaning is held, also one with equal text. The homonym number can move, so it is no evidence. |
+| Text | Equal after NFC and runs of spaces. Letters, stress, case, punctuation, digits and references stay; there is no fuzzy match. A corrected misprint is held. |
+| Restrictions | The text between number and definition, and «тільки одн.» or «тільки мн.», are compared separately. |
+| Parent | Each reading of a submeaning stores `parent_sense_id`. Another parent, or the step up to a main meaning, is held. |
+| Split | A quotation that moved from an old meaning to a new one holds the old one, even if its text stayed. |
+| Equal texts | Two meanings with one text are told apart by their printed number only while the article is unchanged. |
+| Another dictionary | Gives no number. This pilot does not use the exception of §8 for one unit on both sides. |
+
+A decision with evidence (`sense_add`, `sense_rebind`, `sense_split`, `sense_merge`, `sense_retire`) settles a held meaning; it names the place by definition hash and locator. Settle a parent before its submeanings. A split has no default successor; a merge is followed. What no evidence shows, such as a split without a moved quotation, looks like an insertion; record it as `sense_split` in the same run.
+
+The printed number of a meaning is only displayed. The last entry of `readings` is the present one; each names its article and dictionary, so that several present readings can be added later. Numbers minted earlier from other sources, and the `unsplit` holding senses, stay apart: aligning them is a `sense_map` decision.
+
 ## 9. MWE identity
 
 - Identity is the registry entry; **matching evidence** is the normalised form plus the set of locators the expression was found at (recorded in `key_at_creation.mwe_key` as `<locator>|<normalised form>` for the first find and in `identity.source_keys` for every find). The key is evidence stored in the registry, not a derivation from source order: removing or reordering a source never changes which card an expression resolves to (Astra lock-in note). Normalised form (one rule, shared with `schema.md` §7.1) = NFC, accents stripped, lower-case, punctuation dropped from the form (the trailing ` .` of ULIF term text, inner commas and brackets); slot words (`кого, чого`, `що-н.`) and bracketed alternatives are moved out of the form into `mwe_frame`, where their punctuation is preserved verbatim. Sources: ULIF phraseology (8,131 sections; 4,820 distinct 60-char heads), `frazeolohichnyi` (24,683 rows), today's 639 multiword articles.

@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import dictionary as dic
+from . import sense_identity
 from .examples import ADMISSIONS, admit, meaning_form_link
 from .paradigm import (
     AuxForms,
@@ -34,7 +35,7 @@ from .paradigm import (
     verb_column,
     verb_derivatives,
 )
-from .sources import ACUTE, Refusal, SourceReaders, digest, plain, require, single_mark_readings
+from .sources import ACUTE, Refusal, SourceReaders, digest, plain, require, single_mark_readings, text_sha256
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "registry/atlas/a1-v9"
@@ -447,6 +448,7 @@ def decided_dictionary_block(
         # A printed stressed head must be the bound ULIF headword: за́мок is never замо́к.
         require(head == binding["headword"].lower(), f"homonym_decision_head_stress_mismatch:{decision['partition']}")
     redirect = None
+    printed_as = lemma
     source_note: str | None = None
     if part.get("pos") == "redirect" and part.get("redirect_to"):
         target = part["redirect_to"]
@@ -466,7 +468,7 @@ def decided_dictionary_block(
                 {"state": "unresolved:redirect_" + (t_reason or "chain"), "senses": [], "redirect": redirect},
                 None,
             )
-        source, part = t_src, t_part
+        source, part, printed_as = t_src, t_part, target
         if (teaching or "noun") == "noun" and not is_plural_only:
             (th_start, th_end), _ = dic.split_senses(source, part["span"])
             if dic.is_plural_headword_header(source["article_text"][th_start:th_end]):
@@ -482,6 +484,7 @@ def decided_dictionary_block(
                         None,
                     )
     block = dic.senses(source, part)
+    block["printed"] = printed_article(readers, printed_as, source, part, block["senses"])
     if _senses_damaged(readers, lemma, source["table"], block["senses"]):
         return {"state": "unresolved:dictionary_definition_damaged", "senses": [], "redirect": redirect}, None
     if source_note:
@@ -558,6 +561,45 @@ def _partition_homonym_index(source: dict[str, Any], part: dict[str, Any]) -> in
     if match:
         return _SUP_TO_INT[match.group(1)]
     return None
+
+
+def printed_article(
+    readers: SourceReaders, spelling: str, source: dict[str, Any], part: dict[str, Any], senses: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Every article that this dictionary prints for the spelling, as evidence (`sense_identity`), and which is ours.
+
+    Also writes into each sense the hashes of its quotations, which show a divided meaning.
+    """
+    served = {
+        "sum20_articles": readers.sum20_official,
+        "sum20_mirror_articles": readers.sum20_mirror,
+        "slovnyk_me_entries": readers.vts,
+    }[source["table"]](spelling)
+
+    def label(at: dict[str, Any]) -> str:
+        # «КОСА́²:s3» and «s1» are parts of one article.
+        return re.sub(r"(^|:)s\d.*|^article", "", str(at.get("partition") or ""))
+
+    found: dict[tuple[int, str], tuple[dict[str, Any], list[dict[str, Any]]]] = {}
+    for row in [row for row in served if not dic.is_empty_stub(row)]:
+        for at in dic.partitions(row, spelling) or [{"head": None, "span": [0, len(row["article_text"])]}]:
+            found.setdefault((row["id"], label(at)), (row, []))[1].append(at)
+    # A recorded decision may name our article by another label («¹» for «КОСА́¹»), so its place in the row finds it.
+    at = part["span"][0]
+    spans = {key: [edge for p in parts for edge in p["span"]] for key, (_, parts) in found.items()}
+    mine = next((k for k, s in spans.items() if k[0] == source["id"] and min(s) <= at < max(s)), (source["id"], "?"))
+    found.setdefault(mine, (source, [part]))
+    candidates = []
+    for (_, name), (row, parts) in found.items():
+        start, end = min(at["span"][0] for at in parts), max(at["span"][1] for at in parts)
+        (h_start, h_end), _ = dic.split_senses(row, [start, end])
+        text, number = row["article_text"], _partition_homonym_index(row, {**parts[0], "partition": name})
+        header, head = text[h_start:h_end], parts[0].get("head")
+        candidates.append(sense_identity.article_evidence(text[h_end:end], head, header, number, row.get("key")))
+    for sense in senses:
+        quotes = [sense_identity.normal(quote["text"]) for quote in sense["illustrations"]]
+        sense["quotes"] = [text_sha256(quote)[:12] for quote in quotes]
+    return {"own": list(found).index(mine), "candidates": candidates}
 
 
 def _pron_adverb_partition(
@@ -1056,6 +1098,7 @@ def _feminine_substantivized_block(
                 continue
             block = dic.senses(src, part)
             block["senses"] = found
+            block["printed"] = printed_article(readers, masc, src, part, block["senses"])
             block["substantivized_noun"] = True
             block["substantivized_from"] = masc
             block["head"] = part.get("head") or ""
@@ -1141,6 +1184,9 @@ def dictionary_block(
         block["source_note"] = source_note
         block["source_label"] = f"{block['source_label']} ({source_note})"
         block["header"]["source_note"] = source_note
+    block["printed"] = printed_article(
+        readers, redirect["to"] if redirect else lemma, source, part, block["senses"]
+    )
     (h_start, h_end), _ = dic.split_senses(source, part["span"])
     block["aspect_heads"] = dic.aspect_heads(
         source, (h_start, h_end), default_head=part.get("head") or source.get("headword")
@@ -2065,6 +2111,7 @@ def compile_card(
                             t_senses = [ts for ts in (t_parsed.get("senses") or []) if ts.get("definition")]
                             if dok_ref["sense_num"] is not None:
                                 t_senses = [ts for ts in t_senses if ts.get("number") == dok_ref["sense_num"]]
+                            t_printed = printed_article(readers, dok_ref["target"], t_src, t_part, t_senses)
                             expanded_any = False
                             for ts in t_senses:
                                 t_fit = dic.classify_perfective_sense(
@@ -2107,6 +2154,7 @@ def compile_card(
                                             "target_sense_id": ts["sense_id"],
                                             "target_locator": ts["definition_locator"],
                                             "target_sha256": t_src["sha256"],
+                                            "target_printed": t_printed,
                                         },
                                     }
                                 )
@@ -2326,7 +2374,7 @@ def compile_card(
     notes = sorted({code for cell in cells for code in notices(cell)})
     own_forms = {f["form"] for f in forms} if name else {f["form"].lower() for f in forms if is_clean(f["tags"])}
     card_id = homonym["card_id"] if homonym else selection["card_id"]
-    dict_identity = {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")}
+    dict_identity = {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect", "printed")}
     if homonym is not None and homonym["dictionary"]["partition"] == "article" and block["state"] == "bound":
         dict_identity["source_label"] = block["source_label"]
     if block.get("source_note"):
@@ -2478,6 +2526,9 @@ def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, An
                 )
         except Refusal as refusal:
             raise Refusal(f"{word_id}:{refusal}") from refusal
+    sense_registry = sense_identity.load(root)
+    for record in out:
+        sense_identity.attach(sense_registry, record)
     compiled = {record["card_id"] for record in out}
     stray = sorted(set(admissions) - compiled)
     require(not stray, "admission_for_unknown_card:" + ",".join(stray))

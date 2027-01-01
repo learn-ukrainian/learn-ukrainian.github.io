@@ -380,12 +380,19 @@ class SourceReaders:
     def sum20_official(self, key: str) -> list[dict[str, Any]]:
         """Official СУМ-20 rows, unquarantined only (v9 §2.B: COALESCE(quarantine_reason,'') = '')."""
         rows = self.sources.execute(
-            "SELECT id, headword, article_text FROM sum20_articles WHERE normalized_lookup_key=? "
+            "SELECT id, headword, article_text, wordid FROM sum20_articles WHERE normalized_lookup_key=? "
             "AND COALESCE(quarantine_reason, '') = '' ORDER BY id",
             (key,),
         )
         return [
-            {"table": "sum20_articles", "id": r[0], "headword": r[1], "article_text": r[2], "sha256": text_sha256(r[2])}
+            {
+                "table": "sum20_articles",
+                "id": r[0],
+                "headword": r[1],
+                "article_text": r[2],
+                "sha256": text_sha256(r[2]),
+                "key": str(r[3]) if r[3] else None,
+            }
             for r in rows
         ]
 

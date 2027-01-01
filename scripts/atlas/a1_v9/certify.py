@@ -71,6 +71,8 @@ def check_record(
     else:
         require(selection.get(record["word_id"]) == card, f"card_id_not_in_selection:{card}")
     require(record["default_toggle_state"] == "off", f"toggle_not_off:{card}")
+    lasting = [s["lasting"] for s in record["senses"]]
+    require(all(bool(m["sense_id"]) != bool(m["reason"]) for m in lasting), f"sense_without_number_or_reason:{card}")
     require(record["translations"] == {}, f"translations_in_default_record:{card}")
     all_cells = cells(record, own_only=False)
     for cell in all_cells:
