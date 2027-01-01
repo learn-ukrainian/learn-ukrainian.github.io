@@ -38,6 +38,7 @@ from scripts.atlas.ulif_idioms.clean import (
     ULIF_CITATION,
     ULIF_SOURCE_ID,
     article_to_dict,
+    meaning_is_damaged,
 )
 from scripts.atlas.ulif_idioms.corpus_freq import (
     CORPUS_FTS_TABLES,
@@ -72,9 +73,11 @@ def _sha256_file(path: Path) -> str:
 
 
 def _text_wait_reason(record: MatchedIdiomRecord) -> str | None:
-    """Say why the text of an idiom needs a reader: none, or a 2003 text whose name does not settle it."""
+    """Say why the text needs a reader: none, a meaning cut wrongly, or a 2003 text whose name does not settle it."""
     if not record.articles:
         return "no_text"
+    if any(meaning_is_damaged(article) for article in record.articles):
+        return "meaning_damaged"
     same_name = record.match_tier in ("1_exact_2003_word", "2_punct_2003_word")
     if record.source_id == FRAZ_2003_SOURCE_ID and (not same_name or len(record.articles) > 1):
         return "doubtful_text"

@@ -19,6 +19,7 @@ from scripts.atlas.ulif_idioms.clean import (
     clean_frazeolohichnyi_definition,
     clean_frazeolohichnyi_headwords,
     clean_ulif_pcl_html,
+    meaning_is_damaged,
     parse_idiom_article,
     validate_no_forbidden_sources,
 )
@@ -69,6 +70,8 @@ def test_clean_frazeolohichnyi_definition_converts_stress_brackets_and_splits_me
     )
     articles = clean_frazeolohichnyi_definition(raw)
     assert len(articles) == 2
+    # Three articles of the store lack the separator between the two homonyms.
+    assert clean_frazeolohichnyi_definition(raw.replace(raw[raw.index("{{") : raw.index("}}") + 3], "")) == articles
     assert articles[0].startswith("1 затя\u0301гується петля\u0301 (за\u0301шморг і т.ін.).")
     assert articles[1] == "2 затяга\u0301ти [туго] петлю\u0301. Душити."
     for art in articles:
@@ -639,9 +642,10 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
     assert len(data["open_idioms"]) == 1
     assert data["open_idioms"][0]["idiom_key"] == "відкрита рука"
     # Every link answers, also the doubled one, and the word list shows the same answer once
-    waiting = {"відкрита рука": "no_text", "тримати в руках": "doubtful_text"}
+    # The fetched article of «рідкісна рука» has an author inside its only sentence, so its meaning is not whole.
+    waiting = {"відкрита рука": "no_text", "тримати в руках": "doubtful_text", "рідкісна рука": "meaning_damaged"}
     links = [link for idiom in data["idioms"].values() for link in idiom["words"]]
-    assert len(links) == 6 and data["counts"]["links_for_card"] == 4
+    assert len(links) == 6 and data["counts"]["links_for_card"] == 3
     for item in [*links, *ruka_idioms]:
         reason = waiting.get(item["idiom_key"])
         assert (item["place"], item["wait_reason"]) == ("wait" if reason else "card", reason)
@@ -665,6 +669,101 @@ def test_parse_idiom_article_handles_sense_grammar_ending_in_i_t_in() -> None:
     assert parsed.senses[0].examples[0].author == "Панас Мирний"
     assert parsed.senses[1].grammar_note == "зі сл. крича\u0301ти, репетува\u0301ти і т.ін"
     assert parsed.senses[1].sense == "Дуже голосно."
+
+
+@pytest.mark.parametrize(
+    ("source_id", "article", "senses", "variants", "damaged"),
+    [
+        pytest.param(
+            FRAZ_2003_SOURCE_ID,
+            "куди́ метну́в! 1. Уживається для вираження здивування, сумніву щодо здійснення якихось намірів, досягнення "
+            "успіху і т.ін. [Староста:] Всіх чортів зібрать, щоб помогли мені причарувати до себе Бондарівну! [Герцель:] Ой, "
+            "ой, ой! Куди метнув! (І. Карпенко-Карий); 2. Уживається для вираження захоплення чиїми-небудь намірами або "
+            "вчинками. Таку посаду посів! Чи бач куди метнув! (З газети).",
+            [
+                "1 Уживається для вираження здивування, сумніву щодо здійснення якихось намірів, досягнення успіху і т.ін.",
+                "2 Уживається для вираження захоплення чиїми-небудь намірами або вчинками.",
+            ],
+            [],
+            False,
+            id="senses_after_a_semicolon",
+        ),
+        pytest.param(
+            FRAZ_2003_SOURCE_ID,
+            "ні (а́ні) кро́ку. 1. чого. Зовсім, нітрохи. Пані їх [кріпосних] держала у якихсь приятелів своїх, бо в неї, окрім "
+            "свого двору, не було ні садиби, ані кроку землі своєї (Марко Вовчок).",
+            ["1 (чого) Зовсім, нітрохи."],
+            [],
+            False,
+            id="article_with_the_number_1_only",
+        ),
+        pytest.param(
+            ULIF_SOURCE_ID,
+            "ку́пить і прода́сть, зі словоспол. таки́й, що.Підступний, ненадійний, лицемірний. Лушня такий чоловік, що купить "
+            "і продасть (Панас Мирний).",
+            ["Підступний, ненадійний, лицемірний."],
+            [],
+            False,
+            id="meaning_glued_to_the_note",
+        ),
+        pytest.param(
+            ULIF_SOURCE_ID,
+            "би́ти кли́нці́ куди. Натякати на щось, спрямовувати розмову до певної теми. “Куди він клинці б’є?..” — подумав дід "
+            "Пилип, потерпаючи, щоб Проць якоюсь штукою не покоробив релігійні почуття віруючих (В. Бабляк).",
+            ["Натякати на щось, спрямовувати розмову до певної теми."],
+            [],
+            False,
+            id="quotation_behind_the_meaning",
+        ),
+        pytest.param(
+            FRAZ_2003_SOURCE_ID,
+            "над голово́ю чиєю, перев. зі сл. ско́їтися, тра́питися і т.ін. З ким-небудь (про нещастя, біду). над голова́ми. "
+            "Цілий день тупцювалися та толкувалися одрадяни, не знаючи, як виплутатися з тії [тієї] біди, що "
+            "негадано-несподівано скоїлася над їх головами (Панас Мирний).",
+            ["З ким-небудь (про нещастя, біду)."],
+            ["над голова́ми"],
+            False,
+            id="variant_behind_the_meaning",
+        ),
+        pytest.param(
+            ULIF_SOURCE_ID,
+            "у квадра́ті. Подвійно. Справді можна почувати себе якось в квадраті одиноким.., коли навколо всі давні друзі "
+            "позамуровуються в своїх родинних твердинях (Леся Українка); // Значно більший, подвійний. Формалізм — велике "
+            "зло.. Але це — зло в квадраті, якщо йдеться про роботу з молоддю (З газети).",
+            ["Подвійно. // Значно більший, подвійний."],
+            [],
+            False,
+            id="shade_of_meaning_in_ulif",
+        ),
+        pytest.param(
+            FRAZ_2003_SOURCE_ID,
+            "ні (і) на копі́йку, перев. із запереч. Зовсім, абсолютно. — Фашистам і на копійку вірити не треба,— промовив "
+            "Віктор (П. Автомонов); — Ех, Денисе, Денисе! Нема в тебе розуму і на копійку (Григорій Тютюнник); Зовсім немає. В "
+            "нього ні на копійку авторитету (Д. Бедзик).",
+            ["Зовсім, абсолютно. // Зовсім немає."],
+            [],
+            False,
+            id="shade_of_meaning_without_its_sign",
+        ),
+        pytest.param(
+            FRAZ_2003_SOURCE_ID,
+            "сиді́ти / засі́сти у па́м'яті. : Останні сумні події надовго засіли в його пам'яті і не дають спокою (З журналу).",
+            [],
+            [],
+            True,
+            id="article_without_a_meaning",
+        ),
+    ],
+)
+def test_parse_idiom_article_takes_whole_meanings_out_of_real_articles(
+    source_id: str, article: str, senses: list[str], variants: list[str], damaged: bool
+) -> None:
+    """Defect class: a sense or shade is lost, a meaning holds a note, quotation or variant, or damage is not reported."""
+    parsed = parse_idiom_article(article, source_id=source_id)
+    shown = [f"{s.number or ''} {f'({s.grammar_note}) ' if s.grammar_note else ''}{s.sense}".strip() for s in parsed.senses]
+    assert shown == senses
+    assert [variant["variant_headword"] for s in parsed.senses for variant in s.sub_variants] == variants
+    assert meaning_is_damaged(parsed) is damaged
 
 
 def test_parse_idiom_article_preserves_internal_pronouns_in_headword() -> None:
