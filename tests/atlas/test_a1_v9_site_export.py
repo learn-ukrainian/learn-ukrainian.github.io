@@ -37,6 +37,7 @@ def _export(
     edits: dict[str, Callable[[dict[str, Any]], None]] | None = None,
     waiting: dict[str, list[str]] | None = None,
     words: list[str] | None = None,
+    undecided: set[str] | None = None,
 ) -> bytes:
     """Run the exporter over approved fixture records that `build_course` hands over in `card_ids` order."""
     records = [{**_valid_word_card_v3(), "card_id": card_id, "headword": WORDS[card_id]} for card_id in card_ids]
@@ -50,6 +51,8 @@ def _export(
             (out_dir / name).write_text("".join(lines), encoding="utf-8")
 
     decisions = {card_id: {"word": WORDS[card_id], "_file_sha256": "0" * 64} for card_id in card_ids}
+    for card_id in undecided or ():
+        del decisions[card_id]
     monkeypatch.setattr(site_export, "build_course", build)
     monkeypatch.setattr(site_export, "load_decisions", lambda _dir: (decisions, []))
     words_path, out_path = tmp_path / "words.json", tmp_path / "site-cards.json"
@@ -369,3 +372,86 @@ def test_a_form_that_only_ulif_prints_names_its_own_row() -> None:
         _cell(record)["forms"][-1] = {**form, **change}
         with pytest.raises(Refusal, match="forms_source_missing"):
             site_export.validate_finished_card_sources(record)
+
+
+KYIV = "wc_ezw2j6fng108"
+
+
+def _make_name(note: str) -> Callable[[dict[str, Any]], None]:
+    """`Київ` as compiled: no meaning, no example, no decision. Only its forms are those of the fixture."""
+
+    def edit(record: dict[str, Any]) -> None:
+        ulif = {"ulif_entry_id": 13603, "headword": "Ки́їв", "label": "іменник чоловічого роду", "sha256": "3" * 64}
+        citation = [2551919, "noun:inanim:m:v_naz:prop:geo"]
+        record["identity"].update(
+            ulif=ulif, vesum_citation=citation, dictionary=dict.fromkeys(record["identity"]["dictionary"])
+        )
+        record.update(card_kind="name", senses=[], examples=[], views={"a1": {"sense_id": None, "lesson": 2}})
+        record["name_kind"] = {
+            "label": "географічна назва",
+            "source": "vesum:2551919 noun:inanim:m:v_naz:prop:geo",
+            "note": note,
+            "note_source": "ulif_dictua_entries:13603 sense_gloss",
+        }
+
+    return edit
+
+
+def test_a_name_is_exported_from_the_word_list_without_a_decision(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a finished name has no decision, so it is neither exported nor listed as refused; its linked form
+    counts as a name; or an unfinished name vanishes without a word."""
+    monkeypatch.setitem(WORDS, KYIV, "Київ")
+    rows = [*ROWS, *({"card_id": i, "word": w, "kind": "name"} for i, w in ((KYIV, "Київ"), ("wc_usa", "США")))]
+    rows.append({"card_id": "wc_form", "word": "Києві", "kind": "name", "form_of": KYIV})
+    doc = json.loads(
+        _export(
+            tmp_path,
+            monkeypatch,
+            [CONTROL, KYIV],
+            rows,
+            edits={KYIV: _make_name("(столиця Україні)")},
+            waiting={"wc_usa": ["required_stress_unresolved"]},
+            undecided={KYIV},
+        )
+    )
+    with pytest.raises(Refusal, match="no_card_exported"):  # every decision is outdated: no document of names alone
+        edits = {KYIV: _make_name("(столиця Україні)"), CONTROL: _lose_ulif}
+        _export(tmp_path, monkeypatch, [CONTROL, KYIV], rows, edits=edits, undecided={KYIV})
+    [name] = [card for card in doc["cards"] if card["card_id"] == KYIV]
+    assert name["card_kind"] == "name" and name["slug"] == "київ" and name["forms"]["tables"]
+    assert not {"meaning", "examples"} & set(name) and "decision" not in name["provenance"]
+    assert [(r["word"], r["reason"]) for r in doc["refused"]] == [
+        ("США", "name_card_not_finished:required_stress_unresolved")
+    ]
+
+
+@pytest.mark.parametrize("doc", [[], {"rows": {}}, {"rows": [None]}, {"rows": [{"word": "Київ", "kind": "name"}]}])
+def test_a_malformed_word_list_is_refused_by_name(tmp_path: Path, doc: object) -> None:
+    """Defect class: a broken word list ends in a traceback, or a name without an ID is passed over."""
+    path = tmp_path / "words.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    with pytest.raises(Refusal, match="word_list_malformed"):
+        site_export._word_rows(path)
+
+
+@pytest.mark.parametrize(
+    ("note", "shown"),
+    [("(місто в Україні)", "(місто в Україні)"), ("(столиця Україні)", None), ("(географічна назва)", None)],
+    ids=["printed", "misprint", "repeats_the_label"],
+)
+def test_the_kind_of_a_name_is_shown_as_its_sources_print_it(note: str, shown: str | None) -> None:
+    """Defect class: the page prints the misprint of УМІФ or says the kind twice, or the kind belongs to another entry."""
+    record = _valid_word_card_v3()
+    _make_name(note)(record)
+    kind = site_export.project_site_card(record, decision_file_sha256=None)["name_kind"]
+    assert (kind["label"], kind.get("note")) == ("географічна назва", shown)
+    for change, code in (
+        ({"source": "vesum:1 noun:inanim:m:v_naz:prop:geo"}, "name_kind_source_missing"),
+        ({"label": None}, "name_kind_source_missing"),
+        ({"note_source": "ulif_dictua_entries:1 sense_gloss"}, "name_note_source_missing"),
+    ):
+        broken = {**record, "name_kind": {**record["name_kind"], **change}}
+        with pytest.raises(Refusal, match=code):
+            site_export.validate_finished_card_sources(broken)

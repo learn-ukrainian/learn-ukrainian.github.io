@@ -4,6 +4,7 @@ Each exported card is rebuilt from `registry/atlas/a1-v9/words.json`, committed 
 `registry/atlas/a1-v9/decisions/*.json`, and the in-process VESUM/ULIF/Sources readers.
 Export fails closed (`Refusal`) whenever any required field — VESUM forms, ULIF stress,
 named dictionary meaning source (#14025), or admitted example provenance — loses its source.
+A proper name needs no meaning, no example and so no decision: its kind, forms and stress are the whole card.
 A refused card is left out and listed under `refused` with its reason; it never stops the other cards.
 
 Several cards may share one `slug`: the page is the spelling, the card is `#entry-<card_id>` (identity.md §0).
@@ -46,6 +47,8 @@ SITE_CARDS_SCHEMA = "a1-v9-site-cards.v1"
 SITE_CARDS_FILE = "site/src/data/a1-v9-word-cards.json"
 ALLOWED_DICTIONARY_SOURCES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
 STRESS_NOT_ATTESTED = "unresolved:ulif_slot_omitted"
+# A misprint of УМІФ at Київ: the record keeps the note, the page goes without it.
+MISPRINTED_NAME_NOTES = ("(столиця Україні)",)
 
 
 def _nonempty_str(value: Any) -> bool:
@@ -180,8 +183,6 @@ def _stress_openly_unattested(cell: dict[str, Any], stress: Any) -> bool:
 def validate_finished_card_sources(record: dict[str, Any]) -> None:
     """Refuse any finished card whose forms, stress, meaning, example, or decision lacks a verified source."""
     require(isinstance(record, dict), "card_malformed")
-    # The page has no form yet for a card without a meaning and an example.
-    require(record.get("card_kind") != "name", "name_card_not_on_the_page_yet")
     pub = record.get("publication") or {}
     require(
         pub.get("status") == "ready" and not pub.get("blockers") and not pub.get("holds"),
@@ -208,18 +209,37 @@ def validate_finished_card_sources(record: dict[str, Any]) -> None:
     require(bool(ulif_entries), "ulif_source_missing")
 
     _valid_stress_object(record.get("stress"), field_prefix="headword")
+    if record.get("card_kind") == "name":
+        _valid_name_kind(record.get("name_kind") or {}, citation or [], ulif_entries)
+    else:
+        dictionary = identity.get("dictionary") or {}
+        dict_source = dictionary.get("source")
+        require(
+            dict_source in ALLOWED_DICTIONARY_SOURCES
+            and dict_source in SOURCE_NAMES
+            and isinstance(dictionary.get("id"), int)
+            and dictionary["id"] > 0
+            and _nonempty_str(dictionary.get("sha256")),
+            "meaning_source_missing",
+        )
+        _valid_meaning_and_examples(record)
+    _valid_forms(record.get("paradigm") or {})
 
-    dictionary = identity.get("dictionary") or {}
-    dict_source = dictionary.get("source")
+
+def _valid_name_kind(kind: dict[str, Any], citation: list[Any], ulif_entries: list[dict[str, Any]]) -> None:
+    """The kind of a name is the tag of its own VESUM form, the note is the one of its own ULIF entry."""
     require(
-        dict_source in ALLOWED_DICTIONARY_SOURCES
-        and dict_source in SOURCE_NAMES
-        and isinstance(dictionary.get("id"), int)
-        and dictionary["id"] > 0
-        and _nonempty_str(dictionary.get("sha256")),
-        "meaning_source_missing",
+        _nonempty_str(kind.get("label")) and kind.get("source") == f"vesum:{citation[0]} {citation[1]}",
+        "name_kind_source_missing",
+    )
+    own = {f"ulif_dictua_entries:{entry['ulif_entry_id']} sense_gloss" for entry in ulif_entries}
+    require(
+        "note" not in kind or (_nonempty_str(kind["note"]) and kind.get("note_source") in own),
+        "name_note_source_missing",
     )
 
+
+def _valid_meaning_and_examples(record: dict[str, Any]) -> None:
     views_a1 = (record.get("views") or {}).get("a1") or {}
     sense_id = views_a1.get("sense_id")
     require(_nonempty_str(sense_id), "meaning_sense_missing")
@@ -282,7 +302,8 @@ def validate_finished_card_sources(record: dict[str, Any]) -> None:
                 "tatoeba_credit_missing",
             )
 
-    paradigm = record.get("paradigm") or {}
+
+def _valid_forms(paradigm: dict[str, Any]) -> None:
     cells = _iter_paradigm_cells(paradigm)
     attested_count = 0
     for cell in cells:
@@ -486,17 +507,21 @@ def _project_marked_word(above: dict[str, Any], text: str) -> dict[str, Any]:
     return {"word": above["word"], "gloss": out, "text_parts": [*parts, text[end:]]}
 
 
-def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> dict[str, Any]:
-    """Validate all sources on a finished `word-card.v3` record and project one site-ready card."""
-    validate_finished_card_sources(record)
-    require(_nonempty_str(decision_file_sha256), "decision_provenance_missing")
+def _project_name_kind(kind: dict[str, Any]) -> dict[str, Any]:
+    """What the page says about a name. A note that repeats the label («(ім'я)») or is misprinted stays in the record."""
+    out = {"label": kind["label"], "source": kind["source"]}
+    note = kind.get("note")
+    if note and note not in MISPRINTED_NAME_NOTES and _words(note) != _words(kind["label"]):
+        out |= {"note": note, "note_source": kind["note_source"]}
+    return out
 
-    identity = record["identity"]
-    dictionary = identity["dictionary"]
+
+def _project_meaning(record: dict[str, Any]) -> dict[str, Any]:
+    """The chosen meaning with its source, and the admitted examples of that meaning."""
+    dictionary = record["identity"]["dictionary"]
     dict_source = dictionary["source"]
     dict_source_label = _human_source_label(dict_source)
-    views_a1 = record["views"]["a1"]
-    sense_id = views_a1["sense_id"]
+    sense_id = record["views"]["a1"]["sense_id"]
     senses = record["senses"]
     chosen = next(s for s in senses if s["sense_id"] == sense_id)
     other_senses = [
@@ -511,7 +536,6 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
         if s["sense_id"] != sense_id and s.get("definition") and not s.get("candidate_only")
     ]
 
-    display_headword, _stress_attr, _audit_note = _headword_display(record["headword"], record["stress"])
     admitted = [ex for ex in record["examples"] if ex.get("state") == "admitted" and ex.get("sense_id") == sense_id]
     projected_examples = [
         {
@@ -543,8 +567,51 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
         for ex in admitted
     ]
 
-    grammar = record["grammar"]
     reference = _project_reference(chosen)
+    return {
+        "meaning": {
+            "sense_id": chosen["sense_id"],
+            "number": chosen.get("number"),
+            "qualifier": chosen.get("qualifier") or "",
+            "government": sense_government_text(chosen),
+            "definition": chosen["definition"],
+            "definition_locator": chosen["definition_locator"],
+            "definition_sha256": text_sha256(chosen["definition"]),
+            "source": {
+                "table": dict_source,
+                "label": dict_source_label,
+                "id": int(dictionary["id"]),
+                "sha256": str(dictionary["sha256"]),
+                "partition": str(dictionary.get("partition") or "article"),
+            },
+            "other_senses": other_senses,
+            **({"reference": reference} if reference else {}),
+        },
+        "examples": projected_examples,
+    }
+
+
+def project_site_card(record: dict[str, Any], *, decision_file_sha256: str | None) -> dict[str, Any]:
+    """Validate all sources on a finished `word-card.v3` record and project one site-ready card."""
+    validate_finished_card_sources(record)
+    identity, grammar, views_a1 = record["identity"], record["grammar"], record["views"]["a1"]
+    display_headword, _stress_attr, _audit_note = _headword_display(record["headword"], record["stress"])
+    body: dict[str, Any]
+    chosen: dict[str, Any] = {}
+    if record.get("card_kind") == "name":
+        body = {"card_kind": "name", "name_kind": _project_name_kind(record["name_kind"])}
+    else:
+        require(_nonempty_str(decision_file_sha256), "decision_provenance_missing")
+        body = _project_meaning(record)
+        chosen = {
+            "dictionary": body["meaning"]["source"],
+            "decision": {
+                "source_file": str(views_a1["decision"]["source_file"]),
+                "file_sha256": decision_file_sha256,
+                "picked_by": dict(views_a1["decision"]["picked_by"]),
+                "approved_by": dict(views_a1["decision"]["approved_by"]),
+            },
+        }
     return {
         "card_id": record["card_id"],
         "slug": normalize_key(record["headword"]),
@@ -569,25 +636,7 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
             ],
             "source_label": _stress_source_label(record["stress"]),
         },
-        "meaning": {
-            "sense_id": chosen["sense_id"],
-            "number": chosen.get("number"),
-            "qualifier": chosen.get("qualifier") or "",
-            "government": sense_government_text(chosen),
-            "definition": chosen["definition"],
-            "definition_locator": chosen["definition_locator"],
-            "definition_sha256": text_sha256(chosen["definition"]),
-            "source": {
-                "table": dict_source,
-                "label": dict_source_label,
-                "id": int(dictionary["id"]),
-                "sha256": str(dictionary["sha256"]),
-                "partition": str(dictionary.get("partition") or "article"),
-            },
-            "other_senses": other_senses,
-            **({"reference": reference} if reference else {}),
-        },
-        "examples": projected_examples,
+        **body,
         "forms": {
             "profile": record["paradigm"]["profile"],
             "vesum_entry_ids": [int(e) for e in identity["vesum_entry_ids"]],
@@ -598,22 +647,25 @@ def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> d
             "vesum_entry_ids": [int(e) for e in identity["vesum_entry_ids"]],
             "vesum_citation": [int(identity["vesum_citation"][0]), str(identity["vesum_citation"][1])],
             "ulif_entries": _extract_ulif_entries(identity.get("ulif")),
-            "dictionary": {
-                "table": dict_source,
-                "label": dict_source_label,
-                "id": int(dictionary["id"]),
-                "sha256": str(dictionary["sha256"]),
-                "partition": str(dictionary.get("partition") or "article"),
-            },
             "meaning_form_link_sha256": str(record["meaning_form_link_sha256"]),
-            "decision": {
-                "source_file": str(views_a1["decision"]["source_file"]),
-                "file_sha256": decision_file_sha256,
-                "picked_by": dict(views_a1["decision"]["picked_by"]),
-                "approved_by": dict(views_a1["decision"]["approved_by"]),
-            },
+            **chosen,
         },
     }
+
+
+def _word_rows(path: Path) -> list[dict[str, Any]]:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    rows = doc.get("rows") if isinstance(doc, dict) else None
+    require(
+        isinstance(rows, list)
+        and all(isinstance(row, dict) and all(_nonempty_str(row.get(k)) for k in ("card_id", "word")) for row in rows),
+        "word_list_malformed",
+    )
+    return list(rows or [])
+
+
+def _is_name_row(row: dict[str, Any]) -> bool:
+    return row.get("kind") == "name" and not row.get("form_of")
 
 
 def _repeated_linked_forms(rows: list[dict[str, Any]], card_ids: set[str]) -> list[dict[str, str]]:
@@ -646,10 +698,10 @@ def export_site_cards(
     idioms_build: Path | None = None,
     check: bool = False,
 ) -> dict[str, Any]:
-    """Rebuild every decided A1 word card from `root` and export (or `--check`) `site-cards.json`.
+    """Rebuild every decided A1 word card and every name from `root` and export (or `--check`) `site-cards.json`.
 
     A card that is not finished or lacks a source goes to `refused`. The export itself fails when a card
-    named in `words` is refused, or when no card is left. With `idioms_build` the cards name their idioms,
+    named in `words` is refused, or when no decided card is left. With `idioms_build` the cards name their idioms,
     which stand in `a1-v9-word-idioms.json` beside the cards.
     """
     target = out_path or (root / SITE_CARDS_FILE)
@@ -660,15 +712,18 @@ def export_site_cards(
     decisions_by_card, _decision_files = load_decisions(d_dir)
     require(bool(decisions_by_card), "no_committed_decisions")
 
-    target_ids = sorted(decisions_by_card)
+    word_rows = _word_rows(words_path or (root / WORDS_FILE))
+    # Nobody has to choose a meaning for a name, so a name comes from the word list and not from a decision.
+    word_of = {row["card_id"]: row["word"] for row in word_rows if _is_name_row(row)}
+    word_of |= {cid: str(dec.get("word") or "") for cid, dec in decisions_by_card.items()}
+    target_ids = sorted(word_of)
     if words:
         require(out_path is not None and not check, "site_export_word_filter_requires_out")
         wanted = {w.strip() for w in words if w.strip()}
         target_ids = [
             cid
             for cid in target_ids
-            if cid in wanted
-            or normalize_key(str(decisions_by_card[cid].get("word") or "")) in {normalize_key(w) for w in wanted}
+            if cid in wanted or normalize_key(word_of[cid]) in {normalize_key(w) for w in wanted}
         ]
         require(bool(target_ids), "selected_decision_missing")
 
@@ -693,23 +748,29 @@ def export_site_cards(
     projected: list[dict[str, Any]] = []
     refused: list[dict[str, str]] = []
     for cid in target_ids:
-        dec = decisions_by_card[cid]
+        dec = decisions_by_card.get(cid)
+        what = "decided_card" if dec else "name_card"
         try:
-            require(cid not in waiting_reasons, f"decided_card_not_finished:{waiting_reasons.get(cid)}")
-            require(cid in by_id, "decided_card_missing")
-            projected.append(project_site_card(by_id[cid], decision_file_sha256=str(dec["_file_sha256"])))
+            require(cid not in waiting_reasons, f"{what}_not_finished:{waiting_reasons.get(cid)}")
+            require(cid in by_id, f"{what}_missing")
+            sha256 = str(dec["_file_sha256"]) if dec else None
+            projected.append(project_site_card(by_id[cid], decision_file_sha256=sha256))
         except Refusal as refusal:
             reason = str(refusal)
         except (AttributeError, KeyError, TypeError, ValueError) as error:  # a malformed record is one bad card
             reason = f"error:{type(error).__name__}:{error}"
         else:
             continue
-        refused.append({"card_id": cid, "word": str(dec.get("word") or ""), "reason": reason})
+        refused.append({"card_id": cid, "word": word_of[cid], "reason": reason})
     require(not (words and refused), "selected_card_refused:" + json.dumps(refused, ensure_ascii=False))
-    require(bool(projected), "no_card_exported:" + json.dumps(refused, ensure_ascii=False))
+    # Names need no decision: without this, a store that outdates every decision would leave a document of names.
+    require(
+        words or any("card_kind" not in card for card in projected),
+        "no_card_exported:" + json.dumps(refused, ensure_ascii=False),
+    )
 
     idioms_doc = attach_idioms(projected, readers, idioms_build) if idioms_build else None
-    used_files = sorted({c["provenance"]["decision"]["source_file"] for c in projected})
+    used_files = sorted({c["provenance"]["decision"]["source_file"] for c in projected if "card_kind" not in c})
     doc: dict[str, Any] = {
         "schema": SITE_CARDS_SCHEMA,
         "decisions_dir": DECISIONS_DIR,
@@ -717,7 +778,6 @@ def export_site_cards(
         "cards": projected,
         "refused": refused,
     }
-    word_rows = json.loads((words_path or (root / WORDS_FILE)).read_text(encoding="utf-8"))["rows"]
     linked_forms = _repeated_linked_forms(word_rows, {card["card_id"] for card in projected})
     if linked_forms:
         doc["linked_forms"] = linked_forms

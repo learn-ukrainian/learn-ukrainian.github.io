@@ -3132,8 +3132,9 @@ def test_a_name_card_takes_forms_stress_and_kind_from_its_own_entries():
     assert "ім’я (ім&#x27;я)" in page and "vesum:8" in page
     assert "Значення не прив" not in page and "схваленого прикладу" not in page
 
-    with pytest.raises(compiler.Refusal, match="name_card_not_on_the_page_yet"):
-        site_export.validate_finished_card_sources(card)
+    site_export.validate_finished_card_sources(card)
+    with pytest.raises(compiler.Refusal, match="name_kind_source_missing"):
+        site_export.validate_finished_card_sources({**card, "name_kind": {**card["name_kind"], "source": "vesum:9"}})
     for tags, entries, reason in (
         ("noun:anim:m:CASE", (common, name), "proper_name_vesum_mismatch"),  # a common noun with a capital
         (MAN, (common, surname), "proper_name_ulif_unconfirmed"),

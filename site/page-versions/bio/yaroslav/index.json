@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/yaroslav",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили свідчення про Ярослава та його родину й додали пояснення до давніх слів.",
-    "sha256": "7c5aef1e3455dd9eec043fd7fac31781254c422bfed356b838827b1bad954cc1"
+    "sha256": "7c5aef1e3455dd9eec043fd7fac31781254c422bfed356b838827b1bad954cc1",
+    "proof": {
+      "head": "193e777e4d3fac23c63312e4632b4f03a5db50ee",
+      "sha256": "9a9e6419a118f9ef6f1522a3c6fe30e2c100b3ef2a85c0e127e0a2a7bfcaab96",
+      "inputs_sha256": "452b167e125107b6195cd851d08d528ba69bd4f2c23352e53528ef82ecb09d0d"
+    }
   },
   "kept": [
     {
