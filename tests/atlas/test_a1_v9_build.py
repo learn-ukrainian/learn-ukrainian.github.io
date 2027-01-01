@@ -16,7 +16,7 @@ import pytest
 import yaml
 
 from scripts.atlas.a1_v9 import __main__ as cli
-from scripts.atlas.a1_v9 import build, decisions, examples, preview, sources, words
+from scripts.atlas.a1_v9 import build, decisions, dictionary, examples, preview, sources, words
 
 _CYRILLIC_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ]")
 _VOID_TAGS = frozenset(
@@ -1325,12 +1325,17 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
             "government": [{"frame": "чого", "reading": None, "locator": "sum20_mirror_articles:40462 [1:5]"}],
             "cross_reference": {
                 "status": "resolved",
-                "target": "кав'ярня",
-                "sense_number": 1,
-                "definition": "Невеликий заклад, де подають каву й чай.",
-                "source": "sum20_articles",
-                "source_label": "СУМ-20",
-                "id": 999,
+                "choice": "only",
+                "meanings": [
+                    {
+                        "target": "кав'ярня",
+                        "sense_number": 1,
+                        "definition": "Невеликий заклад, де подають каву й чай.",
+                        "source": "sum20_articles",
+                        "source_label": "СУМ-20",
+                        "id": 999,
+                    }
+                ],
             },
         },
         {"sense_id": "s2", "number": 2, "definition": "Друге значення.", "qualifier": "", "government": []},
@@ -1376,7 +1381,11 @@ def test_page_hides_technical_internals_resolves_cross_ref_filters_gov_and_order
             "definition": "Те саме, що неіснуючеслово.",
             "qualifier": "",
             "government": [],
-            "cross_reference": {"status": "missing", "target": "неіснуючеслово"},
+            "cross_reference": {
+                "status": "missing",
+                "meanings": [],
+                "not_shown": [{"target": "неіснуючеслово", "reason": "article_missing"}],
+            },
         }
     ]
     card_b["views"]["a1"] = {"sense_id": "s1", "lesson": 1}
@@ -2223,6 +2232,193 @@ def test_f3_cross_reference_target_requires_reviewed_locator_and_digest_and_is_v
     out_changed = decisions.apply_decision(rec_changed, card_dec_aligned, changed_readers, {"кафе"})
     assert out_changed["sense_approved"] is False
     assert out_changed["reasons"] == ["decision_cross_reference_changed"]
+
+
+@pytest.mark.parametrize(
+    ("definition", "named"),
+    [
+        ("Присл. до холо́дний 1–3, 9, 10.", [("холодний", None, [1, 2, 3, 9, 10])]),
+        ("Вищ. ст. до далеко 1), 3), 4).", [("далеко", None, [1, 3, 4])]),
+        ("Пестл. до ба́ба 1 1, 2 .", [("баба", "1", [1, 2])]),
+        ("Те саме, що коли́1 1.", [("коли", "1", [1])]),
+        ("Те саме, що хто¹ 5.", [("хто", "¹", [5])]),
+        ("Прикм. до захід I; прот. східний.", [("захід", "I", None)]),
+        ("Присл. до близьки́й 6; вищ. ст. бли́жче.", [("близький", None, [6])]),
+        ("Збірн. до два.", [("два", None, None)]),
+        ("Те саме, що сіть 1; мережа (у 1 знач.).", [("сіть", None, [1]), ("мережа", None, [1])]),
+        ("Прикм. до помара́нча і помара́нч.", [("помаранча", None, None), ("помаранч", None, None)]),
+        ("Поїзд (у 1 знач.).", [("поїзд", None, [1])]),
+        ("Місцевість (у 1 знач.), місце (у 2, 3 знач.).", [("місцевість", None, [1]), ("місце", None, [2, 3])]),
+        ("Те саме, що кі́гті (див. кі́готь 2).", [("кіготь", None, [2])]),
+        # No pointer: a whole phrase, and a definition that only mentions a numbered meaning.
+        ("Те саме, що Так [би] мо́вити (див. мо́вити).", []),
+        ("Пов'язаний з відчуттям холоду (у 1 знач.), з уявленням про холод.", []),
+    ],
+)
+def test_a_pointer_names_every_word_and_number_that_it_prints(definition: str, named: list[Any]) -> None:
+    """Defect class: of «1–3, 9, 10» only the first number is read, a homonym number counts as a meaning,
+    or a second word is dropped."""
+    words_named = build.named_references(definition, "noun")[0]
+    assert [(w["target"], w["homonym"], w["numbers"]) for w in words_named] == named
+
+
+_COLD = (
+    "ХОЛО́ДНИЙ, а, е. 1. Який має низьку температуру. 2. Пов'язаний з відчуттям холоду. "
+    "3. Який не випромінює тепла. 4. Який погано зберігає тепло."
+)
+
+
+class _PointerReaders(_FakeReaders):
+    def __init__(self, **changed: str) -> None:
+        articles = {
+            "холодний": _COLD,
+            "вітер": "ВІ́ТЕР, тру, ч. 1. Рух повітря. // Потік повітря. 2. Те саме, що проти́га.",
+            "протяг": "ПРО́ТЯГ, у, ч. 1. Струмінь повітря. 2. Тривалість.",
+            "протига": "ПРОТИ́ГА, и, ж. 1. Те саме, що про́тяг. 2. Те саме, що ві́тер.",
+            **changed,
+        }
+        super().__init__(
+            passages={},
+            forms_by_entry={},
+            dict_articles={
+                key: [_sum20_article(20 + n, key.upper(), text)] for n, (key, text) in enumerate(articles.items())
+            },
+        )
+
+
+def _pointer(definition: str, pos: str = "noun", **changed: str) -> dict[str, Any]:
+    reference = build.resolve_cross_reference(definition, pos, "слово", _PointerReaders(**changed))
+    assert reference is not None
+    return reference
+
+
+def test_a_pointer_carries_every_named_meaning_and_says_what_it_cannot_show() -> None:
+    """Defect class: a pointer with several or no numbers shows meaning 1 in silence, or a gap has no reason."""
+
+    def numbers(ref: dict[str, Any]) -> list[tuple[str, int]]:
+        return [(m["target"], m["sense_number"]) for m in ref["meanings"]]
+
+    some = _pointer("Присл. до холо́дний 1–3.", "adv")
+    assert numbers(some) == [("холодний", 1), ("холодний", 2), ("холодний", 3)]
+    assert some["choice"] == "not_chosen" and "not_shown" not in some
+    for meaning in some["meanings"]:
+        assert meaning["definition_sha256"] == sources.text_sha256(meaning["definition"])
+        start, end = map(int, re.findall(r"\[(\d+):(\d+)\]", meaning["definition_locator"])[0])
+        assert _COLD[start:end] == meaning["definition"]
+    everything = _pointer("Присл. до холо́дний.", "adv")
+    assert [number for _, number in numbers(everything)] == [1, 2, 3, 4]
+    assert _pointer("Присл. до холо́дний 2.", "adv")["choice"] == "only"
+
+    # A number that the article does not have shows nothing in place of it, not meaning 1.
+    absent = _pointer("Присл. до холо́дний 1, 9.", "adv")
+    assert absent["status"] == "missing" and absent["meanings"] == []
+    assert absent["not_shown"] == [
+        {"target": "холодний", "sense_number": 1, "reason": "another_number_missing"},
+        {"target": "холодний", "sense_number": 9, "reason": "number_not_in_article"},
+    ]
+
+    # A meaning that only points on gives what it names, with the word between; a circle stops with a reason.
+    draught = _pointer("Те саме, що проти́га.")
+    assert [(m["via_number"], m["target"], m["sense_number"], m["shades"]) for m in draught["meanings"]] == [
+        (1, "протяг", 1, 0),
+        (1, "протяг", 2, 0),
+        (2, "вітер", 1, 1),
+    ]
+    assert {m["via"] for m in draught["meanings"]} == {"протига"}
+    assert [(item["target"], item["reason"]) for item in draught["not_shown"]] == [("протига", "points_back")]
+
+    # «Про́тяг (у 2 знач.).» in the other article points on too, and is not shown as if it explained.
+    onward = _pointer("Те саме, що ві́тер 1.", вітер="ВІ́ТЕР, тру, ч. 1. Про́тяг (у 2 знач.).")
+    assert [(m["via"], m["target"], m["definition"]) for m in onward["meanings"]] == [
+        ("вітер", "протяг", "Тривалість.")
+    ]
+    # «чотири» → «четвірка 2» → «чотири»: the word of the card never explains itself.
+    circle = _pointer(
+        "Те саме, що ві́тер 1.", вітер="ВІ́ТЕР, тру, ч. 1. Те саме, що сло́во.", слово="СЛО́ВО, а, с. 1. Мова."
+    )
+    assert circle["status"] == "missing" and circle["not_shown"][0]["reason"] == "points_back"
+
+    # Words that have no number after «;» and words of a phrase are named with the reason.
+    assert _pointer("Те саме, що про́тяг 2; часом.")["not_shown"] == [
+        {"target": "часом", "reason": "explains_without_number"}
+    ]
+    phrase = _pointer("Те саме, що холо́дний ві́тер.")
+    assert phrase["status"] == "missing" and phrase["not_shown"][0]["reason"] == "phrase_without_article"
+    # The article prints no homonym number: its meanings stay, each with the doubt.
+    assert [m["homonym_not_printed"] for m in _pointer("Те саме, що про́тяг I.")["meanings"]] == ["I", "I"]
+
+
+def test_an_aspect_verdict_needs_every_pointed_to_meaning() -> None:
+    """Defect class: of several meanings behind «Док. до …» the first alone decides the aspect of the sense."""
+    verdicts = {"Почати рух.": "perfective", "Рухатися.": "imperfective"}
+
+    def aspect(*definitions: str) -> str:
+        reference = {"status": "resolved", "meanings": [{"definition": d} for d in definitions]}
+        sense = {"definition": "Док. до рушати 1, 2.", "cross_reference": reference}
+
+        def analyses(word: str) -> list[dict[str, Any]]:
+            known = {"почати": "perf", "рухатися": "imperf", "рушати": "imperf"}
+            return [{"pos": "verb", "tags": f"verb:{known[word]}:inf"}] if word in known else []
+
+        return dictionary.classify_perfective_sense(sense, analyses=analyses)
+
+    for definition, verdict in verdicts.items():
+        assert aspect(definition) == aspect(definition, definition) == verdict
+    assert aspect("Почати рух.", "Рухатися.") == aspect("Рухатися.", "Почати рух.") == "unresolved"
+
+
+def test_the_readers_choice_among_pointed_to_meanings_is_kept_and_checked() -> None:
+    """Defect class: the program chooses a meaning, one reader's choice counts as two, or a choice outlives its list."""
+    resolved = _pointer("Присл. до холо́дний 1–3.", "adv")
+    second = resolved["meanings"][1]
+    plain = {"locator": second["definition_locator"], "definition_sha256": second["definition_sha256"]}
+    signed = {**plain, "meanings_sha256": resolved["meanings_sha256"]}
+    review = decisions._reviewed_reference
+    stored, reason = review(resolved, signed, signed)
+    assert reason is None and stored is not None
+    assert (stored["sense_number"], stored["meanings_sha256"]) == (2, resolved["meanings_sha256"])
+    for pick, rev in ((plain, signed), (signed, plain), (signed, None), (plain, None)):
+        one_sided, reason = review(resolved, pick, rev)
+        assert reason is None and one_sided is not None and "meanings_sha256" not in one_sided
+    third = resolved["meanings"][2]
+    other = {"locator": third["definition_locator"], "definition_sha256": third["definition_sha256"]}
+    assert review(resolved, signed, other) == (None, "review_cross_reference_mismatch")
+    assert review(resolved, {**signed, "meanings_sha256": "0" * 64}, None) == (None, "pick_cross_reference_mismatch")
+
+    def approve(reference: dict[str, Any] | None, definition: str, pos: str = "adv", **changed: str) -> tuple[Any, Any]:
+        record = copy.deepcopy(next(r for r in _committed_records() if r["publication"]["status"] == "ready"))
+        record.update(headword="слово", senses=[{"sense_id": "s1", "number": 1, "definition": definition}])
+        record["grammar"]["pos"] = pos
+        readers = _PointerReaders(**changed)
+        build.resolve_cross_references(record, readers)
+        decision = {
+            "entry": record["identity"]["vesum_entry_ids"][0],
+            "sense_id": "s1",
+            "definition_sha256": sources.text_sha256(definition),
+            "meaning_form_link_sha256": examples.meaning_form_link(record["identity"]),
+            "picked_by": {"model": "gemini-4-neon-high", "task": "p1"},
+            "approved_by": {"model": "gpt-6.2-sol", "task": "r1"},
+            "examples": [],
+            **({"cross_reference": reference} if reference is not None else {}),
+        }
+        return decisions.apply_decision(record, decision, readers, {"слово"}), record["senses"][0]["cross_reference"]
+
+    cold = "Присл. до холо́дний 1–3."
+    verdict, reference = approve(stored, cold)
+    assert verdict["sense_approved"] is True
+    assert (reference["choice"], reference["chosen"]) == ("chosen", second["definition_locator"])
+    # A stored decision of before names one of the meanings: it stays, and the card shows all as not chosen.
+    old = {key: value for key, value in stored.items() if key != "meanings_sha256"}
+    verdict, reference = approve(old, cold)
+    assert verdict["sense_approved"] is True and reference["choice"] == "not_chosen" and "chosen" not in reference
+    # The list changed after the choice, or the named meaning is not among the meanings.
+    assert approve(stored, "Присл. до холо́дний 1, 2.")[0]["reasons"] == ["decision_cross_reference_changed"]
+    assert approve(old, "Присл. до холо́дний 1, 3.")[0]["reasons"] == ["decision_cross_reference_changed"]
+    assert approve(old, "Присл. до холо́дний 2, 9.")[0]["reasons"] == ["sense_reference_missing"]
+    # «Про́тяг (у 1 знач.).» is a meaning by itself: a decision of before without a reference stays valid.
+    verdict, reference = approve(None, "Про́тяг (у 1 знач.).", "noun")
+    assert verdict["sense_approved"] is True and reference["meanings"][0]["target"] == "протяг"
+    assert approve(None, cold)[0]["reasons"] == ["decision_cross_reference_unbound"]
 
 
 def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian() -> None:
@@ -7905,13 +8101,18 @@ def test_selected_div_redirect_puts_explanation_first_holds_unresolved_and_prese
             "government": [],
             "cross_reference": {
                 "status": "resolved",
-                "target": "канадці",
-                "sense_number": 1,
-                "definition": target_def,
-                "definition_locator": "slovnyk_me_entries:195607 [70:87]",
-                "source": "slovnyk_me_entries",
-                "source_label": "ВТС (slovnyk.me)",
-                "id": 195607,
+                "choice": "only",
+                "meanings": [
+                    {
+                        "target": "канадці",
+                        "sense_number": 1,
+                        "definition": target_def,
+                        "definition_locator": "slovnyk_me_entries:195607 [70:87]",
+                        "source": "slovnyk_me_entries",
+                        "source_label": "ВТС (slovnyk.me)",
+                        "id": 195607,
+                    }
+                ],
             },
         }
     ]
@@ -9613,9 +9814,11 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
     build.resolve_cross_references(foto_rec, _FotoReaders())
     ref = foto_rec["senses"][0]["cross_reference"]
     assert ref["status"] == "resolved"
-    assert ref["sense_number"] == 2
-    assert "Знімок" in ref["definition"] and "Спосіб" not in ref["definition"]
-    assert "via" not in ref
+    assert ref["choice"] == "only"
+    (meaning,) = ref["meanings"]
+    assert meaning["sense_number"] == 2
+    assert "Знімок" in meaning["definition"] and "Спосіб" not in meaning["definition"]
+    assert "via" not in meaning
 
     # A pointer to a pointer keeps the word that the dictionary prints on this card.
     class _ChainReaders(_FotoReaders):
@@ -9626,8 +9829,8 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
 
     foto_rec["senses"][0]["definition"] = "Те саме, що світли́на."
     build.resolve_cross_references(foto_rec, _ChainReaders())
-    ref = foto_rec["senses"][0]["cross_reference"]
-    assert (ref["via"], ref["target"], ref["sense_number"]) == ("світлина", "фотографія", 2)
+    (meaning,) = foto_rec["senses"][0]["cross_reference"]["meanings"]
+    assert (meaning["via"], meaning["target"], meaning["sense_number"]) == ("світлина", "фотографія", 2)
     assert "світлина → фотографія" in preview._cross_ref_html(foto_rec["senses"][0])
 
     sup_rec: dict[str, Any] = {
@@ -9637,7 +9840,7 @@ def test_defect3_5_and_6_cross_ref_foto_no_debug_text_front_partner_and_foldable
     }
     build.resolve_cross_references(sup_rec, _FotoReaders())
     assert sup_rec["senses"][0]["cross_reference"]["status"] == "resolved"
-    assert "Упорядковувати" in sup_rec["senses"][0]["cross_reference"]["definition"]
+    assert ["Упорядковувати" in m["definition"] for m in sup_rec["senses"][0]["cross_reference"]["meanings"]] == [True]
 
     # 2. Front aspect partner, folded advanced forms & rare senses, zero debug text, eligibility kept independent of disclosure.
     committed = _committed_records()

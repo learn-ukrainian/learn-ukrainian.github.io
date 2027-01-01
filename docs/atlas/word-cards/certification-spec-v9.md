@@ -255,7 +255,9 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   review example text), skips any review row
   whose `sense_id`, `definition_sha256` or `meaning_form_link_sha256` disagrees with the pick, requires a reviewed target locator and
   digest (`cross_reference: {locator, definition_sha256}` in the pick row,
-  else skipped with `cross_reference_target_not_reviewed`) before pinning a cross-reference target, and
+  else skipped with `cross_reference_target_not_reviewed`) before pinning a cross-reference target,
+  stores the choice of one meaning among several only when pick and review both carry the
+  `meanings_sha256` of the offered list, and
   records `picks_sha256`, `review_sha256`, `chunk_sha256` and `value_sha256`.
   Failing rows, bindings, or examples are printed with their reason and omitted without stopping the batch.
 - **Isolated build (`python -m scripts.atlas.a1_v9 build --out DIR`):** compiles each row of `words.json`
@@ -272,7 +274,11 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   word carries `candidates` in `waiting.jsonl` — one `{entry, pos, meaning_form_link_sha256}` object per
   clean dictionary entry of that spelling (or `reason` if compilation fails), compiled through
   `compile_word_card` with the same row `decide` builds. Cross-reference senses («Те саме, що …»,
-  «Присл. до …») resolve their target article definition once and show it underneath with its source; a
+  «Присл. до …», «Поїзд (у 1 знач.).») carry `cross_reference.meanings`: every meaning that the pointer names,
+  in article order, each with `sense_number`, `shades` (how many 1.1, 1.2 stand under it), locator, digest and
+  source. A pointer without a number names all numbered meanings. `not_shown` lists what is missing with a
+  `reason`. `choice` is `only`, `not_chosen` (no reader said which one the sentence shows, all stand equal) or
+  `chosen` (with the locator in `chosen`); the program never chooses. A
   lesson sense whose reference target is missing, unbound or changed keeps the card waiting
   (`sense_reference_missing`, `decision_cross_reference_unbound`, `decision_cross_reference_changed`).
   A card is **finished** only when `publication.status == "ready"`, a cross-family approved sense is

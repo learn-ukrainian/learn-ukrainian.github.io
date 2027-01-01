@@ -147,13 +147,19 @@ def _metro() -> dict[str, Any]:
     record["senses"][0]["definition"] = "Те саме, що метрополіте́н."
     record["senses"][0]["cross_reference"] = {
         "status": "resolved",
-        "target": "метрополітен",
-        "sense_number": 1,
-        "definition": meaning,
-        "definition_locator": "sum20_mirror_articles:54300 [34:177]",
-        "definition_sha256": text_sha256(meaning),
-        "source": "sum20_mirror_articles",
-        "id": 54300,
+        "choice": "only",
+        "meanings": [
+            {
+                "target": "метрополітен",
+                "sense_number": 1,
+                "shades": 0,
+                "definition": meaning,
+                "definition_locator": "sum20_mirror_articles:54300 [34:177]",
+                "definition_sha256": text_sha256(meaning),
+                "source": "sum20_mirror_articles",
+                "id": 54300,
+            }
+        ],
     }
     return record
 
@@ -163,25 +169,47 @@ def test_a_meaning_that_points_to_another_word_carries_both_meanings_and_both_so
     meaning = site_export.project_site_card(_metro(), decision_file_sha256="0" * 64)["meaning"]
     assert meaning["definition"] == "Те саме, що метрополіте́н."
     assert meaning["source"]["id"] == 5703
-    reference = meaning["reference"]
+    (reference,) = meaning["references"]
     assert (reference["target"], reference["source"]["id"]) == ("метрополітен", 54300)
     assert reference["definition"].startswith("Міська електрична залізниця") and "via" not in reference
     # A pointer to a pointer (далі, далеко, далекий): the card keeps the word that the dictionary prints.
     record = _metro()
-    record["senses"][0]["cross_reference"].update(target="залізниця", via="метрополітен")
-    reference = site_export.project_site_card(record, decision_file_sha256="0" * 64)["meaning"]["reference"]
+    record["senses"][0]["cross_reference"]["meanings"][0].update(target="залізниця", via="метрополітен")
+    (reference,) = site_export.project_site_card(record, decision_file_sha256="0" * 64)["meaning"]["references"]
     assert (reference["via"], reference["target"]) == ("метрополітен", "залізниця")
     # Defect class: the word between is not the one that the printed pointer names.
     for wrong in ("трамвай", "залізниця", "", None):
-        record["senses"][0]["cross_reference"]["via"] = wrong
+        record["senses"][0]["cross_reference"]["meanings"][0]["via"] = wrong
         with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
             site_export.project_site_card(record, decision_file_sha256="0" * 64)
+
+
+def test_every_named_meaning_reaches_the_page_in_order() -> None:
+    """Defect class: the page gets one of several named meanings, or a later one escapes the source check."""
+    record = _metro()
+    meanings = record["senses"][0]["cross_reference"]["meanings"]
+    later = "Інше значення."
+    meanings.append(
+        {
+            **meanings[0],
+            "sense_number": 2,
+            "shades": 3,
+            "definition": later,
+            "definition_locator": "sum20_mirror_articles:54300 [180:194]",
+            "definition_sha256": text_sha256(later),
+        }
+    )
+    references = site_export.project_site_card(record, decision_file_sha256="0" * 64)["meaning"]["references"]
+    assert [(r["number"], r["shades"], r["definition"]) for r in references][1] == (2, 3, later)
+    assert [r["number"] for r in references] == [1, 2]
+    meanings[1]["id"] = 1
+    with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
+        site_export.project_site_card(record, decision_file_sha256="0" * 64)
 
 
 @pytest.mark.parametrize(
     "change",
     [
-        {"status": "missing"},
         {"target": "трамвай"},
         {"definition": "Інше тлумачення."},
         {"source": "sum11", "definition_locator": "sum11:54300 [34:177]"},
@@ -192,6 +220,15 @@ def test_a_meaning_that_points_to_another_word_carries_both_meanings_and_both_so
 )
 def test_a_reference_without_its_own_source_is_refused(change: dict[str, Any]) -> None:
     """Defect class: the found meaning belongs to another word, was changed, or has no article of its own."""
+    record = _metro()
+    record["senses"][0]["cross_reference"]["meanings"][0].update(change)
+    with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
+        site_export.validate_finished_card_sources(record)
+
+
+@pytest.mark.parametrize("change", [{"status": "missing"}, {"meanings": []}], ids=["missing", "empty"])
+def test_a_pointer_without_any_meaning_is_refused(change: dict[str, Any]) -> None:
+    """Defect class: a finished card leads the learner to a word whose meaning was not found."""
     record = _metro()
     record["senses"][0]["cross_reference"].update(change)
     with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):

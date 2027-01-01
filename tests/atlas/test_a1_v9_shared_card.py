@@ -39,7 +39,7 @@ def _base_record(**overrides: Any) -> dict[str, Any]:
         "dictionary_header": {"text": "МО́РЕ, я, с., діал.", "locator": "sum20_articles:55 [0:19]", "government": [{"frame": "чого", "reading": None, "locator": "sum20_articles:55 [12:16]"}], "labels": [{"label": "діал.", "locator": "sum20_articles:55 [14:19]"}], "singular_only": []},
         "senses": [
             {"sense_id": "s1", "number": 1, "definition": definition, "definition_locator": "sum20_articles:55 [20:42]", "qualifier": "чого, перен., діал.", "qualifier_locator": "sum20_articles:55 [18:36]", "government": [{"frame": "чого", "reading": None, "locator": "sum20_articles:55 [18:22]"}], "singular_only": ["sum20_articles:55 [18:28]"], "plural_only": [], "illustrations": ["sum20_articles:55 [43:60]"], "lasting": {"sense_id": WS1, "reason": None, "parent_sense_id": None, "locator": "sum20_articles:55 [20:42]", "definition_sha256": text_sha256(definition)}},
-            {"sense_id": "s2", "number": 2, "definition": "Зменш.-пестл. до дід 1.", "definition_locator": "sum20_articles:55 [70:93]", "qualifier": "архт.", "qualifier_locator": "sum20_articles:55 [64:69]", "government": [], "singular_only": [], "plural_only": [], "illustrations": [], "cross_reference": {"status": "resolved", "target": "дід", "sense_number": 1, "definition": "Батько батька або матері.", "definition_locator": "sum20_articles:99 [10:35]", "definition_sha256": text_sha256("Батько батька або матері."), "source": "sum20_articles", "id": 99}, "lasting": {"sense_id": WS2, "reason": None, "parent_sense_id": None, "locator": "sum20_articles:55 [70:93]", "definition_sha256": text_sha256("Зменш.-пестл. до дід 1.")}},
+            {"sense_id": "s2", "number": 2, "definition": "Зменш.-пестл. до дід 1.", "definition_locator": "sum20_articles:55 [70:93]", "qualifier": "архт.", "qualifier_locator": "sum20_articles:55 [64:69]", "government": [], "singular_only": [], "plural_only": [], "illustrations": [], "cross_reference": {"status": "resolved", "choice": "only", "meanings": [{"target": "дід", "sense_number": 1, "shades": 0, "definition": "Батько батька або матері.", "definition_locator": "sum20_articles:99 [10:35]", "definition_sha256": text_sha256("Батько батька або матері."), "source": "sum20_articles", "id": 99}]}, "lasting": {"sense_id": WS2, "reason": None, "parent_sense_id": None, "locator": "sum20_articles:55 [70:93]", "definition_sha256": text_sha256("Зменш.-пестл. до дід 1.")}},
         ],
         "aspect_partners": [],
         "paradigm": {
@@ -182,11 +182,11 @@ def test_opposite_cases_refuse_unsourced_value_local_sense_id_missing_outcome_an
     with pytest.raises(Refusal, match="value_without_source:definition_uk"):
         sc.to_shared_card(bad_def)
     bad_xref = _base_record()
-    bad_xref["senses"][1]["cross_reference"]["definition_locator"] = "sum20_articles:55 [0:10]"
+    bad_xref["senses"][1]["cross_reference"]["meanings"][0]["definition_locator"] = "sum20_articles:55 [0:10]"
     with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
         sc.to_shared_card(bad_xref)
     bad_xref_src = _base_record()
-    bad_xref_src["senses"][1]["cross_reference"]["source"] = "textbooks"
+    bad_xref_src["senses"][1]["cross_reference"]["meanings"][0]["source"] = "textbooks"
     with pytest.raises(Refusal, match="cross_reference_sense_not_projected"):
         sc.to_shared_card(bad_xref_src)
     bad_form = _base_record()

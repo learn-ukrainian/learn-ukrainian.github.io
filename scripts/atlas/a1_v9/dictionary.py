@@ -2424,14 +2424,18 @@ def classify_perfective_sense(
     dok_m = DOK_DO_REF.match(defn)
     if dok_m:
         ref = sense.get("cross_reference")
-        if isinstance(ref, dict) and ref.get("status") == "resolved" and ref.get("definition"):
-            return classify_perfective_sense(
-                {"definition": ref["definition"], "qualifier": ""},
-                analyses=analyses,
-                ulif_entries=ulif_entries,
-                is_combined_article=True,
-                pair_names_both=False,
-            )
+        if isinstance(ref, dict) and ref.get("status") == "resolved":
+            verdicts = {
+                classify_perfective_sense(
+                    {"definition": meaning["definition"], "qualifier": ""},
+                    analyses=analyses,
+                    ulif_entries=ulif_entries,
+                    is_combined_article=True,
+                    pair_names_both=False,
+                )
+                for meaning in ref["meanings"]
+            }
+            return verdicts.pop() if len(verdicts) == 1 else "unresolved"
         target = _head_key(dok_m.group(1))
         t_aspects = _verb_infinitive_aspects(target, analyses, ulif_entries)
         if not t_aspects or "imperf" in t_aspects:

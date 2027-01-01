@@ -42,19 +42,67 @@ CROSS_REF_RE = re.compile(
     r"\s*([А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+)(.*)$",
     re.IGNORECASE,
 )
-REF_SENSE_NUM_RE = re.compile(r"\(\s*[ув]\s+(\d{1,2})\s+знач\.", re.IGNORECASE)
+_REF_WORD = r"[А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+"
+_REF_NUM = r"\d{1,2}\)?(?:\s*[–-]\s*\d{1,2}\)?)?"
+_REF_NUMS = rf"{_REF_NUM}(?:\s*,\s*{_REF_NUM})*"
+REF_IN_SENSES_RE = re.compile(rf"\s*\(\s*[ув]\s+({_REF_NUMS})\s+знач\.\)?", re.IGNORECASE)
+REF_BARE_NUMS_RE = re.compile(rf"\s*({_REF_NUMS})(?=\s*(?:[;,.(–-]|[ій]\s|$))")
 REF_HOM_SUP_RE = re.compile(r"([¹²³⁴⁵⁶⁷⁸⁹])$")
-REF_TAIL_ROMAN_RE = re.compile(r"^\s+([IVX]+)(?:\s+(\d{1,2})\b)?(?:\s*[,).–-]|$)")
-REF_TAIL_TWO_NUMS_RE = re.compile(r"^\s+(\d)\s+(\d{1,2})(?:\s*[,).–-]|$)")
-REF_TAIL_SENSE_NUM_RE = re.compile(r"^\s+(\d{1,2})(?:\s*[,).–-]|$)")
-REF_MULTIWORD_PHRASE_RE = re.compile(r"^\s+[а-яіїєґ'’`\u0301-]+\b.*\(\s*див\.", re.IGNORECASE)
+# «гурт I.», «коли́1 1.», «ба́ба 1 1, 2.»: a homonym number stands before the meaning numbers.
+REF_TAIL_HOMONYM_RE = re.compile(r"\s+([IVX]+)(?=[\s,).;–-]|$)|(\d)(?=\s+\d|\s*[.;])|\s+(\d)(?=\s+\d)")
+REF_ALSO_RE = re.compile(rf"\s*[ій]\s+({_REF_WORD}[¹²³⁴⁵⁶⁷⁸⁹]?)(.*)$", re.IGNORECASE)
+REF_NUMBERED_WORD = rf"({_REF_WORD})\s*(?:\(\s*[ув]\s+({_REF_NUMS})\s+знач\.\)|({_REF_NUMS}))"
+REF_SYNONYM_RE = re.compile(rf"\s*;\s*(?:{REF_NUMBERED_WORD}|({_REF_WORD}))\s*\.?\s*$", re.IGNORECASE)
+# «Поїзд (у 1 знач.).», «Місцевість (у 1 знач.), місце (у 2 знач.).»: numbered words and nothing else.
+REF_IN_SENSES_WORD = rf"{_REF_WORD}\s*\(\s*[ув]\s+{_REF_NUMS}\s+знач\.\)"
+REF_ONLY_NUMBERED_RE = re.compile(
+    rf"\s*{REF_IN_SENSES_WORD}(?:\s*[,;]\s*{REF_IN_SENSES_WORD})*\s*\.?\s*", re.IGNORECASE
+)
+REF_PHRASE_RE = re.compile(r"\s+(?![ій]\s)[а-яіїєґ]", re.IGNORECASE)
+REF_SEE_RE = re.compile(rf"\s*\(див\.\s+({_REF_WORD})\s*({_REF_NUMS})?\s*\)", re.IGNORECASE)
+REF_MULTIWORD_PHRASE_RE = re.compile(r"^\s+\[?[а-яіїєґ'’`\u0301-]+\b.*\(\s*див\.", re.IGNORECASE)
 INTRA_ARTICLE_DIV_RE = re.compile(r"^\s*див\.\s+(?:[ув]\s+)?(?:\d+\s+)?знач\.", re.IGNORECASE)
 DIV_OPEN_RE = re.compile(r"^\s*див\.\s+", re.IGNORECASE)
 
 
+def _reference_numbers(text: str) -> list[int]:
+    """«1–3, 9, 10» -> [1, 2, 3, 9, 10]; «1), 3)» -> [1, 3]."""
+    numbers: list[int] = []
+    for part in text.replace(")", "").split(","):
+        first, _, last = (p.strip() for p in part.replace("–", "-").partition("-"))
+        numbers += [n for n in range(int(first), int(last or first) + 1) if n not in numbers]
+    return numbers
+
+
+def _reference_word(raw: str, tail: str) -> tuple[dict[str, Any] | None, str]:
+    """The word a pointer names, with its homonym and meaning numbers (None: no number), and the rest of the text."""
+    homonym: str | None = None
+    if sup := REF_HOM_SUP_RE.search(raw):
+        homonym, raw = sup.group(1), raw[: sup.start()]
+    elif tail[:1] and tail[0] in "¹²³⁴⁵⁶⁷⁸⁹":
+        homonym, tail = tail[0], tail[1:]
+    elif match := REF_TAIL_HOMONYM_RE.match(tail):
+        homonym, tail = next(g for g in match.groups() if g), tail[match.end() :]
+    numbers: list[int] | None = None
+    if match := REF_IN_SENSES_RE.match(tail) or REF_BARE_NUMS_RE.match(tail):
+        numbers, tail = _reference_numbers(match.group(1)), tail[match.end() :]
+    spelled = raw.replace("’", "'").replace("ʼ", "'").strip("-").lower()
+    target = spelled.replace(ACUTE, "").replace("`", "")
+    if not target:
+        return None, tail
+    readings: list[str] = []
+    if ACUTE in raw:
+        from . import dictionary as dic
+
+        readings = dic.split_stress_readings(spelled)
+    return {"target": target, "homonym": homonym, "numbers": numbers, "head_readings": readings}, tail
+
+
 def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[str, Any] | None:
     """Parse a cross-reference definition («Те саме, що фотогра́фія 2.», «Зменш.-пестл. до дід 1), 2).»,
-    «Те саме, що гриф².», «Зменш. до гурт I.») into target, POS, sense_num, homonym, and stressed readings."""
+    «Те саме, що гриф².», «Зменш. до гурт I.») into target, POS, meaning numbers, homonym, and stressed readings.
+
+    `also` holds the further words the pointer names: «сіть 1; мережа (у 1 знач.)», «помара́нча і помара́нч»."""
     if INTRA_ARTICLE_DIV_RE.match(definition or ""):
         return None
     match = CROSS_REF_RE.match(definition or "")
@@ -67,27 +115,11 @@ def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[s
     # where the phrase itself is already explained and only has a parenthetical «(див. ...)».
     if not prefix and raw_target[:1].isupper() and REF_MULTIWORD_PHRASE_RE.match(tail):
         return None
-
-    homonym: str | None = None
-    sup_m = REF_HOM_SUP_RE.search(raw_target)
-    if sup_m:
-        homonym = sup_m.group(1)
-        raw_target = raw_target[: sup_m.start()]
-    else:
-        tail_sup = re.match(r"^([¹²³⁴⁵])", tail)
-        if tail_sup:
-            homonym = tail_sup.group(1)
-            tail = tail[tail_sup.end() :]
-
-    head_readings: list[str] = []
-    if ACUTE in raw_target:
-        from . import dictionary as dic
-
-        norm = raw_target.replace("’", "'").replace("ʼ", "'").strip("-").lower()
-        head_readings = dic.split_stress_readings(norm)
-
-    target = raw_target.replace(ACUTE, "").replace("`", "").replace("’", "'").replace("ʼ", "'").strip("-").lower()
-    if not target:
+    if see := REF_SEE_RE.match(tail):
+        # «Те саме, що кі́гті (див. кі́готь 2).»: the article of the word stands under another headword.
+        raw_target, tail = see.group(1), f" {see.group(2) or ''}{tail[see.end() :]}"
+    word, rest = _reference_word(raw_target, tail)
+    if word is None:
         return None
     if prefix == "присл":
         preferred_pos: str | None = "adj"
@@ -97,33 +129,28 @@ def parse_cross_reference_detail(definition: str, own_pos: str | None) -> dict[s
         preferred_pos = "noun"
     else:
         preferred_pos = own_pos
-
-    sense_num: int | None = None
-    num_match = REF_SENSE_NUM_RE.search(tail)
-    if num_match:
-        sense_num = int(num_match.group(1))
-    else:
-        rom_m = REF_TAIL_ROMAN_RE.match(tail)
-        if rom_m:
-            if homonym is None:
-                homonym = rom_m.group(1)
-            if rom_m.group(2):
-                sense_num = int(rom_m.group(2))
-        else:
-            two_m = REF_TAIL_TWO_NUMS_RE.match(tail)
-            if two_m and homonym is None:
-                homonym = two_m.group(1)
-                sense_num = int(two_m.group(2))
-            else:
-                bare_m = REF_TAIL_SENSE_NUM_RE.match(tail)
-                if bare_m:
-                    sense_num = int(bare_m.group(1))
+    also: list[dict[str, Any]] = []
+    while more := REF_ALSO_RE.match(rest):
+        named, rest = _reference_word(more.group(1), more.group(2))
+        if named is not None:
+            also.append({**named, "preferred_pos": preferred_pos})
+    # After «;» a word with a number is a second pointer; without one it explains («іноді; часом»).
+    if not prefix and (synonym := REF_SYNONYM_RE.match(rest)):
+        plain_word = synonym.group(4)
+        named, _ = _reference_word(
+            plain_word or synonym.group(1), "." if plain_word else f" {synonym.group(2) or synonym.group(3)}."
+        )
+        if named is not None:
+            unread = "explains_without_number" if plain_word else None
+            also.append({**named, "preferred_pos": preferred_pos, "unread": unread})
     return {
-        "target": target,
+        **word,
         "preferred_pos": preferred_pos,
-        "sense_num": sense_num,
-        "homonym": homonym,
-        "head_readings": head_readings,
+        # «Те саме, що вуглеки́слий газ.» names two words that have no article together.
+        "unread": "phrase_without_article"
+        if not prefix and word["numbers"] is None and REF_PHRASE_RE.match(rest)
+        else None,
+        "also": also,
         # «Підсил. до цей; ось цей.» points and then explains.
         "explained": bool(re.search(r";\s*\w", tail)),
     }
@@ -135,93 +162,151 @@ def parse_cross_reference(definition: str, own_pos: str | None) -> tuple[str, st
     detail = parse_cross_reference_detail(definition, own_pos)
     if detail is None:
         return None
-    return detail["target"], detail["preferred_pos"], detail["sense_num"]
+    return detail["target"], detail["preferred_pos"], (detail["numbers"] or [None])[0]
 
 
-def _lookup_reference_sense(
-    readers: Any,
-    target: str,
-    preferred_pos: str | None,
-    sense_num: int | None,
-    *,
-    homonym: str | None = None,
-    head_readings: list[str] | None = None,
-    _depth: int = 0,
-    _visited: set[str] | None = None,
-) -> dict[str, Any] | None:
-    """Resolve one cross-reference target (up to 2 bounded hops) using allowlisted dictionary readers."""
-    if not all(hasattr(readers, attr) for attr in ("sum20_official", "sum20_mirror", "vts")):
-        return None
-    if _depth > 1:
-        return None
-    seen = set(_visited or set())
-    if target in seen:
-        return None
-    seen.add(target)
+def named_references(definition: str, own_pos: str | None) -> tuple[list[dict[str, Any]], bool]:
+    """Every word that a definition points to, in print order, and whether the definition is nothing but
+    numbered synonyms («Поїзд (у 1 знач.).»)."""
+    if REF_ONLY_NUMBERED_RE.fullmatch(definition or ""):
+        words = [
+            _reference_word(m.group(1), f" {m.group(2)}.")[0] for m in re.finditer(REF_NUMBERED_WORD, definition, re.I)
+        ]
+        return [{**w, "preferred_pos": own_pos} for w in words if w is not None], True
+    detail = parse_cross_reference_detail(definition, own_pos)
+    return ([], False) if detail is None else ([detail, *detail["also"]], False)
+
+
+def _named_meanings(
+    readers: Any, named: dict[str, Any], depth: int, visited: set[str]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """`(meanings, not_shown)` of one named word, in the order of its article (up to 2 bounded hops).
+
+    No number names every numbered meaning. A number that the article does not have refuses the whole article: it is
+    another homonym or another edition. The program never chooses between meanings.
+    """
+    target, numbers = named["target"], named["numbers"]
+    if named.get("unread"):
+        return [], [{"target": target, "reason": named["unread"]}]
+    if depth > 1 or target in visited:
+        return [], [{"target": target, "reason": "points_back" if target in visited else "pointer_chain_too_long"}]
+    visited = visited | {target}
 
     from . import compiler
     from . import dictionary as dic
 
-    readings = list(head_readings or [])
-    tried: list[str] = []
-    pos_order = [p for p in (preferred_pos, "noun", "adj", "verb", "adv", "pron", "numr") if p]
-    for pos in pos_order:
-        if pos in tried:
-            continue
-        tried.append(pos)
-        if homonym is not None:
+    reason = "article_missing"
+    lost: list[dict[str, Any]] = []
+    for pos in dict.fromkeys(p for p in (named["preferred_pos"], "noun", "adj", "verb", "adv", "pron", "numr") if p):
+        unprinted: dict[str, str] = {}
+        if named["homonym"] is not None:
             src, part, _reason = compiler.choose_partition(
-                readers,
-                target,
-                pos,
-                readings,
-                homonym=homonym,
+                readers, target, pos, named["head_readings"], homonym=named["homonym"]
             )
-            if src is None or part is None or dic.redirect_target(src):
-                continue
-            block = dic.senses(src, part)
-            block["state"] = "bound"
+            if src is not None and part is not None and not dic.redirect_target(src):
+                block = {**dic.senses(src, part), "state": "bound"}
+            else:
+                # «захід I»: the stored article may print no homonym number at all. The card keeps it and says so.
+                src, part, _reason = compiler.choose_partition(readers, target, pos, named["head_readings"])
+                if (
+                    src is None
+                    or part is None
+                    or dic.redirect_target(src)
+                    or compiler._partition_homonym_index(src, part)
+                ):
+                    continue
+                block = {**dic.senses(src, part), "state": "bound"}
+                unprinted = {"homonym_not_printed": named["homonym"]}
         else:
-            block = compiler.dictionary_block(readers, target, pos, readings)
-        if block.get("state") != "bound":
-            continue
+            block = compiler.dictionary_block(readers, target, pos, named["head_readings"])
         senses = block.get("senses") or []
-        if not senses:
+        if block.get("state") != "bound" or not senses:
             continue
-        chosen = next((s for s in senses if s.get("number") == sense_num), None) if sense_num is not None else senses[0]
-        if chosen is None or not chosen.get("definition"):
-            continue
-        # Follow one bounded extra hop when the target sense itself is a bare cross-reference
-        # (e.g. спекотно → спекотний → спекотливий; часто → нерідко → нерідкий).
-        nested = parse_cross_reference_detail(chosen["definition"], pos)
-        if nested is not None:
-            if nested["target"] == target or nested["target"] in seen:
+        # Shades (1.1, 1.2) belong to their meaning: they are counted, not named.
+        numbered = [s for s in senses if isinstance(s.get("number"), int)] or senses
+        if numbers is not None:
+            printed = {s.get("number") for s in numbered}
+            if not set(numbers) <= printed:
+                # One missing number: another homonym or another edition, so the numbers it has prove nothing either.
+                reason = "number_not_in_article"
+                lost = lost or [
+                    {
+                        "target": target,
+                        "sense_number": n,
+                        **({"reason": "another_number_missing"} if n in printed else {}),
+                    }
+                    for n in numbers
+                ]
                 continue
-            hopped = _lookup_reference_sense(
-                readers,
-                nested["target"],
-                nested["preferred_pos"],
-                nested["sense_num"],
-                homonym=nested["homonym"],
-                head_readings=nested["head_readings"],
-                _depth=_depth + 1,
-                _visited=seen,
+            numbered = [s for s in numbered if s.get("number") in numbers]
+        meanings: list[dict[str, Any]] = []
+        not_shown: list[dict[str, Any]] = []
+        for sense in numbered:
+            number, definition = sense.get("number"), sense.get("definition") or ""
+            nested = named_references(definition, pos)[0]
+            if nested:
+                # A meaning that is itself a bare pointer (спекотно → спекотний → спекотливий) gives what it names.
+                for further in nested:
+                    hopped, missing = _named_meanings(readers, further, depth + 1, visited)
+                    meanings += [{**m, "via": target, "via_number": number} for m in hopped]
+                    not_shown += [{**m, "via": target, "via_number": number} for m in missing]
+                continue
+            if not definition:
+                not_shown.append({"target": target, "sense_number": number, "reason": "definition_missing"})
+                continue
+            meanings.append(
+                {
+                    "target": target,
+                    "sense_number": number,
+                    "shades": sum(str(s.get("number")).startswith(f"{number}.") for s in senses),
+                    "definition": definition,
+                    "definition_locator": sense.get("definition_locator") or "",
+                    "definition_sha256": text_sha256(definition),
+                    "source": block["source"],
+                    "source_label": block["source_label"],
+                    "id": block["id"],
+                    **unprinted,
+                }
             )
-            if hopped is not None:
-                return {**hopped, "via": target}  # the word that the printed pointer names
-            continue
-        return {
-            "status": "resolved",
-            "target": target,
-            "sense_number": chosen["number"],
-            "definition": chosen["definition"],
-            "definition_locator": chosen.get("definition_locator") or "",
-            "definition_sha256": text_sha256(chosen["definition"]),
-            "source": block["source"],
-            "source_label": block["source_label"],
-            "id": block["id"],
-        }
-    return None
+        if meanings:
+            return meanings, not_shown
+        reason, lost = "pointer_without_meaning", lost or not_shown
+    return [], [{"reason": reason, **item} for item in lost] or [{"target": target, "reason": reason}]
+
+
+def resolve_cross_reference(
+    definition: str, own_pos: str | None, own_lemma: str, readers: Any
+) -> dict[str, Any] | None:
+    """What a definition that only points to other words names, or None.
+
+    `meanings` holds every named meaning with its number, place and digest; `not_shown` says what is missing and why.
+    `choice` is `only` for a single meaning, else `not_chosen` until a decision of the readers names one.
+    """
+    named, synonyms_only = named_references(definition, own_pos)
+    if not named or named[0]["target"] == own_lemma:
+        return None
+    meanings: list[dict[str, Any]] = []
+    not_shown: list[dict[str, Any]] = []
+    for word in named:
+        found, missing = _named_meanings(readers, word, 0, {own_lemma})
+        meanings += found
+        not_shown += missing
+    out: dict[str, Any] = {
+        "status": "resolved" if meanings else "missing",
+        "named": [{"target": w["target"], "numbers": w["numbers"]} for w in named],
+        "meanings": meanings,
+    }
+    if meanings:
+        out["choice"] = "only" if len(meanings) == 1 else "not_chosen"
+    if len(meanings) > 1:
+        # A reader who names one meaning signs the list that was offered.
+        offered = [[m["definition_locator"], m["definition_sha256"]] for m in meanings]
+        out["meanings_sha256"] = text_sha256(json.dumps(offered, ensure_ascii=False))
+    if not_shown:
+        out["not_shown"] = not_shown
+    if synonyms_only:
+        out["synonyms_only"] = True
+    return out
 
 
 def resolve_cross_references(record: dict[str, Any], readers: Any) -> None:
@@ -231,25 +316,9 @@ def resolve_cross_references(record: dict[str, Any], readers: Any) -> None:
     own_pos = (record.get("grammar") or {}).get("pos")
     own_lemma = normalize_key(record.get("headword") or "")
     for sense in record.get("senses") or []:
-        parsed = parse_cross_reference_detail(sense.get("definition") or "", own_pos)
-        if parsed is None:
-            continue
-        target = parsed["target"]
-        if target == own_lemma:
-            continue
-        resolved = _lookup_reference_sense(
-            readers,
-            target,
-            parsed["preferred_pos"],
-            parsed["sense_num"],
-            homonym=parsed["homonym"],
-            head_readings=parsed["head_readings"],
-            _visited={own_lemma},
-        )
-        if resolved is not None:
-            sense["cross_reference"] = resolved
-        else:
-            sense["cross_reference"] = {"status": "missing", "target": target}
+        reference = resolve_cross_reference(sense.get("definition") or "", own_pos, own_lemma, readers)
+        if reference is not None:
+            sense["cross_reference"] = reference
 
 
 def parse_lesson_spec(spec: str) -> set[int]:
@@ -329,7 +398,7 @@ def evaluate_card(record: dict[str, Any], decision_outcome: dict[str, Any]) -> t
         if (
             parsed_div is not None
             and parsed_div[0] != normalize_key(record.get("headword") or "")
-            and (chosen_ref.get("status") != "resolved" or not chosen_ref.get("definition"))
+            and (chosen_ref.get("status") != "resolved" or not chosen_ref.get("meanings"))
         ):
             ref_missing = True
     has_admitted_example = any(ex.get("state") == "admitted" for ex in record.get("examples") or [])
