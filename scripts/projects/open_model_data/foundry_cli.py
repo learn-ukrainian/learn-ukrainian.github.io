@@ -446,7 +446,8 @@ def _learning_view_matches(
 
 def _read_view(path: Path) -> list[dict[str, Any]]:
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        # Split only on LF: canonical JSON keeps U+2028/U+2029 raw inside strings.
+        lines = path.read_text(encoding="utf-8").split("\n")
         rows = [json.loads(line) for line in lines if line]
     except (OSError, json.JSONDecodeError) as exc:
         raise FoundryError("FNDY-E007", f"cannot read view: {path.name}") from exc

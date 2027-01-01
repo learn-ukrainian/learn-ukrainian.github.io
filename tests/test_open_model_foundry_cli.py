@@ -271,3 +271,25 @@ def test_verify_fails_when_a_learning_view_holds_an_evaluation_text(tmp_path: Pa
     with pytest.raises(foundry.FoundryError, match="evaluation text found in learning views") as exc_info:
         foundry.verify(result.output_dir)
     assert exc_info.value.code == "FNDY-E008"
+
+
+def test_verify_reads_a_learning_view_whose_text_holds_a_unicode_line_separator(tmp_path: Path) -> None:
+    """A row whose text holds U+2028 stays one JSON row when verify rereads the views."""
+    record = copy.deepcopy(_records_by_id()["example.clean-modern"])
+    record["text"] = str(record["text"]).replace(" ", "\u2028", 1)
+    input_path = tmp_path / "input.jsonl"
+    write_jsonl(input_path, [record])
+
+    result = foundry.prepare(
+        input_path=input_path,
+        output_dir=tmp_path / "out",
+        max_records=1,
+        evaluation_artifacts=(),
+        tokenizer_path=None,
+        tokenizer_identifier=None,
+        tokenizer_revision=None,
+        cost_path=None,
+    )
+
+    assert result.receipt["views"]["faithful_source"]["records"] == 1
+    assert foundry.verify(result.output_dir)["status"] == "passed"
