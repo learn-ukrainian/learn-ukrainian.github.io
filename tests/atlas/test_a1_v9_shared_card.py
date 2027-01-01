@@ -191,20 +191,24 @@ def test_page_value_parity_matches_site_export_and_marks_lesson_policy_excluded(
     site_doc = {"cards": [exported], "linked_forms": [{"card_id": "wc_linked000001", "slug": "моря", "word": "моря", "target_card_id": WC1}]}
     assert sc.compare_with_site_export([shared], site_doc) == {
         "compared": 1, "diff_count": 0, "diffs": [], "policy_excluded_count": 1,
+        "excluded_fields": dict(sc.SITE_EXPORT_EXCLUDED_FIELDS),
     }
-    # Mutating provenance digest, stress label, form profile, or linked_forms must report diffs (never false parity)
+    # Mutating provenance digest, stress label, form profile, linked_forms, or adding an unknown exported field must report diffs
     bad_digest = copy.deepcopy(site_doc)
     bad_digest["cards"][0]["provenance"]["meaning_form_link_sha256"] = "0" * 64
     assert sc.compare_with_site_export([shared], bad_digest)["diffs"][0]["field"] == "provenance.meaning_form_link_sha256"
     bad_stress = copy.deepcopy(site_doc)
     bad_stress["cards"][0]["stress"]["source_label"] = "OTHER"
-    assert sc.compare_with_site_export([shared], bad_stress)["diffs"][0]["field"] == "stress"
+    assert sc.compare_with_site_export([shared], bad_stress)["diffs"][0]["field"] == "stress.source_label"
     bad_profile = copy.deepcopy(site_doc)
     bad_profile["cards"][0]["forms"]["profile"] = "verb_paired"
     assert sc.compare_with_site_export([shared], bad_profile)["diffs"][0]["field"] == "forms.profile"
     bad_lf = copy.deepcopy(site_doc)
     bad_lf["linked_forms"][0]["card_id"] = "wc_other0000001"
     assert sc.compare_with_site_export([shared], bad_lf)["diffs"][0]["field"] == "linked_forms"
+    extra_field = copy.deepcopy(site_doc)
+    extra_field["cards"][0]["unmapped_future_field"] = "surprise"
+    assert sc.compare_with_site_export([shared], extra_field)["diffs"][0]["field"] == "unmapped_future_field"
 
 
 def test_unallocated_senses_redirects_and_partner_provenance_stay_lossless() -> None:
@@ -226,7 +230,7 @@ def test_unallocated_senses_redirects_and_partner_provenance_stay_lossless() -> 
     assert any(a["field"] == "examples" and a["subject"]["kind"] == "card" and a["mapping"]["confidence"] == "low" for a in card["assertions"])
     partner_def = next(a for a in card["assertions"] if a["field"] == "definition_uk" and a["subject"]["id"] == WS2)
     assert partner_def["value"]["source_sha256"] == "c" * 64 and partner_def["value"]["partition"] == "II"
-    assert sc.project_page_values(card)["dictionary"]["table"] == "sum20_articles"
+    assert sc.project_page_values(card)["provenance"]["dictionary"]["table"] == "sum20_articles"
 
 
 def test_opposite_cases_refuse_unsourced_value_local_sense_id_and_missing_outcome(tmp_path: Path) -> None:

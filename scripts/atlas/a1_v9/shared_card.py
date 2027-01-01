@@ -173,22 +173,13 @@ def validate_outcomes(card: dict[str, Any]) -> None:
             require(_nonempty(row.get("reason")), f"field_without_outcome:blank_reason:{field}")
         else:
             refs = row.get("evidence_refs")
-            require(
-                isinstance(refs, list) and bool(refs) and all(REF_ID_RE.fullmatch(str(r)) for r in refs),
-                f"field_without_outcome:no_evidence_refs:{field}",
-            )
+            require(isinstance(refs, list) and bool(refs) and all(REF_ID_RE.fullmatch(str(r)) for r in refs), f"field_without_outcome:no_evidence_refs:{field}")
         covered.add(fields_mod.GROUP_OF[field])
         actual_keys.add((str(row["subject"]), field, str(row["slot"]) if row.get("slot") is not None else None))
     missing = sorted(set(fields_mod.FIELD_GROUPS) - covered)
     require(not missing, "field_without_outcome:" + ",".join(missing))
-    expected_keys = {
-        (str(row["subject"]), str(row["field"]), str(row["slot"]) if row.get("slot") is not None else None)
-        for row in fields_mod.field_outcomes(card)
-    }
-    missing_rows = sorted(
-        f"{subj}:{fld}" + (f":{slot}" if slot is not None else "")
-        for subj, fld, slot in expected_keys - actual_keys
-    )
+    expected_keys = {(str(r["subject"]), str(r["field"]), str(r["slot"]) if r.get("slot") is not None else None) for r in fields_mod.field_outcomes(card)}
+    missing_rows = sorted(f"{s}:{f}" + (f":{sl}" if sl is not None else "") for s, f, sl in expected_keys - actual_keys)
     require(not missing_rows, "field_without_outcome:" + ",".join(missing_rows))
 
 
@@ -217,27 +208,17 @@ def _validate_supplied_lasting_ids(record: dict[str, Any], sense_ids: dict[str, 
 def _validate_cross_reference(xref: Any, local_sid: str) -> dict[str, Any]:
     obj = _expect_dict(xref, f"cross_reference:{local_sid}", allow_none=False)
     if obj.get("status") == "resolved":
-        src_table = str(obj.get("source") or "")
         require(
-            src_table in TABLE_TO_SOURCE
-            and isinstance(obj.get("id"), int)
-            and obj["id"] > 0
-            and _nonempty(obj.get("definition"))
-            and _nonempty(obj.get("definition_locator"))
-            and _nonempty(obj.get("definition_sha256")),
+            str(obj.get("source") or "") in TABLE_TO_SOURCE and isinstance(obj.get("id"), int) and obj["id"] > 0
+            and _nonempty(obj.get("definition")) and _nonempty(obj.get("definition_locator")) and _nonempty(obj.get("definition_sha256")),
             f"value_without_source:cross_reference:{local_sid}",
         )
     return obj
 
 
 def to_shared_card(
-    record: dict[str, Any],
-    *,
-    pins: dict[str, Any] | None = None,
-    idioms: dict[str, Any] | None = None,
-    linked_forms: list[dict[str, Any]] | None = None,
-    decision_file_sha256: str | None = None,
-    sense_ids: dict[str, str] | None = None,
+    record: dict[str, Any], *, pins: dict[str, Any] | None = None, idioms: dict[str, Any] | None = None,
+    linked_forms: list[dict[str, Any]] | None = None, decision_file_sha256: str | None = None, sense_ids: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Convert one finished or held `word-card.v3` record into a `word-card-v1.schema.json` card."""
     require(isinstance(record, dict), "card_malformed")
@@ -679,20 +660,16 @@ def to_shared_card(
             require(p_table in TABLE_TO_SOURCE and _nonempty(ex_loc), "value_without_source:examples")
             ex_src, ex_snap = TABLE_TO_SOURCE[p_table], f"{TABLE_TO_SOURCE[p_table]}@sha256:{str(ex.get('source_sha256') or '0' * 16)[:16]}"
         ex_ws = local_to_ws.get(ex_local)
+        rev = _expect_dict(ex.get("review"), f"examples[{ex_idx}].review")
+        rm = str(rev.get("reviewer_model") or "")
+        rev_obj = {"status": "reviewed" if rev.get("verdict") == "APPROVE" else "none", "lane": FAMILY_LANE.get(MODEL_FAMILIES.get(rm, ""), rm or "unknown"), "record": str(rev.get("id") or "")} if ex.get("state") == "admitted" else {"status": "none"}
         if ex_ws is None:
             notes.append(f"unattached_example:{ex_local}:{ex_loc}:{ex.get('state') or 'candidate'}")
-            rev = _expect_dict(ex.get("review"), f"examples[{ex_idx}].review")
-            rm = str(rev.get("reviewer_model") or "")
-            rev_obj = {"status": "reviewed" if rev.get("verdict") == "APPROVE" else "none", "lane": FAMILY_LANE.get(MODEL_FAMILIES.get(rm, ""), rm or "unknown"), "record": str(rev.get("id") or "")} if ex.get("state") == "admitted" else {"status": "none"}
             add("card", card_id, "examples", ex, _norm(display_text(ex_text)), ex_src, ex_loc, snapshot=ex_snap, review=rev_obj, mapping={"confidence": "low", "basis": "sense", "note": f"unallocated_sense:{ex_local}:{ex.get('state') or 'candidate'}"})
-            continue
-        if ex.get("state") == "admitted":
-            rev = _expect_dict(ex.get("review"), f"examples[{ex_idx}].review")
-            rm = str(rev.get("reviewer_model") or "")
-            rev_obj = {"status": "reviewed" if rev.get("verdict") == "APPROVE" else "none", "lane": FAMILY_LANE.get(MODEL_FAMILIES.get(rm, ""), rm or "unknown"), "record": str(rev.get("id") or "")}
+        elif ex.get("state") == "admitted":
             add("sense", ex_ws, "examples", ex, _norm(display_text(ex_text)), ex_src, ex_loc, snapshot=ex_snap, review=rev_obj)
         else:
-            ex_reason = str(_expect_dict(ex.get("review"), f"examples[{ex_idx}].review").get("reason") or ex.get("reason") or "pending_admission")
+            ex_reason = str(rev.get("reason") or ex.get("reason") or "pending_admission")
             add("sense", ex_ws, "examples", ex, _norm(display_text(ex_text)), ex_src, ex_loc, snapshot=ex_snap, mapping={"confidence": "low", "basis": "sense", "note": f"candidate:{ex_reason}"})
 
     if decision_in and _nonempty(decision_in.get("source_file")):
@@ -758,13 +735,8 @@ def to_shared_card(
 
 
 def convert_build(
-    records: list[dict[str, Any]],
-    *,
-    pins: dict[str, Any] | None = None,
-    idioms_collected: dict[str, Any] | None = None,
-    linked_forms_by_card: dict[str, list[dict[str, Any]]] | None = None,
-    decision_shas: dict[str, str] | None = None,
-    sense_registry: dict[str, Any] | None = None,
+    records: list[dict[str, Any]], *, pins: dict[str, Any] | None = None, idioms_collected: dict[str, Any] | None = None,
+    linked_forms_by_card: dict[str, list[dict[str, Any]]] | None = None, decision_shas: dict[str, str] | None = None, sense_registry: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Convert a batch of `word-card.v3` records and attach cross-card `homograph_of` links."""
     cards: list[dict[str, Any]] = []
@@ -828,8 +800,18 @@ def coverage_table(cards: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
     return table
 
 
+# Fields written by site_export that are intentionally omitted from shared-card value parity, with reason.
+SITE_EXPORT_EXCLUDED_FIELDS: dict[str, str] = {
+    "schema": "export_envelope:site_export_format_id",
+    "decisions_dir": "export_envelope:site_export_config_path",
+    "decision_files": "export_envelope:derived_from_card_provenance_decisions",
+    "refused": "export_envelope:build_refusal_summary_not_a_card_value",
+    "cards[].lesson": "policy:v10_excluded",
+}
+
+
 def project_page_values(card: dict[str, Any]) -> dict[str, Any]:
-    """Reconstruct every page-exported value from one shared card (AC-02 value comparison)."""
+    """Reconstruct every page-exported value from one shared card in site-export shape (AC-02)."""
     from scripts.atlas.a1_v9.site_export import STRESS_NOT_ATTESTED, _project_marked_word, _project_name_kind
 
     by_f: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
@@ -866,32 +848,29 @@ def project_page_values(card: dict[str, Any]) -> dict[str, Any]:
                 **({"ulif_form_id": int(f["ulif_form_id"])} if f.get("ulif_form_id") is not None else {}),
                 **({"rule": str(f["rule"])} if f.get("rule") else {}), **({"condition": str(f["condition"])} if f.get("condition") else {}),
             })
-    forms_cells: dict[str, dict[str, Any]] = {}
-    for slot_id, slot_forms in forms_map.items():
-        fstate, obl = cell_meta[slot_id]
-        forms_cells[slot_id] = {
-            "state": fstate,
-            "forms": slot_forms,
-            **({"obligation": obl} if any(f["stress_state"] == STRESS_NOT_ATTESTED for f in slot_forms) and obl is not None else {}),
-        }
+    forms_cells = {
+        slot_id: {"state": cell_meta[slot_id][0], "forms": slot_forms, **({"obligation": cell_meta[slot_id][1]} if any(f["stress_state"] == STRESS_NOT_ATTESTED for f in slot_forms) and cell_meta[slot_id][1] is not None else {})}
+        for slot_id, slot_forms in forms_map.items()
+    }
 
     dict_cit = gv.get("dictionary_citation")
+    prov: dict[str, Any] = {
+        "vesum_entry_ids": list(gv.get("vesum_entry_ids") or []), "vesum_citation": gv.get("vesum_citation"),
+        "ulif_entries": list(gv.get("ulif_entries") or []),
+        **({"meaning_form_link_sha256": gv["meaning_form_link_sha256"]} if gv.get("meaning_form_link_sha256") is not None else {}),
+    }
     out: dict[str, Any] = {
         "card_id": cid, "slug": normalize_key(headword), "headword": headword, "display_headword": disp_hw,
         "grammar": {k: (list(gv.get(k) or []) if k == "conjugation" else gv.get(k)) for k in ("pos", "pos_label", "aspect", "aspect_label", "conjugation", "gender", "gender_label", "animacy")},
         "stress": {**stress_obj, "source_label": a1_preview._stress_source_label(stress_obj)},
-        "forms_profile": profile, "forms_values": dict(forms_map), "forms_cells": forms_cells,
-        "absent_slots": list((card.get("field_ledger") or {}).get("absent_slots") or []),
-        "vesum_entry_ids": list(gv.get("vesum_entry_ids") or []), "vesum_citation": gv.get("vesum_citation"),
-        "ulif_entries": list(gv.get("ulif_entries") or []),
-        **({"meaning_form_link_sha256": gv["meaning_form_link_sha256"]} if gv.get("meaning_form_link_sha256") is not None else {}),
-        **({"dictionary": dict_cit} if dict_cit is not None else {}),
+        "forms": {"profile": profile, "vesum_entry_ids": list(gv.get("vesum_entry_ids") or []), "vesum_citation": gv.get("vesum_citation"), "cells": forms_cells, "absent_slots": list((card.get("field_ledger") or {}).get("absent_slots") or [])},
+        "provenance": prov,
     }
-    if hdr_govs := [a["value"] for a in by_f.get(("card", cid, "government"), []) if a.get("mapping", {}).get("confidence", "high") in ("high", "medium")]:
-        out["header_government"] = a1_preview.sense_government_text({"government": hdr_govs, "qualifier": ""})
     if card["card_kind"] == "proper_name":
         out["card_kind"], out["name_kind"] = "name", _project_name_kind(gv["name_kind"])
     else:
+        if dict_cit is not None:
+            prov["dictionary"] = dict_cit
         chosen_sense, chosen_ws, other_senses = None, None, []
         for sense in card["senses"]:
             ws = sense["sense_id"]
@@ -906,8 +885,7 @@ def project_page_values(card: dict[str, Any]) -> dict[str, Any]:
                 chosen_sense = {
                     "sense_id": dv["local_sense_id"], "number": dv.get("number"), "qualifier": qual,
                     "government": gov_text, "definition": dv["definition"], "definition_locator": def_a["locator"],
-                    "definition_sha256": text_sha256(dv["definition"]),
-                    "source": src_block,
+                    "definition_sha256": text_sha256(dv["definition"]), "source": src_block,
                     **({"reference": {"target": ref["target"], **({"via": ref["via"]} if "via" in ref else {}), "number": ref.get("sense_number"), "definition": ref["definition"], "definition_locator": ref["definition_locator"], "definition_sha256": ref["definition_sha256"], "source": {"table": ref["source"], "label": a1_preview._human_source_label(ref["source"]), "id": int(ref["id"])}}} if ref and ref.get("status") == "resolved" else {}),
                 }
             elif not dv.get("candidate_only"):
@@ -935,16 +913,16 @@ def project_page_values(card: dict[str, Any]) -> dict[str, Any]:
             except (TypeError, json.JSONDecodeError) as exc:
                 raise Refusal(f"malformed_overlay_evidence:{cid}") from exc
             require(isinstance(ev, dict) and all(k in ev for k in ("source_file", "file_sha256", "picked_by", "approved_by")), f"malformed_overlay_evidence:{cid}")
-            out["decision"] = {k: ev[k] for k in ("source_file", "file_sha256", "picked_by", "approved_by")}
+            prov["decision"] = {k: ev[k] for k in ("source_file", "file_sha256", "picked_by", "approved_by")}
             if ev.get("meaning_form_link_sha256") is not None:
-                out["meaning_form_link_sha256"] = ev["meaning_form_link_sha256"]
+                prov["meaning_form_link_sha256"] = ev["meaning_form_link_sha256"]
     if idiom_as := [a for a in by_f.get(("card", cid, "idioms"), []) if a.get("mapping", {}).get("confidence", "high") in ("high", "medium")]:
         out["idioms"] = sorted([{"key": a["value"]["key"], "entry": a["value"]["entry"]} for a in idiom_as], key=lambda x: (x["key"], x["entry"]))
     return out
 
 
 def compare_with_site_export(shared_cards: list[dict[str, Any]], site_export_doc: dict[str, Any]) -> dict[str, Any]:
-    """Compare every value in `site_export_doc` against values projected from `shared_cards` (AC-02)."""
+    """Walk every field written by `site_export_doc` and compare against values projected from `shared_cards` (AC-02)."""
     require(isinstance(site_export_doc, dict), "malformed_site_export:expected_object")
     exp_cards = site_export_doc.get("cards")
     require(isinstance(exp_cards, list), "malformed_site_export:cards_not_list")
@@ -960,69 +938,79 @@ def compare_with_site_export(shared_cards: list[dict[str, Any]], site_export_doc
     def cell_sig(c: dict[str, Any]) -> tuple[Any, ...]:
         return (str(c.get("state") or ""), c.get("obligation"), tuple(sorted(form_sig(f) for f in c.get("forms") or [])))
 
-    for idx, exp in enumerate(exp_cards, 1):
-        require(isinstance(exp, dict) and _nonempty(exp.get("card_id")) and _nonempty(exp.get("headword")), f"malformed_site_export:card_{idx}")
-        cid, sc = str(exp["card_id"]), by_id.get(str(exp["card_id"]))
-        if sc is None:
-            diffs.append({"card_id": cid, "headword": exp["headword"], "field": "card", "detail": "missing_in_shared"})
-            continue
-        compared += 1
-        proj = project_page_values(sc)
-        if exp.get("lesson") is not None:
-            policy_excluded.append({"card_id": cid, "field": "lesson", "exported": exp["lesson"], "reason": "policy:v10_excluded"})
-        for key in ("slug", "headword", "display_headword", "grammar", "card_kind", "name_kind"):
-            if exp.get(key) != proj.get(key):
-                diffs.append({"card_id": cid, "headword": exp["headword"], "field": key, "exported": exp.get(key), "shared": proj.get(key)})
-        es, ps = _expect_dict(exp.get("stress"), "site_export.stress"), proj.get("stress") or {}
-        if (
-            es.get("state") != ps.get("state")
-            or es.get("source_label") != ps.get("source_label")
-            or sorted((r["reading"], sorted(r["evidence"])) for r in es.get("readings") or []) != sorted((r["reading"], sorted(r["evidence"])) for r in ps.get("readings") or [])
-        ):
-            diffs.append({"card_id": cid, "headword": exp["headword"], "field": "stress", "exported": es, "shared": ps})
-        if "meaning" in exp:
-            em, pm = _expect_dict(exp["meaning"], "site_export.meaning", allow_none=False), proj.get("meaning") or {}
-            for mk in sorted(set(em) | set(pm)):
-                if em.get(mk) != pm.get(mk):
-                    diffs.append({"card_id": cid, "headword": exp["headword"], "field": f"meaning.{mk}", "exported": em.get(mk), "shared": pm.get(mk)})
-            if sorted(exp.get("examples") or [], key=lambda e: e["value_sha256"]) != sorted(proj.get("examples") or [], key=lambda e: e["value_sha256"]):
-                diffs.append({"card_id": cid, "headword": exp["headword"], "field": "examples"})
-        ef = _expect_dict(exp.get("forms"), "site_export.forms")
-        if ef.get("profile") != proj.get("forms_profile"):
-            diffs.append({"card_id": cid, "headword": exp["headword"], "field": "forms.profile", "exported": ef.get("profile"), "shared": proj.get("forms_profile")})
-        for fk in ("vesum_entry_ids", "vesum_citation"):
-            if ef.get(fk) != proj.get(fk):
-                diffs.append({"card_id": cid, "headword": exp["headword"], "field": f"forms.{fk}", "exported": ef.get(fk), "shared": proj.get(fk)})
-        exp_cells = [c for t in ef.get("tables") or [] for r in t.get("rows") or [] for c in r.get("cells") or []]
-        exp_pop_cells = Counter(cell_sig(c) for c in exp_cells if c.get("state") not in ("empty", "absent"))
-        prj_pop_cells = Counter(cell_sig(c) for c in (proj.get("forms_cells") or {}).values())
-        if missing_cells := list((exp_pop_cells - prj_pop_cells).elements()):
-            diffs.append({"card_id": cid, "headword": exp["headword"], "field": "forms.cells", "missing_in_shared": missing_cells})
-        exp_absent_n = sum(1 for c in exp_cells if c.get("state") == "absent")
-        if exp_absent_n > len(proj.get("absent_slots") or []):
-            diffs.append({"card_id": cid, "headword": exp["headword"], "field": "forms.absent", "exported": exp_absent_n, "shared": len(proj.get("absent_slots") or [])})
-        ep = _expect_dict(exp.get("provenance"), "site_export.provenance")
-        for pk in ("vesum_entry_ids", "vesum_citation", "ulif_entries", "meaning_form_link_sha256", "dictionary", "decision"):
-            if ep.get(pk) != proj.get(pk):
-                diffs.append({"card_id": cid, "headword": exp["headword"], "field": f"provenance.{pk}", "exported": ep.get(pk), "shared": proj.get(pk)})
-        if sorted(exp.get("idioms") or [], key=lambda x: (x["key"], x["entry"])) != sorted(proj.get("idioms") or [], key=lambda x: (x["key"], x["entry"])):
-            diffs.append({"card_id": cid, "headword": exp["headword"], "field": "idioms"})
+    def _walk_card(cid: str, headword: str, exp_val: Any, proj_val: Any, path: str) -> None:
+        if f"cards[].{path}" in SITE_EXPORT_EXCLUDED_FIELDS:
+            if exp_val is not None:
+                policy_excluded.append({"card_id": cid, "field": path, "exported": exp_val, "reason": SITE_EXPORT_EXCLUDED_FIELDS[f"cards[].{path}"]})
+            return
+        if path == "stress.readings":
+            er = sorted((r["reading"], sorted(r["evidence"])) for r in (exp_val or []))
+            pr = sorted((r["reading"], sorted(r["evidence"])) for r in (proj_val or []))
+            if er != pr:
+                diffs.append({"card_id": cid, "headword": headword, "field": path, "exported": exp_val, "shared": proj_val})
+            return
+        if path == "examples":
+            if sorted(exp_val or [], key=lambda e: e["value_sha256"]) != sorted(proj_val or [], key=lambda e: e["value_sha256"]):
+                diffs.append({"card_id": cid, "headword": headword, "field": path})
+            return
+        if path == "idioms":
+            if sorted(exp_val or [], key=lambda x: (x["key"], x["entry"])) != sorted(proj_val or [], key=lambda x: (x["key"], x["entry"])):
+                diffs.append({"card_id": cid, "headword": headword, "field": path})
+            return
+        if path == "forms":
+            ef = _expect_dict(exp_val, "site_export.forms", allow_none=False)
+            pf = _expect_dict(proj_val, "shared.forms", allow_none=False)
+            for k in sorted(ef):
+                if k == "tables":
+                    exp_cells = [c for t in _expect_list(ef["tables"], "site_export.forms.tables", allow_none=False) for r in t.get("rows") or [] for c in r.get("cells") or []]
+                    exp_pop = Counter(cell_sig(c) for c in exp_cells if c.get("state") not in ("empty", "absent"))
+                    prj_pop = Counter(cell_sig(c) for c in (pf.get("cells") or {}).values())
+                    if missing := list((exp_pop - prj_pop).elements()):
+                        diffs.append({"card_id": cid, "headword": headword, "field": "forms.cells", "missing_in_shared": missing})
+                    exp_abs = sum(1 for c in exp_cells if c.get("state") == "absent")
+                    if exp_abs > len(pf.get("absent_slots") or []):
+                        diffs.append({"card_id": cid, "headword": headword, "field": "forms.absent", "exported": exp_abs, "shared": len(pf.get("absent_slots") or [])})
+                else:
+                    _walk_card(cid, headword, ef[k], pf.get(k), f"forms.{k}")
+            return
+        if isinstance(exp_val, dict):
+            if not isinstance(proj_val, dict):
+                diffs.append({"card_id": cid, "headword": headword, "field": path, "exported": exp_val, "shared": proj_val})
+                return
+            for k in sorted(set(exp_val) | set(proj_val)):
+                sub = f"{path}.{k}" if path else k
+                _walk_card(cid, headword, exp_val.get(k), proj_val.get(k), sub)
+            return
+        if exp_val != proj_val:
+            diffs.append({"card_id": cid, "headword": headword, "field": path, "exported": exp_val, "shared": proj_val})
 
-    if "linked_forms" in site_export_doc:
-        exp_lfs = _expect_list(site_export_doc.get("linked_forms"), "site_export.linked_forms", allow_none=False)
-        shared_lfs = {
-            (str(a["value"]["card_id"]), normalize_key(str(a["value"]["word"])), str(a["value"]["word"]), card["card_id"])
-            for card in shared_cards
-            for a in card["assertions"]
-            if a["status"] == "active" and a["field"] == "linked_forms"
-        }
-        for idx, lf in enumerate(exp_lfs, 1):
-            lf_obj = _expect_dict(lf, f"site_export.linked_forms[{idx}]", allow_none=False)
-            require(all(_nonempty(lf_obj.get(k)) for k in ("card_id", "slug", "word", "target_card_id")), f"malformed_site_export:linked_form_{idx}")
-            tup = (str(lf_obj["card_id"]), str(lf_obj["slug"]), str(lf_obj["word"]), str(lf_obj["target_card_id"]))
-            if tup not in shared_lfs:
-                diffs.append({"card_id": str(lf_obj["target_card_id"]), "field": "linked_forms", "exported": lf_obj, "detail": "missing_in_shared"})
-    return {"compared": compared, "diff_count": len(diffs), "diffs": diffs, "policy_excluded_count": len(policy_excluded)}
+    for top_key in sorted(site_export_doc):
+        if top_key in SITE_EXPORT_EXCLUDED_FIELDS:
+            continue
+        if top_key == "cards":
+            for idx, exp in enumerate(exp_cards, 1):
+                require(isinstance(exp, dict) and _nonempty(exp.get("card_id")) and _nonempty(exp.get("headword")), f"malformed_site_export:card_{idx}")
+                cid, sc = str(exp["card_id"]), by_id.get(str(exp["card_id"]))
+                if sc is None:
+                    diffs.append({"card_id": cid, "headword": exp["headword"], "field": "card", "detail": "missing_in_shared"})
+                    continue
+                compared += 1
+                _walk_card(cid, str(exp["headword"]), exp, project_page_values(sc), "")
+        elif top_key == "linked_forms":
+            exp_lfs = _expect_list(site_export_doc["linked_forms"], "site_export.linked_forms", allow_none=False)
+            shared_lfs = {
+                (str(a["value"]["card_id"]), normalize_key(str(a["value"]["word"])), str(a["value"]["word"]), card["card_id"])
+                for card in shared_cards for a in card["assertions"] if a["status"] == "active" and a["field"] == "linked_forms"
+            }
+            for idx, lf in enumerate(exp_lfs, 1):
+                lf_obj = _expect_dict(lf, f"site_export.linked_forms[{idx}]", allow_none=False)
+                require(all(_nonempty(lf_obj.get(k)) for k in ("card_id", "slug", "word", "target_card_id")), f"malformed_site_export:linked_form_{idx}")
+                tup = (str(lf_obj["card_id"]), str(lf_obj["slug"]), str(lf_obj["word"]), str(lf_obj["target_card_id"]))
+                if tup not in shared_lfs:
+                    diffs.append({"card_id": str(lf_obj["target_card_id"]), "field": "linked_forms", "exported": lf_obj, "detail": "missing_in_shared"})
+        else:
+            diffs.append({"field": top_key, "detail": "unexpected_exported_field", "exported": site_export_doc[top_key]})
+    return {"compared": compared, "diff_count": len(diffs), "diffs": diffs, "policy_excluded_count": len(policy_excluded), "excluded_fields": dict(SITE_EXPORT_EXCLUDED_FIELDS)}
 
 
 def _load_json_dict(path: Path, label: str) -> dict[str, Any]:
