@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import tempfile
 import unicodedata
 from collections import Counter, defaultdict
@@ -135,6 +136,57 @@ LONG_SEQUENCE_QGRAM_OVERLAP_THRESHOLDS = (
 )
 MIN_DERIVED_RULE_CHARACTERS = 16
 SHINGLE_WIDTH = 3
+ASCII_LINE_BREAK_RE = re.compile(r"\r\n|\n|\r")
+EXPLICIT_TEXT_ARTIFACT_SUFFIXES = frozenset({"", ".txt", ".text", ".lines"})
+EXPLICIT_TEXT_FIELD_NAMES = frozenset(
+    {
+        "expected_text",
+        "input_text",
+        "original_text",
+        "reference",
+        "reference_text",
+        "source",
+        "source_text",
+        "target",
+        "target_text",
+        "text",
+    }
+)
+EXPLICIT_REFERENCE_MAPPING_KEYS = frozenset(
+    {
+        "reference",
+        "reference_text",
+        "target",
+        "target_text",
+        "text",
+    }
+)
+EXPLICIT_TEXT_LIST_FIELD_NAMES = frozenset(
+    {
+        "accepted_texts",
+        "expected_texts",
+        "reference_texts",
+        "references",
+        "target_texts",
+        "targets",
+        "texts",
+    }
+)
+EVALUATION_RECORD_CONTAINER_KEYS = frozenset({"blind_reviewer_view", "expected", "payload"})
+TOP_LEVEL_RECORD_LIST_KEYS = frozenset(
+    {
+        "cases",
+        "data",
+        "entries",
+        "evaluation_items",
+        "evaluation_records",
+        "examples",
+        "items",
+        "records",
+        "rows",
+        "samples",
+    }
+)
 PROTECTED_REASONS = frozenset(
     {
         "russian_or_mixed_language",
@@ -428,7 +480,7 @@ def require(condition: bool, message: str) -> None:
 def read_json(path: Path) -> dict[str, Any]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ExportError(f"cannot read JSON {path}: {exc}") from exc
     require(isinstance(value, dict), f"expected JSON object: {path}")
     return value
@@ -466,19 +518,18 @@ def reject_frozen_source_family_receipt(receipt: Mapping[str, Any]) -> None:
 
 def iter_jsonl(path: Path) -> Iterator[tuple[int, dict[str, Any]]]:
     try:
-        handle = path.open(encoding="utf-8")
-    except OSError as exc:
+        with path.open(encoding="utf-8") as handle:
+            for line_number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ExportError(f"invalid JSONL at {path}:{line_number}: {exc}") from exc
+                require(isinstance(row, dict), f"expected object at {path}:{line_number}")
+                yield line_number, row
+    except (OSError, UnicodeError) as exc:
         raise ExportError(f"cannot read JSONL {path}: {exc}") from exc
-    with handle:
-        for line_number, line in enumerate(handle, 1):
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ExportError(f"invalid JSONL at {path}:{line_number}: {exc}") from exc
-            require(isinstance(row, dict), f"expected object at {path}:{line_number}")
-            yield line_number, row
 
 
 def artifact(path: Path, *, role: str, records: int) -> dict[str, Any]:
@@ -548,24 +599,214 @@ def jsonl_values(path: Path) -> Iterator[dict[str, Any]]:
         yield row
 
 
+def _split_ascii_lines(raw: str) -> list[str]:
+    return [line for line in ASCII_LINE_BREAK_RE.split(raw) if line.strip()]
+
+
+def _resolve_artifact_path(path: Path) -> Path:
+    try:
+        resolved = path.resolve(strict=True)
+        is_file = resolved.is_file()
+    except FileNotFoundError as exc:
+        raise ExportError(f"missing evaluation exclusion artifact: {path}") from exc
+    except (OSError, RuntimeError) as exc:
+        raise ExportError(f"cannot access evaluation exclusion artifact {path}: {exc}") from exc
+    require(is_file, f"missing evaluation exclusion artifact: {path}")
+    return resolved
+
+
 def artifact_strings(path: Path) -> Iterator[str]:
-    if path.suffix == ".jsonl":
+    suffix = path.suffix.lower()
+    if suffix == ".jsonl":
         for row in jsonl_values(path):
             yield from recursive_strings(row)
         return
-    if path.suffix == ".json":
+    if suffix == ".json":
         try:
             value = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             raise ExportError(f"cannot parse evaluation artifact {path}: {exc}") from exc
         yield from recursive_strings(value)
         return
     try:
         raw = path.read_text(encoding="utf-8")
-    except OSError as exc:
+    except (OSError, UnicodeError) as exc:
         raise ExportError(f"cannot read evaluation artifact {path}: {exc}") from exc
     yield raw
-    yield from (line for line in raw.splitlines() if line.strip())
+    yield from _split_ascii_lines(raw)
+
+
+def _iter_reference_mapping_entries(mapping: Mapping[str, Any]) -> Iterator[tuple[str, bool]]:
+    for key, value in mapping.items():
+        if key in EXPLICIT_REFERENCE_MAPPING_KEYS and isinstance(value, str):
+            yield value, True
+        else:
+            yield from ((text, False) for text in recursive_strings(value))
+
+
+def _iter_text_list_entries(items: Sequence[Any], *, allow_v02_tuple: bool) -> Iterator[tuple[str, bool]]:
+    for item in items:
+        if isinstance(item, str):
+            yield item, True
+        elif isinstance(item, Mapping):
+            yield from _iter_reference_mapping_entries(item)
+        elif (
+            allow_v02_tuple
+            and isinstance(item, list)
+            and len(item) >= 3
+            and isinstance(item[1], str)
+            and isinstance(item[2], str)
+            and sha256_text(item[1]) == item[2]
+        ):
+            yield item[1], True
+            for index, element in enumerate(item):
+                if index != 1:
+                    yield from ((text, False) for text in recursive_strings(element))
+        else:
+            yield from ((text, False) for text in recursive_strings(item))
+
+
+def _iter_json_record_field(key: str, value: Any) -> Iterator[tuple[str, bool]]:
+    if key in EXPLICIT_TEXT_FIELD_NAMES:
+        if isinstance(value, str):
+            yield value, True
+            return
+        if key in {"reference", "target"} and isinstance(value, Mapping):
+            yield from _iter_reference_mapping_entries(value)
+            return
+        if key in {"reference", "target"} and isinstance(value, list):
+            yield from _iter_text_list_entries(value, allow_v02_tuple=(key == "reference"))
+            return
+        yield from ((text, False) for text in recursive_strings(value))
+        return
+    if key in EXPLICIT_TEXT_LIST_FIELD_NAMES:
+        if isinstance(value, list):
+            yield from _iter_text_list_entries(value, allow_v02_tuple=(key == "references"))
+            return
+        if isinstance(value, str):
+            yield value, True
+            return
+        if isinstance(value, Mapping):
+            yield from _iter_reference_mapping_entries(value)
+            return
+        yield from ((text, False) for text in recursive_strings(value))
+        return
+    if key in EVALUATION_RECORD_CONTAINER_KEYS and isinstance(value, Mapping):
+        yield from _iter_json_record_entries(value)
+        return
+    yield from ((text, False) for text in recursive_strings(value))
+
+
+def _iter_json_record_entries(record: Mapping[str, Any]) -> Iterator[tuple[str, bool]]:
+    for key, value in record.items():
+        yield from _iter_json_record_field(key, value)
+
+
+def _is_packed_manifest(value: Mapping[str, Any]) -> bool:
+    layouts = value.get("record_layouts")
+    items = value.get("items")
+    if not isinstance(layouts, Mapping) or not isinstance(items, list):
+        return False
+    item_layout = layouts.get("item")
+    return isinstance(item_layout, list) and all(isinstance(field, str) for field in item_layout)
+
+
+def _iter_packed_manifest_entries(value: Mapping[str, Any]) -> Iterator[tuple[str, bool]]:
+    layouts = value["record_layouts"]
+    item_layout: list[str] = layouts["item"]
+    raw_ref_layout = layouts.get("reference")
+    reference_layout = (
+        raw_ref_layout
+        if isinstance(raw_ref_layout, list) and all(isinstance(field, str) for field in raw_ref_layout)
+        else None
+    )
+    for key, item in value.items():
+        if key != "items":
+            yield from ((text, False) for text in recursive_strings(item))
+            continue
+        for packed in item:
+            if isinstance(packed, list) and len(packed) == len(item_layout):
+                row = dict(zip(item_layout, packed, strict=True))
+                for field, field_value in row.items():
+                    if field == "references" and reference_layout is not None and isinstance(field_value, list):
+                        for packed_reference in field_value:
+                            if isinstance(packed_reference, list) and len(packed_reference) == len(reference_layout):
+                                yield from _iter_reference_mapping_entries(
+                                    dict(zip(reference_layout, packed_reference, strict=True))
+                                )
+                            else:
+                                yield from _iter_text_list_entries([packed_reference], allow_v02_tuple=True)
+                    else:
+                        yield from _iter_json_record_field(field, field_value)
+            elif isinstance(packed, Mapping):
+                yield from _iter_json_record_entries(packed)
+            else:
+                yield from ((text, False) for text in recursive_strings(packed))
+
+
+def _iter_json_document_entries(value: Any) -> Iterator[tuple[str, bool]]:
+    if isinstance(value, str):
+        yield value, True
+        return
+    if isinstance(value, list):
+        for item in value:
+            if isinstance(item, str):
+                yield item, True
+            elif isinstance(item, Mapping):
+                yield from _iter_json_record_entries(item)
+            else:
+                yield from ((text, False) for text in recursive_strings(item))
+        return
+    if isinstance(value, Mapping):
+        if _is_packed_manifest(value):
+            yield from _iter_packed_manifest_entries(value)
+            return
+        for key, item in value.items():
+            if key in TOP_LEVEL_RECORD_LIST_KEYS and isinstance(item, list):
+                for entry in item:
+                    if isinstance(entry, Mapping):
+                        yield from _iter_json_record_entries(entry)
+                    else:
+                        yield from ((text, False) for text in recursive_strings(entry))
+            else:
+                yield from _iter_json_record_field(key, item)
+        return
+    yield from ((text, False) for text in recursive_strings(value))
+
+
+def extra_artifact_entries(path: Path) -> Iterator[tuple[str, bool]]:
+    """Yield (text, explicit_evaluation_text) pairs for a user-supplied extra artifact.
+
+    Explicit evaluation texts receive full exact and low-token near protection,
+    while metadata fields, unknown JSON schemas, and structured non-text formats
+    retain the separate derived-rule thresholds.
+    """
+    suffix = path.suffix.lower()
+    if suffix == ".jsonl":
+        for row in jsonl_values(path):
+            yield from _iter_json_record_entries(row)
+        return
+    if suffix == ".json":
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ExportError(f"cannot parse evaluation artifact {path}: {exc}") from exc
+        yield from _iter_json_document_entries(value)
+        return
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise ExportError(f"cannot read evaluation artifact {path}: {exc}") from exc
+    lines = _split_ascii_lines(raw)
+    if suffix in EXPLICIT_TEXT_ARTIFACT_SUFFIXES:
+        if len(lines) > 1:
+            yield raw, True
+        for line in lines:
+            yield line, True
+        return
+    yield raw, False
+    for line in lines:
+        yield line, False
 
 
 def v011_items(path: Path) -> list[dict[str, Any]]:
@@ -687,6 +928,8 @@ def build_exclusion_registry(
     extra_artifacts: Sequence[Path] = (),
 ) -> EvaluationExclusionRegistry:
     registry = empty_text_registry()
+    v011_resolved = _resolve_artifact_path(v011_manifest)
+    v02_resolved = _resolve_artifact_path(v02_packet)
     defaults = [
         v011_manifest,
         v02_packet,
@@ -694,31 +937,43 @@ def build_exclusion_registry(
     ]
     paths: list[Path] = []
     seen_paths: set[Path] = set()
-    for path in (*defaults, *extra_artifacts):
-        resolved = path.resolve()
+    extra_resolved: set[Path] = set()
+    for path in defaults:
+        resolved = _resolve_artifact_path(path)
         if resolved in seen_paths:
             continue
-        require(path.is_file(), f"missing evaluation exclusion artifact: {path}")
         seen_paths.add(resolved)
-        paths.append(path)
-
-    for item in v011_items(v011_manifest):
-        registry.add_text(item["source"], explicit_evaluation_text=True)
-        for reference in item["references"]:
-            registry.add_text(reference["text"], explicit_evaluation_text=True)
-    for item in v02_items(v02_packet):
-        registry.add_text(item["source"], explicit_evaluation_text=True)
-        for reference in item["references"]:
-            registry.add_text(reference["text"], explicit_evaluation_text=True)
-
-    for path in paths:
-        registry.artifacts.append({"logical_path": logical_path(path), "sha256": sha256_file(path)})
-        if path.resolve() in {v011_manifest.resolve(), v02_packet.resolve()}:
+        paths.append(resolved)
+    for path in extra_artifacts:
+        resolved = _resolve_artifact_path(path)
+        extra_resolved.add(resolved)
+        if resolved in seen_paths:
             continue
-        for text in artifact_strings(path):
-            registry.add_text(text, explicit_evaluation_text=False)
+        seen_paths.add(resolved)
+        paths.append(resolved)
 
-    registry.artifacts.sort(key=lambda item: item["logical_path"])
+    for item in v011_items(v011_resolved):
+        registry.add_text(item["source"], explicit_evaluation_text=True)
+        for reference in item["references"]:
+            registry.add_text(reference["text"], explicit_evaluation_text=True)
+    for item in v02_items(v02_resolved):
+        registry.add_text(item["source"], explicit_evaluation_text=True)
+        for reference in item["references"]:
+            registry.add_text(reference["text"], explicit_evaluation_text=True)
+
+    manifest_paths = {v011_resolved, v02_resolved}
+    for resolved in paths:
+        registry.artifacts.append({"logical_path": logical_path(resolved), "sha256": sha256_file(resolved)})
+        if resolved in manifest_paths:
+            continue
+        if resolved in extra_resolved:
+            for text, explicit in extra_artifact_entries(resolved):
+                registry.add_text(text, explicit_evaluation_text=explicit)
+        else:
+            for text in artifact_strings(resolved):
+                registry.add_text(text, explicit_evaluation_text=False)
+
+    registry.artifacts.sort(key=lambda item: (item["logical_path"], item["sha256"]))
     require(registry.exact_hashes, "empty exact evaluation exclusion registry")
     require(registry.near_texts, "empty near-duplicate evaluation exclusion registry")
     return registry
@@ -1938,7 +2193,12 @@ def add_evaluation_options(parser: argparse.ArgumentParser) -> None:
         action="append",
         type=Path,
         default=[],
-        help="Additional evaluation-only or derived-rule artifact to fingerprint",
+        help=(
+            "Additional evaluation-only or derived-rule artifact to fingerprint "
+            "(explicit evaluation text fields in JSON/JSONL and plain text/line files "
+            "including extensionless get explicit protection; other fields and formats "
+            "use the derived-rule thresholds)"
+        ),
     )
 
 
