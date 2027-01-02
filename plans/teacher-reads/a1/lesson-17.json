@@ -1,0 +1,121 @@
+{
+  "page": "a1/lesson-17",
+  "fingerprint": "sha256-v2-b64:xB0_n9qevbVkU8zzBQSwCQwaA8eC8--Oku5wNZdr9K0",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "dbb072f481c778ee0ffded4ffafc26bcbfbfe49a66db9dc6bc937e87b3b43046",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 14,
+  "about_plan": [
+    "Listing із Канади right after Я з Канади without a consonant-final preceding word invites writing Я із Канади, which violates Український правопис (2019), § 25.1(3) and § 25.2. Specify Я теж із Канади or Він із Канади to match Lesson 11.",
+    "Assigning native Ukrainian to the incoming first-class visitor (because only українська and англійська are taught in Unit 2) while the host is the English-speaking beginner makes the visitor an implausible beginner in section 6’s help-desk exchange. If the visitor keeps native Ukrainian, the plan should specify that the learner host (not the native-speaking visitor) asks Як це сказати українською?."
+  ],
+  "must": [
+    {
+      "place": "3. A badge for the visitor — after Exercise 3",
+      "issue": "Violates Український правопис (2019), § 25.1(3) and § 25.2: between a vowel (Я) and a single non-sibilant consonant (К-), normative euphony uses з (Я з Кана́ди), while із is used between consonants (e.g. Я теж із Кана́ди or Він із Кана́ди) or before з, с, ц, ж, ч, ш. Offering Я із Кана́ди as a direct alternative misleads a beginner into thinking з and із are freely interchangeable after Я.",
+      "status": "repaired",
+      "proof": "The host says Я з Кана́ди. The reply Я теж із Кана́ди places із between two consonants, following § 25 of Правопис 2019.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A badge for the visitor — Exercise 3, Аме́рика = з Аме́рики feedback",
+      "issue": "Factually wrong letter count: Аме́рика has seven letters and its first six letters (Америк-) stay unchanged while only the final а becomes и (four is the syllable count, not the unchanged letters). This misleads a beginner into expecting a change after the fourth letter or confusing letters with syllables.",
+      "status": "repaired",
+      "proof": "The feedback now says only the last а changes to и in Аме́рики. It no longer counts four letters.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "5. Four places on a slip — Exercise 6 heading",
+      "issue": "Heading contradicts the instruction (choose the digit that should go there) and answer key (два for 7081, сім for 4021). Literally, the digits that need changing are ві́сім and чоти́ри, which appear as distractors in items B and C; a beginner following the heading picks the mistaken digit on the slip and is marked wrong.",
+      "status": "repaired",
+      "proof": "What belongs on the slip? asks for the replacement. The 7081 and 4021 slips accept два and сім respectively.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "6. The things on the desk — When you lose your place",
+      "issue": "Direct speaker-role contradiction with section 4. In section 4 the visitor states Моя́ рі́дна мо́ва — украї́нська. while the host states Моя́ рі́дна мо́ва — англі́йська. and Тро́хи. Я вивча́ю украї́нську мо́ву. Here the native-Ukrainian visitor points to a pencil and asks the beginner host how to say it in Ukrainian, and the beginner host supplies оліве́ць. A learner can conclude they misread who speaks Ukrainian or that the two roles swapped.",
+      "status": "repaired",
+      "proof": "The host asks Як це сказа́ти украї́нською? and the visitor supplies оліве́ць. The host is the learner throughout.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "7. Words for the evening — On the desk",
+      "issue": "Glossing він as only 'he', вона́ as only 'she', and воно́ as 'it' right under 'On the desk' (after inanimate objects зо́шит, ру́чка, оліве́ць, словни́к, фо́то) leads a beginner to the exact wrong conclusion warned against in Lesson 15—that all inanimate things take воно́ rather than він/вона́/воно́ by grammatical gender (as in Де зо́шит? — Він тут. / Де ру́чка? — Вона́ тут.). Gloss він as 'he; it' and вона́ as 'she; it'.",
+      "status": "repaired",
+      "proof": "The glossary gives він as he or it and вона́ as she or it, matching the notebook and pen replies in the desk scene.",
+      "excerpt_counts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "place": "8. Olena waves you in",
+      "issue": "Broken pronoun antecedent makes the Exercise 10 setup self-contradictory: the sentence immediately before items 1–4 names only Olena and Andrii ('In the photo, Olena wears red and Andrii wears green.'), so 'She' (items 1–2) and 'her' (items 3–4) point to Olena—making item 4 ('Її́ зва́ти Оле́на.') tell Olena her own name, while items 1–2 ('She asks...', 'They’ve agreed...') also contradict Exercise 10's feedback ('You’re asking...', 'You’ve agreed...'). Name the visitor explicitly in 1–4 (or use 'You' consistently in 1–2).",
+      "status": "repaired",
+      "proof": "The learner speaks in all four situations and gives the visitor the names in the photo. The woman in the photo is no longer the listener.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "sound_sha256": "sha256-b64:-tblyYJxQ2KBZzrvVIMIrjdkfyPNvG5nShV7DeBVZOA",
+  "sound_check_run": {
+    "run_id": "4a750ddb4128480fa8d643667891f3ba",
+    "runner": "lead1-snd17c"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:VJGY415EUMDvbI05e-L8OYFxT2voWWHUZIfA4rpqqbw\", \"plan_sha256\": \"dbb072f481c778ee0ffded4ffafc26bcbfbfe49a66db9dc6bc937e87b3b43046\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"3. A badge for the visitor — after Exercise 3\", \"issue\": \"Violates Український правопис (2019), § 25.1(3) and § 25.2: between a vowel (Я) and a single non-sibilant consonant (К-), normative euphony uses з (Я з Кана́ди), while із is used between consonants (e.g. Я теж із Кана́ди or Він із Кана́ди) or before з, с, ц, ж, ч, ш. Offering Я із Кана́ди as a direct alternative misleads a beginner into thinking з and із are freely interchangeable after Я.\", \"quote\": \"Back in Canada, you can also say Я із Кана́ди. Here з, із and зі all mean “from”.\"}, {\"place\": \"3. A badge for the visitor — Exercise 3, Аме́рика = з Аме́рики feedback\", \"issue\": \"Factually wrong letter count: Аме́рика has seven letters and its first six letters (Америк-) stay unchanged while only the final а becomes и (four is the syllable count, not the unchanged letters). This misleads a beginner into expecting a change after the fourth letter or confusing letters with syllables.\", \"quote\": \"The first four letters stay together. The ending becomes и.\"}], \"could\": [{\"place\": \"1. Back at the entrance — clock picture caption\", \"issue\": \"In light mode the learner sees only one morning picture (7:00) right after reading that the lamps are on, with no mention that the Night toggle changes the picture to 10:00. Naming the Night switch would prevent confusion.\", \"quote\": \"Which greeting fits the clock in your picture? In the morning it shows seven. At night it shows ten.\"}, {\"place\": \"1. Back at the entrance — Exercise 1, Q1 feedback\", \"issue\": \"Q1 gives the time in text (eight in the morning) with no clock image, while the picture above shows seven. Saying the time tells you it is morning would fit Q1 directly.\", \"quote\": \"The clock tells you it’s morning.\"}, {\"place\": \"1. Back at the entrance — The line the printer left blank (phone view)\", \"issue\": \"The host portrait renders at roughly half width (left-aligned) stacked above a full-width visitor portrait, and the map in Two pins on the map is likewise half width. Matching the portrait widths would make the pairing visually consistent.\", \"quote\": \"Your badge says Ні́на Ковале́нко (Nina Kovalenko). The list has one other surname, Ме́льник (Melnyk).\"}], \"about_plan\": [{\"place\": \"Lesson plan — What comes back, item 2 (Place)\", \"issue\": \"Listing із Канади right after Я з Канади without a consonant-final preceding word invites writing Я із Канади, which violates Український правопис (2019), § 25.1(3) and § 25.2. Specify Я теж із Канади or Він із Канади to match Lesson 11.\", \"quote\": \"Change the pin and retrieve з Німеччини, з Америки, із Канади or зі Львова.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:VJGY415EUMDvbI05e-L8OYFxT2voWWHUZIfA4rpqqbw\", \"plan_sha256\": \"dbb072f481c778ee0ffded4ffafc26bcbfbfe49a66db9dc6bc937e87b3b43046\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"5. Four places on a slip — Exercise 6 heading\", \"issue\": \"Heading contradicts the instruction (choose the digit that should go there) and answer key (два for 7081, сім for 4021). Literally, the digits that need changing are ві́сім and чоти́ри, which appear as distractors in items B and C; a beginner following the heading picks the mistaken digit on the slip and is marked wrong.\", \"quote\": \"Which digit needs changing?\"}, {\"place\": \"6. The things on the desk — When you lose your place\", \"issue\": \"Direct speaker-role contradiction with section 4. In section 4 the visitor states Моя́ рі́дна мо́ва — украї́нська. while the host states Моя́ рі́дна мо́ва — англі́йська. and Тро́хи. Я вивча́ю украї́нську мо́ву. Here the native-Ukrainian visitor points to a pencil and asks the beginner host how to say it in Ukrainian, and the beginner host supplies оліве́ць. A learner can conclude they misread who speaks Ukrainian or that the two roles swapped.\", \"quote\": \"| Visitor | Як це сказа́ти украї́нською? | How do you say this in Ukrainian? |\"}], \"could\": [{\"place\": \"4. Two notes on the board\", \"issue\": \"The prompt calls the board items notes, then asks about each strip (The strips read...), while the picture shows two notes with coloured tabs and blue underlines; calling them notes or lines throughout avoids ambiguity.\", \"quote\": \"Which language goes on each strip?\"}, {\"place\": \"5. Four places on a slip\", \"issue\": \"Right after section 3’s map of countries and cities, places can momentarily read as geographical locations rather than digit positions until the phone screen appears.\", \"quote\": \"Four places on a slip\"}, {\"place\": \"6. The things on the desk — When you lose your place\", \"issue\": \"The English gloss reverses the Ukrainian clause order (Кажі́ть = Go ahead / Speak; я слу́хаю = I’m listening), which can make a beginner mis-pair the two halves.\", \"quote\": \"I’m listening. You can go ahead.\"}, {\"place\": \"5. Four places on a slip — Exercise 6\", \"issue\": \"Instruction capitalises Так while the quiz buttons display lowercase так.\", \"quote\": \"Choose Так for an exact match.\"}], \"about_plan\": [{\"place\": \"Lesson 17 plan — Situation, Words, and Final task\", \"issue\": \"Assigning native Ukrainian to the incoming first-class visitor (because only українська and англійська are taught in Unit 2) while the host is the English-speaking beginner makes the visitor an implausible beginner in section 6’s help-desk exchange. If the visitor keeps native Ukrainian, the plan should specify that the learner host (not the native-speaking visitor) asks Як це сказати українською?.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:VJGY415EUMDvbI05e-L8OYFxT2voWWHUZIfA4rpqqbw\", \"plan_sha256\": \"dbb072f481c778ee0ffded4ffafc26bcbfbfe49a66db9dc6bc937e87b3b43046\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"7. Words for the evening — On the desk\", \"issue\": \"Glossing він as only 'he', вона́ as only 'she', and воно́ as 'it' right under 'On the desk' (after inanimate objects зо́шит, ру́чка, оліве́ць, словни́к, фо́то) leads a beginner to the exact wrong conclusion warned against in Lesson 15—that all inanimate things take воно́ rather than він/вона́/воно́ by grammatical gender (as in Де зо́шит? — Він тут. / Де ру́чка? — Вона́ тут.). Gloss він as 'he; it' and вона́ as 'she; it'.\", \"quote\": \"- він he / - вона́ she / - воно́ it\"}, {\"place\": \"8. Olena waves you in\", \"issue\": \"Broken pronoun antecedent makes the Exercise 10 setup self-contradictory: the sentence immediately before items 1–4 names only Olena and Andrii ('In the photo, Olena wears red and Andrii wears green.'), so 'She' (items 1–2) and 'her' (items 3–4) point to Olena—making item 4 ('Її́ зва́ти Оле́на.') tell Olena her own name, while items 1–2 ('She asks...', 'They’ve agreed...') also contradict Exercise 10's feedback ('You’re asking...', 'You’ve agreed...'). Name the visitor explicitly in 1–4 (or use 'You' consistently in 1–2).\", \"quote\": \"You tell her the woman’s name.\"}], \"could\": [{\"place\": \"7. Words for the evening — At the entrance\", \"issue\": \"Add '(informal, to one friend)' to Бува́й! — Bye! (matching ти) so a learner scanning the glossary does not use it with a stranger.\"}, {\"place\": \"7. Words for the evening — On the notes\", \"issue\": \"Gloss Яки́й? Яка́? Яке́? Які́? as 'which, what kind of' (or note it precedes a noun) so beginners do not confuse 'what' with що.\"}, {\"place\": \"7. Words for the evening — When you need help\", \"issue\": \"Include Ви́бачте! ('Excuse me! / Sorry!') in the phrases block, since only the infinitive ви́бачити is listed and beginners have not learned imperative formation yet.\"}, {\"place\": \"7. Words for the evening — The old work cards\", \"issue\": \"учи́телька sits alone as 'teacher' right under вчи́тель · вчи́телька without учи́тель or a feminine label, and the intro mentions 'Six cards have lost their English captions' though Exercise 9 shows text tiles without the reused work portraits.\"}, {\"place\": \"9. Your turn at the desk — Second round · you’re the visitor\", \"issue\": \"Add a parallel heading ('The host’s side · one reply at a time') above the reply table to match Round 1 so solo learners immediately know to cover it.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:oU1W3vTgn7gzbJsT27VBHaZGD0ExcecPXS8vKsqif0s\", \"plan_sha256\": \"dbb072f481c778ee0ffded4ffafc26bcbfbfe49a66db9dc6bc937e87b3b43046\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"6. The things on the desk — When you lose your place\", \"issue\": \"Replacing the book-question setup leaves Ви́бачте, я не розумі́ю. and the gloss about not knowing the answer without an utterance or question that went uncomprehended, and the reply оліве́ць stays lowercase without a period unlike Pencil. and other single-word turns.\", \"quote\": \"The host has a question for the visitor. She points at the pencil.\"}, {\"place\": \"4. Two notes on the board, The last line on the badge, and 5. Four digits on a slip (page-2.png)\", \"issue\": \"On small screens, three image pairs on page-2.png still stack a half-width left-aligned card above a full-width partner (the first note, the visitor portrait with course notes, and the badge tray), and the revealed 7021 phone card also renders at half width.\", \"quote\": \"The visitor points to a note.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:xB0_n9qevbVkU8zzBQSwCQwaA8eC8--Oku5wNZdr9K0\", \"plan_sha256\": \"dbb072f481c778ee0ffded4ffafc26bcbfbfe49a66db9dc6bc937e87b3b43046\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n",
+  "response_sha256": "ebd8af0d119573528beb7dec935d3cbd48a12b82f1c4ce21cfc1dbccdeac23bb",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14837#issuecomment-8118359847",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14837#issuecomment-8119983617"
+  },
+  "must_count": 6,
+  "before_fingerprint": "sha256-v2-b64:VJGY415EUMDvbI05e-L8OYFxT2voWWHUZIfA4rpqqbw",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T08:45:29Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:40:19Z",
+    "write": "2026-12-27T08:01:24Z",
+    "edit": "2026-12-27T08:44:55Z",
+    "teacher_read": "2026-12-27T08:45:29Z",
+    "teacher_repairs": "2026-12-27T10:18:19Z",
+    "teacher_reread": "2026-12-27T10:42:18Z",
+    "auto_checks": "2026-12-27T12:07:03Z",
+    "publish": "2026-12-27T12:11:11Z",
+    "ukrainian_check": "2026-12-27T10:44:06Z",
+    "final_read": "2026-12-27T12:10:43Z"
+  }
+}
