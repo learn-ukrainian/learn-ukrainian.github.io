@@ -3,17 +3,21 @@
 This is the bounded, no-training entry point for a consumer-owned corpus. It
 requires no model, API key, accelerator, project-private database, or network
 request. The command preserves original text and emits separate evidence and
-model-consumer views; it does not “clean” the only copy.
+model-consumer views; it does not “clean” the only copy. Unlike the internal
+`scripts.projects.open_model_data.review_build` pipeline—which operates on
+project-private source snapshots and databases—this quickstart demonstrates
+only the portable `foundry_cli` surface on public fixtures.
 
 ## Ten-minute trial
 
-Run from a checkout whose standard `.venv` is installed:
+Run from a clean checkout whose `.venv` is installed from `uv.lock` (including
+`lu-machinery`; see [CONTRIBUTING.md](../../CONTRIBUTING.md#installation)):
 
 ```bash
 trial_dir="$(mktemp -d)"
 .venv/bin/python -m scripts.projects.open_model_data.foundry_cli prepare \
-  --input data/projects/open_model_data/examples/portable-corpus-v1.jsonl \
-  --cost-config data/projects/open_model_data/examples/portable-cost-v1.json \
+  --input registry/projects/open_model_data/examples/portable-corpus-v1.jsonl \
+  --cost-config registry/projects/open_model_data/examples/portable-cost-v1.json \
   --output-dir "$trial_dir/foundry-output"
 .venv/bin/python -m scripts.projects.open_model_data.foundry_cli verify \
   --output-dir "$trial_dir/foundry-output"
