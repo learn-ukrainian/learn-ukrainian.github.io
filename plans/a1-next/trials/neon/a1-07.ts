@@ -29,7 +29,6 @@ const words = {
   vy: anna('10', 'vy', 'ви', 'you (polite, or more than one person)'),
   khto: anna('01', 'khto', 'хто', 'who'),
   shcho: anna('06', 'shcho', 'що', 'what'),
-  de: anna('01', 'de', 'де', 'where'),
   tut: anna('01', 'tut', 'тут', 'here'),
   tam: anna('02', 'tam', 'там', 'there'),
   tak: anna('01', 'tak', 'так', 'yes'),
@@ -50,6 +49,7 @@ const words = {
 
   chytaty: clip('chytaty', 'чита́ти', 'to read'),
   chytaiu: clip('chytaiu', 'чита́ю', 'I am reading'),
+  chytaiuReply: clip('chytaiu', 'Чита́ю.', 'I am reading.'),
   chytaiesh: clip('chytaiesh', 'чита́єш', 'you (friend) are reading'),
   chytaie: clip('chytaie', 'чита́є', 'he / she is reading'),
   chytaiete: clip('chytaiete', 'чита́єте', 'you (polite) are reading'),
@@ -82,10 +82,10 @@ const words = {
   yaChekaiuTut: clip('ya-chekaiu-tut', 'Я чека́ю тут.', 'I’m waiting here.'),
   vinChekaieTam: clip('vin-chekaie-tam', 'Він чека́є там.', 'He’s waiting there.'),
 
-  // Call 1 (familiar ти — Leda & Puck).
+  // Call 1 (familiar ти between siblings — Leda & Puck).
   ty1: clip('ty-1', 'Приві́т! Що ти за́раз ро́биш?', 'Hi! What are you doing right now?'),
   ty2: clip('ty-2', 'Приві́т! Я вдо́ма, чита́ю. А ти?', 'Hi! I’m at home, reading. And you?'),
-  ty3: clip('ty-3', 'Я відпочива́ю. А де та́то?', 'I’m resting. And where is Dad?'),
+  ty3: clip('ty-3', 'Я відпочива́ю. А що ро́бить та́то?', 'I’m resting. And what is Dad doing?'),
   ty4: clip('ty-4', 'Він за́раз обі́дає.', 'He’s having lunch right now.'),
 
   // Call 2 (polite ви — Achird & Autonoe).
@@ -98,7 +98,7 @@ const words = {
 
 const conversationTy = clip(
   'conversation-ty',
-  'Приві́т! Що ти за́раз ро́биш? Приві́т! Я вдо́ма, чита́ю. А ти? Я відпочива́ю. А де та́то? Він за́раз обі́дає.',
+  'Приві́т! Що ти за́раз ро́биш? Приві́т! Я вдо́ма, чита́ю. А ти? Я відпочива́ю. А що ро́бить та́то? Він за́раз обі́дає.',
 );
 const conversationVy = clip(
   'conversation-vy',
@@ -106,10 +106,10 @@ const conversationVy = clip(
 );
 
 const {
-  ya, ty, vin, vona, vy, khto, shcho, de, tut, tam, tak, ni,
+  ya, ty, vin, vona, vy, khto, shcho, tut, tam, tak, ni,
   pryvit, dobryiDen, diakuiu, budLaska, repeat, tato,
   zaraz, vdoma, aTy, aVy, pereproshuiu,
-  chytaty, chytaiu, chytaiesh, chytaie, chytaiete,
+  chytaty, chytaiu, chytaiuReply, chytaiesh, chytaie, chytaiete,
   vidpochyvaty, vidpochyvaiu, vidpochyvaiesh, vidpochyvaie, vidpochyvaiete,
   obidaty, obidaiu, obidaiesh, obidaie, obidaiete,
   chekaty, chekaiu, chekaiesh, chekaie, chekaiete,
@@ -163,10 +163,10 @@ export const lesson: Lesson = {
   sounds: words,
   cover: {
     scene: scene('reading', 'A smiling woman in a green cardigan reads a book by a sunlit window at home.'),
-    lead: '{shchoTyRobysh} — {chytaiu}.',
+    lead: '{shchoTyRobysh} {chytaiuReply}',
     text: [
       'With all 33 letters in hand, you can move from single words into live conversation. In this lesson you ask what someone is doing, answer for yourself, and say what another person is doing right now.',
-      'You also switch smoothly between familiar **ти** for a friend and polite **ви** for an older neighbour or colleague — and ask someone to repeat if a phone line dips.',
+      'You also switch smoothly between familiar **ти** for family and friends and polite **ви** for an older neighbour or colleague — and ask someone to repeat if a phone line dips.',
     ],
   },
   parts: [
@@ -184,7 +184,7 @@ export const lesson: Lesson = {
           ],
         },
         {
-          byHand: ['вдома', 'зараз', 'читає'].map((letter) => ({
+          byHand: ['тато', 'вдома', 'зараз'].map((letter) => ({
             letter,
             image: letterImage(letter),
           })),
@@ -193,7 +193,7 @@ export const lesson: Lesson = {
           exercise: {
             kind: 'quiz',
             name: 'Прочита́йте · Read',
-            instruction: 'Match each handwritten word to the print.',
+            instruction: 'Cover the handwritten models above, then match each handwritten word to the print.',
             questions: [
               note(
                 vdoma,
@@ -210,7 +210,7 @@ export const lesson: Lesson = {
                 'The same з appears at both ends around а-р-а: за́раз (“right now”).',
                 [
                   ['вдо́ма', 'That starts with a tall upper loop for в, not з.'],
-                  ['чита́є', 'Look at the matching loops at the start and end: both are з.'],
+                  ['та́то', 'Look at the matching lower loops at the start and end: both are з, not the two arched т shapes of та́то.'],
                 ],
               ),
               note(
@@ -231,26 +231,18 @@ export const lesson: Lesson = {
       id: 'talks',
       title: 'Діало́г · Two phone calls',
       blocks: [
-        { heading: 'Call 1 · With a friend (ти)' },
-        {
-          pictures: [
-            {
-              src: asset('lunch-day.webp'),
-              alt: 'A smiling bearded man enjoys a warm bowl of borshch and dark bread at the kitchen table.',
-            },
-          ],
-        },
-        { p: 'Two friends catch up by phone. Play each line first, then play the whole call.' },
+        { heading: 'Call 1 · Between siblings (ти)' },
+        { p: 'A sister and brother catch up by phone. Play each line first, then play the whole call.' },
         {
           table: [
             ['A', '{ty1}', 'Hi! What are you doing right now?'],
             ['B', '{ty2}', 'Hi! I’m at home, reading. And you?'],
-            ['A', '{ty3}', 'I’m resting. And where is Dad?'],
+            ['A', '{ty3}', 'I’m resting. And what is Dad doing?'],
             ['B', '{ty4}', 'He’s having lunch right now.'],
           ],
           conversation: conversationTy,
         },
-        { p: 'Notice three quick helpers in this call: {aTy} turns the question back to a friend (“And you?”), {zaraz} means “right now”, and {vdoma} means “at home” — one word with no preposition.' },
+        { p: 'Notice three quick helpers in this call: {aTy} turns the question back to a sibling or friend (“And you?”), {zaraz} means “right now”, and {vdoma} means “at home” — one word with no preposition.' },
 
         { heading: 'Call 2 · Polite address (ви) and asking to repeat' },
         {
@@ -267,7 +259,7 @@ export const lesson: Lesson = {
           ],
           conversation: conversationVy,
         },
-        { p: 'Combine {pereproshuiu} (“Excuse me.”) with {repeat} (“Please repeat that.”) whenever you miss a line. In everyday dialogue, polite **ви** is written lowercase; capital **Ви** is reserved for formal letters and official documents. To turn a question back politely, say {aVy}.' },
+        { p: 'Combine {pereproshuiu} (“Excuse me.”) with {repeat} (“Please repeat that.”) whenever you miss a line. In dialogue, you normally write polite **ви** with a small letter inside a sentence. To turn a question back politely, say {aVy}.' },
 
         {
           exercise: {
@@ -283,10 +275,10 @@ export const lesson: Lesson = {
               [aVy.text]: aVy.url,
             },
             groups: {
-              'ти — a friend': [
-                { text: pryvit.text, why: 'Приві́т! is an informal greeting for a friend.' },
-                { text: shchoTyRobysh.text, why: 'ти and the ending -иш in ро́биш address one friend.' },
-                { text: aTy.text, why: 'А ти? turns the question back to a friend.' },
+              'ти — family / friend': [
+                { text: pryvit.text, why: 'Приві́т! is an informal greeting for family or a friend.' },
+                { text: shchoTyRobysh.text, why: 'ти and the ending -иш in ро́биш address someone informally.' },
+                { text: aTy.text, why: 'А ти? turns the question back informally.' },
               ],
               'ви — polite': [
                 { text: dobryiDen.text, why: 'До́брий день! is the standard polite daytime greeting.' },
@@ -303,7 +295,7 @@ export const lesson: Lesson = {
             instruction: 'Listen to each clip from the calls and choose the answer that matches.',
             questions: [
               ask(
-                'Where is the man and what is he doing?',
+                'Where is the brother and what is he doing?',
                 ['At home, reading', 'He says Я вдо́ма, чита́ю (“I’m at home, reading”).'],
                 [
                   ['At home, having lunch', 'Listen for чита́ю (“reading”), not обі́даю (“having lunch”).'],
@@ -370,7 +362,7 @@ export const lesson: Lesson = {
           ],
         },
         { heading: 'One regular ending pattern' },
-        { p: 'All three verbs end in **-ати**. For **these regular -ати verbs**, drop **-ти** and add the ending for the person who is acting. The stress stays on the same vowel in every form.' },
+        { p: 'All three verbs end in **-ати**. For **these regular -ати verbs**, drop **-ти** and add the ending for the person who is acting. The stress stays on the same vowel in every form. Slide the table sideways if your screen is narrow.' },
         {
           head: ['Person', 'чита́ти · read', 'відпочива́ти · rest', 'обі́дати · have lunch'],
           table: [
@@ -379,6 +371,11 @@ export const lesson: Lesson = {
             ['{vin} / {vona} → **-є**', '{chytaie}', '{vidpochyvaie}', '{obidaie}'],
             ['{vy} → **-єте**', '{chytaiete}', '{vidpochyvaiete}', '{obidaiete}'],
           ],
+        },
+        { heading: 'In joined handwriting' },
+        { p: 'Now that you know **чита́є**, look at how it flows in joined handwriting — notice the cup of **ч** at the start and the open curve of **є** at the end.' },
+        {
+          byHand: [{ letter: 'читає', image: letterImage('читає') }],
         },
         { heading: 'Watch out: the question frame' },
         { p: 'The questions **Що ти ро́биш?**, **Що ви ро́бите?**, and **Що він / вона́ ро́бить?** come from a different verb pattern (taught in a later lesson). For now, use them as ready-made question frames, and notice that **він** and **вона́** share the exact same verb form.' },
@@ -507,35 +504,35 @@ export const lesson: Lesson = {
           exercise: {
             kind: 'unjumble',
             name: 'Складі́ть ре́чення · Build the sentence',
-            instruction: 'Put the words in natural order, then listen to the complete sentence.',
+            instruction: 'Build each sentence using the starting word and pattern in the hint, then listen to the recording. (Other Ukrainian word orders can also work for emphasis; this check matches the lesson’s model order.)',
             items: [
               {
                 words: 'чита́є / за́раз / хто',
                 answer: khtoZarazChytaie.text,
-                hint: 'Who is reading right now?',
+                hint: 'Who is reading right now? (Start with хто: question word → time → verb.)',
                 sound: khtoZarazChytaie,
-                explanation: 'Question word first: Хто за́раз чита́є?',
+                explanation: 'Model order — question word → time → verb: Хто за́раз чита́є?',
               },
               {
                 words: 'відпочива́є / вона́ / вдо́ма',
                 answer: vonaVdomaVidpochyvaie.text,
-                hint: 'She’s at home, resting.',
+                hint: 'She’s at home, resting. (Start with вона́: person → place → verb.)',
                 sound: vonaVdomaVidpochyvaie,
-                explanation: 'Subject → place → action: Вона́ вдо́ма, відпочива́є.',
+                explanation: 'Model order — person → place → verb: Вона́ вдо́ма, відпочива́є.',
               },
               {
                 words: 'ро́бите / ви / за́раз / що',
                 answer: vy3.text,
-                hint: 'What are you (polite) doing right now?',
+                hint: 'What are you (polite) doing right now? (Start with що: question word → person → time → verb.)',
                 sound: vy3,
-                explanation: 'Question word → pronoun → time → verb: Що ви за́раз ро́бите?',
+                explanation: 'Model order — question word → person → time → verb: Що ви за́раз ро́бите?',
               },
               {
                 words: 'обі́дає / він / за́раз',
                 answer: ty4.text,
-                hint: 'He’s having lunch right now.',
+                hint: 'He’s having lunch right now. (Start with він: person → time → verb.)',
                 sound: ty4,
-                explanation: 'Subject → time → verb: Він за́раз обі́дає.',
+                explanation: 'Model order — person → time → verb: Він за́раз обі́дає.',
               },
             ],
           },
@@ -629,7 +626,7 @@ export const lesson: Lesson = {
           exercise: {
             kind: 'handwriting',
             name: 'Напиші́ть руко́ю · Write by hand',
-            instruction: 'Trace each word in joined handwriting, then write чита́ю on the empty line from memory and compare.',
+            instruction: 'First, cover the screen and try writing чита́ю on paper from memory (play the sound below if you need a cue). Then trace the four joined models here and write чита́ю on the blank pad to compare your joins.',
             lines: ['зараз', 'вдома', 'читаю', 'чекаю'],
             copy: 'читаю',
             sounds: [zaraz, vdoma, chytaiu, chekaiu],
@@ -643,13 +640,13 @@ export const lesson: Lesson = {
             questions: [
               {
                 ...reply(
-                  'Your friend calls. Answer aloud first, then pick the reply that fits.',
+                  'Your sister calls. Answer aloud first, then pick the reply that fits.',
                   ty2,
                   ty4,
-                  'You greeted your friend back, said what you are doing, and asked А ти?',
-                  'Your friend asked what you are doing, not about Dad.',
+                  'You greeted your sister back, said what you are doing, and asked А ти?',
+                  'Your sister asked what you are doing, not what Dad is doing.',
                 ),
-                host: hear(ty1, 'your friend'),
+                host: hear(ty1, 'your sister'),
               },
               {
                 ...reply(
@@ -675,8 +672,11 @@ export const lesson: Lesson = {
           },
         },
         { heading: 'Speak for yourself' },
-        { p: 'Close the recordings for a moment and say two true sentences aloud — one about yourself (**Я за́раз…**) and one about someone you know (**Він / Вона́ за́раз…**).' },
-        { p: 'Then practise both questions out loud: once as if calling a friend (**Що ти за́раз ро́биш?**) and once as if calling an older neighbour (**Що ви за́раз ро́бите?**).' },
+        { p: 'Close the recordings for a moment and say two true sentences aloud — one about yourself (**Я…**) and one about someone you know (**Він…** or **Вона́…**).' },
+        { p: '**Self-check:** Did your verb ending fit the person (**-ю** for **я**, **-є** for **він / вона́**)? Check your form in the Part 3 table, then try again with a different activity.' },
+        { p: 'Next, cover the check line below and ask both questions aloud from memory: first as if calling a sibling or friend, then as if calling an older neighbour.' },
+        { p: 'Check your two questions against the recordings:' },
+        { row: [shchoTyRobysh, shchoVyRobyte] },
       ],
     },
     {
@@ -693,7 +693,7 @@ export const lesson: Lesson = {
             aTy, aVy,
             pereproshuiu, repeat,
             pryvit, dobryiDen, diakuiu, budLaska,
-            khto, shcho, de, tak, ni, tato,
+            khto, shcho, tak, ni, tato,
           ],
           columns: 2,
         },
@@ -704,7 +704,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) recorded the individual words and phrases for pronouns, question words, greetings, family, places, and asking to repeat ([essential phrases](https://www.ukrainianlessons.com/ph-essential/), [places](https://www.ukrainianlessons.com/ph-places/), [family](https://www.ukrainianlessons.com/vocabulary-family/), and [episode 11](https://www.ukrainianlessons.com/episode11/)).',
-      'Lesson 7 verbs, example sentences, and phone calls use synthetic voices from Gemini 3.8 Flash TTS: Leda reads the standalone words and plays Caller A in Call 1; Puck plays B in Call 1; Achird plays Caller A in Call 2; Autonoe plays B in Call 2.',
+      'Lesson 7 verbs, example sentences, and phone calls use synthetic voices from Gemini 3.8 Flash TTS: Leda reads the standalone words and plays Sister A in Call 1; Puck plays Brother B in Call 1; Achird plays Caller A in Call 2; Autonoe plays B in Call 2.',
       'The lesson scenes and action pictures (reading, lunch, resting, waiting, and polite phone call) were illustrated with Gemini. Typography uses Noto Sans under the SIL Open Font License.',
     ],
   },
