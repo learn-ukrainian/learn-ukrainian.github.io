@@ -78,6 +78,7 @@ CTO_ROLE = "Test CTO role"
 CLAUDE_CTO_MODEL = "claude-opus-5-6"
 CODEX_CTO_MODEL = "gpt-6.3-astra"
 CODEX_CTO_ACCOUNT = "sub"
+GROK_CTO_MODEL = "grok-5"
 CTO_EFFORT = "high"
 
 
@@ -124,7 +125,8 @@ def _no_surviving_test_processes(tmp_path: Path):
 # product wrappers and the installed release inventory.
 WORKSPACE_CTO = f"{MACHINERY}/start-claude-cto.sh"
 WORKSPACE_CODEX_CTO = f"{MACHINERY}/start-codex-cto.sh"
-WORKSPACE_WRAPPERS = (WORKSPACE_CTO, WORKSPACE_CODEX_CTO)
+WORKSPACE_GROK_CTO = f"{MACHINERY}/start-grok-cto.sh"
+WORKSPACE_WRAPPERS = (WORKSPACE_CTO, WORKSPACE_CODEX_CTO, WORKSPACE_GROK_CTO)
 INTERACTIVE = {
     "start-claude.sh": ("claude", "claude"),
     "start-codex.sh": ("codex", "codex"),
@@ -140,9 +142,11 @@ DRIVERS = {
     WORKSPACE_CTO: ("claude", "epics"),
     f"{MACHINERY}/start-kube-dojo-driver.sh": ("claude", "kube-dojo"),
 }
-# The product pin can lag the wheel that adds this package entry point.
+# The product pin can lag the wheel that adds these package entry points.
 if PurePosixPath("start-codex-cto.sh") in installed_machinery().files:
     DRIVERS[WORKSPACE_CODEX_CTO] = ("codex", "epics")
+if PurePosixPath("start-grok-cto.sh") in installed_machinery().files:
+    DRIVERS[WORKSPACE_GROK_CTO] = ("grok", "epics")
 WRAPPERS = {**INTERACTIVE, **DRIVERS}
 
 
@@ -255,6 +259,13 @@ launcher_codex_cto_workspace_check() {{ lu_test_event workspace-check; }}
 launcher_codex_cto_route() {{
   [[ "$LC_CTO_ACCOUNT" == {CODEX_CTO_ACCOUNT} && -f "$LC_CTO_ROLE_FILE" ]] || return 1
   LC_MODEL={CODEX_CTO_MODEL}
+  LC_EFFORT={CTO_EFFORT}
+}}
+"""
+_GROK_CTO_ADAPTER = f"""
+launcher_grok_cto_route() {{
+  [[ -f "$LC_CTO_ROLE_FILE" ]] || return 1
+  LC_MODEL={GROK_CTO_MODEL}
   LC_EFFORT={CTO_EFFORT}
 }}
 """
@@ -394,7 +405,7 @@ def _write(path: Path, body: str, mode: int = 0o644) -> Path:
     return path
 
 
-_PROVIDERS = ("claude", "codex", "gemini")
+_PROVIDERS = ("claude", "codex", "gemini", "grok")
 # Package-relative boundary files each fixture replaces with a stub or redirect.
 _REPLACED = (
     "lib/driver_scope.sh",
@@ -452,9 +463,12 @@ def _checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     if not handoff.exists():
         _write(handoff, "raise SystemExit('intercepted by the test interpreter')\n")
     _write(root / package / "ai_agent_bridge/inbox_watch.sh", "#!/usr/bin/env bash\nexec sleep 300\n", 0o755)
+    adapters = {
+        "codex": _ADAPTER + _CODEX_CTO_ADAPTER,
+        "grok": _ADAPTER + _GROK_CTO_ADAPTER,
+    }
     for provider in _PROVIDERS:
-        adapter = _ADAPTER + _CODEX_CTO_ADAPTER if provider == "codex" else _ADAPTER
-        _write(root / package / f"launchers/{provider}.sh", adapter)
+        _write(root / package / f"launchers/{provider}.sh", adapters.get(provider, _ADAPTER))
     interpreter = _PYTHON.format(
         event=_EVENT,
         python=shlex.quote(sys.executable),
@@ -548,6 +562,8 @@ def _cto_case_args(wrapper: str, root: Path, env: dict[str, str]) -> tuple[str, 
     account_a = config / "claude-a"
     account_a.mkdir(mode=0o700)
     role_file = _write(config / "CTO-ROLE-PROMPT.txt", CTO_ROLE + "\n", 0o600)
+    if wrapper == WORKSPACE_GROK_CTO:
+        return ("--role-file", str(role_file))
     home = Path(env["HOME"])
     template = (root / MACHINERY / "lib/lu-start-cto.workspace.sh").read_text(encoding="utf-8")
     values = {
@@ -681,6 +697,10 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
         forward = _argv(env)
         if wrapper == WORKSPACE_CODEX_CTO:
             assert identity["harness"] == "codex"
+            assert len(forward) == 1
+        elif wrapper == WORKSPACE_GROK_CTO:
+            assert identity["harness"] == "grok-cli"
+            assert (identity["model"], identity["effort"]) == (GROK_CTO_MODEL, CTO_EFFORT)
             assert len(forward) == 1
         elif wrapper == WORKSPACE_CTO:
             assert (identity["model"], identity["effort"]) == (CLAUDE_CTO_MODEL, CTO_EFFORT)
