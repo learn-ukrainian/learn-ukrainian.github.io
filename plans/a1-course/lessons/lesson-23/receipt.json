@@ -1,0 +1,1274 @@
+{
+  "ukrainian": {
+    "sha256": "6981b72a0b736d38c975c0b61b1f8d108444718bb61b551e656de2aa9afaeaa9",
+    "words": {
+      "активний": {
+        "lemmas": [
+          "активний"
+        ],
+        "stress": [
+          "акти́вний"
+        ]
+      },
+      "батьки": {
+        "lemmas": [
+          "батьки",
+          "батько"
+        ],
+        "stress": [
+          "батьки́"
+        ]
+      },
+      "борода": {
+        "lemmas": [
+          "борода"
+        ],
+        "stress": [
+          "борода́"
+        ]
+      },
+      "великий": {
+        "lemmas": [
+          "великий"
+        ],
+        "stress": [
+          "вели́кий"
+        ]
+      },
+      "весела": {
+        "lemmas": [
+          "веселий"
+        ],
+        "stress": [
+          "весе́ла"
+        ]
+      },
+      "веселий": {
+        "lemmas": [
+          "веселий"
+        ],
+        "stress": [
+          "весе́лий"
+        ]
+      },
+      "високий": {
+        "lemmas": [
+          "високий"
+        ],
+        "stress": [
+          "висо́кий"
+        ]
+      },
+      "волосся": {
+        "lemmas": [
+          "волосся"
+        ],
+        "stress": [
+          "воло́сся"
+        ]
+      },
+      "вона": {
+        "lemmas": [
+          "Вон",
+          "вона"
+        ],
+        "stress": [
+          "вона́"
+        ],
+        "name": "perhaps"
+      },
+      "він": {
+        "lemmas": [
+          "він"
+        ],
+        "stress": []
+      },
+      "гарний": {
+        "lemmas": [
+          "гарний"
+        ],
+        "stress": [
+          "га́рний"
+        ]
+      },
+      "денис": {
+        "lemmas": [
+          "Денис"
+        ],
+        "stress": [
+          "дени́с"
+        ],
+        "name": "always"
+      },
+      "день": {
+        "lemmas": [
+          "день"
+        ],
+        "stress": []
+      },
+      "добра": {
+        "lemmas": [
+          "Добра",
+          "добра",
+          "добрий",
+          "добро"
+        ],
+        "stress": [
+          "до́бра",
+          "добра́"
+        ],
+        "name": "perhaps"
+      },
+      "добрий": {
+        "lemmas": [
+          "добрий",
+          "добрити"
+        ],
+        "stress": [
+          "до́брий",
+          "добри́й"
+        ]
+      },
+      "добрі": {
+        "lemmas": [
+          "добрий",
+          "добро"
+        ],
+        "stress": [
+          "до́брі",
+          "добрі́"
+        ]
+      },
+      "довгий": {
+        "lemmas": [
+          "Довгий",
+          "довгий"
+        ],
+        "stress": [
+          "до́вгий"
+        ],
+        "name": "perhaps"
+      },
+      "дуже": {
+        "lemmas": [
+          "дуже",
+          "дужий"
+        ],
+        "stress": [
+          "ду́же"
+        ]
+      },
+      "канади": {
+        "lemmas": [
+          "Канада"
+        ],
+        "stress": [
+          "кана́ди"
+        ],
+        "name": "always"
+      },
+      "короткий": {
+        "lemmas": [
+          "Короткий",
+          "короткий"
+        ],
+        "stress": [
+          "коро́ткий"
+        ],
+        "name": "perhaps"
+      },
+      "красивий": {
+        "lemmas": [
+          "красивий"
+        ],
+        "stress": [
+          "краси́вий"
+        ]
+      },
+      "кіт": {
+        "lemmas": [
+          "Кіт",
+          "кіт"
+        ],
+        "stress": [],
+        "name": "perhaps"
+      },
+      "люди": {
+        "lemmas": [
+          "Люда",
+          "людина"
+        ],
+        "stress": [
+          "лю́ди"
+        ],
+        "name": "always"
+      },
+      "людина": {
+        "lemmas": [
+          "Людин",
+          "людина"
+        ],
+        "stress": [
+          "люди́на"
+        ]
+      },
+      "лінивий": {
+        "lemmas": [
+          "лінивий"
+        ],
+        "stress": [
+          "ліни́вий"
+        ]
+      },
+      "мама": {
+        "lemmas": [
+          "мама"
+        ],
+        "stress": [
+          "ма́ма"
+        ]
+      },
+      "марія": {
+        "lemmas": [
+          "Марія"
+        ],
+        "stress": [
+          "марі́я"
+        ],
+        "name": "always"
+      },
+      "мати": {
+        "lemmas": [
+          "мат",
+          "мата",
+          "мати"
+        ],
+        "stress": [
+          "ма́ти"
+        ]
+      },
+      "молодий": {
+        "lemmas": [
+          "молодий"
+        ],
+        "stress": [
+          "молоди́й"
+        ]
+      },
+      "моя": {
+        "lemmas": [
+          "мій"
+        ],
+        "stress": [
+          "моя́"
+        ]
+      },
+      "мої": {
+        "lemmas": [
+          "мій"
+        ],
+        "stress": [
+          "мої́"
+        ]
+      },
+      "низький": {
+        "lemmas": [
+          "низький"
+        ],
+        "stress": [
+          "низьки́й"
+        ]
+      },
+      "ніна": {
+        "lemmas": [
+          "Ніна"
+        ],
+        "stress": [
+          "ні́на"
+        ],
+        "name": "always"
+      },
+      "обличчя": {
+        "lemmas": [
+          "обличчя"
+        ],
+        "stress": [
+          "обли́ччя"
+        ]
+      },
+      "око": {
+        "lemmas": [
+          "око"
+        ],
+        "stress": [
+          "о́ко"
+        ]
+      },
+      "приємно": {
+        "lemmas": [
+          "приємно"
+        ],
+        "stress": [
+          "приє́мно"
+        ]
+      },
+      "радий": {
+        "lemmas": [
+          "радий"
+        ],
+        "stress": [
+          "ра́дий"
+        ]
+      },
+      "розумний": {
+        "lemmas": [
+          "Розумний",
+          "розумний"
+        ],
+        "stress": [
+          "розу́мний"
+        ],
+        "name": "perhaps"
+      },
+      "років": {
+        "lemmas": [
+          "рік"
+        ],
+        "stress": [
+          "ро́кі́в"
+        ]
+      },
+      "світлий": {
+        "lemmas": [
+          "світлий"
+        ],
+        "stress": [
+          "сві́тлий"
+        ]
+      },
+      "серйозна": {
+        "lemmas": [
+          "серйозний"
+        ],
+        "stress": [
+          "серйо́зна"
+        ]
+      },
+      "серйозний": {
+        "lemmas": [
+          "серйозний"
+        ],
+        "stress": [
+          "серйо́зний"
+        ]
+      },
+      "сорок": {
+        "lemmas": [
+          "сорок",
+          "сорока"
+        ],
+        "stress": [
+          "со́рок",
+          "соро́к"
+        ]
+      },
+      "спокійний": {
+        "lemmas": [
+          "спокійний"
+        ],
+        "stress": [
+          "спокі́йний"
+        ]
+      },
+      "старий": {
+        "lemmas": [
+          "старий"
+        ],
+        "stress": [
+          "стари́й"
+        ]
+      },
+      "сумний": {
+        "lemmas": [
+          "сумний"
+        ],
+        "stress": [
+          "сумни́й"
+        ]
+      },
+      "так": {
+        "lemmas": [
+          "так"
+        ],
+        "stress": []
+      },
+      "тато": {
+        "lemmas": [
+          "тато"
+        ],
+        "stress": [
+          "та́то"
+        ]
+      },
+      "твоя": {
+        "lemmas": [
+          "твій"
+        ],
+        "stress": [
+          "твоя́"
+        ]
+      },
+      "твій": {
+        "lemmas": [
+          "твій"
+        ],
+        "stress": []
+      },
+      "темний": {
+        "lemmas": [
+          "темний"
+        ],
+        "stress": [
+          "те́мний"
+        ]
+      },
+      "університет": {
+        "lemmas": [
+          "університет"
+        ],
+        "stress": [
+          "університе́т"
+        ]
+      },
+      "характер": {
+        "lemmas": [
+          "характер"
+        ],
+        "stress": [
+          "хара́ктер"
+        ]
+      },
+      "це": {
+        "lemmas": [
+          "це",
+          "цей"
+        ],
+        "stress": []
+      },
+      "цікава": {
+        "lemmas": [
+          "цікавий"
+        ],
+        "stress": [
+          "ціка́ва"
+        ]
+      },
+      "цікавий": {
+        "lemmas": [
+          "цікавий"
+        ],
+        "stress": [
+          "ціка́вий"
+        ]
+      },
+      "чорний": {
+        "lemmas": [
+          "Чорний",
+          "чорний"
+        ],
+        "stress": [
+          "чо́рний"
+        ],
+        "name": "perhaps"
+      },
+      "яка": {
+        "lemmas": [
+          "як",
+          "який"
+        ],
+        "stress": [
+          "я́ка",
+          "яка́"
+        ]
+      },
+      "який": {
+        "lemmas": [
+          "який"
+        ],
+        "stress": [
+          "яки́й"
+        ]
+      },
+      "їй": {
+        "lemmas": [
+          "вона"
+        ],
+        "stress": []
+      }
+    },
+    "russianisms": [],
+    "phrases": [],
+    "right": []
+  },
+  "sound": {
+    "/audio/a1/lesson-05/duzhe.mp3": {
+      "text": "ду́же",
+      "sha256": "d1e6007934fb816bccf6cea591e7e1cd9c9cd362cad45cf481134e02cb5c77e0",
+      "seconds": 0.49,
+      "wait": 0.09,
+      "loudness": -19.2,
+      "edge": -165.7,
+      "fall_ms": 50,
+      "word": "ду́же",
+      "said": "дуже",
+      "instead": "душе",
+      "by": -6.3,
+      "away": 0.0,
+      "vowels": [],
+      "stress": [
+        [
+          1,
+          3,
+          -23.5
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/boroda.mp3": {
+      "text": "борода́",
+      "sha256": "6d14b404049d2f3eeb94a8ecb1ad0d58b2e5c599484fbe292d9d0eee7ed85ac3",
+      "seconds": 1.18,
+      "wait": 0.12,
+      "loudness": -19.9,
+      "edge": -165.9,
+      "fall_ms": 130,
+      "word": "борода́",
+      "said": "бо рода",
+      "instead": "бород",
+      "by": -6.6,
+      "away": 0.27,
+      "vowels": [],
+      "stress": [
+        [
+          5,
+          1,
+          -29.6
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/chornyi.mp3": {
+      "text": "чо́рний",
+      "sha256": "bf70a51ff7ef0e05e2bb95f33b6317c31d8013c8f694289268bf64641d066080",
+      "seconds": 0.91,
+      "wait": 0.11,
+      "loudness": -19.9,
+      "edge": -165.0,
+      "fall_ms": 130,
+      "word": "чо́рний",
+      "said": "чорний",
+      "instead": "чорній",
+      "by": -7.6,
+      "away": 0.0,
+      "vowels": [
+        [
+          4,
+          4.06,
+          14.3
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          4,
+          -35.2
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/dobryi.mp3": {
+      "text": "до́брий",
+      "sha256": "57b98fd3950cadfe41b18ffbe7fc3c1fb8ea1b7fbbc4e12b2cd84d34fe50a5ec",
+      "seconds": 1.09,
+      "wait": 0.14,
+      "loudness": -21.4,
+      "edge": -60.6,
+      "fall_ms": 170,
+      "word": "до́брий",
+      "said": "добрий",
+      "instead": "добрій",
+      "by": -2.8,
+      "away": 0.0,
+      "vowels": [
+        [
+          4,
+          3.18,
+          14.24
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          4,
+          -34.3
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/dovhyi.mp3": {
+      "text": "до́вгий",
+      "sha256": "5abd48ff83d28477c564c39717ac03e0044e822015af5d4f9ebc3669c08c111f",
+      "seconds": 1.17,
+      "wait": 0.11,
+      "loudness": -20.0,
+      "edge": -167.2,
+      "fall_ms": 140,
+      "word": "до́вгий",
+      "said": "дувгий",
+      "instead": "довгій",
+      "by": -6.6,
+      "away": 0.14,
+      "vowels": [
+        [
+          4,
+          3.03,
+          14.56
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          4,
+          -29.9
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/kharakter.mp3": {
+      "text": "хара́ктер",
+      "sha256": "459f8c8bae6723e22fb149d2f965883867470153edc7ff696579667d6ffbed00",
+      "seconds": 1.4,
+      "wait": 0.17,
+      "loudness": -21.4,
+      "edge": -51.0,
+      "fall_ms": 290,
+      "word": "хара́ктер",
+      "said": "характер",
+      "instead": "хорактер",
+      "by": -8.1,
+      "away": 0.0,
+      "vowels": [],
+      "stress": [
+        [
+          3,
+          1,
+          -36.7
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/korotkyi.mp3": {
+      "text": "коро́ткий",
+      "sha256": "d05dc888c990386c6fd6c771d90ddf7098d586ee66e9c296b4227ae6066d4d51",
+      "seconds": 1.21,
+      "wait": 0.12,
+      "loudness": -20.0,
+      "edge": -166.4,
+      "fall_ms": 140,
+      "word": "коро́ткий",
+      "said": "короткий",
+      "instead": "короткій",
+      "by": -7.6,
+      "away": 0.0,
+      "vowels": [
+        [
+          6,
+          3.11,
+          15.06
+        ]
+      ],
+      "stress": [
+        [
+          3,
+          6,
+          -27.9
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/liudy.mp3": {
+      "text": "лю́ди",
+      "sha256": "c76860e62fe68fa5acc77177777301c840f9b02d56da95224b57bc0c6aac9b29",
+      "seconds": 1.3,
+      "wait": 0.3,
+      "loudness": -21.4,
+      "edge": -44.2,
+      "fall_ms": 280,
+      "word": "лю́ди",
+      "said": "люди",
+      "instead": "юди",
+      "by": -3.9,
+      "away": 0.0,
+      "vowels": [
+        [
+          3,
+          3.25,
+          14.19
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          3,
+          -32.2
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/maty.mp3": {
+      "text": "ма́ти",
+      "sha256": "4e01444c5b6263ac1877baec6e8cebfd9eb3a88ccffba82891fccf0b33e0d7e2",
+      "seconds": 0.66,
+      "wait": 0.07,
+      "loudness": -21.4,
+      "edge": -82.6,
+      "fall_ms": 70,
+      "word": "ма́ти",
+      "said": "мати",
+      "instead": "маті",
+      "by": -9.0,
+      "away": 0.0,
+      "vowels": [
+        [
+          3,
+          4.35,
+          12.88
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          3,
+          -34.4
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/molodyi.mp3": {
+      "text": "молоди́й",
+      "sha256": "82dc4bb675b86959a775114bf4528ccf42c8063cf2361a4ddfb0baa77b32b484",
+      "seconds": 0.82,
+      "wait": 0.07,
+      "loudness": -21.4,
+      "edge": -82.6,
+      "fall_ms": 140,
+      "word": "молоди́й",
+      "said": "молодий",
+      "instead": "молодій",
+      "by": -8.6,
+      "away": 0.0,
+      "vowels": [
+        [
+          5,
+          3.79,
+          13.19
+        ]
+      ],
+      "stress": [
+        [
+          5,
+          3,
+          -32.3
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/oblychchia.mp3": {
+      "text": "обли́ччя",
+      "sha256": "a01bc4ac0c3a7059c2a683896af0d00144c6496fd4d74448043902a09e050783",
+      "seconds": 1.03,
+      "wait": 0.11,
+      "loudness": -20.0,
+      "edge": -167.9,
+      "fall_ms": 100,
+      "word": "обли́ччя",
+      "said": "обличчя",
+      "instead": "обличч",
+      "by": -6.8,
+      "away": 0.0,
+      "vowels": [
+        [
+          3,
+          3.9,
+          12.9
+        ]
+      ],
+      "stress": [
+        [
+          3,
+          0,
+          -29.7
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/oko.mp3": {
+      "text": "о́ко",
+      "sha256": "01210091b8333d3efa1609cac374056214caa65a3710da9ee7239015861dd580",
+      "seconds": 0.87,
+      "wait": 0.11,
+      "loudness": -19.9,
+      "edge": -165.9,
+      "fall_ms": 160,
+      "word": "о́ко",
+      "said": "око",
+      "instead": "ок",
+      "by": -8.0,
+      "away": 0.0,
+      "vowels": [],
+      "stress": [
+        [
+          0,
+          2,
+          -28.0
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/radyi.mp3": {
+      "text": "ра́дий",
+      "sha256": "96bc4322c82091126ff54864592946adff9959a293394d47efd8b06e959d2385",
+      "seconds": 0.66,
+      "wait": 0.08,
+      "loudness": -21.5,
+      "edge": -76.0,
+      "fall_ms": 90,
+      "word": "ра́дий",
+      "said": "радий",
+      "instead": "ради",
+      "by": -8.1,
+      "away": 0.0,
+      "vowels": [
+        [
+          3,
+          3.83,
+          13.67
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          3,
+          -32.0
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/rozumnyi.mp3": {
+      "text": "розу́мний",
+      "sha256": "ea3072e2375d3bf36509c06b9b9871e5e05baec77f3141d55bf35bba6fa75ac5",
+      "seconds": 1.41,
+      "wait": 0.27,
+      "loudness": -21.5,
+      "edge": -46.4,
+      "fall_ms": 190,
+      "word": "розу́мний",
+      "said": "розумний",
+      "instead": "розумній",
+      "by": -8.0,
+      "away": 0.0,
+      "vowels": [
+        [
+          6,
+          3.06,
+          14.31
+        ]
+      ],
+      "stress": [
+        [
+          3,
+          6,
+          -31.0
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/serioznyi.mp3": {
+      "text": "серйо́зний",
+      "sha256": "5cc839662b60425cf2b6ed3227505af4228c0a59d315eb1768d77d97f9aa49f4",
+      "seconds": 1.4,
+      "wait": 0.09,
+      "loudness": -21.6,
+      "edge": -56.7,
+      "fall_ms": 180,
+      "word": "серйо́зний",
+      "said": "серйозний",
+      "instead": "серйозній",
+      "by": -7.1,
+      "away": 0.0,
+      "vowels": [
+        [
+          7,
+          3.12,
+          14.49
+        ]
+      ],
+      "stress": [
+        [
+          4,
+          7,
+          -33.3
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/sorok.mp3": {
+      "text": "со́рок",
+      "sha256": "2370f88c92385d493c163783281e25d9cc2f4237fb4b60e3d0a4a1cc8a6ad50b",
+      "seconds": 0.84,
+      "wait": 0.08,
+      "loudness": -21.6,
+      "edge": -80.4,
+      "fall_ms": 70,
+      "word": "со́рок",
+      "said": "сорок",
+      "instead": "орок",
+      "by": -6.8,
+      "away": 0.0,
+      "vowels": [],
+      "stress": [
+        [
+          1,
+          3,
+          -34.9
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/spokiinyi.mp3": {
+      "text": "спокі́йний",
+      "sha256": "b3019c8c2f479e43ed4157434c8835913f57157f4b071098439534d75f7bbdea",
+      "seconds": 1.09,
+      "wait": 0.07,
+      "loudness": -21.5,
+      "edge": -84.2,
+      "fall_ms": 90,
+      "word": "спокі́йний",
+      "said": "спокійний",
+      "instead": "спакійний",
+      "by": -7.3,
+      "away": 0.0,
+      "vowels": [
+        [
+          7,
+          4.01,
+          14.72
+        ]
+      ],
+      "stress": [
+        [
+          4,
+          2,
+          -27.1
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/staryi.mp3": {
+      "text": "стари́й",
+      "sha256": "0087d17cbc5524d8e1ca6d93811e622f68abe40f39911176fbe29e2c62e39785",
+      "seconds": 0.85,
+      "wait": 0.08,
+      "loudness": -21.6,
+      "edge": -91.5,
+      "fall_ms": 130,
+      "word": "стари́й",
+      "said": "старий",
+      "instead": "тарий",
+      "by": -7.8,
+      "away": 0.0,
+      "vowels": [
+        [
+          4,
+          4.16,
+          13.14
+        ]
+      ],
+      "stress": [
+        [
+          4,
+          2,
+          -33.2
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/svitlyi.mp3": {
+      "text": "сві́тлий",
+      "sha256": "96a91bb9c3cb6df7052151f8eb91b11a128af4dd2c7e364dfd0d97233a70d79c",
+      "seconds": 1.54,
+      "wait": 0.19,
+      "loudness": -20.1,
+      "edge": -166.5,
+      "fall_ms": 300,
+      "word": "сві́тлий",
+      "said": "світлий",
+      "instead": "світли",
+      "by": -1.4,
+      "away": 0.0,
+      "vowels": [
+        [
+          2,
+          2.66,
+          15.02
+        ],
+        [
+          5,
+          3.11,
+          14.77
+        ]
+      ],
+      "stress": [
+        [
+          2,
+          5,
+          -30.1
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/temnyi.mp3": {
+      "text": "те́мний",
+      "sha256": "0119b673ba134768fc8ab4b4c3cc8fb0c02fb15814075a4011fafac70dd8e973",
+      "seconds": 1.23,
+      "wait": 0.32,
+      "loudness": -19.9,
+      "edge": -165.1,
+      "fall_ms": 160,
+      "word": "те́мний",
+      "said": "темний",
+      "instead": "темни",
+      "by": -6.3,
+      "away": 0.0,
+      "vowels": [
+        [
+          4,
+          4.28,
+          14.6
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          4,
+          -33.7
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/tsikavyi.mp3": {
+      "text": "ціка́вий",
+      "sha256": "7485f47eaecf027f184ba22abe27766011f72eda4412551c8094656536758a5c",
+      "seconds": 1.3,
+      "wait": 0.26,
+      "loudness": -21.7,
+      "edge": -57.1,
+      "fall_ms": 120,
+      "word": "ціка́вий",
+      "said": "цікавий",
+      "instead": "цікавій",
+      "by": -7.8,
+      "away": 0.0,
+      "vowels": [
+        [
+          1,
+          2.99,
+          14.63
+        ],
+        [
+          5,
+          3.45,
+          14.78
+        ]
+      ],
+      "stress": [
+        [
+          3,
+          5,
+          -34.4
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/velykyi.mp3": {
+      "text": "вели́кий",
+      "sha256": "89cc7d2e40ce19ed426b6408b607a2249e22181ab9e981a1d19652b076c4d036",
+      "seconds": 0.96,
+      "wait": 0.08,
+      "loudness": -21.5,
+      "edge": -91.4,
+      "fall_ms": 140,
+      "word": "вели́кий",
+      "said": "великий",
+      "instead": "велікий",
+      "by": -8.6,
+      "away": 0.0,
+      "vowels": [
+        [
+          3,
+          3.99,
+          13.85
+        ],
+        [
+          5,
+          3.44,
+          13.92
+        ]
+      ],
+      "stress": [
+        [
+          3,
+          5,
+          -33.2
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/veselyi.mp3": {
+      "text": "весе́лий",
+      "sha256": "f06da0d04267f7d93dd2afee9ef6ea53d46a95a74efbb8414e63c5d2e3b2b449",
+      "seconds": 1.5,
+      "wait": 0.29,
+      "loudness": -21.5,
+      "edge": -50.4,
+      "fall_ms": 170,
+      "word": "весе́лий",
+      "said": "веселий",
+      "instead": "весели",
+      "by": -4.7,
+      "away": 0.0,
+      "vowels": [
+        [
+          5,
+          2.89,
+          14.3
+        ]
+      ],
+      "stress": [
+        [
+          3,
+          1,
+          -33.3
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/volossia.mp3": {
+      "text": "воло́сся",
+      "sha256": "27f63fa7ab79bb2e4c21e2a98f23c87fd17d7833c3619ebaee79266fa713ffec",
+      "seconds": 1.03,
+      "wait": 0.12,
+      "loudness": -20.1,
+      "edge": -165.3,
+      "fall_ms": 100,
+      "word": "воло́сся",
+      "said": "волосся",
+      "instead": "воласся",
+      "by": -7.5,
+      "away": 0.0,
+      "vowels": [],
+      "stress": [
+        [
+          3,
+          6,
+          -31.3
+        ]
+      ]
+    },
+    "/audio/a1/lesson-23/vysokyi.mp3": {
+      "text": "висо́кий",
+      "sha256": "308f692c6da727ad1a733dc82eb23be28526fa620987fa09dd25cc5d982b0e24",
+      "seconds": 1.32,
+      "wait": 0.11,
+      "loudness": -20.1,
+      "edge": -168.2,
+      "fall_ms": 80,
+      "word": "висо́кий",
+      "said": "високий",
+      "instead": "високи",
+      "by": -5.6,
+      "away": 0.0,
+      "vowels": [
+        [
+          1,
+          3.48,
+          12.8
+        ],
+        [
+          5,
+          2.68,
+          14.94
+        ]
+      ],
+      "stress": [
+        [
+          3,
+          5,
+          -18.2
+        ]
+      ]
+    }
+  },
+  "sound_recorded_at": "2026-12-27T15:08:50+00:00",
+  "links": {
+    "https://ai.google.dev/gemini-api/docs/speech-generation": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-борода.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-веселий.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-високий.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-добрий.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-довгий.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-короткий.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-люди.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-око.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-розумний.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-світлий.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-серйозний.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-темний.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-характер.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-цікавий.ogg": {
+      "status": 200
+    },
+    "https://creativecommons.org/licenses/by-sa/4.0/": {
+      "status": 200
+    },
+    "https://creativecommons.org/licenses/by/3.0/us/": {
+      "status": 200
+    },
+    "https://honchar.org.ua/collections/detail/3275": {
+      "status": 200
+    },
+    "https://museum.mincult.gov.ua/en/collections/panno-buket-kvitiv-petrykivskyy-rozpys": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-essential/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-feelings/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-health/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-numbers/": {
+      "status": 200
+    }
+  }
+}
