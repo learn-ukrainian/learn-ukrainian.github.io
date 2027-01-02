@@ -186,9 +186,21 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(source('trail-post/frame/TrailPostA1Frame.astro')).toContain(
       "{(!isCourse || canonicalPath.startsWith('/preview/')) && <meta name=\"robots\" content=\"noindex, nofollow\" />}",
     );
-    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|DivideWords|Anagram|Order|DialogueBox|TrueFalseQuestion|UnjumbleQuestion)\b[^>]*?\/>/g)];
+    const exerciseTemplate = source('trail-post/lesson/LessonExercise.astro');
+    expect(exerciseTemplate).toContain('ukrainianOnly = false');
+    expect(exerciseTemplate).toContain('const uk = Boolean(ukrainianOnly);');
+    expect(exerciseTemplate).toContain('const langToggleProps = uk ? { isUkrainian: true } : { englishOnly: true };');
+    const tags = [...exerciseTemplate.matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|DivideWords|Anagram|Order|DialogueBox|TrueFalseQuestion|UnjumbleQuestion)\b[^>]*?\/>/g)];
     expect(tags.length).toBe(12);
-    for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
+    for (const [tag, name] of tags) {
+      if (/Quiz|FillIn|GroupSort/.test(name)) {
+        expect(tag).toContain('{...langToggleProps}');
+      } else if (/Order|DialogueBox|TrueFalseQuestion|UnjumbleQuestion/.test(name)) {
+        expect(tag).toContain('isUkrainian={uk}');
+      } else {
+        expect(tag).toContain('isUkrainian={false}');
+      }
+    }
   });
 });
 
@@ -631,7 +643,7 @@ describe('A1 lesson page: one template for every lesson', () => {
   test('defect class: a kind of exercise or block is allowed in the data but the page shows nothing for it', () => {
     const types = source('trail-post/lesson/lesson.ts');
     const kinds = [...types.matchAll(/\| Task<'([a-z-]+)'/g)].map((match) => match[1]);
-    expect(kinds).toHaveLength(17);
+    expect(kinds).toHaveLength(18);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
     expect(fields).toHaveLength(14);

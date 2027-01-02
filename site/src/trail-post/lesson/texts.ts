@@ -67,6 +67,11 @@ function textsOfExercise(task: LessonExercise): LessonText[] {
     case 'sort': return [...instruction, ...some('group name', ...Object.keys(task.groups)), ...Object.values(task.groups).flat().flatMap((item) => (
       typeof item === 'string' ? each('tile', [item], task.sounds) : [...each('tile', [item.text], task.sounds), ...some('explanation', item.why)]
     ))];
+    case 'error-correction': return [...instruction, ...(task.items ?? []).flatMap(({ sentence, options = [], explanation, optionWhy = [] }) => [
+      ...marked('question', sentence),
+      ...each('choice', options),
+      ...some('explanation', ...(optionWhy.length ? optionWhy : [explanation])),
+    ])];
     case 'true-false': return [...instruction, ...task.items.flatMap(({ statement, explanation, optionWhy = [] }) => [
       ...marked('question', statement), ...some('explanation', ...(optionWhy.length ? optionWhy : [explanation])),
     ])];
