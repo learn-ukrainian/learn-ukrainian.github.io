@@ -1,4 +1,55 @@
-# Hryhorii Kvitka-Osnovianenko: what the second writer changed, and why
+# Hryhorii Kvitka-Osnovianenko, version 0.9
+
+Writer: gpt-6.3-astra
+Editor: gemini-4-neon
+
+## First publication at `2f410893fef9`
+
+The writer and editor are recorded in [#14612](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14612). The first draft, scenes and fact check share the time of `14faa21296ba`. The source pack was repaired in `34aa252d06dd`. The edit, additions and hidden page share `3618e7127de7`. The later language and teacher repairs are in `01db3e3711b6`, the last source check in `a2de213aece2`. The [earlier review](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14612#issuecomment-8094871137) applies to that hidden version. The December 26 readings remain historical records.
+
+In `entry.json`, compared with `d3036c7388c0`, the only changes outside the four paragraphs below are the publication flag and announcement timestamp. The announcement wording, quotations, links, notes, pictures, captions, exercises and all 73 word cards are unchanged. The five substitutions below also reproduce the entire change to `draft.md`. The numbered rows in [additions.md](additions.md) give the passages in full context.
+
+| § | Before | After | Evidence and scope |
+| --- | --- | --- | --- |
+| 9 | п’ятирічним хлопчик тяжко хворів на очі й осліп, мати поїхала з ним | хлопчик тяжко хворів на очі й осліп, а коли йому було п’ять років, мати поїхала з ним | Радзикевич (1937) and «Просвіта» (1911), p. 3, date the pilgrimage and recovery at five. The onset of blindness is undated. |
+| 9 | сам Квітка згадував лише про дитячі хвороби | сам Квітка в листі згадував про дитячі хвороби | In the letter of 15 March 1839 Kvitka also considers other explanations. |
+| 45 | багатого дурня, якого обдурює солдат, влаштовуючи щасливу для героїв розв’язку. | багатого дурня. Там солдат хитрощами влаштовує щасливу для героїв розв’язку. | Чижевський, p. 361, says the soldier deceives «українців». The first draft leaves the target unspecified. |
+| 54 | сидять верхи на товстій вербовій колоді | сидять на товстій вербовій колоді | «Конотопська відьма», ch. 5, says «сидять на ній» and leaves their posture unspecified. |
+| 81 | капелюшок, які дуже сподобалися Анні Григорівні | капелюшок, який дуже сподобався Анні Григорівні | The letter of 1 January 1843 qualifies the hat alone with «очень ей понравившеюся». |
+
+The teacher tool’s `_walk_story_json` yields 735 lines for each entry. Only lines 31, 107, 127 and 187 differ (one-based). Applying the table in order reproduces the new text byte for byte. SHA-256 of the UTF-8 lines joined with LF, without a final LF:
+
+- Hidden — `cf0014499c7566c97e85638fc5020008c3a3830d88db25468eab26640760c003`
+- Publication — `f7fb1dd92698b02f95bb6ca36987cd907a7f5b21049dcb98faaa997a765f4bc6`
+
+In §39 «Маруся й слова не промовила» means she did not say even a word. The particle stays. There is no joining conjunction to replace under §24(4) of the 2019 spelling rules, hence no adjacent change under §23.
+
+## Checks on 29 December 2026
+
+Commit `2f410893fef9` (01:41:20 UTC) contains the five substitutions above, the updated additions and the dictionary check. The following checks apply to that text.
+
+GPT-6.2 Sol compared all 25 outstanding rows with the sources (`hist19-src-kvit`, 01:50:24–01:56:42 UTC). The answer marked 19 as supported, four as making no factual claim and two as uncheckable after HTTP 403 responses. Both cited pages returned HTTP 200 on a separate check. For `9a4f3aeb`, the contents identify the 1937 edition and link to Радзикевич’s chapter 11. For `a9047ce6`, paragraph 5 on «Сватання на Гончарівці» falls on page 361 of Чижевський’s history. Both references stand.
+
+Claude Opus 5.6 read the whole page (`hist19-teach-kvit`, 02:03:43–02:06:58 UTC). The teacher required no changes. All six optional suggestions were still open at `c23c61e9b279`. The signature image alone does not distinguish «…енка» from «…енко». This reading supersedes the [26 December record](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/2f410893fef958c3440b31ded69b79a19bc8f0f9/plans/teacher-reads/bio/hryhorii-kvitka-osnovianenko.json).
+
+## Six repairs after the reading on 29 December 2026
+
+GPT-6.3 Astra made these changes to edition 0.9 at 09:33:41 UTC. The teacher record preserves the first answer and its fingerprint. The changes still need comparison and rereading.
+
+| Place | Change | Source |
+| --- | --- | --- |
+| Sisters and note 19 | Identified Єлизавета’s husband as М. С. Смирнитський. The letter’s «Саввича» is a patronymic. | [Note to the letter of 14 November 1808](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/Corresp/1801-30/1808-11-14.html), vol. 7, pp. 167–169, «Єлизавета – з М. С. Смирнитським». The genitive follows §142 of the 2019 orthography. |
+| §60 and its note | Explained the connection between «Пустолобов» and the novel about Stolbykov. | The [letter of 28 April 1839](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/Corresp/1839/1839-04-28.html) links «Пустолобове» to [excerpts from the second redaction](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/MiscelWorks/Stolbikov2.html), vol. 5, pp. 435–469. Chapter 1 names the Pustolobov family. |
+| Eight of the fifteen reflection cards | Added «переклад з російської» beside the date, as on Kotliarevskyi’s cards. The quotations and source lists stay intact. | [Letters linked in the exercises](draft.md#прочитайте-й-подумайте), vol. 7, to Краєвський (1 January 1843), Коні (24 July 1843), Плетньов (15 March 1839, 26 April 1839 twice, 8 February 1841, 1 May 1843) and Максимович (13 August 1840). |
+| §7 | Identified Kvitka’s own letter to Shevchenko as the one signed with two names. | [23 October 1840](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/Corresp/1840/1840-10-23.html), vol. 7, pp. 266–268, «Григорій Квітка, або Основ’яненко». |
+| §71 | Linked «навиліт» to a card explaining «наскрізь» in context. The quotation is intact. | ULIF 123665 supplies «нави́літ» but no gloss. VESUM lists both adverbs. [СУМ-20 mirror](https://slovnyk.me/dict/newsum/навиліт) and [ВТС](https://slovnyk.me/dict/vts/навиліт) give the literal sense. The figurative reading comes from [Shevchenko’s preceding words](https://www.t-shevchenko.name/uk/Corresp/1839-43/1841-02-19.html) and ULIF’s «бачити наскрізь». |
+| Signature alt text | Stopped the transcription before the uncertain final letter and described the uncertainty. | [Full 1040 × 166 image](../../../site/src/data/bio/entries/hryhorii-kvitka-osnovianenko/pidpys@2x.webp). The filename alone cannot resolve the last stroke. |
+
+Compared with `c23c61e9b279`, 721 of 735 teacher lines match in order. Lines 27, 54, 141–142, 545, 626, 665, 667, 678, 680, 682, 710, 712 and 727 changed. The new card adds lines 482–484. Both builds kept the same 91 paragraphs in order, with prose edits only in §§7 and 60. The two notes, family entry, card labels, glossary, signature description and edition footer account for the remaining reader changes. The first draft’s scene list and fact check still document that draft.
+
+## Editorial record from the hidden draft
+
+The notes below describe the editor’s intermediate text. Later repairs and the current counts are documented above and in [additions.md](additions.md).
 
 GPT-6.3 Astra wrote the first text (pull request #14612, commit `14faa21296ba`). Gemini 4 Neon (High) edited it, checked every added and changed sentence against the opened source pages, and built the hidden page. The eight parts, their titles, the opening with the unknown «Перебендя» letter, the «Маруся» and «Конотопська відьма» readings, the correspondence with Shevchenko, and the closing on the Kharkiv gravestone are Astra’s. So are most of the scenes.
 

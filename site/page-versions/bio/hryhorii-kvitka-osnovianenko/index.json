@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/hryhorii-kvitka-osnovianenko",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-29",
+    "change": "Уточнили назву твору й опис підпису, позначили переклади листів і пояснили слово «навиліт».",
+    "sha256": "20569b4916d196422de7b39d4270bdcecc8c91a1f606865654c9ac65931a3122"
+  },
+  "kept": []
+}
