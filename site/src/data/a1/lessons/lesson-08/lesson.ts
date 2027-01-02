@@ -10,9 +10,10 @@ import { card, cover, doors, pointed, prints, written } from './pictures';
 const anna = 'https://www.ukrainianlessons.com/';
 const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna', source: anna + page });
-const computer = (name: 'Leda' | 'Puck') => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: google });
+const computer = (name: 'Achernar' | 'Leda' | 'Puck') => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: google });
 const leda = computer('Leda');
 const puck = computer('Puck');
+const mariia = computer('Achernar');
 /** The key is the file name in site/public/audio/a1/lesson-08. */
 const own = {
   tse: ohoiko('це', 'this, this is', 'ph-language/'),
@@ -30,24 +31,24 @@ const own = {
   vidchyneno: ohoiko('відчи́нено', 'open', 'fmu18/'),
   zachyneno: ohoiko('зачи́нено', 'closed', 'fmu18/'),
   vykhid: ohoiko('ви́хід', 'exit', 'fmu43/'),
-  // Andrii (Puck) and Mariia (Leda) keep their voices from the first line to the last, and Puck reads the learner’s part.
+  // Andrii (Puck) and Mariia (Achernar) keep their voices from the first line to the last, and Puck reads the learner’s part.
   // The lines of a conversation come from one take. Where a line returns, the first recording in this list plays.
   'khto-tse': puck('Хто це?', 'Who’s this?'),
-  'tse-moia-mama': leda('Це моя́ ма́ма.', 'That’s my mum.'),
+  'tse-moia-mama': mariia('Це моя́ ма́ма.', 'That’s my mum.'),
   'a-tse': puck('А це?', 'And this one?'),
-  'tse-mii-tato': leda('Це мій та́то.', 'That’s my dad.'),
+  'tse-mii-tato': mariia('Це мій та́то.', 'That’s my dad.'),
   'a-de-ty': puck('А де ти?', 'And where are you?'),
-  'os-ya-mii-kit': leda('Ось я! А це мій кіт!', 'Here I am! And that’s my cat!'),
+  'os-ya-mii-kit': mariia('Ось я! А це мій кіт!', 'Here I am! And that’s my cat!'),
   'yak-pysaty-misto': puck('Як писа́ти сло́во «мі́сто»?', 'How do you write “city”?'),
-  'os-tak': leda('Ось так.', 'Like this.'),
+  'os-tak': mariia('Ось так.', 'Like this.'),
   'second-who': puck('А це хто?', 'And who’s this?'),
-  'second-mama': leda('Це моя́ ма́ма.', 'That’s my mum.'),
+  'second-mama': mariia('Це моя́ ма́ма.', 'That’s my mum.'),
   'second-where': puck('А де ти?', 'And where are you?'),
-  'second-me': leda('Ось я!', 'Here I am!'),
-  'mene-zvaty-mariia': leda('Мене́ зва́ти Марі́я.', 'My name is Mariia.'),
-  'moie-misto-kyiv': leda('Моє́ мі́сто — Ки́їв.', 'My city is Kyiv.'),
-  dobranich: leda('Добра́ніч!', 'Good night!'),
-  // Leda also reads the captions and the words that Anna Ohoiko has not recorded alone.
+  'second-me': mariia('Ось я!', 'Here I am!'),
+  'mene-zvaty-mariia': mariia('Мене́ зва́ти Марі́я.', 'My name is Mariia.'),
+  'moie-misto-kyiv': mariia('Моє́ мі́сто — Ки́їв.', 'My city is Kyiv.'),
+  dobranich: mariia('Добра́ніч!', 'Good night!'),
+  // Leda reads the other captions and the words that Anna Ohoiko has not recorded alone.
   'a-tse-andrii': leda('А це Андрі́й.', 'And this is Andrii.'),
   'tse-ukraina': leda('Це Украї́на.', 'This is Ukraine.'),
   'kyiv-stolytsia': leda('Ки́їв — столи́ця.', 'Kyiv is the capital.'),
@@ -105,7 +106,7 @@ const conversation = (take: Take): ItemSound => ({
 export const recordings = {
   ...clips,
   ...Object.fromEntries((Object.keys(turns) as Take[]).map(take => [take, {
-    uk: conversation(take).text, voice: 'computer-Puck and computer-Leda', source: google,
+    uk: conversation(take).text, voice: 'computer-Puck and computer-Achernar', source: google,
   }])),
 };
 
@@ -416,7 +417,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `The conversations, the sentences, the captions and some of the words are read by two computer-made voices from [Google Gemini](${google}), called Leda and Puck. Leda reads Mariia, the captions and some of the single words. Puck reads Andrii and your part.`,
+      `The conversations, the sentences, the captions and some of the words are read by three computer-made voices from [Google Gemini](${google}), called Achernar, Leda and Puck. Achernar reads Mariia, the lines on her card and her message. Leda reads the other captions and some of the single words. Puck reads Andrii and your part.`,
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the other words and the phrase Мене́ зва́ти …. They come from her free recordings on ${fromAnna}, used with credit.`,
       'Learn Ukrainian drew the illustrations and handwriting. The framed portrait draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko. The birds beside the letter come from [a woven towel](https://honchar.org.ua/collections/detail/2314) from Makyshyn. Both originals are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],

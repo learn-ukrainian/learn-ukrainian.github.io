@@ -126,7 +126,7 @@ Use both palettes. Keep the wide view out of the cover until the reveal.
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda and Puck. Recordings by other people are no longer used. Puck reads Andrii. Leda reads Mariia, the other answers in exercise 1 and the single words that Anna Ohoiko has not recorded alone.
+Two kinds of recordings: Anna Ohoiko’s, and the computer voices Achernar, Leda and Puck. Recordings by other people are no longer used. Puck reads Andrii. Achernar reads Mariia. Leda reads the other answers in exercise 1 and the single words that Anna Ohoiko has not recorded alone.
 
 | Word | Voice | Where it comes from |
 | --- | --- | --- |
@@ -136,8 +136,8 @@ Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda and Puck.
 | ім’я | Anna Ohoiko | [`11_imja.mp3`](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2018/09/11_imja.mp3), from her page on nouns with special plurals |
 | жінка | Anna Ohoiko | [`6_zhinka.mp3`](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_zhinka.mp3), from her page on legal words |
 | борщ, школа, готель, день, хто, де, так, тут; це, будь ласка, дякую; два, ти; чоловік, їжа, повторити, Дуже дякую! | Anna Ohoiko | files of lessons 1, 2, 3 and 5, public already |
-| the four conversations | Puck and Leda | one take of each whole conversation; every line is cut from it |
-| Я живу в Києві., Повторіть, будь ласка., Дуже дякую! | Leda | three lines of one take of 28 December 2026, in Mariia’s voice |
+| the four conversations | Puck and Achernar | one take of each whole conversation; every line is cut from it |
+| Я живу в Києві., Повторіть, будь ласка., Дуже дякую! | Achernar | one take for each line, in Mariia’s voice |
 | the other words and answers | Leda | takes of 28 December 2026, files of this lesson; [`voices.tsv`](voices.tsv) gives the reason for each single word |
 
 [`recordings.tsv`](recordings.tsv) names the model and the take of each computer recording. No button plays a gap, a word made of syllables or a chain of files. The letters в and й stay in print.

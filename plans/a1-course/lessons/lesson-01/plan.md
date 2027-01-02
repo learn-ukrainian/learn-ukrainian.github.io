@@ -142,7 +142,8 @@ The page plays 78 files of `site/public/audio/a1/lesson-01/`: 44 by Anna Ohoiko 
 | Voice | Recordings | Source |
 | --- | --- | --- |
 | Anna Ohoiko | 44 words and phrases | free pages of ukrainianlessons.com; the address of each page is in `lesson.ts`, of each file in [`voices.tsv`](voices.tsv) |
-| Leda, computer | 20 words and names, the six vowels, the learner’s lines | Google Gemini |
+| Leda, computer | 20 words and names, the six vowels, the learner’s reply to the stranger | Google Gemini |
+| Autonoe, computer | Olena, whose lines the learner takes in “Two strangers” | Google Gemini |
 | Puck, computer | the lines of the stranger and of Ivan | Google Gemini |
 
 Her recordings come first. A word gets a computer take when she has none of it alone: абе́тка, ґу́дзик, журна́л, лимо́н, меню́, склад, теа́тр, те́ма, центр, вас, the names, Ки́їв and Украї́на.

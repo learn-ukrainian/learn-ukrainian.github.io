@@ -16,12 +16,13 @@ import { birds, reader, shelf, street } from './scenes';
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'tohaomg' | 'computer-Puck' | 'computer-Leda';
+type Voice = 'anna' | 'halia' | 'zhenia' | 'tohaomg' | 'computer-Puck' | 'computer-Leda' | 'computer-Autonoe';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
   ({ uk, en, voice, source: base + source });
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const leda = (uk: string, en: string) => by('computer-Leda', gemini)(uk, en, '');
+const olena = (uk: string, en: string) => by('computer-Autonoe', gemini)(uk, en, '');
 const puck = (uk: string, en: string) => by('computer-Puck', gemini)(uk, en, '');
 const ohoiko = by('anna', anna);
 const halia = by('halia', `${commons}Uk-`);
@@ -106,19 +107,19 @@ const wordsAndLines = {
   'vowel-y': leda('и', 'the vowel И'),
   // One take of the scene in exercise 16. Each line is a button there and in the small table before it.
   'strangers-ivan-hello': puck('До́брий день!', 'Hello!'),
-  'strangers-you-introduce': leda('До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?', 'Hello! I’m Olena. What’s your name?'),
+  'strangers-you-introduce': olena('До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?', 'Hello! I’m Olena. What’s your name?'),
   'strangers-ivan-name': puck('Мене́ зва́ти Іва́н.', 'I’m Ivan.'),
-  'strangers-you-pleased': leda('Ду́же приє́мно!', 'Nice to meet you!'),
+  'strangers-you-pleased': olena('Ду́же приє́мно!', 'Nice to meet you!'),
 } satisfies Record<string, Recording>;
 export type Key = keyof typeof wordsAndLines;
 
 const strangers = ['strangers-ivan-hello', 'strangers-you-introduce', 'strangers-ivan-name', 'strangers-you-pleased'] as const;
 const reply = ['reply-question', 'reply-name'] as const;
 /** Both voices of one take, the first speaker first, as in voices.tsv and recordings.tsv. */
-const conversation = (keys: readonly Key[], partner: string) => ({
+const conversation = (keys: readonly Key[], partner: string, you: 'Autonoe' | 'Leda') => ({
   uk: keys.map((key) => wordsAndLines[key].uk).join(' '),
   en: keys.map((key) => wordsAndLines[key].en).join(' '),
-  source: gemini, voice: 'computer-Puck and computer-Leda', voices: { [partner]: 'Puck', You: 'Leda' },
+  source: gemini, voice: `computer-Puck and computer-${you}`, voices: { [partner]: 'Puck', You: you },
 });
 /** This page plays none of these. The public editions of lessons 2 to 10 do, so the older recordings keep their names here.
  * Each one goes, with its file and its row in voices.tsv, when the last of its lessons has another recording. */
@@ -141,8 +142,8 @@ export const forOtherLessons = {
 } satisfies Record<string, Recording>;
 export const recordings = {
   ...wordsAndLines,
-  'conversation-lesson-01-strangers': conversation(strangers, 'Ivan'),
-  'conversation-lesson-01-reply': conversation(reply, 'Stranger'),
+  'conversation-lesson-01-strangers': conversation(strangers, 'Ivan', 'Autonoe'),
+  'conversation-lesson-01-reply': conversation(reply, 'Stranger', 'Leda'),
   ...forOtherLessons,
 };
 
@@ -475,7 +476,7 @@ export const lesson: Lesson = {
     text: [
       'The recordings were trimmed for the lesson.',
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `The six vowels, the other words and names, and your lines use a computer-made voice from [Google Gemini](${gemini}) called Leda. Another one, Puck, reads the lines of the stranger and of Ivan.`,
+      `The six vowels, the other words and names, and your reply to the stranger use a computer-made voice from [Google Gemini](${gemini}) called Leda. Another one, Autonoe, reads Olena’s lines. A third, Puck, reads the lines of the stranger and of Ivan.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],

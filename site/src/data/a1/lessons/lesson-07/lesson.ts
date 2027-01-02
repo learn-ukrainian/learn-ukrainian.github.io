@@ -7,7 +7,7 @@ const anna = 'https://www.ukrainianlessons.com/';
 const ohoiko = (uk: string, en: string, page: string, lesson = '07') =>
   ({ uk, en, voice: 'anna', source: anna + page + '/', lesson });
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-const line = (voice: 'computer-Leda' | 'computer-Puck', uk: string, en: string, lesson = '07') =>
+const line = (voice: 'computer-Achernar' | 'computer-Leda' | 'computer-Puck', uk: string, en: string, lesson = '07') =>
   ({ uk, en, voice, source: gemini, lesson });
 
 /** The key is the file name. The first recording of a line plays wherever the line returns. */
@@ -31,17 +31,17 @@ const lines = {
   tak: ohoiko('так', 'yes', 'ph-essential', '01'),
   ya: ohoiko('я', 'I', 'ph-essential', '01'),
   tut: ohoiko('тут', 'here', 'ph-places', '01'),
-  // The lines of each conversation come from one take. Leda is Mariia, Puck is the man in the apron.
-  'cafe-mariia-entrance': line('computer-Leda', 'До́брий день! Це вхід?', 'Hello! Is this the entrance?'),
+  // The lines of each conversation come from one take. Achernar is Mariia, Puck is the man in the apron.
+  'cafe-mariia-entrance': line('computer-Achernar', 'До́брий день! Це вхід?', 'Hello! Is this the entrance?'),
   'cafe-staff-directions': line('computer-Puck', 'До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено.', 'Hello! No, this is the exit. The entrance is over there. We’re still closed.'),
-  'cafe-mariia-directions-thanks': line('computer-Leda', 'Дя́кую!', 'Thanks!'),
+  'cafe-mariia-directions-thanks': line('computer-Achernar', 'Дя́кую!', 'Thanks!'),
   'cafe-staff-invite': line('computer-Puck', 'Будь ла́ска!', 'Come on in!'),
-  'cafe-mariia-door-thanks': line('computer-Leda', 'Дя́кую!', 'Thank you!'),
-  'two-doors-mariia-here': line('computer-Leda', 'Тут вхід?', 'Is this the entrance?'),
+  'cafe-mariia-door-thanks': line('computer-Achernar', 'Дя́кую!', 'Thank you!'),
+  'two-doors-mariia-here': line('computer-Achernar', 'Тут вхід?', 'Is this the entrance?'),
   'two-doors-staff-exit': line('computer-Puck', 'Ні, це ви́хід. Вхід там.', 'No, this is the exit. The entrance is over there.'),
-  'two-doors-mariia-open': line('computer-Leda', 'Кафе́ відчи́нено?', 'Is the café open?'),
+  'two-doors-mariia-open': line('computer-Achernar', 'Кафе́ відчи́нено?', 'Is the café open?'),
   'two-doors-staff-open': line('computer-Puck', 'Так, відчи́нено.', 'Yes, it’s open.'),
-  'two-doors-mariia-thanks': line('computer-Leda', 'Дя́кую!', 'Thanks!'),
+  'two-doors-mariia-thanks': line('computer-Achernar', 'Дя́кую!', 'Thanks!'),
   'still-closed': line('computer-Leda', 'Ще зачи́нено.', 'Still closed.'),
   'is-entry': line('computer-Leda', 'Це вхід?', 'Is this the entrance?'),
   'door-there': line('computer-Puck', 'Вхід там.', 'The entrance is over there.'),
@@ -334,7 +334,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) reads the words for [places](https://www.ukrainianlessons.com/ph-places/) (restaurant, here and there), [basic needs](https://www.ukrainianlessons.com/ph-needs/) (phone and toilet), [language](https://www.ukrainianlessons.com/ph-language/) (this), [the town](https://www.ukrainianlessons.com/vocabulary-town/) (shop), [national symbols](https://www.ukrainianlessons.com/ukrainian-national-symbols/) (borshch) and [essential phrases](https://www.ukrainianlessons.com/ph-essential/) (hello, yes, no, I, what, where and thank you). She also reads [the question “What’s this?”](https://www.ukrainianlessons.com/useful-ukrainian-questions/), [open and closed](https://www.ukrainianlessons.com/fmu18/) and [exit](https://www.ukrainianlessons.com/fmu43/). Her free recordings are used with credit.',
-      `The conversations, the other sentences and the other words are read by two computer-made voices from [Google Gemini](${gemini}), called Leda and Puck. Leda reads Mariia, the signs and the other single words. Puck reads the man at the café.`,
+      `The conversations, the other sentences and the other words are read by three computer-made voices from [Google Gemini](${gemini}), called Achernar, Leda and Puck. Achernar reads Mariia. Leda reads the signs and the other single words. Puck reads the man at the café.`,
       'The fish sign follows [a decorated egg from the Ivano-Frankivsk region](https://honchar.org.ua/collections/detail/1357) and the bowl [a glazed bowl from Opishnia](https://honchar.org.ua/collections/detail/2264), both in the Ivan Honchar Museum. Learn Ukrainian made the drawings ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
     ],
   },

@@ -14,7 +14,7 @@ import { jug, pots, street } from './scenes';
 const anna = 'https://www.ukrainianlessons.com/';
 const honchar = 'https://honchar.org.ua/collections/detail/';
 const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-type Computer = 'Leda' | 'Puck';
+type Computer = 'Achernar' | 'Leda' | 'Puck';
 type Voice = 'anna' | `computer-${Computer}`;
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const line = (voice: Computer, uk: string, en: string): Recording => ({ uk, en, voice: `computer-${voice}`, source: google });
@@ -81,10 +81,10 @@ export const own = {
   'assistant-is-that-all': line('Leda', 'Це все?', 'Is that all?'),
   'assistant-here': line('Leda', 'Ось хліб, а ось сік.', 'Here’s the bread, and here’s the juice.'),
   'assistant-goodbye': line('Leda', 'До поба́чення!', 'Goodbye!'),
-  'mariia-hi': line('Leda', 'Приві́т! Як спра́ви?', 'Hi! How are you?'),
+  'mariia-hi': line('Achernar', 'Приві́т! Як спра́ви?', 'Hi! How are you?'),
   'andrii-hi': line('Puck', 'Приві́т! До́бре. А ти як?', 'Hi! Fine. And you?'),
-  'mariia-vira': line('Leda', 'До́бре! А де Ві́ра?', 'Fine! And where’s Vira?'),
-  'mariia-thanks': line('Leda', 'Дя́кую!', 'Thanks!'),
+  'mariia-vira': line('Achernar', 'До́бре! А де Ві́ра?', 'Fine! And where’s Vira?'),
+  'mariia-thanks': line('Achernar', 'Дя́кую!', 'Thanks!'),
   'khlib-bud-laska': line('Puck', 'Хліб, будь ла́ска.', 'Bread, please.'),
   'andrii-and-juice': line('Puck', 'І сік.', 'And juice.'),
   'diakuiu-do-pobachennia': line('Puck', 'Дя́кую! До поба́чення!', 'Thank you! Goodbye!'),
@@ -145,8 +145,9 @@ const streetConversation = conversation('lesson-04-street', onTheStreet);
 /** Includes whole takes for the course sound checker, separately from the inline recordings. */
 export const recordings = {
   ...clips,
-  ...Object.fromEntries([shopConversation, streetConversation].map(({ url, text }) => [
-    url.split('/').at(-1)!.replace(/\.mp3$/, ''), { uk: text, voice: 'computer-Leda and computer-Puck', source: google },
+  ...Object.fromEntries(([[shopConversation, shop], [streetConversation, onTheStreet]] as const).map(([{ url, text }, turns]) => [
+    url.split('/').at(-1)!.replace(/\.mp3$/, ''),
+    { uk: text, voice: [...new Set(turns.map(([, key]) => clips[key].voice))].join(' and '), source: google },
   ])),
 };
 // The text before a conversation gives each line with its sound and its meaning, so its table has only the lines and what
@@ -528,7 +529,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `The conversations, the sentences and some of the words use the computer-made voices Leda and Puck from [Google Gemini](${google}). Leda reads the shop assistant, Mariia and the single words and sentences. Puck reads Andrii and your part.`,
+      `The conversations, the sentences and some of the words use the computer-made voices Achernar, Leda and Puck from [Google Gemini](${google}). Achernar reads Mariia. Leda reads the shop assistant and the single words and sentences. Puck reads Andrii and your part.`,
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads many of the words. They come from her free recordings about ${annaReads}, used with credit. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The drawings of the milk jug and the twin pots are based on [a jug](${honchar}1128) from Malyi Rozhyn and [two joined pots](${honchar}519) made by Vasyl Shostopalets in Sokal in 1872. The patterned fish on the market street comes from [a decorated egg](${honchar}1357) from the Ivano-Frankivsk region. All three are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,

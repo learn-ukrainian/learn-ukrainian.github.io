@@ -140,7 +140,7 @@ test('the learner, Andrii or Mariia cannot change voice, speak a silent line or 
       const [token] = tokens;
       if (token.type !== 'sound') throw new Error(`${line} is silent`);
       const key = /([^/]+)\.mp3$/.exec(token.sound.url)![1] as keyof typeof recordings;
-      expect(recordings[key].voice).toBe({ You: 'computer-Puck', Andrii: 'computer-Puck', Mariia: 'computer-Leda' }[who]);
+      expect(recordings[key].voice).toBe({ You: 'computer-Puck', Andrii: 'computer-Puck', Mariia: 'computer-Achernar' }[who]);
       return { key, text: token.sound.text };
     });
     expect(conversation.text).toBe(lines.map(({ text }) => text).join(' '));

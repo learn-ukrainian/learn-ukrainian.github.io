@@ -496,6 +496,27 @@ def test_repeating_a_partner_does_not_change_the_learners_pitch(tmp_path: Path) 
     assert [rule for rule, _ in rules(tmp_path, body, **about)] == ["pitch"]
 
 
+def test_the_learners_part_as_olena_has_olenas_voice(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: “You” in the part of Olena counts as the learner of another scene, so the check refuses Olena's own
+    voice, misses a second voice of Olena, or no longer hears that she and her partner share one."""
+    for name, hz in (("a", 150), ("b", 300)):
+        tone(tmp_path / play(name, "")["url"][1:], hz)
+    monkeypatch.setattr(conversation, "PARTS", {play("b", "")["url"]: "Olena"})
+    body = table(row("You", "a", ASKS), row("Ivan", "c", SAYS), row("You", "b", "Це хліб."))
+    about = {"a": said(ASKS, LEDA), "b": said("Це хліб.", ZEPHYR), "c": said(SAYS, PUCK)}
+
+    def rules(body: str, **about: dict[str, str]) -> list[tuple[str, str]]:
+        faults = conversation.all_faults(built(tmp_path, body, 1), about, tmp_path, register_for(*about))
+        return [(rule, why) for rule, _, why in faults]
+
+    assert rules(body, **about) == []
+    assert rules(body, **about | {"b": said("Це хліб.", PUCK)}) == [("shared", f"You and Ivan speak with the same voice: {PUCK}")]
+    twice = body + box(("Olena", "d", "Так."))
+    assert [rule for rule, _ in rules(twice, **about, d=said("Так.", LEDA))] == ["voice"]
+    monkeypatch.setattr(conversation, "PARTS", {})
+    assert sorted(rule for rule, _ in rules(body, **about)) == ["pitch", "voice"]
+
+
 def order(*lines: tuple[str, str]) -> str:
     sounds = {text: play(name, "")["url"] for name, text in lines if name}
     return f"<h3>Exercise 1. In order</h3>{island('Order', {'items': [text for _, text in lines], 'sounds': sounds})}"

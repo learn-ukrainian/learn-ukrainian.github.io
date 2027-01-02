@@ -111,7 +111,7 @@ The course owner decided the new conversations.
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda and Puck. Recordings by other people are no longer used.
+Two kinds of recordings: Anna Ohoiko’s, and the computer voices Achernar, Leda and Puck. Recordings by other people are no longer used.
 Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-content/uploads/`. All are linked from free pages of ukrainianlessons.com.
 
 | Word | Voice | File |
@@ -130,7 +130,8 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 | магазин | Anna Ohoiko | `2016/10/5_magazyn.mp3`, from her page on the town; the quiet before the word is shorter |
 | Будь ласка! | Anna Ohoiko | the file `you-are-welcome.mp3` of lesson 2, kept here too |
 | Андрій, Віра, Ольга, вас, не, і | Leda | files of this lesson, so that it can go online before lessons 1 and 2 |
-| the shop, the street | Leda and Puck | one take of each whole conversation; every line is cut from it |
+| the shop | Leda and Puck | one take of the whole conversation; every line is cut from it |
+| the street | Achernar, who is Mariia, and Puck | one take of the whole conversation; every line is cut from it |
 | the other words and sentences | Leda | [`voices.tsv`](voices.tsv) gives the reason for each single word |
 | Letter videos | Anna Ohoiko | YouTube: Б `V1hxBE_JbGg`, З `BhASNxitC1A`, Г `gVnclpSI0DU`, Й `aq0cjB90s3w`, Я `yhSAf41LX8I`, Ь `cJlal8XKBxo` |
 
