@@ -1,15 +1,17 @@
 # How we teach the free Ukrainian course
 
-*Neon's companion to the [course direction](../course/README.md) and [shared decisions](../decisions.md). Preparation for the first decision: no lessons, site pages or recordings are produced until the direction is approved.*
+*Neon's companion to `plans/a1-next/course/README.md` and `plans/a1-next/decisions.md` (branch `codex/a1-next-astra1`, draft PR #15338). Preparation for the first decision: no lessons, site pages or recordings are produced until the direction is approved.*
 
 A free self-study course succeeds when an adult learner studying alone after work actually looks forward to opening the next lesson. That requires clear, adult teaching in a natural human voice, real Ukrainian from the first sitting, plenty of active practice and a deliberate bridge from English explanations to learning in easy Ukrainian.
 
-This folder sets out five pieces of teaching preparation:
+This folder sets out Neon's teaching preparation package:
 
 - **[Alphabet, reading, cursive and typing](alphabet-and-script.md)** — how the 33 letters, syllables, softening, apostrophe, handwriting and keyboarding are paced across Lessons 1–6 and reinforced through A1.
 - **[Language of learning and English withdrawal](language-of-learning.md)** — the ULIF/VESUM-verified Ukrainian headings, exercise commands, feedback phrases and grammar terms staged across A1 and A2.
 - **[Recordings, media and site components](media-and-components.md)** — what the website can deliver today, which public recordings and computer voices we use, and the localization and audio gaps to fix before production.
 - **[Writer and review foundations](writer-and-review-foundations.md)** — what every future writer receives, how we protect natural Ukrainian against false senses and calques, and how peer review is calibrated before scaling.
+- **[Lesson writer prompt template](writer-prompt-template.md)** — ready-to-calibrate writer prompt awaiting approved excerpts from the four trials.
+- **[Neon peer-review rubric and calibration suite](peer-review-rubric.md)** — six independent review lenses and the 10-case blind calibration suite (6 seeded faults + 4 clean controls).
 - **[Teaching handover](hand-over.md)** — live status, agreed decisions and open items.
 
 ## 1. Voice and lesson feel
@@ -17,7 +19,7 @@ This folder sets out five pieces of teaching preparation:
 Write like a sharp, warm Ukrainian mentor sitting across the table from an intelligent adult who has never seen Cyrillic before. Respect the learner's time and intelligence.
 
 - **Open with language, not throat-clearing.** Begin a teaching point with two contrasting sentences, a real street sign, a short natural exchange or a clear recording — never with stage directions, atmospheric narration or promises about what the learner is about to feel.
-- **Explain the question the example just raised.** Follow the hook with two to four crisp sentences of plain prose. Pair that explanation with a compact contrast table where endings, gender, stress or intonation jump off the page visually.
+- **Answer the question the example raises.** Show the detail that changes. Explain it in plain language and give the learner a reason to use it. A small table helps when it makes the difference easier to see. Give a difficult point the space it deserves.
 - **Move quickly from noticing to doing.** Once a pattern is clear, let the learner hear it, test it, build it and finally use it to say something true about themselves.
 - **Keep culture inside the language.** Teach formality (`ти` vs. `ви`), calling people by name in the vocative, polite requests, realistic responses to greetings and everyday Ukrainian places, food, notices and handwriting as part of normal usage — not as disconnected trivia boxes.
 - **Write for a solo adult first; stay clean for a teacher.** Every required task must work without a partner in the room (modelled answers, self-check criteria, turn-taking recordings with pauses for the learner's voice). A teacher working one-to-one with a student can guide through the same page without wading through teacher notes. Leave teacher notes out completely.
@@ -54,11 +56,7 @@ Lessons are not forced into one rigid template — an opening reading lesson loo
 
 Every spaced review (Lesson 12 and every sixth sitting thereafter, plus 71) introduces **zero new vocabulary, grammar or instructional words** — including inside hints and distractors.
 
-To avoid flat repetition, every review changes at least one of the following:
-- **Fresh combinations** of familiar words across earlier units.
-- **Role reversal or changed detail** (a different time, price, destination or speaker turn).
-- **Multi-answer checks** where natural Ukrainian genuinely admits more than one right choice, preventing mechanical elimination.
-- **Diagnostic back-links** pointing a solo learner straight to the exact earlier lesson to revisit whenever they miss an item.
+Each review changes the information or the relationship. Change who asks first, swap two destinations or let a new voice give the price. A correct answer must depend on understanding the language. Accept every defensible reply, and link each missed distinction back to the exact place where it was taught.
 
 ## 5. How English withdraws without a cliff
 

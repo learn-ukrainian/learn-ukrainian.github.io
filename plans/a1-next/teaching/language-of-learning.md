@@ -1,6 +1,6 @@
 # Language of learning and four-channel English withdrawal
 
-*Neon's companion inventory to `## How English disappears` in [course/README.md](../course/README.md). Every Ukrainian word and stress mark below is verified via VESUM and ULIF (`query_ulif_records`).*
+*Neon's companion inventory to `plans/a1-next/course/README.md` (`## How English disappears`) and `plans/a1-next/course/transition.md` (branch `codex/a1-next-astra1`, draft PR #15338). Every Ukrainian word and stress mark below is verified via VESUM and ULIF (`query_ulif_records`).*
 
 To reach full easy-Ukrainian teaching by the end of A2 — so B1 feels completely ordinary — we teach a second strand alongside everyday Ukrainian: **the Ukrainian a learner needs in order to learn Ukrainian**.
 
@@ -17,7 +17,7 @@ Never govern immersion by one crude percentage floor (which tempts writers to pa
 
 ## 2. ULIF/VESUM-verified Instructional Ukrainian Lexicon (A1 → A2 → B1)
 
-All 45 rows (57 terms) below are verified against VESUM and ULIF. Pay special attention to the **ULIF stress traps** marked in bold — models frequently mis-stress `допо́вніть`, `закі́нчення`, `послу́хайте`, `на́голос` and `при́клад`.
+The four tables give 45 rows of candidate teaching language (61 separately backticked items including phrases and sublabels). A row can include several labels or a complete instruction. The stage shows when a learner should start relying on that language. A bilingual encounter can come much earlier — in particular, `сло́во`, `пита́ння`, `ві́дповідь`, `знайді́ть`, `порівня́йте`, `рід` and `закі́нчення` enter bilingually in early/mid A1 aligned with `plans/a1-next/course/transition.md`, even where `закі́нчення` remains in Band 4 for independent technical use. Pay special attention to the **ULIF stress traps** marked in bold — models frequently mis-stress `допо́вніть`, `закі́нчення`, `послу́хайте`, `на́голос` and `при́клад`.
 
 *Formatting rule:* Never print two acute marks on one word in learner text. Where ULIF records accepted dual stress (e.g. `по́милка` / `поми́лка`), print one consistent primary form and note the accepted variant when relevant.
 
@@ -88,8 +88,4 @@ All 45 rows (57 terms) below are verified against VESUM and ULIF. Pay special at
 
 ## 3. Tracking in the progression ledger
 
-Each item above enters the shared progression ledger as a first-class entry with two states:
-1. `exposed_bilingual` — shown with its English equivalent or demonstration;
-2. `ukrainian_only_assumed` — English removed after repeated modelled exposure.
-
-Writers may never drop English on a command or grammar label before its ledger state flips to `ukrainian_only_assumed`.
+Record each form and purpose in the same history as the course vocabulary. Give its bilingual introduction, the explanation or demonstration, a guided use and a later independent attempt. Keep the English cue until the learner has had a chance to act without copying the model on a changed task. If the heading or command is understood only in its old position, restore help and vary the layout. No number of exposures alone justifies removing the cue.
