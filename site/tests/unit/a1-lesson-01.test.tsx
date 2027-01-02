@@ -22,6 +22,9 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
+import { Choice, Hunt } from '@site/src/data/a1/lessons/lesson-01/try/Exercises';
+import { Alphabet } from '@site/src/data/a1/lessons/lesson-01/try/Reading';
+import { hunts, signs } from '@site/src/data/a1/lessons/lesson-01/try/questions';
 import { numberExercises, parseProse } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 
@@ -689,5 +692,45 @@ describe('A1 lesson page: one template for every lesson', () => {
     fireEvent.click(document.body);
     expect(button).toHaveAttribute('aria-expanded', 'false');
     vi.restoreAllMocks();
+  });
+});
+
+describe('The standalone first lesson', () => {
+  test('the greeting plays in the alphabet even when its punctuation is left out', () => {
+    render(<Alphabet />);
+    expect(screen.getByRole('button', { name: /п\s*риві́т/i })).toBeTruthy();
+  });
+
+  test('a sign only reveals its sound after answering, and retry returns focus to the choices', () => {
+    render(<Choice item={signs[0]} number={1} />);
+    const theatre = screen.getByRole('button', { name: /theatre/i });
+    const answer = screen.getByRole('button', { name: /the metro/i });
+    expect(screen.queryByRole('button', { name: /метро/ })).toBeNull();
+    fireEvent.click(theatre);
+    expect(screen.getByRole('status').textContent).toContain('метро́');
+    expect(screen.getByRole('button', { name: /метро/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /try again/i }));
+    expect(document.activeElement === theatre).toBe(true);
+    expect(screen.queryByRole('status')).toBeNull();
+    fireEvent.click(answer);
+    expect(screen.getByRole('status').textContent).toContain('Correct');
+  });
+
+  test('the sound hunt treats repeated letters as separate choices and restores keyboard focus on retry', () => {
+    render(<Hunt item={hunts[0]} number={1} />);
+    const first = screen.getByRole('button', { name: 'А' });
+    const [left, right] = screen.getAllByRole('button', { name: 'м' });
+    const capital = screen.getByRole('button', { name: 'М' });
+    fireEvent.click(first);
+    fireEvent.click(left);
+    fireEvent.click(capital);
+    expect(screen.getByRole('status').textContent).not.toContain('Correct');
+    fireEvent.click(screen.getByRole('button', { name: /try again/i }));
+    expect(document.activeElement === first).toBe(true);
+    fireEvent.click(right);
+    fireEvent.click(left);
+    expect(screen.queryByRole('status')).toBeNull();
+    fireEvent.click(capital);
+    expect(screen.getByRole('status').textContent).toContain('Correct');
   });
 });
