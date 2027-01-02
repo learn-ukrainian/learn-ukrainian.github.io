@@ -948,6 +948,84 @@ def _verify_evaluation_registry(
             raise FoundryError("FNDY-E007", f"evaluation exclusion registry mismatch for {key}")
 
 
+def _verify_heldout_parity(
+    canonical_rows: Sequence[Mapping[str, Any]],
+    heldout_rows: Sequence[Mapping[str, Any]],
+    receipt: Mapping[str, Any],
+) -> list[str]:
+    """Compare canonical evaluation_only records against heldout_evaluation IDs, texts, and hashes."""
+    canonical_eval: dict[str, tuple[str, str]] = {}
+    canonical_ids: set[str] = set()
+    for row in canonical_rows:
+        record_id = row.get("record_id")
+        usage_role = row.get("usage_role")
+        if not isinstance(record_id, str) or not record_id or not isinstance(usage_role, str):
+            raise FoundryError("FNDY-E007", "canonical_records row is malformed")
+        if record_id in canonical_ids:
+            raise FoundryError("FNDY-E007", "canonical_records contains duplicate record_id")
+        canonical_ids.add(record_id)
+        if usage_role != "evaluation_only":
+            continue
+        text = row.get("original_text")
+        digest = row.get("text_sha256")
+        if not isinstance(text, str) or not isinstance(digest, str) or not SHA256_RE.match(digest):
+            raise FoundryError("FNDY-E007", "canonical_records evaluation_only row is malformed")
+        if sha256_text(text) != digest:
+            raise FoundryError("FNDY-E007", "canonical_records evaluation_only text_sha256 mismatch")
+        canonical_eval[record_id] = (text, digest)
+
+    heldout_eval: dict[str, tuple[str, str]] = {}
+    for row in heldout_rows:
+        record_id = row.get("record_id")
+        text = row.get("text")
+        digest = row.get("text_sha256")
+        if (
+            not isinstance(record_id, str)
+            or not record_id
+            or not isinstance(text, str)
+            or not isinstance(digest, str)
+            or not SHA256_RE.match(digest)
+        ):
+            raise FoundryError("FNDY-E007", "heldout_evaluation row is malformed")
+        if record_id in heldout_eval:
+            raise FoundryError("FNDY-E007", "heldout_evaluation contains duplicate record_id")
+        if sha256_text(text) != digest:
+            raise FoundryError("FNDY-E007", "heldout_evaluation text_sha256 mismatch")
+        heldout_eval[record_id] = (text, digest)
+
+    if canonical_eval != heldout_eval:
+        missing = len(set(canonical_eval) - set(heldout_eval))
+        unexpected = len(set(heldout_eval) - set(canonical_eval))
+        altered = sum(
+            1
+            for record_id in set(canonical_eval) & set(heldout_eval)
+            if canonical_eval[record_id] != heldout_eval[record_id]
+        )
+        details: list[str] = []
+        if missing:
+            details.append(f"missing={missing}")
+        if unexpected:
+            details.append(f"unexpected={unexpected}")
+        if altered:
+            details.append(f"altered={altered}")
+        raise FoundryError(
+            "FNDY-E007",
+            f"heldout_evaluation does not match canonical evaluation_only records ({', '.join(details)})",
+        )
+
+    firewall = receipt.get("evaluation_firewall")
+    if isinstance(firewall, Mapping) and "input_evaluation_records" in firewall:
+        recorded_count = firewall["input_evaluation_records"]
+        if (
+            isinstance(recorded_count, bool)
+            or not isinstance(recorded_count, int)
+            or recorded_count != len(canonical_eval)
+        ):
+            raise FoundryError("FNDY-E007", "run receipt input_evaluation_records does not match heldout_evaluation")
+
+    return [text for text, _digest in canonical_eval.values()]
+
+
 def _refuse_learning_view_matches(matches: Mapping[str, int]) -> None:
     found = {name: count for name, count in matches.items() if count}
     if found:
@@ -1074,8 +1152,10 @@ def verify(output_dir: Path, evaluation_artifacts: Sequence[Path] = ()) -> dict[
         checked += 1
     frozen_registry = _frozen_registry(evaluation_artifacts)
     _verify_evaluation_registry(receipt, frozen_registry)
+    canonical = _read_view(output_dir / VIEW_FILES["canonical_records"])
     heldout = _read_view(output_dir / VIEW_FILES["heldout_evaluation"])
-    input_registry, _count = _evaluation_text_registry(str(row["text"]) for row in heldout if "text" in row)
+    evaluation_texts = _verify_heldout_parity(canonical, heldout, receipt)
+    input_registry, _count = _evaluation_text_registry(evaluation_texts)
     registries = {FROZEN_REGISTRY: frozen_registry, INPUT_EVALUATION_REGISTRY: input_registry}
     matches = _written_learning_view_matches(output_dir, registries)
     _refuse_learning_view_matches(matches)

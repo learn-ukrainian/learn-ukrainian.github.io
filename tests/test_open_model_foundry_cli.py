@@ -522,6 +522,71 @@ def test_verify_rejects_tampered_learning_view_matching_extra_evaluation_artifac
     assert exc_overlap.value.code == "FNDY-E008"
 
 
+def test_verify_rejects_canonical_and_heldout_evaluation_mismatch(tmp_path: Path) -> None:
+    """verify independently compares canonical evaluation_only IDs, texts, and hashes against heldout_evaluation."""
+    records = _records_by_id()
+    sample = copy.deepcopy(records["example.clean-modern"])
+    original_held = copy.deepcopy(records["example.proper-name-eval"])
+    other = [
+        copy.deepcopy(row)
+        for row in sample_records()
+        if row["usage_role"] == "learning_candidate" and row["record_id"] != "example.clean-modern"
+    ]
+    held = copy.deepcopy(original_held)
+    held["text"] = str(sample["text"])
+    held["evidence"] = []
+
+    contaminated_run = _prepare_rows(tmp_path, "contaminated", [sample, held, *other])
+    clean_run = _prepare_rows(tmp_path, "clean", [sample, original_held, *other])
+
+    assert contaminated_run.receipt["views"]["faithful_source"]["records"] == 6
+    assert clean_run.receipt["views"]["faithful_source"]["records"] == 7
+    assert foundry.verify(contaminated_run.output_dir)["status"] == "passed"
+
+    # Tamper both faithful_source and heldout_evaluation from the clean run while keeping held-out counts and IDs unchanged.
+    swapped_dir = tmp_path / "swapped"
+    shutil.copytree(contaminated_run.output_dir, swapped_dir)
+    shutil.copyfile(clean_run.output_dir / "faithful-source.jsonl", swapped_dir / "faithful-source.jsonl")
+    shutil.copyfile(clean_run.output_dir / "heldout-evaluation.jsonl", swapped_dir / "heldout-evaluation.jsonl")
+    _rehash_view(swapped_dir, "faithful_source")
+    _rehash_view(swapped_dir, "heldout_evaluation")
+    with pytest.raises(foundry.FoundryError, match="heldout") as exc_swapped:
+        foundry.verify(swapped_dir)
+    assert exc_swapped.value.code == "FNDY-E007"
+
+    # Missing held-out evaluation row fails closed even when re-hashed.
+    missing_dir = tmp_path / "missing-heldout"
+    shutil.copytree(contaminated_run.output_dir, missing_dir)
+    write_jsonl(missing_dir / "heldout-evaluation.jsonl", [])
+    _rehash_view(missing_dir, "heldout_evaluation")
+    with pytest.raises(foundry.FoundryError, match="heldout") as exc_missing:
+        foundry.verify(missing_dir)
+    assert exc_missing.value.code == "FNDY-E007"
+
+    # Altered text_sha256 on an evaluation row in heldout_evaluation fails closed even when re-hashed.
+    bad_hash_dir = tmp_path / "bad-heldout-hash"
+    shutil.copytree(contaminated_run.output_dir, bad_hash_dir)
+    heldout_rows = read_jsonl(bad_hash_dir / "heldout-evaluation.jsonl")
+    heldout_rows[0]["text_sha256"] = "0" * 64
+    write_jsonl(bad_hash_dir / "heldout-evaluation.jsonl", heldout_rows)
+    _rehash_view(bad_hash_dir, "heldout_evaluation")
+    with pytest.raises(foundry.FoundryError, match="heldout") as exc_bad_hash:
+        foundry.verify(bad_hash_dir)
+    assert exc_bad_hash.value.code == "FNDY-E007"
+
+    # Extra unexpected row in heldout_evaluation fails closed even when re-hashed.
+    extra_row_dir = tmp_path / "extra-heldout-row"
+    shutil.copytree(contaminated_run.output_dir, extra_row_dir)
+    heldout_rows = read_jsonl(extra_row_dir / "heldout-evaluation.jsonl")
+    duplicate = copy.deepcopy(heldout_rows[0])
+    duplicate["record_id"] = "tampered.extra-heldout"
+    write_jsonl(extra_row_dir / "heldout-evaluation.jsonl", [*heldout_rows, duplicate])
+    _rehash_view(extra_row_dir, "heldout_evaluation")
+    with pytest.raises(foundry.FoundryError, match="heldout") as exc_extra_row:
+        foundry.verify(extra_row_dir)
+    assert exc_extra_row.value.code == "FNDY-E007"
+
+
 def test_verify_enforces_default_evaluation_input_parity_and_preserves_legacy_default_receipts(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
