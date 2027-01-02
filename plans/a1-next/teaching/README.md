@@ -1,6 +1,6 @@
 # How we teach the free Ukrainian course
 
-*Neon's companion to `plans/a1-next/course/README.md` and `plans/a1-next/decisions.md` (branch `codex/a1-next-astra1`, draft PR #15338). Preparation for the first decision: no lessons, site pages or recordings are produced until the direction is approved.*
+*Neon's companion to plans/a1-next/course/README.md and plans/a1-next/decisions.md (branch codex/a1-next-astra1, draft PR #15338). Course direction approved on 2027-01-02 (45–60 minute sittings; full beginner A1 floor preserved); trial execution is underway starting with A1 Lesson 1.*
 
 A free self-study course succeeds when an adult learner studying alone after work actually looks forward to opening the next lesson. That requires clear, adult teaching in a natural human voice, real Ukrainian from the first sitting, plenty of active practice and a deliberate bridge from English explanations to learning in easy Ukrainian.
 
@@ -35,12 +35,12 @@ These rules prevent the recurring defects found across earlier A1 drafts:
 | **No robotic procedural prose** | Short, direct prompts (*Listen and repeat* / `Послу́хайте і повторі́ть`), never long chains of "now do this, grab a pen, read it aloud twice." |
 | **No unexplained multi-form dumps** | Introduce a grammatical principle the moment a learner meets its changing forms. If it is too early to explain why a word changes, keep the phrase framed or wait. |
 | **No Latin transliteration** | Teach Cyrillic directly from Lesson 1, with combining acute stress marks (`а́`) on polysyllabic target words and homographs only (never on monosyllables or running conversational text). |
-| **No arbitrary prose word count** | Judge a lesson by learner workload and clarity: one or two closely linked grammar points and roughly **6–10 new active words** on grammar-heavy sittings (**12–15** on vocabulary-rich sittings), separating active words from recognition-only signage and menu terms. |
+| **No arbitrary prose word count** | Judge a lesson by learner workload and clarity: one or two closely linked grammar points and roughly **8–12 new active words** on grammar-heavy sittings (**14–18** on vocabulary-rich sittings), separating active words from recognition-only signage and menu terms, while keeping A1 at or above a full beginner course floor (singular Genitive, Dative and Instrumental essentials, a brief past-aspect contrast, and basic street directions and motion contrast). |
 | **No fake completeness in dialogues** | When a conversation is taught in pieces, always let the learner hear the complete exchange at natural speed as well. |
 
 ## 3. How a typical lesson moves
 
-Lessons are not forced into one rigid template — an opening reading lesson looks different from a verb lesson or a review — but an ordinary A1 teaching sitting (~30–45 minutes solo) follows a clear pedagogical arc:
+Lessons are not forced into one rigid template — an opening reading lesson looks different from a verb lesson or a review — but an ordinary A1 teaching sitting (~45–60 minutes solo) follows a clear pedagogical arc:
 
 1. **Two-to-three-minute return** (from Lesson 7 onward): quick retrieval of an earlier reading trap, cursive join, stress contrast or key form so old learning stays alive.
 2. **Living hook**: a short recording, visual contrast, sign or 2–4 turn exchange showing the new point in action.

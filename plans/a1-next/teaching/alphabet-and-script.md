@@ -19,7 +19,7 @@ Ukrainian school primers — specifically М. Д. Захарійчук, *Укр�
 
 ## 2. Proposed 6-lesson alphabet sequence (33 letters + `’`, `дж`, `дз`)
 
-We pace the 33 letters across **six balanced sittings (6 + 6 + 6 + 5 + 5 + 5)** so Lesson 1 stays focused and rewarding while hard consonants, iotated vowels and sibilants never pile into one sitting.
+We pace the 33 letters across **six balanced sittings (6 + 6 + 6 + 5 + 5 + 5)** so Lesson 1 stays focused and rewarding while hard consonants, iotated vowels and sibilants never pile into one sitting. At 45–60 minutes per sitting (270–360 minutes across Lessons 1–6), this six-group pace gives explicit stroke teaching, two-way blending, typing and spoken work room without adding extra letters to Lesson 1.
 
 The 55 entries below are candidates for reading practice. Their spellings fit the cumulative letter groups. Recognition, a first attempt at decoding and independent use are three different demands. Choose a smaller active set before writing. Retain the PULS level or an explicit gap for each candidate, especially the porch in 4, the place names in 5 and the verb for calling in 6.
 
@@ -51,3 +51,7 @@ Finishing Lesson 6 means a learner can decode every letter slowly — **not** th
 ## 4. Known component constraint before Lesson 1 is built
 
 Our code audit ([media-and-components.md](media-and-components.md)) shows that `site/src/components/letterStrokes.ts` already provides **33/33 joined cursive SVG glyphs** with context-aware joins, while `PRINT` strokes currently cover only **6/33 letters** (`А, К, М, О, Т, У`), and `Handwriting` / `HandwritingGuide` / `TypeWords` still hardcode English UI strings. Lesson 1–6 plans should either focus drawing pads on cursive + complete the remaining print glyphs where needed, and schedule UI localization well before A2.
+
+- `letterStrokes.ts`: `PRINT` covers `А, К, М, О, Т, У` only (missing `І/і` and `С/с`, which throw if `<Handwriting print />` renders them). Keep Lesson 1 `<Handwriting />` cursive-only (33/33 ready) or add `І`/`С` before using `print`; use `letterImage()`, never legacy `handwritingImage()`.
+- `letterGuides.ts`: `TEXTS.А` currently joins to untaught `м` (`ам`), and `TEXTS.А`/`TEXTS.Т` mistake notes reference untaught `и` and `п`. Override `А`'s join to an in-group letter (`к` or `т`) and keep mistake notes within `{А, О, І, К, С, Т}` for Lesson 1.
+- `PickSyllables.tsx`: not wired into `LessonExercise.astro`, hardcoded Ukrainian chrome, and no audio support — use wired Lesson 1 components (`CountSyllables`, `Quiz`, `MatchUpAloud`, `TypeWords`, `Handwriting`, `HandwritingGuide`, `ImageToLetter`, `StressWords`, `DialogueBox`, `WatchAndRepeat`, `LetterGrid`) instead.
