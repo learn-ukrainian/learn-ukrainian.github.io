@@ -7,7 +7,8 @@ Pages already public before this check stand in ``plans/teacher-reads/before-che
 which may only shrink. An entry moves to a new fingerprint only when ``_repair_refusal`` finds
 that a generated exercise was repaired and no word changed.
 
-The teacher reading hands Gemini Neon three things:
+For a marked life the fresh reader receives one whole-page brief and no private text.
+The original teacher reading hands Gemini Neon three things:
 1. the private Ukrainian tutor text (SHA-256 recorded, text never in this repo);
 2. the finished page as learner text and tiled phone pictures (<= 8 inputs, <= 8 MiB each;
    recordings are checked by the sound check, not by Neon);
@@ -1449,7 +1450,8 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         meta_lines.append(f"- **{label}:** {val.strip()}")
                 if meta_lines:
                     sections.append("## Biography metadata\n\n" + "\n".join(meta_lines))
-        sections.extend(_story_plan(root / "plans/bio-drafts" / slug))
+        if not new_life(page, root):
+            sections.extend(_story_plan(root / "plans/bio-drafts" / slug))
         sections.append(
             "## Standing decisions of the owner (Biographies)\n\n"
             "- Written in natural, plain Ukrainian for learners; every hard or archaic word has a stressed word card.\n"
@@ -2306,6 +2308,139 @@ def _check_publication_review(
     return faults
 
 
+def new_life(page: str, root: Path) -> bool:
+    """The coordinator selects a collection before writing. Older packs have no marker."""
+    if not page.startswith("bio/") or page == "bio/index":
+        return False
+    path, err = _resolve_step_proof_path("plans/bio-drafts/{slug}-sources/sources.md", page, root)
+    if not path or err:
+        raise ValueError(f"{page}: invalid source collection path")
+    try:
+        with (root / path).open(encoding="utf-8") as source:
+            first = source.readline().strip()
+    except FileNotFoundError:
+        return False
+    except (OSError, UnicodeError) as exc:
+        raise ValueError(f"{page}: cannot read the collection in sources.md") from exc
+    if first.startswith("<!-- life:") and first != "<!-- life: 2 -->":
+        raise ValueError(f"{page}: unknown life workflow in sources.md")
+    return first == "<!-- life: 2 -->"
+
+
+def legacy_life_steps() -> list[dict[str, Any]]:
+    """Frozen requirements of 26 December. Keep existing receipts and their archive paths readable."""
+    folder = "plans/bio-drafts/{slug}"
+    reading = "plans/teacher-reads/bio/{slug}.json"
+    prior = [
+        ("sources", "file", folder + "-sources/sources.md"),
+        ("scenes", "file", folder + "/scenes.md"),
+        ("draft", "file", folder + "/draft.md"),
+        ("fact_check", "file", folder + "/fact-check.md"),
+        ("edit", "file", folder + "/changes.md"),
+        ("additions", "file", folder + "/additions.md"),
+        ("hidden_page", "file", "site/src/data/bio/entries/{slug}/entry.json"),
+        ("language_check", "language_check", "site/src/data/language-checks/bio/{slug}.json"),
+        ("source_check", "source_check", "site/src/data/source-checks/bio/{slug}.json"),
+        ("teacher_read", "teacher_read", reading),
+        ("teacher_repairs", "teacher_read", reading),
+        ("teacher_reread", "teacher_read", reading),
+        ("final_read", "github_verdict", None),
+        ("publish", "json_field", "site/src/data/bio/entries/{slug}/entry.json"),
+        ("version", "file", "site/page-versions/bio/{slug}/index.json"),
+        ("live_check", "live_check", "plans/teacher-reads/live-checks/bio/{slug}.json"),
+    ]
+    extra = {"teacher_reread": ["source_check"], "live_check": ["publish"]}
+    repeat = {"source_check": ["language_check"], "teacher_repairs": ["language_check", "source_check"]}
+    options: dict[str, dict[str, Any]] = {
+        "source_check": {"min_checkers": 2, "one_checker_until": "2026-12-24T16:00:00Z"},
+        "teacher_repairs": {"require_settled": True},
+        "teacher_reread": {"require_exact_fingerprint": True},
+        "final_read": {"profile": "ukrainian"},
+        "publish": {"field": "published", "equals": True},
+        "live_check": {"required_fields": ["page", "url", "checked_at", "fingerprint"]},
+    }
+    return [
+        {
+            "id": sid,
+            "required_for_publish": sid not in ("version", "live_check"),
+            "required_since": "2026-12-26",
+            "redo": {"invalidates": repeat.get(sid, []) + [later[0] for later in prior[i + 1:]]},
+            "needs": extra.get(sid, []) + ([prior[i - 1][0]] if i else []),
+            "proof": {"kind": kind, **({"path": path} if path else {}), **options.get(sid, {})},
+        }
+        for i, (sid, kind, path) in enumerate(prior)
+    ]
+
+
+def _life_workflow(page: str, root: Path, workflow: dict[str, Any]) -> dict[str, Any]:
+    if page.startswith("bio/") and workflow.get("version") == 2 and not new_life(page, root):
+        return {**workflow, "version": 1, "steps": legacy_life_steps()}
+    return workflow
+
+
+def _life_checks(page: str, root: Path, workflow: dict[str, Any], *, goes_public: bool) -> list[str]:
+    """Use the site's sentence IDs, context and company rules, including the full list beyond its 20-line preview."""
+    from scripts.story_checks.page import read_page
+
+    steps = _workflow_step_map(workflow)
+    faults = []
+    records = {}
+    for sid in ("rework", "language_check", "source_check"):
+        proof = steps.get(sid, {}).get("proof")
+        template = proof.get("path") if isinstance(proof, dict) else None
+        if not isinstance(template, str):
+            return [f"{page}: the workflow needs a proof path for {sid}"]
+        path, err = _resolve_step_proof_path(template, page, root)
+        if err or not path:
+            return [f"{page}: invalid proof path for {sid}"]
+        if sid == "rework":
+            try:
+                notes = (root / path).read_text(encoding="utf-8")
+            except (OSError, ValueError):
+                faults.append(f"{page}: cannot read the letter and rework in {path}")
+                continue
+            letter, _, rework = notes.partition("\n## Rework\n")
+            if not letter.startswith("## Gemini Neon\n") or not letter.split("\n", 1)[1].strip() or not rework.strip():
+                faults.append(f"{page}: include Gemini Neon's letter and the writer's rework in {path}")
+            continue
+        record, err = _load_json_dict(root / path, f"{page}: {sid}")
+        if err or not record:
+            faults.append(f"{page}: missing or unreadable {sid} record at {path}")
+        else:
+            records[sid] = record
+    if "language_check" in records and records["language_check"].get("sha256") != read_page(page, root).digest():
+        faults.append(f"{page}: the word check does not cover the current text")
+    if "source_check" not in records:
+        return faults
+    compare = """
+        import {readFileSync} from 'node:fs';
+        import {problems, uncompared} from './site/scripts/source-check.mjs';
+        const [name, story, record, links, first] = JSON.parse(readFileSync(0, 'utf8'));
+        const faults = problems(name, story, record, links);
+        if (first && record.checks.length > 2) {
+            const [original, , repeat] = record.checks;
+            const seen = new Set(original.ids.split(' '));
+            if (record.checks.length > 3 || repeat.ids.split(' ').some(id => seen.has(id)))
+                faults.push(name + ': after two full comparisons, check only changed passages once');
+        }
+        for (const {id, place, text} of uncompared(story, record, links).slice(20))
+            faults.push('[' + id + '] ' + place + ': ' + text);
+        console.log(JSON.stringify(faults));
+    """
+    try:
+        story = json.loads(story_source_path(page, root).read_bytes())
+        receipt = root / f"plans/link-repairs/{page}.json"
+        links = [json.loads(receipt.read_bytes())] if receipt.exists() else []
+        result = subprocess.run(
+            ["node", "--input-type=module", "-e", compare], cwd=ROOT, timeout=30, check=True,
+            input=json.dumps([page, story, records["source_check"], links, goes_public]), capture_output=True, text=True,
+        )
+        faults.extend(json.loads(result.stdout))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        faults.append(f"{page}: cannot compare the current sentences with the source record")
+    return faults
+
+
 def _due_workflow(
     page: str, workflow: dict[str, Any], *, root: Path, base_ref: str | None, now: dt.datetime
 ) -> tuple[dict[str, Any] | None, str | None]:
@@ -2316,22 +2451,26 @@ def _due_workflow(
     The page may not carry an older date itself: the next change and the source test trust it.
     """
     steps = workflow.get("steps")
-    if base_ref is None or not isinstance(steps, list):
+    chosen = page.startswith("bio/") and workflow.get("version") == 2
+    if not isinstance(steps, list) or (base_ref is None and not chosen):
         return workflow, None
     src = story_source_path(page, root)
-    base, err = _git_json_at_ref(root, base_ref, src.relative_to(root).as_posix())
-    if err is not None:
-        return workflow, err
-    public = base is not None and base.get("published") is True
-    day = _announced_day(base) if public else now.date().isoformat()
-    if day is None:
-        return workflow, None
 
     def in_force(step: dict[str, Any], on: str) -> bool:
         start = step.get("required_since")
         return not (isinstance(start, str) and DATE_RE.fullmatch(start) and start > on)
 
-    due = {sid: step for sid, step in _workflow_step_map(workflow).items() if in_force(step, day)}
+    due = _workflow_step_map(workflow)
+    err = None
+    if not chosen and base_ref is not None:
+        base, err = _git_json_at_ref(root, base_ref, src.relative_to(root).as_posix())
+        if err is not None:
+            return workflow, err
+        public = base is not None and base.get("published") is True
+        day = _announced_day(base) if public else now.date().isoformat()
+        if day is None:
+            return workflow, None
+        due = {sid: step for sid, step in due.items() if in_force(step, day)}
     story, _ = _load_json_dict(src, page)
     announced = _announced_day(story)
     if due and not (announced and all(in_force(step, announced) for step in due.values())):
@@ -2570,7 +2709,7 @@ def step_decision(
         wf_data, err = _load_json_dict(wf_path, str(wf_path))
         if err is not None or wf_data is None:
             raise ValueError(err or f"{page}: cannot load workflow file {wf_path}")
-        workflow = wf_data
+        workflow = _life_workflow(page, root, wf_data)
     by_id = _workflow_step_map(workflow)
     if step_id not in by_id and step_id != "review_of_record":
         valid = ", ".join([*by_id, "review_of_record"])
@@ -2635,8 +2774,9 @@ def step_decision(
             elif dep not in missing and not _settled(dep):
                 missing.append(dep)
     elif step_id == "review_of_record":
-        if not _settled("final_read"):
-            missing.append("final_read")
+        prior = "teacher_read" if page.startswith("bio/") and workflow.get("version") == 2 else "final_read"
+        if not _settled(prior):
+            missing.append(prior)
     elif is_a1 and step_id in ("sound", "teacher_read", "ukrainian_check"):
         # On A1, sound, teacher_read, and ukrainian_check may run in any order once the built page exists.
         pass
@@ -3962,8 +4102,10 @@ def prepare_reading(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tutor_copy = out_dir / "tutor.md"
-    shutil.copyfile(tutor_path, tutor_copy)
-    tutor_sha = sha256_file(tutor_copy)
+    whole_life = new_life(page, root)
+    if not whole_life:
+        shutil.copyfile(tutor_path, tutor_copy)
+    tutor_sha = sha256_file(tutor_path if whole_life else tutor_copy)
 
     page_txt = out_dir / "page.txt"
     rendered = _render_readable_page_txt(html_path, page=page, dist=resolved_dist)
@@ -3974,7 +4116,7 @@ def prepare_reading(
     plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
     plan_sha = sha256_file(plan_file)
 
-    inputs: list[Path] = [tutor_copy, page_txt, plan_file]
+    inputs = [page_txt] if whole_life else [tutor_copy, page_txt, plan_file]
 
     if not skip_screenshot:
         rel_url = html_path.relative_to(resolved_dist).as_posix()
@@ -3986,10 +4128,16 @@ def prepare_reading(
     _validate_inputs(inputs)
 
     brief_path = out_dir / "brief.md"
-    brief_path.write_text(
-        _render_brief(page, resolved_task, [p.name for p in inputs])
-        + _answer_contract(content.fingerprint, plan_sha, tutor_sha), encoding="utf-8",
-    )
+    if whole_life:
+        forms = (ROOT / "docs/bio-epic/new-way-orders.md").read_text(encoding="utf-8")
+        form = forms.partition("@@ ЦІЛЕ\n")[2].partition("\n@@ ")[0].strip()
+        if not form:
+            raise ValueError(f"{page}: missing whole-page order in new-way-orders.md")
+        story = json.loads(story_source_path(page, root).read_bytes())
+        brief = form.replace("{ПОСТАТІ}", story["title"])
+    else:
+        brief = _render_brief(page, resolved_task, [p.name for p in inputs])
+    brief_path.write_text(brief + _answer_contract(content.fingerprint, plan_sha, tutor_sha), encoding="utf-8")
 
     return {
         "page": page,
@@ -4018,6 +4166,8 @@ def prepare_section_readings(
 ) -> dict[str, Any]:
     """Prepare section-by-section briefs (each with full page.txt, plan.md and matching phone tiles), plus brief-whole.md for non-A1-lesson pages."""
     validate_page_name(page)
+    if new_life(page, root):
+        raise ValueError(f"{page}: prepare one whole reading without --parts")
     _assert_out_dir_outside_repo(out_dir, root)
     if not tutor_path.is_file():
         raise FileNotFoundError(f"Tutor file not found: {tutor_path}")
@@ -4207,7 +4357,7 @@ def start_reading(
 
 
 def validate_record_data(
-    page: str, data: Any, *, now: dt.datetime | None = None
+    page: str, data: Any, *, now: dt.datetime | None = None, whole_life: bool = False
 ) -> list[str]:
     """Validate one parsed teacher-read record. Empty list means clean and settled."""
     faults: list[str] = []
@@ -4341,7 +4491,16 @@ def validate_record_data(
                     faults.append(f"{page}: 'step_timestamps[{sid}]' ({ts_val}) is in the future")
 
     model = data.get("model")
-    if not isinstance(model, str) or model not in KNOWN_MODELS:
+    if whole_life:
+        if not isinstance(model, str) or model not in models:
+            faults.append(f"{page}: name the fresh reader with a model ID from the catalogue")
+        elif model in (writer_val, editor_val):
+            faults.append(f"{page}: the fresh reader cannot be the writer")
+        if not isinstance(response, str) or len(response.strip().splitlines()) != 1 or "before_fingerprint" in data:
+            faults.append(f"{page}: give one answer from the fresh reader of the whole page")
+        if any(isinstance(field, dict) and "final_read" in field for field in (data.get("verdicts"), data.get("step_timestamps"))):
+            faults.append(f"{page}: leave final_read to the review of record on the exact commit")
+    elif not isinstance(model, str) or model not in KNOWN_MODELS:
         faults.append(
             f"{page}: 'model' must be one of {', '.join(sorted(KNOWN_MODELS))}, got {model!r}"
         )
@@ -4637,7 +4796,14 @@ def record_reading(
 ) -> tuple[Path, list[str]]:
     """Write ``plans/teacher-reads/<page>.json`` bound to the exact fingerprint that the teacher read."""
     validate_page_name(page)
-    canonical_model = normalize_model(model)
+    whole_life = new_life(page, root)
+    if whole_life:
+        from lu_machinery.review.model_catalog import canonical_model_id
+
+        canonical_model = canonical_model_id(model) or model
+        editor = editor or writer
+    else:
+        canonical_model = normalize_model(model)
     content = extract_page_content(
         page, root=root, dist=dist, allow_preview=allow_preview
     )
@@ -4702,7 +4868,7 @@ def record_reading(
         record["step_timestamps"] = dict(step_timestamps)
     if task:
         record["task"] = list(task)
-    faults = validate_record_data(page, record)
+    faults = validate_record_data(page, record, whole_life=whole_life)
     originals = {}
     for path in before_text or []:
         snapshot = json.loads(path.read_text(encoding="utf-8"))
@@ -5160,13 +5326,15 @@ def check_all(
                 faults.append(err)
                 continue
             assert data is not None
-            faults.extend(validate_record_data(rel_page, data, now=ref_now))
+            whole_life = new_life(rel_page, root)
+            faults.extend(validate_record_data(rel_page, data, now=ref_now, whole_life=whole_life))
             # A staged receipt must name the writer before it can become a legacy record.
             if base_ref is not None and _is_entrance_page(rel_page):
                 missing_writer = _missing_writer_fault(rel_page, data, root=root, base_ref=base_ref, goes_public=False)
                 if missing_writer:
                     faults.append(missing_writer)
-            faults.extend(_check_stand_in_teacher(rel_page, data, root))
+            if not whole_life:
+                faults.extend(_check_stand_in_teacher(rel_page, data, root))
             records[rel_page] = data
             if rel_page in waiting:
                 faults.append(
@@ -5310,6 +5478,9 @@ def check_all(
                     workflow_cache[wf_path] = loaded_wf
                 wf_data = workflow_cache[wf_path]
                 if wf_data is not None and uses_story_json:
+                    wf_data = _life_workflow(page, root, wf_data)
+                    if page_kind == "bio" and wf_data.get("version") == 2:
+                        faults.extend(_life_checks(page, root, wf_data, goes_public=goes_public))
                     wf_data, due_err = _due_workflow(page, wf_data, root=root, base_ref=base_ref, now=ref_now)
                     if due_err is not None:
                         faults.append(due_err)
@@ -5415,7 +5586,10 @@ def check_all(
                 faults.append(
                     f"{page}: teacher-read record missing 'must_count' (number of MUST points in Neon's answer)"
                 )
-            for role_key in ("writer", "editor", "reviewer"):
+            roles: tuple[str, ...] = ("writer", "editor", "reviewer")
+            if page_kind == "bio" and wf_data.get("version") == 2:
+                roles = ("writer", "editor")
+            for role_key in roles:
                 if role_key not in rec:
                     faults.append(
                         f"{page}: teacher-read record missing '{role_key}'"
@@ -5774,7 +5948,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_rec = sub.add_parser("record", help="Write a settled teacher-read record under plans/teacher-reads/.")
     p_rec.add_argument("page", help="Canonical page name")
-    p_rec.add_argument("--model", required=True, help="Teacher model name: gemini-4-neon-high, or claude-opus-5-6 when Neon wrote or edited the page")
+    p_rec.add_argument("--model", required=True, help="Fresh reader model ID for a new life. Otherwise gemini-4-neon-high, or claude-opus-5-6 when Neon wrote or edited the page")
     p_rec.add_argument(
         "--read-fingerprint",
         required=True,

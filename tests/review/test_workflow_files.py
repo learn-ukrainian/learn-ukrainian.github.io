@@ -37,7 +37,10 @@ def test_source_pack_is_one_unpublished_page_and_uses_the_public_route(
     (flow,) = flows
     assert page_life.discover_pages(tmp_path, flow) == ["story"]
     assert tr.public_pages(tmp_path) == []
-    assert tmp_path / flow["steps"][0]["proof"]["path"].format(slug="story") == pack
+    first = flow["steps"][0]
+    source_path = first["inputs"][0] if route == "bio" else first["proof"]["path"]
+    assert tmp_path / source_path.format(slug="story") == pack
+    assert not any(step["step_error"] for step in flow["steps"])
     assert flow["url_template"].format(slug="story") == f"/{page}/"
     source = tr.story_source_path(page, tmp_path)
     assert tmp_path / flow["pages"]["page_file"].format(slug="story") == source
@@ -47,24 +50,38 @@ def test_source_pack_is_one_unpublished_page_and_uses_the_public_route(
     assert page_life.discover_pages(tmp_path, flow) == ["story"]
 
 
-def test_repaired_text_cannot_keep_stale_checks_or_bypass_review(route: str) -> None:
+def test_repaired_text_cannot_keep_stale_checks_or_bypass_review(tmp_path: Path, route: str) -> None:
     """Lost prerequisites or redo links can leave a source correction with an old approval."""
     page = f"{route}/story"
     workflow = json.loads(tr.workflow_path_for_page(page).read_text())
+    if route == "bio":
+        assert [step["id"] for step in workflow["removed_steps"]] == [
+            step["id"] for step in tr.legacy_life_steps()
+        ]
+        _check_step_order(page, tr._life_workflow(page, tmp_path, workflow), chosen=False)
+    _check_step_order(page, workflow, chosen=route == "bio")
+
+
+def _check_step_order(page: str, workflow: dict, *, chosen: bool) -> None:
     steps = workflow["steps"]
     by_id = {step["id"]: step for step in steps}
     order = list(by_id)
-    assert order[order.index("language_check"):] == [
-        "language_check", "source_check", "teacher_read", "teacher_repairs", "teacher_reread",
-        "final_read", "publish", "version", "live_check",
-    ]
+    if chosen:
+        assert order == ["draft", "rework", "language_check", "source_check", "repair", "teacher_read"]
+        assert all(s["required_for_publish"] for s in steps)
+    else:
+        assert order[order.index("language_check"):] == [
+            "language_check", "source_check", "teacher_read", "teacher_repairs", "teacher_reread",
+            "final_read", "publish", "version", "live_check",
+        ]
     assert by_id["source_check"]["proof"]["path"].format(slug="story") == f"site/src/data/source-checks/{page}.json"
     assert by_id["language_check"]["proof"]["path"].format(slug="story") == f"site/src/data/language-checks/{page}.json"
     assert by_id["source_check"]["proof"]["min_checkers"] == 2
-    assert {"language_check", "source_check", "teacher_reread", "final_read", "publish", "version", "live_check"} <= set(
-        by_id["teacher_repairs"]["redo"]["invalidates"]
-    )
-    assert "language_check" in by_id["source_check"]["redo"]["invalidates"]
+    if not chosen:
+        assert {"language_check", "source_check", "teacher_reread", "final_read", "publish", "version", "live_check"} <= set(
+            by_id["teacher_repairs"]["redo"]["invalidates"]
+        )
+        assert "language_check" in by_id["source_check"]["redo"]["invalidates"]
     for index, (earlier, later) in enumerate(pairwise(steps)):
         assert set(order[index + 1:]) <= set(earlier["redo"]["invalidates"])
         times = {step["id"]: "2026-12-26T10:00:00Z" for step in steps}
@@ -74,8 +91,9 @@ def test_repaired_text_cannot_keep_stale_checks_or_bypass_review(route: str) -> 
             f"step '{later['id']}'" in fault and f"before earlier needed step '{earlier['id']}'" in fault
             for fault in faults
         )
-    assert by_id["live_check"]["required_for_publish"] is False
-    assert {s["id"] for s in steps if not s["required_for_publish"]} == {"version", "live_check"}
+    if not chosen:
+        assert by_id["live_check"]["required_for_publish"] is False
+        assert {s["id"] for s in steps if not s["required_for_publish"]} == {"version", "live_check"}
 
 
 def test_workflow_does_not_backdate_proofs_or_block_unchanged_public_text(
@@ -133,8 +151,15 @@ def _record(root: Path, page: str, **kwargs: object) -> None:
     assert faults == []
 
 
+def _original_workflow(page: str) -> dict:
+    workflow = json.loads(tr.workflow_path_for_page(page).read_text())
+    if page.startswith("bio/"):
+        workflow.update(version=1, steps=tr.legacy_life_steps())
+    return workflow
+
+
 def _steps(page: str) -> list[dict]:
-    steps = json.loads(tr.workflow_path_for_page(page).read_text())["steps"]
+    steps = _original_workflow(page)["steps"]
     return [step for step in steps if step["required_for_publish"]]
 
 
@@ -283,7 +308,7 @@ def test_hidden_page_from_before_the_check_loses_its_exemption(tmp_path: Path, r
 def test_checks_repeated_after_a_repair_keep_the_first_reading_but_need_a_reread(route: str) -> None:
     """True times of repeated checks can refuse a repaired page, or a reading before the only check can pass."""
     page = f"{route}/story"
-    workflow = json.loads(tr.workflow_path_for_page(page).read_text())
+    workflow = _original_workflow(page)
     times = {step["id"]: f"2026-12-26T{hour:02d}:00:00Z" for hour, step in enumerate(workflow["steps"])}
     repaired = times["teacher_repairs"]
     times |= {"language_check": repaired.replace("00:00Z", "10:00Z"), "source_check": repaired.replace("00:00Z", "20:00Z")}
@@ -330,7 +355,7 @@ def test_malformed_need_is_reported_by_the_full_check(tmp_path: Path, route: str
     workflow["steps"][1]["needs"] = [{"id": "sources"}]
     target.write_text(json.dumps(workflow))
     faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
-    assert any("'scenes'" in fault and "needs" in fault for fault in faults)
+    assert any(workflow["steps"][1]["id"] in fault and "needs" in fault for fault in faults)
 
 
 def test_a_later_start_of_a_step_needs_the_owner(tmp_path: Path, route: str) -> None:
@@ -343,13 +368,13 @@ def test_a_later_start_of_a_step_needs_the_owner(tmp_path: Path, route: str) -> 
     workflow["steps"][3]["required_since"] = "2027-12-26"
     target.write_text(json.dumps(workflow))
     faults = tr.check_workflows(root=tmp_path, base_ref="main")
-    assert len(faults) == 1 and "step 'fact_check' moved 'required_since' later" in faults[0]
+    assert len(faults) == 1 and f"step '{workflow['steps'][3]['id']}' moved 'required_since' later" in faults[0]
 
 
 def test_writing_steps_may_share_a_commit_time_but_checks_and_earlier_steps_may_not(route: str) -> None:
     """Defect class: equal commit times for writing steps fail, or an earlier writing step or same-time check passes."""
     page = f"{route}/story"
-    workflow = json.loads(tr.workflow_path_for_page(page).read_text())
+    workflow = _original_workflow(page)
     steps = workflow["steps"]
     writing_ids = {"sources", "scenes", "draft", "fact_check", "edit", "additions", "render", "hidden_page"}
     base_times = {step["id"]: f"2026-12-26T{hour:02d}:00:00Z" for hour, step in enumerate(steps)}

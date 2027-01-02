@@ -12,116 +12,34 @@
       "plans/bio-drafts/{slug}/draft.md",
       "site/src/data/bio/entries/{slug}/entry.json"
     ],
-    "exclude_slugs": ["olha-team"]
+    "exclude_slugs": [
+      "olha-team"
+    ]
   },
+  "version": 2,
   "steps": [
     {
-      "id": "sources",
-      "title": "Collect numbered claims with exact excerpts, pages and links",
+      "id": "draft",
+      "title": "Write the story from the collection of sources",
       "required_for_publish": true,
-      "required_since": "2026-12-26",
+      "required_since": "2026-12-31",
       "needs": [],
       "redo": {
-        "role": "collector",
+        "role": "writer",
         "invalidates": [
-          "scenes",
-          "draft",
-          "fact_check",
-          "edit",
-          "additions",
-          "hidden_page",
+          "rework",
           "language_check",
           "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
+          "repair",
+          "teacher_read"
         ]
       },
       "prompt": {
-        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
-        "name": "Collect numbered claims with exact excerpts, pages and links",
-        "private": false
-      },
-      "inputs": [],
-      "proof": {
-        "kind": "file",
-        "path": "plans/bio-drafts/{slug}-sources/sources.md"
-      }
-    },
-    {
-      "id": "scenes",
-      "title": "List the scenes the sources support and choose which to tell",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["sources"],
-      "redo": {
-        "role": "first-writer",
-        "invalidates": [
-          "draft",
-          "fact_check",
-          "edit",
-          "additions",
-          "hidden_page",
-          "language_check",
-          "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
-        ]
-      },
-      "prompt": {
-        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
-        "name": "List the scenes the sources support and choose which to tell",
-        "private": false
+        "name": "Writer prompt v3, given by the coordinator",
+        "private": true
       },
       "inputs": [
         "plans/bio-drafts/{slug}-sources/sources.md"
-      ],
-      "proof": {
-        "kind": "file",
-        "path": "plans/bio-drafts/{slug}/scenes.md"
-      }
-    },
-    {
-      "id": "draft",
-      "title": "Write the first text from the chosen scenes",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["scenes"],
-      "redo": {
-        "role": "first-writer",
-        "invalidates": [
-          "fact_check",
-          "edit",
-          "additions",
-          "hidden_page",
-          "language_check",
-          "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
-        ]
-      },
-      "prompt": {
-        "path": "docs/runbooks/one-page-one-pull-request.md",
-        "name": "Write the first text from the chosen scenes",
-        "private": false
-      },
-      "inputs": [
-        "plans/bio-drafts/{slug}-sources/sources.md",
-        "plans/bio-drafts/{slug}/scenes.md"
       ],
       "proof": {
         "kind": "file",
@@ -129,73 +47,30 @@
       }
     },
     {
-      "id": "fact_check",
-      "title": "Check each sentence against the sources",
+      "id": "rework",
+      "title": "Gemini Neon reads the whole story and writes a free letter. The writer reworks the story from it",
       "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["draft"],
-      "redo": {
-        "role": "first-writer",
-        "invalidates": [
-          "edit",
-          "additions",
-          "hidden_page",
-          "language_check",
-          "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
-        ]
-      },
-      "prompt": {
-        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
-        "name": "Check each sentence against the sources",
-        "private": false
-      },
-      "inputs": [
-        "plans/bio-drafts/{slug}-sources/sources.md",
-        "plans/bio-drafts/{slug}/draft.md"
+      "required_since": "2026-12-31",
+      "needs": [
+        "draft"
       ],
-      "proof": {
-        "kind": "file",
-        "path": "plans/bio-drafts/{slug}/fact-check.md"
-      }
-    },
-    {
-      "id": "edit",
-      "title": "Edit the draft in a different model family and explain the changes",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["fact_check"],
       "redo": {
-        "role": "second-writer",
+        "role": "Gemini Neon and the writer",
         "invalidates": [
-          "additions",
-          "hidden_page",
           "language_check",
           "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
+          "repair",
+          "teacher_read"
         ]
       },
       "prompt": {
-        "path": "docs/runbooks/one-page-one-pull-request.md",
-        "name": "Edit the draft in a different model family and explain the changes",
+        "path": "docs/bio-epic/new-way-orders.md",
+        "name": "Gemini Neon reads the whole story and writes a free letter. The writer reworks the story from it",
         "private": false
       },
       "inputs": [
-        "plans/bio-drafts/{slug}-sources/sources.md",
         "plans/bio-drafts/{slug}/draft.md",
-        "plans/bio-drafts/{slug}/fact-check.md"
+        "plans/bio-drafts/{slug}-sources/sources.md"
       ],
       "proof": {
         "kind": "file",
@@ -203,97 +78,24 @@
       }
     },
     {
-      "id": "additions",
-      "title": "Record each added or changed fact with the exact source passage",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["edit"],
-      "redo": {
-        "role": "second-writer",
-        "invalidates": [
-          "hidden_page",
-          "language_check",
-          "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
-        ]
-      },
-      "prompt": {
-        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
-        "name": "Record each added or changed fact with the exact source passage",
-        "private": false
-      },
-      "inputs": [
-        "plans/bio-drafts/{slug}-sources/sources.md",
-        "plans/bio-drafts/{slug}/draft.md",
-        "plans/bio-drafts/{slug}/changes.md"
-      ],
-      "proof": {
-        "kind": "file",
-        "path": "plans/bio-drafts/{slug}/additions.md"
-      }
-    },
-    {
-      "id": "hidden_page",
-      "title": "Build the hidden life with its announcement and name its phone and desktop pictures in the pull request",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["additions"],
-      "redo": {
-        "role": "second-writer",
-        "invalidates": [
-          "language_check",
-          "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
-        ]
-      },
-      "prompt": {
-        "path": "docs/runbooks/new-page.md",
-        "name": "Build the hidden life with its announcement and name its phone and desktop pictures in the pull request",
-        "private": false
-      },
-      "inputs": [
-        "plans/bio-drafts/{slug}/draft.md",
-        "plans/bio-drafts/{slug}/additions.md"
-      ],
-      "proof": {
-        "kind": "file",
-        "path": "site/src/data/bio/entries/{slug}/entry.json"
-      }
-    },
-    {
       "id": "language_check",
-      "title": "Check the page and announcement against the dictionaries",
+      "title": "Run the word program over the text with VESUM and ULIF",
       "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["hidden_page"],
+      "required_since": "2026-12-31",
+      "needs": [
+        "rework"
+      ],
       "redo": {
-        "role": "second-writer",
+        "role": "writer",
         "invalidates": [
           "source_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
+          "repair",
+          "teacher_read"
         ]
       },
       "prompt": {
-        "path": "docs/runbooks/one-page-one-pull-request.md",
-        "name": "Check the page and announcement against the dictionaries",
+        "path": "docs/runbooks/language-checks.md",
+        "name": "Run the word program over the text with VESUM and ULIF",
         "private": false
       },
       "inputs": [
@@ -306,26 +108,22 @@
     },
     {
       "id": "source_check",
-      "title": "Compare each statement against the opened source, settle findings and recheck corrected sentences",
+      "title": "Two readers from different companies independently compare every sentence and entry with the collection, the Sources corpus and the main reference for the period. Use the translated chronicle for medieval lives and the encyclopedia and academic edition for others.",
       "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["language_check"],
+      "required_since": "2026-12-31",
+      "needs": [
+        "language_check"
+      ],
       "redo": {
-        "role": "two independent checkers from different companies, then the repair editor",
+        "role": "two source readers",
         "invalidates": [
-          "language_check",
-          "teacher_read",
-          "teacher_repairs",
-          "teacher_reread",
-          "final_read",
-          "publish",
-          "version",
-          "live_check"
+          "repair",
+          "teacher_read"
         ]
       },
       "prompt": {
-        "path": "docs/bio-epic/source-check.md",
-        "name": "Compare each statement against the opened source, settle findings and recheck corrected sentences",
+        "path": "docs/bio-epic/new-way-orders.md",
+        "name": "Open the original page for disputed dates, identities, numbers and quotations. Keep findings in the source list and working notes, outside the story.",
         "private": false
       },
       "inputs": [
@@ -335,186 +133,153 @@
       "proof": {
         "kind": "source_check",
         "path": "site/src/data/source-checks/bio/{slug}.json",
-        "min_checkers": 2,
-        "one_checker_until": "2026-12-24T16:00:00Z"
+        "min_checkers": 2
       }
     },
     {
-      "id": "teacher_read",
-      "title": "Gemini Neon, or Claude Opus when Neon wrote or edited the page, reads the finished page with the private tutor text and the plan",
+      "id": "repair",
+      "title": "Before repair, the collector adds each missing passage found by a reader to the collection as a new numbered statement. Make one repair and compare only changed passages again.",
       "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["source_check"],
-      "redo": {
-        "role": "teacher-reader",
-        "invalidates": ["teacher_repairs", "teacher_reread", "final_read", "publish", "version", "live_check"]
-      },
-      "prompt": {
-        "name": "ukrainian-tutor/gemini-gem.md",
-        "sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
-        "private": true
-      },
-      "inputs": [
-        "site/src/data/bio/entries/{slug}/entry.json",
-        "site/src/data/language-checks/bio/{slug}.json",
-        "site/src/data/source-checks/bio/{slug}.json"
+      "required_since": "2026-12-31",
+      "needs": [
+        "source_check"
       ],
-      "proof": {
-        "kind": "teacher_read",
-        "path": "plans/teacher-reads/bio/{slug}.json"
-      }
-    },
-    {
-      "id": "teacher_repairs",
-      "title": "Repair each confirmed point and repeat affected checks, or decline it with evidence",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["teacher_read"],
       "redo": {
-        "role": "page-worker",
-        "invalidates": ["language_check", "source_check", "teacher_reread", "final_read", "publish", "version", "live_check"]
+        "role": "writer and a source reader",
+        "invalidates": [
+          "teacher_read"
+        ]
       },
       "prompt": {
-        "path": "docs/runbooks/new-page.md",
-        "name": "Repair each confirmed point and repeat affected checks, or decline it with evidence",
-        "private": false
-      },
-      "inputs": [
-        "site/src/data/bio/entries/{slug}/entry.json",
-        "plans/teacher-reads/bio/{slug}.json"
-      ],
-      "proof": {
-        "kind": "teacher_read",
-        "path": "plans/teacher-reads/bio/{slug}.json",
-        "require_settled": true
-      }
-    },
-    {
-      "id": "teacher_reread",
-      "title": "The same teacher rereads changed text until every point is settled",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["source_check", "teacher_repairs"],
-      "redo": {
-        "role": "teacher-reader",
-        "invalidates": ["final_read", "publish", "version", "live_check"]
-      },
-      "prompt": {
-        "name": "ukrainian-tutor/gemini-gem.md",
-        "sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
-        "private": true
-      },
-      "inputs": [
-        "site/src/data/bio/entries/{slug}/entry.json",
-        "plans/teacher-reads/bio/{slug}.json"
-      ],
-      "proof": {
-        "kind": "teacher_read",
-        "path": "plans/teacher-reads/bio/{slug}.json",
-        "require_exact_fingerprint": true
-      }
-    },
-    {
-      "id": "final_read",
-      "title": "With the switch and the series entry in the same pull request, an independent Ukrainian reviewer reads the finished page on the exact pushed commit",
-      "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["teacher_reread"],
-      "redo": {
-        "role": "reviewer",
-        "invalidates": ["publish", "version", "live_check"]
-      },
-      "prompt": {
-        "path": "docs/runbooks/new-page.md",
-        "name": "With the switch and the series entry in the same pull request, an independent Ukrainian reviewer reads the finished page on the exact pushed commit",
+        "path": "docs/bio-epic/new-way-orders.md",
+        "name": "Make one repair. Compare only changed passages again. Stop if any sentence still lacks a check",
         "private": false
       },
       "inputs": [
         "site/src/data/bio/entries/{slug}/entry.json",
         "site/src/data/language-checks/bio/{slug}.json",
         "site/src/data/source-checks/bio/{slug}.json",
-        "plans/teacher-reads/bio/{slug}.json"
+        "plans/bio-drafts/{slug}-sources/sources.md"
       ],
       "proof": {
-        "kind": "github_verdict",
-        "profile": "ukrainian"
+        "kind": "file",
+        "path": "site/src/data/source-checks/bio/{slug}.json",
+        "paths": [
+          "plans/bio-drafts/{slug}-sources/sources.md",
+          "plans/bio-drafts/{slug}/scenes.md",
+          "plans/bio-drafts/{slug}/fact-check.md",
+          "plans/bio-drafts/{slug}/additions.md",
+          "plans/teacher-reads/live-checks/bio/{slug}.json"
+        ]
       }
     },
     {
-      "id": "publish",
-      "title": "Land the reviewed pull request, switch and series entry included, with green CI and no open conditions",
+      "id": "teacher_read",
+      "title": "A fresh reader reads the built page once as a learner. Review the exact commit, then publish",
       "required_for_publish": true,
-      "required_since": "2026-12-26",
-      "needs": ["final_read"],
+      "required_since": "2026-12-31",
+      "needs": [
+        "repair"
+      ],
       "redo": {
-        "role": "coordinator or assigned worker",
-        "invalidates": ["version", "live_check"]
+        "role": "fresh reader, independent reviewer and coordinator",
+        "invalidates": []
       },
       "prompt": {
-        "path": "docs/runbooks/new-page.md",
-        "name": "Land the reviewed pull request, switch and series entry included, with green CI and no open conditions",
+        "path": "docs/bio-epic/new-way-orders.md",
+        "name": "A fresh reader reads the built page once as a learner. Review the exact commit, then publish",
         "private": false
       },
       "inputs": [
         "site/src/data/bio/entries/{slug}/entry.json",
-        "plans/teacher-reads/bio/{slug}.json",
-        "site/src/data/bio/series.json"
+        "site/src/data/source-checks/bio/{slug}.json"
       ],
       "proof": {
-        "kind": "json_field",
-        "path": "site/src/data/bio/entries/{slug}/entry.json",
-        "field": "published",
-        "equals": true
-      }
-    },
-    {
-      "id": "version",
-      "title": "Keep the previous edition and calculate the version from the publication proofs",
-      "required_for_publish": false,
-      "required_since": "2026-12-26",
-      "needs": ["publish"],
-      "redo": {
-        "role": "publisher",
-        "invalidates": ["live_check"]
-      },
-      "prompt": {
-        "path": "docs/runbooks/page-versions.md",
-        "name": "Page versions",
-        "private": false
-      },
-      "inputs": [
-        "plans/teacher-reads/bio/{slug}.json"
-      ],
-      "proof": {
-        "kind": "file",
-        "path": "site/page-versions/bio/{slug}/index.json"
-      }
-    },
-    {
-      "id": "live_check",
-      "title": "Check the public page after deployment and record it in a following pull request",
-      "required_for_publish": false,
-      "required_since": "2026-12-26",
-      "needs": ["publish", "version"],
-      "redo": {
-        "role": "coordinator",
-        "invalidates": []
-      },
-      "prompt": {
-        "path": "docs/runbooks/new-page.md",
-        "name": "Check the public page after deployment and record it in a following pull request",
-        "private": false
-      },
-      "inputs": [
-        "/bio/{slug}/"
-      ],
-      "proof": {
-        "kind": "live_check",
-        "path": "plans/teacher-reads/live-checks/bio/{slug}.json",
-        "required_fields": ["page", "url", "checked_at", "fingerprint"]
+        "kind": "teacher_read",
+        "path": "plans/teacher-reads/bio/{slug}.json"
       }
     }
   ],
-  "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14660#issuecomment-8088775530",
-  "removed_steps": []
+  "removed_steps": [
+    {
+      "id": "sources",
+      "reason": "20 packs, at least 923 corrected entries in 19 back-checks. The pack precedes step 1. Without a separate audit, step 4 catches errors only in material used.",
+      "owner_decision": null
+    },
+    {
+      "id": "scenes",
+      "reason": "20 lists, no separate finding count. Step 1 chooses scenes without recording why each was left out.",
+      "owner_decision": null
+    },
+    {
+      "id": "draft",
+      "reason": "20 drafts, no separate finding count. Step 1 keeps the story but loses the separate account of how the writer read each source.",
+      "owner_decision": null
+    },
+    {
+      "id": "fact_check",
+      "reason": "145 marked rows in 16 drafts. No early feedback sentence by sentence. Step 4 compares the reworked text.",
+      "owner_decision": null
+    },
+    {
+      "id": "edit",
+      "reason": "20 edits, at least 2 false facts caught. Step 2 gives the writer a letter but no second author to rebuild weak passages.",
+      "owner_decision": null
+    },
+    {
+      "id": "additions",
+      "reason": "161 corrections or clarifications in 7 summaries. Step 4 checks additions without a separate table of passages.",
+      "owner_decision": null
+    },
+    {
+      "id": "hidden_page",
+      "reason": "At least 3 picture changes in 20 lives. Without separate screen inspections, step 6 must catch cropped evidence on the built page.",
+      "owner_decision": null
+    },
+    {
+      "id": "language_check",
+      "reason": "20 records, no count of findings. Step 3 keeps the program. Step 5 covers changed words without a second full reading.",
+      "owner_decision": null
+    },
+    {
+      "id": "source_check",
+      "reason": "655 and 987 corrections in 20 pairs. Step 4 keeps both readers and opens original pages for disputed facts. Step 5 keeps the first partial check (91 corrections), losing 100 later checks (141 corrections).",
+      "owner_decision": null
+    },
+    {
+      "id": "teacher_read",
+      "reason": "103 first-reading points repaired. Steps 2 and 6 replace readings in parts. The letter can miss an exercise or card.",
+      "owner_decision": null
+    },
+    {
+      "id": "teacher_repairs",
+      "reason": "159 points repaired, 72 before publication. Steps 2 and 5 replace separate decisions on every teaching suggestion.",
+      "owner_decision": null
+    },
+    {
+      "id": "teacher_reread",
+      "reason": "56 later points repaired, 38 before publication. Steps 5 and 6 cover changes without the original reader seeing the repair.",
+      "owner_decision": null
+    },
+    {
+      "id": "final_read",
+      "reason": "5 recorded links, no separate finding count. Step 6 keeps review of the exact commit without an additional verdict on the same text.",
+      "owner_decision": null
+    },
+    {
+      "id": "publish",
+      "reason": "20 switches and series entries, no finding count. Step 6 keeps publication without a separate timestamp.",
+      "owner_decision": null
+    },
+    {
+      "id": "version",
+      "reason": "20 indexes, no finding count. Publication after step 6 still assigns the edition automatically without a separate task.",
+      "owner_decision": null
+    },
+    {
+      "id": "live_check",
+      "reason": "2 receipts, no finding count. The coordinator looks after step 6. There is no separate record of deployment faults.",
+      "owner_decision": null
+    }
+  ]
 }

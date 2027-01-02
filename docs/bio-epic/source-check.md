@@ -5,7 +5,24 @@ present text was compared with the sources, sentence by sentence, by models that
 and that every fault they named was settled. A test in CI holds this. We do it because pages that had
 passed an ordinary review still held 3 to 7 faults in 100 statements.
 
-## Steps for a new page
+## New lives
+
+Use [the six orders](new-way-orders.md). Run the commands below from `site/`.
+For each source reader, take the output of `npm run --silent source:order -- bio/<slug> --all`
+from the line `## The page:` onward. Keep that line and every numbered entry. Put block two
+before it and add the source collection. Each reader also searches the Sources corpus and consults
+the main reference for the period. For medieval lives use the translated chronicle. For other periods
+use the encyclopedia and academic edition. Open the original page for disputed dates, identities,
+numbers and quotations. Record each answer against the same text. If a reader finds a missing passage,
+the collector adds it to the collection as a new numbered statement before the writer makes the repair.
+
+Give both reports to the writer for one repair. Keep findings in the source list and working notes.
+For the changed passages use the same command without `--all` and block three in place of block two.
+Include the old and new words, the finding and the source passage. One reader compares these passages.
+Record the answers as below. The program lists every sentence still without a comparison in its
+current wording and context. Publication stops until that list is empty.
+
+## Commands for lives and history lessons
 
 Run the commands from `site/`. `<page>` is `bio/<slug>` or `hist/<slug>`.
 
@@ -81,7 +98,7 @@ also written a part of them. A checker from another company reads them after 26 
 
 ## The order for the checker
 
-The command puts the sentences of the page under this text. Change the rules here and nowhere else.
+The command puts the sentences under the history instructions below. For a new life use the blocks above.
 
 <!-- order -->
 

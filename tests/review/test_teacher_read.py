@@ -5687,3 +5687,144 @@ def test_text_repair_needs_the_new_fingerprint_on_the_waiting_list(tmp_path: Pat
     tr.waiting_path(tmp_path).write_text(json.dumps({"bio/story": "sha256-v2-b64:" + "A" * 43}), encoding="utf-8")
     faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref=base)
     assert len(faults) == 1 and "learner text changed on a pre-check public page" in faults[0], faults
+
+
+def _chosen_life(root: Path) -> tuple[str, dict[str, str]]:
+    """One collection, the real two-company source record and a single fresh reading."""
+    from scripts.story_checks.page import read_page
+
+    page = "bio/story"
+    workflow = tr.workflow_path_for_page(page, root)
+    workflow.parent.mkdir(parents=True)
+    workflow.write_bytes(tr.workflow_path_for_page(page).read_bytes())
+    pack = root / "plans/bio-drafts/story-sources/sources.md"
+    pack.parent.mkdir(parents=True)
+    pack.write_text("<!-- life: 2 -->\nA letter, page 5.")
+    _init_git_repo(root)
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "Choose the collection")
+    draft = root / "plans/bio-drafts/story"
+    draft.mkdir()
+    (draft / "draft.md").write_text("The letter arrived.")
+    (draft / "changes.md").write_text("## Gemini Neon\nGive the year here.\n## Rework\nThe letter arrived in 1820.")
+    story = _write_bio(root, "story", text="The letter arrived in 1820.", extra={
+        "whats_new": {"published": "2026-12-31T04:00:00Z"},
+    })
+    language = root / f"site/src/data/language-checks/{page}.json"
+    language.parent.mkdir(parents=True)
+    language.write_text(json.dumps({"sha256": read_page(page, root).digest(), "stress": {}, "not in VESUM": {}}))
+    source = root / f"site/src/data/source-checks/{page}.json"
+    source.parent.mkdir(parents=True)
+    source.write_bytes(subprocess.check_output(
+        ["node", "--input-type=module", "-e", """
+            import {addCheck, readerText} from './site/scripts/source-check.mjs';
+            const [name, text] = process.argv.slice(1);
+            const page = JSON.parse(text);
+            const answers = readerText(page).map(({id}) => ({id, verdict:'none'}));
+            let record = {page:name};
+            for (const checker of ['gemini-4-neon', 'gpt-6-2-sol'])
+                record = addCheck(record, {page, answers, checker, wrote:['claude-opus-5-6'], date:'2026-12-31'});
+            console.log(JSON.stringify(record));
+        """, page, story.read_text()], cwd=tr.ROOT, timeout=30,
+    ))
+    times = {step["id"]: f"2026-12-31T05:{i:02d}:00Z" for i, step in enumerate(json.loads(workflow.read_bytes())["steps"])}
+    _, faults = tr.record_reading(
+        page, model="gpt-6.3-astra", writer="claude-opus-5-6", tutor_sha256=VALID_TUTOR_SHA, date_str="2026-12-31",
+        could_count=0, must=[], response=_answer(root, page), root=root, step_timestamps=times,
+    )
+    assert not faults
+    return page, times
+
+
+def test_chosen_life_needs_each_proof_and_no_retired_reading(tmp_path: Path) -> None:
+    """A missing step, a single source reader or a stale word record must stop publication."""
+    page, times = _chosen_life(tmp_path)
+    path = tr.record_path(page, tmp_path)
+    record = json.loads(path.read_bytes())
+
+    def check() -> list[str]:
+        return tr.check_all(root=tmp_path, no_dist=True, base_ref="main")[0]
+
+    assert check() == []
+    for sid in times:
+        remaining = {k: v for k, v in times.items() if k != sid}
+        path.write_text(json.dumps({**record, "step_timestamps": remaining}))
+        assert any(f"missing required step '{sid}'" in f for f in check()), sid
+    path.write_text(json.dumps(record))
+    changes = tmp_path / "plans/bio-drafts/story/changes.md"
+    saved = changes.read_text()
+    changes.write_text("## Rework\nJust the reworked page.")
+    assert any("Gemini Neon's letter" in fault for fault in check())
+    changes.write_text(saved)
+    source = tmp_path / f"site/src/data/source-checks/{page}.json"
+    data = json.loads(source.read_bytes())
+    data["checks"].pop()
+    source.write_text(json.dumps(data))
+    assert any("different companies" in fault for fault in check())
+    language = tmp_path / f"site/src/data/language-checks/{page}.json"
+    language.write_text('{"sha256":"old"}')
+    assert any("word check" in fault for fault in check())
+    fp = record["fingerprint"]
+    with pytest.raises(ValueError, match="unknown workflow step"):
+        tr.step_decision("teacher_reread", page=page, root=tmp_path, fingerprint=fp)
+    assert tr.step_decision("review_of_record", page=page, root=tmp_path, fingerprint=fp,
+                            completed={"teacher_read": (fp, None)}).action == "run"
+
+
+def test_fresh_reading_cannot_clear_a_sentence_changed_after_comparison(tmp_path: Path) -> None:
+    """Even another valid whole-page answer cannot replace a comparison of the new words."""
+    page, times = _chosen_life(tmp_path)
+    story = tr.story_source_path(page, tmp_path)
+    story.write_text(story.read_text().replace("1820", "1821"))
+    _, faults = tr.record_reading(
+        page, model="gpt-6.3-astra", writer="claude-opus-5-6", tutor_sha256=VALID_TUTOR_SHA, date_str="2026-12-31",
+        could_count=0, must=[], response=_answer(tmp_path, page), root=tmp_path, step_timestamps=times,
+    )
+    assert not faults
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert len(faults) == 1 and "changed or moved" in faults[0] and "1821" in faults[0]
+    source = tmp_path / f"site/src/data/source-checks/{page}.json"
+    source.write_bytes(subprocess.check_output(
+        ["node", "--input-type=module", "-e", """
+            import {addCheck, uncompared} from './site/scripts/source-check.mjs';
+            const [page, record] = process.argv.slice(1).map(s => JSON.parse(s));
+            const answers = uncompared(page, record).map(({id}) => ({id, verdict:'none'}));
+            if (answers.length !== 1) throw Error('Expected one changed sentence');
+            console.log(JSON.stringify(addCheck(record, {
+                page, answers, checker:'gemini-4-neon', wrote:['claude-opus-5-6'], date:'2026-12-31'
+            })));
+        """, story.read_text(), source.read_text()], cwd=tr.ROOT, timeout=30,
+    ))
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+
+
+def test_chosen_life_prepares_one_whole_reading_without_the_private_letter_input(tmp_path: Path) -> None:
+    """A fresh reader must get the whole-page order, without the private tutor or the earlier findings."""
+    root = tmp_path / "repo"
+    page, _ = _chosen_life(root)
+    tutor = tmp_path / "tutor"
+    tutor.write_text("Private fixture")
+    dist = root / "site/dist"
+    built = dist / page / "index.html"
+    built.parent.mkdir(parents=True)
+    built.write_text("<main><h1>Story</h1><p>The letter arrived.</p></main>")
+    out = tmp_path / "whole"
+    packet = tr.prepare_reading(page, root=root, tutor_path=tutor, out_dir=out, dist=dist, skip_screenshot=True)
+    assert packet["inputs"] == [str(out / "page.txt")]
+    assert "The letter arrived." in (out / "page.txt").read_text()
+    assert packet["fingerprint"] in Path(packet["brief"]).read_text()
+    assert not (out / "tutor.md").exists()
+    with pytest.raises(ValueError, match="without --parts"):
+        tr.prepare_section_readings(page, root=root, tutor_path=tutor, out_dir=out, dist=dist, skip_screenshot=True)
+
+
+def test_one_repair_allows_only_changed_passages_before_publication(tmp_path: Path) -> None:
+    """An extra whole comparison cannot take the place of checking just the repaired sentence."""
+    page, _ = _chosen_life(tmp_path)
+    source = tmp_path / f"site/src/data/source-checks/{page}.json"
+    record = json.loads(source.read_bytes())
+    original = record["checks"][0]
+    record["checks"].append(original)
+    source.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert any("only changed passages" in f for f in faults)

@@ -162,6 +162,9 @@ def test_orphan_record_cannot_masquerade_as_a_public_edition(tmp_path: Path) -> 
 def test_version_reads_the_published_page_without_becoming_its_own_prerequisite(kind: str, route: str) -> None:
     workflow = json.loads((versions.ROOT / f"plans/workflow/{kind}.json").read_bytes())
     steps = {step["id"]: step for step in workflow["steps"]}
+    if kind == "life":
+        assert "version" not in steps
+        steps = {step["id"]: step for step in versions.teacher.legacy_life_steps()}
     version = steps["version"]
     assert version["needs"] == ["publish"] and version["required_for_publish"] is False
     assert version["proof"] == {"kind": "file", "path": f"site/page-versions/{route}/{{slug}}/index.json"}
@@ -365,6 +368,8 @@ def _published(workflow: dict, head: str = "b" * 40) -> tuple[dict, set[str]]:
     required = {s["id"]: s["proof"]["kind"] for s in workflow["steps"] if s["required_for_publish"]}
     filed = {sid for sid, kind in required.items() if kind in versions.SITE_PROOFS}
     steps = {sid: "proved" for sid in required if sid not in filed}
+    if workflow.get("kind") == "life":
+        steps["final_read"] = "proved"  # The publisher takes this from the review on the pushed head.
     return {"head": head, "steps": steps, "verdict": "proved"}, filed
 
 
@@ -615,7 +620,7 @@ def _catalog(root: Path) -> None:
     _write(root / "site/src/trail-post/shell/StoryReader.astro", "Reader")
 
 
-def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, list[str | None]]:
+def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch, *, legacy: bool = False) -> tuple[Path, list[str | None]]:
     """A public story with a file and a time for each file step, and the publisher's real kind of result."""
     from lu_machinery.api import page_history
 
@@ -626,6 +631,9 @@ def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, li
     _write(versions.teacher.waiting_path(root), "{}")
     source = versions.teacher.workflow_path_for_page(page, root)
     workflow = json.loads(source.read_bytes())
+    if not legacy:
+        _write(root / "plans/bio-drafts/story-sources/sources.md", "<!-- life: 2 -->\nA letter.")
+    workflow = versions.teacher._life_workflow(page, root, workflow)
     _, filed = _published(workflow)
     for step in workflow["steps"]:
         if step["id"] in filed:
@@ -641,7 +649,7 @@ def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, li
         bases.append(base_ref)
         return ([] if base_ref == "origin/main" else ["fault without a trusted base"]), 1
 
-    monkeypatch.setattr(versions.teacher, "validate_record_data", lambda *_: [])
+    monkeypatch.setattr(versions.teacher, "validate_record_data", lambda *_, **kwargs: [])
     monkeypatch.setattr(versions.teacher, "check_all", check_all)
     monkeypatch.setattr(page_history, "read", lambda *_: {"publication": result})
     return source, bases
@@ -720,13 +728,13 @@ def test_release_checks_the_site_against_main_as_ci_does(tmp_path: Path, monkeyp
     assert bases == ["origin/main"]
 
 
-@pytest.mark.parametrize("step", ["sources", "language_check", "publish"])
+@pytest.mark.parametrize("step", ["sources", "draft", "rework", "language_check", "repair", "publish"])
 def test_release_refuses_an_empty_file_or_missing_time_of_a_file_step(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, step: str
 ) -> None:
     """One step of each kind that a life proves with a file: file, language_check and json_field."""
-    source, _ = _proved_story(tmp_path, monkeypatch)
-    workflow = json.loads(source.read_bytes())
+    source, _ = _proved_story(tmp_path, monkeypatch, legacy=step in {"sources", "publish"})
+    workflow = versions.teacher._life_workflow("bio/story", tmp_path, json.loads(source.read_bytes()))
     path = next(s["proof"]["path"] for s in workflow["steps"] if s["id"] == step).replace("{slug}", "story")
     file, saved = tmp_path / path, (tmp_path / path).read_bytes()
     file.write_bytes(b"\n")
@@ -748,7 +756,7 @@ def test_optional_step_keeps_a_proof_but_a_changed_requirement_voids_it(
     source, _ = _proved_story(tmp_path, monkeypatch)
     proved = json.loads(source.read_bytes())
     optional = json.loads(source.read_bytes())
-    optional["steps"].append({**optional["steps"][-1], "id": "later", "needs": ["publish"]})
+    optional["steps"].append({**proved["steps"][-1], "id": "later", "needs": ["teacher_read"], "required_for_publish": False})
     for step in optional["steps"][:-1]:
         if step["required_for_publish"]:
             step["redo"]["invalidates"].append("later")
@@ -757,7 +765,7 @@ def test_optional_step_keeps_a_proof_but_a_changed_requirement_voids_it(
     assert optional["steps"][0].pop("needs") == []
     _write(source, json.dumps(optional))
     assert versions._release(tmp_path, "bio/story")
-    proved["steps"][0]["proof"]["path"] = "plans/bio-drafts/{slug}/draft.md"
+    proved["steps"][0]["proof"]["path"] = "plans/bio-drafts/{slug}/changes.md"
     _write(source, json.dumps(proved))
     with pytest.raises(ValueError, match="different page or proof set"):
         versions._release(tmp_path, "bio/story")
@@ -3076,3 +3084,20 @@ def test_the_source_check_reads_a_text_receipt_as_the_publisher_does() -> None:
     there = {name: publishes(*case) for name, *case in cases}
     assert set(there.values()) == {True, False}
     assert here == there
+
+
+def test_publisher_and_site_keep_the_same_life_proofs_for_restore() -> None:
+    """Missing a source pack or an old receipt makes an exact edition impossible to restore."""
+    from lu_machinery.ops import page_proof
+
+    def read(name: str) -> dict:
+        return json.loads((versions.ROOT / name).read_bytes())
+
+    files, shared = page_proof._story_paths("bio", "story", read)
+    proofs, common = versions._proofs(versions.ROOT, "bio/story")
+    assert set(map(str, proofs)) == files
+    assert set(map(str, common)) == shared
+    for step in versions.teacher.legacy_life_steps():
+        path = step["proof"].get("path")
+        if path and step["id"] != "version" and path.startswith("plans/"):
+            assert path.format(slug="story") in files

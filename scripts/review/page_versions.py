@@ -654,7 +654,14 @@ def publication_proof(
 
     steps = {s["id"]: s for s in workflow["steps"] if s.get("required_for_publish") is True}
     required = set(steps)
-    if not {"teacher_read", "final_read", "publish"} <= required or "version" in required:
+    if page.startswith("bio/") and workflow.get("version") == 2:
+        # The publisher proves final_read from the approval of the exact head.
+        # Committing a verdict or a publication time would move that head.
+        required.add("final_read")
+        mandatory = {"draft", "rework", "language_check", "source_check", "repair", "teacher_read"}
+    else:
+        mandatory = {"teacher_read", "final_read", "publish"}
+    if not mandatory <= required or "version" in required:
         raise ValueError("incomplete or circular publication workflow")
     if not teacher._page_requires_owner_read(page, workflow, rec):
         required.discard("owner_read")
@@ -684,9 +691,9 @@ def _release(root: Path, page: str) -> dict[str, str]:
     from lu_machinery.state_paths import batch_state_dir
 
     source = teacher.workflow_path_for_page(page, root)
-    workflow = _workflow(source.read_bytes())
+    workflow = teacher._life_workflow(page, root, _workflow(source.read_bytes()))
     rec = _json(teacher.record_path(page, root).read_bytes())
-    faults = teacher.validate_record_data(page, rec)
+    faults = teacher.validate_record_data(page, rec, whole_life=teacher.new_life(page, root))
     if faults:
         raise ValueError(faults[0])
     try:
@@ -700,7 +707,10 @@ def _release(root: Path, page: str) -> dict[str, str]:
         digest = actual["files"].get(story)
         if not digest or not blobs[digest].strip():
             raise ValueError("no proof for publish")
-        news = _json(blobs[digest]).get("whats_new")
+        entry = _json(blobs[digest])
+        if page.startswith("bio/") and workflow.get("version") == 2 and entry.get("published") is not True:
+            raise ValueError("the life is still hidden")
+        news = entry.get("whats_new")
         if isinstance(news, dict):
             published = news.get("published")
     proof = publication_proof(
