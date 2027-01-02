@@ -5,14 +5,82 @@ import math
 import re
 import unicodedata
 from collections import defaultdict
+from pathlib import Path
 
 from .contract import Candidate, Citation, digest
-from .errors import require
+from .errors import BuildError, require
 from .snapshot import SnapshotReader
 
 
 def sentence_hash(text: str) -> str:
     return digest(" ".join(unicodedata.normalize("NFC", text).casefold().split()).encode("utf-8"))
+
+
+SPLIT_MANIFEST_SCHEMA = "ua-gec-split-manifest.v1"
+# Every string a committed split manifest may hold matches one of these, so it cannot carry corpus text.
+_SPLIT_LISTS = {
+    "train_authors": r"[0-9a-f]{8}",
+    "dev_authors": r"[0-9a-f]{8}",
+    "test_authors": r"[0-9a-f]{8}",
+    "train_documents": r"[0-9]{4}",
+    "dev_documents": r"[0-9]{4}",
+    "test_documents": r"[0-9]{4}",
+    "dev_hashes": r"[0-9a-f]{64}",
+    "test_hashes": r"[0-9a-f]{64}",
+}
+_SPLIT_UPSTREAM = {
+    "repository": r"https://github\.com/grammarly/ua-gec",
+    "commit": r"[0-9a-f]{40}",
+    "files_sha256": r"[0-9a-f]{64}",
+}
+_SPLIT_DOCUMENTS = ("train_documents", "dev_documents", "test_documents")
+_SPLIT_OVERLAPS = ("test_overlap_positions", "dev_overlap_positions")
+
+
+def _is_count(value: object) -> bool:
+    return type(value) is int and value >= 0
+
+
+def verify_split_manifest(manifest: object) -> dict:
+    """Return a text-free split manifest, or refuse it when a shape or disjointness rule fails."""
+    code = "split_manifest_schema"
+    if not isinstance(manifest, dict):
+        raise BuildError(code)
+    require(set(manifest) == {"schema", "upstream", "counts", "layers", *_SPLIT_LISTS}, code)
+    require(manifest["schema"] == SPLIT_MANIFEST_SCHEMA, code)
+    upstream, counts, layers = manifest["upstream"], manifest["counts"], manifest["layers"]
+    require(isinstance(upstream, dict) and set(upstream) == {"file_count", *_SPLIT_UPSTREAM}, code)
+    require(_is_count(upstream["file_count"]) and upstream["file_count"] > 0, code)
+    for key, pattern in _SPLIT_UPSTREAM.items():
+        require(isinstance(upstream[key], str) and re.fullmatch(pattern, upstream[key]) is not None, code)
+    for key, pattern in _SPLIT_LISTS.items():
+        items = manifest[key]
+        require(isinstance(items, list) and bool(items), code)
+        require(all(isinstance(i, str) and re.fullmatch(pattern, i) is not None for i in items), code)
+        require(items == sorted(set(items)), code)
+    for kind in ("authors", "documents"):
+        for left, right in (("train", "dev"), ("train", "test"), ("dev", "test")):
+            overlap = set(manifest[f"{left}_{kind}"]) & set(manifest[f"{right}_{kind}"])
+            require(not overlap, "split_manifest_overlap")
+    code = "split_manifest_counts"
+    require(isinstance(counts, dict) and set(counts) == {*_SPLIT_LISTS, *_SPLIT_OVERLAPS}, code)
+    require(all(_is_count(value) for value in counts.values()), code)
+    require(all(counts[key] == len(manifest[key]) for key in _SPLIT_LISTS), code)
+    require(isinstance(layers, dict) and set(layers) == {"gec-only", "gec-fluency"}, code)
+    for layer in layers.values():
+        require(isinstance(layer, dict) and set(layer) == {*_SPLIT_DOCUMENTS, *_SPLIT_OVERLAPS}, code)
+        require(all(_is_count(layer[key]) and layer[key] <= counts[key] for key in layer), code)
+        require(all(layer[key] > 0 for key in _SPLIT_DOCUMENTS), code)
+    return manifest
+
+
+def load_split_manifest(path: Path) -> dict:
+    """Read and verify a committed split manifest; an unreadable file is a refusal, never an empty split."""
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise BuildError("split_manifest_unreadable") from error
+    return verify_split_manifest(manifest)
 
 
 class SourceRoles:
@@ -37,6 +105,7 @@ class SourceRoles:
         self.dev_authors: set[str] = set()
         self.dev_documents: set[str] = set()
         self.test_hashes: set[str] = set()
+        self.dev_hashes: set[str] = set()
         self.corpus = corpus
         if corpus:
             self._splits(corpus)
@@ -61,6 +130,10 @@ class SourceRoles:
         for row in rows:
             if str(row[spec["author"]]) in self.dev_authors:
                 self.dev_documents.add(str(row[spec["document"]]))
+        # Only now is the carve-out complete, documents of the other layer included.
+        for row in rows:
+            if str(row[spec["document"]]) in self.dev_documents:
+                self.dev_hashes.add(sentence_hash(row[spec["text"]]))
 
     def check(self, citation: Citation, candidate: Candidate, bindings: set[str]) -> None:
         key = (citation.store, citation.table, citation.source_id)
@@ -86,7 +159,8 @@ class SourceRoles:
             split = row[spec["split"]]
             require(split == "train", "test_source")
             require(str(row[spec["document"]]) not in self.dev_documents, "dev_source")
-            require(sentence_hash(row[spec["text"]]) not in self.test_hashes, "ruler_overlap")
+            sentence = sentence_hash(row[spec["text"]])
+            require(sentence not in self.test_hashes and sentence not in self.dev_hashes, "ruler_overlap")
             if candidate.component in {"C6", "C6a", "C6b"}:
                 edits = row[spec["edits"]]
                 edits = json.loads(edits) if isinstance(edits, str) else edits

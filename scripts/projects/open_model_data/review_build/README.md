@@ -299,7 +299,8 @@ is a word-card projection, not a direct dataset component.
 The component spec's `corpus` mapping supplies `store`, `table`, `split`, `document`,
 `author`, `layer`, `text`. The gate independently scans that corpus, orders whole
 train authors by SHA-256 of `omd-rb1-dev` + author id, and includes authors until
-at least 10% of gec-only train documents are carved out. Test sentence overlap
+at least 10% of gec-only train documents are carved out. A train sentence that
+repeats a test or dev sentence is refused as `ruler_overlap`; the comparison
 uses NFC, casefold and collapsed whitespace, then UTF-8 SHA-256. Both layers
 exclude all documents of carved authors, including fluency-only documents. C6
 UA-GEC citations must be gec-fluency rows with nonempty all-`F/Calque` edits. WP1 supplies the official-reader file-store adapter
