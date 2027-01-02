@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 400">
+<radialGradient id="mist0"><stop stop-color="#ffe9cd" stop-opacity="0.22261451036666563"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="1799" cy="211" rx="311" ry="93" fill="url(#mist0)"/>
+<radialGradient id="mist1"><stop stop-color="#ffe9cd" stop-opacity="0.5227749768640052"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="472" cy="149" rx="478" ry="49" fill="url(#mist1)"/>
+<radialGradient id="mist2"><stop stop-color="#ffe9cd" stop-opacity="0.4677252433479451"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="380" cy="251" rx="424" ry="84" fill="url(#mist2)"/>
+<radialGradient id="mist3"><stop stop-color="#ffe9cd" stop-opacity="0.5469888983907255"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="1301" cy="210" rx="305" ry="77" fill="url(#mist3)"/>
+<radialGradient id="mist4"><stop stop-color="#ffe9cd" stop-opacity="0.21482552805128408"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="1559" cy="178" rx="400" ry="59" fill="url(#mist4)"/>
+<radialGradient id="mist5"><stop stop-color="#ffe9cd" stop-opacity="0.25548180349721794"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="1650" cy="161" rx="252" ry="39" fill="url(#mist5)"/>
+<radialGradient id="mist6"><stop stop-color="#ffe9cd" stop-opacity="0.1912637389818083"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="694" cy="251" rx="253" ry="35" fill="url(#mist6)"/>
+<radialGradient id="mist7"><stop stop-color="#ffe9cd" stop-opacity="0.16736485389491365"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="421" cy="164" rx="437" ry="94" fill="url(#mist7)"/>
+<radialGradient id="mist8"><stop stop-color="#ffe9cd" stop-opacity="0.4224907369274733"/><stop offset="1" stop-color="#ffe9cd" stop-opacity="0"/></radialGradient>
+<ellipse cx="843" cy="236" rx="401" ry="33" fill="url(#mist8)"/>
+</svg>
