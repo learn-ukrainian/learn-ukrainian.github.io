@@ -1,0 +1,67 @@
+.meetup .two, .meetup .prints {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; align-items: center;
+}
+.meetup .two > *, .meetup .beside > * { min-width: 0; }
+.meetup .two { max-width: 42rem; margin-inline: auto; }
+.meetup .prints { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; text-align: center; }
+.meetup .print { border: .27rem solid var(--surface); outline: 2px solid #925334; border-radius: .2rem; }
+.meetup .prints b { display: block; margin-top: .25rem; }
+.meetup .paper-card { margin: .45rem auto; max-width: 26rem; background: white; border: 1px solid var(--rule); border-radius: .65rem; padding: .35rem; }
+.meetup main .paper-card .joined { margin: 0; }
+.meetup .paper-card .joined svg { width: auto; height: 3.25rem; margin: auto; }
+.meetup .captions .paper-card .joined svg { height: min(4.5rem, 14vw); }
+.meetup .blank > div { display: grid; grid-template-columns: 2.5rem 1fr; gap: .65rem; align-items: center; }
+.meetup .blank > div > svg { width: 100%; }
+.meetup .two > div > svg, .meetup .paper-card > svg { display: block; width: 100%; max-height: 5rem; border-radius: .4rem; background: white; }
+.meetup .two > div > strong { display: block; font-size: 1.3rem; text-align: center; }
+.meetup table { width: 100%; border-collapse: collapse; font-size: 1.1rem; }
+.meetup td { border-bottom: 1px solid var(--rule); padding: .35rem; }
+.meetup .prompts { max-width: 29rem; }
+.meetup .prompts .speak-pause { justify-content: space-between; }
+.meetup .stress .print { max-width: 14rem; }
+.meetup .stress p { font-size: 1.22rem; }
+.meetup .stress .choice { background: transparent; padding: 0 .1rem; min-width: 1.8rem; color: #68201c; border-color: #b46518; }
+.meetup .stress .choice[aria-pressed=true] { color: white; background: var(--art-red); }
+.meetup .stress .row { justify-content: space-between; }
+.meetup .stress .choice:hover { outline: 2px solid var(--brick); }
+.meetup .dictation .two > div { align-self: start; }
+.meetup .dictation .two button { padding-inline: .5rem; }
+.meetup .question .prompt .turn { font-weight: normal; }
+.meetup .question .prompt .turn .word { font-size: 1.15rem; }
+.meetup .captions { align-items: start; }
+.meetup .captions .print { margin-inline: auto; max-width: 14rem; }
+.meetup .blends .joins .row { justify-content: center; }
+@media (max-width: 800px) {
+  .meetup header { flex-direction: column; }
+  .meetup .prompts { margin-inline: auto; }
+  .meetup article :is(ul,ol):not(.prints,.cards) { padding-inline-start: 1.45rem; margin-block: .4rem; }
+}
+.meetup :is(h1,h2) { display: flex; align-items: baseline; gap: .28em; }
+.meetup :is(h1,h2) .line, .meetup :is(h1,h2) .fixed { min-width: 0; }
+.meetup .printed { display: flex; align-items: center; gap: .4rem; }
+.meetup .printed .portrait { width: 2.45rem; height: 2.45rem; }
+.meetup .blank [data-handwriting] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem; }
+.meetup .blank [data-handwriting] > div { margin: 0; padding: 0; }
+.meetup .blank [data-handwriting] button { padding: .25rem .4rem; }
+@media (max-width: 520px) {
+  .meetup .prompts > div:first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem .55rem; }
+  .meetup .prompts > div > .pause { grid-column: 1 / -1; }
+  .meetup .prompts .speak-pause { gap: .3rem; justify-content: start; border-bottom: 1px solid var(--rule); }
+  .meetup .prompts .speak-pause .turn { flex: none; }
+  .meetup .prompts .face { font-size: 0; gap: 0; }
+  .meetup .prompts .badge { gap: .2rem; }
+  .meetup .prompts .turn, .meetup .reader .turn { padding-block: .15rem; }
+  .meetup main :is(p,.row,.question,.attempt) { margin-block: .35rem; }
+  .meetup article > section { margin-top: 1.3rem; }
+  .meetup .question .option { padding: .1rem; }
+  .meetup .question .choice { font-size: 1.12rem; }
+}
+
+.meetup .plan { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; align-items: center; }
+.meetup .plan .picture { width: 100%; margin: 0; }
+.meetup .dictation > div:first-child { max-width: 32rem; margin-inline: auto; }
+@media (max-width: 540px) {
+  .meetup .plan { grid-template-columns: 1fr; justify-items: center; }
+  .meetup .plan .picture:first-child { max-height: 23vh; }
+  .meetup .plan .picture:last-child { max-height: 14vh; }
+}
