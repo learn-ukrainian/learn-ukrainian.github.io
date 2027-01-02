@@ -43,14 +43,22 @@ STYLE_RE = re.compile(
 TABLE_TO_SOURCE = {
     "sum20_articles": "sum20", "sum20_mirror_articles": "sum20_slovnyk_mirror", "slovnyk_me_entries": "vts_busel_slovnyk_me",
     "sum20": "sum20", "sum20_mirror": "sum20_slovnyk_mirror", "vts": "vts_busel_slovnyk_me",
-    "textbooks": "textbooks", "literary_texts": "literary_corpus", "tatoeba": "tatoeba", "ulif": "ulif", "frazeolohichnyi_2003": "frazeolohichnyi",
+    "literary_texts": "literary_corpus", "tatoeba": "tatoeba", "ulif": "ulif", "frazeolohichnyi_2003": "frazeolohichnyi",
 }
+# The `textbooks` table holds books under different permissions-register entries, so the book decides the source.
+# A book that matches no pattern is refused. The school and uni- patterns follow review_build/roles.py.
+BOOK_SOURCES = (
+    (re.compile(r"(?:[1-9]|1[01]|10-11)-klas-.+"), "textbooks"),
+    (re.compile(r"uni-.+"), "textbooks_university"),
+    (re.compile(r"(?:anna-ohoiko|owned-(?:oho|ulp|fmu|yak-inozemtsi))-.+|ulp-[1-6]-00-lesson-notes"), "ulp_private"),
+)
 _ALL_SURFACES, _NO_DATASET = ["internal", "site", "dataset"], ["internal", "site"]
 LINEAGE: dict[str, tuple[str, int, list[str]]] = {
     "vesum": ("G-VESUM", 1, _ALL_SURFACES), "ulif": ("G-ULIF", 1, _ALL_SURFACES), "sum20": ("G-ULIF", 1, _ALL_SURFACES),
     "sum20_slovnyk_mirror": ("G-ULIF", 2, _NO_DATASET), "vts_busel_slovnyk_me": ("G-VTS?", 2, _NO_DATASET),
     "pravopys_2019": ("G-PRAVOPYS", 1, _ALL_SURFACES), "frazeolohichnyi": ("G-ULIF", 1, _ALL_SURFACES),
-    "textbooks": ("G-TEXTBOOKS", 2, _ALL_SURFACES), "literary_corpus": ("G-LITERARY", 2, _NO_DATASET),
+    "textbooks": ("G-TEXTBOOKS", 2, _ALL_SURFACES), "textbooks_university": ("G-TEXTBOOKS", 2, _NO_DATASET),
+    "ulp_private": ("G-ULP", 2, _NO_DATASET), "literary_corpus": ("G-LITERARY", 2, _NO_DATASET),
     "tatoeba": ("G-TATOEBA", 2, _NO_DATASET), "course_authored": ("G-PROJECT", 3, _ALL_SURFACES),
 }
 FAMILY_LANE = {"google": "gemini-agy", "openai": "gpt-codex", "anthropic": "claude"}
@@ -135,6 +143,17 @@ def _source_from_evidence(ev: str) -> tuple[str, str]:
     if table in TABLE_TO_SOURCE:
         return TABLE_TO_SOURCE[table], ev
     raise Refusal(f"value_without_source:unknown_evidence:{ev}")
+
+
+def _example_source(table: str, source_file: Any) -> str:
+    """Register source of an example row; a `textbooks` row takes it from its book, never from the table."""
+    if table != "textbooks":
+        require(table in TABLE_TO_SOURCE, "value_without_source:examples")
+        return TABLE_TO_SOURCE[table]
+    source = next((src for pattern, src in BOOK_SOURCES if pattern.fullmatch(str(source_file or ""))), None)
+    if source is None:
+        raise Refusal(f"value_without_source:examples:unregistered_book:{source_file}")
+    return source
 
 
 def _form_display(form: dict[str, Any]) -> str:
@@ -489,7 +508,7 @@ def _to_shared_card_body(
                 else:
                     secs = _opt(partner, "anna_500_cross_check", list)
                     require(bool(secs), "value_without_source:aspect_pair")
-                    p_src, p_loc = "textbooks", f"textbook:anna-ohoiko-500-verbs::section:{secs[0]}"
+                    p_src, p_loc = "ulp_private", f"textbook:anna-ohoiko-500-verbs::section:{secs[0]}"
                 add("card", card_id, "aspect_pair", partner, f"{partner.get('aspect')}:{p_lemma}", p_src, p_loc, mapping={"confidence": "unresolved", "basis": "entry", "note": p_state or "held"})
 
     # 14. Idioms (placed + waiting with exact reason)
@@ -581,13 +600,15 @@ def _to_shared_card_body(
         assert isinstance(ex_text, str)
         if passage:
             p_table, p_id, span = str(passage.get("table") or ""), passage.get("id"), passage.get("span")
-            require(p_table in TABLE_TO_SOURCE and isinstance(p_id, int) and p_id > 0 and isinstance(span, list) and len(span) == 2, "value_without_source:examples")
+            require(isinstance(p_id, int) and p_id > 0 and isinstance(span, list) and len(span) == 2, "value_without_source:examples")
             assert isinstance(span, list)
-            ex_src, ex_loc, ex_snap = TABLE_TO_SOURCE[p_table], f"{p_table}:{p_id} [{span[0]}:{span[1]}]", f"{TABLE_TO_SOURCE[p_table]}@sha256:{str(passage.get('chunk_sha256') or '0' * 16)[:16]}"
+            ex_src, ex_loc = _example_source(p_table, passage.get("source_file")), f"{p_table}:{p_id} [{span[0]}:{span[1]}]"
+            ex_snap = f"{ex_src}@sha256:{str(passage.get('chunk_sha256') or '0' * 16)[:16]}"
         else:
             p_table, ex_loc = str(ex.get("source") or ""), str(ex.get("locator") or "")
-            require(p_table in TABLE_TO_SOURCE and _nonempty(ex_loc), "value_without_source:examples")
-            ex_src, ex_snap = TABLE_TO_SOURCE[p_table], f"{TABLE_TO_SOURCE[p_table]}@sha256:{str(ex.get('source_sha256') or '0' * 16)[:16]}"
+            require(_nonempty(ex_loc), "value_without_source:examples")
+            ex_src = _example_source(p_table, ex.get("source_file"))
+            ex_snap = f"{ex_src}@sha256:{str(ex.get('source_sha256') or '0' * 16)[:16]}"
         ex_ws, rev = local_to_ws.get(ex_local), _opt(ex, "review", dict)
         rm = str(rev.get("reviewer_model") or "")
         rev_obj = {"status": "reviewed" if rev.get("verdict") == "APPROVE" else "none", "lane": FAMILY_LANE.get(MODEL_FAMILIES.get(rm, ""), rm or "unknown"), "record": str(rev.get("id") or "")} if ex.get("state") == "admitted" else {"status": "none"}

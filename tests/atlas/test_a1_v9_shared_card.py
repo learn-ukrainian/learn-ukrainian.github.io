@@ -8,6 +8,7 @@ numbers / missing field outcomes, or uncaught malformed-input errors.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,8 @@ from typing import Any
 import pytest
 from jsonschema import Draft202012Validator
 
+from scripts.atlas import word_card_admission as admission
+from scripts.atlas import word_card_certification as certification
 from scripts.atlas import word_card_fields as fields_mod
 from scripts.atlas.a1_v9 import idioms as a1_idioms
 from scripts.atlas.a1_v9 import sense_identity
@@ -55,7 +58,7 @@ def _base_record(**overrides: Any) -> dict[str, Any]:
         "omitted_variants": [{"plain": "морі", "slot": "s:v_mis", "vesum_form_id": 1011, "reason": "omitted_unverified_variant", "stress": "unresolved:ulif_slot_omitted"}],
         "examples": [
             {"state": "admitted", "sense_id": "s1", "text": ex_text, "attribution": "Підручник, 2 клас", "value_sha256": "d" * 64, "passage": {"table": "textbooks", "id": 42, "chunk_id": "c1", "source_file": "2-klas-ukrmova-2025", "span": [0, len(ex_text)], "chunk_sha256": "e" * 64}, "review": {"id": "rev-1", "reviewer_model": "gpt-6.2-sol", "verdict": "APPROVE"}},
-            {"state": "pending_admission", "sense_id": "s1", "text": "Море шумить.", "reason": "sentence_too_short", "passage": {"table": "textbooks", "id": 43, "span": [0, 12], "chunk_sha256": "f" * 64}, "review": {"state": "pending_admission", "reason": "sentence_too_short"}},
+            {"state": "pending_admission", "sense_id": "s1", "text": "Море шумить.", "reason": "sentence_too_short", "passage": {"table": "textbooks", "id": 43, "source_file": "2-klas-ukrmova-2025", "span": [0, 12], "chunk_sha256": "f" * 64}, "review": {"state": "pending_admission", "reason": "sentence_too_short"}},
         ],
         "meaning_form_link_sha256": "1" * 64,
         "views": {"a1": {"sense_id": "s1", "lesson": 7, "decision": {"source_file": "2026-12-16-approve-1.json", "picked_by": {"model": "gemini-4-neon-high", "family": "google"}, "approved_by": {"model": "gpt-6.2-sol", "family": "openai"}}}},
@@ -63,6 +66,54 @@ def _base_record(**overrides: Any) -> dict[str, Any]:
     }
     rec.update(overrides)
     return rec
+
+
+def _admit(card: dict[str, Any], destination: str) -> admission.Admission:
+    """Admit one uncertified card against the real permissions register."""
+    bound = copy.deepcopy(card)
+    register_sha = hashlib.sha256(certification.PERMISSIONS_REGISTER_PATH.read_bytes()).hexdigest()
+    bound["build"]["inputs"]["R"]["register"] = {"ref": "permissions-register.yaml", "content_sha256": register_sha}
+    return admission.admit([bound], destination=destination, allow_candidates=True)
+
+
+def _book_example(source_file: str | None) -> dict[str, Any]:
+    rec = _base_record()
+    rec["examples"] = rec["examples"][:1]
+    rec["examples"][0]["passage"]["source_file"] = source_file
+    return rec
+
+
+@pytest.mark.parametrize(
+    ("source_file", "source_id", "in_dataset"),
+    [
+        ("2-klas-ukrmova-2025", "textbooks", True),
+        ("10-11-klas-mystectvo-nazarenko-2018", "textbooks", True),
+        ("uni-ukrmova-vlasova-2023", "textbooks_university", False),
+        ("anna-ohoiko-500-verbs", "ulp_private", False),
+        ("anna-ohoiko-1000-words-2nd-ed", "ulp_private", False),
+        ("owned-oho-a1-workbook", "ulp_private", False),
+        ("owned-fmu-1-premium", "ulp_private", False),
+        ("owned-yak-inozemtsi-kozaka-riatuvaly", "ulp_private", False),
+        ("ulp-1-00-lesson-notes", "ulp_private", False),
+    ],
+)
+def test_textbook_example_takes_the_permissions_of_its_book(source_file: str, source_id: str, in_dataset: bool) -> None:
+    """Defect class: a site-only book gains dataset scope because it shares the `textbooks` table."""
+    card = sc.to_shared_card(_book_example(source_file))
+    example = next(a for a in card["assertions"] if a["field"] == "examples")
+    assert example["source_id"] == example["licence_ref"]["register_source_id"] == source_id
+    assert ("dataset" in example["licence_ref"]["appears_in"]) is in_dataset
+    site, dataset = _admit(card, "site"), _admit(card, "dataset")
+    assert site.fields[example["assertion_id"]]["citation"]["source_id"] == source_id
+    assert (example["assertion_id"] in dataset.fields) is in_dataset
+    assert dataset.refusals.get(example["assertion_id"]) == (None if in_dataset else "dataset_scope_absent")
+
+
+@pytest.mark.parametrize("source_file", ["owned-yabluko-advanced", "private-teacher-lessons-a", "12-klas-ukrmova-2030", "", None])
+def test_textbook_example_from_an_unregistered_book_is_refused(source_file: str | None) -> None:
+    """Defect class: an unknown or missing book silently falls back to dataset scope."""
+    with pytest.raises(Refusal, match="value_without_source:examples:unregistered_book"):
+        sc.to_shared_card(_book_example(source_file))
 
 
 def test_noun_preserves_all_evidence_without_dropping_labels_government_unshown_or_waiting_idioms() -> None:
@@ -118,6 +169,9 @@ def test_verb_pair_synthesized_components_structural_absence_and_partner_evidenc
     assert len(ap_asserts) == 2 and any(a.get("mapping", {}).get("confidence") == "unresolved" for a in ap_asserts)
     synth = next(a for a in card["assertions"] if a["field"] == "paradigm" and a["value"]["slot"] == "imperf:futr_analytic:s:1")
     assert synth["producer"]["method"] == "rule" and synth["value"]["forms"][0]["components"] == ["буду", "прилітати"]
+    cross_check = next(a for a in ap_asserts if a["value"]["anna_500_cross_check"])
+    assert cross_check["source_id"] == "ulp_private" and cross_check["licence_ref"]["appears_in"] == ["internal", "site"]
+    assert _admit(card, "dataset").refusals[cross_check["assertion_id"]] == "dataset_scope_absent"
     absent = next(r for r in card["field_outcomes"] if r.get("slot") == "perf:pres:s:1")
     assert absent["reason"] == "does_not_apply" and "slot_reason:perf:pres:s:1:structurally_absent:aspect_ineligible" in absent["evidence_refs"]
 
