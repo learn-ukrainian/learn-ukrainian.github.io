@@ -1569,3 +1569,344 @@ def test_recipe_rejects_machine_view_relabelled_as_training_eligible(tmp_path):
     validator = exporter.validator_for(exporter.PRETRAIN_SCHEMA, schemas=schemas, registry=registry)
     with pytest.raises(exporter.ExportError, match="requires human-authored source text"):
         exporter.validate_view_artifact(view_path=view, view_kind="continued_pretraining", validator=validator)
+
+
+def test_extra_jsonl_short_and_single_token_near_eval_texts_are_excluded_without_metadata_poisoning(
+    tmp_path: Path,
+) -> None:
+    """Defect class: short/low-token explicit eval texts leak from extra JSONL or short metadata poisons exclusions."""
+    short_marker = "0123456789abcde"
+    single_token_48 = "a" * 48
+    single_token_48_near = ("a" * 47) + "b"
+    single_token_32 = "c" * 32
+    metadata_id_48 = "m" * 48
+    metadata_id_48_near = ("m" * 47) + "n"
+    v02_ref_text = "short-v02-ref"
+    derived_rule_text = "derived rule description covering four tokens here"
+    positive_text = "Цей незалежний позитивний запис має вільно пройти експорт."
+
+    extra_jsonl = tmp_path / "extra-eval.jsonl"
+    write_jsonl(
+        extra_jsonl,
+        [
+            {
+                "id": "eval-1",
+                "date": "2026-08-01",
+                "status": "cleared",
+                "lang": "uk",
+                "record_hash": metadata_id_48,
+                "source": short_marker,
+                "target": "short-target-1",
+                "reference": {"reference_id": "ref-0", "text": "short-ref-dict", "status": "ok"},
+                "references": [
+                    "short-ref-str",
+                    {"annotator_index": "1", "target": "short-ref-tgt"},
+                    ["2", v02_ref_text, exporter.sha256_text(v02_ref_text)],
+                ],
+                "provenance": {"source": "UA-GEC", "date": "2026-08-01"},
+                "evidence": [{"source": "vesum", "status": "attested"}],
+                "custom_rule_note": derived_rule_text,
+            },
+            {
+                "case_id": "case-2",
+                "payload": {"source": single_token_48},
+                "expected": {"accepted_texts": [single_token_32], "action": "preserve"},
+            },
+            {
+                "blind_reviewer_view": {"source": "  Mixed\tCase   Text  "},
+            },
+        ],
+    )
+
+    registry = exporter.build_exclusion_registry(
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_artifacts=(extra_jsonl,),
+    )
+
+    # Explicit evaluation texts match at <16 chars, across NFKC/casefold/whitespace normalization,
+    # and via near matching / containment at >=32 chars even with a single token.
+    for value in (
+        short_marker,
+        "0123456789ABCDE",
+        "０１２３４５６７８９ａｂｃｄｅ",
+        "short-target-1",
+        "short-ref-dict",
+        "short-ref-str",
+        "short-ref-tgt",
+        v02_ref_text,
+        "mixed case text",
+    ):
+        match = registry.match(value)
+        assert match.matched is True, f"expected explicit exact match for {value!r}"
+        assert match.method == "exact_normalized"
+
+    near_match = registry.match(single_token_48_near)
+    assert near_match.matched is True
+    assert near_match.method == "character_sequence"
+
+    containment_match = registry.match(f"prefix {single_token_32} suffix")
+    assert containment_match.matched is True
+    assert containment_match.method == "character_containment"
+
+    # Derived-rule policy remains active for long multi-token non-explicit strings.
+    assert registry.match(derived_rule_text).matched is True
+    assert registry.match(derived_rule_text[:-1] + "!").matched is True
+    assert registry.match(metadata_id_48).matched is True
+    assert registry.match(metadata_id_48_near).matched is False
+
+    # Short metadata fields (IDs, dates, statuses, provenance/evidence sources) must not poison exclusions.
+    for metadata_value in (
+        "eval-1",
+        "2026-08-01",
+        "cleared",
+        "uk",
+        "ref-0",
+        "ok",
+        "1",
+        "2",
+        "UA-GEC",
+        "vesum",
+        "attested",
+        "case-2",
+        "preserve",
+    ):
+        assert registry.match(metadata_value).matched is False, f"metadata poisoned registry: {metadata_value!r}"
+
+    # Real exporter end-to-end check: unaffected positive control exports while short forbidden row is blocked.
+    source_path = tmp_path / "source.jsonl"
+    payload_path = tmp_path / "payload.jsonl"
+    output = tmp_path / "pretraining.jsonl"
+    receipt_path = tmp_path / "pretraining.receipt.json"
+    write_jsonl(
+        source_path,
+        [
+            source_record(positive_text, record_id="record.synthetic-001"),
+            source_record(short_marker, record_id="record.synthetic-002"),
+            source_record(single_token_48_near, record_id="record.synthetic-003"),
+        ],
+    )
+    write_jsonl(
+        payload_path,
+        [
+            source_payload(positive_text, payload_id="payload.synthetic-001", record_id="record.synthetic-001"),
+            source_payload(short_marker, payload_id="payload.synthetic-002", record_id="record.synthetic-002"),
+            source_payload(single_token_48_near, payload_id="payload.synthetic-003", record_id="record.synthetic-003"),
+        ],
+    )
+    receipt = exporter.export_pretraining(
+        source_records_path=source_path,
+        payloads_path=payload_path,
+        origin="machine_generated",
+        representation_view="faithful_literary",
+        output=output,
+        receipt_output=receipt_path,
+        allow_test_fixtures=True,
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_evaluation_artifacts=(extra_jsonl,),
+    )
+    exported = read_jsonl(output)
+    assert [row["payload"]["text"] for row in exported] == [positive_text]
+    assert receipt["counts"]["exported_records"] == 1
+    assert receipt["counts"]["excluded_evaluation_contamination_exact_normalized"] == 1
+    assert receipt["counts"]["excluded_evaluation_contamination_character_sequence"] == 1
+    receipt_raw = receipt_path.read_text(encoding="utf-8")
+    assert short_marker not in receipt_raw
+    assert str(tmp_path) not in receipt_raw
+
+
+def test_extra_json_documents_text_line_files_and_structured_rules_respect_explicit_vs_derived_policy(
+    tmp_path: Path,
+) -> None:
+    """Defect class: JSON arrays/manifests and text/extensionless extras miss short/near texts or YAML poisons."""
+    json_list = tmp_path / "list.JSON"
+    json_list.write_text(json.dumps(["short-arr-01", "d" * 48]), encoding="utf-8")
+
+    json_packed = tmp_path / "packed.json"
+    json_packed.write_text(
+        json.dumps(
+            {
+                "record_layouts": {
+                    "item": ["id", "source", "references"],
+                    "reference": ["annotator_index", "target"],
+                },
+                "items": [["itm-1", "short-pack-src", [["0", "short-pack-ref"]]]],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    json_items = tmp_path / "items.json"
+    json_items.write_text(
+        json.dumps(
+            {
+                "status": "draft",
+                "items": [{"id": "row-1", "source": "short-item-src", "date": "2027-01-02"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    json_unknown = tmp_path / "unknown.json"
+    json_unknown.write_text(
+        json.dumps({"code": "abc", "rule_text": "unknown json derived rule with several tokens"}),
+        encoding="utf-8",
+    )
+
+    extensionless = tmp_path / "HELDOUT"
+    extensionless.write_text("short-extless\n\n" + ("e" * 48) + "\n", encoding="utf-8")
+
+    text_lines = tmp_path / "heldout.TXT"
+    text_lines.write_text("short-txt-1\r\nline\u2028kept\r\n", encoding="utf-8")
+
+    yaml_rules = tmp_path / "rules.yaml"
+    yaml_rules.write_text(
+        "version: 1.0\ncategories:\n  - cleared\n  description: derived yaml rule with multiple tokens\n",
+        encoding="utf-8",
+    )
+
+    registry = exporter.build_exclusion_registry(
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_artifacts=(json_list, json_packed, json_items, json_unknown, extensionless, text_lines, yaml_rules),
+    )
+
+    for expected_explicit in (
+        "short-arr-01",
+        "short-pack-src",
+        "short-pack-ref",
+        "short-item-src",
+        "short-extless",
+        "short-txt-1",
+        "line kept",
+    ):
+        assert registry.match(expected_explicit).matched is True, f"missed explicit text {expected_explicit!r}"
+
+    # Single-token near matches from JSON array and extensionless text file.
+    assert registry.match(("d" * 47) + "x").method == "character_sequence"
+    assert registry.match(("e" * 47) + "x").method == "character_sequence"
+
+    # Derived rules from unknown JSON and YAML still match.
+    assert registry.match("unknown json derived rule with several tokens").matched is True
+    assert registry.match("description: derived yaml rule with multiple tokens").matched is True
+
+    # Short metadata / YAML tokens / U+2028 split fragments must not poison exact matching.
+    for non_match in (
+        "itm-1",
+        "row-1",
+        "draft",
+        "2027-01-02",
+        "abc",
+        "categories:",
+        "- cleared",
+        "version: 1.0",
+        "line",
+    ):
+        assert registry.match(non_match).matched is False, f"unexpected poisoning for {non_match!r}"
+
+
+def test_extra_artifact_aliasing_repeated_default_and_unreadable_inputs_fail_closed(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Defect class: path aliasing or repeated defaults duplicate/drop protection, or unreadable extras leak raw errors."""
+    baseline = exporter.build_exclusion_registry(
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_artifacts=(),
+    )
+
+    # Repeated extras and symlink/relative aliases produce one artifact entry and no duplicate near fingerprints.
+    extra = tmp_path / "extra.jsonl"
+    write_jsonl(extra, [{"source": "0123456789abcde"}, {"source": "f" * 48}])
+    symlink_extra = tmp_path / "alias.jsonl"
+    symlink_extra.symlink_to(extra)
+    relative_alias = extra.parent / "." / extra.name
+
+    once = exporter.build_exclusion_registry(
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_artifacts=(extra,),
+    )
+    repeated = exporter.build_exclusion_registry(
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_artifacts=(extra, extra, symlink_extra, relative_alias),
+    )
+    assert repeated.artifacts == once.artifacts
+    assert len(repeated.artifacts) == len(baseline.artifacts) + 1
+    assert len(repeated.near_texts) == len(once.near_texts)
+
+    # Repeating a default artifact (directly or via external symlink alias) must not duplicate receipt entries
+    # and must upgrade a non-manifest default artifact's explicit evaluation texts without losing deduplication.
+    synthetic_default = tmp_path / "synthetic-default.jsonl"
+    write_jsonl(synthetic_default, [{"id": "sd-1", "source": "short-def-extra"}])
+    symlink_synthetic_default = tmp_path / "synthetic-default-link.jsonl"
+    symlink_synthetic_default.symlink_to(synthetic_default)
+    monkeypatch.setattr(
+        exporter,
+        "DEFAULT_EVALUATION_ARTIFACTS",
+        (*exporter.DEFAULT_EVALUATION_ARTIFACTS, synthetic_default),
+    )
+    default_only = exporter.build_exclusion_registry(
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_artifacts=(),
+    )
+    assert default_only.match("short-def-extra").matched is False
+    repeated_default = exporter.build_exclusion_registry(
+        v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+        v02_packet=exporter.DEFAULT_V02_PACKET,
+        extra_artifacts=(exporter.DEFAULT_V011_MANIFEST, synthetic_default, symlink_synthetic_default),
+    )
+    assert repeated_default.artifacts == default_only.artifacts
+    assert repeated_default.match("short-def-extra").matched is True
+    assert repeated_default.match("sd-1").matched is False
+
+    # Missing, directory, broken symlink, symlink loop, unreadable permissions, invalid UTF-8,
+    # and malformed JSON/JSONL all fail closed with ExportError.
+    broken_link = tmp_path / "broken.jsonl"
+    broken_link.symlink_to(tmp_path / "does-not-exist.jsonl")
+    loop_a = tmp_path / "loop_a.jsonl"
+    loop_b = tmp_path / "loop_b.jsonl"
+    loop_a.symlink_to(loop_b)
+    loop_b.symlink_to(loop_a)
+    bad_utf8_txt = tmp_path / "bad.txt"
+    bad_utf8_txt.write_bytes(b"\xff\xfe\x00")
+    bad_utf8_json = tmp_path / "bad.json"
+    bad_utf8_json.write_bytes(b"\xff\xfe")
+    bad_utf8_jsonl = tmp_path / "bad.jsonl"
+    bad_utf8_jsonl.write_bytes(b"\xff\xfe\n")
+    bad_json = tmp_path / "malformed.json"
+    bad_json.write_text("{not-json", encoding="utf-8")
+    bad_jsonl = tmp_path / "malformed.jsonl"
+    bad_jsonl.write_text('["not-an-object"]\n', encoding="utf-8")
+    unreadable = tmp_path / "unreadable.jsonl"
+    write_jsonl(unreadable, [{"source": "0123456789abcde"}])
+    unreadable.chmod(0o000)
+
+    bad_paths: list[Path] = [
+        tmp_path / "missing.jsonl",
+        tmp_path,
+        broken_link,
+        loop_a,
+        bad_utf8_txt,
+        bad_utf8_json,
+        bad_utf8_jsonl,
+        bad_json,
+        bad_jsonl,
+    ]
+    if exporter.os.geteuid() != 0:
+        bad_paths.append(unreadable)
+
+    try:
+        for bad_path in bad_paths:
+            with pytest.raises(exporter.ExportError):
+                exporter.build_exclusion_registry(
+                    v011_manifest=exporter.DEFAULT_V011_MANIFEST,
+                    v02_packet=exporter.DEFAULT_V02_PACKET,
+                    extra_artifacts=(bad_path,),
+                )
+    finally:
+        unreadable.chmod(0o600)

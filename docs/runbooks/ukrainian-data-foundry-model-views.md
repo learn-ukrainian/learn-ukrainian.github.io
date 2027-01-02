@@ -50,7 +50,7 @@ a model, or run training.
 
 The first real production instantiation used the operator-accepted Ukrainian
 Wikipedia continued-pretraining family. It is historical v1 evidence only:
-#6958 freezes Wikipedia Foundry views out of teaching, gold, and training.
+issue #6958 freezes Wikipedia Foundry views out of teaching, gold, and training.
 It is not a current program limit or an active eligible view. The later #6248 usability decision approves the
 retained literary, textbook, historical, and external-article corpus for local
 model learning after required preprocessing. #6171 must still separate that
@@ -200,12 +200,72 @@ Every non-evaluation invocation rebuilds an in-memory exclusion registry from:
 - `evalset_v1.jsonl`;
 - v0.1.1 item-level evidence;
 - scoring dispositions;
-- the evaluation taxonomy; and
-- the frozen minimal-edit prompt.
+- the evaluation taxonomy;
+- the frozen minimal-edit prompt; and
+- the frozen broad open-weight evaluation cases (`ua_open_weight_eval/v0.1.0/cases.jsonl`).
 
-Additional evaluation-only or derived-rule artifacts may be supplied with a
-repeatable `--extra-evaluation-artifact` argument. Missing or unreadable
-artifacts fail closed.
+Additional evaluation-only or derived-rule artifacts may be supplied with the
+repeatable `--extra-evaluation-artifact` flag (also exposed as
+`--evaluation-artifact` on `foundry_cli.py prepare`, which builds the same
+registry). Missing, non-file, unreadable, symlink-loop, invalid UTF-8, or
+malformed JSON/JSONL artifacts fail closed. Repeated paths, relative aliases,
+symlinks resolving to the same file, and repeated default artifacts are
+deduplicated by canonical resolved path in the content-blind receipt's
+`artifacts` list; repeating a non-manifest default artifact as an extra also
+applies explicit evaluation-text extraction to its recognized fields without
+duplicating its receipt entry.
+
+User-supplied extra artifacts separate explicit evaluation texts from derived
+rules so short or low-token evaluation items are blocked without letting short
+metadata poison the registry:
+
+- **JSON and JSONL (`.json`, `.jsonl`, case-insensitive):** explicit evaluation
+  texts receive normalized exact hashes at every nonempty length and
+  containment/near-duplicate indexing from 32 normalized characters even with
+  fewer than three tokens. Recognized explicit fields on top-level records (and
+  inside `payload`, `blind_reviewer_view`, `expected`, top-level JSON arrays,
+  top-level record lists `items`, `cases`, `records`, `examples`, `rows`,
+  `entries`, `samples`, `data`, `evaluation_items`, `evaluation_records`, or
+  v0.1.1-style packed `record_layouts` + `items`) are:
+  - single-string fields: `source`, `source_text`, `text`, `original_text`,
+    `input_text`, `target`, `target_text`, `reference`, `reference_text`,
+    `expected_text` (non-string values such as metadata `source` objects are
+    not treated as explicit texts);
+  - list fields: `references`, `reference_texts`, `targets`, `target_texts`,
+    `accepted_texts`, `expected_texts`, `texts` (covering string elements,
+    reference/target objects' `text`/`target`/`target_text`/`reference`/
+    `reference_text` fields, and hash-verified v0.2 `[id, text, sha256]`
+    reference tuples); and
+  - top-level JSON strings or JSON arrays of strings.
+  All other JSON/JSONL strings (such as IDs, dates, status flags, hashes,
+  `provenance`/`evidence` sub-objects, and unknown schemas) follow the separate
+  derived-rule thresholds (exact hash at `>= 16` normalized characters;
+  near-duplicate indexing at `>= 32` normalized characters and `>= 3` tokens).
+- **Plain text and line files (`.txt`, `.text`, `.lines`, or extensionless
+  files such as `HELDOUT`, case-insensitive):** every non-blank line (split on
+  ASCII `\r\n`, `\n`, `\r`, keeping Unicode line separators inside a line) plus
+  the full file text when multi-line receives explicit evaluation-text
+  protection.
+- **Other file extensions (for example `.yaml`, `.yml`, `.md`, `.csv`, `.tsv`,
+  or unknown suffixes):** read as UTF-8 text and lines under the separate
+  derived-rule thresholds so configuration keys, headers, and short syntax
+  tokens do not poison exact matching.
+
+Remaining limits of the frozen `foundry-eval-exclusion-v2` matching algorithm
+still apply unchanged:
+
+- Near-duplicate and containment matching start at 32 normalized characters and
+  the `0.90` threshold; shorter explicit texts receive exact normalized
+  matching only.
+- Custom JSON key names outside the documented fields above and non-text
+  structured extensions remain on the derived-rule thresholds; project explicit
+  short or low-token evaluation texts into recognized JSON/JSONL fields or a
+  plain text/line file when full explicit protection is required.
+- Default-only invocations (`extra_artifacts=()`) preserve the existing default
+  exclusion sets and fingerprint counts; new runs supplying extra artifacts
+  with short or low-token explicit texts will record higher `exact_fingerprints`
+  and `near_fingerprints` counts in content-blind receipts while preserving the
+  `model_view_export_receipt_v1` schema.
 
 The frozen algorithm combines normalized exact hashes, 32-character
 containment, character-sequence comparison, and three-token shingle Jaccard at
