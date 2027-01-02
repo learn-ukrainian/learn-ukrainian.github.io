@@ -2259,3 +2259,74 @@ sources:
     route: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues
     scope: The A1 example and the matching Ukrlib corpus record.
   open_questions: []
+- id: tatoeba
+  permission_status: open-licence
+  permission_note: Rule 5 of 2026-12-16 for the A1 word cards (#11943) allows Tatoeba sentences on them. The CTO seat
+    approved this entry on 2027-01-02 for internal and site use (#15281). Dataset use is not approved.
+  name: Tatoeba — selected Ukrainian sentences
+  organisation: Tatoeba Association (non-profit, registered in France); each sentence is licensed by its contributor.
+  role: Example sentence on an A1 word card when no book example is approved for the chosen meaning. Two independent
+    readers choose the sentence.
+  usage_restriction: Internal and site use only, never the dataset export. A card takes only whole, unchanged sentences
+    under CC BY 2.0 FR, by contributors who declare Ukrainian as their native language, with a fully known chain of
+    translation that has no Russian sentence (checked_tatoeba in scripts/atlas/a1_v9/sources.py). Audio is not used.
+  fields_used:
+  - example_sentence
+  appears_in:
+  - internal
+  - site
+  appears_note: The A1 card decisions in registry/atlas/a1-v9/decisions/ hold 65 Tatoeba example picks (counted
+    2027-01-02). The committed site card file has none yet; they can appear with the next site export. The word-card
+    source ID is tatoeba (lineage G-TATOEBA, tier 2).
+  stored_in:
+  - registry/atlas/a1-v9/tatoeba.jsonl (117 sentences with number, contributor, licence and chain of translation)
+  - registry/atlas/a1-v9/decisions/ (text of the picked sentences)
+  - docs/atlas/tatoeba-cloze-sample.json (30-row review sample of the practice generator, not learner-facing)
+  provenance:
+    urls:
+    - https://tatoeba.org/
+    - https://downloads.tatoeba.org/exports/
+    retrieved: null
+    retrieved_evidence: Retrieval date of the selected sentences not recorded. The file was added in f94c174db5
+      (2026-12-17) and last extended in fc460178ed (2027-01-01). The pull request for its first 79 rows (#15302) reports
+      that they match the December 26 export byte for byte; no export date is recorded for the 38 rows added later. The
+      cloze sample comes from exports downloaded 2026-06-26 (docs/atlas/tatoeba-cloze-yield-report.md).
+  terms:
+    found: true
+    licence:
+      name: CC BY 2.0 FR
+      spdx: null
+      verbatim_quote: tatoeba_terms_licence
+    conditions:
+      share_alike: false
+      non_commercial: false
+      other:
+      - Name the contributor of the sentence and link the licence, https://creativecommons.org/licenses/by/2.0/fr/.
+      - SPDX has no identifier for the French version of CC BY 2.0, so spdx is null.
+      - Tatoeba offers some sentences under CC0 1.0 and audio under separate licences; we use neither.
+    quotes:
+    - id: tatoeba_terms_licence
+      quote: Tatoeba's technical infrastructure uses the default Creative Commons Attribution 2.0 France license (CC-BY
+        2.0 FR) for the use of textual sentences.
+      url: https://tatoeba.org/en/terms_of_use
+      read_on: '2027-01-02'
+    - id: tatoeba_terms_attribution
+      quote: That is, using, reusing, modifying and distributing the sentence is only allowed if the name of the author
+        is cited.
+      url: https://tatoeba.org/en/terms_of_use
+      read_on: '2027-01-02'
+    - id: tatoeba_downloads_licence
+      quote: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
+      url: https://tatoeba.org/en/downloads
+      read_on: '2027-01-02'
+    searched: []
+  citation:
+    form: Tatoeba, речення <number>, <contributor>, CC BY 2.0 FR, with links to the sentence page and the licence.
+    shown_label: Tatoeba, речення <number>, <contributor>, CC BY 2.0 FR — scripts/atlas/a1_v9/examples.py attribution
+  removal:
+    route: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues
+    scope: The A1 card examples with this source's label and the stored copies listed in stored_in (deleted only with
+      the operator's authorisation).
+  open_questions:
+  - All 117 stored sentences are translations. Each row records its Ukrainian contributor and the numbers and languages
+    of the sentences it was translated from, but not the contributors of those sentences.
