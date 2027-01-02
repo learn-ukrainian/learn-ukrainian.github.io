@@ -20,7 +20,6 @@ from lu_machinery.review.reviewer_resolver import (
     AMBIGUOUS_AUTHOR_FAMILY,
     CONFLICTING_AUTHOR_FAMILY,
     CURSOR_AUTO_UNION_FAMILY,
-    OPENAI_FRONTIER,
     REVIEW_CANDIDATES,
     REVIEW_LADDERS,
     UNKNOWN_AUTHOR_FAMILY,
@@ -59,6 +58,23 @@ def _claude_authority_seat(transport: str):
 
 CLAUDE_REVIEWER = _claude_authority_seat("native_claude")
 OPUS = CLAUDE_REVIEWER.name
+# The release's OpenAI reviewer, one seat per Codex account; releases name different models for it (machinery #4322).
+OPENAI_SEATS = {
+    candidate.quota_bucket: candidate for candidate in REVIEW_CANDIDATES.values() if candidate.family == "openai"
+}
+OPENAI_FRONTIER = OPENAI_SEATS["codex:a"]
+# Explicit ladders for tests of one gate: which seat a release puts first is catalog policy, which machinery's own
+# test_packaged_review_selection_by_profile_risk_and_author proves.
+NEON_RUNG = tuple(c for c in REVIEW_CANDIDATES.values() if c.family == "google" and c.route == "agy")
+CODEX_RUNG = (OPENAI_SEATS["codex:b"], OPENAI_FRONTIER)
+OPUS_FIRST = ((CLAUDE_REVIEWER,), NEON_RUNG)
+OPENAI_FIRST = ((OPENAI_FRONTIER,), (CLAUDE_REVIEWER,), NEON_RUNG)
+# Older releases let a catalog entry bar a seat by author family; synthetic seats drop that bar where it exists.
+NO_AUTHOR_EXCLUSIONS = (
+    {"excluded_profile_author_families": frozenset()}
+    if hasattr(OPENAI_FRONTIER, "excluded_profile_author_families")
+    else {}
+)
 # Releases before machinery #3249 also offer the Claude reviewer through AGY; later ones do not, because AGY lists
 # no Opus 5.6.
 CLAUDE_AGY_SEATS = tuple(
@@ -103,7 +119,7 @@ def test_explicit_red_team_allows_same_family_without_changing_default(candidate
 @pytest.mark.parametrize(
     "candidate,author,reason",
     [
-        (OPENAI_FRONTIER, "gpt-6.2-sol", "RED_TEAM_REFUSED: reviewer model equals a branch author model"),
+        (OPENAI_FRONTIER, OPENAI_FRONTIER.concrete_model, "RED_TEAM_REFUSED: reviewer model equals a branch author model"),
         (
             PRACTICAL_CLAUDE,
             "cursor:auto",
@@ -147,7 +163,7 @@ def practical_astra(monkeypatch):
 @pytest.mark.parametrize("profile", ["code", "infra"])
 @pytest.mark.parametrize("entrypoint", ["evaluate", "pin", "custom_ladder"])
 def test_missing_critical_review_role_is_excluded(monkeypatch, profile, entrypoint):
-    candidate = replace(REVIEW_CANDIDATES["openai_frontier"], model_roles=frozenset({"strong_review"}))
+    candidate = replace(OPENAI_FRONTIER, model_roles=frozenset({"strong_review"}))
     inputs = ResolverInputs(author_model="claude-opus-5-5", review_profile=profile, risk="critical", claude_account=HOST_ACCOUNT)
     reason = f"missing required review role suitability: {profile}/critical catalog suitability"
 
@@ -212,10 +228,10 @@ def test_family_resolution_across_model_and_harness_aliases():
 @pytest.mark.parametrize(
     "author,alias,family,independent",
     [
-        ("claude-opus-5-5", "claude-opus-5-5-agy", "anthropic", "gpt-6.2-sol"),
-        ("claude-opus-5-5", "agy:claude-opus-5-5", "anthropic", "gpt-6.2-sol"),
-        ("claude-opus-5-5", "antigravity:claude-opus-5-5", "anthropic", "gpt-6.2-sol"),
-        ("claude-opus-5-5", "AGY/CLAUDE-OPUS-5-5[1m]", "anthropic", "gpt-6.2-sol"),
+        ("claude-opus-5-5", "claude-opus-5-5-agy", "anthropic", OPENAI_FRONTIER.name),
+        ("claude-opus-5-5", "agy:claude-opus-5-5", "anthropic", OPENAI_FRONTIER.name),
+        ("claude-opus-5-5", "antigravity:claude-opus-5-5", "anthropic", OPENAI_FRONTIER.name),
+        ("claude-opus-5-5", "AGY/CLAUDE-OPUS-5-5[1m]", "anthropic", OPENAI_FRONTIER.name),
         ("gpt-6.2-sol", "agy:gpt-6.2-sol", "openai", OPUS),
         ("gpt-6.2-sol", "gpt-6.2-sol-antigravity", "openai", OPUS),
         ("gpt-6.2-sol", "ANTIGRAVITY:GPT-6.2-SOL[1m]", "openai", OPUS),
@@ -291,8 +307,7 @@ def test_agy_author_alias_keeps_every_same_family_seat_out_of_formal_review(
         assert observed == expected, candidate.name
         if candidate.family == family:
             assert observed.status in {"excluded", "advisory_only"}, candidate.name
-    positive = next(candidate for candidate in REVIEW_CANDIDATES.values() if candidate.concrete_model == independent)
-    positive_result = evaluate_candidate(positive, decorated)
+    positive_result = evaluate_candidate(REVIEW_CANDIDATES[independent], decorated)
     assert positive_result.status == "eligible"
     assert positive_result.capacity.remaining_pct == 90.0
     assert positive_result.capacity.freshness == "fresh"
@@ -402,8 +417,8 @@ def test_cursor_as_reviewer_excluded_against_xai_and_moonshot_authors():
     )
     grok = REVIEW_CANDIDATES[GROK_REVIEWER]
     if NATIVE_GROK:
-        # Exercise author eligibility with the native seat's catalog switch on.
-        grok = replace(grok, formal_review_eligible=True, formal_review_exclusion_reason="")
+        # Exercise author eligibility on an open xAI seat: a release may close the catalog's own Grok model.
+        grok = replace(OPENAI_FRONTIER, name="synthetic-xai", family="xai", **NO_AUTHOR_EXCLUSIONS)
     for author in ("grok-4.6", "grok-4.7", "cursor:grok-4.7-high"):
         result = evaluate_candidate(grok, ResolverInputs(author_model=author, claude_account=HOST_ACCOUNT))
         assert result.status == "excluded", (author, result.reason)
@@ -437,15 +452,6 @@ def test_invalid_or_conflicting_author_identity_fails_closed():
         assert resolution.selected is None
         assert resolution.trace == ()
         assert resolution.fail_closed_reason
-
-
-def test_critical_uses_authority_while_routine_uses_practical_defaults():
-    # #9394: OpenAI author gets Opus at critical; #9538: high is Opus too. lu-machinery 0.1.84
-    # (REVIEW-ROTATION-GROK-1127): Opus is in the rotation group at medium and low too, so the
-    # OpenAI author gets Opus at every risk.
-    for risk in ("critical", "high", "medium", "low"):
-        resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk=risk, claude_account=HOST_ACCOUNT))
-        assert resolution.selected.name == OPUS, risk
 
 
 @pytest.mark.parametrize("author_model", ("gpt-6.2-sol", "grok-4.7"))
@@ -496,7 +502,8 @@ def test_opus_keeps_native_claude_when_native_health_is_degraded():
             author_model="gpt-5.6-terra",
             risk="critical",
             routing_snapshot={"claude": "degraded", "cursor": "healthy"}, claude_account=HOST_ACCOUNT,
-        )
+        ),
+        ladder=OPUS_FIRST,
     )
 
     assert resolution.selected.name == OPUS
@@ -504,9 +511,9 @@ def test_opus_keeps_native_claude_when_native_health_is_degraded():
     assert resolution.selected.health == "degraded"
 
 
-def test_medium_risk_uses_the_rotation_and_omits_retired_pool():
+def test_medium_risk_ladder_omits_retired_pool():
     resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk="medium", claude_account=HOST_ACCOUNT))
-    assert resolution.selected.name == OPUS
+    assert resolution.selected is not None
     assert "pool" not in {entry.name for entry in resolution.trace}
 
 
@@ -532,7 +539,8 @@ def test_codexbar_unavailable_status_fail_open_does_not_ban_lane():
                     "muse": {"status": "unhealthy"},
                 }
             }, claude_account=HOST_ACCOUNT,
-        )
+        ),
+        ladder=OPUS_FIRST,
     )
     assert resolution.selected is not None
     assert resolution.selected.name == OPUS
@@ -545,13 +553,13 @@ def test_unhealthy_route_is_unavailable_and_falls_to_the_next_quality_tier():
             author_model="grok-4.7",
             risk="medium",
             routing_snapshot={"codex": "unhealthy", "cursor": "healthy", "muse": "unhealthy"}, claude_account=HOST_ACCOUNT,
-        )
+        ),
+        ladder=OPENAI_FIRST,
     )
-    # Rotation group (lu-machinery 0.1.84): Sol unhealthy, so Opus is next (Claude healthy by default).
     assert resolution.selected.name == OPUS
-    terra = next(entry for entry in resolution.trace if entry.name == "openai_frontier")
-    assert terra.status == "excluded"
-    assert "unhealthy" in terra.reason
+    codex = next(entry for entry in resolution.trace if entry.name == OPENAI_FRONTIER.name)
+    assert codex.status == "excluded"
+    assert "unhealthy" in codex.reason
 
 
 def test_real_routing_budget_payload_is_normalized_without_crashing():
@@ -564,7 +572,8 @@ def test_real_routing_budget_payload_is_normalized_without_crashing():
             "muse": {"status": "unhealthy", "health": {"healthy": False}},
         },
     }
-    resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk="medium", routing_snapshot=snapshot, claude_account=HOST_ACCOUNT))
+    inputs = ResolverInputs(author_model="codex", risk="medium", routing_snapshot=snapshot, claude_account=HOST_ACCOUNT)
+    resolution = resolve_reviewer(inputs, ladder=OPUS_FIRST)
     assert resolution.selected.name == OPUS
     assert resolution.selected.health == "healthy"
     assert resolution.selected.capacity.freshness == credit_lane.UNKNOWN
@@ -604,10 +613,11 @@ def test_gemini_code_review_refuses_forged_endpoint_in_ladder_and_pin(monkeypatc
 def test_health_statuses_are_case_normalized_and_unsupported_values_fail_closed():
     unhealthy = resolve_reviewer(
         ResolverInputs(
-            author_model="codex",
+            author_model="grok-4.7",
             risk="medium",
-            routing_snapshot={"agy": "UNHEALTHY", "grok": "healthy", "muse": "unhealthy"}, claude_account=HOST_ACCOUNT,
-        )
+            routing_snapshot={"codex": "UNHEALTHY", "grok": "healthy", "muse": "unhealthy"}, claude_account=HOST_ACCOUNT,
+        ),
+        ladder=OPENAI_FIRST,
     )
     assert unhealthy.selected.name == OPUS
 
@@ -628,20 +638,24 @@ def test_pre_launch_is_healthy_and_unknown_is_fail_open():
         ResolverInputs(
             author_model="codex",
             risk="medium",
-            routing_snapshot={"agy": "pre_launch", "grok": "near_cap", "muse": "unhealthy"}, claude_account=HOST_ACCOUNT,
-        )
+            routing_snapshot={"claude": "pre_launch", "grok": "near_cap", "muse": "unhealthy"}, claude_account=HOST_ACCOUNT,
+        ),
+        ladder=OPUS_FIRST,
     )
     assert pre_launch.selected.name == OPUS
-    assert pre_launch.selected.health is None
+    assert pre_launch.selected.health == "healthy"
 
     unknown = resolve_reviewer(
         ResolverInputs(
             author_model="codex",
             risk="medium",
-            routing_snapshot={"agy": "unknown", "grok": "unknown"}, claude_account=HOST_ACCOUNT,
-        )
+            routing_snapshot={"claude": "unknown", "grok": "unknown"}, claude_account=HOST_ACCOUNT,
+        ),
+        ladder=OPUS_FIRST,
     )
-    missing = resolve_reviewer(ResolverInputs(author_model="codex", risk="medium", claude_account=HOST_ACCOUNT))
+    missing = resolve_reviewer(
+        ResolverInputs(author_model="codex", risk="medium", claude_account=HOST_ACCOUNT), ladder=OPUS_FIRST
+    )
     assert unknown.selected.name == missing.selected.name == OPUS
     assert unknown.substitution_note is None
 
@@ -655,13 +669,14 @@ def test_near_cap_receives_no_new_automatic_assignment_and_uses_eligible_fallbac
                 "agents": {"codex": {"status": "near_cap", "remaining_pct": 5}, "cursor": {"status": "healthy"}, "muse": {"status": "unhealthy"}},
                 "diagnostics": {"stale": False},
             }, claude_account=HOST_ACCOUNT,
-        )
+        ),
+        ladder=OPENAI_FIRST,
     )
     assert resolution.selected is not None
-    assert resolution.selected.name == "openai_frontier"
-    terra = next(item for item in resolution.trace if item.name == "openai_frontier")
-    assert terra.status == "selected"
-    assert terra.capacity.near_cap
+    assert resolution.selected.name == OPENAI_FRONTIER.name
+    codex = next(item for item in resolution.trace if item.name == OPENAI_FRONTIER.name)
+    assert codex.status == "selected"
+    assert codex.capacity.near_cap
 
 
 
@@ -852,8 +867,12 @@ def test_load_capacity_headroom_and_freshness_balance_only_within_best_tier(prac
 
 def test_kimi_never_receives_automatic_review_load():
     """Kimi seats admit web, UI and backend coding only: no Kimi candidate is ever evaluated or selected."""
-    counts = {"openai_frontier": 0}
-    assigned_bytes = {"codex:a": 0, "kimi": 0}
+    # The catalog's own ladder: its first choice must stay the same however much work that seat already has.
+    first = resolve_reviewer(
+        ResolverInputs(author_model="claude", risk="high", requested_role="standard_review", claude_account=HOST_ACCOUNT)
+    ).selected
+    assert first is not None
+    assigned_bytes = {first.quota_bucket: 0, "kimi": 0}
 
     for index in range(20):
         runtime_state = {
@@ -877,13 +896,11 @@ def test_kimi_never_receives_automatic_review_load():
         )
         selected = resolution.selected
         assert selected is not None
-        assert selected.name == "openai_frontier"
-        counts[selected.name] += 1
+        assert selected.name == first.name
         assigned_bytes[selected.quota_bucket] += 1_000
-        assert not [item for item in resolution.trace if item.quota_bucket == "kimi"]
+        assert not [item for item in resolution.trace if item.route in {"kimi", "kimicc"} or item.family == "moonshot"]
 
-    assert counts == {"openai_frontier": 20}
-    assert assigned_bytes == {"codex:a": 20_000, "kimi": 0}
+    assert assigned_bytes == {first.quota_bucket: 20_000, "kimi": 0}
 
 
 def test_weaker_idle_or_cheaper_route_never_beats_the_best_suitable_quality_tier(practical_astra, monkeypatch):
@@ -953,8 +970,8 @@ def test_dispatch_capacity_exclusions_do_not_change_normal_resolver_selection():
         "review_capacity_exclusions": {OPENAI_FRONTIER.name: "weekly deficit"},
     }
     inputs = ResolverInputs(author_model="grok-4.7", risk="critical", routing_snapshot=snapshot, claude_account=HOST_ACCOUNT)
-    assert resolve_reviewer(inputs).selected.name == OPENAI_FRONTIER.name
-    exhausted = resolve_reviewer(inputs, excluded_quota_buckets=frozenset({"claude"}))
+    assert resolve_reviewer(inputs, ladder=OPENAI_FIRST).selected.name == OPENAI_FRONTIER.name
+    exhausted = resolve_reviewer(inputs, ladder=OPENAI_FIRST, excluded_quota_buckets=frozenset({"claude"}))
     assert exhausted.selected.name == OPENAI_FRONTIER.name
     assert exhausted.fail_closed_reason is None
 
@@ -1078,7 +1095,10 @@ def test_explicit_glm_pin_is_refused_after_subscription_retirement():
 
 
 def test_sealed_acpx_receipt_exposes_participant_and_credential_bucket_sharing():
-    resolution = resolve_reviewer(ResolverInputs(author_model="claude", risk="high", exact_head="d" * 40, claude_account=HOST_ACCOUNT))
+    resolution = resolve_reviewer(
+        ResolverInputs(author_model="claude", risk="high", exact_head="d" * 40, claude_account=HOST_ACCOUNT),
+        ladder=(CODEX_RUNG,),
+    )
     selected = resolution.selected
     assert selected is not None
     assert selected.participant == "codex"
@@ -1090,12 +1110,12 @@ def test_sealed_acpx_receipt_exposes_participant_and_credential_bucket_sharing()
     inputs = ResolverInputs(author_model="claude", risk="high", claude_account=HOST_ACCOUNT,
                             routing_snapshot={"agents": {"codex": {"status": "healthy"}},
                                 "codex_accounts": {"codex:b": {"status": "healthy", "remaining_pct": 83}}})
-    b = resolve_reviewer(inputs).selected
-    assert b is not None and b.name == "openai_frontier_b"
+    b = resolve_reviewer(inputs, ladder=(CODEX_RUNG,)).selected
+    assert b is not None and b.name == OPENAI_SEATS["codex:b"].name
     assert b.quota_bucket == b.credential_bucket == "codex:b"
     assert "--codex-account b-sub" in b.invocation
-    a = resolve_reviewer(inputs, excluded_quota_buckets=frozenset({"codex:b"})).selected
-    assert a is not None and a.name == "openai_frontier"
+    a = resolve_reviewer(inputs, ladder=(CODEX_RUNG,), excluded_quota_buckets=frozenset({"codex:b"})).selected
+    assert a is not None and a.name == OPENAI_FRONTIER.name
     assert a.quota_bucket == a.credential_bucket == "codex:a"
 
     # Kimi seats admit web, UI and backend coding only: no review candidate binds a Kimi participant.
@@ -1130,7 +1150,7 @@ def test_contradictory_snapshot_surfaces_degraded_telemetry_reason():
             }, claude_account=HOST_ACCOUNT,
         )
     )
-    codex_entry = next(entry for entry in resolution.trace if entry.name == "openai_frontier")
+    codex_entry = next(entry for entry in resolution.trace if entry.name == OPENAI_FRONTIER.name)
     assert codex_entry.status == "excluded"
     assert "degraded_telemetry" in codex_entry.reason
     assert "healthy=true, status=unavailable" in codex_entry.reason
@@ -1203,7 +1223,9 @@ def test_resolve_reviewer_subject_seat_for_muse_adapter_never_selects_muse():
     )
     assert resolution.fail_closed_reason is None
     assert resolution.selected is not None
-    assert resolution.selected.family == "openai"
+    assert resolution.selected.family not in {"anthropic", "meta"}
+    # The Muse subject excludes no other seat.
+    assert not [entry.name for entry in resolution.trace if "subject exclusion" in (entry.reason or "")]
     assert _seat_trace(resolution, "muse") == {}
 
 
@@ -1216,8 +1238,9 @@ def test_resolve_reviewer_subject_seat_blocks_codex_for_its_adapter():
             risk="medium",
             claude_account=HOST_ACCOUNT,
         ),
+        ladder=(CODEX_RUNG, NEON_RUNG),
     )
-    assert without.selected.concrete_model == "gpt-6.2-sol"
+    assert without.selected.concrete_model == OPENAI_FRONTIER.concrete_model
 
     resolution = resolve_reviewer(
         ResolverInputs(
@@ -1226,10 +1249,11 @@ def test_resolve_reviewer_subject_seat_blocks_codex_for_its_adapter():
             risk="medium",
             owned_paths=("lu_machinery/agent_runtime/adapters/codex.py",), claude_account=HOST_ACCOUNT,
         ),
+        ladder=(CODEX_RUNG, NEON_RUNG),
     )
     assert resolution.selected is None or resolution.selected.family != "openai"
-    for name in ("openai_frontier", "openai_frontier_b"):
-        entry = next(entry for entry in resolution.trace if entry.name == name)
+    for seat in CODEX_RUNG:
+        entry = next(entry for entry in resolution.trace if entry.name == seat.name)
         assert entry.status == "excluded"
         assert "subject exclusion" in entry.reason
         assert "subject seat codex" in entry.reason
@@ -1390,9 +1414,8 @@ def test_low_medium_resolves_to_muse_when_healthy(risk, profile):
     )
     result = resolve_reviewer(inputs)
     assert result.selected is not None
-    assert result.selected.name == "openai_frontier"
-    assert result.selected.concrete_model == "gpt-6.2-sol"
-    assert result.selected.family == "openai"
+    assert result.selected.family not in {"anthropic", "meta"}
+    assert result == resolve_reviewer(replace(inputs, routing_snapshot={"agents": {}}))
     assert "muse" not in {entry.name for entry in result.trace}
     assert result.substitution_note is None
 
@@ -1407,8 +1430,7 @@ def test_muse_not_selected_when_health_is_unknown_or_unhealthy():
             claude_account=HOST_ACCOUNT,
         )
     )
-    assert unknown.selected.name != "muse"
-    assert unknown.selected.family == "openai"
+    assert unknown.selected.family not in {"anthropic", "meta"}
 
     unhealthy = resolve_reviewer(
         ResolverInputs(
@@ -1419,8 +1441,7 @@ def test_muse_not_selected_when_health_is_unknown_or_unhealthy():
             claude_account=HOST_ACCOUNT,
         )
     )
-    assert unhealthy.selected.name != "muse"
-    assert unhealthy.selected.family == "openai"
+    assert unhealthy.selected.name == unknown.selected.name
 
     exhausted = resolve_reviewer(
         ResolverInputs(
@@ -1539,14 +1560,14 @@ def test_resolve_reviewer_subject_seat_pin_cannot_select_the_governed_seat():
             author_model="claude",
             risk="high",
             subject_seats=frozenset({"codex-desktop"}),
-            pinned_candidate="openai_frontier",
+            pinned_candidate=OPENAI_FRONTIER.name,
             pressure_override_reason="operator pin", claude_account=HOST_ACCOUNT,
         )
     )
     # The retired Grok seat this case used (GROK-CANCEL-1110) is replaced by the Codex seat and alias.
     assert resolution.selected is None
     assert "hard eligibility" in resolution.fail_closed_reason
-    codex = next(entry for entry in resolution.trace if entry.name == "openai_frontier")
+    codex = next(entry for entry in resolution.trace if entry.name == OPENAI_FRONTIER.name)
     assert codex.status == "excluded"
     assert "subject seat codex" in codex.reason
 
@@ -1637,12 +1658,12 @@ def review_candidate_catalog():
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
 @pytest.mark.parametrize(
-    "primary,last_resort", [("openai_frontier", OPUS), (OPUS, "openai_frontier")]
+    "primary,last_resort", [(OPENAI_FRONTIER.name, OPUS), (OPUS, OPENAI_FRONTIER.name)]
 )
-def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, last_resort, review_candidate_catalog):
+def test_last_resort_never_beats_an_eligible_primary(profile, primary, last_resort, review_candidate_catalog):
     # No author exclusions: the last resort must be eligible whatever the host catalog adds.
     fallback = replace(
-        REVIEW_CANDIDATES[last_resort], last_resort=True, excluded_profile_author_families=frozenset()
+        REVIEW_CANDIDATES[last_resort], last_resort=True, **NO_AUTHOR_EXCLUSIONS
     )
     first = REVIEW_CANDIDATES[primary]
     inputs = ResolverInputs(
@@ -1710,7 +1731,7 @@ OUTSIDE_HIGH_RISK = replace(
     OPENAI_FRONTIER,
     name="synthetic-terra",
     concrete_model="gpt-6.1-terra",
-    excluded_profile_author_families=frozenset(),
+    **NO_AUTHOR_EXCLUSIONS,
 )
 
 
@@ -1746,7 +1767,9 @@ def test_security_diff_has_critical_floor_before_ladder_selection(risk, profile,
     )
     result = resolve_reviewer(inputs)
     assert result.resolved_risk == "critical"
-    assert result.selected.concrete_model == OPUS
+    # The seat is the one a declared critical risk gets.
+    assert result == resolve_reviewer(replace(inputs, risk="critical"))
+    assert result.selected.family != "openai"
     assert "critical_review" in REVIEW_CANDIDATES[result.selected.name].model_roles
     assert {entry.name for entry in result.trace} == {
         candidate.name for rung in REVIEW_LADDERS["critical"] for candidate in rung
@@ -1864,7 +1887,7 @@ def test_near_cap_codex_does_not_require_credit_relief():
     assert result.status == "eligible"
     assert result.health == "healthy"
     assert result.credit is None
-    assert resolve_reviewer(inputs).selected.name == "openai_frontier"
+    assert resolve_reviewer(inputs, ladder=OPENAI_FIRST).selected.name == OPENAI_FRONTIER.name
 
 
 @pytest.mark.parametrize(
@@ -2068,7 +2091,7 @@ def test_cursor_auto_member_keeps_cursor_transport_restrictions():
     cursor = [entry for entry in resolution.trace if entry.transport == "cursor"]
     assert tuple(entry.name for entry in cursor) == CURSOR_TRANSPORT_REVIEWERS
     assert all(entry.status == "excluded" for entry in cursor)
-    assert resolution.selected.family == "anthropic"
+    assert resolution.selected.family not in {"openai", "cursor"}
 
 
 @pytest.mark.parametrize("candidate", [CLAUDE_REVIEWER, OPENAI_FRONTIER, *(REVIEW_CANDIDATES[name] for name in CLAUDE_AGY_SEATS)])
@@ -2098,12 +2121,17 @@ def test_unknown_committed_author_does_not_hide_known_author_exclusions():
 def test_unknown_committed_author_does_not_hide_incoming_cursor_family():
     inputs = ResolverInputs(author_model="cursor:auto", author_families=frozenset({"unknown", "cursor"}), claude_account=HOST_ACCOUNT)
     alone = ResolverInputs(author_model="cursor:auto", claude_account=HOST_ACCOUNT)
-    for candidate in REVIEW_CANDIDATES.values():
-        assert evaluate_candidate(candidate, inputs).status == evaluate_candidate(candidate, alone).status
+    # No release need offer a Cursor-transport seat, so the rule is shown on a synthetic one.
+    cursor_seat = replace(OPENAI_FRONTIER, name="synthetic-cursor-seat", transport="cursor")
+    for candidate in (*REVIEW_CANDIDATES.values(), cursor_seat):
+        result = evaluate_candidate(candidate, inputs)
+        expected = evaluate_candidate(candidate, alone)
+        assert (result.status, result.reason) == (expected.status, expected.reason), candidate.name
     if not NATIVE_GROK:
         assert evaluate_candidate(REVIEW_CANDIDATES[GROK_REVIEWER], inputs).status == "excluded"
     selected = resolve_reviewer(inputs).selected
-    assert selected is not None and selected.family in {"anthropic", "openai"}
+    assert selected is not None and selected.family not in {"cursor", "unknown"}
+    assert selected.name == resolve_reviewer(alone).selected.name
 
 
 @pytest.mark.parametrize("authors", [{"unknown"}, {"anthropic"}])
