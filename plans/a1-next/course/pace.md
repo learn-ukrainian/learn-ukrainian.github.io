@@ -1,12 +1,12 @@
 # Does the proposed pace fit?
 
-The [direction](README.md) is a bet that we can make each sitting smaller and still give the learner enough chances to use the language. Test that bet most carefully at the start, where every written word costs effort, and again where a familiar word takes a different form.
+Test the [45–60 minute lessons](README.md) most carefully at the start, where every written word costs effort, and again where a familiar word takes a different form.
 
-## Six reading sittings leave little spare time
+## Six reading lessons
 
-The earlier plans estimated [50](../../a1-course/lessons/lesson-01/plan.md#L117-L118), [59](../../a1-course/lessons/lesson-02/plan.md#L29), [55](../../a1-course/lessons/lesson-03/plan.md#L26), [63](../../a1-course/lessons/lesson-04/plan.md#L57), [50](../../a1-course/lessons/lesson-05/plan.md#L18) and [50](../../a1-course/lessons/lesson-06/plan.md#L18) minutes. That is 327 minutes against 270 at our upper estimate. These are authors' estimates. They already warn against transferring the same material into shorter sittings.
+The earlier plans estimated [50](../../a1-course/lessons/lesson-01/plan.md#L117-L118), [59](../../a1-course/lessons/lesson-02/plan.md#L29), [55](../../a1-course/lessons/lesson-03/plan.md#L26), [63](../../a1-course/lessons/lesson-04/plan.md#L57), [50](../../a1-course/lessons/lesson-05/plan.md#L18) and [50](../../a1-course/lessons/lesson-06/plan.md#L18) minutes. Their estimated 327 minutes fit the new 270–360 minute range in total. Individual lessons can still run long.
 
-Consider the [63-minute plan](../../a1-course/lessons/lesson-04/plan.md#L44-L57). Its letter work and handwriting take 22 minutes together. Two sound contrasts take another 12. At 45 minutes that leaves 11 for every conversation, word check and independent attempt. Here is how to recover time.
+Consider the [63-minute plan](../../a1-course/lessons/lesson-04/plan.md#L44-L57). Its letter work and handwriting take 22 minutes together. Two sound contrasts take another 12. At 60 minutes that leaves 26 for every conversation, word check and independent attempt. If the work runs over, redistribute it.
 
 - Keep enough listening to tell the new sounds apart immediately. Give the harder contrast a second hearing later. Revisit it in the short reading practice in 7–15.
 - Give one short exchange room to be heard whole and answered. Save the second situation and the explanation of relationships for the early work on people.
@@ -22,14 +22,14 @@ These are example budgets to test, including normal playback and a retry. Adjust
 
 | Kind of sitting | Minutes for a possible first pass | Total |
 | --- | --- | --- |
-| Opening reading | 10 hearing and finding letters, 8 blending and reading for meaning, 11 tracing and writing without a guide, 6 listening and answering, 5 typing and checking a fresh combination | 40 |
-| Ordinary A1 | 3 returning to print or sound, 7 understanding the exchange, 8 working out the pattern, 10 supported practice, 8 independent speech and writing, 5 feedback and another try | 41 |
-| A1 review | 8 listening, 7 reading, 8 handwriting or typing, 10 speaking, 7 finding and revisiting a weak point | 40 |
-| Ordinary A2 | 6 recovering earlier language, 9 following new teaching, 8 contrasting examples, 11 exchanging information or writing, 8 explaining and repairing a mistake | 42 |
+| Opening reading | 9 hearing and finding letters, 12 blending and reading for meaning, 15 tracing and writing without a guide, 7 listening and answering, 9 typing and checking a fresh combination | 52 |
+| Ordinary A1 | 3 returning to print or sound, 8 understanding the exchange, 10 working out the pattern, 12 supported practice, 12 independent speech and writing, 6 feedback and another try | 51 |
+| A1 review | 10 listening, 9 reading, 10 handwriting or typing, 12 speaking, 9 finding and revisiting a weak point | 50 |
+| Ordinary A2 | 7 recovering earlier language, 11 following new teaching, 10 contrasting examples, 15 exchanging information or writing, 10 explaining and repairing a mistake | 53 |
 
 A full replay, an explanation needed for access or the only chance to write counts in the time. Repeated practice by choice can be extra. Record the first completion and the time actually spent retrying separately. If the essential path runs long, move a secondary contrast or split the sitting. If a struggling reader needs the same return repeatedly, teach it earlier. In A2 25–31, watch the combination of motion verbs, the instrumental and giving directions. Use familiar landmarks and a short route before introducing more complex directions.
 
-## What the smaller vocabulary budget buys
+## Check the vocabulary budget against real tasks
 
 The old [word table](../../a1-course/words.tsv) marks 49 entries for use and 11 for understanding through 6. Beyond that point it marks 1,004 for use and 441 for understanding. Of those 1,004, 640 carry its A1 tag. These are inherited classifications. Use the everyday action to decide what stays.
 
@@ -45,7 +45,7 @@ A first independent attempt and two returns for 648 entries would mean 1,944 occ
 
 ## What would change our estimate?
 
-After approval, use the four trials to challenge different assumptions.
+Use the four trials to challenge different assumptions.
 
 | Candidate | What the trial has to reveal | Reason to revise |
 | --- | --- | --- |

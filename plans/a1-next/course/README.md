@@ -1,10 +1,10 @@
 # What should you be able to do after 72 lessons?
 
-**A1 course proposal for a first decision.** Start with someone who cannot read a word of Ukrainian. By the end, they can read a ticket, catch the platform number in a slow announcement, check it with another passenger and send a short message saying where they are. Take away the ticket and give them a family photo. They can still start a conversation.
+Start with someone who cannot read a word of Ukrainian. By the end, they can read a ticket, catch the platform number in a slow announcement, check it with another passenger and send a short message saying where they are. Take away the ticket and give them a family photo. They can still start a conversation.
 
-We recommend **72 sittings of 30–45 minutes**, including listening, speaking, handwriting and exercises. That is **36–54 hours** for one pass. Allow extra time for replay, returning to difficult material and conversation. The old opening six alone were estimated at 327 minutes. To fit them into 270, keep the handwriting and the learner’s own reply, move a second situation to the next unit and spread sound practice over more days. See [the time budget and what would make us change it](pace.md).
+Start with **72 lessons of 45–60 minutes**, or **54–72 hours** for one pass including listening, speaking, handwriting and exercises. Keep the [time budget](pace.md) flexible. Check each block against both the Standard and the agreed A1 minimum for breadth and depth. If a skill is missing or gets too little practice, add time or lessons. If a block runs short, try a fresh task before moving on.
 
-The hardest choice in shortening the old 114-lesson outline is what to keep. We'd give up some vocabulary breadth to protect time for answering people. At lesson 7, a learner starts changing a verb to ask somebody else a question. Around lesson 36, they can tell us what happened yesterday. Long before the end they have reasons to use the same words in several different ways.
+At lesson 7, a learner starts changing a verb to ask somebody else a question. Around lesson 36, they can tell us what happened yesterday. Long before the end they have reasons to use the same words in several different ways.
 
 ## A1, from the first line of print to making plans
 
@@ -41,7 +41,7 @@ Start with prices before ordering, an address before an envelope and simple wish
 
 ## A2 makes room for a different answer
 
-Allow **about 80 further sittings**, locally numbered, at the same 30–45 minutes, or 40–60 hours for one pass. This is a looser estimate. Allow seven teaching sittings and a mixed review per eight, with a second review at the end in place of one teaching sitting. The extra room goes to longer exchanges, new combinations of endings and learning through Ukrainian.
+Allow **about 80 further sittings**, locally numbered, at the same 45–60 minutes, or 60–80 hours for one pass. This is a looser estimate. Allow seven teaching sittings and a mixed review per eight, with a second review at the end in place of one teaching sitting. The extra room goes to longer exchanges, new combinations of endings and learning through Ukrainian.
 
 | A2 lessons | The next step in using the language | Main language work |
 | --- | --- | --- |
@@ -71,6 +71,6 @@ The first Ukrainian instruction a learner can follow will probably arrive long b
 
 We call the extra work on fluent reading, listening, independent replies and the language of learning **A1+**. It runs through A1. There is no extra level to pass.
 
-**The decision now** is whether this pace and this division of work between A1 and A2 are right. Approval would open detailed planning and four trials (Lesson 1, an ordinary early A1 lesson, an A1 review and a late-A2 lesson in Ukrainian). Only after approval of those trials would another writer take on Lesson 2. Keep the count flexible until we see how long a beginner needs.
+Try **A1 1, 7, 12 and A2 67**, in order. Review each complete working page before finishing the next. After all four are accepted, test whether another writer can build Lesson 2 from the record.
 
 For the detail behind this decision, see where the 2024 State Standard fits in [A1](a1-standard.md) and [A2](a2-standard.md), how we [track previous teaching](progression.md) and how we [check the transition](transition.md).

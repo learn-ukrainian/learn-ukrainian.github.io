@@ -1,9 +1,12 @@
 # Decisions about the free course
 
-The course [direction](course/README.md) is a proposal. Numbers, ranges and order await the first decision.
+The [direction](course/README.md) is agreed for trials. Lesson counts remain estimates.
 
 | Agreed approach | Why |
 | --- | --- |
+| Allow 45–60 minutes for a complete lesson, including an ordinary retry. | A solo learner needs time to answer, check and try again. |
+| Meet or exceed the agreed A1 benchmark as well as the Standard. Check what learners can do at each block and adjust the sequence or length either way. | A shorter sequence can hide lost teaching or practice. |
+| Review one working page at a time in the order A1 1, 7, 12 and A2 67. | Feedback on the first attempt can still change the next one. |
 | Plan backwards from things people can do, covering all four skills and the three catalogues of the 2024 Standard. | A list of grammar topics can miss a whole ability, such as following an illustrated instruction. |
 | Keep a single sequence and distinguish hearing, reading, speaking and writing in the teaching record. | An expression learned by ear can contain letters a learner cannot yet read. |
 | Introduce verbs just after the opening reading unit and return to reading and penmanship throughout A1. | Learners need to ask one another real questions while they are still becoming fluent readers. |
