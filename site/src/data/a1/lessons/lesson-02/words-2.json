@@ -1,0 +1,212 @@
+{
+ "heading": "My words",
+ "line": "Tap a word or phrase to hear it and see what it means.",
+ "groups": [
+  {
+   "title": "I can say this",
+   "items": [
+    {
+     "uk": "Це кіт?",
+     "en": "Is that a cat?",
+     "line": "Це кіт?",
+     "picture": "The ears behind the chair"
+    },
+    {
+     "uk": "Так, це кіт!",
+     "en": "Yes, it’s a cat!",
+     "line": "Так, це кіт!",
+     "picture": "The cat peeking out"
+    },
+    {
+     "uk": "Це сік?",
+     "en": "Is this juice?",
+     "line": "Це сік?",
+     "picture": "The glass on the counter"
+    },
+    {
+     "uk": "Ні, це не сік. Це кака́о.",
+     "en": "No, it isn’t juice. It’s cocoa.",
+     "line": "Ні, це не сік. Це кака́о.",
+     "picture": "The cup of cocoa"
+    },
+    {
+     "uk": "Дя́кую!",
+     "en": "Thank you!",
+     "line": "Дя́кую!",
+     "picture": "The customer receiving the juice"
+    },
+    {
+     "uk": "Будь ла́ска!",
+     "en": "You’re welcome! (after thanks)",
+     "line": "Будь ла́ска!",
+     "picture": "The café worker smiling"
+    },
+    {
+     "uk": "А це?",
+     "en": "And this?",
+     "line": "А це?",
+     "picture": "The second family photo"
+    }
+   ]
+  },
+  {
+   "title": "I can read and say this",
+   "items": [
+    {
+     "uk": "тут",
+     "en": "here",
+     "line": "Ма́ма тут.",
+     "picture": "The arrow pointing down"
+    },
+    {
+     "uk": "там",
+     "en": "there",
+     "line": "Та́то там.",
+     "picture": "Dad by the gate in the distance"
+    },
+    {
+     "uk": "так",
+     "en": "yes",
+     "line": "так",
+     "picture": "The person nodding"
+    },
+    {
+     "uk": "кіт",
+     "en": "cat",
+     "line": "кіт",
+     "picture": "The ginger cat"
+    },
+    {
+     "uk": "ні",
+     "en": "no",
+     "line": "ні",
+     "picture": "The sign for no"
+    },
+    {
+     "uk": "не",
+     "en": "not",
+     "line": "не",
+     "picture": ""
+    },
+    {
+     "uk": "Кіт не тут.",
+     "en": "The cat isn’t here.",
+     "line": "Кіт не тут.",
+     "picture": "The empty space under the bench"
+    },
+    {
+     "uk": "сік",
+     "en": "juice",
+     "line": "сік",
+     "picture": "The glass of orange juice"
+    },
+    {
+     "uk": "це",
+     "en": "this, that",
+     "line": "це",
+     "picture": "The hand pointing at the cat"
+    },
+    {
+     "uk": "Це кіт.",
+     "en": "This is a cat.",
+     "line": "Це кіт.",
+     "picture": "The ginger cat"
+    },
+    {
+     "uk": "Це сік.",
+     "en": "This is juice.",
+     "line": "Це сік.",
+     "picture": "The glass of orange juice"
+    },
+    {
+     "uk": "Це не сік.",
+     "en": "This isn’t juice.",
+     "line": "Це не сік.",
+     "picture": "The cup of cocoa"
+    },
+    {
+     "uk": "Це ма́ма, а це та́то.",
+     "en": "This is Mom, and this is Dad.",
+     "line": "Це ма́ма, а це та́то.",
+     "picture": "The two family portraits"
+    },
+    {
+     "uk": "Ма́ма тут, а та́то там.",
+     "en": "Mom’s here, but Dad’s over there.",
+     "line": "Ма́ма тут, а та́то там.",
+     "picture": "Mom nearby and Dad by the gate"
+    },
+    {
+     "uk": "Це не сік, а кака́о.",
+     "en": "It isn’t juice. It’s cocoa.",
+     "line": "Це не сік, а кака́о.",
+     "picture": "The juice crossed out beside the cocoa"
+    }
+   ]
+  },
+  {
+   "title": "Words I recognise",
+   "items": [
+    {
+     "uk": "кака́о",
+     "en": "cocoa",
+     "line": "Це кака́о.",
+     "picture": "The cup of cocoa"
+    },
+    {
+     "uk": "Сік, будь ла́ска.",
+     "en": "Juice, please.",
+     "line": "Сік, будь ла́ска.",
+     "picture": "The customer ordering juice"
+    },
+    {
+     "uk": "Будь ла́ска!",
+     "en": "Here you are! (when handing something over)",
+     "line": "Будь ла́ска!",
+     "picture": "The café worker handing over the glass"
+    },
+    {
+     "uk": "ціна́",
+     "en": "price",
+     "line": "ціна́",
+     "picture": "The price tag beside the juice"
+    },
+    {
+     "uk": "село́",
+     "en": "village",
+     "line": "село́",
+     "picture": "The houses and gardens"
+    },
+    {
+     "uk": "лі́то",
+     "en": "summer",
+     "line": "лі́то",
+     "picture": "The sunshine and green trees"
+    },
+    {
+     "uk": "кіно́",
+     "en": "cinema, film",
+     "line": "кіно́",
+     "picture": "The film on the big screen"
+    }
+   ]
+  },
+  {
+   "title": "Words in our conversation",
+   "items": [
+    {
+     "uk": "а",
+     "en": "and, but (to show a difference)",
+     "line": "Ма́ма тут, а та́то там.",
+     "picture": ""
+    },
+    {
+     "uk": "не …, а …",
+     "en": "not … but …",
+     "line": "Це не сік, а кака́о.",
+     "picture": "The juice crossed out beside the cocoa"
+    }
+   ]
+  }
+ ]
+}

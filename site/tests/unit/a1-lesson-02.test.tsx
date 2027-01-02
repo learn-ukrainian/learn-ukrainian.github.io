@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import Anagram from '@site/src/components/Anagram';
 import FillIn from '@site/src/components/FillIn';
@@ -16,6 +16,10 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords from '@site/src/components/TypeWords';
 import { alphabet as firstAlphabet, exercises as firstExercises } from '@site/src/data/a1/lessons/lesson-01/lesson';
 import * as data from '@site/src/data/a1/lessons/lesson-02/lesson';
+import Trial, { Counter, Guess, Juice, LastPicture, PictureMatch, Sounds } from '@site/src/data/a1/lessons/lesson-02/Trial';
+import list from '@site/src/data/a1/lessons/lesson-02/words-2.json';
+import { paths, vocabulary } from '@site/src/data/a1/lessons/lesson-02/sounds';
+import { Speech } from '@site/src/trail-post/lesson/Speech';
 import { numberExercises, parseProse, type ProseToken } from '@site/src/trail-post/lesson/lesson';
 
 const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
@@ -333,4 +337,191 @@ test('defect class: at night the picture on the wall loses the red flowers the t
   expect(wall.day.alt).toContain('poppies');
   expect(wall.night.alt).toContain('poppies');
   expect(wall.night.src).toBe(wall.day.src);
+});
+
+describe('Spoken lesson 2', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  test('the review plays each word in its intended context and preserves human recordings outside dialogue', () => {
+    const { container } = render(<Trial files={paths} sources={paths} />);
+    const review = container.querySelector<HTMLElement>('#words')!;
+    expect(review).not.toBeNull();
+    const entries = within(review).getAllByRole('button');
+    const items = list.groups.flatMap(group => group.items);
+    expect(entries).toHaveLength(items.length);
+    items.forEach((item, index) => {
+      expect(entries[index]).toHaveTextContent(item.uk);
+      expect(entries[index]).toHaveTextContent(item.en);
+      expect(entries[index]).toHaveAttribute('data-say');
+      if (item.picture) expect(entries[index].querySelector('svg')).not.toBeNull();
+    });
+    const filesFor = (uk: string) => entries.filter((_, i) => items[i].uk === uk).map(button => button.getAttribute('data-say'));
+    expect(filesFor('тут')).toEqual(['/audio/a1/lesson-01/mama-tut.mp3']);
+    expect(filesFor('там')).toEqual(['/audio/a1/lesson-01/tato-tam.mp3']);
+    expect(filesFor('Дя́кую!')).toEqual(['/audio/a1/lesson-02/diakuiu.mp3']);
+    expect(new Set(filesFor('Будь ла́ска!'))).toEqual(new Set(['/audio/a1/lesson-02/you-are-welcome.mp3']));
+    expect(container.querySelector('#thanks .dialogue .face')).toHaveAttribute('data-say', '/audio/a1/lesson-02/thanks-1.mp3');
+  });
+
+  test('covering the memory words leaves their instructions, writing pad and model available', () => {
+    const { container } = render(<Trial files={paths} />);
+    const part = within(container.querySelector<HTMLElement>('#cat')!);
+    const hide = part.getByRole('button', { name: 'Hide words' });
+    const target = document.getElementById(hide.getAttribute('aria-controls')!)!;
+    expect(target).toHaveTextContent('кіт');
+    fireEvent.click(hide);
+    expect(target).not.toBeVisible();
+    expect(part.getByText(/Cover the words/)).toBeVisible();
+    fireEvent.click(part.getByRole('button', { name: /Write$/ }));
+    fireEvent.click(part.getByRole('button', { name: 'Show a sample answer' }));
+    expect(part.getByRole('img', { name: 'Joins in кіт' })).toBeVisible();
+    fireEvent.click(part.getByRole('button', { name: 'Show words' }));
+    expect(target).toBeVisible();
+  });
+
+  test('the café prompts keep both transcripts hidden and pass the next turn to the correct side of the counter', () => {
+    const takes: { url: string; onended?: () => void }[] = [];
+    vi.stubGlobal('Audio', class {
+      constructor(public url: string) { takes.push(this); }
+      play = async () => {};
+      pause = vi.fn();
+      removeAttribute = vi.fn();
+      load = vi.fn();
+    });
+    for (const customer of [true, false]) {
+      const { container, unmount } = render(<Speech files={paths} sources={paths} words={vocabulary}>
+        <Counter customer={customer} />
+      </Speech>);
+      const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
+      const pauses = () => [...container.querySelectorAll('[data-ready]')].map(node => node.getAttribute('data-ready'));
+      expect(pauses()).toEqual([String(customer), 'false']);
+      for (const [i, prompt] of prompts.entries()) {
+        fireEvent.click(prompt);
+        const turn = takes.at(-1)!;
+        const id = (customer ? 'customer-' : 'serve-') + (2 * i + (customer ? 2 : 1));
+        expect(turn.url).toBe(`/audio/a1/lesson-02/${id}.mp3`);
+        expect(prompt).not.toHaveAttribute('data-say');
+        expect(container.innerHTML).not.toMatch(/сік|Дя́кую|ла́ска|this (?:is )?juice|Thank you/iu);
+        act(() => turn.onended?.());
+        expect(pauses()).toEqual(customer ? ['false', String(i === 0)] : [String(i === 0), String(i === 1)]);
+      }
+      fireEvent.click(screen.getByRole('button', { name: 'Show a sample answer' }));
+      expect(container).toHaveTextContent('Це сік?');
+      expect(container).toHaveTextContent('You’re welcome!');
+      fireEvent.click(screen.getByRole('button', { name: /Play the conversation/ }));
+      expect(takes.at(-1)?.url).toMatch(customer ? /-customer\.mp3$/ : /-serve\.mp3$/);
+      unmount();
+    }
+  });
+
+  test('the listening quiz plays the hidden word and keeps its meaning hidden through the first miss', () => {
+    const heard: { url: string; onended?: () => void }[] = [];
+    vi.stubGlobal('Audio', class {
+      constructor(public url: string) { heard.push(this); }
+      play = async () => {};
+      pause = vi.fn();
+      removeAttribute = vi.fn();
+      load = vi.fn();
+    });
+    render(<Speech files={paths} sources={paths} words={vocabulary}><Juice /></Speech>);
+    const prompts = screen.getAllByRole('button', { name: 'Narrator. Play the prompt' });
+    const answers = [1, 1, 1, 1];
+    const meanings = ['no', 'juice', 'not', 'cat'];
+    expect(prompts).toHaveLength(answers.length);
+    prompts.forEach((prompt, i) => {
+      const exercise = prompt.closest('fieldset')!;
+      fireEvent.click(prompt);
+      act(() => heard.at(-1)?.onended?.());
+      expect(exercise.querySelector('[data-say], [role=status], small')).toBeNull();
+      const choices = within(exercise).getAllByRole('button').filter(button => button !== prompt);
+      fireEvent.click(choices[1 - answers[i]]);
+      const feedback = within(exercise).getByRole('status');
+      expect(feedback).toHaveTextContent('Try again');
+      expect(within(exercise).queryAllByText(meanings[i])).toHaveLength(0);
+      fireEvent.click(choices[answers[i]]);
+      expect(within(exercise).getByRole('status')).toHaveTextContent('Correct');
+      expect(within(exercise).getAllByText(meanings[i])[0]).toBeVisible();
+    });
+    expect(heard.map(take => file(take.url))).toEqual(['ni.mp3', 'sik.mp3', 'ne.mp3', 'kit.mp3']);
+  });
+
+  test('each picture correction accepts a retry and the dialogue waits for all three pairs', () => {
+    render(<Speech files={paths} words={vocabulary}><PictureMatch /></Speech>);
+    const pairs = screen.getAllByRole('group');
+    const model = () => screen.queryByRole('button', { name: /Play the conversation/ });
+    expect(pairs).toHaveLength(3);
+    for (const [i, answer] of [0, 1, 0].entries()) {
+      const pair = within(pairs[i]);
+      const choices = pair.getAllByRole('button');
+      const correct = choices[answer].textContent!;
+      expect(model()).toBeNull();
+      expect(pair.queryByRole('status')).toBeNull();
+      fireEvent.click(choices[1 - answer]);
+      expect(pair.getByRole('status')).toHaveTextContent('Try again');
+      expect(pair.getByRole('status')).not.toHaveTextContent(correct);
+      fireEvent.click(choices[answer]);
+      expect(pair.getByRole('status')).toHaveTextContent('Correct');
+      expect(pair.getByRole('status')).toHaveTextContent(correct);
+      fireEvent.click(choices[1 - answer]);
+      expect(pair.getByRole('status')).toHaveTextContent('Correct');
+    }
+    expect(model()).toBeEnabled();
+    expect(screen.getAllByRole('status').filter(node => node.textContent?.includes('Correct'))).toHaveLength(3);
+  });
+
+  test('the cat behind the glass stays hidden until the third question ends, including when a prompt is interrupted', () => {
+    const takes: { onended?: () => void }[] = [];
+    vi.stubGlobal('Audio', class {
+      constructor() { takes.push(this); }
+      onended?: () => void;
+      play = async () => {};
+      pause = vi.fn();
+      removeAttribute = vi.fn();
+      load = vi.fn();
+    });
+    const { container } = render(<Speech files={paths} words={vocabulary}><Guess /></Speech>);
+    const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
+    const cat = () => screen.queryByRole('img', { name: /cat/i });
+    fireEvent.click(prompts[2]);
+    fireEvent.click(prompts[0]);
+    act(() => takes[0].onended?.());
+    expect(cat()).toBeNull();
+    act(() => takes[1].onended?.());
+    fireEvent.click(prompts[2]);
+    expect(cat()).toBeNull();
+    act(() => takes[2].onended?.());
+    expect(cat()).toBeVisible();
+    expect(container.querySelectorAll('[data-ready=true]')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-ready]')[2]).toHaveAttribute('data-ready', 'true');
+  });
+
+  test('only an attempt at the last consonant pair can reveal its pictures, spelling and meanings', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}><Sounds /></Speech>);
+    const pairs = screen.getAllByRole('group');
+    const choose = (index: number) => fireEvent.click(within(pairs[index]).getByRole('button', { name: '②' }));
+    for (const index of [0, 1, 2]) choose(index);
+    expect(container.innerHTML).not.toMatch(/люк|лук|hatch|bow/iu);
+    choose(3);
+    expect(within(pairs[3]).getByRole('status')).toHaveTextContent('Try again');
+    expect(container.innerHTML).not.toMatch(/люк|лук|hatch|bow/iu);
+    choose(3);
+    expect(screen.getByRole('img', { name: 'Hatch' })).toBeVisible();
+    expect(screen.getByRole('img', { name: 'Bow' })).toBeVisible();
+    expect(container).toHaveTextContent('люк');
+    expect(container).toHaveTextContent('лук');
+  });
+
+  test('the fifth speaking task highlights both subjects and passes the turn to the learner without a fifth question', () => {
+    const { container } = render(<Speech files={paths} words={vocabulary}><LastPicture /></Speech>);
+    const prompts = screen.getAllByRole('button', { name: 'Play the prompt' });
+    expect(prompts).toHaveLength(4);
+    expect(screen.getByRole('img', { name: /ears/ })).toBeVisible();
+    const final = screen.getByRole('button', { name: /^5\./ });
+    fireEvent.click(final);
+    expect(final).toHaveAttribute('aria-pressed', 'true');
+    const photo = screen.getByRole('img', { name: /peeks out/ });
+    expect(photo).toHaveTextContent('а');
+    expect(container.querySelectorAll('[data-ready=true]')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-ready]')[4]).toHaveAttribute('data-ready', 'true');
+  });
 });
