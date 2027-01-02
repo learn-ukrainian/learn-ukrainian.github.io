@@ -43,6 +43,7 @@ DEFAULT_V02_PACKET = ROOT / "data/projects/ua_eval_harness/v0.2/review_packet_pr
 TOOL_VERSION = "1.0.0"
 MAX_RECORD_LIMIT = 100_000
 WORD_RE = re.compile(r"[А-ЩЬЮЯЄІЇҐа-щьюяєіїґ]+(?:[’ʼ'][А-ЩЬЮЯЄІЇҐа-щьюяєіїґ]+)*")
+SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
 RUSSIAN_ORTHOGRAPHY_RE = re.compile(r"[ыэъё]", re.IGNORECASE)
 LATIN_RUN_RE = re.compile(r"(?<![A-Za-z])(?:[A-Za-z][A-Za-z'-]*\s+){1,}[A-Za-z][A-Za-z'-]*(?![A-Za-z])")
 OCR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]|(?:Ã.|Â.|Ð.|Ñ.){2,}")
@@ -852,15 +853,177 @@ def _limitations() -> dict[str, Any]:
     }
 
 
+def _safe_artifact_label(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except OSError, ValueError:
+        return path.name
+
+
 def _frozen_registry(evaluation_artifacts: Sequence[Path]) -> exporter.EvaluationExclusionRegistry:
+    for path in evaluation_artifacts:
+        label = _safe_artifact_label(path)
+        try:
+            if not path.is_file():
+                raise FoundryError("FNDY-E003", f"missing evaluation exclusion artifact: {label}")
+            with path.open("rb"):
+                pass
+        except OSError as exc:
+            raise FoundryError("FNDY-E003", f"unreadable evaluation exclusion artifact: {label}") from exc
     try:
         return exporter.build_exclusion_registry(
             v011_manifest=DEFAULT_V011_MANIFEST,
             v02_packet=DEFAULT_V02_PACKET,
             extra_artifacts=evaluation_artifacts,
         )
-    except exporter.ExportError as exc:
-        raise FoundryError("FNDY-E003", str(exc)) from exc
+    except (exporter.ExportError, OSError, UnicodeDecodeError) as exc:
+        raise FoundryError("FNDY-E003", f"invalid evaluation exclusion artifact: {type(exc).__name__}") from exc
+
+
+def _verify_evaluation_registry(
+    receipt: Mapping[str, Any],
+    registry: exporter.EvaluationExclusionRegistry,
+) -> None:
+    firewall = receipt.get("evaluation_firewall")
+    if not isinstance(firewall, Mapping):
+        raise FoundryError("FNDY-E007", "run receipt is missing evaluation_firewall metadata")
+    if firewall.get("learning_views_contain_matched_records") is not False:
+        raise FoundryError("FNDY-E007", "run receipt evaluation_firewall does not confirm zero learning matches")
+
+    expected = exporter.registry_receipt(registry)
+    recorded_artifacts = firewall.get("artifacts")
+    if not isinstance(recorded_artifacts, list) or not recorded_artifacts:
+        raise FoundryError("FNDY-E007", "run receipt evaluation exclusion artifacts are missing or invalid")
+    normalized_recorded: list[dict[str, str]] = []
+    seen_logical_paths: set[str] = set()
+    for item in recorded_artifacts:
+        if not isinstance(item, Mapping) or set(item) != {"logical_path", "sha256"}:
+            raise FoundryError("FNDY-E007", "run receipt evaluation exclusion artifact entry is malformed")
+        logical = item["logical_path"]
+        digest = item["sha256"]
+        if not isinstance(logical, str) or not logical or not isinstance(digest, str) or not SHA256_RE.match(digest):
+            raise FoundryError("FNDY-E007", "run receipt evaluation exclusion artifact entry is invalid")
+        if logical in seen_logical_paths:
+            raise FoundryError("FNDY-E007", "run receipt evaluation exclusion artifacts contain duplicates")
+        seen_logical_paths.add(logical)
+        normalized_recorded.append({"logical_path": logical, "sha256": digest})
+
+    expected_artifacts: list[dict[str, str]] = expected["artifacts"]
+    if normalized_recorded != expected_artifacts:
+        expected_by_path = {item["logical_path"]: item["sha256"] for item in expected_artifacts}
+        recorded_by_path = {item["logical_path"]: item["sha256"] for item in normalized_recorded}
+        missing = sorted(set(recorded_by_path) - set(expected_by_path))
+        unexpected = sorted(set(expected_by_path) - set(recorded_by_path))
+        changed = sorted(
+            path
+            for path in set(recorded_by_path) & set(expected_by_path)
+            if recorded_by_path[path] != expected_by_path[path]
+        )
+        details: list[str] = []
+        if missing:
+            details.append(f"missing={len(missing)}")
+        if unexpected:
+            details.append(f"unexpected={len(unexpected)}")
+        if changed:
+            details.append(f"changed={len(changed)}")
+        if not details:
+            details.append("order_mismatch")
+        raise FoundryError(
+            "FNDY-E007",
+            f"evaluation exclusion artifacts do not match run receipt ({', '.join(details)})",
+        )
+
+    for key, expected_value in expected.items():
+        if key == "artifacts":
+            continue
+        if key not in firewall:
+            raise FoundryError("FNDY-E007", f"run receipt evaluation exclusion registry is missing {key}")
+        recorded_value = firewall[key]
+        if isinstance(recorded_value, bool) != isinstance(expected_value, bool):
+            raise FoundryError("FNDY-E007", f"evaluation exclusion registry mismatch for {key}")
+        if isinstance(expected_value, float):
+            if not isinstance(recorded_value, int | float) or float(recorded_value) != expected_value:
+                raise FoundryError("FNDY-E007", f"evaluation exclusion registry mismatch for {key}")
+        elif type(recorded_value) is not type(expected_value) or recorded_value != expected_value:
+            raise FoundryError("FNDY-E007", f"evaluation exclusion registry mismatch for {key}")
+
+
+def _verify_heldout_parity(
+    canonical_rows: Sequence[Mapping[str, Any]],
+    heldout_rows: Sequence[Mapping[str, Any]],
+    receipt: Mapping[str, Any],
+) -> list[str]:
+    """Compare canonical evaluation_only records against heldout_evaluation IDs, texts, and hashes."""
+    canonical_eval: dict[str, tuple[str, str]] = {}
+    canonical_ids: set[str] = set()
+    for row in canonical_rows:
+        record_id = row.get("record_id")
+        usage_role = row.get("usage_role")
+        if not isinstance(record_id, str) or not record_id or not isinstance(usage_role, str):
+            raise FoundryError("FNDY-E007", "canonical_records row is malformed")
+        if record_id in canonical_ids:
+            raise FoundryError("FNDY-E007", "canonical_records contains duplicate record_id")
+        canonical_ids.add(record_id)
+        if usage_role != "evaluation_only":
+            continue
+        text = row.get("original_text")
+        digest = row.get("text_sha256")
+        if not isinstance(text, str) or not isinstance(digest, str) or not SHA256_RE.match(digest):
+            raise FoundryError("FNDY-E007", "canonical_records evaluation_only row is malformed")
+        if sha256_text(text) != digest:
+            raise FoundryError("FNDY-E007", "canonical_records evaluation_only text_sha256 mismatch")
+        canonical_eval[record_id] = (text, digest)
+
+    heldout_eval: dict[str, tuple[str, str]] = {}
+    for row in heldout_rows:
+        record_id = row.get("record_id")
+        text = row.get("text")
+        digest = row.get("text_sha256")
+        if (
+            not isinstance(record_id, str)
+            or not record_id
+            or not isinstance(text, str)
+            or not isinstance(digest, str)
+            or not SHA256_RE.match(digest)
+        ):
+            raise FoundryError("FNDY-E007", "heldout_evaluation row is malformed")
+        if record_id in heldout_eval:
+            raise FoundryError("FNDY-E007", "heldout_evaluation contains duplicate record_id")
+        if sha256_text(text) != digest:
+            raise FoundryError("FNDY-E007", "heldout_evaluation text_sha256 mismatch")
+        heldout_eval[record_id] = (text, digest)
+
+    if canonical_eval != heldout_eval:
+        missing = len(set(canonical_eval) - set(heldout_eval))
+        unexpected = len(set(heldout_eval) - set(canonical_eval))
+        altered = sum(
+            1
+            for record_id in set(canonical_eval) & set(heldout_eval)
+            if canonical_eval[record_id] != heldout_eval[record_id]
+        )
+        details: list[str] = []
+        if missing:
+            details.append(f"missing={missing}")
+        if unexpected:
+            details.append(f"unexpected={unexpected}")
+        if altered:
+            details.append(f"altered={altered}")
+        raise FoundryError(
+            "FNDY-E007",
+            f"heldout_evaluation does not match canonical evaluation_only records ({', '.join(details)})",
+        )
+
+    firewall = receipt.get("evaluation_firewall")
+    if isinstance(firewall, Mapping) and "input_evaluation_records" in firewall:
+        recorded_count = firewall["input_evaluation_records"]
+        if (
+            isinstance(recorded_count, bool)
+            or not isinstance(recorded_count, int)
+            or recorded_count != len(canonical_eval)
+        ):
+            raise FoundryError("FNDY-E007", "run receipt input_evaluation_records does not match heldout_evaluation")
+
+    return [text for text, _digest in canonical_eval.values()]
 
 
 def _refuse_learning_view_matches(matches: Mapping[str, int]) -> None:
@@ -974,8 +1137,8 @@ def prepare(
     return PreparedRun(output_dir=output_dir, receipt=receipt)
 
 
-def verify(output_dir: Path) -> dict[str, Any]:
-    """Verify a completed run without using the original corpus or any model."""
+def verify(output_dir: Path, evaluation_artifacts: Sequence[Path] = ()) -> dict[str, Any]:
+    """Verify saved outputs and evaluation exclusions without the original corpus or any model."""
     receipt_path = output_dir / "run-receipt.json"
     receipt = read_json(receipt_path)
     validate(receipt, validator(RECEIPT_SCHEMA), "run receipt")
@@ -987,15 +1150,20 @@ def verify(output_dir: Path) -> dict[str, Any]:
         if path.stat().st_size != artifact["bytes"] or sha256_file(path) != artifact["sha256"]:
             raise FoundryError("FNDY-E007", f"reproduction artifact hash mismatch: {path.name}")
         checked += 1
+    frozen_registry = _frozen_registry(evaluation_artifacts)
+    _verify_evaluation_registry(receipt, frozen_registry)
+    canonical = _read_view(output_dir / VIEW_FILES["canonical_records"])
     heldout = _read_view(output_dir / VIEW_FILES["heldout_evaluation"])
-    input_registry, _count = _evaluation_text_registry(str(row["text"]) for row in heldout if "text" in row)
-    registries = {FROZEN_REGISTRY: _frozen_registry(()), INPUT_EVALUATION_REGISTRY: input_registry}
+    evaluation_texts = _verify_heldout_parity(canonical, heldout, receipt)
+    input_registry, _count = _evaluation_text_registry(evaluation_texts)
+    registries = {FROZEN_REGISTRY: frozen_registry, INPUT_EVALUATION_REGISTRY: input_registry}
     matches = _written_learning_view_matches(output_dir, registries)
     _refuse_learning_view_matches(matches)
     return {
         "schema_version": "foundry_verification_receipt_v1",
         "status": "passed",
         "artifacts_checked": checked,
+        "evaluation_artifacts_checked": len(frozen_registry.artifacts),
         "learning_view_matched_rows": matches,
         "run_receipt_sha256": sha256_file(receipt_path),
         "training_performed": False,
@@ -1012,13 +1180,29 @@ def build_parser() -> argparse.ArgumentParser:
     )
     prepare_parser.add_argument("--output-dir", type=Path, required=True)
     prepare_parser.add_argument("--max-records", type=int, default=10_000)
-    prepare_parser.add_argument("--evaluation-artifact", type=Path, action="append", default=[])
+    prepare_parser.add_argument(
+        "--evaluation-artifact",
+        type=Path,
+        action="append",
+        default=[],
+        help="additional local evaluation exclusion artifact to apply (repeatable)",
+    )
     prepare_parser.add_argument("--tokenizer-path", type=Path)
     prepare_parser.add_argument("--tokenizer-identifier")
     prepare_parser.add_argument("--tokenizer-revision")
     prepare_parser.add_argument("--cost-config", type=Path)
-    verify_parser = subparsers.add_parser("verify", help="verify saved output hashes without a model")
+    verify_parser = subparsers.add_parser(
+        "verify",
+        help="verify saved output hashes and evaluation exclusions without a model",
+    )
     verify_parser.add_argument("--output-dir", type=Path, required=True)
+    verify_parser.add_argument(
+        "--evaluation-artifact",
+        type=Path,
+        action="append",
+        default=[],
+        help="additional local evaluation exclusion artifact supplied to prepare (repeatable)",
+    )
     return parser
 
 
@@ -1047,7 +1231,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             print(canonical_json(result.receipt))
         else:
-            print(canonical_json(verify(args.output_dir)))
+            print(
+                canonical_json(
+                    verify(
+                        args.output_dir,
+                        evaluation_artifacts=tuple(args.evaluation_artifact),
+                    )
+                )
+            )
     except FoundryError as exc:
         parser.exit(2, f"{exc.code}: {exc}\n")
     return 0
