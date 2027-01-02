@@ -10,3 +10,4 @@ The course [direction](course/README.md) is a proposal. Numbers, ranges and orde
 | Teach the language of instruction alongside everyday language through A1 and A2. | Following a direction is an earlier achievement than learning from a correction or a grammar explanation. |
 | Keep reviews free of new material. | A different combination of familiar language lets us see what carries over. |
 | Decide the direction before detailed plans, then judge four contrasting trials before testing a fifth with another writer. | Each decision needs different evidence. |
+| Show bilingual headings from day one and withdraw support separately for instructions, meanings, corrections and explanations. | Learners can recognise a label well before they can decode it or understand an explanation. |

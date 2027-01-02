@@ -4,7 +4,7 @@
 
 We recommend **72 sittings of 30–45 minutes**, including listening, speaking, handwriting and exercises. That is **36–54 hours** for one pass. Allow extra time for replay, returning to difficult material and conversation. Nobody earns a level by running down a clock.
 
-The biggest choice is what to do with the time saved by shortening the old 114-lesson outline. We'd give up some vocabulary breadth to protect time for answering people. At lesson 7, a learner starts changing a verb to ask somebody else a question. Around lesson 36, they can tell us what happened yesterday. Long before the end they have reasons to use the same words in several different ways.
+The hardest choice in shortening the old 114-lesson outline is what to keep. We'd give up some vocabulary breadth to protect time for answering people. At lesson 7, a learner starts changing a verb to ask somebody else a question. Around lesson 36, they can tell us what happened yesterday. Long before the end they have reasons to use the same words in several different ways.
 
 ## A1, from the first line of print to making plans
 
@@ -14,7 +14,7 @@ Each row describes what a learner can attempt by its end. The final sitting in e
 
 | Lessons | What changes for the learner | What makes it possible |
 | --- | --- | --- |
-| 1–6 | Sound out a short unfamiliar name, recognise it in another typeface and write it. Greet somebody by ear on day one. | All 33 letters in groups of five or six. Blend sounds into syllables both ways, then words and short connected lines. Start cursive and typing with the first letters. |
+| 1–6 | Sound out a short unfamiliar name, recognise it in another typeface and write it. Greet somebody by ear on day one. | All 33 letters in groups of five or six. Blend sounds into syllables both ways, then words and short connected lines. Compare print, italics and cursive from day one. Watch the strokes, trace, write unaided and type on a keyboard that grows with the letters. |
 | 7–12 | Ask what somebody does, answer for yourself and tell a third person. Change how you address a friend and a stranger. Ask to hear something again. | Start with one present pattern, changing the speaker one step at a time. Add a polite question, a negative answer and identification by name or occupation. |
 | 13–18 | Label a family photo. Pick out a person from a spoken description and give enough detail for somebody else to do the same. | Noun gender before possessives, singular before plural. Adjectives and pointing words agree with the noun. Start calling people by name in the vocative. |
 | 19–24 | Read a café menu, order, reject a mistaken choice and check the price. Say what you like. | Direct objects first with things, then people. See how the accusative changes a familiar description. Use request formulas and numbers for money. |
@@ -59,7 +59,7 @@ The first Ukrainian instruction a learner can follow will probably arrive long b
 
 | When | What the learner can now do in Ukrainian | Where English still helps |
 | --- | --- | --- |
-| A1 1–12 | Hear a direction, see it demonstrated and do it again. Recognise familiar headings. | Explain the script and new ideas. Pair early prompts, choices and feedback with English. |
+| A1 1–12 | Hear a direction, see it demonstrated and do it again. See Ukrainian headings and table labels with English underneath from day one. No need to decode them yet. | Explain the script and new ideas. Pair early prompts, choices and feedback with English. Return to spoken phrases in print as soon as the letters are available. |
 | A1 13–30 | Follow familiar written directions with pictures. Ask for repetition. Identify what changed in a pair of forms. | Explain unfamiliar instructions, meanings, grammar and reasons for errors. |
 | A1 31–48 | Compare endings and follow a familiar correction, then try again. | Support a new distinction or a complicated task. |
 | A1 49–72 | Follow a short summary or learn one new distinction from familiar language and a picture or table. | Keep an English explanation of new grammar available and help with difficult meanings. |
@@ -70,3 +70,5 @@ The first Ukrainian instruction a learner can follow will probably arrive long b
 We call the extra work on fluent reading, listening, independent replies and the language of learning **A1+**. It runs through A1. There is no extra level to pass.
 
 **The decision now** is whether this pace and this division of work between A1 and A2 are right. Approval would let us plan the first small group in detail and prepare the four trials. No lesson count is locked before we have seen how long a beginner needs.
+
+For the detail behind this decision, see where the 2024 State Standard fits in [A1](a1-standard.md) and [A2](a2-standard.md).
