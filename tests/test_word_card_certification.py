@@ -818,6 +818,17 @@ def _selection_card(selection, index=0):
     return cards[sorted(cards)[index]]
 
 
+def _codex_reviewer() -> str:
+    """The installed release's formal Codex reviewer (0.1.197: Sol; machinery #4349: Astra)."""
+    from lu_machinery.review.reviewer_resolver import REVIEW_CANDIDATES
+
+    return next(
+        candidate.concrete_model
+        for candidate in REVIEW_CANDIDATES.values()
+        if candidate.route == "codex" and candidate.family == "openai" and candidate.formal_review_eligible
+    )
+
+
 def test_selection_build_certifies_end_to_end_and_exports(selection, tmp_path, capsys):
     """Defect class: a fully evidenced selection build cannot reach CERTIFIED or export (positive control for
     every falsifier below), or its packet quotes something other than the store text each reader compares."""
@@ -905,8 +916,8 @@ def test_selection_holds_without_a_heldout_receipt(selection):
 
 @pytest.mark.parametrize("fault, options, detail", [
     ("author-family", {"author_model": "gemini-4-neon-high"}, "original50_untrusted_producer"),
-    # Sol through Codex stays refused until a real retained Codex review log proves parity (#13652).
-    ("outside-agy", {"producer_agent": "codex", "producer_model": "gpt-6.2-sol", "author_model": "claude-opus-5-5"},
+    # A formal Codex reviewer stays refused until a real retained Codex review log proves parity (#13652).
+    ("outside-agy", {"producer_agent": "codex", "author_model": "claude-opus-5-5"},
      "original50_producer_route_unproven"),
     # The freezer is a separate dispatched task whose custody binds its run nonce (R4).
     ("freezer-not-a-task", {"freezer_is_task": False}, "original50_freezer_not_a_dispatched_task"),
@@ -922,6 +933,8 @@ def test_selection_holds_when_the_heldout_producer_is_an_author_family_or_outsid
     not a native AGY task); a freezer that is not the dispatched task behind the draw; and held-out evidence
     credited to a card body the build did not produce. The refused inspection authenticates no author, so the full
     review and mechanics are unbound too."""
+    if fault == "outside-agy":
+        options = {**options, "producer_model": _codex_reviewer()}
     if fault == "stale-heldout-body":
         selection.stale_heldout()
     selection.prerequisites(**options)
@@ -1036,8 +1049,7 @@ def test_ledger_accepts_a_selection_batch_entry_only_with_v4_prerequisites(selec
      "full_review_seats_not_independent"),
     ("card-missing-from-a-seat", {"review": {"skip": (1, "wc_000000000007")}}, "full_review_denominator"),
     ("forged-quote", {"review": {"forged": (0, "wc_000000000003")}}, "full_review_source_quote_unsupported"),
-    ("codex-chunk", {"author_model": "claude-opus-5-5",
-                     "review": {"seats": (SEATS[0], ("engine-seat-sol", "gpt-6.2-sol", "codex"))}},
+    ("codex-chunk", {"author_model": "claude-opus-5-5"},
      "full_review_producer_route_unproven"),
     ("seat-reject", {"review": {"verdicts": {(1, "wc_000000000011"): "examples"}}}, None),
     # A chunk the runner sealed for an earlier freeze, repackaged under this one (round-1 F4).
@@ -1050,6 +1062,8 @@ def test_selection_full_review_holds_or_refuses_incomplete_review(selection, fau
     """Defect class: an incomplete, forged or non-independent automated review admitted (#13639 R5). Two seats of
     two families, each outside every author family, must accept every population card with real Sources quotes;
     a missing receipt, a refused replay or any seat reject holds the batch."""
+    if fault == "codex-chunk":
+        options = {**options, "review": {"seats": (SEATS[0], ("engine-seat-codex", _codex_reviewer(), "codex"))}}
     selection.prerequisites(**options)
     result = selection.evaluate()
     assert result["status"] == "HELD"
