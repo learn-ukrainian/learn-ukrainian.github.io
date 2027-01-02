@@ -7,14 +7,15 @@ import { doors } from '@site/src/data/a1/lessons/lesson-09/pictures';
 import type { Lesson, LessonExercise, LessonWord } from '@site/src/trail-post/lesson/lesson';
 import ticketOffice from '../a1-01/kasa.mp3?url&no-inline';
 
-const files = import.meta.glob<string>('./a1-12/*.{mp3,webp}', { eager: true, import: 'default', query: '?url&no-inline' });
+const files = import.meta.glob<string>('./a1-12/*.{mp3,svg}', { eager: true, import: 'default', query: '?url&no-inline' });
 function asset(name: string) {
   const url = files['./a1-12/' + name];
   if (!url) throw new Error(`Missing lesson 12 trial file: ${name}`);
   return url;
 }
-const station = (theme: string) => ({
-  src: asset(`station-${theme}.webp`), alt: 'A traveller with a bag makes a call on a station platform.',
+const scene = (name: 'station' | 'home', dayAlt: string, nightAlt: string) => ({
+  day: { src: asset(name + '-day.svg'), alt: dayAlt },
+  night: { src: asset(name + '-night.svg'), alt: nightAlt },
 });
 const clip = (name: string, text: string, en = '') => ({ text, en, url: asset(name + '.mp3') });
 const plain = (word: LessonWord) => word.text.replaceAll('\u0301', '');
@@ -95,7 +96,9 @@ export const lesson: Lesson = {
   linesFirst: true,
   sounds: { ...words, ...home.sounds, ...work.sounds },
   cover: {
-    scene: { day: station('day'), night: station('night') },
+    scene: scene('station',
+      'A woman phones from the platform beside a blue train. A bird perches on her bag above a little red horse.',
+      'A woman phones beside a train with glowing windows. A bird sleeps on her bag above a little red horse.'),
     lead: 'The train’s just come in. Is it a good time to call?',
     text: [
       'Listen to two short calls. In each one, someone asks what’s happening at the other end. Which caller apologises for interrupting?',
@@ -245,7 +248,11 @@ export const lesson: Lesson = {
       id: 'again', title: 'Ще раз · Once more',
       blocks: [
         { heading: 'Back to the first call' },
-        { p: 'Check the people against your first notes. Play just the A lines. Leave the B lines for yourself. Change two details. Mum is resting and you’re reading. Can you switch both answers?' },
+        { p: 'Check the people in the first call against your notes. Here they are at home a little later. What’s changed?' },
+        { scene: scene('home',
+          'The brother reads while Mum rests with her eyes closed. The cat on her lap reaches for his bookmark.',
+          'The brother reads by moonlight while Mum rests with her eyes closed. The cat sleeps on her lap.') },
+        { p: 'You’re the brother. Play just the A lines. Give your own answers for B using the picture. Can you change both replies?' },
         home.script,
         { p: 'Check the change. One way to answer about Mum is **Вона́ відпочива́є.** For yourself, try **Я чита́ю.** Listen to the last sound in each of your answers. Did you change it when you changed the person?' },
         { heading: 'Back to the second call' },
@@ -272,7 +279,8 @@ export const lesson: Lesson = {
     text: [
       'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) recorded the words for [places](https://www.ukrainianlessons.com/ph-places/), [coffee](https://www.ukrainianlessons.com/ph-food/) and the [request to repeat](https://www.ukrainianlessons.com/episode11/).',
       'Halia Raptova recorded [the word for ticket office](https://commons.wikimedia.org/wiki/File:Uk-каса.ogg), uploaded by Nicolas Vion. [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/). We adjusted the volume, trimmed silence and converted it to MP3.',
-      'The calls use synthetic voices from Gemini. Achernar and Achird play the sister and brother. Puck and Autonoe play the colleagues. Leda reads the short messages and questions. The station illustration was made with Gemini.',
+      'The calls use synthetic voices from Gemini. Achernar and Achird play the sister and brother. Puck and Autonoe play the colleagues. Leda reads the short messages and questions.',
+      'Day and night prints by Astra in Codex for Learn Ukrainian, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The ginger cat returns from our reader illustration. The bag adapts a horse from a [decorated egg from Kosmach](https://honchar.org.ua/collections/detail/1600) in the Ivan Honchar Museum. The chair throw and book borrow a stepped diamond from a [Hutsul kilim](https://museum.mincult.gov.ua/collections/kylym-34518) in the Volyn Regional Museum.',
     ],
   },
 };
