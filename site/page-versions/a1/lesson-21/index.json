@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-21",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "This first edition covers the numbers from 11 to 50 and how to ask and answer questions about age.",
+    "sha256": "21d66ab72f5c6ab6b204420f668f989d2eb83c2d0f8ceeb79c1172160a0d8177"
+  },
+  "kept": []
+}
