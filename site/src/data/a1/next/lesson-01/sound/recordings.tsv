@@ -1,0 +1,242 @@
+line	spoken	clip	voice	source	start	end
+31	таксі́	taksi	Anna Ohoiko	site/public/audio/a1/lesson-01/taksi.mp3
+32	рестора́н	restoran	Anna Ohoiko	site/public/audio/a1/lesson-01/restoran.mp3
+33	музе́й	muzei	Anna Ohoiko	site/public/audio/a1/lesson-01/muzei.mp3
+34	апте́ка	apteka	Anna Ohoiko	site/public/audio/a1/lesson-01/apteka.mp3
+35	ка́ва	kava-anna	Anna Ohoiko	site/public/audio/a1/lesson-01/kava-anna.mp3
+41	таксі́	taksi	Anna Ohoiko	site/public/audio/a1/lesson-01/taksi.mp3
+49	Приві́т!	pryvit	Anna Ohoiko	site/public/audio/a1/lesson-01/pryvit.mp3
+68	Приві́т!	pryvit	Anna Ohoiko	site/public/audio/a1/lesson-01/pryvit.mp3
+74	Приві́т!	friend	Anna Ohoiko	https://www.ukrainianlessons.com/
+86	До́брий день! / До́брий день! / Як вас зва́ти? / Мене́ зва́ти Іри́на. А як вас зва́ти? / Мене́ зва́ти Макси́м. Ду́же приє́мно! / Ду́же приє́мно! / До поба́чення! / До поба́чення!	conversation-l1-lift	Computer voice	conversation-l1-lift.mp3
+90	До́брий день!	l1-lift-01	Computer voice	l1-lift-01.mp3
+91	До́брий день!	l1-lift-02	Computer voice	l1-lift-02.mp3
+92	Як вас зва́ти?	l1-lift-03	Computer voice	l1-lift-03.mp3
+93	Мене́ зва́ти Іри́на. А як вас зва́ти?	l1-lift-04	Computer voice	l1-lift-04.mp3
+94	Мене́ зва́ти Макси́м. Ду́же приє́мно!	l1-lift-05	Computer voice	l1-lift-05.mp3
+95	Ду́же приє́мно!	l1-lift-06	Computer voice	l1-lift-06.mp3
+97	До поба́чення!	l1-lift-07	Computer voice	l1-lift-07.mp3
+98	До поба́чення!	l1-lift-08	Computer voice	l1-lift-08.mp3
+106	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+114	До́брого ра́нку!	3_dobroho_ranku	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
+115	До́брий ве́чір!	4_dobryi_vechir	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
+125	до́брий день	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+126	добри́день	dobryden	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-добридень.ogg
+130	день	den	Anna Ohoiko	site/public/audio/a1/lesson-01/den.mp3
+131	до́брий день	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+136	Приві́т!	pryvit	Anna Ohoiko	site/public/audio/a1/lesson-01/pryvit.mp3
+136	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+142	Приві́т!	pryvit	Anna Ohoiko	site/public/audio/a1/lesson-01/pryvit.mp3
+142	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+148	Приві́т!	pryvit	Anna Ohoiko	site/public/audio/a1/lesson-01/pryvit.mp3
+148	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+156	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+159	Приві́т!	pryvit	Anna Ohoiko	site/public/audio/a1/lesson-01/pryvit.mp3
+162	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+167	До́брий день!	neighbour	Svitlana Churak	https://commons.wikimedia.org/wiki/File:Uk-добрий_день.ogg
+173	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+189	Як тебе́ зва́ти?	yak-tebe-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-03/yak-tebe-zvaty.mp3
+199	зва́ти	zvaty	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-звати.ogg
+200	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+205	Мене́ зва́ти А́нна.	anna-name	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-hello.mp3 (1.05–2.60 s)
+211	Мене́ зва́ти …	mene-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/mene-zvaty.mp3
+235	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+236	Мене́ зва́ти …	mene-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/mene-zvaty.mp3
+241	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+248	А як вас зва́ти?	l1-name-back	Computer voice	l1-name-back.mp3
+258	А вас?	l1-a-vas	Computer voice	l1-a-vas.mp3
+266	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+267	А як …	l1-name-back-start	Computer voice	l1-name-back-start.mp3
+272	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+274	Мене́ зва́ти А́нна.	anna-name	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-hello.mp3 (1.05–2.60 s)
+280	Ду́же приє́мно!	duzhe-pryiemno	Anna Ohoiko	site/public/audio/a1/lesson-01/duzhe-pryiemno.mp3
+288	Взає́мно!	15_vzaiemno	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3
+294	приє́мно	pryiemno	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-приємно.ogg
+295	ду́же приє́мно	duzhe-pryiemno	Anna Ohoiko	site/public/audio/a1/lesson-01/duzhe-pryiemno.mp3
+299	Мене́ зва́ти А́нна.	anna-name	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-hello.mp3 (1.05–2.60 s)
+300	Ду́же …	duzhe	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-дуже.ogg
+306	Мене́ зва́ти Макси́м.	l1-maksym-name	Computer voice	l1-maksym-name.mp3
+308	Взає́мно!	l1-maksym-likewise	Computer voice	l1-maksym-likewise.mp3
+316	Ще раз, будь ла́ска.	l1-repeat	Computer voice	l1-repeat.mp3
+322	будь ла́ска	32_bud_laska	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/32_bud_laska.mp3
+323	Ще раз, будь ла́ска.	l1-iryna-repeat	Computer voice	l1-iryna-repeat.mp3
+327	Мене́ зва́ти Макси́м. А вас?	l1-maksym-fast	Computer voice	l1-maksym-fast.mp3
+329	Мене́ зва́ти Макси́м. А вас?	l1-maksym-clear	Computer voice	l1-maksym-clear.mp3
+335	До поба́чення!	23_do_pobachennia	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+343	поба́чення	pobachennia	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-побачення.ogg
+344	До поба́чення!	23_do_pobachennia	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+349	До поба́чення!	pharmacist	Zhenia Muzyka	https://commons.wikimedia.org/wiki/File:Uk-до_побачення.ogg
+355	До́брий день! / До́брий день! / Як вас зва́ти? / Мене́ зва́ти Іри́на. А як вас зва́ти? / Мене́ зва́ти Макси́м. Ду́же приє́мно! / Ду́же приє́мно! / До поба́чення! / До поба́чення!	conversation-l1-lift	Computer voice	conversation-l1-lift.mp3
+363	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+364	До́брий	l1-dobryi	Computer voice	l1-dobryi.mp3
+364	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+365	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+366	Мене́	l1-mene	Computer voice	l1-mene.mp3
+366	Мене́ зва́ти …	mene-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/mene-zvaty.mp3
+366	А як вас зва́ти?	l1-name-back	Computer voice	l1-name-back.mp3
+367	Мене́ зва́ти А́нна.	anna-name	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-hello.mp3 (1.05–2.60 s)
+367	Ду́же приє́мно!	duzhe-pryiemno	Anna Ohoiko	site/public/audio/a1/lesson-01/duzhe-pryiemno.mp3
+368	Ду́же	duzhe	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-дуже.ogg
+368	Ду́же приє́мно!	duzhe-pryiemno	Anna Ohoiko	site/public/audio/a1/lesson-01/duzhe-pryiemno.mp3
+379	До́брий день!	l1-lift-learner-01	Computer voice	l1-lift-learner-01.mp3
+381	Мене́ зва́ти Макси́м. А вас?	l1-lift-learner-02	Computer voice	l1-lift-learner-02.mp3
+383	Ду́же приє́мно!	l1-lift-learner-03	Computer voice	l1-lift-learner-03.mp3
+386	До поба́чення!	l1-lift-learner-04	Computer voice	l1-lift-learner-04.mp3
+391	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+392	До́брий день!	l1-lift-learner-01	Computer voice	l1-lift-learner-01.mp3
+393	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+394	Мене́ зва́ти Макси́м. А вас?	l1-lift-learner-02	Computer voice	l1-lift-learner-02.mp3
+395	Мене́ зва́ти …	mene-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/mene-zvaty.mp3
+396	Ду́же приє́мно!	l1-lift-learner-03	Computer voice	l1-lift-learner-03.mp3
+397	Ду́же приє́мно!	duzhe-pryiemno	Anna Ohoiko	site/public/audio/a1/lesson-01/duzhe-pryiemno.mp3
+397	Взає́мно!	15_vzaiemno	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3
+398	До поба́чення!	l1-lift-learner-04	Computer voice	l1-lift-learner-04.mp3
+399	До поба́чення!	23_do_pobachennia	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+413	До́брий день! / До́брий день! / Як вас зва́ти? / Мене́ зва́ти Іри́на. А як вас зва́ти? / Мене́ зва́ти Макси́м. Ду́же приє́мно! / Ду́же приє́мно! / До поба́чення! / До поба́чення!	conversation-l1-lift	Computer voice	conversation-l1-lift.mp3
+419	рестора́н	restoran	Anna Ohoiko	site/public/audio/a1/lesson-01/restoran.mp3
+456	музе́й	muzei	Anna Ohoiko	site/public/audio/a1/lesson-01/muzei.mp3
+462	таксі́	taksi	Anna Ohoiko	site/public/audio/a1/lesson-01/taksi.mp3
+471	а	anna-a	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-a.mp3 (edition bf3213b0f67b)
+473	о	anna-o	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-o.mp3 (edition bf3213b0f67b)
+475	у	anna-u	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-u.mp3 (edition bf3213b0f67b)
+477	ем	video-Ez95H4ibuJo	Anna Ohoiko	https://www.youtube.com/watch?v=Ez95H4ibuJo
+479	те	video-m-jcLR_gK0k	Anna Ohoiko	https://www.youtube.com/watch?v=m-jcLR_gK0k
+481	ка	video-J7sGEI4-xJo	Anna Ohoiko	https://www.youtube.com/watch?v=J7sGEI4-xJo
+491	ма · мо · му	l1-ma-mo-mu	Computer voice	l1-ma-mo-mu.mp3
+492	та · то · ту	l1-ta-to-tu	Computer voice	l1-ta-to-tu.mp3
+493	ка · ко · ку	l1-ka-ko-ku	Computer voice	l1-ka-ko-ku.mp3
+497	ам · ом · ум	l1-am-om-um	Computer voice	l1-am-om-um.mp3
+498	ат · от · ут	l1-at-ot-ut	Computer voice	l1-at-ot-ut.mp3
+499	ак · ок · ук	l1-ak-ok-uk	Computer voice	l1-ak-ok-uk.mp3
+505	ма́ма	mama	Anna Ohoiko	site/public/audio/a1/lesson-01/mama.mp3
+509	та́то	tato	Anna Ohoiko	site/public/audio/a1/lesson-01/tato.mp3
+513	тут	tut	Anna Ohoiko	site/public/audio/a1/lesson-01/tut.mp3
+517	так	tak	Anna Ohoiko	site/public/audio/a1/lesson-01/tak.mp3
+531	склад	sklad	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-склад.ogg
+542	апте́ка	apteka	Anna Ohoiko	site/public/audio/a1/lesson-01/apteka.mp3
+548	рестора́н	restoran	Anna Ohoiko	site/public/audio/a1/lesson-01/restoran.mp3
+556	мак	mak	Halia Raptova	site/public/audio/a1/lesson-02/mak.mp3
+557	о́ко	oko	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-око.ogg
+566	а́том	atom	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-атом.ogg
+571	мак	mak	Halia Raptova	site/public/audio/a1/lesson-02/mak.mp3
+576	кака́о	kakao	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-какао.ogg
+581	о́ко	oko	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-око.ogg
+591	а	anna-a	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-a.mp3 (edition bf3213b0f67b)
+591	о	anna-o	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-o.mp3 (edition bf3213b0f67b)
+591	у	anna-u	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-u.mp3 (edition bf3213b0f67b)
+591	е	video-KFlsroBW0dk	Anna Ohoiko	https://www.youtube.com/watch?v=KFlsroBW0dk
+591	и	video-W-1rCu0indE	Anna Ohoiko	https://www.youtube.com/watch?v=W-1rCu0indE
+591	і	video-Z9TH0H4ShGo	Anna Ohoiko	https://www.youtube.com/watch?v=Z9TH0H4ShGo
+597	кіт	kit	Anna Ohoiko	site/public/audio/a1/lesson-01/kit.mp3
+598	кит	kyt	Anna Ohoiko	site/public/audio/a1/lesson-01/kyt.mp3
+599	кут	kut	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-кут.ogg
+605	та́то	tato	Anna Ohoiko	site/public/audio/a1/lesson-01/tato.mp3
+606	апте́ка	apteka	Anna Ohoiko	site/public/audio/a1/lesson-01/apteka.mp3
+607	таксі́	taksi	Anna Ohoiko	site/public/audio/a1/lesson-01/taksi.mp3
+613	сестра́	l1-sisters-01	Computer voice	l1-sisters-01.mp3
+614	се́стри	l1-sisters-02	Computer voice	l1-sisters-02.mp3
+618	за́мок	l1-castle-lock-01	Computer voice	l1-castle-lock-01.mp3
+619	замо́к	l1-castle-lock-02	Computer voice	l1-castle-lock-02.mp3
+627	сестра́	76_sestra	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
+628	зима́	zyma	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-зима.ogg
+636	кит	kyt	Anna Ohoiko	site/public/audio/a1/lesson-01/kyt.mp3
+639	кіт	kit	Anna Ohoiko	site/public/audio/a1/lesson-01/kit.mp3
+639	кит	kyt	Anna Ohoiko	site/public/audio/a1/lesson-01/kyt.mp3
+639	кут	kut	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-кут.ogg
+641	замо́к	l1-castle-lock-02	Computer voice	l1-castle-lock-02.mp3
+643	за́мок	l1-castle-lock-01	Computer voice	l1-castle-lock-01.mp3
+645	зима́	zyma	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-зима.ogg
+649	за́мок	l1-castle-lock-01	Computer voice	l1-castle-lock-01.mp3
+649	замо́к	l1-castle-lock-02	Computer voice	l1-castle-lock-02.mp3
+663	ма́ма	mama	Anna Ohoiko	site/public/audio/a1/lesson-01/mama.mp3
+663	та́то	tato	Anna Ohoiko	site/public/audio/a1/lesson-01/tato.mp3
+663	тут	tut	Anna Ohoiko	site/public/audio/a1/lesson-01/tut.mp3
+663	так	tak	Anna Ohoiko	site/public/audio/a1/lesson-01/tak.mp3
+669	Ма́ма тут.	mama-tut	Computer voice	site/public/audio/a1/lesson-01/mama-tut.mp3 (edition bf3213b0f67b)
+677	Та́то там.	tato-tam	Computer voice	site/public/audio/a1/lesson-01/tato-tam.mp3 (edition bf3213b0f67b)
+686	Ма́ма тут.	mama-tut	Computer voice	site/public/audio/a1/lesson-01/mama-tut.mp3 (edition bf3213b0f67b)
+689	Та́то там.	tato-tam	Computer voice	site/public/audio/a1/lesson-01/tato-tam.mp3 (edition bf3213b0f67b)
+696	Ма́ма тут.	mama-tut	Computer voice	site/public/audio/a1/lesson-01/mama-tut.mp3 (edition bf3213b0f67b)
+697	Ма́ма тут?	mama-tut-q	Computer voice	site/public/audio/a1/lesson-01/mama-tut-q.mp3 (edition bf3213b0f67b)
+709	Ма́ма тут?	mama-tut-q	Computer voice	site/public/audio/a1/lesson-01/mama-tut-q.mp3 (edition bf3213b0f67b)
+711	Ма́ма тут.	mama-tut	Computer voice	site/public/audio/a1/lesson-01/mama-tut.mp3 (edition bf3213b0f67b)
+715	Та́то там?	tato-tam-q	Computer voice	site/public/audio/a1/lesson-01/tato-tam-q.mp3 (edition bf3213b0f67b)
+723	Ма́ма тут?	mama-tut-q	Computer voice	site/public/audio/a1/lesson-01/mama-tut-q.mp3 (edition bf3213b0f67b)
+726	Та́то тут?	l1-tato-tut-q	Computer voice	l1-tato-tut-q.mp3
+734	Та́то тут?	l1-tato-tut-q	Computer voice	l1-tato-tut-q.mp3
+735	Так, та́то тут.	l1-tak-tato-tut	Computer voice	l1-tak-tato-tut.mp3
+743	Ма́ма тут?	mama-tut-q	Computer voice	site/public/audio/a1/lesson-01/mama-tut-q.mp3 (edition bf3213b0f67b)
+744	Так, ма́ма тут.	tak-mama-tut	Computer voice	site/public/audio/a1/lesson-01/tak-mama-tut.mp3 (edition bf3213b0f67b)
+748	Та́то там?	tato-tam-q	Computer voice	site/public/audio/a1/lesson-01/tato-tam-q.mp3 (edition bf3213b0f67b)
+749	Так, та́то там.	l1-tak-tato-tam	Computer voice	l1-tak-tato-tam.mp3
+754	А ма́ма?	l1-a-mama	Computer voice	l1-a-mama.mp3
+763	Ма́ма тут.	mama-tut	Computer voice	site/public/audio/a1/lesson-01/mama-tut.mp3 (edition bf3213b0f67b)
+764	А та́то?	l1-a-tato	Computer voice	l1-a-tato.mp3
+767	Та́то там.	tato-tam	Computer voice	site/public/audio/a1/lesson-01/tato-tam.mp3 (edition bf3213b0f67b)
+768	А кака́о?	l1-a-kakao	Computer voice	l1-a-kakao.mp3
+776	ма́мо!	l1-family-calls-01	Computer voice	l1-family-calls-01.mp3
+776	та́ту!	l1-family-calls-02	Computer voice	l1-family-calls-02.mp3
+778	До́брий день, Іри́но!	l1-maksym-iryno	Computer voice	l1-maksym-iryno.mp3
+782	До́брий день, Макси́ме!	l1-iryna-maksyme	Computer voice	l1-iryna-maksyme.mp3
+792	Та́ту!	l1-call-dad	Computer voice	l1-call-dad.mp3
+794	ма́мо!	l1-family-calls-01	Computer voice	l1-family-calls-01.mp3
+794	та́ту!	l1-family-calls-02	Computer voice	l1-family-calls-02.mp3
+796	Ма́мо!	l1-call-mum	Computer voice	l1-call-mum.mp3
+808	Ма́мо!	l1-saturday-01	Computer voice	l1-saturday-01.mp3
+809	Так?	l1-saturday-02	Computer voice	l1-saturday-02.mp3
+810	Та́то тут?	l1-saturday-03	Computer voice	l1-saturday-03.mp3
+811	Так, тут.	l1-saturday-04	Computer voice	l1-saturday-04.mp3
+812	А кака́о?	l1-saturday-05	Computer voice	l1-saturday-05.mp3
+813	Кака́о там.	l1-saturday-06	Computer voice	l1-saturday-06.mp3
+837	Ма́мо! / Так? / Та́то тут? / Так, тут. / А кака́о? / Кака́о там.	conversation-l1-saturday	Computer voice	conversation-l1-saturday.mp3
+847	апте́ка	apteka	Anna Ohoiko	site/public/audio/a1/lesson-01/apteka.mp3
+851	ка́ва	kava-anna	Anna Ohoiko	site/public/audio/a1/lesson-01/kava-anna.mp3
+946	так	tak	Anna Ohoiko	site/public/audio/a1/lesson-01/tak.mp3
+947	ма́ма	mama	Anna Ohoiko	site/public/audio/a1/lesson-01/mama.mp3
+948	тут	tut	Anna Ohoiko	site/public/audio/a1/lesson-01/tut.mp3
+949	та́то	tato	Anna Ohoiko	site/public/audio/a1/lesson-01/tato.mp3
+950	мак	mak	Halia Raptova	site/public/audio/a1/lesson-02/mak.mp3
+1054	До поба́чення!	23_do_pobachennia	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+1070	Приві́т!	pryvit	Anna Ohoiko	site/public/audio/a1/lesson-01/pryvit.mp3
+1071	До́брий день!	dobryi-den	Anna Ohoiko	site/public/audio/a1/lesson-01/dobryi-den.mp3
+1072	Як вас зва́ти?	yak-vas-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/yak-vas-zvaty.mp3
+1073	А як вас зва́ти?	l1-name-back	Computer voice	l1-name-back.mp3
+1074	Мене́ зва́ти …	mene-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-01/mene-zvaty.mp3
+1075	Ду́же приє́мно!	duzhe-pryiemno	Anna Ohoiko	site/public/audio/a1/lesson-01/duzhe-pryiemno.mp3
+1076	Ще раз, будь ла́ска.	l1-repeat	Computer voice	l1-repeat.mp3
+1077	До поба́чення!	23_do_pobachennia	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+1078	як	40_yak	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/40_yak.mp3
+1082	ма́ма	mama	Anna Ohoiko	site/public/audio/a1/lesson-01/mama.mp3
+1082	ма́мо!	l1-family-calls-01	Computer voice	l1-family-calls-01.mp3
+1083	та́то	tato	Anna Ohoiko	site/public/audio/a1/lesson-01/tato.mp3
+1083	та́ту!	l1-family-calls-02	Computer voice	l1-family-calls-02.mp3
+1084	тут	tut	Anna Ohoiko	site/public/audio/a1/lesson-01/tut.mp3
+1085	там	tam	Anna Ohoiko	site/public/audio/a1/lesson-02/tam.mp3
+1086	так	tak	Anna Ohoiko	site/public/audio/a1/lesson-01/tak.mp3
+1087	а	anna-a	Anna Ohoiko	site/public/audio/a1/lesson-01/anna-a.mp3 (edition bf3213b0f67b)
+1088	кака́о	kakao	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-какао.ogg
+1089	мак	mak	Halia Raptova	site/public/audio/a1/lesson-02/mak.mp3
+1093	До́брого ра́нку!	3_dobroho_ranku	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
+1094	До́брий ве́чір!	4_dobryi_vechir	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
+1095	добри́день	dobryden	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-добридень.ogg
+1096	Як тебе́ зва́ти?	yak-tebe-zvaty	Anna Ohoiko	site/public/audio/a1/lesson-03/yak-tebe-zvaty.mp3
+1097	А вас?	l1-a-vas	Computer voice	l1-a-vas.mp3
+1098	Взає́мно!	15_vzaiemno	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3
+1099	склад	sklad	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-склад.ogg
+1103	таксі́	taksi	Anna Ohoiko	site/public/audio/a1/lesson-01/taksi.mp3
+1104	рестора́н	restoran	Anna Ohoiko	site/public/audio/a1/lesson-01/restoran.mp3
+1105	музе́й	muzei	Anna Ohoiko	site/public/audio/a1/lesson-01/muzei.mp3
+1106	апте́ка	apteka	Anna Ohoiko	site/public/audio/a1/lesson-01/apteka.mp3
+1107	ка́ва	kava-anna	Anna Ohoiko	site/public/audio/a1/lesson-01/kava-anna.mp3
+1108	а́том	atom	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-атом.ogg
+1109	о́ко	oko	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-око.ogg
+1110	кіт	kit	Anna Ohoiko	site/public/audio/a1/lesson-01/kit.mp3
+1111	кит	kyt	Anna Ohoiko	site/public/audio/a1/lesson-01/kyt.mp3
+1112	кут	kut	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-кут.ogg
+1113	за́мок	l1-castle-lock-01	Computer voice	l1-castle-lock-01.mp3
+1114	замо́к	l1-castle-lock-02	Computer voice	l1-castle-lock-02.mp3
+1115	сестра́	l1-sisters-01	Computer voice	l1-sisters-01.mp3
+1115	се́стри	l1-sisters-02	Computer voice	l1-sisters-02.mp3
+1116	зима́	zyma	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-зима.ogg
+0	вас	vas-natural	Computer voice	site/public/audio/a1/lesson-01/vas-natural.mp3 (edition bf3213b0f67b)
+0	Іри́на	iryna	Computer voice	site/public/audio/a1/lesson-01/iryna.mp3

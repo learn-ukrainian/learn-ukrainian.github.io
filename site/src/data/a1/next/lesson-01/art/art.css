@@ -1,0 +1,27 @@
+/* Local versions of the trail-post print colours, including daylight indoors. */
+.lesson-one-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  --wall: #f7dda4;
+  --metal: #b7d6d2;
+  --wood: #e59b52;
+  --sky: #85ccca;
+  --cloud: #fff1cf;
+  --hill: #387a62;
+  --window: #29766b;
+  --orbit: #26575d;
+  --spray: #2265a2;
+}
+
+[data-theme='dark'] .lesson-one-art {
+  --wall: #d9a971;
+  --metal: #7999a2;
+  --wood: #c07942;
+  --sky: #366581;
+  --cloud: #6ca4b9;
+  --hill: #245768;
+  --window: #598780;
+  --orbit: #fff1cf;
+  --spray: #b6e4eb;
+}
