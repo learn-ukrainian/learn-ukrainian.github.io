@@ -2048,7 +2048,7 @@ entries:
     kind: data_store
     store: [data/raw/]
     producer: [scripts/etymology/bulk_ocr_gemini.py]
-    producer_note: Raw Pravopys 2019 HTML is published as an artifact group (raw_source manifest) and read by scripts/build/module_memory.py. bulk_ocr_gemini.py writes ESUM page staging and OCR text under raw/esum/, which esum_ingest.py and esum_abbyy_parser.py read.
+    producer_note: Raw Pravopys 2019 HTML is published as an artifact group (raw_source manifest). bulk_ocr_gemini.py writes ESUM page staging and OCR text under raw/esum/, which esum_ingest.py and esum_abbyy_parser.py read.
     local_only: true
     purpose: Raw source payloads - the Pravopys 2019 orthography HTML and, when the ESUM OCR runs, its raw inputs and OCR text.
     keywords: [Pravopys 2019, Правопис, orthography source]
