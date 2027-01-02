@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-24",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "First edition of the lesson on what people are doing and the six forms of a verb.",
+    "sha256": "1f4fe260126b7ac326863a834a37d19e06899be023def42369ea752e62fb3418"
+  },
+  "kept": []
+}
