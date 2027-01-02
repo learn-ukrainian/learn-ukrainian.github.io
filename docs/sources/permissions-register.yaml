@@ -2290,7 +2290,8 @@ sources:
     retrieved_evidence: Retrieval date of the selected sentences not recorded. The file was added in f94c174db5
       (2026-12-17) and last extended in fc460178ed (2027-01-01). The pull request for its first 79 rows (#15302) reports
       that they match the December 26 export byte for byte; no export date is recorded for the 38 rows added later. The
-      cloze sample comes from exports downloaded 2026-06-26 (docs/atlas/tatoeba-cloze-yield-report.md).
+      cloze sample comes from the run of 2026-07-19 on fresh weekly exports, whose download date is not recorded
+      (docs/atlas/tatoeba-cloze-yield-report.md).
   terms:
     found: true
     licence:
