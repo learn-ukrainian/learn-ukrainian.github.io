@@ -183,7 +183,7 @@ export const lesson: Lesson = {
       id: 'write', title: 'Напиші́ть · Write',
       blocks: [
         { heading: 'Pass the message on' },
-        { p: 'Write the new meeting place on paper from memory. Put an accent above the strong vowel for yourself. Now send the same word without the accent. Check the word on paper against the one you typed.' },
+        { p: 'Cover the notes and the italic words above. Write the new meeting place on paper from memory. Mark the strong vowel for yourself. Now send the same word without the accent. Check the word on paper against the one you typed.' },
         { exercise: {
           kind: 'type', name: 'One word is enough', rows: keys, instruction: 'Type the new place first. For the other messages, write what you hear on paper, then type it.',
           items: [
@@ -202,7 +202,7 @@ export const lesson: Lesson = {
           kind: 'type', name: 'Two short messages', rows: keys, instruction: 'Write each message as you hear it. Use a space between the words.',
           items: [theyEat, weEat].map((word, i) => ({ prompt: `Message ${i + 1}`, sound: word, answers: [plain(word)] })),
         } },
-        { p: 'In {theyEat} the speaker tells you about other people. In {weEat} the speaker is having lunch too. Cover both. Write the one you’d send from the table.' },
+        { p: 'Which message would you send from the lunch table? Write it from memory. Keep it to check against the messages in Once more.' },
       ],
     },
     {
@@ -217,7 +217,7 @@ export const lesson: Lesson = {
             recording('A friend phones later. You’re back at work now.', working, free, 'Я працю́ю. Two words are enough.', 'There’s a little не here. Does it fit now that you’re back at work?', busy),
           ],
         } },
-        { p: 'What if the line breaks up? Ask your colleague to repeat the question. Then check your words and your tone against {repeat}. Try the call again, this time asking for a repeat before you answer.' },
+        { p: 'What if the line breaks up? Ask your colleague to repeat the question. Then check your words and your tone against {repeat} Try the call again, this time asking for a repeat before you answer.' },
         { heading: 'You ring back' },
         { p: 'Now take the other end of the call. Ask a friend if they’re reading. Ask a colleague you’ve just met the same thing. Say both questions before listening.' },
         { exercise: {
@@ -238,7 +238,7 @@ export const lesson: Lesson = {
             { prompt: 'They’re reading.', answers: [plain(theyRead)] },
           ],
         } },
-        { p: 'Compare your two endings with {weRead} and {theyRead}. Say each again, changing reading to having lunch. Check against the last two messages in Write.' },
+        { p: 'Say each message again, changing reading to having lunch. Keep the four endings in mind for the check in Once more.' },
       ],
     },
     {
@@ -252,6 +252,10 @@ export const lesson: Lesson = {
         { p: 'Take the man’s part. Greet your colleague and ask if she’s working. Play B’s first line. What do you need to do now? Go on to the end of the call, playing only B’s lines.' },
         work.script,
         { p: 'Did you keep the polite form when you repeated the question? Did you hear that she’s at lunch and give her a chance to go? Play the whole call to compare. Try it once more with your eyes off the page.' },
+        { heading: 'Check your messages' },
+        { p: 'At the table you can send {weEat} If you’re telling someone about other people, use {theyEat} Listen again. Does the ending agree with the first word in each message you wrote?' },
+        { table: [['We’re reading.', '{weRead}'], ['They’re reading.', '{theyRead}']] },
+        { p: 'Compare the endings across the two activities. If you mixed them up, cover the table and try again with the same people doing something else.' },
         { heading: 'One last call' },
         { p: 'Choose one of the things you marked with a star. If nothing needed a star, try the last challenge.' },
         { p: '**Reading.** Go back to the doors in Read. Find a ticket and a coffee again. Cover the signs and write both words. Check the ticket sign in the Words part of Lesson 1. Which letter changes for coffee?' },

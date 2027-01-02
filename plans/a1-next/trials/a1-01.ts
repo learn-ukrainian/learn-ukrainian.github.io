@@ -219,8 +219,8 @@ export const lesson: Lesson = {
           ['A', '{greet}', 'Hi!'], ['B', '{answer}', 'Hi!'],
           ['A', '{offer}', 'Juice?'], ['B', '{accept}', 'Yes, thank you!'],
         ], conversation: clip('conversation-juice-talk', 'Приві́т! Приві́т! Сік? Так, дя́кую!') },
-        { p: 'With the glass held out and the voice going up, one word is enough to offer you a drink. Compare {sik} and {offer}. Can you make the offer yourself?' },
-        { p: 'You can say {hi} to a friend and answer with the same word. To thank someone, say {thanks}. Listen for the strong first syllable.' },
+        { p: 'With the glass held out and the voice going up, one word is enough to offer you a drink. Compare {sik} and {offer} Can you make the offer yourself?' },
+        { p: 'You can say {hi} to a friend and answer with the same word. To thank someone, say {thanks} Listen for the strong first syllable.' },
         { exercise: {
           kind: 'quiz', name: 'Your turn', instruction: 'Listen to your friend. Say your reply before you play the two choices. Then choose the reply that fits.',
           questions: [
