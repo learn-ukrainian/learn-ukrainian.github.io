@@ -27,7 +27,7 @@ These are example budgets to test, including normal playback and a retry. Adjust
 | A1 review | 8 listening, 7 reading, 8 handwriting or typing, 10 speaking, 7 finding and revisiting a weak point | 40 |
 | Ordinary A2 | 6 recovering earlier language, 9 following new teaching, 8 contrasting examples, 11 exchanging information or writing, 8 explaining and repairing a mistake | 42 |
 
-A full replay, an explanation needed for access or the only chance to write counts in the time. Repeated practice by choice can be extra. Record the first completion and the time actually spent retrying separately. If the essential path runs long, move a secondary contrast or split the sitting. If a struggling reader needs the same return repeatedly, teach it earlier.
+A full replay, an explanation needed for access or the only chance to write counts in the time. Repeated practice by choice can be extra. Record the first completion and the time actually spent retrying separately. If the essential path runs long, move a secondary contrast or split the sitting. If a struggling reader needs the same return repeatedly, teach it earlier. In A2 25–31, watch the combination of motion verbs, the instrumental and giving directions. Use familiar landmarks and a short route before introducing more complex directions.
 
 ## What the smaller vocabulary budget buys
 
@@ -49,9 +49,9 @@ After approval, use the four trials to challenge different assumptions.
 
 | Candidate | What the trial has to reveal | Reason to revise |
 | --- | --- | --- |
-| A1 1 | Can a non-reader combine sounds, read something fresh, write without tracing and answer by ear in one sitting? | The only successful reading follows playback, or handwriting takes the learner past the time allowance. |
+| A1 1 | Can a non-reader combine sounds, read something fresh, write without tracing, type the taught letters and answer by ear in one sitting? | The only successful reading follows playback, or handwriting or typing takes the learner past the time allowance. |
 | A1 7 | Can a learner change the speaker, ask an appropriate question and hear the reply without needing untaught object forms? | Success requires a memorised script or a grammatical distinction the plan omits. |
-| A1 12 | Can the learner reuse both early reading and present forms when voice, role and information change? | The review teaches an ending, a new instruction or a new answer strategy. |
+| A1 12 | Can the learner reuse both early reading and present forms when voice, role and information change? | The review teaches an ending, a new instruction or a new answer strategy, or the combined tasks run over time. |
 | A2 67 | Can the learner learn from Ukrainian alone, apply the new distinction and understand a correction? | The meaning depends on translation, a revealing layout or a help path that switches language. |
 
 For the isolated trials at 7, 12 and 67, mark every intervening prerequisite as assumed until the actual predecessor exists. The [later attempt at 75](transition.md) belongs to the eventual course. It does not add a fifth trial to this decision.

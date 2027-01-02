@@ -19,14 +19,15 @@ Of 231 index entries, 0/01 is a heading and 1.2.1.2/04 a usage footnote for edit
 | 1.2.1.1/02–03, 1.2.1.1/06, 1.2.1.2/02–03 | 1–17 | 19–23 | 24–30 | Recognise international words, familiar names and inscriptions. Identify the subject, main point and telling detail of a short illustrated description. |
 | 1.2.1.1/04 | 7–11 | 13–17 | 18–24 | Follow a short written instruction with an illustration that leaves a real choice. |
 | 1.2.1.1/05, 1.2.2/07 | 31–53 | 55–65 | 67–72 | Tell a greeting card from a request and act on the information in a text message or email. |
-| 1.2.1.2/05, 1.2.2/02–05 | 19–35 | 37–47 | 48–66 | Find information in a receipt, menu, ticket, timetable or poster. Distinguish requests, bans and notices in adapted and short original material with visuals. |
-| 1.2.2/06, 1.3.1.1/04, 1.3.1.1/06, 1.3.2/07 | 13–35 | 49–59 | 61–66 | Read and fill in a different form, including nationality, education and age. Allow invented personal data. |
-| 1.3.1.1/02–03, 1.3.1.1/10 | 7–29 | 31–53 | 54–66 | Write own and others' names. Address an envelope with country, city, street, house, building and flat as applicable. |
+| 1.2.1.2/05, 1.2.2/02–05 | 19–45 | 46–47 | 48–66 | Find information in a receipt, menu, ticket, timetable or poster. Distinguish requests, bans and notices in adapted and short original material with visuals. |
+| 1.2.2/06, 1.3.1.1/04, 1.3.1.1/06, 1.3.2/07 | 13–57 | 58–65 | 66–72 | Read and fill in a different form, including nationality, education and age. Allow invented personal data. |
+| 1.3.1.1/02–03 | 7–29 | 31–53 | 54–66 | Write own and others' names and a home address with country, city, street, house, building and flat as applicable. |
+| 1.3.1.1/10 | 49–53 | 55–65 | 67–72 | Address an envelope for a different recipient, reusing the home-address format alongside a greeting card. |
 | 1.3.1.1/05 | 31–53 | 55–65 | 67–72 | Copy a greeting, then write a short wish, thanks or word from a trip for another recipient. |
-| 1.3.1.1/07–09, 1.3.2/03–06 | 13–29 | 31–41 | 42–54 | Write about self, family, friends, home, town and country. Caption actions. Give one or two features of an object, animal, room or the weather. |
+| 1.3.1.1/07–09, 1.3.2/03–06 | 13–39 | 40–41 | 42–54 | Write about self, family, friends, home, town and country. Caption actions. Give one or two features of an object, animal, room or the weather. |
 | 1.3.1.1/11–12, 1.3.2/02 | 1–11 | 13–23 | 24–48 | Copy signs, instructions, product labels and short useful phrases. Retain the apostrophe and soft sign in familiar words without a model. |
-| 1.4.1.1.1/02–04, 1.4.2/03–04 | 7–29 | 31–41 | 42–60 | Speak in simple phrases about oneself, family, interests, work or study and places. Describe a different image of people, things, actions or weather. |
-| 1.4.1.1.1/05 | 25–29 | 31–35 | 36–42 | Pass on the useful part of a short written text orally in simpler words. |
+| 1.4.1.1.1/02–04, 1.4.2/03–04 | 7–39 | 40–41 | 42–60 | Speak in simple phrases about oneself, family, interests, work or study and places. Describe a different image of people, things, actions or weather. |
+| 1.4.1.1.1/05 | 37–39 | 40–41 | 42–54 | Pass on the useful part of a short written text orally in simpler words. |
 | 1.4.1.2.1, 1.4.1.2.2, 1.4.2/02 | 7–23 | 25–53 | 54–72 | Sustain 4–6 turns with a slow, cooperative partner. Initiate, introduce, exchange personal information, ask, answer, request and close politely, using repetition or rephrasing as needed. |
 
 ### Who is speaking, listening, reading or writing?
@@ -49,11 +50,11 @@ For 1.1.3, 1.2.3, 1.3.3 and 1.4.3, keep the role **and the skill**. For instance
 | 2/10–13 | 7–11 | 13–17 | 18–30 | Ask and answer, request information, confirm or contradict a detail. |
 | 2/14–16 | 19–45 | 46–47 | 48–60 | Express likes and dislikes, ask for an action and tell someone to refrain. |
 | 2/17–18 | 25–33 | 34–35 | 36–48 | Locate something near or far and say when an event takes place. |
-| 3.1/02–03 | 7–51 | 52–53 | 54–66 | Give names, address, sex, age, birth date and place, nationality, country and first language. |
+| 3.1/02–03 | 7–57 | 58–59 | 60–66 | Give names, address, sex, age, birth date and place, nationality, country and first language. |
 | 3.1/04–07 | 7–15 | 16–17 | 18–30 | Identify appearance, occupation, family relationship or connection to a friend, colleague or neighbour. |
 | 3.2 | 25–27 | 28–29 | 30–42 | Identify the type of home and find a room by its purpose, furniture and contents. |
-| 3.3 | 25–35 | 37–59 | 61–66 | Find schools, cultural venues, places of worship and services on a street, square, avenue or park map. Include less familiar signs for the hairdresser, bank, exchange office and post office. Choose public transport or a taxi. |
-| 3.4, 3.5 | 25–33 | 34–35 | 36–48 | Explain routines, things used, work hours, breaks and days off using seasons, months, weekdays and digital-style hours and minutes. |
+| 3.3 | 25–57 | 58–59 | 60–66 | Find schools, cultural venues, places of worship and services on a street, square, avenue or park map. Include less familiar signs for the hairdresser, bank, exchange office and post office. Choose public transport or a taxi. |
+| 3.4, 3.5 | 25–39 | 40–41 | 42–48 | Explain routines, things used, work hours, breaks and days off using seasons, months, weekdays and digital-style hours and minutes. |
 | 3.6 | 19–39 | 40–41 | 42–54 | Use a hobby or sport to choose a venue and explain a preference. |
 | 3.7 | 25–63 | 64–65 | 66–72 | Recognise world regions and attractions. Navigate rail, bus and airport signs, border or customs questions and basic movement on foot or by vehicle. |
 | 3.8 | 19–45 | 46–47 | 48–60 | Buy produce, meat, dairy, bread, eggs, toiletries or stationery at a shop or market. Check weight, volume and money. |
@@ -73,9 +74,9 @@ For 1.1.3, 1.2.3, 1.3.3 and 1.4.3, keep the role **and the skill**. For instance
 | 4.2.1.1/02–04, 4.2.1.2/02–03 | 13–15 | 16–23 | 24–36 | Change one to several. Keep the noun's gender, plural formation, vowel alternations and adjective agreement under observation. |
 | 4.2.1.1/05–10 | 19–47 | 49–59 | 60–72 | Use accusative and locative with both masculine stem groups, all three feminine groups and both neuter endings. Check people separately after things. |
 | 4.2.1.1/11, 4.2.3.4 | 13–17 | 19–29 | 30–48 | Address a person by name or title before a request. |
-| 4.2.1.2/04–09 | 19–53 | 55–59 | 60–72 | Change description from object to location with both adjective patterns in each of the three genders. Start with feminine objects, add agreement for places in 37–42, and people in 43–48. |
+| 4.2.1.2/04–09 | 19–63 | 64–65 | 66–72 | Change description from object to location with both adjective patterns in each of the three genders. Start with feminine objects in 19–24, add animate objects for people in 43–48, and add locative adjectives for places in 61–66. |
 | 4.2.1.3, 4.2.2/04 | 31–35 | 37–53 | 54–66 | Use both ordinal patterns in context with different genders and familiar date forms. |
-| 4.2.1.4 | 7–23 | 25–53 | 54–60 | Switch speaker and recipient, singular and plural, for first and second person pronouns in the listed roles. |
+| 4.2.1.4 | 7–57 | 58–59 | 60–72 | Switch speaker and recipient, singular and plural, for first and second person pronouns in the listed roles (likes from 19, animate objects in 43–48, needs/age/affected person in 55–60). |
 | 4.2.2/02–03, 4.2.2/05 | 13–17 | 19–29 | 30–48 | Show which thing and whose it is as gender, number and owner change. Include both distances. |
 | 4.2.3.1 | 7–9 | 10–11 | 12–18 | Name or identify the person or thing and say who acts. |
 | 4.2.3.2.1, 4.2.3.2.2 | 19–47 | 49–53 | 54–60 | Distinguish direct object, destination or placement, weekday and the subject of a thought or dream. |
@@ -85,7 +86,7 @@ For 1.1.3, 1.2.3, 1.3.3 and 1.4.3, keep the role **and the skill**. For instance
 | 4.2.4.1/03, 4.2.4.1/05 | 49–51 | 52–53 | 54–66 | Change person with future ‘be’ and a compound imperfective future. |
 | 4.2.4.1/06 | 55–57 | 58–59 | 60–72 | Contrast selected perfective futures with familiar planned activities. |
 | 4.2.4.2 | 43–45 | 46–47 | 48–60 | Turn a familiar request into a second-person singular, polite or plural command with the selected verb types. |
-| 4.3.1 | 7–29 | 31–47 | 48–60 | Switch statement to yes/no or information question, request, affirmation or denial. Include negative commands. |
+| 4.3.1 | 7–45 | 46–47 | 48–60 | Switch statement to yes/no or information question, request, affirmation or denial. Include negative commands from 43–45. |
 | 4.3.2 | 19–39 | 40–41 | 42–60 | Add a second event, contrast it, or give a reason using each listed causal link. |
 
 For the [A2 continuation](a2-standard.md), carry these abilities forward with broader vocabulary and structures. Do not copy a pass from this map into the next level.

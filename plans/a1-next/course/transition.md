@@ -50,7 +50,7 @@ Compare groups at a similar vocabulary and teaching stage against the available 
 
 For both, require a fresh application before showing a solution. Include a plausible wrong turn, an explanation of what went wrong, a second attempt on changed material and a way to check it. A correct guess or a retry with the answer still visible gives insufficient evidence. Test the help path even if the first response was right.
 
-Inspect headings, examples, captions, audio, transcript, instructions, visible and accessible control names, empty states, wrong choices, hints, answer reveals, retries and final summaries. Compare with the instructional inventory in `language-of-learning.md` and the component audit in `media-and-components.md` on [the teaching draft](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/15339). Check each actual route before using it as evidence of immersion.
+Inspect headings, examples, captions, audio, transcript, instructions, visible and accessible control names, empty states, wrong choices, hints, answer reveals, retries and final summaries. Compare with the instructional inventory in `plans/a1-next/teaching/language-of-learning.md` and the component audit in `plans/a1-next/teaching/media-and-components.md` on [the teaching draft](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/15339). Check each actual route before using it as evidence of immersion.
 
 Three places to test first on the current site are particularly easy to miss.
 

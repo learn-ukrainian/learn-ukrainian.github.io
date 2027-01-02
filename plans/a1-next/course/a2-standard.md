@@ -12,7 +12,8 @@ For each item, first teach with a model, practise with support and change the in
 | --- | --- | --- | --- | --- |
 | 0 | 1–15 | 17–47 | 49–80 | Complete a short exchange on a chosen everyday interest, adapting familiar patterns. |
 | 1.1.1.1, 1.1.1.2a, 1.1.1.2b | 1–15 | 17–31 | 32–48 | Identify purpose and topic, then recover a detail from everyday speech, a public announcement, a dialogue and a 30–50-word monologue. Keep speech slow and clear with standard pronunciation and good sound. |
-| 1.1.2.1.1/1–3, 1.1.2.2 | 1–7 | 9–15 | 16–32 | Follow daily remarks, descriptions and preferences or comparisons about daily life and learning. Track a short conversation and a simple discussion. |
+| 1.1.2.1.1/1–2, 1.1.2.2 | 1–7 | 9–15 | 16–32 | Follow daily remarks and simple descriptions. Track a short conversation and a simple discussion. |
+| 1.1.2.1.1/3 | 33–39 | 41–47 | 48–64 | Follow preferences and comparisons about daily life, study and learning needs. |
 | 1.1.2.1.1/4–5 | 17–27 | 28–31 | 32–40 | Follow a route. Pick out an invitation, changed time, meeting point or cancellation in a personal or recorded message. |
 | 1.1.2.1.1/6, 1.1.2.1.2/3–6 | 41–55 | 57–63 | 64–78 | Identify events or facts across news, weather, ads, invitations, shows, film or animation extracts, live sport, interviews and polls. Use short clear fragments. |
 | 1.1.2.1.2/1–2 | 17–23 | 25–31 | 32–48 | Act on a station, airport, metro or shop announcement and on short rules and directions. |
@@ -54,7 +55,8 @@ Check every role under its own skill. Rotate both sides of transactions where th
 | 2/7–8, 2/18, 2/21 | 49–55 | 57–63 | 64–80 | Congratulate, wish, invite and express hope on a different occasion. |
 | 2/13–17 | 17–31 | 33–47 | 48–64 | Express preferences, request or prohibit an action and distinguish uncertainty from impossibility. |
 | 2/19–20, 2/22 | 1–15 | 17–31 | 32–48 | Identify, define simply and establish ownership from a changed description. |
-| 2/23–25 | 17–31 | 33–47 | 48–64 | Explain relations of space, time and speed, cause and effect. |
+| 2/23–24 | 17–31 | 33–47 | 48–64 | Explain relations of space, time and speed. |
+| 2/25 | 49–55 | 57–63 | 64–80 | Explain cause and effect, connecting reason clauses with completed and ongoing actions. |
 | 3.1 | 1–39 | 41–47 | 48–64 | Exchange identity, address, sex, age, birth, nationality, origin and language details. Describe looks, clothing, character, family and social or academic relations. Arrange contact and correspond. |
 | 3.2, 3.3 | 1–15 | 17–23 | 24–40 | Compare a room booking and rental, homes, rooms and furnishings. Explain daily routines, objects and times down to minutes, weekdays, months and seasons. |
 | 3.4 | 33–55 | 57–63 | 64–78 | Choose an activity using interests, sports venues and equipment, press, radio, television, internet and social media. |
@@ -72,8 +74,8 @@ Check every role under its own skill. Rotate both sides of transactions where th
 | 4.1.1 | 1–31 | 33–47 | 48–64 | Hear and produce the listed vowel alternations and both sets of consonant changes in nouns and verbs. |
 | 4.1.2 | 9–31 | 33–47 | 48–64 | Accept alternative stress where verified. Use stress to distinguish different words and forms of one word in context. |
 | 4.1.3, 4.1.4 | 1–15 | 17–31 | 32–48 | Use all three euphonic alternations across word boundaries. Vary statement, question and exclamation intonation. |
-| 4.2.1.1/1–4 | 1–23 | 25–47 | 48–64 | Change case and number in all four masculine groups, including the occupational subgroup and mixed stems. |
-| 4.2.1.1/5–10 | 1–23 | 25–47 | 48–64 | Change case and number across the three feminine and three neuter groups, including the additional neuter class. |
+| 4.2.1.1/1–4 | 1–39 | 41–47 | 48–64 | Change case and number in all four masculine groups, including the occupational subgroup and mixed stems. |
+| 4.2.1.1/5–10 | 1–39 | 41–47 | 48–64 | Change case and number across the three feminine and three neuter groups, including the additional neuter class. |
 | 4.2.1.2 | 1–39 | 41–55 | 56–72 | Maintain agreement in both adjective patterns, all singular genders and the plural as case changes. |
 | 4.2.1.3, 4.2.1.4 | 9–39 | 41–55 | 56–72 | Inflect both ordinal groups and the numeral ‘one’. Change case of personal and possessive pronouns as speaker, owner and referent change. |
 | 4.2.2.1 | 1–7 | 9–15 | 16–32 | Use the nominative for the actor, identification and the thing liked. |
