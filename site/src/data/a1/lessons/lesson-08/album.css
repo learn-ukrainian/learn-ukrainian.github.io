@@ -1,0 +1,107 @@
+.album table { border-collapse: collapse; width: 100%; margin: .6rem 0; }
+.album :is(td, th) { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid var(--rule); }
+.album th { background: var(--pale); }
+.album td .word, .album th .word, .album li .word { font-size: 1.05em; }
+.album :is(ul, ol) { padding-inline-start: 1.6rem; margin-block: .45rem; }
+.album .paired > div, .album .responses li { display: grid; grid-template-columns: 31% minmax(0, 1fr); align-items: center; gap: .5rem; }
+.album .paired .choice, .album .compact .choice { font-size: 1rem; text-align: left; min-height: 44px; }
+.album .paired .picture { border-radius: .45rem; min-width: 0; }
+.album .compact .prompt { float: left; max-width: 52%; margin: .6rem .5rem .3rem 0; }
+.album .compact .options { justify-content: flex-end; gap: .2rem; }
+.album .compact .feedback { clear: both; }
+.album .responses { counter-reset: item; list-style: none; padding: 0; }
+.album .responses li { margin-block: .5rem; position: relative; }
+.album .responses li::before {
+  content: counter(item); counter-increment: item; background: var(--paper); border-radius: 50%;
+  position: absolute; top: .1rem; left: .1rem; width: 1.5rem; text-align: center; font-weight: bold;
+}
+.album .responses .mic { font-size: 1.15rem; min-width: 2rem; height: auto; }
+.album .locations, .album .prints, .album .contact, .album .blank-card {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; align-items: center;
+}
+.album .locations > .picture:first-child { grid-column: span 2; width: min(100%, 22rem); margin: auto; }
+.album .locations > div { grid-column: span 2; }
+.album .location-labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 22% 0 26%; gap: .5rem; }
+.album .location-labels .joined svg { height: 3rem; }
+.album .prints.two-widths { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.album .stems { table-layout: fixed; }
+.album .stems :is(th,td) { text-align: center; vertical-align: top; }
+.album .stems .joined svg { height: 3.2rem; }
+.album .signs > div { grid-template-columns: 39% minmax(0, 1fr); }
+.album .prints { max-width: 36rem; margin: auto; align-items: start; }
+.album .prints figcaption { font-size: .98rem; font-weight: 700; }
+.album .contact { max-width: 34rem; margin: auto; }
+.album .letter-strip { display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: .5rem; }
+.album .letter-strip > div { width: 4.3rem; font-weight: 650; }
+.album .letter-strip .joined svg { height: 3.5rem; }
+.album .copy-line { display: flex; align-items: center; gap: .25rem; }
+.album .copy-line .joined { flex: 1; }
+.album .copy-line .sheet { flex: 1; }
+.album .sheet {
+  background: white; max-width: 100%; border: 1px solid var(--rule);
+  border-right: 2px solid var(--brick); border-radius: .3rem; margin-block: .4rem;
+}
+.album .sheet > div { height: 3.25rem; background: linear-gradient(white 40%, #b3d2ee 40% 43%, white 43% 75%, #7cacd7 75% 78%, white 78%); }
+.album .blank-card .mount { border: 2px dashed var(--rule); border-radius: .5rem; aspect-ratio: 2; }
+.album .blank-card > :last-child { grid-column: 2; grid-row: 1 / span 2; }
+.album .strip { display: flex; gap: .4rem; margin-block: .4rem; }
+.album .strip > * { min-width: 0; }
+.album .caption { max-width: 100%; display: block; background: white; margin: .12rem 0; border-radius: .35rem; }
+.album .pen .joined svg { height: 3.2rem; }
+.album .pen .joined figcaption { font-size: 1.05rem; }
+.album .pen .row { justify-content: space-evenly; }
+.album .reference table { table-layout: fixed; }
+.album .reference td { hyphens: manual; }
+.album #words .review-word { min-width: 0; }
+.album .thumbnail { min-width: 0; }
+.album .caption .joined { margin: 0; }
+.album .caption .joined svg { width: 100%; height: auto; }
+.album .write-here { flex: 1; min-width: 0; }
+.album .write-here [data-handwriting] { display: flex; align-items: center; gap: .3rem; }
+.album .write-here svg { min-width: 0; height: 4rem; }
+.album .write-here button { font-size: .85rem; padding: .3rem; }
+.album .row > div { min-width: 0; max-width: 100%; }
+.album #hyphens :is(td, .feedback, b) { hyphens: manual; }
+.album .initial { min-height: 1.65rem; }
+.album .columns { display: grid; grid-template-columns: 1fr 3rem 3rem; padding-left: 1.65rem; color: var(--muted); font-size: .88rem; }
+.album .columns .word { font-size: 1rem; }
+.album .columns > span + span { text-align: center; }
+@media (max-width: 520px) {
+  .album .question .option { padding: .08rem; }
+  .album .compact, .album .paired { gap: .15rem; }
+  .album .question .feedback { margin-top: .3rem; padding-top: .3rem; }
+  .album .reader .turn { padding-block: .15rem; }
+  .album .reader { gap: .15rem; }
+  .album .reference :is(td, th) { padding: .25rem; font-size: .89rem; }
+  .album .turn .word { font-size: 1.16rem; }
+  .album .question .choice { padding-inline: .35rem; }
+  .album .question legend { float: left; margin: .7rem .2rem 0 0; }
+  .album .cards .question { margin: 0; padding-block: .16rem; }
+  .album .question.match .joined svg { height: 2.85rem; }
+  .album .cards:has(.match) { gap: .2rem; }
+  .album .compact .prompt { max-width: 48%; }
+  .album .question .options { row-gap: 0; }
+  .album .paired .question .options { gap: 0; }
+  .album .paired .question legend { margin: .7rem .1rem 0 0; padding-inline: .1rem; }
+  .album .paired .choice { font-size: .94rem; padding-inline: .2rem; }
+  .album .word { line-height: 1.28; }
+  .album .turn .word { min-height: 1.65rem; }
+  .album .turn .phrase { row-gap: 0; }
+  .album .dialogue .turn { padding-block: .16rem; }
+  .album main :is(p,h1,h2,h3,.cards,.reader,.row,.attempt,details,figure) { margin-block: .28rem; }
+  .album .locations > .picture:first-child { width: 16rem; }
+  .album :is(td,th) { padding: .14rem .25rem; }
+  .album table { margin-block: .3rem; }
+  .album .letter-strip { gap: .2rem; }
+  .album .letter-strip > div { width: 2.9rem; }
+  .album .letter-strip .joined svg { height: 2.9rem; }
+  .album .pen .joins button { padding: .25rem .4rem; font-size: .94rem; }
+  .album .pen .row { gap: .2rem; }
+  .album .pen .joined svg { height: 2.85rem; }
+  .album .pen .joined { margin: 0; }
+  .album .beside > figure .picture { max-width: 18rem; }
+  .album .reader .turn:has(.pause) .pause { display: block; margin: 0; }
+  .album .reader .turn:has(.pause) > div { display: flex; flex-wrap: wrap; column-gap: .35rem; align-items: center; }
+  .album .reader .turn:has(.pause) > div .line { display: contents; }
+  .album .reader .turn:has(.pause) > div .phrase { display: contents; }
+}
