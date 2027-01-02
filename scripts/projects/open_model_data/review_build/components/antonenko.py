@@ -227,6 +227,19 @@ def read_json(raw):
     return load_bounded_json(raw, error_code="adjudication_receipt")
 
 
+JSON_FENCE = re.compile(r"```json\s*\n(.*?)\n```", re.S)
+
+
+def json_fences(text):
+    """Return the body of every closed JSON fence, in linear time.
+
+    No fence can end after the last closing line. Searching past it would make
+    every unclosed opener rescan the rest of the text.
+    """
+    last_close = text.rfind("\n```")
+    return JSON_FENCE.findall(text, 0, last_close + 4) if last_close >= 0 else []
+
+
 def result_receipt(raw, batch_sha256):
     """Select the unique batch-matching JSON fence; never normalize fields."""
     require(len(raw) <= DEFAULT_MAX_BYTES, "adjudication_receipt")
@@ -234,7 +247,7 @@ def result_receipt(raw, batch_sha256):
         text = raw.decode("utf-8").strip()
     except UnicodeError:
         raise BuildError("adjudication_receipt") from None
-    blocks = re.findall(r"```json\s*\n(.*?)\n```", text, re.S)
+    blocks = json_fences(text)
     if not blocks:
         return read_json(text)
     payloads = [read_json(block) for block in blocks]
@@ -310,6 +323,7 @@ def pin_dispatch_files(root):
         files = {}
         for path in sorted(guard.path.glob("*.attestation.json")):
             sidecar = read_json(guard.read(path.name))
+            require(isinstance(sidecar, dict), "adjudication_attestation")
             task_id = sidecar.get("task_id")
             require(isinstance(task_id, str) and re.fullmatch(r"[A-Za-z0-9_-]+", task_id), "adjudication_provenance")
             for suffix in ("json", "result"):
@@ -332,7 +346,11 @@ def pin_dispatch_files(root):
 
 
 # Keep internal apostrophes, hyphens and combining stress inside a word token.
-WORD_TOKEN = re.compile(r"[^\W\d_](?:[^\W\d_]|[\u0300\u0301])*(?:['’ʼ‘`-][^\W\d_](?:[^\W\d_]|[\u0300\u0301])*)*")
+# The book sets compounds with U+2011 or U+2013; VESUM spells them with "-".
+COMPOUND_HYPHENS = str.maketrans({"\u2011": "-", "\u2013": "-"})
+WORD_TOKEN = re.compile(
+    r"[^\W\d_](?:[^\W\d_]|[\u0300\u0301])*(?:['’ʼ‘`\u2011\u2013-][^\W\d_](?:[^\W\d_]|[\u0300\u0301])*)*"
+)
 
 
 def recommended_lookup(text, reader):
@@ -344,7 +362,7 @@ def recommended_lookup(text, reader):
     lookups = []
     for match in WORD_TOKEN.finditer(text):
         token = match.group()
-        key = normalize_evidence_form(normalize(token, "unstress_nfc"))
+        key = normalize_evidence_form(normalize(token, "unstress_nfc")).translate(COMPOUND_HYPHENS)
         found = reader.query_values(
             {
                 "kind": "sql",
