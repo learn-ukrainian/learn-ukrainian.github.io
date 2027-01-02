@@ -93,6 +93,7 @@ term of protection (Art. 31) and public domain (Art. 32(3)).
 | `vts_busel_slovnyk_me` | Not established from electronic mirror colophon (candidate attribution: ВТФ «Перун» / ред. В. Т. Бусел unverified); digital copy hosted by slovnyk.me | internal, site | All rights reserved (rights holder unverified / candidate ВТФ «Перун» / В. Т. Бусел); definitions quoted referencing Art. 22(2)(1) of Law 2811-IX with author/source attribution and marked quotation boundaries | Великий тлумачний словник сучасної української мови |
 | `sum20_slovnyk_mirror` | Український мовно-інформаційний фонд НАН України with the Інститут мовознавства ім. О. О. Потебні НАН України (the `sum20` work); digital copy hosted by slovnyk.me | internal, site | All rights reserved (© ULIF, the `sum20` work); no open licence on the slovnyk.me aggregator | Словник української мови у 20 томах — копія slovnyk.me (newsum); не звірено з офіційним виданням |
 | `literary_corpus` | Євген Васильєв (УкрЛіб). Rights in each work belong to its respective rights holders. | internal, site | No common licence for the collected works recorded | Author · work · УкрЛіб |
+| `tatoeba` | Tatoeba Association (non-profit, registered in France); each sentence is licensed by its contributor. | internal, site | CC BY 2.0 FR | `Tatoeba, речення <number>, <contributor>, CC BY 2.0 FR` |
 
 ## Open questions
 
@@ -789,3 +790,26 @@ Open questions:
 - **Terms.** The collection has no recorded common licence. The library asks readers to link to it when using its materials (read 2026-11-26). [УкрЛіб](https://www.ukrlib.com.ua/)
 - **Citation.** The A1 card marks the quotation and labels it with its author and recorded work title. The label links to [УкрЛіб](https://www.ukrlib.com.ua/).
 - **Removal.** Identify the A1 example and its corpus record in a [GitHub issue](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues).
+
+### Tatoeba — selected Ukrainian sentences — `tatoeba`
+
+- **Permission status:** `open-licence`
+- **Permission note:** Rule 5 of 2026-12-16 for the A1 word cards (#11943) allows Tatoeba sentences on them. The CTO seat approved this entry on 2027-01-02 for internal and site use (#15281). Dataset use is not approved.
+- **Organisation:** Tatoeba Association (non-profit, registered in France); each sentence is licensed by its contributor.
+- **Role:** Example sentence on an A1 word card when no book example is approved for the chosen meaning. Two independent readers choose the sentence.
+- **Usage restriction:** Internal and site use only, never the dataset export. A card takes only whole, unchanged sentences under CC BY 2.0 FR, by contributors who declare Ukrainian as their native language, with a fully known chain of translation that has no Russian sentence (checked_tatoeba in scripts/atlas/a1_v9/sources.py). Audio is not used.
+- **Fields:** example_sentence
+- **Appears in:** internal, site — The A1 card decisions in registry/atlas/a1-v9/decisions/ hold 65 Tatoeba example picks (counted 2027-01-02). The committed site card file has none yet; they can appear with the next site export. The word-card source ID is tatoeba (lineage G-TATOEBA, tier 2).
+- **Stored in:** registry/atlas/a1-v9/tatoeba.jsonl (117 sentences with number, contributor, licence and chain of translation); registry/atlas/a1-v9/decisions/ (text of the picked sentences); docs/atlas/tatoeba-cloze-sample.json (30-row review sample of the practice generator, not learner-facing)
+- **Where from:** https://tatoeba.org/ · https://downloads.tatoeba.org/exports/ · Retrieval date of the selected sentences not recorded. The file was added in f94c174db5 (2026-12-17) and last extended in fc460178ed (2027-01-01). The pull request for its first 79 rows (#15302) reports that they match the December 26 export byte for byte; no export date is recorded for the 38 rows added later. The cloze sample comes from the run of 2026-07-19 on fresh weekly exports, whose download date is not recorded (docs/atlas/tatoeba-cloze-yield-report.md).
+- **Licence as found:** CC BY 2.0 FR. Share-alike: no. Non-commercial: no.
+  - Name the contributor of the sentence and link the licence, https://creativecommons.org/licenses/by/2.0/fr/.
+  - SPDX has no identifier for the French version of CC BY 2.0, so spdx is null.
+  - Tatoeba offers some sentences under CC0 1.0 and audio under separate licences; we use neither.
+- **Terms as found:**
+  - «Tatoeba's technical infrastructure uses the default Creative Commons Attribution 2.0 France license (CC-BY 2.0 FR) for the use of textual sentences.» *(licence statement, verbatim)* (https://tatoeba.org/en/terms_of_use, read 2027-01-02)
+  - «That is, using, reusing, modifying and distributing the sentence is only allowed if the name of the author is cited.» (https://tatoeba.org/en/terms_of_use, read 2027-01-02)
+  - «These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.» (https://tatoeba.org/en/downloads, read 2027-01-02)
+- **Citation:** `Tatoeba, речення <number>, <contributor>, CC BY 2.0 FR`, with links to the sentence page and the licence. Label shown: `Tatoeba, речення <number>, <contributor>, CC BY 2.0 FR` — scripts/atlas/a1_v9/examples.py attribution.
+- **Removal:** [GitHub issue](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues) — The A1 card examples with this source's label and the stored copies listed in stored_in (deleted only with the operator's authorisation).
+- **Open question:** All 117 stored sentences are translations. Each row records its Ukrainian contributor and the numbers and languages of the sentences it was translated from, but not the contributors of those sentences.
