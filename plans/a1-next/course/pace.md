@@ -39,9 +39,9 @@ The old [word table](../../a1-course/words.tsv) marks 49 entries for use and 11 
 | Reach the right platform | Destination, number, a question and a confirmation | Other headings and service descriptions on the board |
 | Get help | The immediate need, a way to ask and the essential reply | Other departments or services in a directory |
 
-The illustrative 648 active places after the alphabet are close to those 640 old A1-tagged entries. Keeping them all would leave only eight places for anything else. Reselect from the tasks, reserving room for useful teaching language and culturally appropriate requests. A necessary word can outrank its level tag. Recheck each sense and form before use.
+With 18 form-heavy and 36 vocabulary-heavy lessons, the range is 648–864 active entries after the alphabet. The midpoint of 756 is a workload estimate. Compare actual coverage and retrieval at each review. Reselect from the tasks, reserving room for useful teaching language and culturally appropriate requests. A necessary word can outrank its level tag. Recheck each sense and form before use.
 
-A first independent attempt and two returns for 648 entries would mean 1,944 occasions to use an item, before counting the opening unit. Several items can return in one purposeful reply. Plan those replies before adding vocabulary. Count a return only if the learner needs the item to do the job. A word printed in an answer key does not count.
+A first independent attempt and two returns for 756 entries would mean 2,268 occasions to use an item, before counting the opening unit. Several items can return in one purposeful reply. Plan those replies before adding vocabulary. Count a return only if the learner needs the item to do the job. A word printed in an answer key does not count.
 
 ## What would change our estimate?
 

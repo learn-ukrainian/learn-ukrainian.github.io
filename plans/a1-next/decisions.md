@@ -14,6 +14,6 @@ The [direction](course/README.md) is agreed for trials. Lesson counts remain est
 | Keep reviews free of new material. | A different combination of familiar language lets us see what carries over. |
 | Decide the direction before detailed plans, then judge four contrasting trials before testing Lesson 2 with another writer. | Each decision needs different evidence. |
 | Show bilingual headings from day one and withdraw support separately for instructions, meanings, corrections and explanations. | Learners can recognise a label well before they can decode it or understand an explanation. |
-| Separate vocabulary for independent use from words needed only for recognition. Try 6–10 active words when grammar is demanding. | New endings, sound and handwriting also take time in a short sitting. |
+| Separate vocabulary for independent use from words needed only for recognition. Try 8–12 active words when grammar is demanding. | New endings, sound and handwriting also take time in a short sitting. |
 | Separate objects that are things from people and give location several visits before destination. | Changing the noun, its description and its role at once would hide what each ending contributes. |
 | Try a new teaching point at A2 67 and another at 75, with no English on either route. | A familiar review cannot show whether someone can learn something new through Ukrainian. |
