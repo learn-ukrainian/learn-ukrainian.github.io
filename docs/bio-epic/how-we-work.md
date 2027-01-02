@@ -32,10 +32,11 @@ retold or a fresh telling of the whole story. Record open questions separately.
 
 ## Repair the same story
 
-Reopen the evidence before acting. Correct and report a proven factual error wherever
-it recurs, including captions, maps and exercises. For any other change to an accepted
-page (version 1.0 or later), get the project owner’s agreement first. When a decision
-needs a reading, present one complete page at a time.
+Reopen the evidence before acting. Under the [repair rules](../runbooks/repair-page.md#who-decides),
+a change to an accepted page (version 1.0 or later) needs the project owner’s decision.
+For lives and history lessons, the owner has already authorized correcting and reporting
+proven factual errors. Check for repeats in captions, maps and exercises. For any other
+change, get agreement first. Present one complete page at a time for a decision.
 
 A repair can introduce a new error. Compare each changed sentence with its source
 and read it again with its neighbours, including any repeats elsewhere on the page.
@@ -43,9 +44,9 @@ and read it again with its neighbours, including any repeats elsewhere on the pa
 ## Continue by era
 
 Start from the [410 biography plans](../../curriculum/l2-uk-en/plans/bio).
-Flag gaps or disputed placements for the [list review](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14211).
+Before assigning a writer, check the [decisions on the list](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14211),
+existing source packs and held pull requests. Flag gaps or disputed placements.
 Only the owner changes the list.
-Check for existing source packs and held pull requests before assigning a writer.
 Give each person and event one main telling and link to it from related pages.
 A life follows the person’s choices. A lesson explains what changed and for whom.
 
@@ -58,8 +59,10 @@ VTS by name. Never use SUM-11. Leave unresolved questions open.
 Keep [one branch and pull request per page](../runbooks/one-page-one-pull-request.md).
 Follow the [life](../../plans/workflow/life.json) or [history](../../plans/workflow/history.json)
 workflow for the required evidence and which checks to repeat after a change.
-After the [sentence checks](source-check.md), have a fresh Neon teacher read the
-finished page freely. Resolve concerns and have the changes reread.
+After the [sentence checks](source-check.md), give the finished page to a fresh Neon
+session for a free teacher reading. If Neon wrote or edited a life, Claude Opus
+provides the independent reading required by the life workflow. Resolve concerns and
+have the changes reread.
 
 A teacher’s reading and a coordinator’s check are separate from approval.
 The reviewer of record must come from a different company from every author.
