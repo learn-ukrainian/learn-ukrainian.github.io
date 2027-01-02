@@ -692,7 +692,6 @@
   "tests/test_esum_ingest_pdf.py": 0.13,
   "tests/test_esum_search.py": 0.018,
   "tests/test_euphony.py": 1.056,
-  "tests/test_euphony_stem_engine.py": 0.515,
   "tests/test_exercise_verify.py": 1.302,
   "tests/test_explicit_pro_routing.py": 0.124,
   "tests/test_export_open_dataset_integrity.py": 1245.531,
