@@ -235,9 +235,12 @@ def test_selector_withdrawal_reaches_the_same_dependents(shared: Shared) -> None
     assert set(fields) - set(shared.release("site", withdrawals=[takedown])) == {"meaning_a", "gloss_a", "derived_a"}
 
 
-def _learner_book(record: dict[str, Any]) -> None:
-    record["examples"].append(_example("textbooks", "BLOCKED"))
-    record["examples"][-1]["passage"]["source_file"] = "ulp-1-00-lesson-notes"
+def _book(source_file: str) -> Callable[[dict[str, Any]], None]:
+    def edit(record: dict[str, Any]) -> None:
+        record["examples"].append(_example("textbooks", "BLOCKED"))
+        record["examples"][-1]["passage"]["source_file"] = source_file
+
+    return edit
 
 
 def _marked_word(record: dict[str, Any]) -> None:
@@ -267,7 +270,8 @@ def _partner_sense(record: dict[str, Any]) -> None:
 @pytest.mark.parametrize(
     ("edit", "source"),
     [
-        (_learner_book, "ulp_private"),
+        (_book("ulp-1-00-lesson-notes"), "ulp_private"),
+        (_book("uni-ukrmova-2020"), "textbooks_university"),
         (_marked_word, "vts_busel_slovnyk_me"),
         (_partner_sense, "vts_busel_slovnyk_me"),
     ],
@@ -287,6 +291,15 @@ def test_an_optional_part_goes_alone(
     assert allowed[CONTROL] != plain[CONTROL] and allowed[THAT] == plain[THAT]
     _write_register(register, **{source: ["internal"]})
     cards, refused, raw = _a1(tmp_path, monkeypatch, control=edit)
+    assert cards == plain and refused == {} and "BLOCKED" not in raw
+
+
+def test_an_example_from_a_book_without_a_register_row_is_left_out(
+    register: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a book that no register row covers is published under the row of the school textbooks."""
+    plain, _, _ = _a1(tmp_path, monkeypatch)
+    cards, refused, raw = _a1(tmp_path, monkeypatch, control=_book("pohribnyi-1992"))
     assert cards == plain and refused == {} and "BLOCKED" not in raw
 
 

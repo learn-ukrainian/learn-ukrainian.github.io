@@ -41,7 +41,7 @@ admitted nowhere.
 | Form made by a spelling rule | `pravopys_2019` | Card refused |
 | Chosen meaning, and the meanings its pointer names | `sum20`, `sum20_slovnyk_mirror` or `vts_busel_slovnyk_me` | Card refused |
 | Further meaning | Row of its own article | That meaning is left out |
-| Example | `textbooks`, `literary_corpus`, a dictionary, or `ulp_private` for the learner books | That example is left out; a card without any other example is refused |
+| Example | `literary_corpus`, a dictionary, or the row of its book: `textbooks`, `textbooks_university`, `ulp_private` | That example is left out; a card without any other example is refused |
 | Gloss of the marked word | Row of its dictionary | Its example is left out |
 | Idiom | `ulif` or `frazeolohichnyi` | The idiom and its links are left out and counted as `source_not_site_eligible` |
 
@@ -79,11 +79,11 @@ in silence.
 
 - **Tatoeba has no register row.** Both adapters withhold its sentences. An A1 card whose only example is from
   Tatoeba is refused until the register owner adds a row.
-- **Learner books in shared cards.** `a1_v9/shared_card.py` files them under `textbooks`, which has dataset scope,
-  while the register lists them as `ulp_private`, which has none. University books (`uni-*`) and
-  `pohribnyi_1992` likewise have rows of their own without dataset scope. `admit` withholds a `textbooks` assertion that names
-  such a book in its locator, record key or passage, with the reason `misattributed_source`. One that names no book cannot be recognised. The converter itself
-  is a separate follow-up.
+- **Books in the `textbooks` table.** `BOOK_SOURCES` in `a1_v9/shared_card.py` gives each book its own register row,
+  for both adapters. A book that it does not know is withheld. Shared cards converted before #15364 can still file a
+  learner or university book under `textbooks`, which has dataset scope. `admit` withholds such an assertion as
+  `misattributed_source` when its locator, record key or passage names the book. If none of them does, the card must
+  be converted again.
 - **The label needs the companion.** If a card calls a gloss an extract and the companion does not name it either,
   only the certification review can notice.
 

@@ -30,7 +30,7 @@ from scripts.curriculum.evidence.lock import atomic_write
 from . import sense_identity
 from .build import build_course, named_references
 from .decisions import DECISIONS_DIR, load_decisions
-from .examples import LEARNER_BOOKS, MODEL_FAMILIES, UKRAINIAN_REVIEWERS, WORD, _words, attribution, display_text
+from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, WORD, _words, attribution, display_text
 from .idioms import SITE_IDIOMS_NAME, attach_idioms
 from .preview import (
     PERSON_ROWS,
@@ -216,14 +216,18 @@ def _blocked_source(evidence: str, permitted: frozenset[str]) -> str | None:
 
 def _blocked_example_source(example: dict[str, Any], permitted: frozenset[str]) -> str | None:
     """An example depends on its passage and on the dictionary that explains its marked word."""
+    from .shared_card import _example_source  # shared_card imports this module
+
     passage = example["passage"]
     gloss = (example.get("above_level") or {}).get("gloss") or {}
+    try:
+        # The book decides, not its table: learner and university books have register rows of their own.
+        source_id = _example_source(str(passage["table"]), passage.get("source_file"))
+    except Refusal:
+        return "unknown"
+    if source_id not in permitted:
+        return source_id
     tables = [part["source"] for part in (gloss, gloss.get("pointer")) if part]
-    if passage["table"] != "textbooks" or str(passage.get("source_file") or "") not in LEARNER_BOOKS:
-        tables.append(passage["table"])
-    elif "ulp_private" not in permitted:
-        # These books stand in the textbooks table, but the register gives them a row of their own.
-        return "ulp_private"
     return next((blocked for table in tables if (blocked := _blocked_source(f"{table}:", permitted))), None)
 
 
