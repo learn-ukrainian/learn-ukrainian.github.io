@@ -1,0 +1,5 @@
+---
+interface Props { en: string; uk: string }
+const { en, uk } = Astro.props;
+---
+<span data-loc="en" lang="en">{en}</span><span data-loc="uk" lang="uk">{uk}</span>

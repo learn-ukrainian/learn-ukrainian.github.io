@@ -1,0 +1,87 @@
+---
+import { buildTrailPostMenuDestinations, newsPath } from '../frame/route-scope';
+import { TRAIL_POST_STRINGS as labels } from '../strings';
+import { section as lives } from '../bio/section';
+import ChromeText from '../../components/chrome/ChromeText.astro';
+import Pair from './Pair.astro';
+
+const destinations = buildTrailPostMenuDestinations(Astro.url.pathname);
+const links = ['/a1/', '/bio/', '/hist/', '/practice/', '/lexicon/', newsPath, '/search/']
+  .flatMap(href => destinations.filter(link => link.href === href));
+---
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>
+      <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#tp-m-lozenge" /></svg>
+      <span><Pair {...labels.courseTitleSuffix} /></span>
+    </a>
+    <button class="open-menu only-js" type="button" aria-controls="destinations" aria-expanded="false">
+      <span aria-hidden="true">☰</span>
+      <ChromeText k="nav.menu" />
+    </button>
+    <nav id="destinations" class="tools">
+      {links.map(({ href, uk, en, active }) => (
+        <a href={href} aria-current={active ? 'page' : undefined}>
+          {href === '/search/' && <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6" />
+          </svg>}
+          <span><Pair en={en ?? uk} uk={href === lives.href ? lives.name : uk} /></span>
+        </a>
+      ))}
+      <button id="lu-locale-toggle" type="button" class="only-js">
+        <span data-loc="en" lang="uk">УКР</span><span data-loc="uk" lang="en">ENG</span>
+      </button>
+      <button id="theme" type="button" class="only-js">
+        <span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span>
+        <span class="action"><span class="sun"><Pair {...labels.day} /></span><span class="moon"><Pair {...labels.night} /></span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.open-menu')!;
+  const mast = toggle.closest('header')!;
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.onclick = () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  for (const type of ['click', 'focusin']) {
+    document.addEventListener(type, event => { if (!mast.contains(event.target as Node)) close(); });
+  }
+</script>
+<style>
+  .bar { width: min(1200px, 100% - 2.5rem); }
+  .brand { font-size: min(1.38rem, 5vw); }
+  .tools { gap: clamp(.85rem, 1.65vw, 1.6rem); }
+  .tools a { position: relative; }
+  .tools a[aria-current], .brand[aria-current] { color: var(--primary); }
+  .tools a[aria-current]::after {
+    content: ''; position: absolute; inset: auto 0 0; border-bottom: 3px solid;
+  }
+  .open-menu { display: none; }
+  .action { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  #lu-locale-toggle { letter-spacing: .06em; min-width: 44px; justify-content: center; }
+  @media (max-width: 69em) {
+    .open-menu { display: flex; align-items: center; gap: .55rem; min-height: 44px; font: bold 1rem var(--sans); }
+    .open-menu > span { font-size: 1.25rem; }
+    .bar { height: auto; min-height: var(--nav); flex-wrap: wrap; }
+    .tools { display: grid; width: 100%; gap: 0; padding-block: .4rem; }
+    :global(.js) .tools {
+      position: absolute; inset: 100% 0 auto; padding-inline: 5%; max-height: calc(100dvh - var(--nav));
+      background: var(--surface); overflow: auto; border-block: 1px solid var(--rule);
+      box-shadow: 0 .6rem 1rem var(--tp-shadow);
+    }
+    :global(.js) [aria-expanded="false"] + nav { display: none; }
+    .tools > a, #theme, #lu-locale-toggle {
+      display: flex; width: 100%; justify-content: start; border: 0; border-radius: 0;
+      font-size: 1rem; padding-inline: .5rem;
+    }
+    .tools a[aria-current] { background: var(--muted); }
+    .tools a[aria-current]::after { inset: 0 auto 0 0; border-left: 3px solid; }
+    .action { position: static; clip-path: none; width: auto; height: auto; }
+  }
+</style>

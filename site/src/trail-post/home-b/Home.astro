@@ -1,0 +1,218 @@
+---
+import '@fontsource/noto-sans/400.css';
+import '@fontsource/noto-sans/700.css';
+import '../shell/tokens.css';
+import '../shell/shell.css';
+import '../entrance/entrance.css';
+import './home.css';
+import { buildOrnamentSpriteMarkup } from '../art/motifs';
+import register from '../art/register.json';
+import Band from '../shell/Band.astro';
+import Scene from '../entrance/Scene.astro';
+import { units } from '../a1/course';
+import { loadPublished as lives } from '../bio/catalog';
+import { loadPublished as events } from '../history/catalog';
+import { sections } from '../entrance/sections';
+import { TRAIL_POST_STRINGS as labels } from '../strings';
+import { buildTrailPostMenuDestinations, newsPath } from '../frame/route-scope';
+import { a1PreviousEdition } from '../../lib/a1-entry';
+import { isPublicTrack } from '../../lib/public-tracks';
+import { formatLessonCount } from '../../lib/i18n/chrome';
+import ChromeText from '../../components/chrome/ChromeText.astro';
+import Pair from './Pair.astro';
+import Header from './Header.astro';
+
+const lessons = (isPublicTrack('a1') ? units : []).flatMap(unit =>
+  unit.lessons.filter(row => row.href).map(row => ({ ...row, scene: unit.scene })),
+);
+const first = lessons.at(0);
+const latest = lessons.at(-1);
+const courses = buildTrailPostMenuDestinations('/').filter(link => /^\/(a1-v1|a2|b1|b2)\/$/.test(link.href));
+
+// The catalogs are in reading order. Here it is the release instant that matters.
+const collections = [
+  {
+    ...sections.life,
+    en: 'Biographies',
+    stories: isPublicTrack('bio') ? lives().map(entry => ({
+      ...entry.whats_new,
+      title: entry.title,
+      href: '/bio/' + entry.slug + '/',
+      image: entry.opening,
+      credit: entry.opening.credit,
+    })) : [],
+  },
+  {
+    ...sections.event,
+    en: 'History of Ukraine',
+    stories: isPublicTrack('hist') ? events().map(entry => ({
+      ...entry.whats_new!, // Required by the catalog for published history lessons.
+      title: entry.title,
+      href: entry.href,
+      image: entry.cover,
+      credit: entry.cover?.caption,
+    })) : [],
+  },
+].map(({ stories, ...section }) => ({
+  ...section,
+  count: stories.length,
+  recent: stories.sort((a, b) =>
+    Date.parse(b.published) - Date.parse(a.published) || a.href.localeCompare(b.href, 'en'),
+  ).slice(0, 2),
+}));
+const prints = new Set(['reader-and-cat', latest?.scene, 'paper-cutting', 'magnifying-glass'] as const);
+---
+<!doctype html>
+<html lang="en" data-trail-post data-section="/" data-chrome-locale="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={labels.courseFooter.en} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://learn-ukrainian.goatcounter.com; connect-src 'self' https://learn-ukrainian.goatcounter.com; object-src 'none'; base-uri 'self';" />
+    <meta name="google-site-verification" content="6k4x4JikPHSL3eiMTEwmg3ZB6lOTKvwTYMdACIenZpU" />
+    <title>{labels.courseTitleSuffix.en}</title>
+    <link rel="icon" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+        const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Session only */ } };
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const requested = new URLSearchParams(location.search).get('theme');
+        let theme = ['light', 'dark'].includes(requested) ? requested : read('lu-theme');
+        const apply = () => {
+          root.dataset.theme = ['light', 'dark'].includes(theme) ? theme : system.matches ? 'dark' : 'light';
+        };
+        apply();
+        system.addEventListener('change', apply);
+        const stored = read('lu-chrome-locale');
+        root.lang = root.dataset.chromeLocale = ['uk', 'en'].includes(stored) ? stored : /^uk\b/i.test(navigator.language) ? 'uk' : 'en';
+        root.classList.add('js');
+        document.addEventListener('DOMContentLoaded', () => {
+          const updateTitle = () => {
+            document.title = document.querySelector('h1 [data-loc="' + root.lang + '"]').textContent;
+          };
+          updateTitle();
+          document.getElementById('theme').onclick = () => {
+            theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            apply();
+            save('lu-theme', theme);
+            if (requested) {
+              const url = new URL(location.href);
+              url.searchParams.delete('theme');
+              history.replaceState(history.state, '', url);
+            }
+          };
+          document.getElementById('lu-locale-toggle').onclick = () => {
+            root.lang = root.dataset.chromeLocale = root.lang === 'uk' ? 'en' : 'uk';
+            save('lu-chrome-locale', root.lang);
+            updateTitle();
+          };
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <Fragment set:html={buildOrnamentSpriteMarkup(['lozenge', 'tulips'])} />
+    <a href="#main" class="skip"><Pair {...labels.content} /></a>
+    <Header />
+    <main id="main">
+      <div class="opening">
+        <div class="wrap way hero">
+          <div class="hail">
+            <h1><Pair {...labels.courseTitleSuffix} /></h1>
+            <p class="lead"><Pair uk={labels.courseFooter.uk} en="A free course from the first letter. Listen, read and speak from lesson one." /></p>
+            <div class="actions">
+              {first && <a class="begin" href={first.href}>
+                <span><ChromeText k="home.actionStartA1" /> →</span>
+                <b><Pair {...labels.lesson} /> {first.number}. <span lang="en">{first.title}</span></b>
+              </a>}
+              {isPublicTrack('a1') && <a class="map" href="/a1/">
+                <Pair {...labels.map} /> <small><Pair {...formatLessonCount(lessons.length)} /></small>
+              </a>}
+            </div>
+            <div class="courses">{courses.map(link => (
+              <a href={link.href}>{link.href === a1PreviousEdition.href
+                ? <ChromeText k={a1PreviousEdition.titleKey} /> : link.uk}</a>
+            ))}</div>
+          </div>
+          <div class="cover">
+            <Scene id="reader-and-cat" />
+            {first && <>
+              <button type="button" class="hello only-js" aria-controls="greeting">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14" />
+                </svg>
+                <span class="listen"><Pair en="Listen" uk="Послухати" /></span>
+                <b lang="uk">Приві́т!</b><span data-loc="en" lang="en">Hi!</span>
+              </button>
+              <audio id="greeting" preload="none" src="/audio/a1/lesson-01/pryvit.mp3"></audio>
+            </>}
+          </div>
+        </div>
+        <div class="trim"><Band mark="tulips" beat={5} /></div>
+      </div>
+      <div class="wrap">
+        <h2><a href={newsPath}><ChromeText k="nav.whatsNew" /> →</a></h2>
+        <div class="news">
+          {latest && <section>
+            <h3><a href="/a1/">A1 · <ChromeText k="home.track.beginner" /> →</a></h3>
+            <a class="lesson" href={latest.href}>
+              <Scene id={latest.scene} />
+              <b><Pair {...labels.lesson} /> {latest.number}. <span lang="en">{latest.title}</span></b>
+              {latest.example && <span lang="uk">{latest.example}</span>}
+            </a>
+          </section>}
+          {collections.map(({ href, name, en, count, recent }) => count > 0 && (
+            <section>
+              <h3><a href={href}><Pair en={en} uk={name} /> <small>{count}</small> →</a></h3>
+              {recent.map(story => (
+                <a class="item" href={story.href} hreflang="uk">
+                  {story.image && <img loading="lazy" src={story.href + story.image.file + '.webp'} alt=""
+                    width={story.image.width} height={story.image.height} />}
+                  <b><Pair en={story.en_title} uk={story.title} /></b>
+                </a>
+              ))}
+            </section>
+          ))}
+        </div>
+        <div class="study">
+          <a href="/practice/"><Scene id="paper-cutting" /><ChromeText k="nav.practice" /> →</a>
+          <a href="/lexicon/"><Scene id="magnifying-glass" /><ChromeText k="nav.atlas" /> →</a>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap site-footer">
+      <a href="/words-of-the-day/"><ChromeText k="nav.dailyWords" /></a>
+      <a href="/privacy/"><Pair en="What we count" uk="Що ми рахуємо" /></a>
+      <a href="https://github.com/learn-ukrainian/learn-ukrainian.github.io">GitHub</a>
+      <a href="https://www.ukrainianlessons.com/">Ukrainian Lessons</a>
+      <a href="https://www.ukrainianlessons.com/the-inukrainian-podcast/">ULP Podcast</a>
+      <details>
+        <summary><Pair en="Image credits" uk="Ілюстрації" /></summary>
+        <p lang="en">Voice · <a href="https://www.ukrainianlessons.com/ph-essential/">Anna Ohoiko, Ukrainian Lessons</a></p>
+        {Array.from(prints).map(id => id && <p lang="en">
+          {register.scenes[id].subject} · Trail Post · {register.scenes[id].licence}
+          {register.scenes[id].sources.map(source => <a href={source.url}> · {source.object}</a>)}
+        </p>)}
+        {collections.map(section => section.recent.map(story => story.image && (
+          <p lang="uk"><a href={story.href}>{story.title}</a>{story.credit && <> · <span set:html={story.credit} /></>}</p>
+        )))}
+      </details>
+    </footer>
+    <script>
+      const greeting = document.querySelector<HTMLAudioElement>('#greeting');
+      const hello = document.querySelector<HTMLButtonElement>('.hello');
+      if (hello && greeting) {
+        hello.onclick = () => {
+          greeting.currentTime = 0;
+          greeting.play().catch(() => { greeting.controls = true; });
+        };
+        greeting.onplaying = () => hello.classList.add('playing');
+        greeting.onpause = () => hello.classList.remove('playing');
+      }
+    </script>
+  </body>
+</html>
