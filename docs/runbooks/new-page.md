@@ -103,7 +103,8 @@ the build, and do not commit it before publication.
 
 ## Teacher reading
 
-Gemini Neon reads the finished page as a teacher. When Neon wrote or edited the page, `claude-opus-5-6` gives all its
+The teacher must come from a different model family than both the writer and the editor.
+Gemini Neon normally reads the finished page. When any Google model wrote or edited it, `claude-opus-5-6` gives all its
 teacher readings instead, with the same tutor text and the same briefs
 ([decision](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14800#issuecomment-8111687284)). Opus must
 not have written, edited or committed the page. `changes.md` (A1: `edit-notes.md`) must then name both on lines of their
@@ -118,6 +119,19 @@ Pages still on the pre-check list keep their exemption while unchanged.
 Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
 same reading packet before you can publish.
 
+**When one reading is enough.** For a life or history lesson, the publisher still requires a second reading,
+so order and record it before `final_read` even if `check-step` says `skip`. Use the rule below for these pages only when
+`.venv/bin/python -I -m lu_machinery.ops.page_proof --page bio/<slug>` (or `hist/<slug>`) no longer reports
+`teacher_reread` missing for a single clean run.
+
+For an A1 lesson, a life or a history lesson, the first teacher reading also counts
+as the rereading if the assigned teacher read the whole page, every part has an answer for the current text,
+no answer raised a `MUST` and the text has stayed the same. Keep the first reading and its time. You may omit
+`teacher_repairs` and `teacher_reread`. The independent final review still follows the teacher reading.
+Leaving a `COULD` aside changes nothing. If you take one up, prepare the revised page and have the same teacher
+reread the changed passages. Keep both answers and record the repair and rereading times. The record identifies
+the two page versions but does not show which passages the teacher reread.
+
 1. **Prepare.** This prints the fingerprint of the page text and writes a brief for each part and one for the whole page. Add
    `--dist <dist>` for a hidden page:
 
@@ -126,7 +140,9 @@ same reading packet before you can publish.
    ```
 
 2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files. For an A1 lesson only the briefs of
-   the parts are used, not the one for the whole page.
+   the parts are used, not the one for the whole page. Before counting a first reading, match the answers to
+   the whole-page brief or to every part that `prepare` produced. The answer alone cannot show whether the teacher read
+   the whole page, one part or only the changes.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
    again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
@@ -139,14 +155,15 @@ same reading packet before you can publish.
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record <page> --model gemini-4-neon-high \
      --read-fingerprint <fingerprint> --response-file <answer.txt> --must-file <must.json> --could <number> \
-     --recorded-at <first reading> --step-ts teacher_reread=<last reading>
+     --recorded-at <first reading>
    ```
 
    Keep Neon's public answers in `answer.txt` for every page, including entrances, lives and history lessons.
    Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
    Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
    one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
-   After a repair, supply `--before-fingerprint <original>`. Every answer must use the current tutor.
+   After a repair, supply `--before-fingerprint <original>`. When a second reading is needed, add
+   `--step-ts teacher_repairs=<settled>` and `--step-ts teacher_reread=<last reading>`. Every answer must use the current tutor.
    If the first reading used a different plan, add `--before-plan <first-reading-dir>/plan.md` and keep
    all lines of the first reading together at the start. Each must have the original fingerprint and
    match the exact digest of this **public** packet, which the command saves in the record. Include the
@@ -193,9 +210,7 @@ The final review must name the current one. The model in its title is exactly th
 effort; the Ukrainian check is by any model of the catalogue but the writer. The repairs always follow the first reading. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each checking, repair, publication or owner-reading step must be later than its prerequisites, even within the same minute.
-When no reading of an A1 lesson raised a `MUST` and all were for the current text, that first reading counts as
-`teacher_reread`: `teacher_repairs` and `teacher_reread` may be omitted (or kept at their real times, not earlier than
-`teacher_read` and before `final_read`), and `ukrainian_check` may precede `teacher_read`. Before ordering a reading or
+On an unchanged A1 lesson with no `MUST`, `ukrainian_check` may precede `teacher_read`. Before ordering a reading or
 closing step, check whether it is needed, already settled for this digest, or ordered too early:
 
 ```bash

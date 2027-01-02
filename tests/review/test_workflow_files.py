@@ -206,8 +206,144 @@ def test_new_page_is_refused_without_any_one_approved_step(tmp_path: Path, route
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
     for step in _steps(page):
         _finish(tmp_path, page, without=step["id"])
+        # After a text change, both teacher steps still need their own proof.
+        if step["id"] in ("teacher_repairs", "teacher_reread"):
+            record = tr.record_path(page, tmp_path)
+            data = json.loads(record.read_text())
+            data["before_fingerprint"] = "0" * 64
+            record.write_text(json.dumps(data))
         faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
         assert any(f"missing required step '{step['id']}'" in fault for fault in faults), step["id"]
+
+
+@pytest.mark.parametrize("case", [
+    "clean", "letter", "must", "other-text", "reader", "missing-part", "before", "stale-tutor",
+    "writer", "editor", "hydrogen-wrote", "sonnet-wrote", "sonnet-edited", "unproved-stand-in", "stand-in",
+])
+def test_only_a_clean_first_teacher_reading_counts_as_the_rereading(
+    tmp_path: Path, route: str, case: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A stale, incomplete, MUST-bearing or non-independent reading can bypass the rereading."""
+    page = f"{route}/story"
+    published = "2026-12-26T04:00:00Z"
+    _base(tmp_path, page, published=published, public=False)
+    _page(tmp_path, page, title="Story", published=published)
+    _finish(tmp_path, page)
+    path = tr.record_path(page, tmp_path)
+    record = json.loads(path.read_text())
+    times = record["step_timestamps"]
+    del times["teacher_repairs"], times["teacher_reread"]
+    other = tr._fingerprint_payload(page, ["Other text"])
+    if case == "letter":
+        _page(tmp_path, page, title="Store", published=published)
+    elif case == "must":
+        point = {"place": "title", "issue": "typo", "quote": "Story"}
+        record.update(response=_answer(tmp_path, page, [point]), must_count=1,
+                      must=[{"place": "title", "issue": "typo", "status": "declined", "proof": "Title matches sources.md:4"}])
+    elif case == "other-text":
+        record["response"] = _answer(tmp_path, page, fingerprint=other) + "\n" + record["response"]
+    elif case == "reader":
+        record["model"] = "gpt-6.2-sol"
+    elif case == "missing-part":
+        record["task"] = ["part-1", "part-2"]
+    elif case == "before":
+        record["before_fingerprint"] = other
+    elif case == "stale-tutor":
+        record["tutor_sha256"] = "0" * 64
+    elif case in ("writer", "editor"):
+        del record[case]
+    elif case == "hydrogen-wrote":
+        record.update(writer="gemini-4-hydrogen", reviewer="claude-opus-5-6")
+    elif case in ("stand-in", "unproved-stand-in", "sonnet-wrote", "sonnet-edited"):
+        record.update(model="claude-opus-5-6", writer="gemini-4-hydrogen", reviewer="claude-opus-5-6")
+        if case == "sonnet-wrote":
+            record.update(writer="claude-sonnet-5-6", editor="gemini-4-neon", reviewer="gpt-6.2-sol")
+        elif case == "sonnet-edited":
+            record.update(writer="gemini-4-neon", editor="claude-sonnet-5-6", reviewer="gpt-6.2-sol")
+        if case != "unproved-stand-in":
+            drafts = "history" if route == "hist" else "bio"
+            notes = tmp_path / f"plans/{drafts}-drafts/story/changes.md"
+            notes.write_text(f"Writer: {record['writer']}\nEditor: {record['editor']}\n")
+    fault = case not in ("clean", "stand-in")
+    record["response_sha256"] = tr.sha256_bytes(record["response"].encode())
+    path.write_text(json.dumps(record))
+    assert tr.main(["check", "--no-dist", "--base-ref", "main"], root=tmp_path) == (1 if fault else 0)
+    capsys.readouterr()
+
+    # Ask before ordering the final reading.
+    del times["final_read"], times["publish"]
+    path.write_text(json.dumps(record))
+    for step, action in (("teacher_repairs", "skip"), ("teacher_reread", "skip"), ("final_read", "run")):
+        code = tr.main(["check-step", page, "--step", step], root=tmp_path)
+        decision = json.loads(capsys.readouterr().out)
+        if fault:
+            assert decision["action"] != "skip"
+            if step == "final_read":
+                assert code == 1 and "teacher_reread" in decision["missing"]
+        else:
+            assert code == 0 and decision["action"] == action
+
+
+@pytest.mark.parametrize(("step", "missing"), [
+    ("teacher_read", "source_check"),
+    ("teacher_repairs", "teacher_read"),
+    ("teacher_reread", "teacher_read"),
+    ("final_read", "teacher_reread"),
+])
+def test_completed_json_cannot_transfer_a_clean_reading_to_revised_text(
+    tmp_path: Path, route: str, step: str, missing: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A claimed current digest can make an old clean reading unlock the revised page."""
+    page = f"{route}/story"
+    published = "2026-12-26T04:00:00Z"
+    _base(tmp_path, page, published=published)
+    _record(tmp_path, page, **VALID_ROLES, step_timestamps={"teacher_read": "2026-12-26T05:00:00Z"})
+    # Changing a history title also changes the plan, masking a stale text fingerprint.
+    source = tr.story_source_path(page, tmp_path)
+    source.write_text(json.dumps({**json.loads(source.read_text()), "text": "Another sentence."}))
+    current = tr.extract_page_content(page, root=tmp_path).fingerprint
+    completed = tmp_path / "completed.json"
+    completed.write_text(json.dumps({"teacher_read": [current, None]}))
+    code = tr.main(["check-step", page, "--step", step, "--completed-json", str(completed)], root=tmp_path)
+    decision = json.loads(capsys.readouterr().out)
+    assert (code, decision["action"]) == (1, "wait")
+    assert missing in decision["missing"]
+
+
+@pytest.mark.parametrize("source", ["record", "completed-json"])
+def test_repairs_cannot_start_from_a_stale_reading(
+    tmp_path: Path, route: str, source: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Checking only for the presence of teacher_read lets repairs run on unread text."""
+    page = f"{route}/story"
+    published = "2026-12-26T04:00:00Z"
+    _base(tmp_path, page, published=published)
+    args = ["check-step", page, "--step", "teacher_repairs"]
+    if source == "record":
+        _record(tmp_path, page, **VALID_ROLES, step_timestamps={"teacher_read": "2026-12-26T05:00:00Z"})
+    else:
+        completed = tmp_path / "completed.json"
+        completed.write_text(json.dumps({"teacher_read": [tr.extract_page_content(page, root=tmp_path).fingerprint, None]}))
+        args.extend(["--completed-json", str(completed)])
+    _page(tmp_path, page, title="Revised story", published=published)
+    code = tr.main(args, root=tmp_path)
+    assert code == 1 and "teacher_read" in json.loads(capsys.readouterr().out)["missing"]
+
+
+@pytest.mark.parametrize("count", [0, 1])
+def test_must_count_cannot_replace_or_contradict_the_reading(
+    tmp_path: Path, route: str, count: int, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A claimed completion without a record or a new MUST can let final review start too early."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-26T04:00:00Z")
+    if count:
+        _record(tmp_path, page, **VALID_ROLES, step_timestamps={"teacher_read": "2026-12-26T05:00:00Z"})
+    completed = tmp_path / "completed.json"
+    completed.write_text(json.dumps({"teacher_read": [tr.extract_page_content(page, root=tmp_path).fingerprint, None]}))
+    code = tr.main(["check-step", page, "--step", "final_read", "--completed-json", str(completed),
+                    "--teacher-must-count", str(count)], root=tmp_path)
+    assert code == 1 and "teacher_reread" in json.loads(capsys.readouterr().out)["missing"]
 
 
 def _publish(root: Path, page: str, *, pull_request: int | None, body: str = "", posted: str = "2026-12-26T06:00:00Z",
