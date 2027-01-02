@@ -22,6 +22,7 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
+import { lesson as trial } from '../../../plans/a1-next/trials/a1-01';
 import { numberExercises, parseProse } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 
@@ -689,5 +690,74 @@ describe('A1 lesson page: one template for every lesson', () => {
     fireEvent.click(document.body);
     expect(button).toHaveAttribute('aria-expanded', 'false');
     vi.restoreAllMocks();
+  });
+});
+
+describe('First reading trial', () => {
+  const reading = trial.parts.flatMap(part => part.blocks);
+  const alphabet = new Set(plain(trial.subtitle!).split(/\s+/));
+
+  test('the joined examples and tracing pads use only the letters introduced in print', () => {
+    const guides = reading.flatMap(block => 'guide' in block ? [block.guide] : []);
+    const pads = reading.flatMap(block => 'exercise' in block && block.exercise.kind === 'handwriting' ? [block.exercise] : []);
+    expect(new Set(guides.flatMap(guide => guide.letters.map(letter => letter.small)))).toEqual(alphabet);
+    const written = pads.flatMap(pad => [...pad.lines, pad.copy ?? '']);
+    const lettersIn = (text: string) => plain(text).match(/\p{Script=Cyrillic}/gu) ?? [];
+    expect(new Set(written.flatMap(lettersIn))).toEqual(alphabet);
+    for (const text of strings(guides)) {
+      for (const letter of lettersIn(text)) expect(alphabet.has(letter), text).toBe(true);
+    }
+    for (const line of written) expect(layoutHandwriting(line).strokes.length).toBeGreaterThan(0);
+  });
+
+  test('a beginner can type every recorded label and dictation answer with the taught keys', () => {
+    const tasks = reading.flatMap(block => 'exercise' in block && block.exercise.kind === 'type' ? [block.exercise] : []);
+    expect(tasks.length).toBeGreaterThan(0);
+    for (const { items, rows } of tasks) {
+      expect(new Set(rows.flat())).toEqual(alphabet);
+      const { unmount } = render(<TypeWords items={items} rows={rows} />);
+      const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+      for (const [index, item] of items.entries()) {
+        for (const letter of plain(item.sound!.text)) press(letter);
+        play.mockClear();
+        press('Check');
+        expect(screen.getByRole('textbox')).toHaveAttribute('readonly');
+        expect(play.mock.calls[0][0].url).toBe(item.sound!.url);
+        if (index + 1 < items.length) press('Next');
+      }
+      unmount();
+    }
+  });
+
+  test('each conversational cue offers both replies by the same partner, so voice cannot give away the answer', () => {
+    const blocks = trial.parts.find(part => part.id === 'friends')!.blocks;
+    const cues = blocks.flatMap(block => 'exercise' in block && block.exercise.kind === 'quiz' ? block.exercise.questions ?? [] : []);
+    const exchange = blocks.flatMap(block => 'table' in block && block.conversation ? block.table : []);
+    const turns = exchange.map(([, key]) => trial.sounds[key.slice(1, -1)].url);
+    const replies = turns.filter((_, i) => i % 2 === 1);
+    expect(new Set(replies).size).toBeGreaterThan(1);
+    expect(cues).toHaveLength(replies.length);
+    for (const [i, cue] of cues.entries()) {
+      expect(cue.host?.url).toBe(turns[2 * i]);
+      const options = cue.option_media!.map(media => media?.kind === 'audio' && media.src);
+      expect(new Set(options)).toEqual(new Set(replies));
+      expect(options[cue.options.findIndex(choice => choice.correct)]).toBe(replies[i]);
+    }
+  });
+
+  test('the first independent reading has no earlier model and its correct clip reads the displayed letters', () => {
+    const end = trial.parts.find(part => part.id === 'read')!;
+    const target = end.blocks.flatMap(block => 'letters' in block ? block.letters : []).join('');
+    expect(target.length).toBeGreaterThan(1);
+    const before = [trial.cover, ...trial.parts.slice(0, trial.parts.indexOf(end)), ...end.blocks.slice(0, end.blocks.findIndex(block => 'letters' in block))];
+    const earlier = strings(before).map(plain).join(' ');
+    expect(earlier).not.toContain(trial.sounds.sto.url);
+    expect(earlier).not.toMatch(new RegExp(`(?<!\\p{L})${target}(?!\\p{L})`, 'u'));
+    const [quiz] = end.blocks.flatMap(block => 'exercise' in block && block.exercise.kind === 'quiz' ? [block.exercise] : []);
+    const question = quiz.questions![0];
+    const answer = question.options.findIndex(choice => choice.correct);
+    const media = question.option_media![answer];
+    expect(media?.kind === 'audio' && media.src).toBe(trial.sounds.sto.url);
+    expect(plain(trial.sounds.sto.text)).toBe(target);
   });
 });

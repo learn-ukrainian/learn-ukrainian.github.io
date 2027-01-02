@@ -1,0 +1,9 @@
+/* Keep the vowel and its combining stress mark in the same embedded Cyrillic face. */
+[data-trail-post]:has(.tp-lesson) {
+  --tp-sans: 'Noto Sans', sans-serif;
+  --tp-serif: var(--tp-sans);
+}
+
+[data-trail-post] .tp-lesson p i {
+  font-family: var(--tp-sans);
+}
