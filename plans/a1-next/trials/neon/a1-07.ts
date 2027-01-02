@@ -259,7 +259,7 @@ export const lesson: Lesson = {
           ],
           conversation: conversationVy,
         },
-        { p: 'Combine {pereproshuiu} (“Excuse me.”) with {repeat} (“Please repeat that.”) whenever you miss a line. In dialogue, you normally write polite **ви** with a small letter inside a sentence. To turn a question back politely, say {aVy}.' },
+        { p: 'Combine {pereproshuiu} (“Excuse me.”) with {repeat} (“Please repeat that.”) whenever you miss a line. In dialogue, you normally write polite **ви** with a small letter inside a sentence. To turn a question back politely, ask {aVy}' },
 
         {
           exercise: {
@@ -378,7 +378,7 @@ export const lesson: Lesson = {
           byHand: [{ letter: 'читає', image: letterImage('читає') }],
         },
         { heading: 'Watch out: the question frame' },
-        { p: 'The questions **Що ти ро́биш?**, **Що ви ро́бите?**, and **Що він / вона́ ро́бить?** come from a different verb pattern (taught in a later lesson). For now, use them as ready-made question frames, and notice that **він** and **вона́** share the exact same verb form.' },
+        { p: 'The “What are you / he / she doing?” questions below come from a different verb pattern (taught in a later lesson). For now, use them as ready-made question frames, and notice that **він** and **вона́** share the exact same verb form.' },
         { row: [shchoTyRobysh, shchoVyRobyte, shchoVinRobyt, shchoVonaRobyt] },
       ],
     },

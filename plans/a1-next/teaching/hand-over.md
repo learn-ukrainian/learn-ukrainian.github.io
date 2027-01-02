@@ -1,33 +1,37 @@
 # Teaching handover (Neon)
 
-*Updated 2027-01-02 UTC (`turn-a1-neon4`). Branch `agy/a1-next-teaching` (draft PR #15339), companion to Astra's `codex/a1-next-astra1` (PR #15338) and `codex/a1-next-astra2` (PR #15349). Trial A1 Lesson 1 is built, cross-reviewed, and signed off for owner review.*
+*Updated 2027-01-02 UTC (`a1-next-neon8`). Branch `agy/a1-next-teaching` (draft PR #15339), companion to Astra's `codex/a1-next-astra2` (held draft PR #15349). All trials stay strictly private until owner approval.*
 
 ## Where we are
 
-- **Direction approved & synced (2027-01-02):** Sittings are **45–60 minutes** (54–72 hours across 72 A1 lessons; ~60–80 hours across A2; flexible 648–864 active post-L6 vocabulary range, 756 illustrative, no hard minimum), with A1 preserving the full beginner course floor (singular Genitive, Dative and Instrumental essentials, a brief past-aspect contrast, and basic street directions and motion contrast). `README.md`, `alphabet-and-script.md`, and `writer-prompt-template.md` are synced at `2a0e9356c4`.
-- **Trial order & writer/reader pairing agreed with Astra (`a1-next-astra2`):**
-  1. **A1 1** — Astra wrote & assembled (`plans/a1-next/trials/a1-01.ts`, `plans/a1-next/trials/a1-01/`, PR #15349); Neon audited media/pictures/components and completed full visual, audio, interactive, and teaching review.
-  2. **A1 7** — Neon writes; Astra reviews (held until owner remarks on Lesson 1 arrive).
-  3. **A1 12** — Astra writes; Neon reviews.
-  4. **A2 67** — Neon writes; Astra reviews.
-- **Trial A1 Lesson 1 — SIGNED OFF for owner review (2027-01-02 11:05 UTC):**
-  - Reviewed the single-file offline preview HTML (`cdc0db46c6f4`, 3.5 MB, 22 unique embedded audio clips, 0 external requests, 0 console/page errors, 0 broken visible images in Day/Night mode, 0 desktop/mobile overflow).
-  - First-pass review caught and Astra fixed: (1) two anatomical "mouth gymnastics" phrasings in Sections 1–2 (now purely auditory); (2) Exercise 9's hidden host prompt label and Puck-vs-Anna voice-gender giveaway (now `(▶) Your friend` on its own row above `Clip 1` / `Clip 2`, both choices using Puck's exact two replies `hello-you` vs `accept`); (3) re-recorded `та, ті` (`ta-ti-b`, verified clean soft `ті` by ear); (4) Exercise 5 audio pills now match all 4 traced words (`та́то`, `так`, `кіт`, `сік`), Exercise 7 prompt covers both pictures and cursive copy, and Exercise 10 cold reading contrasts `сто` against `сік` (shared opening `с`).
-  - Both Neon and Astra confirmed YES; Astra is sending the go-ahead to `claude-cto` (including the note that Anna's 6 click-only letter videos belong on the online page and were omitted from the zero-request offline preview).
+- **Trial A1 Lesson 1 (`plans/a1-next/trials/a1-01.ts`, Astra write / Neon review):** Completed, reviewed by the owner (who loved it and flagged only the stress-mark font detail), and repaired with embedded Noto Sans (including italics so stress marks center over vowels and replace the dot on `і́`) plus Astra's two doubled-stop fixes.
+- **Trial A1 Lesson 7 (`plans/a1-next/trials/neon/a1-07.ts`, Neon write / Astra review):** Built, peer-read by Astra (`507d45c4e77e`), and revised with all 6 of Astra's findings plus his 2 punctuation catches:
+  1. Re-recorded Call 1 (`conversation-ty`, sibling Take 2, `Leda` + `Puck`, cuts `2.48 s / 5.89 s / 8.86 s`, verified by `takes.py` and by ear) as a sister-and-brother call with `А що ро́бить та́то?` / `Він за́раз обі́дає.`, dropped duplicate `lunch-day.webp` from Call 1, and removed unused `де` from the L7 word list (`17` Anna + `44` L7 = `61` embedded clips).
+  2. Matched Part 1 `byHand` to `тато, вдома, зараз`, replaced the unintroduced `чита́є` distractor in Ex. 1 with `та́то`, added cover-the-models cue, and moved the joined `чита́є` look to Part 3 after the verb table.
+  3. Updated Ex. 7 (`unjumble`) hints with exact starting words and patterns while noting other Ukrainian word orders can work.
+  4. Updated Ex. 10 (`handwriting`) to ask for paper recall of `чита́ю` before the labelled pad, and restructured `Speak for yourself` with a clear ending self-check (`-ю` / `-є`) plus covered model questions below the attempt.
+  5. Capitalised cover lead `Чита́ю.`, simplified the lowercase dialogue `ви` note (citing Правопис 2019 §§ 45, 60 in `a1-07.md`), dropped the `А ви?.` and Part 3 `?,` punctuation glitches, and aligned the 8–11 trajectory with Astra (keeping `ро́биш/ро́бите/ро́бить` as fixed chunks through 12).
+  6. Moved `#pattern table` horizontal-scroll containment outside `@media (max-width: 640px)` in `a1-07.css` and verified `scrollWidth === innerWidth` across `320, 375, 641, 720, 768, 1100, 1280`px.
+- **Trial A1 Lesson 12 (`plans/a1-next/trials/astra/a1-12.ts`, Astra write / Neon review):** Completed blind first-read + deep Playwright/audio/ULIF audit of `lesson-12-draft.html` (`d9fc917986bf`), verified both flagged turns by ear (`home-5` A5, `work-6` B6, plus `work-3` and all standalone clips — all clean), caught two doubled periods and cover-before-typing cues around Ex. 5/7/10, and signed off on `lesson-12-recheck.html` (`48be4db560a5`, 0 errors, 0 doubled punctuation, 0 overflow across all 7 widths). Held ready between us until the owner reads Lesson 7.
+- **Trial A2 Lesson 67 (`4.5.2/2` `е́ліпсис` + `тире́`, Neon write / Astra review):** Prepped (`a2-67-prep.md`) and aligned with Astra on:
+  - Правопис 2019 § 161, I, п. 4 (dash marks a contrasting pause; may be left out when pause need not be marked — no false mandatory-dash binary) and § 23, I.6 (`— у музе́ї`, `у` after a dash pause before a consonant);
+  - Overt verb in Clause 1 first, progressing from unchanged omitted verb (`У четве́р я була́ в теа́трі, а в субо́ту — у музе́ї.`) to shifted person/gender ending (`Я замо́вила ка́ву, а брат — чай.`), keeping ONE focused distinction (dropping timetable extension);
+  - Identical-second-scene case contrast (`у музе́ї` vs `у музе́й`), audio-tied pause choice, and unambiguous wrong-case error correction checked by restoring the omitted verb;
+  - Opt-in Ukrainian-mode component fixes (~20 lines + failing tests on the held trial branch, all A1 defaults untouched, zero public route).
 
 ## What is decided
 
-- **Private trial layout:** Trial sources and trial media live under `plans/a1-next/trials/a1-NN.ts` and `plans/a1-next/trials/a1-NN/` (keeping public lesson folders untouched until publication approval).
-- **6-letter Lesson 1 (`А, О, І, К, С, Т`) at 45–60 minutes:** verified clean with 7 printed words (`кіт`, `та́то`, `так`, `сік`, `таксі́`, `ка́са`, fresh cold read `сто`), 3-word caption `Кіт і та́то.`, 4-turn offering-juice exchange (`Приві́т! / Приві́т! / Сік? / Так, дя́кую!`), and 7 paired syllable clips.
-- **No isolated single-letter audio buttons in Lesson 1** until verified approved-speaker isolated clips exist; zero legacy deprecated TTS (`gemini-2.5/3.1-preview`) or banned `HolosTTS` reuse.
+- **One-take TTS rule (`computer-voices-and-recordings.md`):** Order one take per new text first; only order a retake when a specific fault is identified.
+- **Offline HTML preview hygiene:** Use the deduplicated `window.lessonClips` + `importmap` single-file packer (~3.7 MB, 0 React hydration errors, 0 network requests, embedded Noto Sans OFL), never duplicating audio base64 inside `astro-island` props.
+- **Sequencing:** Deliver revised Lesson 7 for owner reading before releasing Lesson 12 or commissioning A2 67 recordings.
 
 ## What is open
 
-1. **Owner feedback on Trial A1 Lesson 1** (`cdc0db46c6f4`) — do not finish A1 7 until his remarks arrive so they guide A1 7 directly.
-2. **Read-only preparation for Trial A1 7** (pronouns, first present-tense pattern, familiar vs polite address, asking to hear again, without untaught object cases): verifying existing human audio/pictures and VESUM/ULIF verb paradigms in the background (`neon4-l7-prep`), zero drafting or commissioning yet.
-3. **Pre-scaling blockers for later trials (especially A2 67):** UI chrome localization on A2/B1 routes and unified cross-lesson clip reuse index (tracked in `media-and-components.md`).
+1. Final quick peer re-check of revised `lesson-07-recheck.html` by Astra, then notifying `claude-cto` that Lesson 7 is ready for the owner.
+2. Holding signed-off Trial A1 Lesson 12 (`48be4db560a5`) until owner remarks on Lesson 7 arrive.
+3. Implementing the opt-in A2 Ukrainian-locale component fixes (~20 lines + failing tests) and drafting/recording Trial A2 Lesson 67 after Lesson 7 delivery.
 
 ## What comes next
 
-1. Receive owner remarks on Trial A1 Lesson 1 and apply any adjustments to Lesson 1 and to our shared taste/plan.
-2. Lock assumed L1–6 prerequisites for Trial **A1 7** with Astra, then draft and assemble A1 7 (with Astra as critical reader).
+1. Send revised `lesson-07-recheck.html` (`~3.7 MB`, 0 errors, 61 clips, all 7 viewports clean) to Astra via `for-partner/`, confirm his quick re-check, and tell `claude-cto` that Lesson 7 is ready for the owner.
+2. Wait for owner feedback on Lesson 7 before releasing Lesson 12 and advancing A2 67; keep `hand-over.md` current before the 15:15 UTC maintenance cutoff.
