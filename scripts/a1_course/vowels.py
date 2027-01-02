@@ -76,6 +76,8 @@ MEASURE = "python -m scripts.a1_course.vowels LIST.tsv --centres"  # prints the 
 # word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
 # table “Recordings the stress model mishears” of `plans/a1-course/README.md`.
 MISHEARD = {
+    "f25ae11437dd72ebdf5ecc8b040ac6521508466db289f09dc3b532c276b5759b": ("дя́кую", "дяку́ю"),
+    "739154ac184e22faaa6a0724cece124af22feeded858680fbf9513c5aac83161": ("дя́кую", "дяку́ю"),
     "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b": ("дя́кую", "дяку́ю"),
     "937cf731e43d1587e8d2047869899110c61f32b431ed65752f5d406ddbeb05a1": ("дя́кую", "дяку́ю"),
     "6ade1bd0acae85e2a7a570b0f43b453f08734b040168ed5ab1333100be210a08": ("дя́кую", "дяку́ю"),
@@ -126,8 +128,6 @@ MISHEARD = {
     "ec7831af34fe10d80fa2d76884d9c8711e1b48f16ce49c117fb51df4e3b44dc3": ("дя́кую", "дяку́ю"),
     "67e85e89596c728ec7cedfe471165e17e5cf789521efeeb7750799911dda14e9": ("дя́кую", "дяку́ю"),
     "932050249fb77af1c4757f601c3e8301311185de497f526aad4b992b7ff04a46": ("ки́їв", "киї́в"),
-    "b50ea2f11e96f7de36b33ecef7aac739da82a5351192c4ac55aa70eb09472725": ("дя́кую", "дяку́ю"),
-    "4e291fc231747d596924a63d363d1eef8e01dca02960e23324ea536e7e507d83": ("дя́кую", "дяку́ю"),
     "27857d50e82218d0e728dc6e8ee51fd84aa72bec2c92eacdf717918d08a07922": ("дмитро́", "дми́тро"),
     "487005f96465f79c4bdc71915d799b0c0d0777b5d659466f54d7e504f89c8a0d": ("дмитро́", "дми́тро"),
     "b9c346e17ce3e77daeb8f7adae39039e66bc0a1fa9866ffeea8464e30e703ec2": ("дмитро́", "дми́тро"),
@@ -140,7 +140,6 @@ MISHEARD = {
     "ad821288c6ef372878d61dcb590dcb298cb1e46cf7a8d6ba87144cbe972e922e": ("дя́кую", "дяку́ю"),
     "81d39c7f1a08c2bcf905ab304e26aa74010fc4c1b693c19f6c28da733dd840e4": ("повторі́ть", "повто́ріть"),
     "9127cbd7df522c74d0cb7d7f1c3b240cbe1827d89ecd3df1f4fedb66620c6dee": ("живу́", "жи́ву"),
-    "7e210d7d881fca59855b9d5431ad797b83ebc9fd7f055678a6d87f3fd430f25c": ("дя́кую", "дяку́ю"),
     "34e83cc20634a9d8b0c10e18b3c3f8ec6b75267899d9477f2dc18d957afd1f65": ("дя́кую", "дяку́ю"),
     "8b0e926d9b91290d9d551c4be0a4b6d0eeb383b601e691769e811f444a0c5533": ("дя́кую", "дяку́ю"),
     "f824aef5e5f9477be8710e598fc52bbca5f239942851929c3ffea30806c8df04": ("дя́кую", "дяку́ю"),
@@ -158,7 +157,6 @@ MISHEARD = {
     "d23bbeebc3f8ad3e8d755363397438cd464a97e5b8eaf8ab5e0f75629fb60a69": ("дя́кую", "дяку́ю"),
     "22d34860664f67afc04f352b4b18e3fe91c65ff604eedf686e136fb8cb701299": ("дя́кую", "дяку́ю"),
     "cd1e4abbe95d2d349db3b1fc0195825d207bffa54e33873a9305fae21231eeb7": ("оле́на", "о́лена"),
-    "752b187010ff65bd69bf29f0c1a4bc5c6e8e5ef73b193af66d28839b895d5ae1": ("дя́кую", "дяку́ю"),
     "dcfcd01efd711187fc20ec6f434eecb62ce6b3fc46aa1f5ebcc230baf43575ae": ("добра́ніч", "до́браніч"),
     "e2ded787f784ed5e5edc3dd2b80532d4be0620c6312b42bbe37ceb41b0a1aedf": ("добра́ніч", "добрані́ч"),
     "bde9894fb4461eec444539f4aa665c158a35487e18faf94f0ea7f47117127e59": ("ки́їв", "киї́в"),
@@ -174,8 +172,6 @@ MISHEARD = {
     "4b67e5ae504ca0fca19bcf1e212fc7f5cccba912b9e158f790dcda2cc1089113": ("ім'я́", "і́м'я"),
     "0717c6f2c1141c24f61255cd24aff37c73fff6487d2c70e1f9fa2f5bdc2cbd6d": ("оле́на", "о́лена"),
     "db9750a31f29130d4e523cd7105534c8a9bbf2d1034d04ac9ad40d185ce67de3": ("оле́на", "о́лена"),
-    "568840c72433c296a4fe1803f4d4d9abae72fc50c2e0aacd1e6b1522f8d5f3f8": ("дя́кую", "дяку́ю"),
-    "264965679fc2edc471558f42a94858fbf07cf4a617b98f78caf555b8155b7496": ("дя́кую", "дяку́ю"),
     "b763f5dcc4aac8866d3d80ca86ea3d13e265beb9219ca21d914799f8de4fe3a1": ("дя́кую", "дяку́ю"),
     "6d4a143412815105efe60c2203bb8e5cb6ed9e8588621e9d7d86add092d7484e": ("дя́кую", "дяку́ю"),
     "b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f": ("дя́кую", "дяку́ю"),
@@ -201,6 +197,8 @@ MISHEARD_ALSO = {
 # Recordings that are right although the letter model hears another sound in them: SHA-256 of the file, all its words
 # as printed, the same as heard. The proof of each stands in the table “Recordings the letter model mishears” there.
 MISHEARD_SOUND = {
+    "7cc5c3b7d695fbb2a12a8eb92b1cbf3a5aa8da14296521c497e0e2be93a790dd": ("так тут мак", "дак тут мак"),
+    "e112b56b4fba03fd081b441f1794a160a82baccf75d551f926be3ea4795326ab": ("привіт", "привід"),
     "178c8f0d6f3bbe0b708f91c2f944f12b8341ebce9b3d3f5a033b328c8ec461d0": ("чи це мій зошит", "чи це мій зошид"),
     "80c89afe01932a2694027cf27186e221548a81b4d301e3ba3c49064972164f97": ("ні це не зошит", "ні це не зошид"),
     "851941cc9903a4cc0a1938d4fae40b3dd6a4e9343d970d3f1c8066113893c87c": ("це зошит", "це зошид"),
@@ -214,12 +212,6 @@ MISHEARD_SOUND = {
     "01e4c4ab1f4884cdfcc6a33efcc4af35cd5eda3ff794d4b6420f8297a9cd459e": ("і", "іі"),
     "50ce9dc43a04ffb2d2a1bb63939747e9e6e93a308719020f3bf63c293f0b61b6": ("о", "е"),
     "95512a3f2b3c345f04eadfa5acd37cfe870bb08fec55699421ebf3b209f7a1b5": ("у", "уну"),
-    "752b187010ff65bd69bf29f0c1a4bc5c6e8e5ef73b193af66d28839b895d5ae1": (
-        "привіт привіт сік так будь ласка дякую будь ласка",
-        "привід привіт сік так будь ласка дякую будь ласка",
-    ),
-    "28dbb40b605ac0a48f48b9baacfc279c6cf2b0590c44f1d212db78d709ae57d6": ("привіт", "привід"),
-    "f85d178c55c4d5deb6393544b5e123eb0fcf7d33b692d612ede20e7d8266741f": ("привіт", "привід"),
     "b7e313960ba3a7ed3a1e3f7520a212475086c12283e2d9b12cff639c87781a4d": ("мама тут а тато там", "мама тут а тата там"),
     "ff4777adcaae4a0f9e91c33df684c66e64f4e9325396ce1110824581869ecdf4": ("привіт", "привід"),
     "8f96fa4859f0ce6de134163cadee0d42586895951b35e84ff76896f70d0cc4e5": ("дуже приємно", "дуже приємна"),
@@ -326,11 +318,6 @@ NEAR_Y = {
 # Each row's proof stands below “Near vowels confirmed by listening” in the course README.
 MISHEARD_VOWEL = {
     ("d0e4cdb45417818fbbb4ecc823f7c07f0f30ea5296c159cdf883aa5718132024", "три два один а де кіт він там", 2),
-    (
-        "752b187010ff65bd69bf29f0c1a4bc5c6e8e5ef73b193af66d28839b895d5ae1",
-        "привіт привіт сік так будь ласка дякую будь ласка",
-        2,
-    ),
     (
         "5f66f240e811b265b651c6d391fb2e7ead2bd681cec6e5dc937dd6f15d2d174d",
         "як тебе звати мене звати ніна дуже приємно",

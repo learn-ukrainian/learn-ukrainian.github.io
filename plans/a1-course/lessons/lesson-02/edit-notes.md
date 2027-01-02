@@ -152,3 +152,89 @@ Four teacher readings (one for each quarter of the page), one check with the dic
 - Handwriting: the length of the loop in Ц and ц is measured in Г. А. Іваниця, «Українська мова. Буквар», part 2, Ранок, 2018, page 38, where both stand on ruled lines.
 - Open: the drawing of Ц is settled by that page.
 - `outline.md` names hard and soft Л, Н and Ц. The lesson teaches С as well.
+
+## Edition 1.1: two meanings of будь ла́ска
+
+The scene of part 6 and exercise 13 now shows only “please” after an offer and “you’re welcome” after a thank you, because each has a visible reason there. “Here you are” is right Ukrainian, but it comes too early here and moves to the first shop lesson.
+
+Lines of `plan.md` that this makes out of date, as under “Corrections to the plan” above:
+
+- Order, part 6: two uses of будь ласка, not three.
+- Sound: the first recording of Будь ласка! stands for “please” only.
+- Language checks: the note about “Here you are” no longer applies. “Please”: Ukrainian Lessons Podcast, lesson 12, «Яблучний сік, будь ласка». “You’re welcome”: Ukrainian Lessons Podcast, lesson 54, and Захарійчук, grade 4, 2021, page 9.
+
+## Edition 1.1: whole conversations
+
+Each replay uses the same take as its individual lines. Nina speaks with Gacrux, including the learner’s part at Olena’s table. The other speaker is Leda there. At the door Puck is the man, and Leda says the learner’s reply: beside a man’s voice Gacrux came out as a man. The two introductions and the two lines about the cat stay in their original order. The new page gives the printed examples and the choices their own recordings.
+
+| Before | Now |
+| --- | --- |
+| — | Play the conversation Це ма́ма, а це та́то. Ма́ма тут, а та́то там. |
+| \| Olena \| Це ма́ма, а це та́то. \| This is Mum, and this is Dad. \| | \| Olena \| Це ма́ма, а це та́то. \| (introducing her parents) This is Mum, and this is Dad. \| |
+| — | Play the conversation Це Окса́на? Ні, це не Окса́на. Це Ні́на. |
+| — | Play the conversation Це сік? Так, це сік. |
+| At the table, Nina has a question. | At the table, Nina looks at the glass in front of her. |
+| \| Nina \| Це сік? \| Is this juice? \| | \| Nina \| Це сік? \| (looking at the glass) Is this juice? \| |
+| — | Play the conversation Це село́. А це? Це мак. |
+| \| Olena \| Це село́. \| This is a village. \| | \| Olena \| Це село́. \| (pointing at the village) This is a village. \| |
+| \| Nina \| А це? \| And this? \| | \| Nina \| А це? \| (pointing at a flower) And this? \| |
+| — | Play the conversation Це кіт? Ні, це не кіт. |
+| Nina asks Це кіт? Which answer is right? | Nina jokes Це кіт? What does Olena say? |
+| — | Nina and Olena have a joke about the poppy in the third picture. |
+| — | \| Nina \| Це кіт? \| (pointing at the poppy) Is this a cat? \| |
+| — | \| Olena \| Ні, це не кіт. \| No, this isn’t a cat. \| |
+| — | Play the conversation Це сік? Так, це сік. А це? Це не сік. Це кіт! |
+| \| Nina \| Is this juice? \| | \| Nina \| (pointing at the glass) Is this juice? \| |
+| \| Nina \| And this? \| | \| Nina \| (pointing at the cat) And this? \| |
+| Nina’s back at Olena’s another evening. Olena says Приві́т! and Nina answers Приві́т! Olena points at a jug of juice and asks Сік? (“Juice?”). Nina says Так, будь ла́ска! (“Yes, please!”). She takes the glass and says Дя́кую! (“Thank you!”). Olena replies Будь ла́ска! (“You’re welcome!”). | Nina’s back at Olena’s another evening. Olena says Приві́т! and Nina answers Приві́т! Olena points at a jug of juice and asks Сік? (“Juice?”). Nina says Так, будь ла́ска! (“Yes, please!”). Olena pours the juice and hands her the glass. Nina takes it and says Дя́кую! (“Thank you!”). Olena replies Будь ла́ска! (“You’re welcome!”). |
+| So будь ла́ска is “please” after an offer. It’s “please” in an order too. At a café, Сік, будь ла́ска. (“Juice, please”) is all you need. After a thank you, будь ла́ска is “you’re welcome”. | After an offer, Будь ла́ска! means “please”. It’s “please” in an order too. At a café, Сік, будь ла́ска. (“Juice, please”) is all you need. After a thank you, Будь ла́ска! means “you’re welcome”. |
+| Instruction: Listen and choose what you’d say in each situation. | Instruction: Choose what you’d say in each situation. Then listen to the answers. |
+| - Olena: Сік? (Juice?) | - Olena: Сік? ((pointing at the jug) Juice?) |
+| At Olena’s table Play dialogue | At Olena’s table Play the conversation |
+| You’ve helped someone, and they say Дя́кую! How would you reply? | You hold the door for a man with heavy bags. He says Дя́кую! How would you reply? |
+| — | Here’s how the last exchange sounds at the door. |
+| — | Play the conversation Дя́кую! Будь ла́ска! |
+| — | \| Someone \| Дя́кую! \| Thank you! \| |
+| — | \| You \| Будь ла́ска! \| You’re welcome! \| |
+| People read the single words and the phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, metro, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. | People read the words and phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. |
+| Some of the sentences are read by three computer-made voices from Google Gemini, called Leda, Zephyr and Puck. | The conversations use computer-made voices from Google Gemini. Leda speaks for Olena, tells the story and reads your reply at the door. Gacrux is Nina and reads your lines at Olena’s table. Puck is Dad and the man at the door. Zephyr reads the café order. Leda also reads the word for the metro. |
+
+## Edition 1.1: the scenes that the owner chose
+
+The owner of the course chose the six scenes of the first visit. `plan.md` has them with their models and now says the same as the page, so the two lists of corrections above are settled.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Before the first scene | це, а, тут and там were explained after the lines | The four words stand first, це also as “that” and “it” | First the pieces, then the whole. The English of the scenes says “that” and “it”. |
+| 1, the hall | Both parents stood in the hall, and Olena introduced them. | A photograph with its line, a voice from the next room, and a picture of the house | Nina asks about something she doesn’t know. |
+| 4, Dad | He asked in front of Nina. | He asks Olena alone, then goes in to say hello. | Nobody asks about a guest in her presence. |
+| 4, the comparison | “Is this Oksana?”, “This is Oksana.” | “Is that Oksana?”, “That’s Oksana.” | The question is Dad’s, and the pair stays parallel. |
+| 4, the glass | Nina looked at a glass of juice. | A dark jug | She can’t see what is in it. |
+| 4, the picture on the wall | «Це село́. А це? Це мак.» | Three wrapped paintings: «Тут мак?» «Ні, тут село́.» «А тут?» «Так, тут мак!» | Both saw the picture on the wall. Only Olena knows the ribbons. |
+| 4, «Це не сік» | “if they mistake your coffee for juice” | Dad’s wrong name and Olena’s correction | The learner has just heard it. |
+| Exercise 8, question 3 | A joke about a poppy | A noise at the back door. The answer «Ні, це не кіт.» stays. | Now the question is real. All three reasons are new. |
+| After exercise 8 | «Це кіт?» «Ні, це не кіт.» | «Це та́то!» follows, and the picture shows Dad with his boot. | The learner finds out who it was. |
+| 5, the evening | Four lines about juice and a cat beside the glass | Pictures with captions, then «А кіт тут?» «Ні, там.» | The old lines repeated part 4. |
+| Exercise 11 | Questions about Olena’s first answer and the thing named last | Questions about the house, the drink and the sleeper outside. The answers ма́ма, сік and кіт stay. | Those lines are gone. |
+| Exercise 16, question 5, and the door | A man with heavy bags, spoken by Puck; Leda said the learner’s reply | A woman with heavy bags, spoken by Achernar; Gacrux says the reply | The learner has one voice in the whole lesson. |
+| Exercise 12, and question 5 of exercise 16 | “Choose what you’d say in each situation. Then listen to the answers.” | “Play the three answers. Then choose what you’d say in each situation.” Each answer has a player. | The learner knows the phrases by ear. Nine of their letters are not taught yet. |
+| Exercise 10, question 1 | “Which place do you hear after це in the first line?” | “Which place comes after це in the first line?” | The old wording left a wide blank before це on a phone. |
+| 2, the note about italics | село | село́ | Every other село́ in print has its stress mark. |
+| Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, two people of the Shtooka Project and four computer voices | Anna Ohoiko, Leda, Autonoe, Achernar, Gacrux and Puck | All other recordings were older ones. Olena is Autonoe and the woman at the door is Achernar, because Leda beside Gacrux often sounded like one woman. |
+
+- The two captions have a sound button, because every Ukrainian phrase on the page has one. Leda reads them. They belong to no conversation.
+- The print of the windmill is gone with the picture on the wall. Its poppies would have fitted «Тут мак?» as well. The small village painting has a windmill after the same decorated egg and no poppies.
+- `make_lines.py` is gone. It made lines that no lesson plays any more.
+
+## Edition 1.1: public English around the new scenes
+
+The public lesson supplies the English introductions, explanations, headings and exercise directions. The photo and house captions take the place of Olena’s introductions, the wrapped paintings take the place of the print on the wall, and the cat’s lines follow the picture of the empty chest. The English after the evening quiz gives the public caption translations and the new cat exchange. The thanks section introduces the offer and the two lines of thanks. The practice plays all six recorded turns and asks for three replies.
+
+The listening exercises retain whole answers, playable choices and the questions that fit the new pictures and conversations. The credits describe the voices and the art in this edition. The Ukrainian in the recordings, its stress marks and all audio files are the same as in the previous edition 1.1 draft.
+
+The reading led to the three English glosses of це, a qualification of the hard and soft rule, shorter phone questions and the same parentheses around both English glosses in the juice introduction. Three separate clips before exercise 13 let learners hear both greetings and the acceptance before playing the whole exchange. The browser showed replay buttons for метро and банк after the relevant answers in exercise 10, so both credits apply.
+
+The boots stay in exercise 8 as part of the back-door scene. The handwriting cards keep the public order. The course outline and unit-source note about С belongs with the course plan. The lesson sound table names the feedback clips, which the page plays after the learner answers.
+
+Questions for the owner: none

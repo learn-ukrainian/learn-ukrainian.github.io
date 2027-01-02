@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-02",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First edition of this lesson.",
-    "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec"
+    "version": "draft of 1.1",
+    "date": "2026-12-30",
+    "change": "Eight conversations with new voices and complete recordings for the repaired listening exercises.",
+    "sha256": "1b3813b68bf4a6d9513789a60d754acc59c9036b02dceb37a162eedd363513ca"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of this lesson.",
+      "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec",
+      "state": "former"
+    }
+  ]
 }
