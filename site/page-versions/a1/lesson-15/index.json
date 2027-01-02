@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-15",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on finding your things after class.",
+    "sha256": "925b95d1da74493503cd07e2eb70c35d5eafadd7f2829c0cb4d998ad8094d537"
+  },
+  "kept": []
+}
