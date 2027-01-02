@@ -463,7 +463,7 @@ both lengths and the cut time. CI checks the signed times and both checksums. We
 6 and 8 and tested them on other recordings from lessons 2, 3, 5, 7, 9 and 10, including Anna Ohoiko, Commons
 and computer voices. Each trial compares two readings of real speech or cuts a line short. Only the last rule
 settled at least half the right examples and let no wrong one through. The other three still need a listener
-unless a row below already settles them. A wrong verdict stands, except for the two files in `MISHEARD_SURE`.
+unless a row below already settles them. A wrong verdict stands, except for the files in `MISHEARD_SURE`.
 
 | Measurement tried | Right examples settled | Wrong examples let through | Use it? |
 | --- | ---: | ---: | --- |
@@ -722,7 +722,7 @@ while it stays within 10 dB of its loudest moment. In `eitherOne.mp3` the voice 
 
 The first model, which knows letters, sometimes hears another sound in a right recording. If the recording is in the next
 table and in `MISHEARD_SOUND` in `scripts/a1_course/vowels.py`, and the model is not sure, its doubt is only a note. A sure
-verdict still stops the lesson, except for the two files of its own table below. A new row needs one
+verdict still stops the lesson, except for the files of its own table below. A new row needs one
 proof that the file has the sound of the page: a measurement, a controlled listening as described below the table, or, for a
 whole conversation, its line from the same take that is proven so or raises no such doubt.
 
@@ -777,6 +777,7 @@ Recordings the letter model mishears:
 | Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно | хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно | — | Its line `door-nina-welcome.mp3` comes from the same take. A listening model heard a voiceless [т] there in 4 of 4 answers; its controls were right. |
 | Lesson 6, `red-patch-mariia-borshch.mp3` | `928cb4f63fe4` | це борщ | це боршть | — | A listening model heard «борщ», not «борт», in 4 of 4 answers; its controls were right. |
+| Lesson 9, `bowl-nina-borshch.mp3` | `949388e67c70` | це борщ | це борть | -2.1 | By -2.1, away 1.12. A blind listener heard «борщ», not «борть», in 16 of 16 answers; its controls were right. The voice stops at 760 ms. From 820 to 920 ms follows a loud voiceless [ш], −31 to −21 dBFS above 2 kHz and −46 dBFS or less below 450 Hz. Then come a closure of about 70 ms and the noise of [ч]. «Борть» has no [ш]. Anna Ohoiko’s `borshch.mp3` of lesson 1 shows the same three steps. |
 | Lesson 10, `library-nice.mp3` | `7788cbe4986a` | дуже приємно | дуже приємна | 0.6 | Distance 0.05. The same words in the whole conversation are recognised as printed, and a person listened to the whole take and accepted it, 29 December 2026. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
@@ -797,9 +798,9 @@ Recordings the sure letter model mishears:
 | Lesson 3, `vira-vira-pleased.mp3` | `a190e16d81bf` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
 | Lesson 5, `iryna-editor-pleased.mp3` | `1a1c1f7f5bb2` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
 
-The letter model calls «приє́мно» of two computer voices «приємна» and is sure. A listening model that doesn’t know the
+The letter model calls «приє́мно» in these recordings of computer voices «приємна» and is sure. For the first two a listening model that doesn’t know the
 expected word heard the [о] every time, and heard [а] in every «приємна» that was wrong on purpose. `MISHEARD_SURE` in
-`scripts/a1_course/vowels.py` names exactly these two files. A sure verdict on any other file stands.
+`scripts/a1_course/vowels.py` names exactly these files. A sure verdict on any other file stands.
 
 Words whose vowels cannot be measured:
 

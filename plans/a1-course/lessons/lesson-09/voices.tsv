@@ -1,40 +1,55 @@
-file	text	speaker	original	same	another word
-zhyvu	живу́	Anna Ohoiko	https://www.buzzsprout.com/1370836/episodes/5566330 (near 8:20, https://www.ukrainianlessons.com/episode4/)	n/a	n/a
-repeat	Повторі́ть, будь ла́ска.	Anna Ohoiko	https://www.buzzsprout.com/1370836/episodes/5566309 (near 6:10, https://www.ukrainianlessons.com/episode11/)	n/a	n/a
-odna	одна́	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/199_odna_khvylyna.mp3 (first word)	n/a	n/a
-odne	одне́	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/64_odne_yevro.mp3 (first word)	n/a	n/a
-vykhid	ви́хід	no recording	In the only free recording the stressed и is too close to the speaker’s own і. The door questions work from the signs.	n/a	n/a
-vidchyneno	відчи́нено	no recording	Nobody has recorded the word on its own under a free licence. The street picture and the sorting exercise use the printed sign.	n/a	n/a
-zachyneno	зачи́нено	no recording	Nobody has recorded the word on its own under a free licence. The street picture and the sorting exercise use the printed sign.	n/a	n/a
-photo	Що це? Це фо́то.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-shcho-tse	Що це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-khto-tse	Хто це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-tse-kit	Це кіт!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-ni-tse-ne-kit	Ні, це не кіт. Це сік.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-a-de-kit	А де кіт?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-kit-tam	Кіт там.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-de-tato	Де та́то?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-vin-tam	Він там.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-a-mama	А ма́ма?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-vona-tut	Вона́ тут.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-	Приві́т! Як спра́ви?	no recording	The last sound of Приві́т is not clear in the recording. A new take is ordered.	n/a	n/a
-dobre-a-ty-yak	До́бре, дя́кую! А ти як?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-nina-dobryi-den	До́брий день!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-mariia-dobryi-den	До́брий день!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-mene-zvaty-mariia	Мене́ зва́ти Марі́я.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-nina-repeat	Повторі́ть, будь ла́ска.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-mene-zvaty-nina	Мене́ зва́ти Ні́на.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-	Мене́ зва́ти Ні́на. Це Ки́їв?	no recording	The two recordings of «Це Ки́їв?» do not show the stress of Ки́їв clearly, so the button plays only the first sentence. A new take is ordered.	n/a	n/a
-tak-city	Так. Я живу́ в Ки́єві.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-a-khto-tse	А хто це?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-tse-moi-druzi	Це мої́ дру́зі.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-nina-thanks	Ду́же дя́кую!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-mariia-thanks	Ду́же дя́кую!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-mariia-welcome	Будь ла́ска.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-mariia-goodbye	До поба́чення!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-visitor-goodbye	До поба́чення!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-tse-moia-mama	Це моя́ ма́ма.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-moi-druzi	мої́ дру́зі	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-	Ки́їв — столи́ця.	no recording	The recording does not show the stress of Ки́їв clearly. A new take is ordered.	n/a	n/a
-dobranich	Добра́ніч!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
-	столи́ця	no recording	The only free recording (Halia Raptova, Commons) says a vowel too close to і in place of the stressed и.	n/a	n/a
+file	text	speaker	reason	original
+vowel-a	а	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+vowel-i	і	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+vowel-u	у	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+ne	не	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+duzhe	ду́же	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+shche	ще	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+odna	одна́	computer-Leda	none exists	An exercise tells одна́ and одне́ apart by ear, so one voice says both words. Anna Ohoiko has the word only inside a longer phrase.
+odne	одне́	computer-Leda	none exists	An exercise tells одна́ and одне́ apart by ear, so one voice says both words. Anna Ohoiko has the word only inside a longer phrase.
+dva	два	computer-Leda	none exists	An exercise tells два and дві apart by ear, so one voice says both words. Anna Ohoiko has два, but not дві alone.
+dvi	дві	computer-Leda	none exists	An exercise tells два and дві apart by ear, so one voice says both words. Anna Ohoiko has the word only inside a longer phrase.
+mak	мак	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+gudzyk	ґу́дзик	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+foto	фо́то	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kino	кіно́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kafe	кафе́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+metro-word	метро́	computer-Leda	none exists	Anna Ohoiko’s word is cut out of running speech. The Commons recording was refused after listening.
+vkhid	вхід	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+uvaha	ува́га	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+more	мо́ре	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+stolytsia	столи́ця	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+ukraina	Украї́на	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kyiv	Ки́їв	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+andrii	Андрі́й	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+mariia	Марі́я	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+nina	Ні́на	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+moia	моя́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+moie	моє́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+moi	мої́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+malenkyi	мале́нький	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+povtorit	Повторі́ть	computer-Leda	none exists	Anna Ohoiko says the word only inside a longer request.
+zhyvu-leda	живу́	computer-Leda	none exists	Anna Ohoiko’s word is cut out of running speech.
+v-kyievi	в Ки́єві	computer-Leda	none exists	No whole recording by a person found.
+mariia-city	Я живу́ в Ки́єві.	computer-Leda	none exists	No whole recording by a person found.
+this-photo	Це фо́то.	computer-Leda	none exists	No whole recording by a person found.
+kyiv-stolytsia	Ки́їв — столи́ця.	computer-Leda	none exists	No whole recording by a person found.
+velykyi-mahazyn	вели́кий магази́н	computer-Leda	none exists	No whole recording by a person found.
+malenkyi-kit	мале́нький кіт	computer-Leda	none exists	No whole recording by a person found.
+harnyi-kit	га́рний кіт	computer-Leda	none exists	No whole recording by a person found.
+mii-kit	мій кіт	computer-Leda	none exists	No whole recording by a person found.
+moia-mama	моя́ ма́ма	computer-Leda	none exists	No whole recording by a person found.
+moie-misto	моє́ мі́сто	computer-Leda	none exists	No whole recording by a person found.
+moi-druzi	мої́ дру́зі	computer-Leda	none exists	No whole recording by a person found.
+odyn-kit	оди́н кіт	computer-Leda	none exists	No whole recording by a person found.
+odna-shkola	одна́ шко́ла	computer-Leda	none exists	No whole recording by a person found.
+odne-misto	одне́ мі́сто	computer-Leda	none exists	No whole recording by a person found.
+dobranich	Добра́ніч!	computer-Leda	none exists	No whole recording by a person found.
+khto-tse-boy	Хто це?	computer-Sulafat	none exists	No whole recording by a person found.
+conversation-lesson-09-cat	А де кіт? Він там!	computer-Sulafat and computer-Gacrux		One take of the whole conversation. Every line is cut from it.
+conversation-lesson-09-bowl	Що це? Це борщ.	computer-Sulafat and computer-Gacrux		One take of the whole conversation. Every line is cut from it.
+conversation-lesson-09-girl	Де та́то? Він там. А ма́ма? Вона́ тут.	computer-Leda and computer-Gacrux		One take of the whole conversation. Every line is cut from it.
+conversation-lesson-09-desk	Як спра́ви? До́бре! А ти як?	computer-Puck and computer-Achernar		One take of the whole conversation. Every line is cut from it.
+conversation-lesson-09-delivery	До́брий день! До́брий день! Як вас зва́ти? Мене́ зва́ти Марі́я. Ось, будь ла́ска. Ду́же дя́кую! Будь ла́ска. До поба́чення! До поба́чення!	computer-Achernar and computer-Puck		One take of the whole conversation. Every line is cut from it.
+conversation-lesson-09-loose-card	До́брий день! Мене́ зва́ти Ні́на. До́брий день! Мене́ зва́ти … Повторі́ть, будь ла́ска. Марі́я. Ду́же приє́мно! Це Ки́їв? Так. А хто це? Це мої́ дру́зі. Ду́же дя́кую! Будь ла́ска.	computer-Gacrux and computer-Achernar		One take of the whole conversation. Every line is cut from it.
+conversation-lesson-09-guest-book	До́брий день! Мене́ зва́ти Марі́я. Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Мене́ зва́ти Ні́на. Ду́же приє́мно! Це Ки́їв? Так, це Ки́їв. А хто це? Це моя́ ма́ма. Дя́кую! До поба́чення! До поба́чення!	computer-Achernar and computer-Gacrux		One take of the whole conversation. Every line is cut from it.

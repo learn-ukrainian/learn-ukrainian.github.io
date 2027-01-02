@@ -281,9 +281,10 @@ MISHEARD_SOUND = {
         "хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно",
     ),
     "928cb4f63fe4aad6e438bc1d5a6fe90d2e475fe2c7a761b814d0177859c8ad62": ("це борщ", "це боршть"),
+    "949388e67c709aba094c33de1521d62e38fb8b8c3ef4dfd3a23d37fe62e30513": ("це борщ", "це борть"),
     "7788cbe4986a55d9253ba0346517f49c97fb55af8b00f5e7ecd0d0f1bc7b1bd0": ("дуже приємно", "дуже приємна"),
 }
-# The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
+# The same for the files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
 # stands in the README table “Recordings the sure letter model mishears”.
 MISHEARD_SURE = {
     "a190e16d81bf44ef3d1b0848f9dbc18da155e735ba0a9a1034348e0f696bdb77": ("дуже приємно", "дуже приємна"),
@@ -778,7 +779,7 @@ def judge(
             if (fact.get("sha256"), word, i) not in MISHEARD_VOWEL:
                 doubtful.append(reason)
             elif notes is not None:
-                notes.append(f"{reason}, but the listener heard и")
+                notes.append(f"{reason}, but the course README proves the и")
     doubtful += [
         reason
         for printed, heard, reason in stress_doubts(text, fact)
