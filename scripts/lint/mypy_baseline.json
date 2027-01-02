@@ -10683,11 +10683,6 @@
       "message": "Dict entry 0 has incompatible type \"str\": \"str\"; expected \"str\": \"int\""
     },
     {
-      "path": "scripts/practice/euphony_stem_engine.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"generate_preposition_card\" has incompatible type \"object\"; expected \"dict[str, Any]\""
-    },
-    {
       "path": "scripts/practice/extract_textbook_error_corrections.py",
       "code": "index",
       "message": "Value of type \"Any | None\" is not indexable"
