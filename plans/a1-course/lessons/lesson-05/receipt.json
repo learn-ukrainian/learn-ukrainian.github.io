@@ -1,22 +1,15 @@
 {
  "links": {
   "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
-  "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav": { "status": 200 },
-  "https://commons.wikimedia.org/wiki/File:Uk-Марія.ogg": { "status": 200 },
-  "https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg": { "status": 200 },
-  "https://commons.wikimedia.org/wiki/File:Uk-жінка.ogg": { "status": 200 },
-  "https://commons.wikimedia.org/wiki/File:Uk-у.ogg": { "status": 200 },
   "https://creativecommons.org/licenses/by-sa/4.0/": { "status": 200 },
-  "https://creativecommons.org/licenses/by/3.0/us/": { "status": 200 },
   "https://honchar.org.ua/collections/detail/1128": { "status": 200 },
   "https://honchar.org.ua/collections/detail/2977": { "status": 200 },
   "https://www.ukrainianlessons.com/": { "status": 200 },
-  "https://www.ukrainianlessons.com/episode4/": { "status": 200 },
-  "https://www.ukrainianlessons.com/express-support-to-ukrainians/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-education/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-essential/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-food/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-language/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ph-legal/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-needs/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-places/": { "status": 200 },
   "https://www.ukrainianlessons.com/ukrainian-alphabet/": { "status": 200 },
@@ -28,11 +21,13 @@
   "https://www.youtube.com/watch?v=dIrGVcqPwqM": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Ж in Ukrainian" }
  },
  "ukrainian": {
-  "sha256": "89a12a5c1984872e445d1d593eccdfcc2dd7459b0c2a82bd31485f9c6590b91a",
+  "sha256": "c8064de66fc043160b926222ef0ba1508515b61252f59b62082bd7c6f40b0ab6",
   "words": {
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
    "будь": { "lemmas": [ "бути" ], "stress": [] },
    "вас": { "lemmas": [ "ви" ], "stress": [] },
+   "ви": { "lemmas": [ "ви" ], "stress": [] },
+   "де": { "lemmas": [ "де" ], "stress": [] },
    "день": { "lemmas": [ "день" ], "stress": [] },
    "до": { "lemmas": [ "до" ], "stress": [] },
    "добрий": { "lemmas": [ "добрий", "добрити" ], "stress": [ "до́брий", "добри́й" ] },
@@ -41,6 +36,7 @@
    "дуже": { "lemmas": [ "дуже", "дужий" ], "stress": [ "ду́же" ] },
    "дякувати": { "lemmas": [ "дякувати" ], "stress": [ "дя́кувати", "дякува́ти" ] },
    "дякую": { "lemmas": [ "дякувати" ], "stress": [ "дя́кую", "дяку́ю" ] },
+   "живете": { "lemmas": [ "жити" ], "stress": [ "живете́" ] },
    "живу": { "lemmas": [ "живий", "жити" ], "stress": [ "живу́" ] },
    "жити": { "lemmas": [ "жити" ], "stress": [ "жи́ти" ] },
    "журнал": { "lemmas": [ "журнал" ], "stress": [ "журна́л" ] },
@@ -51,16 +47,19 @@
    "ласка": { "lemmas": [ "ласка" ], "stress": [ "ла́ска" ] },
    "марія": { "lemmas": [ "Марія" ], "stress": [ "марі́я" ], "name": "always" },
    "мене": { "lemmas": [ "Мен", "я" ], "stress": [ "ме́не", "мене́" ], "name": "perhaps" },
+   "ось": { "lemmas": [ "ось" ], "stress": [] },
    "побачення": { "lemmas": [ "побачення" ], "stress": [ "поба́чення" ] },
    "повторити": { "lemmas": [ "повторити" ], "stress": [ "повтори́ти" ] },
    "повторіть": { "lemmas": [ "повторити" ], "stress": [ "повторі́ть" ] },
    "подруга": { "lemmas": [ "подруга" ], "stress": [ "по́друга" ] },
+   "приємно": { "lemmas": [ "приємно" ], "stress": [ "приє́мно" ] },
    "село": { "lemmas": [ "село" ], "stress": [ "село́" ] },
    "україна": { "lemmas": [ "Україна", "україна" ], "stress": [ "украї́на" ], "name": "perhaps" },
    "хліб": { "lemmas": [ "хліб" ], "stress": [] },
    "чоловік": { "lemmas": [ "чоловік" ], "stress": [ "чолові́к" ] },
    "школа": { "lemmas": [ "Школа", "школа" ], "stress": [ "шко́ла" ], "name": "perhaps" },
    "як": { "lemmas": [ "як" ], "stress": [] },
+   "ірина": { "lemmas": [ "Ірин", "Ірина" ], "stress": [ "іри́на" ], "name": "always" },
    "їжа": { "lemmas": [ "їжа" ], "stress": [ "ї́жа" ] }
   },
   "russianisms": [],
@@ -68,41 +67,190 @@
   "right": []
  },
  "sound": {
-  "/audio/a1/lesson-01/dobryi-den.mp3": { "text": "До́брий день!", "sha256": "c00b70d51a29c44ff72b3aaba14ca3c8611eb002045e1992f2e71f86c3d9fb1c", "seconds": 0.99, "wait": 0.06, "loudness": -17.8, "edge": -72.3, "fall_ms": 130, "rest_ms": 70, "word": "До́брий день!", "said": "добрий день", "instead": "добрій день", "by": -7.9, "away": 0.0, "vowels": [ [ 4, 3.85, 13.99 ] ], "stress": [ [ 1, 4, -24.0 ] ] },
-  "/audio/a1/lesson-01/kyiv.mp3": { "text": "Ки́їв", "sha256": "6273cc8f452c33811b1bfcb62ee9826d76062232139d15ed8f391b896f17c8f7", "seconds": 0.58, "wait": 0.05, "loudness": -19.2, "edge": -57.1, "fall_ms": 110, "rest_ms": 70, "word": "Ки́їв", "said": "київ", "instead": "киї", "by": -8.7, "away": 0.0, "vowels": [ [ 1, 3.51, 13.29 ] ], "stress": [ [ 1, 2, 13.8 ] ], "listened": true, "listener": "project owner" },
-  "/audio/a1/lesson-01/mene-zvaty.mp3": { "text": "Мене́ зва́ти …", "sha256": "8f8dc22b91c33c24dd2654dfe382f504af8c0759cad6b29c42bc6298243a6702", "seconds": 1.28, "wait": 0.07, "loudness": -17.8, "edge": -72.7, "fall_ms": 90, "rest_ms": 70, "word": "Мене́ зва́ти …", "said": "мене звати", "instead": "мене зват", "by": -7.1, "away": 0.0, "vowels": [ [ 9, 4.85, 12.67 ] ], "stress": [ [ 3, 1, -22.3 ], [ 7, 9, -29.5 ] ] },
-  "/audio/a1/lesson-01/vowel-u.mp3": { "text": "у", "sha256": "42bed9a4c8c7b98b8f57994914c4af642cbda9de9a714ab5678d5437b2dcc12c", "seconds": 0.72, "wait": 0.07, "loudness": -18.1, "edge": -55.5, "fall_ms": 230, "rest_ms": 30, "word": "у", "said": "у", "instead": "у", "by": 0.0, "away": 0.0, "vowels": [], "stress": [] },
-  "/audio/a1/lesson-01/yak-vas-zvaty.mp3": { "text": "Як вас зва́ти?", "sha256": "a63fa7e6f389fa0e67635495821f09ca9243dc1059c98327be5fdccc74a921f4", "seconds": 1.33, "wait": 0.07, "loudness": -18.3, "edge": -81.5, "fall_ms": 80, "rest_ms": 90, "word": "Як вас зва́ти?", "said": "як вас звати", "instead": "як вась звати", "by": -6.0, "away": 0.0, "vowels": [ [ 11, 4.94, 12.52 ] ], "stress": [ [ 9, 11, -33.0 ] ] },
-  "/audio/a1/lesson-01/zhurnal.mp3": { "text": "журна́л", "sha256": "edbdc08aa8cacf76be5d4a13a2f310de2c9b110cdd7f5a6a9cfa6c4143e2eea9", "seconds": 1.08, "wait": 0.07, "loudness": -17.6, "edge": -46.3, "fall_ms": 230, "rest_ms": 20, "word": "журна́л", "said": "журнал", "instead": "журналь", "by": -8.2, "away": 0.0, "vowels": [], "stress": [ [ 4, 1, -37.5 ] ] },
-  "/audio/a1/lesson-05/cholovik.mp3": { "text": "чолові́к", "sha256": "98dc9cfb40b961858beab373aa1d69a5dbbd6f33d76f54814f17abc3215a870f", "seconds": 0.87, "wait": 0.09, "loudness": -19.5, "edge": -165.4, "fall_ms": 240, "rest_ms": 40, "word": "чолові́к", "said": "чоловік", "instead": "чолавік", "by": -8.5, "away": 0.0, "vowels": [ [ 5, 3.35, 14.48 ] ], "stress": [ [ 5, 1, -24.6 ] ] },
-  "/audio/a1/lesson-05/diakuiu.mp3": { "text": "Дя́кую!", "sha256": "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b", "seconds": 0.75, "wait": 0.07, "loudness": -18.4, "edge": -74.5, "fall_ms": 80, "rest_ms": 80, "word": "Дя́кую!", "said": "дякую", "instead": "якую", "by": -8.1, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, 24.5 ] ], "listened": true, "listener": "project owner" },
-  "/audio/a1/lesson-05/druh.mp3": { "text": "друг", "sha256": "15be3045c136fb7142a574c2c78d6bc0b165963f1eb66c1c7d896422055aa7f5", "seconds": 0.93, "wait": 0.09, "loudness": -19.4, "edge": -166.6, "fall_ms": 60, "rest_ms": 110, "word": "друг", "said": "друг", "instead": "друх", "by": -5.1, "away": 0.0, "vowels": [], "stress": [] },
-  "/audio/a1/lesson-05/druzi-line.mp3": { "text": "Андрі́й і Марі́я — дру́зі.", "sha256": "4b462983bbb9c8b3ef279379b3df6c9ac98b0ccb6545147226cfe03325523ff5", "seconds": 2.57, "wait": 0.03, "loudness": -19.9, "edge": -59.1, "fall_ms": 130, "rest_ms": 170, "word": "Андрі́й і Марі́я — дру́зі.", "said": "андрій і марія друзі", "instead": "андрій і морія друзі", "by": -7.9, "away": 0.0, "vowels": [ [ 4, 2.64, 15.54 ], [ 7, 3.37, 15.9 ], [ 12, 2.99, 15.71 ], [ 19, 2.89, 15.36 ] ], "stress": [ [ 4, 0, -26.8 ], [ 12, 13, -23.5 ], [ 17, 19, -25.6 ] ] },
-  "/audio/a1/lesson-05/druzi.mp3": { "text": "дру́зі", "sha256": "ce1f7e1c74a008275b7b3242f76970a8add10b418405f27677dd82eaa29b1023", "seconds": 0.83, "wait": 0.09, "loudness": -19.5, "edge": -168.1, "fall_ms": 60, "rest_ms": 80, "word": "дру́зі", "said": "друзі", "instead": "друсі", "by": -9.2, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -31.6 ] ] },
-  "/audio/a1/lesson-05/duzhe.mp3": { "text": "ду́же", "sha256": "d1e6007934fb816bccf6cea591e7e1cd9c9cd362cad45cf481134e02cb5c77e0", "seconds": 0.49, "wait": 0.09, "loudness": -19.2, "edge": -165.7, "fall_ms": 50, "rest_ms": 20, "word": "ду́же", "said": "дуже", "instead": "душе", "by": -6.3, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -23.5 ] ] },
-  "/audio/a1/lesson-05/editor-diakuiu.mp3": { "text": "Дя́кую!", "sha256": "b252d6cb76b1a1995f245f6bb4d06ff43ed51244e31f4008d70b1223502c48b4", "seconds": 1.08, "wait": 0.08, "loudness": -19.9, "edge": -59.4, "fall_ms": 70, "rest_ms": 180, "word": "Дя́кую!", "said": "дякую", "instead": "дяку", "by": -10.1, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, 25.6 ] ] },
-  "/audio/a1/lesson-05/editor-dobryi-den.mp3": { "text": "До́брий день!", "sha256": "074cff09e4a47d14caeec2692aa02ac153ada9a5f8a9b7dda81c273adc8afcd4", "seconds": 1.16, "wait": 0.08, "loudness": -19.9, "edge": -55.6, "fall_ms": 40, "rest_ms": 190, "word": "До́брий день!", "said": "добрий день", "instead": "добрій день", "by": -8.3, "away": 0.0, "vowels": [ [ 4, 3.68, 14.7 ] ], "stress": [ [ 1, 4, -27.2 ] ] },
-  "/audio/a1/lesson-05/editor-goodbye.mp3": { "text": "До поба́чення!", "sha256": "9016a9eb4068b62eeb0290dc010dd964e81ac444954334af960e00b35c565884", "seconds": 1.09, "wait": 0.08, "loudness": -19.9, "edge": -63.9, "fall_ms": 100, "rest_ms": 180, "word": "До поба́чення!", "said": "до побачення", "instead": "до бобачення", "by": -9.0, "away": 0.0, "vowels": [], "stress": [ [ 6, 8, -30.7 ] ] },
-  "/audio/a1/lesson-05/editor-welcome.mp3": { "text": "Будь ла́ска.", "sha256": "3961e81eb76b3f75d0527d098888a20ed586fba980b253af327c4a6bd9df8d8a", "seconds": 1.04, "wait": 0.09, "loudness": -20.1, "edge": -61.0, "fall_ms": 50, "rest_ms": 190, "word": "Будь ла́ска.", "said": "будь ласка", "instead": "будь ласк", "by": -5.8, "away": 0.0, "vowels": [], "stress": [ [ 6, 9, -30.4 ] ] },
-  "/audio/a1/lesson-05/editor-yak-vas-zvaty.mp3": { "text": "Як вас зва́ти?", "sha256": "034aaee73fa1dfca850fa419b537bc37a35e63e168957828c1d191b9f9200c60", "seconds": 1.23, "wait": 0.08, "loudness": -20.2, "edge": -57.8, "fall_ms": 70, "rest_ms": 180, "word": "Як вас зва́ти?", "said": "як вас звати", "instead": "як ваз звати", "by": -7.8, "away": 0.0, "vowels": [ [ 11, 4.2, 14.44 ] ], "stress": [ [ 9, 11, -32.9 ] ] },
-  "/audio/a1/lesson-05/goodbye.mp3": { "text": "До поба́чення!", "sha256": "a602c6c7badb67458763fa1f1ef0577e7b8336219a5bd3eec0b47bebf2d25a26", "seconds": 1.1, "wait": 0.09, "loudness": -19.5, "edge": -167.7, "fall_ms": 50, "rest_ms": 100, "word": "До поба́чення!", "said": "до побачення", "instead": "до попачення", "by": -8.0, "away": 0.0, "vowels": [], "stress": [ [ 6, 11, -31.8 ] ] },
-  "/audio/a1/lesson-05/khlib.mp3": { "text": "хліб", "sha256": "92b2ae3a9ebcf4d6e2211f647de36789cf8af92de475814f5d5ce0780e15483f", "seconds": 0.71, "wait": 0.08, "loudness": -19.4, "edge": -166.6, "fall_ms": 40, "rest_ms": 60, "word": "хліб", "said": "хліб", "instead": "хліп", "by": -4.3, "away": 0.0, "vowels": [ [ 2, 3.27, 14.8 ] ], "stress": [] },
-  "/audio/a1/lesson-05/mariia-city.mp3": { "text": "Я живу́ в Ки́єві.", "sha256": "4a1968d1d305bb908a257cde78094eef5815ba7eb242f67025cf3035e3ef26ec", "seconds": 1.58, "wait": 0.08, "loudness": -19.9, "edge": -74.9, "fall_ms": 60, "rest_ms": 200, "word": "Я живу́ в Ки́єві.", "said": "я живу в києві", "instead": "я живу в кієві", "by": -9.0, "away": 0.0, "vowels": [ [ 3, 3.8, 12.9 ], [ 10, 3.83, 15.67 ], [ 13, 3.74, 15.68 ] ], "stress": [ [ 5, 3, -32.2 ], [ 10, 11, -22.8 ] ] },
-  "/audio/a1/lesson-05/mariia-repeat.mp3": { "text": "Повторі́ть, будь ла́ска.", "sha256": "986989f2b185a5c59e11fa5f304fea6662215f0d191856abb82e9604053ec362", "seconds": 1.49, "wait": 0.08, "loudness": -19.9, "edge": -53.2, "fall_ms": 90, "rest_ms": 190, "word": "Повторі́ть, будь ла́ска.", "said": "повторіть будь ласка", "instead": "повторить будь ласка", "by": -6.0, "away": 0.0, "vowels": [ [ 6, 3.16, 15.88 ] ], "stress": [ [ 6, 4, -14.5 ], [ 16, 19, -22.4 ] ] },
-  "/audio/a1/lesson-05/mariia-thanks.mp3": { "text": "Ду́же дя́кую!", "sha256": "778a38e312f4b921ae8e20cf66e30570081c8a04fdbf5e3e827823ea6501f165", "seconds": 1.52, "wait": 0.08, "loudness": -19.9, "edge": -57.6, "fall_ms": 70, "rest_ms": 160, "word": "Ду́же дя́кую!", "said": "дуже дякую", "instead": "уже дякую", "by": -5.7, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -32.4 ], [ 6, 8, 26.8 ] ] },
-  "/audio/a1/lesson-05/mariia.mp3": { "text": "Марі́я", "sha256": "9550f5b66a2d49ddeefd4d525b5929b7311c5033c811225fbac607a3798fcd14", "seconds": 1.41, "wait": 0.07, "loudness": -19.4, "edge": -166.2, "fall_ms": 270, "rest_ms": 20, "word": "Марі́я", "said": "марія", "instead": "морія", "by": -1.1, "away": 0.0, "vowels": [ [ 3, 1.97, 13.37 ] ], "stress": [ [ 3, 4, -21.3 ] ] },
-  "/audio/a1/lesson-05/mene-zvaty-mariia.mp3": { "text": "Мене́ зва́ти Марі́я.", "sha256": "550c7f1e2ce1f26a7a762c8281e23da525ea35e4c9d13a36b450b885c3210bed", "seconds": 2.52, "wait": 0.09, "loudness": -19.9, "edge": -68.2, "fall_ms": 100, "rest_ms": 180, "word": "Мене́ зва́ти Марі́я.", "said": "мене звати марія", "instead": "мене звади марія", "by": -7.4, "away": 0.0, "vowels": [ [ 9, 4.3, 14.09 ], [ 14, 3.78, 15.63 ] ], "stress": [ [ 3, 1, -25.5 ], [ 7, 9, -20.6 ], [ 14, 12, -19.3 ] ] },
-  "/audio/a1/lesson-05/podruha.mp3": { "text": "по́друга", "sha256": "ffc3fbe6e6cdb802afd04ec647bc4f72e12f6c29e83c5e63b5071f6f8831ae86", "seconds": 0.87, "wait": 0.09, "loudness": -19.4, "edge": -170.6, "fall_ms": 70, "rest_ms": 80, "word": "по́друга", "said": "подруга", "instead": "бодруга", "by": -6.3, "away": 0.0, "vowels": [], "stress": [ [ 1, 6, -27.7 ] ] },
-  "/audio/a1/lesson-05/povtoryty.mp3": { "text": "повтори́ти", "sha256": "c9eda9e15a05e35d70f32fc43cbb06a7c6439e1c7622db5f59453c8908c68358", "seconds": 1.09, "wait": 0.09, "loudness": -19.5, "edge": -167.1, "fall_ms": 50, "rest_ms": 90, "word": "повтори́ти", "said": "повторити", "instead": "бовторити", "by": -8.2, "away": 0.0, "vowels": [ [ 6, 3.94, 12.98 ], [ 8, 4.85, 13.0 ] ], "stress": [ [ 6, 4, -15.5 ] ] },
-  "/audio/a1/lesson-05/selo.mp3": { "text": "село́", "sha256": "4fc664bf777c7b62f4322f052d35d698a6fe5415989d2ac1dbfea53a79ad8fab", "seconds": 0.68, "wait": 0.09, "loudness": -19.6, "edge": -166.2, "fall_ms": 100, "rest_ms": 10, "word": "село́", "said": "село", "instead": "сел", "by": -8.1, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -32.7 ] ] },
-  "/audio/a1/lesson-05/shkola.mp3": { "text": "шко́ла", "sha256": "5610e29bd3d7eb50fd6e28aaa6020448bcffe204946f3c6c935bf4f957850828", "seconds": 0.87, "wait": 0.08, "loudness": -19.5, "edge": -166.5, "fall_ms": 170, "rest_ms": 0, "word": "шко́ла", "said": "школа", "instead": "школо", "by": -6.2, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -25.0 ] ] },
-  "/audio/a1/lesson-05/thanks.mp3": { "text": "Ду́же дя́кую!", "sha256": "976c5e41883ccbdc7a26651d1cd3092a9a844ae7dad4b1242a4fa66c0bef6808", "seconds": 1.25, "wait": 0.09, "loudness": -19.4, "edge": -167.6, "fall_ms": 70, "rest_ms": 80, "word": "Ду́же дя́кую!", "said": "дуже дякую", "instead": "душе дякую", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -34.1 ], [ 6, 8, 22.6 ] ] },
-  "/audio/a1/lesson-05/ukraina.mp3": { "text": "Украї́на", "sha256": "e7f6021ca465d5d4d9fa58c734462edf484573d1d756cb05a084744ca8d07dc4", "seconds": 0.91, "wait": 0.09, "loudness": -19.4, "edge": -166.9, "fall_ms": 70, "rest_ms": 20, "word": "Украї́на", "said": "україна", "instead": "україн", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 4, 3, -24.3 ] ] },
-  "/audio/a1/lesson-05/welcome.mp3": { "text": "Будь ла́ска.", "sha256": "19d2d64d849e12d7d9f835e407fc51cdabb19f1374cb653a6d2dc629966f2aff", "seconds": 0.96, "wait": 0.09, "loudness": -19.7, "edge": -166.3, "fall_ms": 90, "rest_ms": 60, "word": "Будь ла́ска.", "said": "будь ласка", "instead": "пудь ласка", "by": -5.9, "away": 0.0, "vowels": [], "stress": [ [ 6, 9, -31.8 ] ] },
-  "/audio/a1/lesson-05/yizha.mp3": { "text": "ї́жа", "sha256": "68065de3bce3dc09ab372d537ca2489fa48a695224833a673e4115954698efbd", "seconds": 0.84, "wait": 0.09, "loudness": -19.5, "edge": -166.4, "fall_ms": 130, "rest_ms": 40, "word": "ї́жа", "said": "їжа", "instead": "їша", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 0, 2, -29.1 ] ] },
-  "/audio/a1/lesson-05/zhinka.mp3": { "text": "жі́нка", "sha256": "389ee85a00691362f9c9e7b53efede19207f152dc2a6d7842bcd95b8e47c8e2d", "seconds": 1.1, "wait": 0.09, "loudness": -19.4, "edge": -166.2, "fall_ms": 150, "rest_ms": 20, "word": "жі́нка", "said": "жінка", "instead": "жінк", "by": -6.6, "away": 0.0, "vowels": [ [ 1, 3.12, 14.95 ] ], "stress": [ [ 1, 4, -34.0 ] ] },
-  "/audio/a1/lesson-05/zhyvu.mp3": { "text": "живу́", "sha256": "181bc677704a5b28ba7dbf5beb1d50e9ba24e7fac3b7c38c1546529f4ee60e0b", "seconds": 0.76, "wait": 0.05, "loudness": -19.1, "edge": -165.0, "fall_ms": 50, "rest_ms": 30, "word": "живу́", "said": "живу", "instead": "жіву", "by": -9.0, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -31.0 ] ] }
+  "/audio/a1/lesson-01/dobryi-den.mp3": { "text": "До́брий день!", "sha256": "c00b70d51a29c44ff72b3aaba14ca3c8611eb002045e1992f2e71f86c3d9fb1c", "seconds": 0.99, "wait": 0.06, "loudness": -17.8, "edge": -72.3, "fall_ms": 130, "rest_ms": 70, "word": "До́брий день!", "said": "добрий день", "instead": "добрій день", "by": -7.9, "away": 0.0, "vowels": [ [ 4, 3.85, 13.99 ] ], "stress": [ [ 1, 4, -24.0 ] ], "gap_ms": 0 },
+  "/audio/a1/lesson-01/duzhe-pryiemno.mp3": { "text": "Ду́же приє́мно!", "sha256": "84478ab5321ff162c79be2332978218d9293afee0c547e48f5e5016cd9997458", "gap_ms": 0, "seconds": 1.17, "wait": 0.06, "loudness": -17.7, "edge": -77.0, "fall_ms": 70, "rest_ms": 100, "word": "Ду́же приє́мно!", "said": "дуже приємно", "instead": "дуже приємна", "by": -4.4, "away": 0.0, "vowels": [ [ 7, 4.41, 14.95 ] ], "stress": [ [ 1, 3, -31.3 ], [ 8, 7, -25.5 ] ] },
+  "/audio/a1/lesson-01/mene-zvaty.mp3": { "text": "Мене́ зва́ти …", "sha256": "8f8dc22b91c33c24dd2654dfe382f504af8c0759cad6b29c42bc6298243a6702", "seconds": 1.28, "wait": 0.07, "loudness": -17.8, "edge": -72.7, "fall_ms": 90, "rest_ms": 70, "word": "Мене́ зва́ти …", "said": "мене звати", "instead": "мене зват", "by": -7.1, "away": 0.0, "vowels": [ [ 9, 4.85, 12.67 ] ], "stress": [ [ 3, 1, -22.3 ], [ 7, 9, -29.5 ] ], "gap_ms": 0 },
+  "/audio/a1/lesson-01/shkola.mp3": { "text": "шко́ла", "sha256": "1e87db2c5a849f33976bdeb3253085deb0c034470155c4e76301fdeb6e63f29f", "gap_ms": 0, "seconds": 0.67, "wait": 0.05, "loudness": -18.1, "edge": -50.9, "fall_ms": 70, "rest_ms": 10, "word": "шко́ла", "said": "школа", "instead": "школо", "by": -5.8, "away": 0.0, "vowels": [ [ 2, 5.22, 14.86 ], [ 4, 6.07, 15.78 ] ], "stress": [ [ 2, 4, -25.4 ] ] },
+  "/audio/a1/lesson-01/yak-vas-zvaty.mp3": { "text": "Як вас зва́ти?", "sha256": "a63fa7e6f389fa0e67635495821f09ca9243dc1059c98327be5fdccc74a921f4", "seconds": 1.33, "wait": 0.07, "loudness": -18.3, "edge": -81.5, "fall_ms": 80, "rest_ms": 90, "word": "Як вас зва́ти?", "said": "як вас звати", "instead": "як вась звати", "by": -6.0, "away": 0.0, "vowels": [ [ 11, 4.94, 12.52 ] ], "stress": [ [ 9, 11, -33.0 ] ], "gap_ms": 0 },
+  "/audio/a1/lesson-02/diakuiu.mp3": { "text": "Дя́кую!", "sha256": "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b", "gap_ms": 0, "seconds": 0.75, "wait": 0.07, "loudness": -18.4, "edge": -74.5, "fall_ms": 80, "rest_ms": 80, "word": "Дя́кую!", "said": "дякую", "instead": "якую", "by": -8.1, "away": 0.0, "vowels": [ [ 3, 4.74, 11.63 ], [ 4, 4.76, 11.54 ] ], "stress": [ [ 1, 3, 24.5 ] ] },
+  "/audio/a1/lesson-02/selo.mp3": { "text": "село́.", "sha256": "8157abc2de906201f84144c42cf5259841040207820a6d6d3979d14eb94ff542", "gap_ms": 0, "seconds": 0.6, "wait": 0.07, "loudness": -18.6, "edge": -54.2, "fall_ms": 80, "rest_ms": 20, "word": "село́.", "said": "село", "instead": "сел", "by": -8.5, "away": 0.0, "vowels": [ [ 1, 5.06, 11.31 ], [ 3, 5.08, 15.57 ] ], "stress": [ [ 3, 1, -33.0 ] ] },
+  "/audio/a1/lesson-04/do-pobachennia.mp3": { "text": "До поба́чення!", "sha256": "09ff878f0355108071105bd82a5db320deed8f9eda8baf54c47482dcc762392c", "gap_ms": 0, "seconds": 1.05, "wait": 0.09, "loudness": -18.5, "edge": -168.4, "fall_ms": 50, "rest_ms": 70, "word": "До поба́чення!", "said": "до побачення", "instead": "до попачення", "by": -8.0, "away": 0.0, "vowels": [], "stress": [ [ 6, 11, -31.4 ] ] },
+  "/audio/a1/lesson-04/druh.mp3": { "text": "друг", "sha256": "261d7054ec06a579432cc504adddbc404f6e29d3c1f5750cf580f8acfb11ae2e", "gap_ms": 0, "seconds": 0.92, "wait": 0.07, "loudness": -18.4, "edge": -167.6, "fall_ms": 60, "rest_ms": 110, "word": "друг", "said": "друг", "instead": "друх", "by": -5.0, "away": 0.0, "vowels": [ [ 2, 3.2, 14.88 ] ], "stress": [] },
+  "/audio/a1/lesson-04/druzi.mp3": { "text": "дру́зі", "sha256": "9df85da57876dc4804f11c492db525a097633491fc26c5ddabfb1ec0e5b5b839", "gap_ms": 0, "seconds": 0.84, "wait": 0.09, "loudness": -18.5, "edge": -169.1, "fall_ms": 60, "rest_ms": 80, "word": "дру́зі", "said": "друзі", "instead": "друсі", "by": -9.2, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -31.4 ] ] },
+  "/audio/a1/lesson-04/khlib.mp3": { "text": "хліб", "sha256": "204ac4d7df854d614c1ec2ecc9ce8ce02de7c388e493be6163c694bfd1c85bce", "gap_ms": 0, "seconds": 0.71, "wait": 0.1, "loudness": -18.5, "edge": -167.4, "fall_ms": 40, "rest_ms": 50, "word": "хліб", "said": "хліб", "instead": "хліп", "by": -4.4, "away": 0.0, "vowels": [ [ 2, 3.36, 14.77 ] ], "stress": [] },
+  "/audio/a1/lesson-04/podruha.mp3": { "text": "по́друга", "sha256": "6019bf076c91da58bc87b64b1d7ee48b5446afaa86a87eed112ccd05131a7783", "gap_ms": 0, "seconds": 0.87, "wait": 0.08, "loudness": -18.4, "edge": -171.6, "fall_ms": 70, "rest_ms": 80, "word": "по́друга", "said": "подрога", "instead": "бодруга", "by": -6.5, "away": 0.02, "vowels": [ [ 1, 4.56, 15.18 ], [ 4, 3.83, 14.22 ], [ 6, 3.63, 14.62 ] ], "stress": [ [ 1, 6, -29.5 ] ] },
+  "/audio/a1/lesson-05/andrii-i-mariia.mp3": { "text": "Андрі́й і Марі́я — дру́зі.", "sha256": "cd42c9247f4c3c84eebd43585bda751f65eb07f2180c1dd491b47bc0543c6147", "gap_ms": 0, "seconds": 3.42, "wait": 0.06, "loudness": -19.1, "edge": -71.1, "fall_ms": 50, "rest_ms": 180, "word": "Андрі́й і Марі́я — дру́зі.", "said": "андрій і марія друзі", "instead": "андрій и марія друзі", "by": -8.2, "away": 0.0, "vowels": [ [ 4, 2.7, 15.95 ], [ 7, 3.35, 15.94 ], [ 12, 3.74, 16.22 ], [ 19, 4.17, 15.19 ] ], "stress": [ [ 4, 0, -20.6 ], [ 12, 13, -22.8 ], [ 17, 19, -27.6 ] ] },
+  "/audio/a1/lesson-05/andrii.mp3": { "text": "Андрі́й", "sha256": "e57b631a3522809aeae86869eb4681a78a38b695d3c8c37927594144d6c4fc09", "gap_ms": 0, "seconds": 1.18, "wait": 0.06, "loudness": -19.4, "edge": -49.0, "fall_ms": 200, "rest_ms": 150, "word": "Андрі́й", "said": "андрій", "instead": "ндрій", "by": -7.3, "away": 0.0, "vowels": [ [ 4, 3.25, 15.68 ] ], "stress": [ [ 4, 0, -19.1 ] ] },
+  "/audio/a1/lesson-05/cholovik.mp3": { "text": "чолові́к", "sha256": "98dc9cfb40b961858beab373aa1d69a5dbbd6f33d76f54814f17abc3215a870f", "seconds": 0.87, "wait": 0.09, "loudness": -19.5, "edge": -165.4, "fall_ms": 240, "rest_ms": 40, "word": "чолові́к", "said": "чоловік", "instead": "чолавік", "by": -8.5, "away": 0.0, "vowels": [ [ 5, 3.35, 14.48 ] ], "stress": [ [ 5, 1, -24.6 ] ], "gap_ms": 0 },
+  "/audio/a1/lesson-05/conversation-lesson-05-iryna.mp3": {
+   "text": "До́брий день! До́брий день! Мене́ зва́ти Іри́на. Як вас зва́ти? Мене́ зва́ти Марі́я. Ду́же приє́мно!",
+   "sha256": "325357bc90f6a2abb0fa1741e050923492a0bf170b4a1ed9b07a311f1274516a",
+   "gap_ms": 470,
+   "seconds": 9.5,
+   "wait": 0.07,
+   "loudness": -19.5,
+   "edge": -58.4,
+   "fall_ms": 50,
+   "rest_ms": 90,
+   "word": "До́брий день! До́брий день! Мене́ зва́ти Іри́на. Як вас зва́ти? Мене́ зва́ти Марі́я. Ду́же приє́мно!",
+   "said": "добрий день добрий день мене звати ірина як вассвати мене звати марія дуже приємно",
+   "instead": "добрий день добрий день мене звати ірина як вас звати мене звати марія дуже приємна",
+   "by": -2.0,
+   "away": 0.06,
+   "vowels": [
+    [
+     4,
+     3.84,
+     14.31
+    ],
+    [
+     16,
+     3.69,
+     14.54
+    ],
+    [
+     33,
+     3.93,
+     14.96
+    ],
+    [
+     35,
+     3.89,
+     14.83
+    ],
+    [
+     37,
+     3.61,
+     14.29
+    ],
+    [
+     52,
+     4.79,
+     14.13
+    ],
+    [
+     63,
+     4.32,
+     13.06
+    ],
+    [
+     68,
+     3.59,
+     15.6
+    ],
+    [
+     78,
+     3.51,
+     15.34
+    ]
+   ],
+   "stress": [
+    [
+     1,
+     4,
+     -24.6
+    ],
+    [
+     13,
+     16,
+     -18.5
+    ],
+    [
+     27,
+     25,
+     -26.2
+    ],
+    [
+     31,
+     33,
+     -22.4
+    ],
+    [
+     37,
+     39,
+     -8.9
+    ],
+    [
+     50,
+     52,
+     -6.2
+    ],
+    [
+     57,
+     55,
+     -27.2
+    ],
+    [
+     61,
+     63,
+     -20.5
+    ],
+    [
+     68,
+     69,
+     -16.8
+    ],
+    [
+     72,
+     74,
+     -25.0
+    ],
+    [
+     79,
+     78,
+     -24.7
+    ]
+   ],
+   "raw_pauses": {
+    "raw_sha256": "b350a2220a87b07600bc9afe51f70942cde87fc559830097f434c08a7278697b",
+    "trim_ms": 120,
+    "pauses": [
+     { "start_ms": 1120, "length_ms": 500, "cut_ms": 1360 },
+     { "start_ms": 2550, "length_ms": 490, "cut_ms": 2765 },
+     { "start_ms": 5760, "length_ms": 480, "cut_ms": 5975 },
+     { "start_ms": 7740, "length_ms": 480, "cut_ms": 7930 }
+    ]
+   }
+  },
+  "/audio/a1/lesson-05/conversation-lesson-05-magazine.mp3": { "text": "До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення!", "sha256": "b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f", "gap_ms": 0, "seconds": 13.96, "wait": 0.11, "loudness": -19.6, "edge": -63.8, "fall_ms": 130, "rest_ms": 40, "word": "До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення!", "said": "добрий день к вс звти добрй день повторіть будь ласка як вас зват мене звати марія де ви живете я живу в києві дякую ось жорнал ужей дякую до побачення до побачення", "instead": "добрий день як вас звати добрій день повторіть будь ласка як вас звати мене звати марія де ви живете я живу в києві дякую ось журнал дуже дякую до побачення до побачення", "by": -0.4, "away": 0.29, "vowels": [ [ 4, 4.01, 13.38 ], [ 23, 5.34, 13.79 ], [ 29, 4.32, 13.49 ], [ 43, 3.4, 15.09 ], [ 69, 5.09, 13.74 ], [ 80, 4.8, 12.78 ], [ 85, 3.18, 15.41 ], [ 92, 4.25, 12.2 ], [ 95, 4.55, 12.02 ], [ 104, 3.6, 12.04 ], [ 111, 3.26, 15.25 ], [ 114, 3.76, 15.05 ] ], "stress": [ [ 1, 4, -20.8 ], [ 21, 23, -19.5 ], [ 26, 29, -20.2 ], [ 43, 41, -14.0 ], [ 53, 56, -21.1 ], [ 67, 69, -20.1 ], [ 74, 72, -22.1 ], [ 78, 80, -18.5 ], [ 85, 83, -18.2 ], [ 99, 97, 4.0 ], [ 106, 104, -22.7 ], [ 111, 114, -20.3 ], [ 117, 119, 17.9 ], [ 130, 127, -28.7 ], [ 134, 136, -25.4 ], [ 139, 141, 18.1 ], [ 150, 155, -25.1 ], [ 163, 168, -25.2 ] ] },
+  "/audio/a1/lesson-05/diakuvaty.mp3": { "text": "дя́кувати", "sha256": "7a6d04e2dbc9c86d81aa7ad848938d2c272993c6e73b2fc7854e977eaf19fa6c", "gap_ms": 0, "seconds": 1.13, "wait": 0.06, "loudness": -17.8, "edge": -57.3, "fall_ms": 90, "rest_ms": 180, "word": "дя́кувати", "said": "дякувати", "instead": "якувати", "by": -6.4, "away": 0.0, "vowels": [ [ 1, 6.31, 13.09 ], [ 3, 4.21, 14.03 ], [ 5, 6.21, 15.76 ], [ 7, 4.74, 14.32 ] ], "stress": [ [ 1, 5, 20.0 ] ] },
+  "/audio/a1/lesson-05/duzhe.mp3": { "text": "ду́же", "sha256": "553212e4eae108fb460ddb413c3d0f5542d2a8244cc376a3435ed8d6d75620b4", "gap_ms": 0, "seconds": 1.04, "wait": 0.06, "loudness": -19.5, "edge": -75.2, "fall_ms": 50, "rest_ms": 200, "word": "ду́же", "said": "дуже", "instead": "душе", "by": -7.5, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -26.8 ] ] },
+  "/audio/a1/lesson-05/editor-copy.mp3": { "text": "Ось, будь ла́ска.", "sha256": "98bb1ff51a7d77eb79790ac64087b3d7044e1089ba81e383b5d4779814d05d31", "gap_ms": 0, "seconds": 1.06, "wait": 0.06, "loudness": -19.1, "edge": -50.5, "fall_ms": 40, "rest_ms": 190, "word": "Ось, будь ла́ска.", "said": "ось будь ласка", "instead": "ось будь ласк", "by": -7.6, "away": 0.0, "vowels": [], "stress": [ [ 10, 13, -30.8 ] ] },
+  "/audio/a1/lesson-05/iryna-editor-hello.mp3": { "text": "До́брий день!", "sha256": "9c6896df9425df35fcbe8733679205ce6829ea0c823efff5a4f6a9115a3d41cc", "gap_ms": 0, "seconds": 1.06, "wait": 0.06, "loudness": -20.2, "edge": -55.6, "fall_ms": 70, "rest_ms": 110, "word": "До́брий день!", "said": "добрий день", "instead": "добрій день", "by": -7.7, "away": 0.0, "vowels": [ [ 4, 3.9, 14.22 ] ], "stress": [ [ 1, 4, -29.8 ] ] },
+  "/audio/a1/lesson-05/iryna-editor-iryna.mp3": { "text": "Мене́ зва́ти Іри́на. Як вас зва́ти?", "sha256": "a2a1c23ac3805205cfbcab512885ac1f811269139b41293390b316dc1db1533e", "gap_ms": 0, "seconds": 2.75, "wait": 0.07, "loudness": -20.2, "edge": -59.3, "fall_ms": 40, "rest_ms": 180, "word": "Мене́ зва́ти Іри́на. Як вас зва́ти?", "said": "мене звати ірина як васвати", "instead": "мене звати ірина як ваз звати", "by": -3.4, "away": 0.22, "vowels": [ [ 9, 3.93, 14.96 ], [ 11, 3.93, 14.84 ], [ 13, 3.66, 14.28 ], [ 28, 4.93, 14.13 ] ], "stress": [ [ 3, 1, -24.8 ], [ 7, 9, -26.7 ], [ 13, 15, -3.5 ], [ 26, 28, -9.3 ] ] },
+  "/audio/a1/lesson-05/iryna-editor-pleased.mp3": { "text": "Ду́же приє́мно!", "sha256": "1a1c1f7f5bb2f308c82c5aaf8bcc5fc280442c83c66a77a063603a9d9f0d909e", "gap_ms": 0, "seconds": 1.39, "wait": 0.06, "loudness": -19.4, "edge": -50.7, "fall_ms": 60, "rest_ms": 90, "word": "Ду́же приє́мно!", "said": "дуже приємна", "instead": "дуже приємна", "by": 4.4, "away": 0.37, "vowels": [ [ 7, 3.62, 15.34 ] ], "stress": [ [ 1, 3, -31.7 ], [ 8, 7, -24.3 ] ] },
+  "/audio/a1/lesson-05/iryna-mariia-hello.mp3": { "text": "До́брий день!", "sha256": "bf48d89f69dcef5ab20370877759a8e5dd5aeb422789a5b8f0ea75522bb485f4", "gap_ms": 0, "seconds": 0.95, "wait": 0.06, "loudness": -18.2, "edge": -53.7, "fall_ms": 50, "rest_ms": 130, "word": "До́брий день!", "said": "добрий день", "instead": "добрій день", "by": -7.8, "away": 0.0, "vowels": [ [ 4, 3.69, 14.54 ] ], "stress": [ [ 1, 4, -22.4 ] ] },
+  "/audio/a1/lesson-05/iryna-mariia-name.mp3": { "text": "Мене́ зва́ти Марі́я.", "sha256": "12d8c269fe13618a0e7032ab814bfa986ba7f20b8181ce03beb42c91db130e14", "gap_ms": 0, "seconds": 1.47, "wait": 0.06, "loudness": -19.2, "edge": -58.7, "fall_ms": 50, "rest_ms": 170, "word": "Мене́ зва́ти Марі́я.", "said": "мене звати марія", "instead": "мене звади марія", "by": -5.4, "away": 0.0, "vowels": [ [ 9, 4.35, 13.08 ], [ 14, 3.56, 15.64 ] ], "stress": [ [ 3, 1, -30.9 ], [ 7, 9, -22.5 ], [ 14, 12, -20.2 ] ] },
+  "/audio/a1/lesson-05/kyievi.mp3": { "text": "Ки́єві", "sha256": "975808aaabbb69e14807ce7f7236c2ee8cbe54f0e1d699468dbbed98be578cd5", "gap_ms": 0, "seconds": 1.03, "wait": 0.07, "loudness": -21.6, "edge": -55.9, "fall_ms": 90, "rest_ms": 170, "word": "Ки́єві", "said": "києві", "instead": "києви", "by": -8.4, "away": 0.0, "vowels": [ [ 1, 3.22, 15.25 ], [ 2, 3.39, 15.26 ], [ 4, 3.42, 15.34 ] ], "stress": [ [ 1, 2, -22.6 ] ] },
+  "/audio/a1/lesson-05/kyiv.mp3": { "text": "Ки́їв", "sha256": "932050249fb77af1c4757f601c3e8301311185de497f526aad4b992b7ff04a46", "gap_ms": 0, "seconds": 0.89, "wait": 0.06, "loudness": -21.7, "edge": -56.5, "fall_ms": 180, "rest_ms": 150, "word": "Ки́їв", "said": "київ", "instead": "кіїв", "by": -8.3, "away": 0.0, "vowels": [ [ 1, 3.32, 15.23 ], [ 2, 3.67, 15.13 ] ], "stress": [ [ 1, 2, 21.9 ] ] },
+  "/audio/a1/lesson-05/magazine-editor-ask-name.mp3": { "text": "До́брий день! Як вас зва́ти?", "sha256": "4a1818b609fcccdf70acf5183152d2821c7cc53157df94efb0f667608c72c4a0", "gap_ms": 0, "seconds": 2.14, "wait": 0.07, "loudness": -20.5, "edge": -44.3, "fall_ms": 180, "rest_ms": 0, "word": "До́брий день! Як вас зва́ти?", "said": "добрий день як васс вати", "instead": "добрий день як ваз звати", "by": -3.1, "away": 0.1, "vowels": [ [ 4, 4.01, 13.38 ], [ 23, 5.34, 13.79 ] ], "stress": [ [ 1, 4, -23.0 ], [ 21, 23, -23.7 ] ] },
+  "/audio/a1/lesson-05/magazine-editor-goodbye.mp3": { "text": "До поба́чення!", "sha256": "e3ba4e528a83b032ffa12d24421eac114011e21a5c9759b7ec761aabc60a7d2f", "gap_ms": 0, "seconds": 1.02, "wait": 0.1, "loudness": -18.4, "edge": -40.5, "fall_ms": 130, "rest_ms": 40, "word": "До поба́чення!", "said": "до побачення", "instead": "да побачення", "by": -7.9, "away": 0.0, "vowels": [], "stress": [ [ 6, 11, -30.8 ] ] },
+  "/audio/a1/lesson-05/magazine-editor-home.mp3": { "text": "Де ви живете́?", "sha256": "2e724f0c78030194e76dd5263cbc55d5becb4bdc5f23b1ffa037faca8c7f32e2", "gap_ms": 0, "seconds": 1.06, "wait": 0.12, "loudness": -20.8, "edge": -40.7, "fall_ms": 160, "rest_ms": 0, "word": "Де ви живете́?", "said": "де ви живети", "instead": "де ви живети", "by": 0.9, "away": 0.07, "vowels": [ [ 4, 4.23, 12.2 ] ], "stress": [ [ 11, 9, -10.4 ] ] },
+  "/audio/a1/lesson-05/magazine-editor-magazine.mp3": { "text": "Дя́кую! Ось журна́л.", "sha256": "b763f5dcc4aac8866d3d80ca86ea3d13e265beb9219ca21d914799f8de4fe3a1", "gap_ms": 0, "seconds": 1.65, "wait": 0.13, "loudness": -19.0, "edge": -41.4, "fall_ms": 240, "rest_ms": 0, "word": "Дя́кую! Ось журна́л.", "said": "дякую ось жорнал", "instead": "дякую ось журна", "by": -5.8, "away": 0.16, "vowels": [], "stress": [ [ 1, 3, 28.3 ], [ 14, 11, -34.1 ] ] },
+  "/audio/a1/lesson-05/magazine-editor-repeat.mp3": { "text": "Як вас зва́ти?", "sha256": "0e2eecbc7e60be8d5daa54a45c44c95fe6c1c3a2b7387e854817c4bf430087a0", "gap_ms": 0, "seconds": 1.23, "wait": 0.11, "loudness": -20.8, "edge": -45.1, "fall_ms": 190, "rest_ms": 20, "word": "Як вас зва́ти?", "said": "як васвати", "instead": "як ваз звати", "by": -4.9, "away": 0.27, "vowels": [ [ 11, 5.04, 13.75 ] ], "stress": [ [ 9, 11, -24.8 ] ] },
+  "/audio/a1/lesson-05/magazine-mariia-kyiv.mp3": { "text": "Я живу́ в Ки́єві.", "sha256": "e2ba8a87c85048c7b1b621c8c4e306ad8839b414c5b7bf803b097830fbbe06d4", "gap_ms": 0, "seconds": 1.38, "wait": 0.1, "loudness": -20.1, "edge": -44.4, "fall_ms": 170, "rest_ms": 0, "word": "Я живу́ в Ки́єві.", "said": "я живу в києві", "instead": "я шиву в києві", "by": -8.2, "away": 0.0, "vowels": [ [ 10, 3.23, 15.3 ], [ 13, 3.81, 15.05 ] ], "stress": [ [ 5, 3, -30.9 ], [ 10, 11, -23.2 ] ] },
+  "/audio/a1/lesson-05/magazine-mariia-leave.mp3": { "text": "Ду́же дя́кую! До поба́чення!", "sha256": "6d4a143412815105efe60c2203bb8e5cb6ed9e8588621e9d7d86add092d7484e", "gap_ms": 0, "seconds": 2.08, "wait": 0.18, "loudness": -19.8, "edge": -40.2, "fall_ms": 230, "rest_ms": 0, "word": "Ду́же дя́кую! До поба́чення!", "said": "дуже дякую до побачення", "instead": "дуже дякую да побачення", "by": -2.7, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -31.8 ], [ 6, 8, 21.7 ], [ 17, 22, -29.2 ] ] },
+  "/audio/a1/lesson-05/magazine-mariia-name.mp3": { "text": "Мене́ зва́ти Марі́я.", "sha256": "6f002d60a7a0c07cf783c23bb962f166e4bffb0d4911bc1ef892d01754df5b3b", "gap_ms": 0, "seconds": 1.44, "wait": 0.12, "loudness": -18.7, "edge": -44.3, "fall_ms": 140, "rest_ms": 0, "word": "Мене́ зва́ти Марі́я.", "said": "мене звати марія", "instead": "мене звади марія", "by": -5.7, "away": 0.0, "vowels": [ [ 9, 4.74, 12.9 ], [ 14, 3.19, 15.43 ] ], "stress": [ [ 3, 1, -21.3 ], [ 7, 9, -22.2 ], [ 14, 12, -18.8 ] ] },
+  "/audio/a1/lesson-05/magazine-mariia-repeat.mp3": { "text": "До́брий день! Повторі́ть, будь ла́ска.", "sha256": "adb4e85352e89a0561cbccafaca8125a400265b4f0f47d776cde41989cb7146c", "gap_ms": 0, "seconds": 2.23, "wait": 0.12, "loudness": -20.5, "edge": -44.7, "fall_ms": 160, "rest_ms": 0, "word": "До́брий день! Повторі́ть, будь ла́ска.", "said": "добрий день повторіть будь ласка", "instead": "добрий день повторить будь ласка", "by": -6.5, "away": 0.0, "vowels": [ [ 4, 4.31, 13.65 ], [ 18, 3.36, 15.06 ] ], "stress": [ [ 1, 4, -20.9 ], [ 18, 16, -20.0 ], [ 28, 31, -22.3 ] ] },
+  "/audio/a1/lesson-05/mariia-repeat.mp3": { "text": "Повторі́ть, будь ла́ска.", "sha256": "43c98294e45e8d5f3f5d0f6726d2079c533885ee54535da4497ee6543d5b24a5", "gap_ms": 0, "seconds": 1.22, "wait": 0.07, "loudness": -20.3, "edge": -53.5, "fall_ms": 50, "rest_ms": 190, "word": "Повторі́ть, будь ла́ска.", "said": "повторіть будь ласка", "instead": "повтаріть будь ласка", "by": -0.5, "away": 0.0, "vowels": [ [ 6, 3.47, 15.34 ] ], "stress": [ [ 6, 4, -8.1 ], [ 16, 19, -29.4 ] ] },
+  "/audio/a1/lesson-05/mariia.mp3": { "text": "Марі́я.", "sha256": "85b6fddde9393e8c8acd1bea8b8ef97a56388a3fe87f610e4cd93df5a4fc314c", "gap_ms": 0, "seconds": 1.18, "wait": 0.06, "loudness": -21.0, "edge": -54.6, "fall_ms": 40, "rest_ms": 190, "word": "Марі́я.", "said": "марія", "instead": "морія", "by": -7.7, "away": 0.0, "vowels": [ [ 3, 3.13, 15.89 ] ], "stress": [ [ 3, 1, -8.6 ] ] },
+  "/audio/a1/lesson-05/povtorit.mp3": { "text": "Повторі́ть", "sha256": "81d39c7f1a08c2bcf905ab304e26aa74010fc4c1b693c19f6c28da733dd840e4", "gap_ms": 0, "seconds": 0.75, "wait": 0.01, "loudness": -19.5, "edge": -32.1, "fall_ms": 60, "rest_ms": 20, "word": "Повторі́ть", "said": "повторіть", "instead": "повторить", "by": -7.8, "away": 0.0, "vowels": [ [ 1, 4.79, 15.63 ], [ 4, 4.1, 11.5 ], [ 6, 3.29, 14.84 ] ], "stress": [ [ 6, 4, 5.8 ] ] },
+  "/audio/a1/lesson-05/povtoryty.mp3": { "text": "повтори́ти", "sha256": "c9eda9e15a05e35d70f32fc43cbb06a7c6439e1c7622db5f59453c8908c68358", "seconds": 1.09, "wait": 0.09, "loudness": -19.5, "edge": -167.1, "fall_ms": 50, "rest_ms": 90, "word": "повтори́ти", "said": "повторити", "instead": "бовторити", "by": -8.2, "away": 0.0, "vowels": [ [ 6, 3.94, 12.98 ], [ 8, 4.85, 13.0 ] ], "stress": [ [ 6, 4, -15.5 ] ], "gap_ms": 0 },
+  "/audio/a1/lesson-05/thanks.mp3": { "text": "Ду́же дя́кую!", "sha256": "976c5e41883ccbdc7a26651d1cd3092a9a844ae7dad4b1242a4fa66c0bef6808", "seconds": 1.25, "wait": 0.09, "loudness": -19.4, "edge": -167.6, "fall_ms": 70, "rest_ms": 80, "word": "Ду́же дя́кую!", "said": "дуже дякую", "instead": "душе дякую", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -34.1 ], [ 6, 8, 22.6 ] ], "gap_ms": 0 },
+  "/audio/a1/lesson-05/ukraina.mp3": { "text": "Украї́на", "sha256": "821a32ebbb2a78f63e9ae980c7488ca50c91c1f305076f00f3847155921343a4", "gap_ms": 0, "seconds": 1.36, "wait": 0.06, "loudness": -21.1, "edge": -69.0, "fall_ms": 30, "rest_ms": 190, "word": "Украї́на", "said": "україна", "instead": "україн", "by": -7.1, "away": 0.0, "vowels": [ [ 3, 5.79, 12.8 ], [ 4, 2.83, 15.71 ], [ 6, 3.09, 11.91 ] ], "stress": [ [ 4, 3, -24.6 ] ] },
+  "/audio/a1/lesson-05/v-kyievi.mp3": { "text": "в Ки́єві", "sha256": "de89b1c4a23f3e844738c51daf9eec765baf3d0c132e0a621aa4c875878cee87", "gap_ms": 0, "seconds": 1.2, "wait": 0.0, "loudness": -19.5, "edge": -25.4, "fall_ms": 50, "rest_ms": 200, "word": "в Ки́єві", "said": "в києві", "instead": "в києви", "by": -9.2, "away": 0.0, "vowels": [ [ 3, 3.23, 14.28 ], [ 6, 3.42, 15.05 ] ], "stress": [ [ 3, 4, -22.6 ] ] },
+  "/audio/a1/lesson-05/vowel-i.mp3": { "text": "і", "sha256": "01e4c4ab1f4884cdfcc6a33efcc4af35cd5eda3ff794d4b6420f8297a9cd459e", "gap_ms": 0, "seconds": 0.88, "wait": 0.06, "loudness": -18.8, "edge": -55.6, "fall_ms": 60, "rest_ms": 120, "word": "і", "said": "іі", "instead": "и", "by": -5.0, "away": 1.01, "vowels": [ [ 0, 3.02, 15.83 ] ], "stress": [] },
+  "/audio/a1/lesson-05/vowel-u.mp3": { "text": "у", "sha256": "95512a3f2b3c345f04eadfa5acd37cfe870bb08fec55699421ebf3b209f7a1b5", "gap_ms": 0, "seconds": 0.87, "wait": 0.06, "loudness": -19.4, "edge": -52.1, "fall_ms": 40, "rest_ms": 140, "word": "у", "said": "уну", "instead": "у", "by": 0.0, "away": 1.34, "vowels": [ [ 0, 2.9, 15.16 ] ], "stress": [] },
+  "/audio/a1/lesson-05/welcome.mp3": { "text": "будь ла́ска", "sha256": "19d2d64d849e12d7d9f835e407fc51cdabb19f1374cb653a6d2dc629966f2aff", "gap_ms": 0, "seconds": 0.96, "wait": 0.09, "loudness": -19.7, "edge": -166.3, "fall_ms": 90, "rest_ms": 60, "word": "будь ла́ска", "said": "будь ласка", "instead": "пудь ласка", "by": -5.9, "away": 0.0, "vowels": [], "stress": [ [ 6, 9, -31.8 ] ] },
+  "/audio/a1/lesson-05/ya-zhyvu-v.mp3": { "text": "Я живу́ в …", "sha256": "6fa268c23ee0cc29ccaa0ef63f73885a016068fe5b4b47c8039fc6190da3540a", "gap_ms": 0, "seconds": 1.19, "wait": 0.01, "loudness": -19.5, "edge": -31.2, "fall_ms": 20, "rest_ms": 0, "word": "Я живу́ в …", "said": "я живув", "instead": "я живу", "by": -6.5, "away": 0.31, "vowels": [], "stress": [ [ 5, 3, -27.2 ] ] },
+  "/audio/a1/lesson-05/ya-zhyvu.mp3": { "text": "Я живу́", "sha256": "ffa08091317cfeb152b6752e67a2673196210946c2148f6f4d9486177fa453ca", "gap_ms": 0, "seconds": 1.68, "wait": 0.06, "loudness": -19.5, "edge": -44.7, "fall_ms": 120, "rest_ms": 0, "word": "Я живу́", "said": "я живу", "instead": "я шиву", "by": -9.4, "away": 0.0, "vowels": [], "stress": [ [ 5, 3, -32.0 ] ] },
+  "/audio/a1/lesson-05/yizha.mp3": { "text": "ї́жа", "sha256": "68065de3bce3dc09ab372d537ca2489fa48a695224833a673e4115954698efbd", "seconds": 0.84, "wait": 0.09, "loudness": -19.5, "edge": -166.4, "fall_ms": 130, "rest_ms": 40, "word": "ї́жа", "said": "їжа", "instead": "їша", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 0, 2, -29.1 ] ], "gap_ms": 0 },
+  "/audio/a1/lesson-05/zhinka.mp3": { "text": "жі́нка", "sha256": "88d5973aef655da7e5be68a7d8e5ccbf51f56af6b0895168068c9ccc00537d74", "gap_ms": 0, "seconds": 0.85, "wait": 0.09, "loudness": -19.4, "edge": -64.3, "fall_ms": 90, "rest_ms": 120, "word": "жі́нка", "said": "жінка", "instead": "жінк", "by": -7.3, "away": 0.0, "vowels": [ [ 4, 6.07, 10.98 ] ], "stress": [ [ 1, 4, -34.6 ] ] },
+  "/audio/a1/lesson-05/zhurnal.mp3": { "text": "журна́л", "sha256": "3f6d0a18ee99d1d23a6e27d6c3765677dc845318b93a5fbae36ac4e64f51f990", "gap_ms": 0, "seconds": 1.1, "wait": 0.06, "loudness": -21.0, "edge": -60.3, "fall_ms": 50, "rest_ms": 190, "word": "журна́л", "said": "журнал", "instead": "журна", "by": -8.4, "away": 0.0, "vowels": [ [ 1, 3.65, 15.57 ], [ 4, 2.93, 11.17 ] ], "stress": [ [ 4, 1, -39.0 ] ] },
+  "/audio/a1/lesson-05/zhyty.mp3": { "text": "жи́ти", "sha256": "049f603c73bbf7da2f371db2c4909202c1db8f4ed4350e31ec138f7722c0caf6", "gap_ms": 0, "seconds": 0.97, "wait": 0.06, "loudness": -20.2, "edge": -56.1, "fall_ms": 90, "rest_ms": 180, "word": "жи́ти", "said": "жити", "instead": "ити", "by": -5.9, "away": 0.0, "vowels": [ [ 3, 4.25, 14.04 ] ], "stress": [ [ 1, 3, -36.4 ] ] },
+  "/audio/a1/lesson-05/zhyvu-leda.mp3": { "text": "живу́", "sha256": "9127cbd7df522c74d0cb7d7f1c3b240cbe1827d89ecd3df1f4fedb66620c6dee", "gap_ms": 0, "seconds": 0.92, "wait": 0.01, "loudness": -19.5, "edge": -34.9, "fall_ms": 30, "rest_ms": 20, "word": "живу́", "said": "живу", "instead": "жив", "by": -6.3, "away": 0.0, "vowels": [ [ 1, 3.7, 13.2 ] ], "stress": [ [ 3, 1, 14.3 ] ] },
+  "/audio/a1/lesson-05/zhyvu-v-kyievi.mp3": { "text": "живу́ в Ки́єві", "sha256": "5accf1022fb73fc42c5ba9e63295afbba7b6559b7fb38d41b9b9b66292ce6d70", "gap_ms": 0, "seconds": 1.38, "wait": 0.16, "loudness": -19.4, "edge": -36.0, "fall_ms": 60, "rest_ms": 10, "word": "живу́ в Ки́єві", "said": "живу в києві", "instead": "живу в києви", "by": -8.8, "away": 0.0, "vowels": [ [ 8, 4.21, 13.76 ], [ 11, 4.48, 14.81 ] ], "stress": [ [ 3, 1, -25.7 ], [ 8, 9, -22.3 ] ] }
  },
- "sound_recorded_at": "2026-12-27T20:09:56+00:00",
- "sound_check_run": { "run_id": "f890aa58d9ec434e8ca982ee23c52910", "runner": "lead2-rec05", "host": "main-server", "recorded_at": "2026-12-27T20:09:56+00:00", "sound_sha256": "sha256-b64:-SJoMnAqRvxCQO3YFsCLS_90ykfrde7Pa1RbI2CruoE", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_recorded_at": "2026-12-29T12:40:54+00:00",
+ "sound_check_run": { "run_id": "a6d5e49631da455599b9968bd80ee822", "runner": "lead9-s05", "host": "main-server", "recorded_at": "2026-12-29T12:40:54+00:00", "sound_sha256": "sha256-b64:XScosGDYcllQRRsWZ5BDmNYMpXvStbUyfZgsChsaJkk", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }

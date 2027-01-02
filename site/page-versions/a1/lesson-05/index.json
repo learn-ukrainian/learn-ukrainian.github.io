@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-05",
   "selected": {
-    "version": "1.1",
-    "date": "2026-12-27",
-    "change": "Mariia and the editor each have a voice of their own, and you can hear every line of their conversation.",
-    "sha256": "ab43e28da493b7c7f1a673c61d8a683e8674303e8c4398f431c512dd3ec146f3",
-    "proof": {
-      "head": "bcbdf3b1d9d1d88495bfd731143fc620e45f39de",
-      "sha256": "682bfc4fda90244192b67ee199295793a2be871d333fc9bf0e760f01510d1a6b",
-      "inputs_sha256": "9d7ac2844bc44d9cff87ce69cd509bfb2d9434c4fe5a110eacd5244b0cbc6d7c"
-    }
+    "version": "draft of 1.2",
+    "date": "2026-12-30",
+    "change": "The editor asks Mariia where she lives, and every line has its own sound before the whole is played.",
+    "sha256": "f67d2d89f2890b374d4e2e8223b90bc3af1318579512d9d2701a58965b513377"
   },
   "kept": [
     {
@@ -18,6 +13,18 @@
       "date": "2026-12-27",
       "change": "The first edition follows Mariia to a magazine’s sign-up table.",
       "sha256": "d3b40e8dfb5ef290e7a59faf522b0c06b34a41b0908792e7a552abf4608f9789",
+      "state": "former"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-27",
+      "change": "Mariia and the editor each have a voice of their own, and you can hear every line of their conversation.",
+      "sha256": "ab43e28da493b7c7f1a673c61d8a683e8674303e8c4398f431c512dd3ec146f3",
+      "proof": {
+        "head": "bcbdf3b1d9d1d88495bfd731143fc620e45f39de",
+        "sha256": "682bfc4fda90244192b67ee199295793a2be871d333fc9bf0e760f01510d1a6b",
+        "inputs_sha256": "9d7ac2844bc44d9cff87ce69cd509bfb2d9434c4fe5a110eacd5244b0cbc6d7c"
+      },
       "state": "former"
     }
   ]

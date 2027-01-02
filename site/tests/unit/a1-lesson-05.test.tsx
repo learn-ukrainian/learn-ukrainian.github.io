@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { letterImage } from '../../src/components/letterStrokes';
-import { numberExercises, parseProse } from '../../src/trail-post/lesson/lesson';
+import { numberExercises, parseProse, soundsForEveryText } from '../../src/trail-post/lesson/lesson';
 import { lesson, recordings } from '../../src/data/a1/lessons/lesson-05/lesson';
 
 const exercises = [...numberExercises(lesson).keys()].flatMap(block => 'exercise' in block ? [block.exercise] : []);
@@ -27,13 +27,13 @@ describe('At the magazine table', () => {
     expect(request.question).toContain('Повторі́ть, будь ла́ска.');
     expect(request.host).toBeUndefined();
     expect(request.sounds![0].text).toBe('Повторі́ть, будь ла́ска.');
-    expect(editor.map(q => q.sounds![0].text)).toEqual(['Як вас зва́ти?', 'Дя́кую!']);
+    expect(editor.map(q => q.sounds![0].text)).toEqual(['Як вас зва́ти?', 'Дя́кую! Ось журна́л.']);
     for (const q of editor) expect(q.host?.url).toBe(q.sounds![0].url);
     for (const q of opening.questions!) {
       expect(q.options.map(o => o.text).join(' ')).not.toMatch(/[а-яіїєґ]/i);
     }
     expect(choices(11)).toEqual([
-      ['Повторі́ть, будь ла́ска.', 'Повторі́ть, будь ла́ска.'], ['Марі́я', 'Мене́ зва́ти Марі́я.'], ['Ки́єві', 'Я живу́ в Ки́єві.'], ['Ду́же дя́кую!', 'Ду́же дя́кую!'],
+      ['Повторі́ть, будь ла́ска.', 'До́брий день! Повторі́ть, будь ла́ска.'], ['Марі́я', 'Мене́ зва́ти Марі́я.'], ['Ки́єві', 'Я живу́ в Ки́єві.'], ['Ду́же дя́кую!', 'Ду́же дя́кую! До поба́чення!'],
     ]);
     expect(choices(12).map(([answer]) => answer)).toEqual(['дру́зі', 'журна́л', 'шко́ла', 'село́']);
   });
@@ -60,7 +60,8 @@ describe('At the magazine table', () => {
       expect(letters.filter(ch => ch === letter)).toHaveLength(1);
       if (letter === 'є') {
         expect(letters.join('')).toBe('Києві');
-        expect(row.sound).toBeUndefined();
+        expect(row.sound?.text).toBe('Ки́єві');
+        expect(row.sound?.url).toMatch(/lesson-05\/kyievi\.mp3$/);
       } else expect(letters.join('')).toBe(row.sound!.text.replaceAll('́', '').replace('!', ''));
       const hand = pen.items!.find(item => item.answer === letter)!;
       expect(hand.emoji).toBe(letterImage(letter));
@@ -80,46 +81,57 @@ describe('At the magazine table', () => {
     }
   });
 
-  it('plays the name exchange in conversational order without repeating the interrupted question', () => {
+  it('gives the editor’s greeting and leaves one card for each of the four lines after it', () => {
     const task = exercises[9];
     if (task.kind !== 'order') throw new Error('Missing conversation');
-    const lines = task.correct_order.map(index => task.items[index]);
-    expect(lines).toEqual(['До́брий день!', 'Як вас зва́ти?', 'Мене́ зва́ти Марі́я.', 'До поба́чення!']);
-    for (const line of lines) expect(Object.values(lesson.sounds).filter(s => s.text === line).map(s => s.url)).toContain(task.sounds?.[line]);
+    const cards = task.correct_order.map(index => task.items[index]);
+    expect(cards).toEqual(['До́брий день!', 'Мене́ зва́ти Іри́на. Як вас зва́ти?', 'Мене́ зва́ти Марі́я.', 'Ду́же приє́мно!']);
+    const blocks = lesson.parts.find(part => part.id === 'main-text')!.blocks;
+    const before = blocks[blocks.findIndex(block => 'exercise' in block && block.exercise === task) - 1];
+    if (!('table' in before)) throw new Error('Missing first line');
+    expect(before.table.map(([speaker]) => speaker)).toEqual(['Editor']);
+    const given = parseProse(before.table[0][1], lesson.sounds).flatMap(token => token.type === 'sound' ? [token.sound.url] : []);
+    const files = [...given, ...cards.map(card => task.sounds![card])];
+    const said = files.map(file => recordings[file.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings]);
+    expect(said.map(({ voice }) => voice)).toEqual(['Gacrux', 'Achernar', 'Gacrux', 'Achernar', 'Gacrux'].map(name => 'computer-' + name));
+    expect(said.map(({ uk }) => uk)).toEqual(['До́брий день!', ...cards]);
+    expect(new Set(files).size).toBe(5);
+    expect(task.conversation).toEqual({
+      url: '/audio/a1/lesson-05/conversation-lesson-05-iryna.mp3', text: said.map(({ uk }) => uk).join(' '),
+    });
   });
 
-  it('cannot leave a line of the conversation silent, or give the editor and Mariia the same voice', () => {
-    const voices: Record<string, string> = { Editor: 'computer-Zephyr', Mariia: 'computer-Leda' };
-    const rows = lesson.parts.find(part => part.id === 'main-text')!.blocks.flatMap(block => 'table' in block ? block.table : []);
-    expect(rows).toHaveLength(8);
-    for (const [speaker, line] of rows) {
-      const tokens = parseProse(line, lesson.sounds).filter(token => token.type !== 'text' || token.text.trim());
-      expect(tokens.length).toBeGreaterThan(0);
-      for (const token of tokens) {
-        if (token.type !== 'sound') throw new Error(`Nobody says “${line}”`);
-        const key = token.sound.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
-        expect(recordings[key].voice).toBe(voices[speaker]);
-      }
-    }
+  it('gives each line at the table one recording in the voice of its speaker, then plays the whole scene last', () => {
+    const voices: Record<string, string> = { Editor: 'computer-Gacrux', Mariia: 'computer-Achernar' };
+    const tables = lesson.parts.find(part => part.id === 'main-text')!.blocks.filter(block => 'table' in block).slice(0, 3);
+    const spoken = tables.flatMap(block => block.table).map(([speaker, line]) => {
+      const tokens = parseProse(line, lesson.sounds, soundsForEveryText(lesson));
+      if (tokens.length !== 1 || tokens[0].type !== 'sound') throw new Error(`“${line}” is not one recording`);
+      const { text, url } = tokens[0].sound;
+      expect(recordings[url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings].voice).toBe(voices[speaker]);
+      return [speaker, text, url];
+    });
+    expect(spoken.map(([speaker, text]) => [speaker, text])).toEqual([
+      ['Editor', 'До́брий день! Як вас зва́ти?'], ['Mariia', 'До́брий день! Повторі́ть, будь ла́ска.'],
+      ['Editor', 'Як вас зва́ти?'], ['Mariia', 'Мене́ зва́ти Марі́я.'],
+      ['Editor', 'Де ви живете́?'], ['Mariia', 'Я живу́ в Ки́єві.'],
+      ['Editor', 'Дя́кую! Ось журна́л.'], ['Mariia', 'Ду́же дя́кую! До поба́чення!'],
+      ['Editor', 'До поба́чення!'],
+    ]);
+    expect(new Set(spoken.map(([, , url]) => url)).size).toBe(9);
+    expect(lesson.linesFirst).toBe(true);
+    expect(tables.map(block => block.conversation)).toEqual([undefined, undefined, {
+      url: '/audio/a1/lesson-05/conversation-lesson-05-magazine.mp3', text: spoken.map(([, text]) => text).join(' '),
+    }]);
   });
 
   it('plays the short form у beside its own spelling, never beside в', () => {
     const rows = lesson.parts.find(part => part.id === 'words')!.blocks.flatMap(block => 'table' in block ? block.table : []);
     const [entry] = rows.find(([, meaning]) => meaning === 'in')!;
-    const parts = parseProse(entry, lesson.sounds);
+    const parts = parseProse(entry, lesson.sounds, soundsForEveryText(lesson));
     expect(parts.flatMap(part => part.type === 'uk' ? [part.text] : [])).toEqual(['в']);
     expect(parts.flatMap(part => part.type === 'sound' ? [part.sound] : [])).toEqual([
-      { text: 'у', url: '/audio/a1/lesson-01/vowel-u.mp3' },
-    ]);
-  });
-
-  it('gives both speakers their own reason for saying thanks before the farewell', () => {
-    const blocks = lesson.parts.find(part => part.id === 'main-text')!.blocks;
-    const turns = blocks.flatMap(block => 'table' in block ? block.table : []);
-    const spoken = turns.map(([speaker, line]) => [speaker, parseProse(line, lesson.sounds)
-      .flatMap(token => token.type === 'sound' ? [token.sound.text] : []).join(' ')]);
-    expect(spoken.slice(-3)).toEqual([
-      ['Editor', 'Дя́кую!'], ['Mariia', 'Ду́же дя́кую!'], ['Editor', 'Будь ла́ска. До поба́чення!'],
+      { text: 'у', url: '/audio/a1/lesson-05/vowel-u.mp3' },
     ]);
   });
 });
