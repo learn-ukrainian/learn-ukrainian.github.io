@@ -23,7 +23,7 @@ from pathlib import Path
 from ..attribution import Attribution
 from ..contract import Citation, Value, canonical, digest
 from ..errors import require
-from ..roles import sentence_hash
+from ..roles import SPLIT_MANIFEST_SCHEMA, sentence_hash, verify_split_manifest
 
 LAYERS = ("gec-only", "gec-fluency")
 CORPUS = {
@@ -285,6 +285,7 @@ class SplitManifest:
     dev_documents: frozenset[str]
     test_hashes: frozenset[str]
     overlap_sentences: frozenset[tuple[str, int]]
+    dev_hashes: frozenset[str]
 
     def counts(self) -> dict[str, int]:
         return {
@@ -316,7 +317,8 @@ def split_manifest(rows: list[dict]) -> SplitManifest:
         for r in rows
         if r["split"] == "train" and r["layer"] == "gec-only" and sentence_hash(r["source_sentence"]) in tests
     }
-    return SplitManifest(*(frozenset(s) for s in (train, dev_authors, dev_documents, tests, overlaps)))
+    dev_hashes = {sentence_hash(r["source_sentence"]) for r in rows if r["document"] in dev_documents}
+    return SplitManifest(*(frozenset(s) for s in (train, dev_authors, dev_documents, tests, overlaps, dev_hashes)))
 
 
 def exclusion(row: dict, splits: SplitManifest) -> str | None:
@@ -326,7 +328,8 @@ def exclusion(row: dict, splits: SplitManifest) -> str | None:
         return "dev_source"
     if row["is_sensitive"] == 1:
         return "sensitive_source"
-    if sentence_hash(row["source_sentence"]) in splits.test_hashes:
+    sentence = sentence_hash(row["source_sentence"])
+    if sentence in splits.test_hashes or sentence in splits.dev_hashes:
         return "ruler_overlap"
     return None
 
@@ -532,3 +535,56 @@ def manifest_bytes(store: UaGecFileStore) -> bytes:
         )
         + b"\n"
     )
+
+
+# The commit every project document pins for the held corpus; files_sha256 authenticates its bytes.
+UPSTREAM = {
+    "repository": "https://github.com/grammarly/ua-gec",
+    "commit": "4757f72f192c4a41e4c8fb1d9690a948f87cf6d6",
+}
+
+
+def boundary_manifest_bytes(rows: list[dict], file_hashes: dict[str, str]) -> bytes:
+    """Serialize the committed text-free split manifest: ids, digests and counts only.
+
+    Here ``train`` is what remains after the dev carve-out. An overlap position is a
+    train (document, sentence index) whose sentence hash also occurs in dev or test.
+    Regenerate it from a held store with
+    ``boundary_manifest_bytes(store.all_rows("corpus"), store.file_hashes())``.
+    """
+    splits = split_manifest(rows)
+    roles: dict[str, list[dict]] = {"train": [], "dev": [], "test": []}
+    for row in rows:
+        role = "test" if row["split"] == "test" else "dev" if row["document"] in splits.dev_documents else "train"
+        roles[role].append(row)
+    hashes = {"test": splits.test_hashes, "dev": splits.dev_hashes}
+
+    def documents(role: str, layers: tuple[str, ...]) -> list[str]:
+        return sorted({r["document"] for r in roles[role] if r["layer"] in layers})
+
+    def overlaps(layers: tuple[str, ...]) -> dict[str, int]:
+        return {
+            f"{ruler}_overlap_positions": len(
+                {
+                    (r["document"], r["sentence_index"])
+                    for r in roles["train"]
+                    if r["layer"] in layers and sentence_hash(r["source_sentence"]) in found
+                }
+            )
+            for ruler, found in hashes.items()
+        }
+
+    lists = {f"{role}_documents": documents(role, LAYERS) for role in roles}
+    lists |= {f"{role}_authors": sorted({r["author"] for r in found}) for role, found in roles.items()}
+    lists |= {f"{ruler}_hashes": sorted(found) for ruler, found in hashes.items()}
+    manifest = {
+        "schema": SPLIT_MANIFEST_SCHEMA,
+        "upstream": {**UPSTREAM, "file_count": len(file_hashes), "files_sha256": digest(canonical(file_hashes))},
+        "counts": {**{key: len(items) for key, items in lists.items()}, **overlaps(LAYERS)},
+        "layers": {
+            layer: {**{f"{role}_documents": len(documents(role, (layer,))) for role in roles}, **overlaps((layer,))}
+            for layer in LAYERS
+        },
+        **lists,
+    }
+    return canonical(verify_split_manifest(manifest)) + b"\n"
