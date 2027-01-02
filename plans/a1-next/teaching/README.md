@@ -11,7 +11,7 @@ This folder sets out Neon's teaching preparation package:
 - **[Recordings, media and site components](media-and-components.md)** — what the website can deliver today, which public recordings and computer voices we use, and the localization and audio gaps to fix before production.
 - **[Writer and review foundations](writer-and-review-foundations.md)** — what every future writer receives, how we protect natural Ukrainian against false senses and calques, and how peer review is calibrated before scaling.
 - **[Lesson writer prompt template](writer-prompt-template.md)** — ready-to-calibrate writer prompt awaiting approved excerpts from the four trials.
-- **[Neon peer-review rubric and calibration suite](peer-review-rubric.md)** — six independent review lenses and the 10-case blind calibration suite (6 seeded faults + 4 clean controls).
+- **[Neon peer-review rubric and calibration suite](peer-review-rubric.md)** — six independent review lenses and the 12-case blind calibration suite (7 faulty cases + 5 clean controls, scored per individual planted fault and including audio-mismatch listening checks).
 - **[Teaching handover](hand-over.md)** — live status, agreed decisions and open items.
 
 ## 1. Voice and lesson feel
