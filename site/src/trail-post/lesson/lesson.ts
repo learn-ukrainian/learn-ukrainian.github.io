@@ -47,7 +47,7 @@ export interface LessonWord extends ItemSound {
   image?: string;
 }
 
-type Task<Kind extends string, Props> = { kind: Kind; name: string } & Omit<Props, 'aloud' | 'isUkrainian' | 'englishOnly' | 'children'>;
+type Task<Kind extends string, Props> = { kind: Kind; name: string } & Omit<Props, 'aloud' | 'isUkrainian' | 'englishOnly' | 'ukrainianOnly' | 'children'>;
 /** One exercise. The page numbers them in order and keeps their directions and answers in English. */
 export type LessonExercise =
   | Task<'quiz', ComponentProps<typeof Quiz>>

@@ -27,7 +27,7 @@ import { soundsForBlock, statementsWait } from './texts';
 interface Props { exercise: LessonExercise; number: number; aloud?: ItemSound[]; ukrainianOnly?: boolean }
 const { exercise: task, number, aloud, ukrainianOnly = false } = Astro.props;
 const uk = Boolean(ukrainianOnly);
-const langToggleProps = uk ? { isUkrainian: true } : { englishOnly: true };
+const langToggleProps = uk ? { ukrainianOnly: true } : { englishOnly: true };
 /** Only the sounds that this exercise can use, and no property at all in a lesson without the switch. */
 const itsSounds = aloud && { aloud: soundsForBlock({ exercise: task }, aloud) };
 /** Everything but the page's own fields goes to the exercise. */
@@ -61,7 +61,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
     <DialogueBox client:visible isUkrainian={uk} exchanges={task.exchanges} title={task.title} conversation={task.conversation} />
   </>}
   {task.kind === 'sort' && <GroupSort client:visible {...langToggleProps} {...own(task)} {...itsSounds} />}
-  {task.kind === 'error-correction' && <ErrorCorrection client:visible isUkrainian={uk} {...own(task)} />}
+  {task.kind === 'error-correction' && <ErrorCorrection client:visible {...(uk ? { ukrainianOnly: true } : {})} isUkrainian={uk} {...own(task)} />}
   {/* These two do not play a recording themselves: the script below shows and plays the word from the template. */}
   {task.kind === 'true-false' && <>
     <p class="task">{aloud ? <Prose text={task.instruction} aloud={aloud} /> : task.instruction}</p>

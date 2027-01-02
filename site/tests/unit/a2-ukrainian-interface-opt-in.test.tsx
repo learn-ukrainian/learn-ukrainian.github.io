@@ -11,10 +11,12 @@
  * - fill_in_english_empty_choice_or_gap_audio_label_on_a2
  * - say_word_and_spoken_choice_english_audio_labels_or_css_error
  * - quiz_english_clip_numbering_or_choice_audio_label_in_ukrainian
+ * - group_sort_english_choice_audio_label_in_ukrainian_only
  * - order_and_dialogue_box_whole_conversation_english_leak
  * - trail_post_frame_english_html_attrs_or_page_version_on_a2
  * - lesson_page_throws_or_leaks_english_on_a2_ukrainian_only
  * - lesson_block_and_exercise_english_chrome_or_missing_error_correction
+ * - ssr_lesson_exercise_ukrainian_only_english_leak_or_english_order_help_regression
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -28,8 +30,9 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi 
 import KitActivityHelp from '../../../packages/activity-kit/src/components/ActivityHelp';
 import ActivityHelp from '@site/src/components/ActivityHelp';
 import DialogueBox from '@site/src/components/DialogueBox';
-import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import ErrorCorrection, { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
 import FillIn, { FillInQuestion } from '@site/src/components/FillIn';
+import GroupSort from '@site/src/components/GroupSort';
 import Order from '@site/src/components/Order';
 import Quiz from '@site/src/components/Quiz';
 import SayWord, { WholeConversation } from '@site/src/components/SayWord';
@@ -137,14 +140,19 @@ describe('ActivityHelp (site & activity-kit)', () => {
       'Як працює ця вправа?',
     );
 
-    // Unchanged A1 / non-Ukrainian default outside /a1/
+    // Unchanged A1 / non-Ukrainian default: English Order has no help button (returns null)
     cleanup();
     setPath('/');
-    const enView = render(<ActivityHelp activityType="order" isUkrainian={false} />);
-    const enBtn = enView.getByRole('button', { name: 'Activity help' });
+    const enOrderView = render(<ActivityHelp activityType="order" isUkrainian={false} />);
+    expect(enOrderView.container.innerHTML).toBe('');
+    expect(enOrderView.queryByRole('button')).toBeNull();
+
+    // Unchanged A1 / non-Ukrainian default for quiz outside /a1/
+    enOrderView.rerender(<ActivityHelp activityType="quiz" isUkrainian={false} />);
+    const enBtn = enOrderView.getByRole('button', { name: 'Activity help' });
     expect(enBtn).toHaveAttribute('aria-label', 'Activity help');
     fireEvent.click(enBtn);
-    expect(enView.getByText('Put in the Correct Order')).toBeInTheDocument();
+    expect(enOrderView.getByText('Multiple Choice')).toBeInTheDocument();
   });
 
   test('defect class: kit_activity_help_missing_order_or_english_aria_label', () => {
@@ -160,8 +168,12 @@ describe('ActivityHelp (site & activity-kit)', () => {
     view.rerender(<KitActivityHelp activityType="quiz" isUkrainian={true} />);
     expect(view.getByRole('button', { name: 'Як працює ця вправа?' })).toBeInTheDocument();
 
-    // Unchanged English default
+    // Unchanged English default: English Order has no help button (returns null)
     view.rerender(<KitActivityHelp activityType="order" isUkrainian={false} />);
+    expect(view.container.innerHTML).toBe('');
+    expect(view.queryByRole('button')).toBeNull();
+
+    view.rerender(<KitActivityHelp activityType="quiz" isUkrainian={false} />);
     expect(view.getByRole('button', { name: 'Activity help' })).toHaveAttribute(
       'aria-label',
       'Activity help',
@@ -356,6 +368,58 @@ describe('SayWord, WholeConversation, SayWord.module.css, Spoken Choice, Quiz, O
     expect(within(enQuestions[0] as HTMLElement).getByRole('button', { name: 'Clip 2' })).toBeInTheDocument();
     fireEvent.click(within(enQuestions[1] as HTMLElement).getByRole('button', { name: 'чай' }));
     expect(within(enQuestions[1] as HTMLElement).getByRole('button', { name: 'Play сік' })).toBeInTheDocument();
+  });
+
+  test('defect class: group_sort_english_choice_audio_label_in_ukrainian_only', () => {
+    // Even with chromeLocale="en", ukrainianOnly={true} keeps GroupSort + Choice audio labels Ukrainian.
+    document.documentElement.dataset.chromeLocale = 'en';
+    const view = render(
+      <GroupSort
+        ukrainianOnly={true}
+        aloud={[{ text: 'кіт', url: '/audio/kit.mp3' }]}
+        groups={{ 'Однина': ['кіт'], 'Множина': ['коти'] }}
+      />,
+    );
+
+    expect(view.getByText('Розподіліть за категоріями')).toBeInTheDocument();
+    expect(view.queryByText('Group Sort')).toBeNull();
+    expect(view.queryByText('Drop words here')).toBeNull();
+
+    // Move both tiles into buckets via keyboard chooser, then check answers.
+    fireEvent.click(view.getByRole('button', { name: 'кіт' }));
+    fireEvent.click(view.getByRole('button', { name: 'Перемістити до групи «Однина»' }));
+    fireEvent.click(view.getByRole('button', { name: 'коти' }));
+    fireEvent.click(view.getByRole('button', { name: 'Перемістити до групи «Множина»' }));
+    fireEvent.click(view.getByRole('button', { name: 'Перевірити' }));
+
+    expect(view.getByRole('button', { name: 'Послухати кіт' })).toBeInTheDocument();
+    expect(view.queryByRole('button', { name: 'Play кіт' })).toBeNull();
+
+    // ErrorCorrection with ukrainianOnly={true} also overrides chromeLocale="en".
+    cleanup();
+    const ecView = render(
+      <ErrorCorrection
+        ukrainianOnly={true}
+        instruction="Знайдіть помилку. — Find the error."
+        items={[
+          {
+            sentence: 'Я пішов до школу.',
+            errorWord: 'школу',
+            correctForm: 'школи',
+            options: ['школи', 'школу'],
+            explanation: 'Родовий відмінок.',
+          },
+        ]}
+      />,
+    );
+    expect(ecView.getByText('Знайдіть і виправте помилку')).toBeInTheDocument();
+    expect(ecView.getByText('Знайдіть помилку.')).toBeInTheDocument();
+    expect(ecView.queryByText('Find and Fix')).toBeNull();
+    expect(ecView.queryByText('Find the error.')).toBeNull();
+    expect(
+      ecView.getByRole('button', { name: 'Натисніть, щоб позначити «школу» як помилку' }),
+    ).toBeInTheDocument();
+    expect(ecView.queryByRole('button', { name: /Click to flag/i })).toBeNull();
   });
 
   test('defect class: order_and_dialogue_box_whole_conversation_english_leak', () => {
@@ -561,7 +625,7 @@ describe('Trail Post lesson shell opt-in ukrainianOnly', () => {
       props: { exercise: quizTask, number: 2, ukrainianOnly: true },
     });
     expect(ukQuizHtml).toContain('Вправа 2.');
-    expect(ukQuizHtml).toContain('&quot;isUkrainian&quot;:[0,true]');
+    expect(ukQuizHtml).toContain('&quot;ukrainianOnly&quot;:[0,true]');
     expect(ukQuizHtml).not.toContain('&quot;englishOnly&quot;:[0,true]');
 
     const a1QuizHtml = await container.renderToString(LessonExercise as any, {
@@ -627,7 +691,11 @@ describe('Trail Post lesson shell opt-in ukrainianOnly', () => {
         props: { exercise: task, number: idx + 3, ukrainianOnly: true },
       });
       expect(ukHtml, task.kind).toContain(`Вправа ${idx + 3}.`);
-      expect(ukHtml, task.kind).toContain('&quot;isUkrainian&quot;:[0,true]');
+      if (task.kind === 'fill-in' || task.kind === 'sort') {
+        expect(ukHtml, task.kind).toContain('&quot;ukrainianOnly&quot;:[0,true]');
+      } else {
+        expect(ukHtml, task.kind).toContain('&quot;isUkrainian&quot;:[0,true]');
+      }
       expect(ukHtml, task.kind).not.toContain('&quot;englishOnly&quot;:[0,true]');
 
       const a1Html = await container.renderToString(LessonExercise as any, {
@@ -641,4 +709,168 @@ describe('Trail Post lesson shell opt-in ukrainianOnly', () => {
       }
     }
   }, 30_000);
+
+  describe('SSR LessonExercise probes (no document)', () => {
+    /** Rendered SSR markup inside `<astro-island>`, excluding serialized `props="..."`. */
+    const islandInnerHtml = (html: string) => {
+      const match = /<astro-island\b[^>]*>([\s\S]*?)<!--astro:end--><\/astro-island>/.exec(html);
+      if (!match) throw new Error('Expected rendered <astro-island> in SSR HTML');
+      return match[1];
+    };
+
+    test('defect class: ssr_quiz_ukrainian_only_leaks_english', async () => {
+      expect(typeof document).toBe('undefined');
+      const container = await getContainer();
+      const quizHtml = islandInnerHtml(await container.renderToString(LessonExercise as any, {
+        props: {
+          number: 1,
+          ukrainianOnly: true,
+          exercise: {
+            kind: 'quiz',
+            name: 'Тест',
+            instruction: 'Оберіть відповідь. — Choose the answer.',
+            questions: [{ question: 'Що це?', options: [{ text: 'сік', correct: true }] }],
+          } satisfies LessonExerciseData,
+        },
+      }));
+      expect(quizHtml).toContain('>Тест<');
+      expect(quizHtml).toContain('aria-label="Як працює ця вправа?"');
+      expect(quizHtml).toContain('Оберіть відповідь.');
+      expect(quizHtml).not.toContain('>Quiz<');
+      expect(quizHtml).not.toContain('Activity help');
+      expect(quizHtml).not.toContain('Choose the answer.');
+    }, 30_000);
+
+    test('defect class: ssr_fill_in_ukrainian_only_leaks_english', async () => {
+      expect(typeof document).toBe('undefined');
+      const container = await getContainer();
+      const fillInHtml = islandInnerHtml(await container.renderToString(LessonExercise as any, {
+        props: {
+          number: 2,
+          ukrainianOnly: true,
+          exercise: {
+            kind: 'fill-in',
+            name: 'Пропуски',
+            instruction: 'Заповніть пропуск. — Fill the blank.',
+            items: [{ sentence: 'Я йду ___ дому.', answer: 'до', options: ['до', 'в'] }],
+          } satisfies LessonExerciseData,
+        },
+      }));
+      expect(fillInHtml).toContain('Заповніть пропуски');
+      expect(fillInHtml).toContain('aria-label="Як працює ця вправа?"');
+      expect(fillInHtml).toContain('aria-label="Пропуск 1 з 1"');
+      expect(fillInHtml).toContain('— оберіть —');
+      expect(fillInHtml).toContain('Перевірити');
+      expect(fillInHtml).toContain('Заповніть пропуск.');
+      expect(fillInHtml).not.toContain('Fill in the Blank');
+      expect(fillInHtml).not.toContain('Blank 1 of 1');
+      expect(fillInHtml).not.toContain('— choose —');
+      expect(fillInHtml).not.toContain('Check Answers');
+      expect(fillInHtml).not.toContain('Activity help');
+      expect(fillInHtml).not.toContain('Fill the blank.');
+    }, 30_000);
+
+    test('defect class: ssr_group_sort_ukrainian_only_leaks_english', async () => {
+      expect(typeof document).toBe('undefined');
+      const container = await getContainer();
+      const groupSortHtml = islandInnerHtml(await container.renderToString(LessonExercise as any, {
+        props: {
+          number: 3,
+          ukrainianOnly: true,
+          exercise: {
+            kind: 'sort',
+            name: 'Групи',
+            instruction: 'Розподіліть слова. — Sort the words.',
+            groups: { 'Однина': ['кіт'], 'Множина': ['коти'] },
+          } satisfies LessonExerciseData,
+        },
+      }));
+      expect(groupSortHtml).toContain('Розподіліть за категоріями');
+      expect(groupSortHtml).toContain('aria-label="Як працює ця вправа?"');
+      expect(groupSortHtml).toContain('Перетягніть слова сюди');
+      expect(groupSortHtml).toContain('Розподіліть слова.');
+      expect(groupSortHtml).not.toContain('Group Sort');
+      expect(groupSortHtml).not.toContain('Drop words here');
+      expect(groupSortHtml).not.toContain('Activity help');
+      expect(groupSortHtml).not.toContain('Sort the words.');
+    }, 30_000);
+
+    test('defect class: ssr_error_correction_ukrainian_only_leaks_english', async () => {
+      expect(typeof document).toBe('undefined');
+      const container = await getContainer();
+      const errorCorrectionHtml = islandInnerHtml(await container.renderToString(LessonExercise as any, {
+        props: {
+          number: 4,
+          ukrainianOnly: true,
+          exercise: {
+            kind: 'error-correction',
+            name: 'Помилка',
+            instruction: 'Знайдіть помилку. — Find the error.',
+            items: [
+              {
+                sentence: 'Я пішов до школу.',
+                errorWord: 'школу',
+                correctForm: 'школи',
+                options: ['школи', 'школу'],
+                explanation: 'Родовий відмінок.',
+              },
+            ],
+          } satisfies LessonExerciseData,
+        },
+      }));
+      expect(errorCorrectionHtml).toContain('Знайдіть і виправте помилку');
+      expect(errorCorrectionHtml).toContain('aria-label="Як працює ця вправа?"');
+      expect(errorCorrectionHtml).toContain('Крок 1: Знайдіть помилку');
+      expect(errorCorrectionHtml).toContain('Натисніть, щоб позначити «школу» як помилку');
+      expect(errorCorrectionHtml).toContain('Знайдіть помилку.');
+      expect(errorCorrectionHtml).not.toContain('Find and Fix');
+      expect(errorCorrectionHtml).not.toContain('Step 1: Find the error');
+      expect(errorCorrectionHtml).not.toContain('Click to flag');
+      expect(errorCorrectionHtml).not.toContain('Activity help');
+      expect(errorCorrectionHtml).not.toContain('Find the error.');
+    }, 30_000);
+
+    test('defect class: ssr_english_order_renders_unexpected_help_button', async () => {
+      expect(typeof document).toBe('undefined');
+      const container = await getContainer();
+      const enOrderHtml = islandInnerHtml(await container.renderToString(LessonExercise as any, {
+        props: {
+          number: 5,
+          exercise: {
+            kind: 'order',
+            name: 'Order the lines',
+            items: ['Second', 'First'],
+            correct_order: [1, 0],
+          } satisfies LessonExerciseData,
+        },
+      }));
+      expect(enOrderHtml).toContain('Put in the Correct Order');
+      expect(enOrderHtml).not.toContain('Activity help');
+      expect(enOrderHtml).not.toContain('How does this activity work?');
+      expect(enOrderHtml).not.toContain('Як працює ця вправа?');
+      expect(enOrderHtml).not.toContain('helpButton');
+    }, 30_000);
+
+    test('defect class: ssr_ukrainian_order_missing_ukrainian_help_button', async () => {
+      expect(typeof document).toBe('undefined');
+      const container = await getContainer();
+      const ukOrderHtml = islandInnerHtml(await container.renderToString(LessonExercise as any, {
+        props: {
+          number: 6,
+          ukrainianOnly: true,
+          exercise: {
+            kind: 'order',
+            name: 'Порядок',
+            items: ['Другий', 'Перший'],
+            correct_order: [1, 0],
+          } satisfies LessonExerciseData,
+        },
+      }));
+      expect(ukOrderHtml).toContain('Розставте в правильному порядку');
+      expect(ukOrderHtml).toContain('aria-label="Як працює ця вправа?"');
+      expect(ukOrderHtml).toContain('Перевірити');
+      expect(ukOrderHtml).not.toContain('Activity help');
+      expect(ukOrderHtml).not.toContain('Put in the Correct Order');
+    }, 30_000);
+  });
 });

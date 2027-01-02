@@ -280,13 +280,18 @@ interface QuizProps {
    * @ukrainianText false
    */
   englishOnly?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+   * @ukrainianText false
+   */
+  ukrainianOnly?: boolean;
 }
 
-function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false }: QuizProps) {
-  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const siteLocale = useChromeLocale();
-  const isUkrainian = followsUkrainian && !englishOnly;
-  const locale = englishOnly ? 'en' : siteLocale;
+function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false, ukrainianOnly = false }: QuizProps) {
+  const liveIsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const liveLocale = useChromeLocale();
+  const isUkrainian = ukrainianOnly ? true : englishOnly ? false : liveIsUkrainian;
+  const locale = ukrainianOnly ? 'uk' : englishOnly ? 'en' : liveLocale;
 
   const headerLabel = isUkrainian ? 'Тест' : 'Quiz';
   const audioCredits = questions?.flatMap(({ host, option_media, options }) => [

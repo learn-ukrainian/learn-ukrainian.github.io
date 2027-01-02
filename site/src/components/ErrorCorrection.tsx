@@ -534,11 +534,18 @@ interface ErrorCorrectionProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+   * @ukrainianText false
+   */
+  ukrainianOnly?: boolean;
 }
 
-export default function ErrorCorrection({ items, children, instruction, isUkrainian: bakedIsUkrainian }: ErrorCorrectionProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const locale = useChromeLocale();
+export default function ErrorCorrection({ items, children, instruction, isUkrainian: bakedIsUkrainian, ukrainianOnly = false }: ErrorCorrectionProps) {
+  const liveIsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const liveLocale = useChromeLocale();
+  const isUkrainian = ukrainianOnly ? true : liveIsUkrainian;
+  const locale = ukrainianOnly ? 'uk' : liveLocale;
   const headerLabel = isUkrainian ? 'Знайдіть і виправте помилку' : 'Find and Fix';
   const shownInstruction = chromeFacingBilingual(instruction, locale);
 

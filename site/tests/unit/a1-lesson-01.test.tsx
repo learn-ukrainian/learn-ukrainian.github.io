@@ -189,7 +189,7 @@ describe('A1 lesson 1: what the learner reads', () => {
     const exerciseTemplate = source('trail-post/lesson/LessonExercise.astro');
     expect(exerciseTemplate).toContain('ukrainianOnly = false');
     expect(exerciseTemplate).toContain('const uk = Boolean(ukrainianOnly);');
-    expect(exerciseTemplate).toContain('const langToggleProps = uk ? { isUkrainian: true } : { englishOnly: true };');
+    expect(exerciseTemplate).toContain('const langToggleProps = uk ? { ukrainianOnly: true } : { englishOnly: true };');
     const tags = [...exerciseTemplate.matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|DivideWords|Anagram|Order|DialogueBox|TrueFalseQuestion|UnjumbleQuestion)\b[^>]*?\/>/g)];
     expect(tags.length).toBe(12);
     for (const [tag, name] of tags) {

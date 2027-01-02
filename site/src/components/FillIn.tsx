@@ -455,13 +455,18 @@ interface FillInProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+   * @ukrainianText false
+   */
+  ukrainianOnly?: boolean;
 }
 
-function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false }: FillInProps) {
-  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const siteLocale = useChromeLocale();
-  const isUkrainian = followsUkrainian && !englishOnly;
-  const locale = englishOnly ? 'en' : siteLocale;
+function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false, ukrainianOnly = false }: FillInProps) {
+  const liveIsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const liveLocale = useChromeLocale();
+  const isUkrainian = ukrainianOnly ? true : englishOnly ? false : liveIsUkrainian;
+  const locale = ukrainianOnly ? 'uk' : englishOnly ? 'en' : liveLocale;
 
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [showResults, setShowResults] = useState(false);

@@ -32,10 +32,6 @@ const HELP_TEXT: Record<string, { title: string; description: string }> = {
     title: 'Build the Sentence',
     description: 'Drag or click the words to arrange them in the correct order to form a grammatically correct sentence.',
   },
-  'order': {
-    title: 'Put in the Correct Order',
-    description: 'Arrange the lines or items in the correct order and press Check.',
-  },
   'group-sort': {
     title: 'Sort into Groups',
     description: 'Drag each word from the pool into the correct category bucket. You can also drag words between buckets to change your answer.',

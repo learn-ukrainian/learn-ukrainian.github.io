@@ -52,13 +52,18 @@ interface GroupSortProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+   * @ukrainianText false
+   */
+  ukrainianOnly?: boolean;
 }
 
-function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds, englishOnly = false }: GroupSortProps) {
-  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const siteLocale = useChromeLocale();
-  const isUkrainian = followsUkrainian && !englishOnly;
-  const locale = englishOnly ? 'en' : siteLocale;
+function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds, englishOnly = false, ukrainianOnly = false }: GroupSortProps) {
+  const liveIsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const liveLocale = useChromeLocale();
+  const isUkrainian = ukrainianOnly ? true : englishOnly ? false : liveIsUkrainian;
+  const locale = ukrainianOnly ? 'uk' : englishOnly ? 'en' : liveLocale;
   const groupNames = Object.keys(groups);
 
   // Flatten and shuffle all items with colors
@@ -396,7 +401,7 @@ function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds,
                   const isCorrect = item.correctGroup === groupName;
                   const isSelected = selectedItemId === item.id;
                   const tile = (
-                    <Choice text={item.word} among={withoutOwnSound} answered={showResult}>
+                    <Choice text={item.word} among={withoutOwnSound} answered={showResult} isUkrainian={isUkrainian}>
                     <button
                       className={`${styles.wordTile} ${
                         showResult ? (isCorrect ? styles.correct : styles.incorrect) : (isSelected ? styles.selectedWord : '')
