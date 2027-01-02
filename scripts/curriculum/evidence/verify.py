@@ -937,7 +937,7 @@ def verify_pack(
         # 3. sources.db identity scheme: rows-v2 verifies each cited row below;
         #    file-v1 recorded a file digest, which only the retired file hash could check.
         built_with = pack_doc.get("built_with", {})
-        scheme = pack.pack_scheme(pack_doc)
+        scheme = store_scheme(pack_doc)
         legacy = scheme != sources.SOURCES_DB_SCHEME
         rows_drifted: list[str] = []
         if legacy:

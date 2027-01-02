@@ -759,11 +759,6 @@ def build_words(
             sources_instance.close()
 
 
-def record_bytes(record: dict[str, Any]) -> bytes:
-    """Return deterministic YAML bytes for a single word record (mapping keys sorted, forms preserved)."""
-    return lock.yaml_bytes(record)
-
-
 def record_hashes(store: dict[str, Any] | Path | str, ids: Iterable[str] | None = None) -> dict[str, str]:
     """Compute sha256 hashes of specified word ids (or all word records if ids is None) in a word store."""
     if isinstance(store, (str, Path)):
@@ -793,7 +788,7 @@ def record_hashes(store: dict[str, Any] | Path | str, ids: Iterable[str] | None 
     for rid in target_ids:
         if rid not in record_map:
             raise KeyError(f"Word record id {rid!r} not found in word store")
-        result[rid] = hashlib.sha256(record_bytes(record_map[rid])).hexdigest()
+        result[rid] = hashlib.sha256(lock.yaml_bytes(record_map[rid])).hexdigest()
     return result
 
 

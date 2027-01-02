@@ -33,7 +33,6 @@ lists them as ``verifier_reads``; they never reach the rendered prompt.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import sys
@@ -51,7 +50,7 @@ from lu_machinery.review.render_contract import ReviewContractError, check_rules
 
 from scripts.build.fresh.manifest import pinned_entries
 from scripts.review.prompts.eligibility import pin_refusals
-from scripts.review.prompts.render import RenderError, render, resolve_template_name
+from scripts.review.prompts.render import RenderError, compute_sha256, render, resolve_template_name
 
 #: Jinja statements that make a template read another file; none is allowed in any template.
 EXTERNAL_READ_NODES: tuple[type[jinja2.nodes.Node], ...] = (
@@ -320,10 +319,6 @@ class RenderedPromptCheckResult:
             "files_read": list(self.files_read),
             "verifier_reads": list(self.verifier_reads),
         }
-
-
-def compute_sha256(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
 
 
 def _verify_manifest_inputs(manifest: dict[str, Any], repo_root: Path, errors: list[str]) -> dict[Path, bytes]:

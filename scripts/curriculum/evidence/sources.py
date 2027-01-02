@@ -28,7 +28,6 @@ from contextlib import closing, suppress
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -1021,15 +1020,6 @@ class Sources:
             raise ValueError(f"{codes.SOURCE_CHANGED}: VESUM for {lemma!r}")
         return ParadigmResult(raw, digest, metadata, grouped)
 
-    def inspect_many(self, requests: Iterable[tuple[str, str]]) -> dict[tuple[str, str], ParadigmResult]:
-        unique = list(dict.fromkeys((normalize_spelling(lemma), pos) for lemma, pos in requests))
-        results = {}
-        for start in range(0, len(unique), BATCH_SIZE):
-            for lemma, pos in unique[start : start + BATCH_SIZE]:
-                results[lemma, pos] = self.inspect_lemma_forms(lemma, pos)
-            self._progress("paradigms", min(start + BATCH_SIZE, len(unique)), len(unique))
-        return results
-
     def verify_words(self, words: Iterable[str], pos: str | None = None) -> SourceResult[dict]:
         requested = list(dict.fromkeys(map(normalize_spelling, words)))
         digest, metadata = self._vesum_identity()
@@ -1047,7 +1037,7 @@ class Sources:
         Unknown keys return empty rows; unavailable stores raise to the receipt
         boundary, which converts them to a named refusal. No fuzzy/headword or
         cross-dictionary fallback. VESUM's static-file identity is checked on
-        both sides of a read, as in inspect_many; sources.db uses _db's pinned
+        both sides of a read; sources.db uses _db's pinned
         read-only snapshot. Правопис uses the existing accessor once per section
         and retains those bytes for the session, never a second network lookup.
         """
@@ -1303,15 +1293,6 @@ class Sources:
         # The trie alone does not identify exact-form override changes.
         override_digest = _file_hash(stress.STRESS_OVERRIDES_PATH) if stress.STRESS_OVERRIDES_PATH.exists() else None
         return SourceResult(raw, raw["source"]["digest"], {"overrides_sha256": override_digest})
-
-    def stress_many(self, requests: Iterable[tuple[str, str]]) -> dict[tuple[str, str], SourceResult[dict]]:
-        requested = list(dict.fromkeys((normalize_spelling(form), tag) for form, tag in requests))
-        result = {}
-        for start in range(0, len(requested), BATCH_SIZE):
-            for form, tag in requested[start : start + BATCH_SIZE]:
-                result[form, tag] = self.stress_for_form(form, tag)
-            self._progress("stress", min(start + BATCH_SIZE, len(requested)), len(requested))
-        return result
 
     def ulif_entries(self, lemmas: Iterable[str]) -> SourceResult[dict[str, list[dict]]]:
         """Raw DictUA groups keyed by caller spelling, looked up by the oracle's key.
@@ -1676,21 +1657,6 @@ def classify_link_status(status: int) -> str:
     if status in {404, 410}:
         return codes.DEAD_LINK
     return codes.UNVERIFIABLE
-
-
-@lru_cache(maxsize=1)
-def _default() -> Sources:
-    return Sources()
-
-
-def inspect_lemma_forms(lemma: str, pos: str) -> ParadigmResult:
-    return _default().inspect_lemma_forms(lemma, pos)
-
-
-def stress_for_form(
-    form: str, vesum_tags: str, *, lemma: str | None = None, homonym: int | None = None
-) -> SourceResult[dict]:
-    return _default().stress_for_form(form, vesum_tags, lemma=lemma, homonym=homonym)
 
 
 def __getattr__(name: str) -> Path:

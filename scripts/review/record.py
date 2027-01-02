@@ -252,13 +252,6 @@ def _render_prompt_sha256(
     return rendered.prompt_sha256, ""
 
 
-def rendered_prompt_sha256(
-    manifest_path: Path, root: Path, review_id: str, attempt_id: str, review_access: str = "isolated"
-) -> str | None:
-    """The sha256 of this manifest's review prompt rendered with these ids, or ``None`` when it cannot be rendered."""
-    return _render_prompt_sha256(manifest_path, root, review_id, attempt_id, review_access)[0]
-
-
 def _reviewer_prompt_sha256_nodes(root: yaml.Node | None) -> tuple[yaml.ScalarNode, yaml.Node, yaml.ScalarNode] | None:
     """Return the unique ``reviewer`` entry and its unique ``prompt_sha256`` scalar.
 

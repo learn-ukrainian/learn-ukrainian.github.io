@@ -8,9 +8,9 @@
  * or the activity `explanation` (order, pick-syllables).
  *
  * This is a component-fixture test (real DOM events against direct props),
- * not a built-output test: it does not build a lesson through the engine or
- * call `rendered_report`. That is A1-P3 part 2, after A1-P1 merges (header
- * §5 row, r3.2) — see docs/epics for the tracking item.
+ * not a built-output test: it does not build a lesson through the engine.
+ * That is A1-P3 part 2, after A1-P1 merges (header §5 row, r3.2) — see
+ * docs/epics for the tracking item.
  */
 
 import { describe, test, expect } from 'vitest';

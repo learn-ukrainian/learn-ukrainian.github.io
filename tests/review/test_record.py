@@ -2043,11 +2043,7 @@ def _rendered(world: World, made: dict[str, Any], access: str = "isolated") -> s
         world.manifest(made["n"]), repo_root=world.root, review_id=made["review_id"],
         attempt_id=made["attempt_id"], review_access=access,
     )
-    sha = record.rendered_prompt_sha256(
-        world.manifest(made["n"]), world.root, made["review_id"], made["attempt_id"], access
-    )
-    assert sha is not None
-    assert rendered.prompt_sha256 == sha
+    sha = rendered.prompt_sha256
     prompt = world.out / f"{sha}.prompt"
     prompt.write_bytes(rendered.prompt.encode("utf-8"))
     if not hasattr(world, "rendered_prompts"):

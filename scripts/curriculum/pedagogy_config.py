@@ -501,11 +501,6 @@ def _structural_immersion_rule(band: dict[str, Any]) -> str:
     return structural + language_roles
 
 
-def _ulp_practices_rule(track: str, module_num: int) -> str:
-    """Deprecated compatibility hook; ULP S1 is embedded in band roles."""
-    return ""
-
-
 def _ulp_letter_module_contract(track: str = "a1") -> str:
     return (
         "## ULP Presentation Pattern — letter_module:true full contract\n"
@@ -574,22 +569,6 @@ _RECYCLE_CADENCE_DEFAULTS: dict[str, dict[str, int]] = {
     "a2": {"recycle_window": 8, "recycle_floor": 6},
     "default": {"recycle_window": 21, "recycle_floor": 12},
 }
-
-# =============================================================================
-# GLOBAL CONSTRAINTS
-# =============================================================================
-
-OVERSHOOT_FACTOR = 1.5  # Default for B1+; A1/A2 use 1.0 (no overshoot)
-
-
-def get_overshoot_factor(level: str) -> float:
-    """A1/A2 should hit the target, not overshoot. B1+ benefits from 1.5x."""
-    base = level.split('-')[0].upper() if level else ''
-    if base in ('A1', 'A2'):
-        return 1.0
-    return OVERSHOOT_FACTOR
-MAX_SENTENCE_LENGTH = 25  # Words
-MANDATORY_CALLOUT_DENSITY = 6 # Callouts per module
 
 def _immersion_track_key(track: str) -> str:
     """Map concrete tracks to the immersion policy family that governs them."""
@@ -723,9 +702,6 @@ def get_immersion_rule(
 ) -> str:
     """Return the writer-facing immersion instruction for a track/module pair."""
     rule = str(compute_immersion_band(track, module_num, learner_state)["rule"])
-    ulp_rule = _ulp_practices_rule(track, module_num)
-    if ulp_rule:
-        return f"{rule}\n\n{ulp_rule}"
     if letter_module and _immersion_track_key(track) in {"a1", "a2"}:
         return f"{rule}\n\n{_ulp_letter_module_contract(track)}"
     return rule
