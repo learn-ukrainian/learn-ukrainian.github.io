@@ -30,7 +30,7 @@ def _stub_document() -> dict:
         "origin": product_policy.POLICY_REL_V2,
         "seats": {
             "content_agent_types": sorted(rules_core.CONTENT_AGENT_TYPES),
-            "ukrainian_content_families": sorted(reviewer_resolver._UKRAINIAN_CONTENT_FAMILIES),
+            "ukrainian_content_families": sorted(product_policy._V1_UKRAINIAN_CONTENT_FAMILY_CEILING),
             "ukrainian_review_seats": [
                 asdict(seat) for seat in sorted(product_policy._V2_REVIEW_SEAT_CEILING, key=lambda seat: seat.route)
             ],
@@ -63,6 +63,7 @@ def policy(request, tmp_path: Path) -> product_policy.ProductPolicy:
 LOOKALIKE = "lookalike"
 NOT_CANONICAL = "not-canonical"
 INVALID = "invalid-input"
+QUORUM = "installed-quorum"
 
 # (case id, changes, expected): True/False, or the refusal kind.
 CHANGE_CASES = [
@@ -135,12 +136,21 @@ FAMILY_CASES = [
     ("lookalike", "Google", LOOKALIKE),
 ]
 
+
+def _quorum(authors: set[str]) -> frozenset[str]:
+    """The families whose approval the installed release's Ukrainian quorum needs for work by ``authors``."""
+    contributing, remaining = ukrainian_seats.ukrainian_quorum(authors, ukrainian_seats.UKRAINIAN_SEAT_FAMILIES)
+    assert remaining == 0 and contributing and not set(contributing) & authors
+    return frozenset(contributing)
+
+
+# Which families review is the release's rule, not this repository's: the policy must ask for the same ones.
 RECEIPT_CASES = [
-    ("sol-author", {"openai"}, {"google"}),
-    ("gemini-author", {"google"}, {"openai"}),
-    ("claude-author", {"anthropic"}, {"google", "openai"}),
-    ("mixed-authors", {"openai", "google"}, {"google", "openai"}),
-    ("unattested", set(), {"google", "openai"}),
+    ("sol-author", {"openai"}, QUORUM),
+    ("gemini-author", {"google"}, QUORUM),
+    ("claude-author", {"anthropic"}, QUORUM),
+    ("mixed-authors", {"openai", "google"}, QUORUM),
+    ("unattested", set(), QUORUM),
     ("lookalike-author", {"OpenAI"}, LOOKALIKE),
     ("bare-string-not-a-collection", "openai", INVALID),
 ]
@@ -215,23 +225,22 @@ def test_sampled_lesson_second_seat(writer, first, expected) -> None:
 def test_ukrainian_content_family_decision(policy, case, family, expected) -> None:
     assert _outcome(lambda: policy.ukrainian_content_family_allowed(family)) == expected
     if isinstance(expected, bool):
-        assert (family in reviewer_resolver._UKRAINIAN_CONTENT_FAMILIES) is expected
+        assert (family in product_policy._V1_UKRAINIAN_CONTENT_FAMILY_CEILING) is expected
+        # Every family that may review Ukrainian is a content family; a release may let fewer review.
+        assert expected or family not in ukrainian_seats.UKRAINIAN_SEAT_FAMILIES
 
 
 @pytest.mark.parametrize(("case", "authors", "expected"), RECEIPT_CASES, ids=[c[0] for c in RECEIPT_CASES])
 def test_review_receipt_decision(policy, case, authors, expected) -> None:
     result = _outcome(lambda: policy.required_review_receipts(authors))
-    assert result == (expected if expected in (LOOKALIKE, INVALID) else frozenset(expected))
-    if expected not in (LOOKALIKE, INVALID):
-        contributing, remaining = ukrainian_seats.ukrainian_quorum(authors, ukrainian_seats.UKRAINIAN_SEAT_FAMILIES)
-        if case == "mixed-authors":
-            # With openai and google both authors, anthropic is the sole independent family left and
-            # satisfies the Ukrainian quorum on its own (remaining == 0; machinery #1906).
-            assert contributing == ("anthropic",)
-            assert not set(contributing) & authors
-            assert remaining == 0
-        else:
-            assert remaining == 0 and frozenset(contributing) == frozenset(expected)
+    if expected == QUORUM:
+        # The policy adds up the receipts of each author.
+        expected = frozenset().union(*(_quorum({author}) for author in authors)) if authors else _quorum(set())
+    assert result == expected
+    if case == "mixed-authors":
+        # With openai and google both authors, anthropic is the sole independent family left and
+        # satisfies the Ukrainian quorum on its own (machinery #1906).
+        assert _quorum(authors) == {"anthropic"}
 
 
 def test_stub_and_real_policy_are_the_same_decisions(tmp_path: Path) -> None:
