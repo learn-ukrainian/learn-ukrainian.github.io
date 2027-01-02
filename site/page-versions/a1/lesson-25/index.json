@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-25",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "First edition of the lesson on calling people by name and greeting a neighbour politely.",
+    "sha256": "50e39a375c1f74fc5e3d2d8cb92288ed04f6560861fbca470f8298e838d42431"
+  },
+  "kept": []
+}
