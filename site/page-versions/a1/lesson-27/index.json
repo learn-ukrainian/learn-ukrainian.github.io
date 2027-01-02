@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-27",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "First edition of this lesson.",
+    "sha256": "72302d934a1b37060252af5bc94f6006f542b5c4525f9c43ce46be06b3f90c1e"
+  },
+  "kept": []
+}
