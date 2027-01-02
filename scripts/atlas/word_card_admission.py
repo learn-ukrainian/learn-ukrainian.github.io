@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,6 +21,8 @@ _HISTORICAL_SOURCE_ID = "".join(("sum", "11"))
 # The build records every source read, including empty results, under this key.
 # It is not a permissions-register source.
 _READ_LOG_INPUT_KEY = "consumed"
+# These books share the textbooks table, but have register rows and scopes of their own, or none.
+_RESTRICTED_BOOK = re.compile(r"(?:^|[\s:/])(?:ulp-\d|anna-ohoiko-|owned-|private-|uni-)")
 
 
 class AdmissionRefusal(ValueError):
@@ -50,6 +53,16 @@ def _matches(assertion: dict, selector: dict) -> bool:
     )
 
 
+def _names_restricted_book(assertion: dict) -> bool:
+    """A card serialized before its converter knew these books cites them as ordinary textbooks."""
+    value = assertion.get("value")
+    passage = value.get("passage") if isinstance(value, dict) else None
+    places = [assertion["locator"], assertion.get("source_record_key")]
+    if isinstance(passage, dict):
+        places += [passage.get("source_file"), passage.get("chunk_id")]
+    return assertion["source_id"] == "textbooks" and any(_RESTRICTED_BOOK.search(str(p)) for p in places if p)
+
+
 def _filter_reason(assertion: dict, source: dict | None, withdrawn: set[str],
                    scope: str) -> str | None:
     if assertion["status"] != "active":
@@ -58,6 +71,8 @@ def _filter_reason(assertion: dict, source: dict | None, withdrawn: set[str],
         return "withdrawn"
     if source is None or scope not in source.get("appears_in", []):
         return f"{scope}_scope_absent"
+    if _names_restricted_book(assertion):
+        return "misattributed_source"
     # Context is retained in the internal card. No Soviet dictionary payload
     # enters this modern-definition dataset, even when its scope says dataset.
     if assertion["source_id"] == _HISTORICAL_SOURCE_ID or assertion["field"] in {
@@ -290,6 +305,7 @@ def admit(
             raise AdmissionRefusal("Withdrawal selector matches no active assertion")
         withdrawn.update(matches)
     withdrawn, _ = affected(withdrawn, records)
+    generated = {entry["output"]["key"] for entry in records.values() if entry["output"]["kind"] == "assertion"}
     fields, refusals, pending = {}, {}, {}
     for key, (card, a) in inventory.items():
         reason = _filter_reason(a, sources.get(a.get("source_id")), withdrawn, destination)
@@ -298,6 +314,9 @@ def admit(
             continue
         source = sources[a["source_id"]]
         if a["producer"]["kind"] != "generator":
+            if key in generated:  # the companion knows better than the label
+                refusals[key] = "derived_without_lineage"
+                continue
             fields[key] = _field(a, source, register)
             continue
         origin = _origin(a, card, records.get(a["producer"].get("derived_id")), inventory, destination)
