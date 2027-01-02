@@ -1,4 +1,5 @@
 /** Private first reading lesson. Only lesson.ts is selected by the public route. */
+import './a1-01.css';
 import { letterGuides } from '@site/src/components/letterGuides';
 import { letterImage } from '@site/src/components/letterStrokes';
 import type { Lesson, LessonExercise, LessonWord } from '@site/src/trail-post/lesson/lesson';
@@ -87,7 +88,7 @@ export const lesson: Lesson = {
         { p: 'Listen to {kiIk}. In the first half, you go from the consonant straight into the vowel. In the second, you start with the vowel. Try both ways. Now say **кі** and finish with **т**. You have {kit}.' },
         { heading: 'Two more vowels' },
         { letters: ['А', 'О'] },
-        { p: 'The small letters are **а** and **о**. Listen to the word for “dad”, {tato}. The same **т** comes twice, first with **а**, then with **о**. The second vowel stays clear even though the first is stronger. Keep **о** steady all the way through, with your lips rounded.' },
+        { p: 'The small letters are **а** and **о**. Listen to the word for “dad”, {tato}. The same **т** comes twice, first with **а**, then with **о**. The second vowel stays clear even though the first is stronger. Try holding the final **о** steady. Can you hear the same sound from start to finish?' },
         { p: 'Join the sounds in {taTo} without a pause. Now try a different ending.' },
         { table: [['**та**', '**то**', '{tato}', 'dad'], ['**та**', '**к**', '{tak}', 'yes']] },
         { p: 'The first two letters of both words are the same. In {tak} the **к** closes the word. There’s no little vowel after it.' },
@@ -113,9 +114,9 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Read each pair aloud before you listen. When you change the order, which sound do you hear first?' },
         { row: [words.kaAk, words.saAs, words.taAt] },
-        { p: 'Now keep the consonant and change the vowel. Before **і**, your tongue lifts towards the roof of your mouth. Listen for the softer **с** and **т**.' },
+        { p: 'Now keep the first letter and change the vowel. Listen for a change in the consonant too. Both **с** and **т** sound softer before **і**.' },
         { row: [words.saSi, words.taTi] },
-        { p: 'Try **ті** and then **та**. Can you feel the middle of your tongue come down? Say **сі**, then **са**, and listen again to check.' },
+        { p: 'Try the softer sound first this time. Say **ті**, then **та**. Now say **сі**, then **са**. Play the pairs again to check.' },
         { heading: 'Two signs at the station' },
         { pictures: [{ src: sign('taxi', 'ТАКСІ'), alt: 'A yellow car under the sign ТАКСІ' }] },
         { p: 'Look at the first three letters on the sign. You already know how to read **ТАК**. Add **СІ**. What do you hear?' },
@@ -160,7 +161,7 @@ export const lesson: Lesson = {
         { exercise: {
           kind: 'handwriting', guided: true, name: 'From a letter to a word',
           instruction: 'Trace each pair. Write the last word on the empty line, then compare. Check the height of the letters and the dot over і.',
-          lines: ['О о', 'С с', 'А а', 'І і', 'К к', 'Т т', 'тато', 'так', 'кіт', 'сік'], copy: 'сік', sounds: [tak, kit, sik],
+          lines: ['О о', 'С с', 'А а', 'І і', 'К к', 'Т т', 'тато', 'так', 'кіт', 'сік'], copy: 'сік', sounds: [tato, tak, kit, sik],
         } },
         { exercise: {
           kind: 'quiz', name: 'Прочита́йте · Read', instruction: 'Match each handwritten word to the print.',
@@ -193,7 +194,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'A Ukrainian **і** and an English *i* look alike. A computer can tell them apart. The keys below are Ukrainian. Try **к**, then **і**, then **т** to type **кіт**.' },
         { exercise: {
-          kind: 'type', name: 'Labels', rows, instruction: 'Type each label. Leave off the stress mark.',
+          kind: 'type', name: 'Labels', rows, instruction: 'Type each word. Leave off the stress mark.',
           items: [
             { prompt: 'cat', image: { src: thing('cat'), alt: 'A ginger cat' }, answers: ['кіт'], sound: kit },
             { prompt: 'juice', image: { src: thing('juice'), alt: 'A glass of juice' }, answers: ['сік'], sound: sik },
@@ -223,8 +224,8 @@ export const lesson: Lesson = {
         { exercise: {
           kind: 'quiz', name: 'Your turn', instruction: 'Listen to your friend. Say your reply before you play the two choices. Then choose the reply that fits.',
           questions: [
-            { ...reply('Greet your friend back.', answer, thanks, 'You can echo the greeting.', 'That would thank your friend.'), host: hear(greet, 'your friend') },
-            { ...reply('Accept the drink and thank your friend.', accept, hi, 'You said yes and added a thank you.', 'You’ve already said hello.'), host: hear(offer, 'your friend') },
+            { ...reply('Greet your friend back.', answer, accept, 'You can echo the greeting.', 'That accepts a drink. Your friend has only said hello.'), host: hear(greet, 'your friend') },
+            { ...reply('Accept the drink and thank your friend.', accept, answer, 'You said yes and added a thank you.', 'You’ve already said hello.'), host: hear(offer, 'your friend') },
           ],
         } },
         { p: 'Now it’s your glass of juice. Say hello, then offer it to your friend. Check against the two lines marked A. If the offer sounded flat, try again with your voice going up.' },
@@ -244,7 +245,7 @@ export const lesson: Lesson = {
         { letters: ['с', 'т', 'о'] },
         { exercise: {
           kind: 'quiz', name: 'Read it aloud', instruction: 'Read first, then play both recordings.',
-          questions: [reply('Which reading did you get?', sto, tak, 'That’s 100! You read the word сто. Let the hiss of с run straight into т. There’s just one vowel at the end.', 'That was “yes”. Listen for the о at the end of the number.')],
+          questions: [reply('Which reading did you get?', sto, sik, 'That’s 100! You read the word сто. Let the hiss of с run straight into т. There’s just one vowel at the end.', 'That was сік, “juice”. Both start with с. Try again and listen for т followed by о.')],
         } },
       ],
     },

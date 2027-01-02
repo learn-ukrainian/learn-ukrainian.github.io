@@ -1,0 +1,12 @@
+/* Give the friend's cue its own line above the two recorded choices. */
+#friends [data-activity='listening-host'] {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#friends [data-activity='listening-host']::after {
+  content: 'Your friend';
+  font-weight: 700;
+}

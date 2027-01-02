@@ -729,6 +729,22 @@ describe('First reading trial', () => {
     }
   });
 
+  test('each conversational cue offers both replies by the same partner, so voice cannot give away the answer', () => {
+    const blocks = trial.parts.find(part => part.id === 'friends')!.blocks;
+    const cues = blocks.flatMap(block => 'exercise' in block && block.exercise.kind === 'quiz' ? block.exercise.questions ?? [] : []);
+    const exchange = blocks.flatMap(block => 'table' in block && block.conversation ? block.table : []);
+    const turns = exchange.map(([, key]) => trial.sounds[key.slice(1, -1)].url);
+    const replies = turns.filter((_, i) => i % 2 === 1);
+    expect(new Set(replies).size).toBeGreaterThan(1);
+    expect(cues).toHaveLength(replies.length);
+    for (const [i, cue] of cues.entries()) {
+      expect(cue.host?.url).toBe(turns[2 * i]);
+      const options = cue.option_media!.map(media => media?.kind === 'audio' && media.src);
+      expect(new Set(options)).toEqual(new Set(replies));
+      expect(options[cue.options.findIndex(choice => choice.correct)]).toBe(replies[i]);
+    }
+  });
+
   test('the first independent reading has no earlier model and its correct clip reads the displayed letters', () => {
     const end = trial.parts.find(part => part.id === 'read')!;
     const target = end.blocks.flatMap(block => 'letters' in block ? block.letters : []).join('');
