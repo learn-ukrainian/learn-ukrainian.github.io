@@ -39,13 +39,43 @@ one or more named tracks:
   dialectal language;
 - register, OCR, proper names, ambiguity, overcorrection, and protected text.
 
-The 1,000 error cases retain UA Eval 0.1.1 human gold. The 1,000 correct
-controls are deterministic derivatives of accepted human-gold targets.
-Protected and unresolved tracks use visibly labelled source-backed or
-controlled silver seeds. Context wrappers increase controlled coverage, not
-lexical diversity: the 4,000 cases are not 4,000 independent linguistic
-judgments. The release claims 1,000 independent human-gold anchors and reports
-every other evidence grade explicitly.
+The 1,000 error cases (`human_gold`) draw from UA Eval 0.1.1 human gold, and
+the 1,000 correct controls (`human_gold_derived_control`) are deterministic
+derivatives of accepted human-gold targets from that same material. Protected
+and unresolved tracks use visibly labelled source-backed or controlled silver
+seeds. Context wrappers increase controlled coverage, not lexical diversity:
+the 4,000 cases are not 4,000 independent linguistic judgments. The frozen
+v0.1.0 release historically claimed "1,000 independent human-gold anchors" to
+refer to the 1,000 error rows in contrast to the 4,000 total cases, while
+reporting every other evidence grade explicitly.
+
+> **Anchor-count erratum (2027-01-02):** the historical v0.1.0 claim of "1,000
+> independent human-gold anchors" cannot establish 1,000 independent human
+> judgments. In the frozen `data/projects/ua_open_weight_eval/v0.1.0/cases.jsonl`
+> built by `build_cases()` in `scripts/projects/ua_open_weight_eval/suite_cli.py`,
+> the 1,000 `error` rows cycle modulo 677 over the 677 sentences in
+> `data/projects/ua_eval_harness/heldout_manifest_v1.json`. Within the 1,000
+> `error` rows, there are 677 distinct `evidence.transformation.anchor_item_id`
+> values: 354 appear once (`identity`, unwrapped) and 323 appear twice (once as
+> `identity` and once with a `context_wrapper`). The 1,000 `correct_control`
+> rows are derived from accepted targets of the exact same 677 anchor item IDs
+> with the exact same 354-once / 323-twice reuse pattern, so they draw from the
+> same underlying material and add no independent judgments. Nor do 677
+> distinct item IDs prove statistical independence: those 677 held-out
+> sentences come from 153 distinct documents and 71 distinct authors in UA-GEC
+> 2.0 `gec-fluency/test`, so items share upstream document, author, and corpus
+> context.
+>
+> This file (`docs/projects/ua-open-weight-eval/README.md`) is the repository
+> guide only and is not part of `PUBLICATION_FILES` in `suite_cli.py`. Because
+> the frozen v0.1.0 release files, code, package sources, and published archive
+> remain byte-unchanged, users will still see the historical 1,000-anchor claim
+> in the packaged README
+> (`docs/projects/ua-open-weight-eval/HUGGING_FACE_README.md`, staged as
+> `README.md`), in `docs/projects/ua-open-weight-eval/DATA_CARD.md`, and in the
+> generated `PUBLICATION_MANIFEST.json` (including the published
+> `ua-open-weight-eval-v0.1.0` release) under the legacy machine-readable
+> policy field `policies.independent_human_judgments_claimed: 1000`.
 
 The byte-level licensing and attribution boundary is in
 [Third-party notices](THIRD_PARTY_NOTICES.md). The separate
@@ -150,10 +180,19 @@ publication is ineligible; it is not an infrastructure-only warning to ignore.
 правильних контрольних, захищених і нерозв'язаних. Для кожного прикладу
 збережено джерело, рівень доказовості та хеш. Результати подаються окремо за
 всіма чотирнадцятьма напрямами; єдиного оманливого показника «якості
-української» немає. Ці 4 000 прикладів не є 4 000 незалежних мовних суджень:
-людською золотою основою є 1 000 помилкових прикладів, а решта містить
-детерміновані контрольні похідні та явно позначені срібні або нерозв'язані
-дані.
+української» немає. Ці 4 000 прикладів не є 4 000 незалежних мовних суджень.
+Історичне твердження замороженого випуску v0.1.0 про 1 000 незалежних золотих
+прикладів («1,000 independent human-gold anchors») стосувалося 1 000 помилкових
+рядків, але не доводить 1 000 незалежних людських суджень: і 1 000 помилкових
+рядків, і 1 000 правильних контрольних похідних побудовано з тих самих 677
+унікальних ідентифікаторів вихідних речень (354 використано один раз, 323 —
+двічі). Самі 677 ідентифікаторів також не доводять статистичної незалежності,
+бо ці речення походять зі 153 документів і від 71 автора. Решта 2 000
+прикладів — явно позначені срібні та нерозв'язані дані. Оскільки файли
+замороженого випуску не змінюються, історичне формулювання досі зберігається в
+`HUGGING_FACE_README.md` (запакованому `README.md`), `DATA_CARD.md` і в полі
+`policies.independent_human_judgments_claimed: 1000` у
+`PUBLICATION_MANIFEST.json`.
 
 Команда `prepare` створює пакет без правильних відповідей і використовує
 непрозорі послідовні ідентифікатори без міток категорій. Модель працює з ним
