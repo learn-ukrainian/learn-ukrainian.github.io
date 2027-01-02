@@ -1,0 +1,32 @@
+[
+  {
+    "name": "sophia6-achernar-uk",
+    "takes": 1,
+    "voices": {
+      "narrator": "Achernar"
+    },
+    "scene": "(A calm narrator of a good documentary film speaks to one attentive listener. Steady, warm, clear, unhurried, close to the microphone. Every word fully pronounced to its last sound. No sighs, no gasps, no whisper, no drama, no advertising tone. The accent marks show the stressed vowel of each word and are obeyed exactly. After every paragraph there is a full second of silence. Language: Ukrainian, with Ukrainian vowels that are never reduced and the soft Ukrainian г.)",
+    "lines": [
+      {
+        "speaker": "narrator",
+        "text": "Княги́ня купи́ла зе́млю.\n\nНа цій стіні́ ви́дряпали імена́ сві́дків.\n\nА її́ і́мені тут нема́є.\n\nЦе Софі́йський собо́р у Ки́єві.\n\nНа стіні́ вона́ лише́ «Все́володова» — дружи́на кня́зя Все́волода.\n\nТак зва́ли двох кня́зів.\n\nМо́же, зе́млю купи́ла вдова́ Все́волода Яросла́вича.\n\nВін поме́р навесні́ ти́сяча дев’яно́сто тре́тього ро́ку.\n\nЗа шість ти́жнів і день ї́хній син утопи́вся в рі́чці, коли́ тіка́в із про́граної би́тви.\n\n«І пла́кала за ним ма́ти його́», — написа́в літопи́сець.\n\nА її́ і́мені в цьо́му за́писі теж нема́є.\n\nТа де́які лю́ди видря́пували на цих сті́нах свої́ імена́ в моли́тві — ві́рили, що вона́ трива́тиме, коли́ вони́ пі́дуть.\n\nА як зва́ти вас?",
+        "style": "(A gentle woman, plain and near.)"
+      }
+    ]
+  },
+  {
+    "name": "sophia6-charon-en",
+    "takes": 1,
+    "voices": {
+      "narrator": "Charon"
+    },
+    "scene": "(A calm narrator of a good documentary film speaks to one attentive listener. Steady, warm, clear, unhurried, close to the microphone. Every word fully pronounced to its last sound. No sighs, no gasps, no whisper, no drama, no advertising tone. After every paragraph there is a full second of silence. Language: English. Names: Vsevolod is spoken VSEH-vo-lod, three syllables, stress on the first; Kyiv is KIH-yiv; Yaroslavych is ya-ro-SLA-vych.)",
+    "lines": [
+      {
+        "speaker": "narrator",
+        "text": "A princess bought land.\n\nThe witnesses' names are scratched into this wall.\n\nYet her name isn't here.\n\nThis is Saint Sophia Cathedral in Keev.\n\nOn the wall, she is only “Vsevolod's” — the wife of Prince Vsevolod.\n\nTwo princes had that name.\n\nPerhaps Vsevolod Yaroslavych's widow bought the land.\n\nHe died in the spring of ten ninety-three.\n\nSix weeks and a day later, their son drowned in a river while fleeing a lost battle.\n\n“And his mother wept for him,” wrote the chronicler.\n\nAnd her name isn't in that entry either.\n\nYet some people scratched their names into these walls in prayer, believing it would go on after they left.\n\nAnd what about your name?",
+        "style": "(A grown man with a warm, clear voice; sober, kind.)"
+      }
+    ]
+  }
+]

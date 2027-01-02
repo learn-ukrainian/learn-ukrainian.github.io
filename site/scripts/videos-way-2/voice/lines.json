@@ -1,0 +1,94 @@
+[
+  {
+    "uk": "Княги́ня купи́ла зе́млю.",
+    "en": "A princess bought land.",
+    "page": "p1: «Княгиня купила землю.»",
+    "source": "Inscription 88, lines 3 and 11–14",
+    "mark": "fact"
+  },
+  {
+    "uk": "На цій стіні́ ви́дряпали імена́ сві́дків.",
+    "en": "The witnesses' names are scratched into this wall.",
+    "page": "p1: «Серед свідків були Яким, Степко, Данило, Марко… На стіні Софійського собору в Києві для їхніх імен місце знайшлося.» p5: «угоду видряпали просто на розписаному тиньку»",
+    "source": "Inscription 88, lines 3–10",
+    "mark": "fact"
+  },
+  {
+    "uk": "А її́ і́мені тут нема́є.",
+    "en": "Yet her name isn't here.",
+    "page": "p1: «Для її власного імені — ні.»",
+    "source": "Inscription 88, line 3",
+    "mark": "fact"
+  },
+  {
+    "uk": "Це Софі́йський собо́р у Ки́єві.",
+    "en": "This is Saint Sophia Cathedral in Kyiv.",
+    "page": "p1: «На стіні Софійського собору в Києві»",
+    "source": "The place of inscription 88",
+    "mark": "fact"
+  },
+  {
+    "uk": "На стіні́ вона́ лише́ «Все́володова» — дружи́на кня́зя Все́волода.",
+    "en": "On the wall, she is only “Vsevolod's” — the wife of Prince Vsevolod.",
+    "page": "p12: «Княгиню названо Всеволодовою, тобто за чоловіком.»",
+    "source": "Inscription 88, line 3 and Korniienko's comment",
+    "mark": "fact"
+  },
+  {
+    "uk": "Так зва́ли двох кня́зів.",
+    "en": "Two princes had that name.",
+    "page": "p12: «Та є дві версії. Висоцький вважав… Корнієнко підтримує іншу версію»",
+    "source": "Korniienko's comment on inscription 88",
+    "mark": "fact"
+  },
+  {
+    "uk": "Мо́же, зе́млю купи́ла вдова́ Все́волода Яросла́вича.",
+    "en": "Perhaps Vsevolod Yaroslavych's widow bought the land.",
+    "page": "p12: «Корнієнко підтримує іншу версію»",
+    "source": "Korniienko's comment on inscription 88. The spoken “perhaps” governs the identification",
+    "mark": "possible"
+  },
+  {
+    "uk": "Він поме́р навесні́ ти́сяча дев’яно́сто тре́тього ро́ку.",
+    "en": "He died in the spring of ten ninety-three.",
+    "page": "p14: «У квітні 1093 року помер її чоловік Всеволод».",
+    "source": "Chronicle, year 1093: death on 13 April",
+    "mark": "fact"
+  },
+  {
+    "uk": "За шість ти́жнів і день ї́хній син утопи́вся в рі́чці, коли́ тіка́в із про́граної би́тви.",
+    "en": "Six weeks and a day later, their son drowned in a river while fleeing a lost battle.",
+    "page": "p16: «Разом із Володимиром тікав його брат Ростислав, син княгині.» Note 16: «Ростислав загинув 26 травня.»",
+    "source": "Chronicle, year 1093. From 13 April to 26 May are 43 days",
+    "mark": "fact"
+  },
+  {
+    "uk": "«І пла́кала за ним ма́ти його́», — написа́в літопи́сець.",
+    "en": "“And his mother wept for him,” wrote the chronicler.",
+    "page": "p16: «І плакала за ним мати його», — пише літописець.",
+    "source": "Chronicle, year 1093, note 16",
+    "mark": "fact",
+    "highPoint": true
+  },
+  {
+    "uk": "А її́ і́мені в цьо́му за́писі теж нема́є.",
+    "en": "And her name isn't in that entry either.",
+    "page": "Note 16: «Ім’я Анни в цьому місці теж додав перекладач.»",
+    "source": "Hypatian Codex, leaf 81 verso, year 1093: this entry only",
+    "mark": "fact"
+  },
+  {
+    "uk": "Та де́які лю́ди видря́пували на цих сті́нах свої́ імена́ в моли́тві — ві́рили, що вона́ трива́тиме, коли́ вони́ пі́дуть.",
+    "en": "Yet some people scratched their names into these walls in prayer, believing it would go on after they left.",
+    "page": "Not in the lesson. Inscriptions 96 and 328 are signed prayers",
+    "source": "Korniienko in [Українська правда, «Вічна молитва»](https://www.pravda.com.ua/articles/2021/07/02/7299127/). “Some people” limits the claim",
+    "mark": "interpretation"
+  },
+  {
+    "uk": "А як зва́ти вас?",
+    "en": "And what about your name?",
+    "page": "Names page: «Напишіть своє ім’я і подивіться, чи є там таке саме.»",
+    "source": "Viewer prompt from the name search, no historical claim",
+    "mark": "question"
+  }
+]
