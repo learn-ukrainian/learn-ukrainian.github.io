@@ -1,18 +1,18 @@
 /** Private first reading lesson. Only lesson.ts is selected by the public route. */
-import { letterGuides } from '../../../../components/letterGuides';
-import { letterImage } from '../../../../components/letterStrokes';
-import type { Lesson, LessonExercise, LessonWord } from '../../../../trail-post/lesson/lesson';
-import { prints } from '../lesson-08/pictures';
-import { say } from './lesson';
-import { sign, thing } from './pictures';
-import { reader } from './scenes';
+import { letterGuides } from '@site/src/components/letterGuides';
+import { letterImage } from '@site/src/components/letterStrokes';
+import type { Lesson, LessonExercise, LessonWord } from '@site/src/trail-post/lesson/lesson';
+import { prints } from '@site/src/data/a1/lessons/lesson-08/pictures';
+import { say } from '@site/src/data/a1/lessons/lesson-01/lesson';
+import { sign, thing } from '@site/src/data/a1/lessons/lesson-01/pictures';
+import { reader } from '@site/src/data/a1/lessons/lesson-01/scenes';
 
 const letters = ['А', 'О', 'І', 'К', 'С', 'Т'];
 const rows = [['а', 'о', 'і'], ['к', 'с', 'т']];
 // Only the private entry point imports these assets. Keep playable local URLs even for short clips.
-const files = import.meta.glob<string>('./trial/*.{mp3,webp}', { eager: true, import: 'default', query: '?url&no-inline' });
+const files = import.meta.glob<string>('./a1-01/*.{mp3,webp}', { eager: true, import: 'default', query: '?url&no-inline' });
 function asset(name: string) {
-  const url = files['./trial/' + name];
+  const url = files['./a1-01/' + name];
   if (!url) throw new Error(`Missing lesson 1 trial file: ${name}`);
   return url;
 }

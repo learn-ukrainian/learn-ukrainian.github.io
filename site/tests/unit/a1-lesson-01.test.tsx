@@ -22,7 +22,7 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
-import { lesson as trial } from '@site/src/data/a1/lessons/lesson-01/trial';
+import { lesson as trial } from '../../../plans/a1-next/trials/a1-01';
 import { numberExercises, parseProse } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 
