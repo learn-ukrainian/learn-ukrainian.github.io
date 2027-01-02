@@ -1,0 +1,1926 @@
+{
+  "published": false,
+  "whats_new": {
+    "published": "2026-12-29T12:00:00Z",
+    "en_title": "Kyrylo Rozumovskyi",
+    "uk": "Коли по Кирила Розумовського прислали офіцера, він сховався на дереві. Коли його обирали гетьманом у Глухові, його на майдані не було. Як хлопець із Лемешів став останнім гетьманом України?",
+    "en": "When an officer came for Kyrylo Rozumovskyi, he hid up a tree. When the Cossacks elected him hetman in Hlukhiv, he was absent from the square. How did the boy from Lemeshi become Ukraine’s last hetman?"
+  },
+  "person": 53,
+  "title": "Кирило Розумовський",
+  "role": "Останній гетьман України",
+  "period": "1724 або 1728 — 1803",
+  "era": "indigo",
+  "duration": "9 частин · ≈ 18 хв читання",
+  "opening": {
+    "file": "kyrylo",
+    "width": 458,
+    "height": 596,
+    "alt": "Кирило Розумовський у червоному вбранні з блакитною стрічкою, з булавою в руці",
+    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Kirill_Razumovsky_Tokke.jpg\">Кирило Розумовський</a>. Портрет роботи Луї Токе, 1758 рік",
+    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Kirill_Razumovsky_Tokke.jpg\">Кирило Розумовський</a> · Луї Токе, 1758 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+  },
+  "chapters": [
+    {
+      "number": "I",
+      "title": "На дереві",
+      "paragraphs": [
+        {
+          "n": 1,
+          "text": [
+            "По Кирила прислали офіцера, а Кирило виліз на дерево. Побачив ",
+            {
+              "word": 0,
+              "label": "мундир"
+            },
+            ", злякався, що його хочуть забрати в солдати, і сховався. Знімати його звідти, згадував граф Федір Головкін, довелося голодом."
+          ],
+          "evidence": "<strong>1.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>. Головкін переказує слова самого Розумовського."
+        },
+        {
+          "n": 2,
+          "text": [
+            "Від кого граф це чув? Від самого Кирила. Хлопець був уже чималий. Головкін навіть називає його дорослим і пише, що вчити Кирила почали у вісімнадцять років. До столиці його звелів привезти старший брат Олексій."
+          ],
+          "evidence": "<strong>2.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>."
+        },
+        {
+          "n": 3,
+          "text": [
+            "Обидва брати народилися в одній хаті в селі Лемешах Козелецької сотні Київського полку. Батько, козак Григорій Розум, помер близько 1730 року. У матері, Наталії Розумихи, було шестеро дітей, троє синів і троє дочок."
+          ],
+          "evidence": "<strong>3.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208\">208</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>."
+        },
+        {
+          "n": 4,
+          "text": [
+            "Коли народився Кирило? День називають той самий, 18 березня за старим стилем, а рік то 1724, то 1728. Історик Олексій Путро покладається на власноручну записку Розумовського й гадає, що біографів збив із пантелику напис на могилі. Якщо він має рацію, напис на надгробку зробив ",
+            {
+              "word": 1,
+              "label": "гетьмана"
+            },
+            " на чотири роки молодшим."
+          ],
+          "evidence": "<strong>4.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. Путро віддає перевагу 1724 рокові, Дзюба — 1728-му."
+        },
+        {
+          "n": 5,
+          "text": [
+            "Як же потрапив до столиці сам Олексій? За ",
+            {
+              "word": 3,
+              "label": "переказами"
+            },
+            ", він пас сільське стадо й ходив на науку до ",
+            {
+              "word": 50,
+              "label": "дячка"
+            },
+            " в сусіднє село Чемер. А вдома за читання книжок на нього гнівався батько, вічно ",
+            {
+              "word": 4,
+              "label": "напідпитку"
+            },
+            ". Зрештою Олексій утік."
+          ],
+          "evidence": "<strong>5.</strong> О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=31\">31</a>."
+        },
+        {
+          "n": 6,
+          "text": [
+            "На різдвяні свята 1731 року з Угорщини через Чемер повертався полковник Федір Вишневський. У місцевій церкві він випадково почув, як співає молодий козак, і запросив його до придворного хору в Петербург. Олексій погодився відразу."
+          ],
+          "evidence": "<strong>6.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=31\">31</a>."
+        },
+        {
+          "n": 7,
+          "text": [
+            "У столиці на нього чекало більше, ніж хор. Він став фаворитом Єлизавети, якийсь час був бандуристом, а потім ",
+            {
+              "word": 5,
+              "label": "управителем"
+            },
+            " усіх її ",
+            {
+              "word": 44,
+              "label": "маєтків"
+            },
+            ". Чи вони таємно повінчалися? Енциклопедія історії України називає Олексія чоловіком імператриці від 1742 року, а історикиня Олена Дзюба застерігає, що документального підтвердження немає."
+          ],
+          "evidence": "<strong>7.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=32\">32</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>. <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>."
+        },
+        {
+          "n": 8,
+          "text": [
+            "Коли Олексія зробили фельдмаршалом, він, за переказом, пожартував. Назвати його фельдмаршалом цариця може, а от зробити з нього «навіть порядного полковника» їй не до снаги. Кирила ж за наказом Олексія 1742 року привезли до столиці й віддали в науку найкращим учителям."
+          ],
+          "evidence": "<strong>8.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=36\">36</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>. Слова Олексія подано як переказ."
+        }
+      ]
+    },
+    {
+      "number": "II",
+      "title": "Дворянин Обидовський",
+      "paragraphs": [
+        {
+          "n": 9,
+          "text": [
+            "У березні 1743 року за кордон вирушив дворянин Іван Обидовський. Насправді то був Кирило, а чуже ім’я він дістав від брата. Поруч їхав ",
+            {
+              "word": 6,
+              "label": "наставник"
+            },
+            ", ",
+            {
+              "word": 51,
+              "label": "ад’юнкт"
+            },
+            " Російської академії наук Григорій Теплов."
+          ],
+          "evidence": "<strong>9.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>."
+        },
+        {
+          "n": 10,
+          "text": [
+            "Кирило мав надолужити втрачені роки. У Кенігсберзі взявся за німецьку мову, латину й географію, а в Берліні син козака з Лемешів уже вчився в математика Ейлера. Далі були Геттінген, Франція та Італія, а за родинним переказом, і Страсбурзький університет."
+          ],
+          "evidence": "<strong>10.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>."
+        },
+        {
+          "n": 11,
+          "text": [
+            "Тим часом у Росії його зробили графом. 15 липня 1744 року, з нагоди миру зі Швецією, графський титул дістали обидва брати. Навесні 1745 року «Обидовський» повернувся до Петербурга вже графом Розумовським."
+          ],
+          "evidence": "<strong>11.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>."
+        },
+        {
+          "n": 12,
+          "text": [
+            "Того ж року знайшлися й князі в їхньому родоводі. Мануїл Козачинський у «Філософії Аристотелевій» вивів рід Розумовських від князів Рожинських. Зі свого князівського походження обидва графи підсміювалися."
+          ],
+          "evidence": "<strong>12.</strong> О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>."
+        },
+        {
+          "n": 13,
+          "text": [
+            "Систематичної вищої освіти Кирило так і не здобув, зате добре знав французьку й німецьку. У 1746 році одружився з родичкою імператриці Єлизавети Катериною Наришкіною і взяв за нею величезний ",
+            {
+              "word": 7,
+              "label": "посаг"
+            },
+            ". А ще став президентом тієї самої академії, де служив Теплов."
+          ],
+          "evidence": "<strong>13.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=46\">46</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>."
+        },
+        {
+          "n": 14,
+          "text": [
+            "Скільки ж було років президентові? За Путром, призначили його 1746 року, коли йому було двадцять два. За іншою датою народження виходить вісімнадцять, а Енциклопедія починає його президентство ще на рік раніше. Справи академії з огляду на молодість і недосвідченість президента доручили його вихователеві Теплову."
+          ],
+          "evidence": "<strong>14.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=46\">46</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. У Путра фраза про вік розділена між двома сторінками."
+        },
+        {
+          "n": 15,
+          "text": [
+            "Про користь науки президент мав свою думку. Уже в першій промові перед професорами в червні 1746 року він говорив, що слава академії не може бути великою і шляхетною, якщо вона не поєднується з користю. Зажадав, щоб академія ще й навчала."
+          ],
+          "evidence": "<strong>15.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=46\">46</a>."
+        }
+      ]
+    },
+    {
+      "number": "III",
+      "title": "Вистава без головного актора",
+      "paragraphs": [
+        {
+          "n": 16,
+          "text": [
+            "В Україні тим часом просили гетьмана. Одне прохання передали цариці через Олексія Розумовського ще 1743 року, а наступного літа ",
+            {
+              "word": 8,
+              "label": "старшина"
+            },
+            ", козацька верхівка, підготувала нове. Цього разу прохання підписували в усіх полках. 5 травня 1747 року вийшов указ Сенату про відновлення гетьманства, але саме обрання відкладали."
+          ],
+          "evidence": "<strong>16.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=30\">30</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>."
+        },
+        {
+          "n": 17,
+          "text": [
+            "Нарешті 16 січня 1750 року до Глухова прибув генерал-майор граф Гендриков. Старшині він одразу дав зрозуміти, що вибори проведуть про людське око. Гетьмана вже призначено в Петербурзі, і це молодший брат фаворита."
+          ],
+          "evidence": "<strong>17.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=37\">37</a>. <a href=\"https://history.org.ua/?termin=Glukhivski_rady\">О. Гуржій, «Глухівські ради 1750, 1763», ЕІУ</a>."
+        },
+        {
+          "n": 18,
+          "text": [
+            "18 лютого в Глухові зібралися старшина й духовенство, близько тисячі людей. Рядових козаків, за записом Якова Марковича, при цьому не було. А за чотири дні в місті знову збирали людей."
+          ],
+          "evidence": "<strong>18.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=23\">23</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">38</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>. Дзюба відносить зауваження Марковича до зібрання 18 лютого."
+        },
+        {
+          "n": 19,
+          "text": [
+            "Зранку 22 лютого 1750 року вдарили гармати, і на міський ",
+            {
+              "word": 9,
+              "label": "майдан"
+            },
+            " зійшовся великий ",
+            {
+              "word": 10,
+              "label": "натовп"
+            },
+            ". Довкола й на прилеглих вулицях стали всі десять козацьких полків. За відомостями полкових канцелярій, на вибори прибуло 5318 старшин і рядових козаків."
+          ],
+          "evidence": "<strong>19.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">38</a>. <a href=\"https://history.org.ua/?termin=Glukhivski_rady\">О. Гуржій, «Глухівські ради 1750, 1763», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>. У Путра це підсумок відомостей десяти полків."
+        },
+        {
+          "n": 20,
+          "text": [
+            "О дев’ятій почалася церемонія. У ",
+            {
+              "word": 35,
+              "label": "кареті"
+            },
+            " з графом їхав секретар Степан Писарев і тримав у руках велику срібну тарілку з позолотою, а на ній царську ",
+            {
+              "word": 34,
+              "label": "грамоту"
+            },
+            ". На майдані грамоту й гетьманські ",
+            {
+              "word": 52,
+              "label": "клейноди"
+            },
+            " — ",
+            {
+              "word": 13,
+              "label": "булаву"
+            },
+            ", ",
+            {
+              "word": 53,
+              "label": "бунчук"
+            },
+            " і печатку — поклали на два столи, вкриті червоним ",
+            {
+              "word": 11,
+              "label": "крамом"
+            },
+            "."
+          ],
+          "evidence": "<strong>20.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">38</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39\">39</a>."
+        },
+        {
+          "n": 21,
+          "text": [
+            "«Кого хочете в гетьмани?» — питав Гендриков, повертаючись на всі боки. Відповідь була давно готова. «Графа Кирила Григоровича Розумовського!» Найголосніше гукали старшина й духовенство."
+          ],
+          "evidence": "<strong>21.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39\">39</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>. Запитання подано за Дзюбою, повну відповідь — за Путром."
+        },
+        {
+          "n": 22,
+          "text": [
+            "Згоду підтвердили тричі, озвалися гармати й козацькі рушниці, клейноди занесли до Миколаївської церкви. Самого Розумовського на майдані не було. Більшість тих, хто його щойно обрав, узагалі його не знала."
+          ],
+          "evidence": "<strong>22.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">38</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39\">39</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=42\">42</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>."
+        },
+        {
+          "n": 23,
+          "text": [
+            "На ",
+            {
+              "word": 45,
+              "label": "бенкеті"
+            },
+            " старшина подарувала Гендрикову десять тисяч карбованців, а його ",
+            {
+              "word": 12,
+              "label": "почтові"
+            },
+            " ще три тисячі. На самого графа готівки вистачило. На почет і на свято довелося позичити 3525 карбованців. Про ці гроші гетьманові через чотирнадцять років нагадала грамота Катерини II."
+          ],
+          "evidence": "<strong>23.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39\">39</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40\">40</a>. Три тисячі для почту й 525 на свято становили одну позику."
+        },
+        {
+          "n": 24,
+          "text": [
+            "5 червня царський указ затвердив обрання, а в жовтні під владу гетьмана передали й Запорозьку Січ. Свій перший ",
+            {
+              "word": 14,
+              "label": "універсал"
+            },
+            ", гетьманський ",
+            {
+              "word": 39,
+              "label": "наказ"
+            },
+            ", Розумовський видав 28 червня ще в Петербурзі."
+          ],
+          "evidence": "<strong>24.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=47\">47</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=48\">48</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=49\">49</a>."
+        },
+        {
+          "n": 25,
+          "text": [
+            "13 березня 1751 року він присягнув на вірність імператриці. У ",
+            {
+              "word": 15,
+              "label": "присязі"
+            },
+            " назвав себе її рабом і підданим. Договірних статей, які визначали б права обох сторін, не уклали."
+          ],
+          "evidence": "<strong>25.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50\">50</a>."
+        }
+      ]
+    },
+    {
+      "number": "IV",
+      "title": "Музика по-італійському",
+      "paragraphs": [
+        {
+          "n": 26,
+          "text": [
+            "Дев’ятнадцять візків, дванадцять ",
+            {
+              "word": 54,
+              "label": "кибиток"
+            },
+            ", сто дев’яносто вісім коней — то все гетьманський ",
+            {
+              "word": 55,
+              "label": "обоз"
+            },
+            ". 30 червня 1751 року Розумовський у супроводі козацьких полків урочисто прибув до Глухова. В «Історії Русів» стоїть 29 червня."
+          ],
+          "evidence": "<strong>26.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=49\">49</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50\">50</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/istrus/rusiv8.htm\">«Історія Русів», ч. 8</a>. 30 червня називає Путро."
+        },
+        {
+          "n": 27,
+          "text": [
+            "Біля міської ",
+            {
+              "word": 16,
+              "label": "брами"
+            },
+            " на нього чекала старшина. ",
+            {
+              "word": 56,
+              "label": "Архімандрит"
+            },
+            " виголосив ",
+            {
+              "word": 17,
+              "label": "проповідь"
+            },
+            " і окропив гетьмана святою водою. А за два тижні в церкві Святого Миколая перед людьми прочитали царську грамоту. Читав її Теплов."
+          ],
+          "evidence": "<strong>27.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50\">50</a>."
+        },
+        {
+          "n": 28,
+          "text": [
+            "Який же він був, цей ",
+            {
+              "word": 1,
+              "label": "гетьман"
+            },
+            ", що його обрали заочно? За словами Головкіна, майже ",
+            {
+              "word": 18,
+              "label": "сажень"
+            },
+            " на зріст, чудово збудований, із рисами радше приємними, ніж гарними. У манерах його було щось дике, а в ",
+            {
+              "word": 19,
+              "label": "поставі"
+            },
+            " щось східне."
+          ],
+          "evidence": "<strong>28.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>."
+        },
+        {
+          "n": 29,
+          "text": [
+            "Глухів побачив придворне життя. На бенкетах гриміли гармати, грала музика, танцювали. Маркович записував у щоденнику, як уранці був у гетьманському ",
+            {
+              "word": 37,
+              "label": "палаці"
+            },
+            ", після служби там само обідав, увечері був на балу. Іншого разу вранці побував у гетьманському дворі, а ввечері там же дивився комедію."
+          ],
+          "evidence": "<strong>29.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50\">50</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=51\">51</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=53\">53</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=54\">54</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>."
+        },
+        {
+          "n": 30,
+          "text": [
+            "Музикантів і співаків було понад тридцять, а всієї прислуги — 261 особа. Цікаво зазирнути в рахунки гетьманської кухні. Кухарям платили по 48 карбованців на рік, а тому, хто варив борщ, аж 192. Чи можна з платні кухаря вгадати, що любив їсти господар?"
+          ],
+          "evidence": "<strong>30.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=53\">53</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=54\">54</a>. Ю. Фурсова, «До питання про гастрономічні уподобання гетьмана Кирила Розумовського», с. <a href=\"https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=3\">166</a>. Юлія Фурсова вважає таку платню ознакою любові гетьмана до борщу."
+        },
+        {
+          "n": 31,
+          "text": [
+            "22 жовтня 1752 року генеральний ",
+            {
+              "word": 57,
+              "label": "хорунжий"
+            },
+            " Микола Ханенко занотував у щоденнику, що в гетьмана народився син Андрій. Уночі пішов до гетьмана з поздоровленням і там повечеряв. А 1 листопада в гетьманському домі справляли ",
+            {
+              "word": 42,
+              "label": "хрестини"
+            },
+            "."
+          ],
+          "evidence": "<strong>31.</strong> М. Ханенко, «Щоденник», 1752, с. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">472</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">473</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">474</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">38</a>."
+        },
+        {
+          "n": 32,
+          "text": [
+            "Хрещеними батьками Андрія стали старший син гетьмана Олексій і бабуся немовляти Наталія. Після обіду, пише Ханенко, «музика играла по италіанску». А на тій самій сторінці щоденника гетьман уже їде стріляти ",
+            {
+              "word": 20,
+              "label": "тетеруків"
+            },
+            "."
+          ],
+          "evidence": "<strong>32.</strong> <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. М. Ханенко, «Щоденник», 1752, с. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">472</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">473</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">474</a>. Ханенко називає бабусю Наталією Дем’янівною, а в статті про рід Розумовських вона Кирилівна."
+        },
+        {
+          "n": 33,
+          "text": [
+            "Наприкінці грудня 1752 року знову стріляли з гармат. На запрошення імператриці Розумовський виїхав до Москви. До Глухова повернувся аж 2 березня 1757 року. За все своє гетьманування, підрахувала Дзюба, він прожив в Україні лише п’ять років."
+          ],
+          "evidence": "<strong>33.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=59\">59</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=60\">60</a>. М. Ханенко, «Щоденник», 1752, с. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">479</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">66</a>. Час від’їзду занотував Ханенко, роки в Україні порахувала Дзюба."
+        }
+      ]
+    },
+    {
+      "number": "V",
+      "title": "П’ять мільйонів цеглин",
+      "paragraphs": [
+        {
+          "n": 34,
+          "text": [
+            "Коли гетьман їздив оглядати свій край, його зустрічали бенкетами й феєрверками. Він побував майже в усіх полках, відвідав Київ. На прохання численних родичів роздавав їм не тільки маєтки, а й цілі сотенні містечка з вільними людьми."
+          ],
+          "evidence": "<strong>34.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=58\">58</a>."
+        },
+        {
+          "n": 35,
+          "text": [
+            "І містечка роздавати, і полковників призначати гетьман почав сам, без царських указів. 1754 року імператриця зробила йому за це догану. У березні того ж року окремим указом заборонила Розумовському самому призначати полковників. Міг тільки добирати кандидатів. Указ того ж року вимагав докладного звіту про всі прибутки та видатки. Гетьман просив звільнити його від цих звітів, але імператриця відмовила."
+          ],
+          "evidence": "<strong>35.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=58\">58</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=59\">59</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=67\">67</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68\">68</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>."
+        },
+        {
+          "n": 36,
+          "text": [
+            "Як докладно вміли тоді звітувати, видно з рахунків розвідників. Навесні 1753 року до Криму вирушив козак Полтавського полку Йосип Литвиненко, їздили й інші. Особливо цінних відомостей не привезли, зате Андрій Гегела так ретельно записав витрати в Очакові, що знаємо, скільки він платив за харчі. За каву віддав 80 копійок, за хліб — 12, за рибу — 20."
+          ],
+          "evidence": "<strong>36.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=61\">61</a>."
+        },
+        {
+          "n": 37,
+          "text": [
+            "А ось про що гетьман сповістив Петербург. За зиму після неврожаю 1754 року в одному Полтавському полку від нестачі корму загинуло 149 725 голів худоби. Слідом за неврожаєм налетіла ",
+            {
+              "word": 21,
+              "label": "сарана"
+            },
+            ". У вересні 1760 року гетьман писав до Сенату, що козаки Гадяцького полку в поході вже натерпілися голоду й ще натерпляться."
+          ],
+          "evidence": "<strong>37.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68\">68</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=153\">153</a>."
+        },
+        {
+          "n": 38,
+          "text": [
+            "На вимогу Розумовського 13 січня 1752 року царський указ заборонив обертати українців на холопів, невільних людей. Тепер, 1760 року, він сам заборонив селянам без письмового дозволу власника переходити на нові місця і забирати із собою своє майно. Це прискорило закріпачення селян."
+          ],
+          "evidence": "<strong>38.</strong> <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=58\">58</a>."
+        },
+        {
+          "n": 39,
+          "text": [
+            "А на що просив дозволу сам гетьман? 12 квітня 1757 року він писав канцлерові Воронцову про двох українських політичних емігрантів у Криму, Федора Мировича й Федора Нахимовського. Пропонував їх «викрасти або якимсь іншим засобом знищити». У відповіді від 5 травня канцлер ухилився від відповідальності за таку справу."
+          ],
+          "evidence": "<strong>39.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=119\">119</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123\">123</a>. Путро подає і пропозицію гетьмана, і відповідь канцлера."
+        },
+        {
+          "n": 40,
+          "text": [
+            "14 вересня 1751 року Розумовський уперше побачив Батурин, що після розорення військом Меншикова 1708 року все ще стояв пусткою. Через три дні звелів його відбудувати."
+          ],
+          "evidence": "<strong>40.</strong> М. Герасько, «До історії будинків Кирила Розумовського в Батурині», с. <a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=1\">27</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>."
+        },
+        {
+          "n": 41,
+          "text": [
+            "Для самого гетьмана архітекторові Рінальді замовили дім із садом, дерев’яний, на кам’яному ",
+            {
+              "word": 22,
+              "label": "підмурку"
+            },
+            ", на один поверх. Архітектор і сам жив у дерев’яному домі й у листі з України зізнавався, що дуже боїться пожеж."
+          ],
+          "evidence": "<strong>41.</strong> М. Герасько, «До історії будинків Кирила Розумовського в Батурині», с. <a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=2\">28</a>, <a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=3\">29</a>."
+        },
+        {
+          "n": 42,
+          "text": [
+            "Цегли в Батурині виробляли близько двох із половиною мільйонів штук на рік. У березні 1754 року в майстра Карла Пеллі з’явився суперник. Колишній сотенний писар Григорій Ляшков, засуджений за вбивство й засланий на десять років до Батурина, обіцяв п’ять мільйонів. За це просив дострокового звільнення."
+          ],
+          "evidence": "<strong>42.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=55\">55</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56\">56</a>."
+        },
+        {
+          "n": 43,
+          "text": [
+            "Угоду з Пеллі розірвали. Ляшкова на рік поставили майстром ",
+            {
+              "word": 36,
+              "label": "цегельні"
+            },
+            ", а з волею гетьман вирішив почекати, поки побачить, як той працює. Невдовзі в скарбниці забракло грошей. Із трьохсот робітників на цегельні лишили сотню, двісті відпустили додому."
+          ],
+          "evidence": "<strong>43.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=55\">55</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56\">56</a>. Звільнення залежало від результатів роботи."
+        },
+        {
+          "n": 44,
+          "text": [
+            "29 травня 1759 року президент Академії наук підписав наказ надрукувати «Повість минулих літ». Назавтра гетьман універсалом переніс свою резиденцію з Глухова до Батурина. Обидва рази розпоряджався той самий чоловік."
+          ],
+          "evidence": "<strong>44.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=57\">57</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=75\">75</a>."
+        },
+        {
+          "n": 45,
+          "text": [
+            "У березні 1760 року цегляний будинок гетьмана був майже готовий. А що, як у Батурині буде й університет? За проєктом того ж року ректора обирали б щороку, студенти вчилися б фехтувати й носили б ",
+            {
+              "word": 47,
+              "label": "шпаги"
+            },
+            "."
+          ],
+          "evidence": "<strong>45.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=57\">57</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=82\">82</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=83\">83</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=84\">84</a>. Є. Ковальов, «Причинок до історії університету, проєктованого для Батурина за часів гетьманування Кирила Розумовського», с. <a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=3\">97</a>."
+        },
+        {
+          "n": 46,
+          "text": [
+            "Для сорока здібних учнів, зокрема зі збіднілих шляхетських родин, передбачили підготовчу семінарію. А якби до університету захотів вступити кріпак? Від нього вимагали б документа про звільнення. Лишилася ",
+            {
+              "word": 23,
+              "label": "чернетка"
+            },
+            " грамоти про університет на чотири факультети, а сам університет так і не постав."
+          ],
+          "evidence": "<strong>46.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=82\">82</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=83\">83</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=84\">84</a>. Є. Ковальов, «Причинок до історії університету, проєктованого для Батурина за часів гетьманування Кирила Розумовського», с. <a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=1\">95</a>, <a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=3\">97</a>, <a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=4\">98</a>, <a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=5\">99</a>, <a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=6\">100</a>. Ковальов припускає, що гетьман не знайшов слушної нагоди чи не встиг подати грамоту на підпис."
+        }
+      ]
+    },
+    {
+      "number": "VI",
+      "title": "«Розумнішого за нас»",
+      "paragraphs": [
+        {
+          "n": 47,
+          "text": [
+            "Одного літа гетьман щодня їздив у гості до Катерини, майбутньої імператриці, ",
+            {
+              "word": 58,
+              "label": "верст"
+            },
+            " по сорок-п’ятдесят на день. Років через двадцять, згадувала вона, спитала його, чого він тоді їздив. А він, ані хвилини не думавши, відповів, що був закоханий. У кого? У неї."
+          ],
+          "evidence": "<strong>47.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=72\">72</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=73\">73</a>. Це спогад Катерини, наведений у Путра."
+        },
+        {
+          "n": 48,
+          "text": [
+            "Катерина запевняла, що про це кохання й не підозрювала, а історик Зенон Когут припускає, що в них був роман. Ще в серпні 1756 року вона в листі переказала гетьманову обіцянку боронити її, хоч би довелося й життя віддати."
+          ],
+          "evidence": "<strong>48.</strong> <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=71\">71</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=73\">73</a>."
+        },
+        {
+          "n": 49,
+          "text": [
+            "Петро III прилюдно принижував гетьмана, змушував його виконувати нову прусську ",
+            {
+              "word": 24,
+              "label": "муштру"
+            },
+            ". При дворі пліткували, хто стане гетьманом замість Розумовського. А змовники готувалися скинути з престолу самого Петра."
+          ],
+          "evidence": "<strong>49.</strong> <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=88\">88</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89\">89</a>."
+        },
+        {
+          "n": 50,
+          "text": [
+            "Маніфест про сходження Катерини на престол написав Теплов. За розпорядженням Розумовського його заздалегідь надрукували в академічній ",
+            {
+              "word": 46,
+              "label": "друкарні"
+            },
+            ". Переляканий директор друкарні Тауберт спробував відмовитися від участі в цій справі, але Розумовський обірвав його. «Ви знаєте вже надто багато, справа торкається моєї і вашої голови, якщо що-небудь стане відомим»."
+          ],
+          "evidence": "<strong>50.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89\">89</a>. Розмову з директором переказує Путро."
+        },
+        {
+          "n": 51,
+          "text": [
+            "А до гетьмана вночі прийшов Олексій Орлов умовляти його пристати до Катерини. Гетьман спокійно вислухав гостя, порадив їхати на таку нараду до когось «розумнішого за нас» і побажав на добраніч."
+          ],
+          "evidence": "<strong>51.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89\">89</a>."
+        },
+        {
+          "n": 52,
+          "text": [
+            "У день ",
+            {
+              "word": 25,
+              "label": "перевороту"
+            },
+            ", 28 червня 1762 року, о шостій ранку Катерина з Григорієм Орловим прибула до Ізмайлівського гвардійського полку в Петербурзі. Полк стояв готовий до бою. На чолі його був той самий чоловік, що радив пошукати розумнішого. Два дні по тому Петро III підписав зречення від престолу. І цей ",
+            {
+              "word": 38,
+              "label": "папір"
+            },
+            " написав Теплов."
+          ],
+          "evidence": "<strong>52.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=87\">87</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89\">89</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=90\">90</a>. <a href=\"https://history.org.ua/?termin=Glukhivski_rady\">О. Гуржій, «Глухівські ради 1750, 1763», ЕІУ</a>. Про ранок 28 червня Путро пише за листуванням англійських дипломатів."
+        },
+        {
+          "n": 53,
+          "text": [
+            "Незадовго до коронації Григорій Орлов за обідом похвалився перед Катериною, що, коли б захотів, за місяць скинув би з престолу й саму імператрицю. Усі замовкли, навіть Катерина."
+          ],
+          "evidence": "<strong>53.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=92\">92</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93\">93</a>. Початок розповіді про обід у Путра на с. 92."
+        },
+        {
+          "n": 54,
+          "text": [
+            "І тут озвався Розумовський. «Можливо, але, друже, не чекаючи місяця, ми вже через два тижні тебе б повісили». На коронації в московському Кремлі саме Розумовський підносив Катерині корону на золотій подушці."
+          ],
+          "evidence": "<strong>54.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=92\">92</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93\">93</a>. Відповідь гетьмана на с. 93."
+        },
+        {
+          "n": 55,
+          "text": [
+            "Брати Орлови стали графами, а гетьман сенатором із довічною платнею п’ять тисяч карбованців на рік. У червні 1763 року, остаточно посварившись із Григорієм Орловим, гетьман виїхав в Україну."
+          ],
+          "evidence": "<strong>55.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93\">93</a>."
+        }
+      ]
+    },
+    {
+      "number": "VII",
+      "title": "Копія",
+      "paragraphs": [
+        {
+          "n": 56,
+          "text": [
+            "У вересні 1763 року Розумовський скликав у Глухові ",
+            {
+              "word": 43,
+              "label": "раду"
+            },
+            " старшини. Мали говорити про суди, а заговорили про те, як повернути колишні права Гетьманщини. Один промовець звинуватив самих українців у тому, що вони втратили свободу, бо власну вигоду поставили вище за громадянський обов’язок."
+          ],
+          "evidence": "<strong>56.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=96\">96</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. У тексті Когута промовець безіменний, а в примітці згадано думку Т. Литвинової, що то був Григорій Полетика."
+        },
+        {
+          "n": 57,
+          "text": [
+            "Просили щороку скликати генеральну раду або сейм, відкрити два університети, гімназії, друкарні. До судів теж дійшло. Універсалом від 19 листопада 1763 року гетьман відновив три види судів — ",
+            {
+              "word": 59,
+              "label": "земські"
+            },
+            ", ",
+            {
+              "word": 60,
+              "label": "підкоморські"
+            },
+            " й ",
+            {
+              "word": 61,
+              "label": "гродські"
+            },
+            ". Край поділили на двадцять ",
+            {
+              "word": 41,
+              "label": "повітів"
+            },
+            "."
+          ],
+          "evidence": "<strong>57.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=96\">96</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=97\">97</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=99\">99</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">66</a>."
+        },
+        {
+          "n": 58,
+          "text": [
+            "Серед давніх прав, яких домагалися, було право вільно обирати гетьмана. А в окремому проханні до імператриці йшлося про те, щоб гетьманство стало ",
+            {
+              "word": 26,
+              "label": "спадковим"
+            },
+            " у роді Розумовських. Путро бачить тут крок до монархії, а Когут наголошує на прагненні гетьмана здобути міцну владу у своєму краї."
+          ],
+          "evidence": "<strong>58.</strong> О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">66</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107\">107</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=108\">108</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>."
+        },
+        {
+          "n": 59,
+          "text": [
+            "Хто підписав це прохання? Путро називає серед тих, хто підписав, суддю Олександра Дублянського й ",
+            {
+              "word": 62,
+              "label": "підскарбія"
+            },
+            " Василя Гудовича. Когут пише, що саме вони й відмовилися."
+          ],
+          "evidence": "<strong>59.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=108\">108</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>."
+        },
+        {
+          "n": 60,
+          "text": [
+            "До Києва гетьман послав на таємні переговори канцеляриста Туманського. Ні митрополит Арсеній Могилянський, ні архімандрит Зосима Валькевич гетьмана не підтримали. Архімандрит іще й зняв копію з прохання. За Путром, відіслав її Чичеріну, за Дзюбою, передав генерал-губернаторові Воєйкову."
+          ],
+          "evidence": "<strong>60.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107\">107</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=108\">108</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">66</a>."
+        },
+        {
+          "n": 61,
+          "text": [
+            "А Теплов, за словами Когута, «відвернувся від свого колишнього благодійника». Гетьмана викликали до Петербурга. 9 січня 1764 року він виїхав із Глухова, ще не підозрюючи про ",
+            {
+              "word": 27,
+              "label": "неласку"
+            },
+            "."
+          ],
+          "evidence": "<strong>61.</strong> <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=109\">109</a>. Когут зауважує, що записка Теплова не має дати."
+        },
+        {
+          "n": 62,
+          "text": [
+            "У столиці йому заборонили з’являтися при дворі, поки сам не попросить звільнити його від гетьманства. Просити він не хотів. Прусський ",
+            {
+              "word": 48,
+              "label": "посол"
+            },
+            " Сольмс писав своєму королеві, що імператриця вже готова була віддати гетьмана під суд."
+          ],
+          "evidence": "<strong>62.</strong> <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=109\">109</a>."
+        },
+        {
+          "n": 63,
+          "text": [
+            "Тим часом на слідстві у справі про ще один переворот пролунали слова гетьмана. Їх повторив молодий офіцер Василь Мирович. Колись він просив Розумовського допомогти повернути батьківські маєтки."
+          ],
+          "evidence": "<strong>63.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124\">124</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. Про прохання Мировича пишуть обидва історики."
+        },
+        {
+          "n": 64,
+          "text": [
+            "«Мертве з труни не повертають, ти – молода людина: сам собі прокладай дорогу», — відповів йому гетьман. І порадив «схопити фортуну за чуба»."
+          ],
+          "evidence": "<strong>64.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124\">124</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. Путро наводить слова, які Мирович повторив на слідстві."
+        },
+        {
+          "n": 65,
+          "text": [
+            "У липні 1764 року Василь Мирович спробував скинути Катерину й посадити на престол Івана VI, в’язня Шліссельбурзької ",
+            {
+              "word": 49,
+              "label": "фортеці"
+            },
+            ". Вартові вбили в’язня. На суді Мирович твердив, що думку про переворот подав йому гетьман."
+          ],
+          "evidence": "<strong>65.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=125\">125</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=126\">126</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. Когут розрізняє події у фортеці й свідчення Мировича на суді."
+        },
+        {
+          "n": 66,
+          "text": [
+            "Когут уважає, що Розумовського втягли в цю справу мимоволі, а Путро припускає, що то була провокація. Надихнула її, за його здогадом, сама Катерина, а влаштовували Микита Панін і вузьке коло його однодумців, серед них і гетьман. Одне відомо напевно. Розумовський був серед сорока восьми суддів Мировича. Офіцерові присудили відтяти голову. ",
+            {
+              "word": 40,
+              "label": "Вирок"
+            },
+            " виконали вранці 15 вересня 1764 року."
+          ],
+          "evidence": "<strong>66.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124\">124</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=127\">127</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=128\">128</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>."
+        },
+        {
+          "n": 67,
+          "text": [
+            "Зрештою гетьман таки попросив звільнити його від «такої тяжкої та небезпечної посади». Панін, якому доручили прийняти відставку на письмі, відкладав справу з тижня на тиждень. 10 листопада 1764 року вийшов царський маніфест, а 17 листопада указ Сенату. Розумовський дістав десять тисяч карбованців пенсії на рік."
+          ],
+          "evidence": "<strong>67.</strong> <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129\">129</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>."
+        },
+        {
+          "n": 68,
+          "text": [
+            "А хто замість нього? Гетьманство в Україні скасували. Край віддали Малоросійській колегії на чолі з графом Рум’янцевим. Самому Рум’янцеву підпорядкували Запорозьку Січ."
+          ],
+          "evidence": "<strong>68.</strong> <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129\">129</a>."
+        }
+      ]
+    },
+    {
+      "number": "VIII",
+      "title": "Солодкий запас",
+      "paragraphs": [
+        {
+          "n": 69,
+          "text": [
+            "У 1765 році Розумовський повіз трьох синів до Європи. Андрія і Петра залишив в університеті у Страсбурзі, у тому самому місті, де, за родинним переказом, учився й сам."
+          ],
+          "evidence": "<strong>69.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">66</a>. Ю. Фурсова, «До питання про гастрономічні уподобання гетьмана Кирила Розумовського», с. <a href=\"https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=5\">168</a>."
+        },
+        {
+          "n": 70,
+          "text": [
+            "Що купував у дорозі колишній гетьман? Неаполітанські цукерки. А для кого? За власними словами Розумовського, «я для себе маленьку провізію дьяволіків взяв». З подорожі він повернувся чи то 1767-го, чи то 1768 року."
+          ],
+          "evidence": "<strong>70.</strong> О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">66</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. Ю. Фурсова, «До питання про гастрономічні уподобання гетьмана Кирила Розумовського», с. <a href=\"https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=5\">168</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>. Цукерки згадує Фурсова. Рік повернення в Когута — 1767, у Дзюби — 1768."
+        },
+        {
+          "n": 71,
+          "text": [
+            "В Україну ж йому не можна було. Тоді він кликав Україну до себе. Його правнук, біограф родини Васильчиков, писав, що гетьман запрошував до свого маєтку майстрів з України, щоб можна було говорити з ними своєю мовою."
+          ],
+          "evidence": "<strong>71.</strong> <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>."
+        },
+        {
+          "n": 72,
+          "text": [
+            "1771 року не стало і дружини Катерини, і старшого брата Олексія. Дітей у Кирила й Катерини було одинадцятеро. Тільки от синів Енциклопедія нараховує шестеро, а Дзюба п’ятеро."
+          ],
+          "evidence": "<strong>72.</strong> <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>."
+        },
+        {
+          "n": 73,
+          "text": [
+            "Понад одинадцять років Розумовському не дозволяли навіть з’являтися в Україні. Лише 1776 року пустили додому. У вересні 1781 року він писав синові з Яготина, а в листопаді вже з Батурина, де пробув до 1785 року. Біля палацу був сад, понад сімсот плодових дерев і двісті декоративних кущів."
+          ],
+          "evidence": "<strong>73.</strong> <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. М. Герасько, «До історії будинків Кирила Розумовського в Батурині», с. <a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=3\">29</a>."
+        }
+      ]
+    },
+    {
+      "number": "IX",
+      "title": "Чи потрібен їм я?",
+      "paragraphs": [
+        {
+          "n": 74,
+          "text": [
+            "Коли ж він перебрався до Батурина назавжди? Енциклопедія та Олена Дзюба називають 1794 рік, а дослідниця Грабовець, прочитавши лист гетьмана до сина від 23 липня 1795 року, припускає, що він приїхав лише тоді. За словами Петра Завадовського, поїхав, «щоб в своїй землі поховати кістки»."
+          ],
+          "evidence": "<strong>74.</strong> <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2\">397</a>."
+        },
+        {
+          "n": 75,
+          "text": [
+            "Розумовський нарікав у листі до сина, що й сам хворіє, і «дрова діставати важко». Жив він у дерев’яному домі, збудованому ще на початку гетьманування. Великий палац за проєктом англійського архітектора Камерона почав споруджувати 1799 року, та закінчити не встиг."
+          ],
+          "evidence": "<strong>75.</strong> <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2\">397</a>. Дерев’яний дім описує Грабовець, палац Камерона — Дзюба."
+        },
+        {
+          "n": 76,
+          "text": [
+            "Про старого гетьмана розповідають таке. Його ",
+            {
+              "word": 28,
+              "label": "небога"
+            },
+            " Софія Апраксіна, яка вела господарство, склала два списки слуг, потрібних і зайвих. Розумовський підписав перший, а другий відклав."
+          ],
+          "evidence": "<strong>76.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">398</a>. Грабовець наводить цю оповідь із посиланням на давніше видання."
+        },
+        {
+          "n": 77,
+          "text": [
+            "«Я погоджуюся з тобою, що ці люди мені не потрібні. Та все ж спочатку запитай у них…». І про що ж мала спитати небога? «Чи потрібен їм я?»"
+          ],
+          "evidence": "<strong>77.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">398</a>. Так у переказі про два списки."
+        },
+        {
+          "n": 78,
+          "text": [
+            "У 1799 році з волі імператора Павла I Батурин покинули ",
+            {
+              "word": 29,
+              "label": "ординарці"
+            },
+            " й почесна варта. У листі до князя Безбородька гетьман написав, що залишився один."
+          ],
+          "evidence": "<strong>78.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">398</a>."
+        },
+        {
+          "n": 79,
+          "text": [
+            "Ось який вигляд мала ця самота в листах сина Андрія до дружини. О сьомій ранку Андрій прокидався і йшов до батька. О другій сідали обідати, за столом збиралося двадцятеро, грав оркестр, лунали українські пісні, які гетьман так любив. О п’ятій пили чай і грали в ",
+            {
+              "word": 63,
+              "label": "бостон"
+            },
+            ", о десятій вечеряли."
+          ],
+          "evidence": "<strong>79.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">399</a>. Про розпорядок дня знаємо з листування Андрія з дружиною."
+        },
+        {
+          "n": 80,
+          "text": [
+            "У батуринській галереї були портрети Дорошенка, Мазепи, Орлика, Полуботка, Палія. До Батурина надходили «Лондонський кур’єр» і «Журнал Франкфурта». А от дім навівав на сина тугу. У квітні 1800 року Андрій писав дружині, що вже кілька днів лютує ",
+            {
+              "word": 30,
+              "label": "буревій"
+            },
+            ", а в цьому картонному домі ніде сховатися."
+          ],
+          "evidence": "<strong>80.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">399</a>. М. Герасько, «До історії будинків Кирила Розумовського в Батурині», с. <a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=4\">30</a>."
+        },
+        {
+          "n": 81,
+          "text": [
+            "У батька боліли ",
+            {
+              "word": 31,
+              "label": "суглоби"
+            },
+            ". До церкви його везли в кріслі галереєю, а там переносили на руках. 20 січня 1801 року він писав Андрієві, що «із мого підпису ви побачите, як мені тяжко підписувати лист своєю тремтячою рукою»."
+          ],
+          "evidence": "<strong>81.</strong> М. Герасько, «До історії будинків Кирила Розумовського в Батурині», с. <a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=3\">29</a>, <a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=4\">30</a>. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">399</a>, <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5\">400</a>."
+        },
+        {
+          "n": 82,
+          "text": [
+            "Діти вмовляли його поїхати лікуватися до Європи. Зібрався до Карлсбада. На замовлення Андрія в Лондоні зробили особливу карету й 1802 року привезли до Батурина. Карета виявилася така ",
+            {
+              "word": 32,
+              "label": "громіздка"
+            },
+            ", що їхати нею було ",
+            {
+              "word": 64,
+              "label": "годі"
+            },
+            "."
+          ],
+          "evidence": "<strong>82.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5\">400</a>."
+        },
+        {
+          "n": 83,
+          "text": [
+            "12 листопада 1802 року в домовій церкві гетьмана ще повінчали його онуку Варвару з князем Миколою Рєпніним-Волконським. А 9 січня 1803 року о другій годині пополудні Кирило Розумовський помер у Батурині. Енциклопедія називає інший день, 3 січня."
+          ],
+          "evidence": "<strong>83.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">399</a>, <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5\">400</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. 9 січня називають Дзюба й напис на надгробку, який наводить Грабовець. В Енциклопедії стоїть 3 січня за старим стилем і 15 січня за новим."
+        },
+        {
+          "n": 84,
+          "text": [
+            "Поховали його у Воскресенській церкві. Син Андрій замовив скульпторові Мартосу ",
+            {
+              "word": 2,
+              "label": "надгробок"
+            },
+            " із білого мармуру. Через два роки лікар і мандрівник Отто фон Гун, подорожуючи Україною, чув, як ті часи називали золотими."
+          ],
+          "evidence": "<strong>84.</strong> А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2\">397</a>, <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">398</a>, <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5\">400</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>."
+        },
+        {
+          "n": 85,
+          "text": [
+            "Могилу згодом розкопали й зруйнували. У жовтні 1927 року за це вимагали звільнити з посади завідувача Конотопського музею Поплавського. Палац стояв напіврозвалений. Після відбудови його відкрили 22 серпня 2009 року."
+          ],
+          "evidence": "<strong>85.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=203\">203</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=4\">65</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. Жовтнем 1927 року датоване розпорядження про звільнення."
+        },
+        {
+          "n": 86,
+          "text": [
+            "У Козельці в соборі Різдва Богородиці поховали Розумиху, а в Лемешах над батьковою могилою син Олексій поставив церкву. На тому місці, де колись стояла хата козака Розума, у якій народилися обидва графи, коштом ",
+            {
+              "word": 33,
+              "label": "нащадка"
+            },
+            " гетьмана Каміла Розумовського звели школу."
+          ],
+          "evidence": "<strong>86.</strong> О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208\">208</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>."
+        }
+      ]
+    }
+  ],
+  "maps": [
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.7\" d=\"M370.9,94.2L371.4,97.5M371.2,119.2L368.7,121.2L360.3,115.0L353.3,114.1L348.5,115.1L344.2,113.1L342.2,113.3L341.0,116.2L341.6,119.9L339.8,123.6L337.1,126.6L331.5,130.5L317.5,135.0L314.5,133.9L313.2,130.8L311.7,130.0L311.1,122.2L307.8,121.1L299.8,122.6L291.8,116.3L290.4,113.5L280.5,111.6L276.5,112.0L273.1,113.3L264.9,120.2L247.4,122.0L244.1,120.9L235.7,113.6L230.0,110.2L218.1,106.3M75.5,133.0L77.1,138.0L75.8,145.1L75.5,163.8L72.7,179.3L73.8,195.2L76.0,201.9M140.8,268.1L142.8,270.4L144.5,278.0L141.5,293.1L142.7,295.4M57.9,-11.8L58.8,-9.2L61.2,-8.1L61.5,-6.4L63.7,-5.4L66.1,-2.7L64.1,1.8L68.3,4.1L70.5,4.1L70.8,7.2L72.4,8.7L78.9,10.3L77.6,12.6L77.4,16.6L76.0,17.8L78.9,20.9L79.8,19.2L80.6,23.2L81.7,23.8L83.7,28.5L86.6,30.5L88.9,30.9L88.5,33.7L91.0,37.8L91.3,42.4L92.8,43.7L95.3,42.9L94.4,45.3L96.7,54.4L95.1,57.1L91.9,57.4L91.4,60.1L89.9,60.8L86.3,66.1L86.9,69.3L83.2,72.6L85.2,73.3L83.7,78.7L79.9,79.4L79.9,84.8L78.5,86.3L78.9,87.9L76.0,90.1L78.0,92.4L76.5,94.6L80.8,96.9L79.4,99.2L80.9,100.5L81.2,103.6L83.2,105.2L83.2,106.0L81.0,106.9L81.1,109.6L83.2,110.6L85.2,116.3L84.2,116.7L84.6,119.8L80.6,123.4L78.5,130.8L76.2,131.1L75.5,133.0M140.8,268.1L135.5,266.8L132.6,267.5L126.5,271.2L122.5,271.2L119.1,268.6L112.8,267.1L111.0,265.8L102.6,254.6L92.3,248.4L87.1,239.9L83.5,231.2L80.9,228.5L80.7,221.7L77.1,215.3L77.0,208.4L75.1,207.3L76.0,201.9M149.3,302.4L145.4,297.2L142.4,295.1M76.1,141.8L72.2,137.3M-6.7,44.6L-5.3,47.6L-1.7,50.6L3.8,53.0L4.6,54.8L3.6,60.8L5.6,63.4L4.6,65.0L6.6,69.5L7.9,70.3L10.1,68.8L10.7,70.3L9.9,72.0L11.8,73.3L14.4,71.8L15.8,72.3L18.5,75.7L16.6,78.7L19.6,84.0L23.0,86.2L24.0,89.3L27.7,91.6L28.4,92.8L27.6,94.6L29.0,96.6L31.0,97.7L34.3,96.9L33.8,100.1L34.3,101.5L36.4,102.6L35.8,104.5L36.6,105.1L38.6,104.5L41.0,108.3L42.5,109.0L47.3,107.6L47.7,108.3L45.8,109.9L50.1,113.2L50.5,116.1L52.2,117.2L51.1,120.5L54.0,122.0L56.1,126.6L59.4,129.1L62.0,129.8L62.9,132.4L68.9,134.1L72.2,137.3M294.8,-11.8L293.1,-8.1L283.9,-3.2L282.6,2.3L279.0,5.7M279.4,5.7L275.6,14.8L275.2,18.5L272.6,21.5L272.7,29.2L270.8,31.6L271.9,33.7L271.3,36.6L268.4,42.2L274.6,46.7L276.4,50.7L275.6,52.0L269.0,54.0L265.7,56.6L261.2,56.7L261.7,58.9L260.0,59.4L258.5,62.7L256.2,64.4L254.3,69.1L255.9,74.8L260.7,80.2L260.7,81.4L259.3,83.2L252.2,87.3L250.6,89.3L248.2,90.1L241.9,89.5L239.4,94.1L236.3,93.1L235.8,93.9L235.3,93.1L231.9,95.4L231.1,93.4L227.9,95.5L225.9,94.1L224.7,96.1L221.4,96.9L221.6,98.3L219.0,100.7L219.2,104.6L217.6,106.8L214.9,107.6L213.0,105.2L202.5,108.3L200.3,106.8L198.7,108.1L186.5,111.9L182.6,115.2L183.1,117.4L179.0,116.7L174.2,118.2L173.1,117.8L170.6,114.5L164.6,110.6L163.6,108.3L160.6,107.3L158.5,101.7L156.3,100.2L148.5,99.2L139.4,102.0L135.8,102.2L135.3,101.4L132.5,103.6L131.4,106.2L129.8,107.2L130.3,109.9L129.6,110.8L126.6,110.8L125.2,115.2L121.1,118.2L120.8,120.1L119.2,120.5L119.8,122.9L113.6,127.7L113.5,131.2L108.5,135.0L106.4,135.4L102.4,140.3L103.1,141.7L104.4,141.8L103.0,146.3L101.1,146.1L102.0,147.9L99.8,151.1L99.8,152.8L101.5,154.8L99.1,155.4L101.5,161.2L98.1,164.7L99.1,166.9L96.7,167.4L96.9,171.1L93.8,175.6L88.3,180.6L89.4,185.1L87.6,187.4L90.7,189.3L90.8,190.4L89.0,194.3L89.5,196.7L88.5,198.8L89.4,200.4L84.4,201.1L80.7,203.2L78.9,209.8L79.9,211.0L78.8,214.4L79.5,219.4\"></path><g data-place=\"0\"><circle class=\"halo\" cx=\"119.8\" cy=\"157.1\" r=\"11\"></circle><circle class=\"pin\" cx=\"119.8\" cy=\"157.1\" r=\"4.3\"></circle><text x=\"131.8\" y=\"163.1\" text-anchor=\"start\">Лемеші</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"313.7\" cy=\"81.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"313.7\" cy=\"81.6\" r=\"4.3\"></circle><text x=\"304.7\" y=\"70.6\" text-anchor=\"end\">Глухів</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"241.6\" cy=\"118.2\" r=\"11\"></circle><circle class=\"pin\" cx=\"241.6\" cy=\"118.2\" r=\"4.3\"></circle><text x=\"253.6\" y=\"129.2\" text-anchor=\"start\">Батурин</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"76.4\" cy=\"218.1\" r=\"11\"></circle><circle class=\"pin\" cx=\"76.4\" cy=\"218.1\" r=\"4.3\"></circle><text x=\"88.4\" y=\"222.1\" text-anchor=\"start\">Київ</text></g></svg>",
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" d=\"M185.2,67.2L188.1,67.4L191.0,69.7L189.4,69.9L186.1,72.8L183.1,73.0L181.3,76.6L180.0,77.1L181.6,73.9L179.0,72.4L179.9,70.6L178.9,69.0L182.2,68.8L182.7,67.8L185.2,67.2ZM155.6,78.5L153.4,80.4L153.2,83.6L154.2,84.8L150.6,88.2L149.4,90.9L147.8,91.7L149.0,89.4L147.5,86.6L147.7,82.5L151.1,78.6L153.3,78.6L154.1,77.4L155.6,78.5ZM101.2,108.1L101.1,109.9L99.2,110.9L98.3,112.6L99.9,115.2L97.3,116.7L96.9,122.0L95.4,122.6L93.6,116.7L90.5,116.4L88.0,109.0L90.8,108.5L92.1,105.8L93.4,105.6L93.9,108.9L95.0,109.3L96.0,106.5L95.4,105.4L98.3,103.3L101.3,104.0L101.2,108.1ZM85.2,110.6L86.6,114.7L86.4,117.4L83.5,118.7L79.7,117.0L78.6,111.9L82.2,110.6L84.0,111.3L85.2,110.6ZM75.5,295.0L74.2,295.0L74.5,291.9L75.3,292.4L75.5,295.0ZM-3.0,138.8L-3.0,141.1L-0.7,145.9L-3.0,149.7L-1.4,150.9L1.0,148.6L6.9,149.2L10.1,151.7L10.9,155.8L9.3,161.3L6.6,163.0L6.9,164.8L2.6,166.5L3.8,167.0L3.7,168.7L-0.2,170.3L3.7,171.8L8.1,171.7L8.0,174.3L5.0,176.3L4.3,178.0L-3.0,180.2ZM49.2,140.8L47.7,141.2L49.2,140.8ZM45.8,141.6L43.5,141.4L45.8,141.6ZM39.0,143.7L37.3,144.6L39.0,143.7ZM40.8,142.6L39.6,142.5L42.9,141.9L40.8,142.6ZM135.3,292.2L139.8,293.4L137.0,293.7L135.3,292.2ZM139.9,290.3L135.6,290.4L133.0,289.1L139.9,290.3ZM136.5,288.3L134.0,288.0L133.6,286.6L136.9,287.1L137.3,287.6L136.5,288.3ZM263.6,246.0L264.8,246.7L259.9,245.2L259.4,243.6L260.5,245.0L263.6,246.0ZM187.7,64.3L187.0,65.0L186.4,64.3L184.5,66.2L183.4,63.7L180.5,62.6L183.9,62.1L185.4,60.5L187.6,61.9L188.4,64.2L187.7,64.3ZM191.2,68.2L188.9,67.4L189.3,66.7L191.1,66.8L191.2,68.2ZM180.0,42.5L178.5,41.9L178.6,40.6L180.0,42.5ZM163.2,42.3L165.5,43.6L163.7,44.8L163.6,46.0L161.6,46.2L160.7,43.5L162.0,44.2L161.8,41.7L163.2,42.3ZM173.5,0.7L174.7,0.4L175.1,1.3L173.8,2.0L172.4,0.2L173.5,0.7ZM156.3,77.3L155.7,78.1L156.1,76.4L157.7,76.7L156.3,77.3ZM134.3,100.8L133.5,101.4L133.3,96.8L138.5,85.6L139.2,86.0L134.3,100.8ZM122.3,119.0L118.9,117.9L119.6,115.1L122.7,117.3L122.3,119.0ZM110.8,128.2L110.8,129.7L108.9,128.9L107.9,130.2L106.4,129.1L106.3,125.9L107.7,123.7L110.3,125.7L109.7,127.1L110.8,128.2ZM101.1,119.9L97.5,120.6L98.8,118.4L101.1,119.9ZM91.2,120.9L94.3,122.1L94.5,124.0L92.0,124.7L88.4,122.6L88.6,120.2L90.3,120.1L91.2,120.9ZM83.8,121.6L81.5,119.9L83.8,121.6ZM80.3,121.0L78.2,120.7L78.0,118.4L80.3,121.0ZM85.9,122.9L85.0,121.5L87.7,117.1L85.9,122.9ZM90.5,127.7L89.2,127.8L88.5,126.3L90.1,126.5L90.5,127.7ZM88.6,86.9L87.1,86.8L89.6,85.9L88.6,86.9ZM65.7,122.4L65.6,120.7L66.9,118.6L66.3,120.8L68.4,120.9L65.7,122.4ZM37.1,147.1L36.3,148.2L35.6,147.6L37.1,145.5L37.1,147.1ZM83.1,294.2L83.4,295.0L80.8,295.0L83.1,294.2ZM123.5,276.9L122.1,275.5L123.5,276.9ZM120.0,263.7L118.9,264.0L117.0,262.2L118.0,260.1L120.0,263.7ZM120.1,266.8L120.4,267.5L118.9,266.7L119.0,265.5L120.1,266.8ZM123.1,272.9L120.8,270.8L119.4,267.7L123.1,272.9ZM123.1,278.9L120.4,275.3L123.1,278.9ZM124.7,278.1L125.2,279.2L123.8,277.6L124.7,278.1ZM117.3,268.3L115.8,264.8L116.0,261.0L117.1,263.8L117.3,268.3ZM29.3,166.3L30.3,167.6L27.2,166.7L29.3,166.3ZM68.0,123.5L66.4,123.5L67.4,122.8L68.0,123.5ZM52.5,139.8L51.8,139.8L53.1,139.2L52.5,139.8ZM181.5,42.0L183.5,43.0L182.6,43.5L183.0,45.0L180.6,43.2L181.5,42.0ZM175.4,39.7L174.2,40.5L173.5,38.4L175.4,39.7ZM178.6,45.3L177.5,45.7L178.0,44.5L178.9,44.5L178.6,45.3ZM168.4,46.8L166.6,46.8L168.4,46.8ZM176.9,45.8L175.7,45.5L176.9,44.9L176.9,45.8ZM37.7,31.7L36.4,31.8L36.9,30.2L37.7,31.7ZM64.0,-0.7L61.5,-1.8L63.7,-2.6L64.0,-0.7ZM38.8,42.9L38.8,44.6L38.0,44.5L37.7,40.9L38.8,42.9ZM146.4,57.0L150.8,55.9L151.8,57.1L150.1,57.6L149.0,60.2L138.1,66.7L131.7,67.0L136.5,67.7L137.6,69.1L135.3,69.9L136.3,73.1L135.7,77.3L134.9,77.4L134.5,78.9L135.3,83.4L133.9,86.7L134.3,89.6L129.9,101.8L128.5,103.2L126.8,102.3L119.2,103.0L119.5,104.5L117.9,104.3L115.0,107.4L116.1,111.8L114.7,113.6L111.6,113.2L107.5,114.4L103.9,113.4L104.6,108.6L100.4,100.8L103.2,101.2L102.0,98.6L103.7,98.4L103.9,96.1L100.0,91.9L96.9,84.1L96.2,84.4L95.5,80.8L94.3,80.2L94.0,76.5L92.7,76.1L91.9,74.5L91.8,71.3L90.2,70.8L89.4,61.9L89.8,60.6L91.4,60.8L86.8,59.1L85.2,56.2L84.8,50.8L84.6,53.3L83.1,54.3L83.4,57.7L81.3,61.6L78.5,62.4L76.1,60.1L76.9,62.2L74.0,63.8L74.8,64.6L74.1,65.4L64.5,74.1L58.6,75.9L54.8,75.8L53.7,74.0L52.5,75.2L51.0,74.4L51.9,72.4L49.6,72.3L46.9,70.8L42.9,67.2L42.4,64.3L43.2,61.6L47.2,63.6L49.4,61.7L47.2,62.5L45.5,60.3L46.0,57.5L49.9,53.9L42.8,57.6L41.1,59.4L39.5,59.4L40.1,53.6L42.0,51.5L44.5,52.2L48.2,50.0L45.0,50.3L44.1,49.3L49.3,42.3L50.7,41.5L51.2,42.2L50.8,45.2L52.4,41.3L54.7,40.0L47.7,42.4L45.4,46.4L39.3,52.6L39.8,46.1L43.8,45.6L40.4,44.4L39.2,40.9L43.5,37.5L40.1,39.2L39.0,38.2L38.1,32.4L52.9,30.9L55.1,33.6L55.1,31.6L59.8,29.9L58.1,29.8L57.6,28.6L58.4,26.7L57.1,30.4L54.3,30.6L51.9,30.0L51.4,28.8L49.6,31.0L40.8,31.4L38.2,29.4L38.1,26.7L40.9,26.0L37.4,22.7L37.5,20.3L41.9,20.0L46.5,21.6L52.5,20.4L47.5,20.7L40.3,19.5L38.9,18.2L39.2,16.3L41.0,16.4L42.5,14.1L45.6,12.6L47.1,13.5L51.6,12.5L52.2,11.8L47.5,12.7L49.3,9.8L54.4,9.5L59.5,10.7L60.5,10.1L59.2,9.8L59.2,8.9L63.9,8.0L52.5,8.2L54.3,5.2L59.5,2.7L63.9,2.9L68.3,6.4L64.4,1.8L65.4,0.0L68.4,-0.8L68.1,-2.0L66.1,-3.0L78.8,-3.0L80.0,-1.5L85.9,-3.0L363.0,-3.0L363.0,295.0L339.7,294.6L337.3,291.2L334.2,290.1L329.2,285.4L319.6,273.6L315.1,271.7L312.4,267.7L309.4,267.7L307.0,263.8L302.3,261.5L302.1,260.7L304.8,259.2L302.9,258.0L303.5,257.5L307.0,259.4L310.7,257.9L310.4,255.2L313.0,248.9L313.7,248.3L314.3,249.9L315.1,247.6L317.7,247.7L314.2,243.3L312.9,243.1L311.7,239.8L313.3,240.1L315.5,238.9L317.8,239.4L317.3,237.3L324.2,233.9L323.6,230.7L322.1,230.6L321.4,232.0L318.2,232.4L320.0,230.8L315.1,233.4L309.8,233.5L308.1,235.8L305.6,236.3L303.5,238.7L301.6,238.0L299.2,239.5L295.5,240.0L288.7,247.4L290.9,244.9L290.5,242.6L289.1,245.1L287.3,246.2L288.7,253.3L292.4,258.8L295.5,257.6L297.0,258.0L298.3,256.8L301.7,257.7L300.2,262.4L295.8,263.3L294.2,261.9L292.5,261.9L289.3,266.2L286.2,266.1L284.1,267.4L282.6,270.0L279.4,272.2L275.6,269.8L277.0,264.7L276.5,262.0L271.2,258.3L268.6,258.6L267.7,257.5L277.4,249.7L276.8,247.6L275.4,248.1L273.5,246.4L267.5,247.8L262.1,244.9L261.7,244.3L263.4,243.7L263.6,242.8L259.8,241.0L266.5,242.1L268.3,240.1L266.5,240.8L263.9,239.7L261.5,231.5L262.8,235.6L262.4,239.6L259.6,239.4L259.9,237.8L258.5,239.9L253.4,241.0L252.3,245.1L248.6,250.9L243.7,253.0L244.5,258.4L243.1,265.6L238.9,266.9L239.2,263.7L237.9,263.9L236.8,269.6L237.5,269.5L235.5,273.5L234.8,284.9L234.0,286.6L231.2,286.5L229.5,289.5L229.2,295.0L143.1,294.5L138.6,291.9L140.1,291.8L144.3,294.3L137.4,286.5L133.2,284.3L129.8,284.7L129.4,282.7L125.7,279.1L122.6,274.1L125.5,273.8L121.4,269.1L120.3,262.2L117.8,259.1L115.8,258.5L112.9,265.7L112.0,265.7L110.1,261.8L109.2,256.4L111.4,254.3L110.1,252.3L108.7,253.1L106.6,252.3L105.1,254.2L98.8,256.9L98.4,259.9L100.9,263.8L99.7,266.3L98.8,265.8L99.0,271.6L99.8,274.5L102.3,277.8L109.6,283.9L112.8,295.0L86.5,295.0L85.7,293.1L84.1,292.6L84.1,289.2L81.4,278.5L73.9,273.2L69.5,271.7L67.7,272.8L63.1,279.5L56.9,282.1L52.4,286.8L51.2,289.3L47.4,291.1L41.4,288.9L40.7,287.2L38.7,286.9L38.5,285.8L35.6,286.8L31.6,285.3L30.1,283.6L23.5,289.4L21.8,295.0L-3.0,295.0L-3.0,200.3L-0.0,198.9L-2.6,198.4L-2.1,195.6L8.1,190.1L9.6,187.7L9.5,180.7L11.1,177.9L16.7,176.0L24.9,171.3L31.6,171.4L26.3,170.4L25.1,169.2L27.6,168.4L30.9,170.4L32.0,170.2L29.7,168.4L31.2,168.2L29.3,165.3L29.9,163.6L33.7,158.1L36.1,149.0L38.6,148.7L42.5,144.3L46.9,142.3L53.2,141.8L56.4,144.1L55.2,142.7L56.5,138.7L60.0,138.1L63.2,138.2L64.8,141.9L65.9,139.4L67.2,140.8L67.2,142.5L68.3,135.6L73.2,135.8L76.3,139.5L78.0,140.2L74.1,135.8L71.3,134.8L70.7,130.0L68.5,129.5L68.5,128.0L71.0,127.0L71.1,126.0L68.8,122.4L67.9,117.4L68.7,117.1L68.2,113.3L64.2,110.7L64.5,96.2L68.7,97.8L70.5,94.4L72.0,93.5L73.1,94.9L73.6,90.4L72.4,89.9L71.4,90.3L69.5,94.5L67.0,95.4L65.3,94.1L68.3,89.0L75.1,88.0L79.5,82.2L84.9,79.9L83.5,82.5L84.2,87.1L82.3,90.6L82.2,96.0L83.9,97.5L86.9,97.4L87.5,98.6L86.1,101.5L84.3,102.1L83.4,101.0L82.5,101.9L81.3,106.9L79.0,107.2L80.0,108.4L76.4,112.3L77.1,115.5L75.2,118.8L77.2,119.4L77.7,122.1L80.0,124.1L78.7,127.0L81.0,126.7L81.6,127.9L82.8,127.4L85.9,129.2L88.3,128.3L88.7,129.7L86.6,132.7L86.9,133.6L91.5,134.6L94.8,131.7L97.4,131.3L101.3,127.0L105.1,127.8L108.6,131.7L110.9,131.6L112.8,136.6L118.1,139.0L117.9,136.3L112.6,135.5L111.8,131.9L116.4,134.8L131.5,129.6L134.6,125.8L140.4,123.3L147.3,121.7L149.3,121.7L152.9,123.9L153.3,124.6L150.2,123.0L152.2,127.6L153.6,128.4L158.3,128.2L162.1,124.6L163.1,120.5L166.6,120.1L169.0,117.9L171.8,113.6L172.6,110.5L171.9,114.3L168.3,119.6L170.7,120.7L173.2,120.3L173.6,112.8L172.2,107.6L171.9,95.8L172.2,93.1L174.6,90.3L175.5,85.9L177.7,82.3L184.6,80.1L189.5,85.9L190.7,89.3L193.8,91.0L196.1,90.4L199.9,87.0L199.2,79.3L201.1,71.1L199.5,70.7L197.7,72.3L194.8,71.0L192.6,66.7L194.0,64.8L192.6,64.8L192.0,62.9L192.5,58.9L197.4,57.6L197.1,56.4L199.9,55.0L208.8,54.3L209.3,52.6L218.6,53.8L221.5,55.3L229.2,55.8L230.6,53.8L230.6,50.5L232.9,51.8L234.4,49.5L238.0,49.8L239.7,47.4L247.8,49.2L248.2,48.0L244.5,44.5L239.0,44.6L235.5,42.0L234.2,39.6L235.3,40.3L235.5,38.6L234.4,37.6L225.6,40.7L223.5,39.5L217.9,41.4L218.2,38.4L216.6,41.3L213.0,40.5L213.7,42.4L211.4,43.5L210.5,42.6L201.7,45.7L200.4,47.1L192.2,47.6L189.9,49.6L188.0,49.9L190.0,47.0L187.2,44.3L186.6,46.3L183.9,46.9L184.9,41.9L178.8,40.1L178.4,38.8L176.8,39.7L175.3,38.8L174.7,33.4L176.4,26.0L175.8,25.0L176.7,24.4L173.8,18.7L174.5,14.6L173.0,12.6L172.5,9.6L175.6,3.7L177.1,3.6L176.2,1.2L182.7,-0.3L182.0,-2.1L183.4,-3.0L159.1,-3.0L159.1,-2.0L157.9,-2.7L155.2,0.7L153.4,0.5L153.8,1.2L151.7,1.6L151.0,3.2L149.5,3.7L150.8,4.3L150.5,5.7L148.0,7.2L145.6,6.0L146.4,8.2L145.8,9.1L146.9,9.9L143.6,12.1L141.7,11.2L141.4,11.9L141.8,13.7L143.5,15.2L141.4,20.5L142.1,23.1L139.9,22.5L139.3,24.7L140.3,37.3L143.2,38.3L143.8,39.7L146.2,38.9L148.0,41.5L151.3,43.7L151.1,45.2L153.2,46.2L154.9,49.8L154.7,50.9L146.4,57.0Z\"></path><path fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.7\" d=\"M251.0,173.8L251.1,182.8M258.8,191.4L259.1,194.9M273.5,204.4L262.6,197.8M285.0,212.1L276.3,205.7M276.4,237.0L279.9,230.9L280.3,227.9L285.2,226.4L289.1,227.3L289.9,226.0L289.4,222.4M275.1,120.6L271.8,119.2L269.7,120.4L267.4,124.3L263.6,122.3L259.2,124.2L257.9,123.5L253.2,124.6L250.0,126.9L249.1,129.8L250.5,135.1L249.2,135.6L248.9,139.5L250.0,144.4L248.9,144.8L249.1,146.7L247.8,146.4L246.9,147.8L249.7,156.8L251.4,157.9L251.1,158.9L253.4,162.1L253.6,163.7L251.1,168.3L252.2,171.7L251.0,173.8M258.8,191.4L256.6,191.8L253.0,188.8L251.1,182.8M262.6,197.8L259.0,194.9M276.3,205.7L273.5,204.4M289.4,222.5L289.7,214.7L288.7,213.3L285.0,212.1M268.9,239.6L276.4,237.0M35.7,227.2L33.8,220.4L28.6,212.6L27.3,212.0L23.5,214.1L19.7,214.4L19.4,213.2L17.1,211.9L16.3,208.2L15.0,208.2L15.7,206.4L14.3,207.4L14.2,205.8L13.2,206.6L12.7,205.6L9.8,205.5L10.5,204.8L9.2,205.1L7.8,202.1L6.9,202.7L6.8,201.4L4.7,201.5L5.6,200.6L5.4,199.4L4.1,200.6L4.0,198.8L3.4,200.1L2.6,198.2L1.4,199.4L0.4,198.7M143.4,195.1L146.1,196.7L149.5,192.2L148.4,190.0L148.8,187.6L146.2,184.1L145.4,180.5L142.4,179.0L136.9,173.2L134.0,173.7L133.7,168.8L132.1,167.2L130.8,167.4L127.9,165.9L128.2,163.5L126.9,162.1L119.0,161.0L119.1,159.2L117.7,156.5L118.6,154.2L114.2,150.3L114.4,148.7L116.2,147.2L118.2,139.5M65.0,206.3L67.1,201.5L66.1,196.2L67.1,194.7L64.9,190.7L62.1,191.8L59.6,187.8L59.9,185.8L56.5,182.8L54.5,179.3L55.2,178.5L54.5,176.6L52.5,174.1L52.4,169.7L51.3,167.5L46.5,164.2L42.6,164.0L40.9,165.3L37.9,165.1M80.3,141.5L80.1,140.5L78.4,140.2M80.3,141.5L78.3,140.4M80.4,141.5L80.3,141.5M100.7,164.3L96.7,164.4L95.6,162.2L94.4,162.1L93.7,160.9L94.7,157.8L96.4,156.3L96.7,150.0L93.4,147.4L88.9,146.1L85.7,142.9L80.3,141.5M100.7,164.3L100.7,164.3M106.4,170.1L103.6,167.3L103.5,165.1L100.7,164.3M126.4,181.4L129.2,186.0M129.2,186.0L129.2,186.0M129.2,186.0L128.0,190.7L123.6,191.0L122.1,188.8L118.9,188.7L116.2,184.6L115.3,185.1L115.0,183.9L113.7,183.8L115.0,178.4L109.5,175.3L106.4,170.1M153.4,192.4L154.4,192.3M154.4,192.3L155.9,191.9L156.9,190.4L160.8,191.7L162.7,190.6L165.1,190.6L168.3,189.2L169.8,187.1L173.2,186.5L176.6,183.8L178.6,180.9L178.1,174.6L179.8,172.0L178.5,168.9L175.5,167.2L173.6,163.9L173.3,161.1L170.8,157.3L168.9,156.3L163.5,157.0L158.3,153.5L155.4,152.8L152.2,148.0L147.8,146.5L149.7,143.1L152.7,141.3L154.6,128.6M153.9,196.5L153.4,192.4M264.1,91.9L266.2,94.2L264.0,99.9L264.3,102.0L263.2,102.5L263.4,103.9L259.5,104.0L258.0,105.5L259.2,109.8L256.9,110.3L255.1,112.4L251.0,113.4L247.8,115.9L248.2,116.9L245.5,116.3L242.3,118.6L238.3,114.1L238.6,113.3L235.3,111.3L231.3,110.9L229.3,107.5L225.4,107.9L219.3,106.0L217.8,106.9L214.7,99.5L211.6,97.3L211.3,96.0L209.9,96.7L205.0,96.0L201.6,93.3L198.9,92.4L197.1,89.5M250.8,247.5L249.0,244.4M187.6,202.6L187.1,201.7L188.5,199.3L192.4,197.3L198.1,199.5L199.3,202.2L201.0,202.4L203.6,205.3L206.0,206.5L206.4,207.7L207.1,206.7L206.9,208.0L207.8,208.0L207.1,209.0L209.0,207.7L210.5,210.5L212.8,211.7L213.8,210.8L214.2,212.4L214.5,211.4L214.9,212.6L217.3,212.4L218.5,213.7L219.4,211.6L219.9,212.2L220.2,211.4L220.6,212.4L225.2,211.2L226.0,213.4L228.3,213.8L230.7,215.6L230.9,216.7L233.1,216.7L232.8,218.3L233.5,217.7L234.1,219.2L234.4,218.4L235.4,218.8L234.6,220.2L235.8,219.7L238.6,222.3L238.3,225.6L239.9,231.7L239.0,233.1L240.9,232.5L241.6,234.0L241.1,235.2L242.3,235.2L242.7,237.6L243.9,237.2L244.5,240.4L245.7,240.6L247.4,242.9L248.8,242.7L249.0,244.4M250.8,247.5L251.0,247.7M140.0,219.3L145.1,223.8L155.8,223.0L155.3,228.4L154.0,231.8L155.0,238.8L153.8,240.1L154.2,246.1L152.4,248.7L154.6,253.5L154.1,255.1L155.8,256.0L155.0,256.2L155.0,258.1L158.0,259.8L161.7,260.1L162.3,259.3L163.2,260.6L165.2,260.8L166.2,262.3L166.0,264.3L167.1,265.7L168.6,265.5L169.7,268.1L174.7,265.9L177.1,267.9L179.9,268.3L181.2,270.5L183.9,267.2L186.4,269.4L184.0,270.6L184.4,272.4L188.6,276.4L187.2,279.8L191.1,279.4M191.1,279.4L191.1,279.4M191.1,279.4L198.0,281.3L200.6,280.6L204.7,281.4L208.4,282.8L211.6,281.6L214.4,277.8L216.0,277.0L222.0,275.2L225.6,275.8L229.8,273.7L231.0,271.4L228.6,266.1L230.4,257.6L232.1,256.8L233.0,258.9L236.3,260.0M347.9,225.9L354.2,222.4L356.5,215.7L359.9,211.1L359.4,208.9L360.8,206.8L363.1,205.7L363.7,203.2L361.3,202.7L359.9,198.5M322.8,162.3L323.2,160.5L321.4,158.5L322.1,158.1L320.0,157.2L321.0,157.3L321.1,152.2L323.3,148.0L323.2,141.8L321.9,141.3L321.8,139.8L318.0,137.8L318.2,135.9L316.2,132.8M359.9,198.5L358.0,198.8L356.4,201.3L355.5,199.6L353.5,198.8L353.4,197.2L342.9,196.8L341.5,197.5L340.4,194.8L338.0,194.2L337.2,191.7L335.5,192.3L334.1,189.0L333.3,190.6L330.3,190.1L330.1,186.8L331.1,185.0L328.2,181.1L329.1,179.8L328.6,177.2L323.1,177.0L323.2,175.6L324.4,174.7L322.1,170.3L322.8,162.4M347.9,225.9L346.9,226.7L342.5,225.7L340.6,226.7L338.8,226.6L338.5,225.7L334.3,227.9L332.1,231.3L328.6,231.5L325.1,233.0M195.3,120.7L191.8,118.2L188.4,117.8L180.6,118.9L174.8,115.2L173.9,115.8M317.2,75.9L316.0,74.7L317.0,72.0L319.5,74.5M341.5,83.5L340.0,83.0L337.1,78.9L333.5,79.9L330.4,82.4M311.6,86.4L313.6,86.0L316.1,82.3M306.5,94.1L303.5,93.5L301.6,96.0L300.0,94.8M359.0,95.2L356.1,89.1L356.7,85.4L351.8,84.6M316.1,82.3L317.7,78.7L317.2,75.9M330.4,82.4L328.5,79.2L325.5,76.9L319.5,74.5M341.5,83.5L345.7,84.3L347.3,83.2L351.8,84.6M268.5,87.0L269.4,91.4L273.2,91.5L277.3,93.5L280.4,97.4L279.1,99.0L285.3,102.2L287.9,99.8L287.9,96.8L290.1,96.5L294.1,92.7L296.7,92.4L299.7,93.8L300.0,94.8M306.5,94.1L309.2,92.0L309.3,89.9L311.6,86.4M359.0,95.2L361.5,98.7L365.0,100.6L365.6,102.4L368.9,104.1L371.5,103.5M371.8,201.8L371.8,203.5L367.5,211.5L369.8,213.1M21.4,232.1L20.4,229.8L20.8,228.0L19.2,225.4L12.8,221.6L10.7,222.3L6.7,227.4L0.9,229.1L-3.1,231.4L-6.3,228.6L-11.1,228.8M22.0,234.8L21.4,232.1M31.3,265.8L30.9,266.5L29.2,265.1L28.8,263.4L29.1,260.6L30.7,259.5L31.9,255.2L29.9,249.5L30.5,246.9L29.5,242.2L27.5,241.1L26.4,238.0L22.0,234.8\"></path><g data-place=\"0\"><circle class=\"halo\" cx=\"249.5\" cy=\"48.2\" r=\"11\"></circle><circle class=\"pin\" cx=\"249.5\" cy=\"48.2\" r=\"4.3\"></circle><text x=\"249.5\" y=\"36.2\" text-anchor=\"middle\">Петербург</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"167.5\" cy=\"123.5\" r=\"11\"></circle><circle class=\"pin\" cx=\"167.5\" cy=\"123.5\" r=\"4.3\"></circle><text x=\"167.5\" y=\"112.5\" text-anchor=\"middle\">Кенігсберг</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"108.2\" cy=\"155.1\" r=\"11\"></circle><circle class=\"pin\" cx=\"108.2\" cy=\"155.1\" r=\"4.3\"></circle><text x=\"98.2\" y=\"160.1\" text-anchor=\"end\">Берлін</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"310.4\" cy=\"108.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"310.4\" cy=\"108.6\" r=\"4.3\"></circle><text x=\"310.4\" y=\"128.6\" text-anchor=\"middle\">Москва</text></g><g data-place=\"4\"><circle class=\"halo\" cx=\"61.0\" cy=\"211.8\" r=\"11\"></circle><circle class=\"pin\" cx=\"61.0\" cy=\"211.8\" r=\"4.3\"></circle><text x=\"71.0\" y=\"216.8\" text-anchor=\"start\">Страсбург</text></g></svg>"
+  ],
+  "stops": [
+    {
+      "paragraph": 1,
+      "pin": 0,
+      "town": "Лемеші",
+      "date": "Родина Розумів",
+      "map": 0,
+      "approx": true
+    },
+    {
+      "paragraph": 7,
+      "pin": 0,
+      "town": "Петербург",
+      "date": "Олексій при дворі",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 10,
+      "pin": 1,
+      "town": "Кенігсберг",
+      "date": "Від 1743 року",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 11,
+      "pin": 0,
+      "town": "Петербург",
+      "date": "Весна 1745 року",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 17,
+      "pin": 1,
+      "town": "Глухів",
+      "date": "Січень 1750 року",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 19,
+      "pin": 1,
+      "town": "Глухів",
+      "date": "22 лютого 1750 року",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 24,
+      "pin": 0,
+      "town": "Петербург",
+      "date": "28 червня 1750 року",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 26,
+      "pin": 1,
+      "town": "Глухів",
+      "date": "Червень 1751 року",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 33,
+      "pin": 3,
+      "town": "Москва",
+      "date": "Грудень 1752 року",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 34,
+      "pin": 3,
+      "town": "Київ",
+      "date": "Поїздки гетьмана",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 40,
+      "pin": 2,
+      "town": "Батурин",
+      "date": "14 вересня 1751 року",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 52,
+      "pin": 0,
+      "town": "Петербург",
+      "date": "28 червня 1762 року",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 54,
+      "pin": 3,
+      "town": "Москва",
+      "date": "Коронація Катерини",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 56,
+      "pin": 1,
+      "town": "Глухів",
+      "date": "Вересень 1763 року",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 60,
+      "pin": 3,
+      "town": "Київ",
+      "date": "Поїздка Туманського",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 61,
+      "pin": 0,
+      "town": "Петербург",
+      "date": "Виклик до столиці",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 69,
+      "pin": 4,
+      "town": "Страсбург",
+      "date": "1765 рік",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 73,
+      "pin": 2,
+      "town": "Батурин",
+      "date": "Від 1776 року",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 86,
+      "pin": 0,
+      "town": "Лемеші",
+      "date": "На місці хати",
+      "map": 0,
+      "approx": false
+    }
+  ],
+  "glossary": [
+    {
+      "word": "мунди́р",
+      "meaning": "Одяг певної форми, тут військовий.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ге́тьман",
+      "meaning": "Очільник козацького війська та держави.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "надгро́бок",
+      "meaning": "Камінь або пам’ятник на могилі.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пере́каз",
+      "meaning": "Усна розповідь про минуле.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "напідпи́тку",
+      "meaning": "Трохи п’яний.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "управи́тель",
+      "meaning": "Той, хто порядкує в чужому маєтку.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "наста́вник",
+      "meaning": "Учитель і порадник.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "по́саг",
+      "meaning": "Майно або гроші, які родина дає нареченій, коли вона виходить заміж.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "старши́на",
+      "meaning": "Керівна верхівка козацтва.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "майда́н",
+      "meaning": "Велика площа в місті чи селі.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "на́товп",
+      "meaning": "Велике скупчення людей.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "крам",
+      "meaning": "Тут тканина.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "по́чет",
+      "meaning": "Люди, які супроводжують важливу особу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "булава́",
+      "meaning": "Палиця з кулею на кінці, знак гетьманської влади.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "універса́л",
+      "meaning": "Тут указ гетьмана.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "прися́га",
+      "meaning": "Урочиста обіцянка, тут обіцянка вірності.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "бра́ма",
+      "meaning": "Великі ворота, тут на в’їзді до міста.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "про́повідь",
+      "meaning": "Повчальна промова священника.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "са́жень",
+      "meaning": "Давня міра довжини, трохи більша за два метри.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "поста́ва",
+      "meaning": "Те, як людина тримає тіло.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "тетеру́к",
+      "meaning": "Великий лісовий птах.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "сарана́",
+      "meaning": "Комахи, що великими зграями нищать посіви.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "підму́рок",
+      "meaning": "Основа будівлі, тут із каменю.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "черне́тка",
+      "meaning": "Попередній текст документа, у якому ще можна щось змінити.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "му́штра",
+      "meaning": "Військове навчання, під час якого багато разів повторюють ті самі вправи.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "переворо́т",
+      "meaning": "Раптова зміна влади, тут за допомогою війська.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "спадко́вий",
+      "meaning": "Такий, що переходить від одного покоління до наступного.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "нела́ска",
+      "meaning": "Неприхильне ставлення до когось.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "небо́га",
+      "meaning": "Дочка брата або сестри, племінниця.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ордина́рець",
+      "meaning": "Військовий, який виконує доручення командира.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "буреві́й",
+      "meaning": "Дуже сильний вітер.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "сугло́б",
+      "meaning": "Рухоме з’єднання кісток.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "громіздки́й",
+      "meaning": "Дуже великий і важкий, займає багато місця.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "наща́док",
+      "meaning": "Людина з пізнішого покоління того самого роду.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "гра́мота",
+      "meaning": "Офіційний документ, тут від імператриці.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "каре́та",
+      "meaning": "Закритий кінний повіз на чотирьох колесах.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "цеге́льня",
+      "meaning": "Підприємство, де виготовляють цеглу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пала́ц",
+      "meaning": "Великий ошатний будинок, тут помешкання гетьмана.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "папі́р",
+      "meaning": "Тут письмовий документ.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "нака́з",
+      "meaning": "Офіційне розпорядження.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ви́рок",
+      "meaning": "Рішення суду.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "пові́т",
+      "meaning": "Адміністративна частина краю.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "хрести́ни",
+      "meaning": "Обряд хрещення і гостина з цієї нагоди.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ра́да",
+      "meaning": "Загальні збори козаків.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "має́ток",
+      "meaning": "Земельне володіння, часто з будинком і господарством.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "бенке́т",
+      "meaning": "Урочистий обід або вечеря.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "друка́рня",
+      "meaning": "Підприємство, де друкують книжки й інші видання.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "шпа́га",
+      "meaning": "Зброя з довгим вузьким прямим клинком.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "посо́л",
+      "meaning": "Представник однієї держави при уряді іншої.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "форте́ця",
+      "meaning": "Укріплене місце, яке обороняє військо.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "дячо́к",
+      "meaning": "Служитель церкви, який допомагає священнику під час богослужіння.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "ад’ю́нкт",
+      "meaning": "Тут учений на молодшій науковій посаді в академії.",
+      "source": "УМІФ · СУМ-20"
+    },
+    {
+      "word": "клейно́ди",
+      "meaning": "Знаки влади козацької старшини.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "бунчу́к",
+      "meaning": "Знак влади гетьмана, булава з китицею з кінського волосу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "киби́тка",
+      "meaning": "Критий візок.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "обо́з",
+      "meaning": "Вози, що їдуть один за одним.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "архімандри́т",
+      "meaning": "Тут настоятель православного монастиря.",
+      "source": "УМІФ · СУМ-20 · ВТС"
+    },
+    {
+      "word": "хору́нжий",
+      "meaning": "Тут один із генеральних старшин, який перевіряв стан війська й охороняв прапор.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "верста́",
+      "meaning": "Давня міра відстані, трохи більше за кілометр.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "зе́мський",
+      "meaning": "Земський суд розглядав, зокрема, справи про борги та поділ майна.",
+      "source": "УМІФ · О. Путро, ч. I, с. 97"
+    },
+    {
+      "word": "підкомо́рський",
+      "meaning": "Підкоморський суд розглядав суперечки власників за землю.",
+      "source": "УМІФ · О. Путро, ч. I, с. 99"
+    },
+    {
+      "word": "гро́дський",
+      "meaning": "Гродський суд розглядав справи про злочини.",
+      "source": "УМІФ · О. Путро, ч. I, с. 99"
+    },
+    {
+      "word": "підска́рбій",
+      "meaning": "Скарбник, який відав державними грошима.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "босто́н",
+      "meaning": "Старовинна гра в карти.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "го́ді",
+      "meaning": "Тут означає, що немає змоги щось зробити.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    }
+  ],
+  "years": [
+    {
+      "paragraph": 4,
+      "date": "18 березня 1724 або 1728",
+      "event": "У Лемешах народився Кирило, син козака Григорія Розума.",
+      "link": "На дереві ↗"
+    },
+    {
+      "paragraph": 6,
+      "date": "1731",
+      "event": "Вишневський почув спів Олексія в Чемері.",
+      "link": "На дереві ↗"
+    },
+    {
+      "paragraph": 8,
+      "date": "1742",
+      "event": "За велінням Олексія Кирила привезли до столиці.",
+      "link": "На дереві ↗"
+    },
+    {
+      "paragraph": 9,
+      "date": "Березень 1743",
+      "event": "Кирило виїхав учитися під іменем Івана Обидовського.",
+      "link": "Дворянин Обидовський ↗"
+    },
+    {
+      "paragraph": 11,
+      "date": "15 липня 1744",
+      "event": "Брати дістали графський титул.",
+      "link": "Дворянин Обидовський ↗"
+    },
+    {
+      "paragraph": 11,
+      "date": "Весна 1745",
+      "event": "Кирило повернувся до Петербурга.",
+      "link": "Дворянин Обидовський ↗"
+    },
+    {
+      "paragraph": 13,
+      "date": "1746",
+      "event": "Одружився з Катериною Наришкіною.",
+      "link": "Дворянин Обидовський ↗"
+    },
+    {
+      "paragraph": 16,
+      "date": "5 травня 1747",
+      "event": "Сенат видав указ про відновлення гетьманства.",
+      "link": "Вистава без головного актора ↗"
+    },
+    {
+      "paragraph": 18,
+      "date": "18 лютого 1750",
+      "event": "У Глухові зібралися старшина й духовенство.",
+      "link": "Вистава без головного актора ↗"
+    },
+    {
+      "paragraph": 19,
+      "date": "22 лютого 1750",
+      "event": "У Глухові заочно обрали гетьманом Розумовського.",
+      "link": "Вистава без головного актора ↗"
+    },
+    {
+      "paragraph": 24,
+      "date": "28 червня 1750",
+      "event": "Гетьман видав свій перший універсал.",
+      "link": "Вистава без головного актора ↗"
+    },
+    {
+      "paragraph": 25,
+      "date": "13 березня 1751",
+      "event": "Розумовський присягнув імператриці.",
+      "link": "Вистава без головного актора ↗"
+    },
+    {
+      "paragraph": 26,
+      "date": "Червень 1751",
+      "event": "Розумовський урочисто прибув до Глухова.",
+      "link": "Музика по-італійському ↗"
+    },
+    {
+      "paragraph": 40,
+      "date": "14 вересня 1751",
+      "event": "Гетьман уперше побачив Батурин.",
+      "link": "П’ять мільйонів цеглин ↗"
+    },
+    {
+      "paragraph": 31,
+      "date": "22 жовтня 1752",
+      "event": "Народився син Андрій.",
+      "link": "Музика по-італійському ↗"
+    },
+    {
+      "paragraph": 33,
+      "date": "Грудень 1752",
+      "event": "Розумовський виїхав до Москви.",
+      "link": "Музика по-італійському ↗"
+    },
+    {
+      "paragraph": 35,
+      "date": "Березень 1754",
+      "event": "Гетьман утратив право самостійно призначати полковників.",
+      "link": "П’ять мільйонів цеглин ↗"
+    },
+    {
+      "paragraph": 33,
+      "date": "2 березня 1757",
+      "event": "Повернувся до Глухова.",
+      "link": "Музика по-італійському ↗"
+    },
+    {
+      "paragraph": 39,
+      "date": "12 квітня 1757",
+      "event": "Написав Воронцову про Федора Мировича й Федора Нахимовського.",
+      "link": "П’ять мільйонів цеглин ↗"
+    },
+    {
+      "paragraph": 44,
+      "date": "30 травня 1759",
+      "event": "Переніс резиденцію до Батурина.",
+      "link": "П’ять мільйонів цеглин ↗"
+    },
+    {
+      "paragraph": 38,
+      "date": "1760",
+      "event": "Обмежив перехід селян на нові місця.",
+      "link": "П’ять мільйонів цеглин ↗"
+    },
+    {
+      "paragraph": 52,
+      "date": "28 червня 1762",
+      "event": "Катерина прибула до полку, яким командував Розумовський.",
+      "link": "«Розумнішого за нас» ↗"
+    },
+    {
+      "paragraph": 56,
+      "date": "Вересень 1763",
+      "event": "Скликав у Глухові раду старшини.",
+      "link": "Копія ↗"
+    },
+    {
+      "paragraph": 57,
+      "date": "19 листопада 1763",
+      "event": "Видав універсал про суди.",
+      "link": "Копія ↗"
+    },
+    {
+      "paragraph": 61,
+      "date": "9 січня 1764",
+      "event": "Виїхав із Глухова до Петербурга.",
+      "link": "Копія ↗"
+    },
+    {
+      "paragraph": 65,
+      "date": "Липень 1764",
+      "event": "Василь Мирович спробував скинути Катерину.",
+      "link": "Копія ↗"
+    },
+    {
+      "paragraph": 67,
+      "date": "Листопад 1764",
+      "event": "Розумовський утратив булаву. Гетьманство скасували.",
+      "link": "Копія ↗"
+    },
+    {
+      "paragraph": 69,
+      "date": "1765",
+      "event": "Повіз синів до Європи.",
+      "link": "Солодкий запас ↗"
+    },
+    {
+      "paragraph": 72,
+      "date": "1771",
+      "event": "Померли дружина й старший брат Кирила.",
+      "link": "Солодкий запас ↗"
+    },
+    {
+      "paragraph": 73,
+      "date": "1776",
+      "event": "Розумовському дозволили повернутися в Україну.",
+      "link": "Солодкий запас ↗"
+    },
+    {
+      "paragraph": 74,
+      "date": "1794 або 1795",
+      "event": "Оселився в Батурині назавжди.",
+      "link": "Чи потрібен їм я? ↗"
+    },
+    {
+      "paragraph": 75,
+      "date": "1799",
+      "event": "Заходився будувати палац за проєктом Камерона.",
+      "link": "Чи потрібен їм я? ↗"
+    },
+    {
+      "paragraph": 81,
+      "date": "20 січня 1801",
+      "event": "Написав Андрієві, як тяжко вже й підписати лист.",
+      "link": "Чи потрібен їм я? ↗"
+    },
+    {
+      "paragraph": 83,
+      "date": "3 або 9 січня 1803",
+      "event": "Кирило Розумовський помер у Батурині.",
+      "link": "Чи потрібен їм я? ↗"
+    },
+    {
+      "paragraph": 85,
+      "date": "22 серпня 2009",
+      "event": "Відкрили відбудований палац.",
+      "link": "Чи потрібен їм я? ↗"
+    }
+  ],
+  "family": {
+    "list": [
+      "<strong>Григорій Розум, батько.</strong> Козак із Лемешів. Над його могилою син Олексій збудував церкву.",
+      "<strong>Наталія Розумиха, мати.</strong> Мала трьох синів і трьох дочок. Стала хрещеною матір’ю свого онука Андрія.",
+      "<strong>Олексій, старший брат.</strong> Заспівав у церкві в Чемері й дістав запрошення до придворного хору. Це він звелів привезти Кирила до столиці.",
+      "<strong>Катерина Наришкіна, дружина.</strong> Родичка імператриці Єлизавети. У подружжя народилося одинадцятеро дітей.",
+      "<strong>Андрій, син.</strong> Учився в Страсбурзі. У листах до дружини розповів, як минав день у батьковому домі.",
+      "<strong>Софія Апраксіна, небога.</strong> Вела господарство в Батурині. Це їй приписують задум скоротити число слуг.",
+      "<strong>Варвара, онука.</strong> Повінчалася з князем Миколою Рєпніним-Волконським у домовій церкві діда."
+    ]
+  },
+  "world": [
+    "<strong>1744.</strong> Мир зі Швецією дав нагоду обдарувати братів Розумовських. Обидва стали графами Російської імперії.",
+    "<strong>1756–1763.</strong> У Європі тривала Семилітня війна. Для російської армії з Гетьманщини зажадали вісім тисяч селян у допоміжний загін.",
+    "<strong>1762.</strong> У Петербурзі влада перейшла до Катерини II. Маніфест нової імператриці й зречення Петра III написав той самий чоловік, Григорій Теплов."
+  ],
+  "witness": [
+    "<p>Як зняти з дерева майбутнього гетьмана, найкраще мав би знати він сам. Головкін запевняє, що почув цю історію від Розумовського. Щоб дізнатися вік хлопця, доводиться обирати між двома роками народження.</p>",
+    "<p>Микола Ханенко в ніч після народження Андрія привітав його батька. Щоденник зберіг навіть згадку про музику на хрестинах. А от імен музикантів у записі про хрестини немає.</p>",
+    "<p>Із листів уже дорослого Андрія до дружини можна скласти розпорядок батькового дня. За столом збиралося двадцятеро. Як це погодити зі словами самого гетьмана, що він залишився один? Варто подивитися, про чий від’їзд він писав.</p>"
+  ],
+  "unknown": "<ul><li>У якому році народився гетьман? Що переконує вас більше — напис на могилі чи власноручна записка Розумовського?</li><li>Чи дотримав слова Ляшков і скільки цегли врешті випалив? Чи здобув волю?</li><li>Чи стояли під проханням про спадкове гетьманство підписи судді й підскарбія?</li><li>Чи був Розумовський причетний до змови Василя Мировича? Пораду й свідчення офіцера маємо, а дослідники дійшли різних висновків.</li></ul>",
+  "sourceIntro": "Число біля кожного абзацу веде до його примітки. У ній можна відкрити статтю або потрібну сторінку видання. День народження подано за старим стилем. У спогадах та переказах збережено голос оповідача. Слова зі щоденника Ханенка залишено в написанні видання. Написання назви цукерок у цитаті подано за статтею Юлії Фурсової.",
+  "sources": [
+    {
+      "id": "ev0",
+      "title": "Праці й свідчення",
+      "body": [
+        "<p><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf\">О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I</a></p>",
+        "<p><a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf\">О. Дзюба, «Останній гетьман України Кирило Розумовський»</a></p>",
+        "<p><a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a></p>",
+        "<p><a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a></p>",
+        "<p><a href=\"https://history.org.ua/?termin=Glukhivski_rady\">О. Гуржій, «Глухівські ради 1750, 1763», ЕІУ</a></p>",
+        "<p><a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a></p>",
+        "<p><a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">М. Ханенко, «Щоденник», 1752</a></p>",
+        "<p><a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/istrus/rusiv8.htm\">«Історія Русів», ч. 8</a></p>",
+        "<p><a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574\">А. Грабовець, «Батуринський період життя Кирила Розумовського»</a></p>",
+        "<p><a href=\"https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf\">М. Герасько, «До історії будинків Кирила Розумовського в Батурині»</a></p>",
+        "<p><a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222\">Є. Ковальов, «Причинок до історії університету, проєктованого для Батурина за часів гетьманування Кирила Розумовського»</a></p>",
+        "<p><a href=\"https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf\">Ю. Фурсова, «До питання про гастрономічні уподобання гетьмана Кирила Розумовського»</a></p>"
+      ]
+    },
+    {
+      "id": "ev1",
+      "title": "Абзаци оповіді",
+      "body": []
+    },
+    {
+      "id": "ev2",
+      "title": "До років і карти",
+      "body": [
+        "<p>Кожна дата веде до абзацу з приміткою. Перша позначка на карті вказує рідне село братів. У наведеному уривку немає точного місця, де стояло дерево. На карті відзначено й подорожі Олексія та Туманського.</p>"
+      ]
+    },
+    {
+      "id": "ev3",
+      "title": "Родина",
+      "body": [
+        "<p>Батьки й брат. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=31\">31</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208\">208</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>.</p>",
+        "<p>Дружина й діти. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">63</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">66</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. <a href=\"https://history.org.ua/?termin=Rozumovski_rid\">О. Путро, В. Томазов, «Розумовські», ЕІУ</a>. М. Ханенко, «Щоденник», 1752, с. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">472</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">473</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">474</a>. Ю. Фурсова, «До питання про гастрономічні уподобання гетьмана Кирила Розумовського», с. <a href=\"https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=5\">168</a>. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">399</a>.</p>",
+        "<p>Небога й онука. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">398</a>, <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">399</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev4",
+      "title": "Європейські події",
+      "body": [
+        "<p>Мир зі Швецією. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45\">45</a>.</p>",
+        "<p>Семилітня війна. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=66\">66</a>.</p>",
+        "<p>Зміна влади. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=87\">87</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89\">89</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=90\">90</a>. <a href=\"https://history.org.ua/?termin=Glukhivski_rady\">О. Гуржій, «Глухівські ради 1750, 1763», ЕІУ</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev5",
+      "title": "Будівлі",
+      "body": [
+        "<p>Лемеші й Козелець. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208\">208</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>.</p>",
+        "<p>Глухів. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39\">39</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50\">50</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3\">64</a>.</p>",
+        "<p>Батурин. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2\">397</a>, <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5\">400</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=4\">65</a>, <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6\">67</a>. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=203\">203</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev6",
+      "title": "Оповідачі й нез’ясовані обставини",
+      "body": [
+        "<p>Рік народження і розповідь Головкіна. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43\">43</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44\">44</a>. О. Дзюба, «Останній гетьман України Кирило Розумовський», с. <a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1\">62</a>. <a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">О. Путро, «Розумовський Кирило Григорович», ЕІУ</a>.</p>",
+        "<p>Хрестини та листи Андрія. М. Ханенко, «Щоденник», 1752, с. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">472</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">473</a>, <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">474</a>. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">398</a>, <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">399</a>.</p>",
+        "<p>Доля майстра цегельні. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=55\">55</a>, <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56\">56</a>.</p>",
+        "<p>Підписи під проханням. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=108\">108</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>.</p>",
+        "<p>Справа Василя Мировича. О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124\">124</a>. <a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">З. Когут, «Російський централізм і українська автономія», розділ про скасування гетьманства</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev8",
+      "title": "Запитання гетьмана",
+      "body": [
+        "<p>Про два списки слуг. А. Грабовець, «Батуринський період життя Кирила Розумовського», с. <a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">398</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev9",
+      "title": "Словники",
+      "body": [
+        "<p>Наголоси й значення слів подає <a href=\"https://lcorp.ulif.org.ua/dictua/\">Український мовно-інформаційний фонд НАН України</a> (УМІФ). Для пояснень також використано <a href=\"https://slovnyk.me/dict/newsum/\">Словник української мови у 20 томах</a> і <a href=\"https://slovnyk.me/dict/vts/\">Великий тлумачний словник сучасної української мови</a> (ВТС) на сайті slovnyk.me.</p>"
+      ]
+    },
+    {
+      "id": "credit",
+      "title": "Зображення і карта",
+      "body": [
+        "<p>Світлини та репродукції з Вікісховища зменшено й збережено у форматі WebP. Берегова лінія і річки на картах за даними <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a> (суспільне надбання).</p>"
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "lemeshi",
+      "width": 800,
+      "height": 600,
+      "alt": "За зеленим лугом і деревами видніє біла церква із зеленим куполом",
+      "caption": "Лемеші. За деревами видно церкву. У цьому селі народилися обидва брати<small><a href=\"https://commons.wikimedia.org/wiki/File:Lemeshi_-_church.jpg\">Віктор Полянко, 2015</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Lemeshi_-_church.jpg\">Лемеші</a> · Віктор Полянко, 2015 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+    },
+    {
+      "file": "oleksii",
+      "width": 506,
+      "height": 624,
+      "alt": "Чорно-білий портрет чоловіка в перуці, на грудях орденська зірка й хрест",
+      "caption": "Олексій Розумовський, старший брат Кирила. Відбиток із портрета<small><a href=\"https://commons.wikimedia.org/wiki/File:RusPortraits_v2-053_Le_Comte_Alexis_Grigoriewitch_Razoumowsky.jpg\">Невідомий художник, відбиток до 1906 року</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:RusPortraits_v2-053_Le_Comte_Alexis_Grigoriewitch_Razoumowsky.jpg\">Олексій Розумовський, старший брат Кирила</a> · Невідомий художник, відбиток до 1906 року · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "teplov",
+      "width": 676,
+      "height": 859,
+      "alt": "Чоловік у темному камзолі сидить біля столу, перед ним папери",
+      "caption": "Григорій Теплов, наставник Кирила. Портрет роботи Давида Людерса<small><a href=\"https://commons.wikimedia.org/wiki/File:Portrait_of_Grigory_Teplov.jpg\">Давид Людерс, XVIII століття</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Portrait_of_Grigory_Teplov.jpg\">Григорій Теплов, наставник Кирила</a> · Давид Людерс, XVIII століття · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "hlukhiv",
+      "width": 397,
+      "height": 298,
+      "alt": "Освітлена церква з дзвіницею, перед нею сніг",
+      "caption": "Миколаївська церква в Глухові зимової ночі. Сюди з майдану перенесли клейноди<small><a href=\"https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%BC%D1%96%D1%81%D1%82%D0%BE_%D0%93%D0%BB%D1%83%D1%85%D1%96%D0%B2.jpg\">Mr4q, 2010</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%BC%D1%96%D1%81%D1%82%D0%BE_%D0%93%D0%BB%D1%83%D1%85%D1%96%D0%B2.jpg\">Миколаївська церква в Глухові зимової ночі</a> · Mr4q, 2010 · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>"
+    },
+    {
+      "file": "andrii",
+      "width": 276,
+      "height": 331,
+      "alt": "Молодий чоловік у зеленому мундирі із червоним коміром",
+      "caption": "Андрій Розумовський. Про його народження Ханенко написав у щоденнику 22 жовтня 1752 року<small><a href=\"https://commons.wikimedia.org/wiki/File:Alexander_Roslin_028.jpg\">Александр Рослін, 1776</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Alexander_Roslin_028.jpg\">Андрій Розумовський</a> · Александр Рослін, 1776 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "kolony",
+      "width": 512,
+      "height": 384,
+      "alt": "На фасаді палацу обсипалася штукатурка, перед колонами купи цегли",
+      "caption": "Батуринський палац. На стінах видно цеглу<small><a href=\"https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG\">Сергій Клименко</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG\">Батуринський палац</a> · Сергій Клименко · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>"
+    },
+    {
+      "file": "palats",
+      "width": 767,
+      "height": 455,
+      "alt": "Світлий фасад із високими колонами, блакитне небо й підстрижені кущі",
+      "caption": "Той самий палац після відбудови. Сам гетьман доживав віку в дерев’яному домі<small><a href=\"https://commons.wikimedia.org/wiki/File:HetmanRazumovskyPalaceBaturyn.jpg\">К. С. Павляк</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.5/\">CC BY-SA 2.5</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:HetmanRazumovskyPalaceBaturyn.jpg\">Той самий палац після відбудови</a> · К. С. Павляк · <a href=\"https://creativecommons.org/licenses/by-sa/2.5/\">CC BY-SA 2.5</a>"
+    },
+    {
+      "file": "tserkva",
+      "width": 800,
+      "height": 728,
+      "alt": "Біла церква за огорожею, над входом висока дзвіниця з гострим шпилем",
+      "caption": "Воскресенська церква в Батурині. Тут поховано Кирила Розумовського<small><a href=\"https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%8C%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%B2_%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%96.jpg\">Vsalay, 2014</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%8C%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%B2_%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%96.jpg\">Воскресенська церква в Батурині</a> · Vsalay, 2014 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+    },
+    {
+      "file": "nadhrobok",
+      "width": 200,
+      "height": 323,
+      "alt": "Старий чорно-білий знімок мармурового надгробка з портретом і урною",
+      "caption": "Надгробок Кирила Розумовського роботи Мартоса. Знімок до 1917 року<small><a href=\"https://commons.wikimedia.org/wiki/File:K.G.Razumovskiy_tombstone_by_Martos.jpg\">Невідомий фотограф, до 1917 року</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:K.G.Razumovskiy_tombstone_by_Martos.jpg\">Надгробок Кирила Розумовського роботи Мартоса</a> · Невідомий фотограф, до 1917 року · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "kozelets",
+      "width": 800,
+      "height": 492,
+      "alt": "Собор із зеленими банями та окрема дзвіниця серед міських вулиць, вигляд згори",
+      "caption": "Козелець. Собор Різдва Богородиці, де поховали Наталію Розумиху<small><a href=\"https://commons.wikimedia.org/wiki/File:%28%D0%9A%D0%BE%D0%B7%D0%B5%D0%BB%D0%B5%D1%86%D1%8C%29_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A0%D1%96%D0%B7%D0%B4%D0%B2%D0%B0_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%96.jpg\">Олександр Мальон, 2024</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%28%D0%9A%D0%BE%D0%B7%D0%B5%D0%BB%D0%B5%D1%86%D1%8C%29_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A0%D1%96%D0%B7%D0%B4%D0%B2%D0%B0_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%96.jpg\">Козелець</a> · Олександр Мальон, 2024 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+    }
+  ],
+  "visit": [
+    "<h3>Від Лемешів до Батурина</h3>",
+    "<p><strong>Лемеші.</strong> Олексій поставив Трьохсвятительську церкву над батьковою могилою. На місці хати, де народилися брати, у 1909–1910 роках збудували школу.</p>",
+    "<p><strong>Козелець.</strong> У соборі Різдва Богородиці поховали матір братів.</p>",
+    "<p><strong>Глухів.</strong> До Миколаївської церкви після виборів занесли клейноди. Наступного року тут читав грамоту Теплов.</p>",
+    "<p><strong>Батурин.</strong> Подивіться на колони палацу на двох світлинах. Відбудований палац відкрили 2009 року. В останні роки життя Розумовський мешкав у дерев’яному домі. Поховали його у Воскресенській церкві.</p>"
+  ],
+  "reading": [
+    "<ul><li><a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm\">М. Ханенко, «Щоденник», 1752</a>. Знайдіть 1 листопада й прочитайте, що запам’яталося гостеві на хрестинах.</li><li><a href=\"https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222\">Є. Ковальов, «Причинок до історії університету, проєктованого для Батурина за часів гетьманування Кирила Розумовського»</a>. Зазирніть у чернетку грамоти про Батуринський університет.</li><li><a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574\">А. Грабовець, «Батуринський період життя Кирила Розумовського»</a>. Прочитайте, чому дослідниця пропонує інакше датувати останній переїзд гетьмана.</li></ul>"
+  ],
+  "sentence": [
+    "«Чи потрібен їм я?»"
+  ],
+  "attribution": "Кирило Розумовський про слуг, яких його небога вважала зайвими. Переказ наводить А. Грабовець.",
+  "exercises": [
+    "<p class=\"lede\">Поверніться до кількох сторінок цієї історії. Під кожним запитанням можна відкрити уривки й перейти до самого видання.</p>",
+    "<section aria-labelledby=\"h-maidan\" id=\"maidan\"><h2 id=\"h-maidan\">Дві юрби</h2><p>В одному місті за кілька днів збирали людей двічі. Прочитайте кінець сторінки 63 у Дзюби й перелік полків у Путра.</p><p class=\"coda\">Що втратить читач, якщо в описі виборів лишити обидві кількості людей, а дні пропустити?</p><details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>18 лютого 1750 р. в Глухові зібралася козацька старшина, духовенство, близько тисячі чоловік</q><span><a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">Дзюба 2010, с. 63</a></span></li><li><q>зібралася козацька старшина, духовенство, близько тисячі чоловік. Але, як писав Маркович у своєму щоденнику, рядових козаків при цьому не було</q><span><a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2\">Дзюба 2010, с. 63</a></span></li><li><q>22 лютого 1750 року мешканці Глухова стали свідками урочистої події</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">Путро 2008, с. 38</a></span></li><li><q>з усіх 10-ти полкових канцелярій на обрання гетьмана до м. Глухова прибула наступна кількість старшини („військових чинів“) і рядових козаків</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">Путро 2008, с. 38</a></span></li><li><q>Усього – 5318 гол.</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38\">Путро 2008, с. 38</a></span></li></ul></details></section>",
+    "<section aria-labelledby=\"h-dozvil\" id=\"dozvil\"><h2 id=\"h-dozvil\">Чий дозвіл</h2><p>Один указ про українців вийшов за наполяганням гетьмана. Як згодом він сам розпорядився правом селян на переїзд?</p><p class=\"coda\">Уявіть, що ви живете в одному з містечок, які дісталися гетьмановим родичам. Що для вас означало б слово «вільний» до й після 1760 року?</p><details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>За наполяганням Р. 13 січня 1752 вийшов царський указ про заборону поширення холопства на українців</q><span><a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">ЕІУ, Розумовський</a></span></li><li><q>почав роздавати їм у володіння не лише окремі маєтності, але й цілі сотенні містечка з вільним населенням</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=58\">Путро 2008, с. 58</a></span></li><li><q>1760 гетьман пішов назустріч устремлінням правлячої старшинської верхівки, заборонивши селянам переселятися на нові місця</q><span><a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">ЕІУ, Розумовський</a></span></li><li><q>заборонивши селянам переселятися на нові місця, а також забирати при цьому своє майно без письмового дозволу володаря</q><span><a href=\"https://history.org.ua/?termin=Rozumovskyj_K\">ЕІУ, Розумовський</a></span></li></ul></details></section>",
+    "<section aria-labelledby=\"h-pidpys\" id=\"pidpys\"><h2 id=\"h-pidpys\">Два підписи</h2><p>В одному проханні йдеться про вільні вибори, у другому — про спадкову владу. Історики сперечаються навіть про те, хто підписав друге прохання.</p><p class=\"coda\">Який документ ви шукали б, щоб розсудити Путра й Когута, і чого навіть цей документ не скаже про наміри судді та підскарбія?</p><details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>Мова йшла про повернення права вільного обрання гетьмана, скликання генеральної ради або сейму один раз на рік</q><span><a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">Дзюба 2010, с. 66</a></span></li><li><q>зробити гетьманство спадковим у родині Розумовського</q><span><a href=\"https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5\">Дзюба 2010, с. 66</a></span></li><li><q>підписалася частина генеральної старшини – суддя Олександр Дублянський, підскарбій Василь Гудович, писар Василь Туманський</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=108\">Путро 2008, с. 108</a></span></li><li><q>включаючи генерального підскарбія Василя Гудовича і генерального суддю Олександра Дублянського, виступила проти петиції й відмовилася її підписати</q><span><a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">Когут 1996</a></span></li></ul></details></section>",
+    "<section aria-labelledby=\"h-fortuna\" id=\"fortuna\"><h2 id=\"h-fortuna\">Фортуна за чуба</h2><p>Василь Мирович просив допомоги в справі про маєтки. Згодом йому довелося пояснити на суді власну спробу перевороту.</p><p class=\"coda\">Де закінчуються слова, які Мирович приписує гетьманові, і починається його власне пояснення цих слів? Як це впливає на вашу довіру до обвинувачення?</p><details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>К. Розумовський розумів усю безперспективність намагань молодого Мировича повернути маєтки, що колись належали його батькам</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124\">Путро 2008, с. 124</a></span></li><li><q>Мертве з труни не повертають, ти – молода людина: сам собі прокладай дорогу</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124\">Путро 2008, с. 124</a></span></li><li><q>намагайся схопити фортуну за чуба, і будеш таким же паном, як і інші</q><span><a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124\">Путро 2008, с. 124</a></span></li><li><q>На суді Мирович твердив, що ідею перевороту йому підкинув гетьман</q><span><a href=\"https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm\">Когут 1996</a></span></li></ul></details></section>",
+    "<section aria-labelledby=\"h-samota\" id=\"samota\"><h2 id=\"h-samota\">Двадцятеро за столом</h2><p>У листі гетьмана до Безбородька й у розповіді про листи його сина перед нами той самий Батурин. Придивіться до дат.</p><p class=\"coda\">За ким міг сумувати господар дому, де за обідом збиралося стільки людей? Як після цього ви розумієте його запитання до небоги?</p><details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>по волі його Величності штат і ординарці від мене відпущені і залишився я один</q><span><a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">Грабовець 2022, с. 398</a></span></li><li><q>у 1799 р. згідно розпорядження імператора Павла І військові штати при фельдмаршалах розформували</q><span><a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">Грабовець 2022, с. 398</a></span></li><li><q>цілий рік (з грудня 1799 р. до січня 1801 р.) разом з батьком проживав улюблений син Андрій</q><span><a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">Грабовець 2022, с. 399</a></span></li><li><q>О другій годині був обід, за яким збиралося 20 осіб</q><span><a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4\">Грабовець 2022, с. 399</a></span></li><li><q>Чи потрібен їм я? Якщо вони відмовляться від мене, то і я, звісно, зможу без них</q><span><a href=\"https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3\">Грабовець 2022, с. 398</a></span></li></ul></details></section>"
+  ]
+}
