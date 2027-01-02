@@ -1,3 +1,5 @@
+@import './astra/typography.css';
+
 /* Give the friend's cue its own line above the two recorded choices. */
 #friends [data-activity='listening-host'] {
   flex-basis: 100%;
