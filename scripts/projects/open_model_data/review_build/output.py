@@ -2,6 +2,7 @@
 
 import os
 import re
+import secrets
 import stat
 from contextlib import contextmanager, suppress
 from pathlib import Path
@@ -55,6 +56,13 @@ def _private(fd: int) -> None:
     info = os.fstat(fd)
     require(info.st_uid == os.getuid(), "output_owner")
     require(stat.S_ISDIR(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o700, "output_mode")
+    require(not any(n.startswith("system.posix_acl_") for n in os.listxattr(fd)), "output_acl")
+
+
+def _private_file(fd: int) -> None:
+    info = os.fstat(fd)
+    require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, "output_file_type")
+    require(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o600, "output_file_mode")
     require(not any(n.startswith("system.posix_acl_") for n in os.listxattr(fd)), "output_acl")
 
 
@@ -173,21 +181,52 @@ class OutputGuard:
 
     def _write(self, name: str, content: bytes) -> None:
         parts = self._parts(name)
+        target = parts[-1]
         fd = self._directory(parts[:-1])
         try:
-            flags = os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK
-            with private_umask():
-                file_fd = os.open(parts[-1], flags, 0o600, dir_fd=fd)
             try:
-                info = os.fstat(file_fd)
-                require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, "output_file_type")
-                require(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o600, "output_file_mode")
-                require(not any(n.startswith("system.posix_acl_") for n in os.listxattr(file_fd)), "output_acl")
-                os.ftruncate(file_fd, 0)
-                with os.fdopen(os.dup(file_fd), "wb") as stream:
-                    stream.write(content)
-            finally:
-                os.close(file_fd)
+                existing_fd = os.open(target, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
+            except FileNotFoundError:
+                pass
+            else:
+                try:
+                    _private_file(existing_fd)
+                finally:
+                    os.close(existing_fd)
+
+            flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_NONBLOCK
+            tmp_name: str | None = None
+            tmp_fd = -1
+            for _ in range(16):
+                candidate = f".tmp.{os.getpid()}.{secrets.token_hex(12)}"
+                try:
+                    with private_umask():
+                        tmp_fd = os.open(candidate, flags, 0o600, dir_fd=fd)
+                except FileExistsError:
+                    continue
+                tmp_name = candidate
+                break
+            if tmp_fd < 0 or tmp_name is None:
+                raise BuildError("output_io")
+
+            replaced = False
+            try:
+                try:
+                    _private_file(tmp_fd)
+                    with os.fdopen(os.dup(tmp_fd), "wb") as stream:
+                        stream.write(content)
+                        stream.flush()
+                    os.fsync(tmp_fd)
+                finally:
+                    os.close(tmp_fd)
+                os.replace(tmp_name, target, src_dir_fd=fd, dst_dir_fd=fd)
+                replaced = True
+                os.fsync(fd)
+            except BaseException:
+                if not replaced:
+                    with suppress(OSError):
+                        os.unlink(tmp_name, dir_fd=fd)
+                raise
         finally:
             os.close(fd)
 
@@ -197,10 +236,7 @@ class OutputGuard:
         try:
             file_fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
             try:
-                info = os.fstat(file_fd)
-                require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, "output_file_type")
-                require(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o600, "output_file_mode")
-                require(not any(n.startswith("system.posix_acl_") for n in os.listxattr(file_fd)), "output_acl")
+                _private_file(file_fd)
                 with os.fdopen(os.dup(file_fd), "rb") as stream:
                     return stream.read()
             finally:

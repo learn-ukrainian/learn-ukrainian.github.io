@@ -112,8 +112,12 @@ def test_each_guard_refusal(tmp_path, monkeypatch, kind):
         output.OutputGuard(target)
 
 
-@pytest.mark.parametrize("kind", ["symlink-file", "hardlink", "file-mode", "symlink-dir", "dir-mode", "git-in-child"])
+@pytest.mark.parametrize(
+    "kind",
+    ["symlink-file", "hardlink", "file-mode", "file-acl", "dir-as-file", "symlink-dir", "dir-mode", "git-in-child"],
+)
 def test_descriptor_relative_writes_refuse_unsafe_existing_entries(tmp_path, monkeypatch, kind):
+    """Defect class: atomic replacement overwrites symlink, hardlink, wrong-mode, ACL, directory, or repo targets."""
     target = tmp_path / "SYNTHETIC-out"
     with output.OutputGuard(target) as guard:
         child = target / "C1"
@@ -128,6 +132,21 @@ def test_descriptor_relative_writes_refuse_unsafe_existing_entries(tmp_path, mon
         elif kind == "file-mode":
             guard.write("C1/records.jsonl", b"SYNTHETIC untouched")
             mock_fstat_mode(monkeypatch, file, 0o640)
+        elif kind == "file-acl":
+            guard.write("C1/records.jsonl", b"SYNTHETIC untouched")
+            target_info = file.stat()
+            real_listxattr = os.listxattr
+            monkeypatch.setattr(
+                os,
+                "listxattr",
+                lambda fd: (
+                    ["system.posix_acl_access"]
+                    if (os.fstat(fd).st_dev, os.fstat(fd).st_ino) == (target_info.st_dev, target_info.st_ino)
+                    else real_listxattr(fd)
+                ),
+            )
+        elif kind == "dir-as-file":
+            file.mkdir(mode=0o700)
         elif kind == "symlink-dir":
             (target / "alias").symlink_to(child)
         elif kind == "dir-mode":
@@ -139,14 +158,17 @@ def test_descriptor_relative_writes_refuse_unsafe_existing_entries(tmp_path, mon
             "symlink-file": "output_io",
             "hardlink": "output_file_type",
             "file-mode": "output_file_mode",
+            "file-acl": "output_acl",
+            "dir-as-file": "output_file_type",
             "symlink-dir": "output_io",
             "dir-mode": "output_mode",
             "git-in-child": "repository_output",
         }[kind]
         with pytest.raises(BuildError, match=f"^{code}$"):
             guard.write(name, b"SYNTHETIC replacement")
-        if kind in {"hardlink", "file-mode"}:
+        if kind in {"hardlink", "file-mode", "file-acl"}:
             assert file.read_bytes() == b"SYNTHETIC untouched"
+        assert not any(p.name.startswith(".tmp.") for p in child.iterdir())
 
 
 def test_filesystem_parser_longest_mount_and_escaped_path(tmp_path, monkeypatch):
@@ -272,3 +294,83 @@ def test_output_io_errors_are_closed_codes(tmp_path, monkeypatch, operation):
                 guard.write("records.jsonl", b"SYNTHETIC new")
             else:
                 guard.read("records.jsonl")
+
+
+@pytest.mark.parametrize("stage", ["write", "fsync-file", "replace", "fsync-dir"])
+def test_atomic_write_failure_preserves_existing_file_and_cleans_temp_file(tmp_path, monkeypatch, stage):
+    """Defect class: in-place truncation or missing fsync/cleanup corrupts existing output or leaks temp files."""
+    target = tmp_path / "SYNTHETIC-out"
+    with output.OutputGuard(target) as guard:
+        guard.write("C1/records.jsonl", b"SYNTHETIC original\n")
+        file = target / "C1" / "records.jsonl"
+        with monkeypatch.context() as scoped:
+            if stage == "write":
+                real_fdopen = os.fdopen
+
+                class FailingStream:
+                    def __init__(self, stream):
+                        self._stream = stream
+
+                    def write(self, data):
+                        self._stream.write(data[:4])
+                        self._stream.flush()
+                        raise OSError("SYNTHETIC disk full")
+
+                    def flush(self):
+                        self._stream.flush()
+
+                    def __enter__(self):
+                        self._stream.__enter__()
+                        return self
+
+                    def __exit__(self, *args):
+                        return self._stream.__exit__(*args)
+
+                scoped.setattr(
+                    os,
+                    "fdopen",
+                    lambda fd, mode="r", *a, **kw: FailingStream(real_fdopen(fd, mode, *a, **kw)),
+                )
+            elif stage in {"fsync-file", "fsync-dir"}:
+                real_fsync = os.fsync
+                calls = 0
+
+                def failing_fsync(fd):
+                    nonlocal calls
+                    calls += 1
+                    if (stage == "fsync-file" and calls == 1) or (stage == "fsync-dir" and calls == 2):
+                        raise OSError("SYNTHETIC fsync failure")
+                    return real_fsync(fd)
+
+                scoped.setattr(os, "fsync", failing_fsync)
+            else:
+                scoped.setattr(
+                    os,
+                    "replace",
+                    lambda *a, **kw: (_ for _ in ()).throw(OSError("SYNTHETIC replace failure")),
+                )
+            with pytest.raises(BuildError, match=r"^output_io$"):
+                guard.write("C1/records.jsonl", b"SYNTHETIC replacement\n")
+
+        expected = b"SYNTHETIC replacement\n" if stage == "fsync-dir" else b"SYNTHETIC original\n"
+        assert file.read_bytes() == expected
+        assert guard.read("C1/records.jsonl") == expected
+        assert sorted(p.name for p in (target / "C1").iterdir()) == ["records.jsonl"]
+
+
+def test_unsafe_temp_file_aborts_before_replace_and_leaves_no_file(tmp_path, monkeypatch):
+    """Defect class: missing invariant check or cleanup on newly created temp file publishes or leaks an unsafe file."""
+    target = tmp_path / "SYNTHETIC-out"
+    with output.OutputGuard(target) as guard:
+        child = target / "C1"
+        child.mkdir(mode=0o700)
+        real_listxattr = os.listxattr
+        with monkeypatch.context() as scoped:
+            scoped.setattr(
+                os,
+                "listxattr",
+                lambda fd: ["system.posix_acl_access"] if stat.S_ISREG(os.fstat(fd).st_mode) else real_listxattr(fd),
+            )
+            with pytest.raises(BuildError, match=r"^output_acl$"):
+                guard.write("C1/records.jsonl", b"SYNTHETIC private\n")
+        assert list(child.iterdir()) == []
