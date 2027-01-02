@@ -1,0 +1,918 @@
+{
+  "page": "bio/danylo-apostol",
+  "checks": [
+    {
+      "page": "bio/danylo-apostol",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 921,
+      "of": 921,
+      "text": "3069f5f6",
+      "ids": "3c5ff92c 4cfed7e4 8275896b 4c6ce1da 71d7841b f81677dd 4a30fd01 21c56a75 bf541fc6 029667ea 3fadb734 a1ca0ee8 757e1e64 30994c96 c1b4a895 0c8a36e3 2d555fae 2054ab39 d1085b76 d09593b7 d7037d1e 69bc3f4e 7d789f44 d0c5e457 b508dbdd 5cb3624a d9675aec 919d46a3 bab27389 74480276 b35943a7 c2f0c4bc 981320cb 1050867b 69a90e19 34f279de 598897ab 315f5e1c 490c5e88 9e76033d 46cd661a fc08ab6a 3db75905 77dd5f78 94332a35 d93fa30a 92fdc61f 50a6f62f 3f7bc534 19104d78 7fc488a3 131de1de 4b296917 aacfbb68 cf8f99a2 fa36b169 e7b2510f 1f3eb47b 420aad6b d6af3085 327cb6cd 30869bd0 22fd6cf5 57db9f1c 256f2dac 74b313f8 5916be2d d57fec61 570759d3 26528722 1694f998 41f9717b 4564cda6 533791dc 1ed9a494 490d1caf 50dc322c 4d963872 6f27bd06 eebf65e9 26ba7f54 09cc14d3 efba7253 9216705c d159d364 47f60b6e 88876226 1b96440d cbcd3609 6a5c6fd9 c539ee83 625fd6fc 1ac2299b 87c92a9b 1a596d51 5759bb3f 31c37873 becc758d 22c7712c f51c7a95 48be8898 769f2c05 8b4c129a c3e57002 a4e10ba1 0adb58cb ac2a4247 ca25f24b ba548ecf 3141fd3b 6e5539b7 97ee0a6d 36fedc90 ee4e747d 90db7ba3 26a112c0 5664cd04 6d902cc6 ded5bd01 61cb5f03 76e6ffdb 4ae8730a 57b7bf42 c10a0a09 4e6f1510 7572ba36 53d4026c 6fcfc178 5ee46222 938e1318 9ef0b923 14fbf3eb fda0114c ca48bdb7 7d05b55f 40bd881c d13f818c 38051539 c2e0956a 35bccfcc 2650e2ba 71ac13f7 a19323f0 54b11043 330783ba ba4f9b50 5a9e0bb9 126dcfe9 b72561c3 ca363561 3eb93c1d d7283dd4 4fb92e95 55120412 204aa83f e3d8f684 555d7634 84c6fe85 3812340b d0cac4b7 9eed6e68 c4ccbabb f9c47c52 cc30f9d6 dbabb0c7 2bf3e408 f063fe03 9c2fe202 1196144d f996960f 583d494c 5979c5e8 28562c8d a18b5f76 0017a8c5 4b89a752 73c1a7f7 3eea77ec 3dd9ba08 b4fd71da 1362aa4e ef4d869f 7ae33b29 cda6c8e1 2a1ca523 9749b5ae 539aaf0f 53526aab 919965b5 c48e2e03 d4e954bc 52021761 5522d284 87dcb1f4 a058e828 48fc6267 c86781c6 27fdb07d 19977faf a7a67cfb 07e42571 ce30cd35 e803f384 66dd9e3d c2601337 3b46a6cd 475a7d3d 66673349 58dc1218 2d9791cc 93d99cca b474570b c44ee264 51bf05ea 69d27b83 71bf4d19 3285ebf2 b998d496 f674c97e 9cdfd3df 18a51dc0 b5efdbe0 941add7f ed21c3fd 7fbc4050 a719b583 d3f4d844 4fc76e0e 9acb3501 1841021f 45ccbb42 08233713 c02c5908 5fe1006d 59717d1d 9f95d89a 867ab604 ecdb10ed 7473d7bc ec479bb4 742fd6a5 93261009 0cc8515b 1ccf258f 3eee8ce7 795b3146 fa81b951 ce2ea2eb 50f43537 95eae5fc a662d2fe 990121ed 48e7358d 548301c5 53242777 5dd292e7 a0f947c1 bc61d01f 57dbc156 af626540 b86385ae 00390841 2442f181 00086181 69fd29e4 a579479f 2be4b5da 42934b9a 6e1266ef 7240ecdf 1afd87b1 142b8ff3 42b0d96f bfcb3a0f 2428f090 a7660038 050d59b6 2e45afa5 247fac65 ae581b25 9157ea4a 776324ce 899d72a0 24e0cfa7 3c7b5bde 1e9b993e c7e4ddc5 96214c4e 7a2fd874 6bdf64bd b54e6eef ab9c5b37 cc7d941b 0164ab9f 21033599 9b16f44a a1417b00 27ed401d d40529c4 2324ebf8 e350423a 5e37ad9a 41392169 0289040b 5357a7a0 a4eddefe 2547e21a 1b257e9b 851b0ebe bdb587bd 90b07390 e3ffe129 cd686055 ed254130 08a92233 e912d189 f6d07248 6c0456c0 140f5633 99374dca bbc3b68c a96290af e06df237 a034542a d59a5552 f0a1dc58 914c29ee abef5461 1774b80e 46f0c7b5 c87310cd 3c038d87 b983129f 4deeca67 a13ffa24 2b14260b c5e3a0a8 0396b3a8 880ce392 26d9967b bf8bbaf8 f1bd1931 08835b20 1b0fc633 cdbf41e4 0568cc1e 0cb4c7e4 12a28b1f feaf96af 48f033c5 ef0f03bf a28abbd1 bc278758 e9a15f4c 83fab7cd 9f7de9b5 d7e9189b e6296652 fbcbb781 cf78f03d f0e0859f 2ff19877 bd51bee6 521287b0 4bb4a745 865cee23 a4bf51dd bb07519d f83cdb09 e149d20a 64088044 9df75494 ba3e2557 381164a7 c710f044 ca489c60 dd87ac61 13e30861 d4946f75 c0ceb14b 9e2b5dff f7a42410 246df1dc 8b245b97 e87a6470 0c2b5029 c7eb5953 c8757ddf b0da677e a44baa08 81e79337 427bf97f 247eb6db 20d99737 66e873c8 73f7c396 a65f2efc 12b1024d a1681e3a 0ca3d8da 03c7fc44 483da0eb b6727973 afa008b1 a6333265 8d70213b 687289bc 3174283e e77aa7a5 f267b4a0 dcac4a3b db2bfc98 f84af5eb f0d1c63f 04976ee9 54966753 637c60e0 50dc7ffe c8c534fe efb908eb 9d69bf90 0ec90404 7a7ae2e1 b7217a34 54145b77 c6521ef4 b12c8ab5 c56f330f b399bc87 7fc3a6ae cb9de6e8 c924a2f7 43f3a09d 0aeff75f cb7ad661 27104659 7e101edf 48b3e20e fbc31b64 d47693aa 8b5892da 6439439f 70dab6f7 bf6bde18 073d776c 10c0759e 5b1e35e1 553a3908 f790f26d 67e8a406 9925fd65 25f0f14a 42608da0 ad712624 7465712c 7f4db584 c22dcbe3 ed1456aa d3df64ce 7b8120d9 9741608e d2e15b00 2ec6269d e439b937 bd72a0b8 97214bd8 ff316012 6c9ff100 d605823a f0230398 fb972aae 2532b146 83e2144f a053eb02 7a27e5c1 a640c234 0ed77132 b398358c b16e0918 4e11929f 5fc6fad6 bf35c1fb a8f2d855 ff9cfe5c b94484c3 0598a1dc 8f479bfd 3f5a5ce6 098ae62c ff65460b 4c730c52 9e8b8bdf 153e0bd3 0e92daa3 07661e69 26765c8c 1fe703e5 acfb8c6b 24872ccd 39b8857a e26a2715 86776549 c06d565f 6cdbcec3 5989b927 1265e633 6d552473 30e5db62 79cebf7b c1257bb5 f10696ff b951ed97 1f7c2b37 da5b1302 95a9d99e 08b5b2b9 dec0ffde 73bd96f4 36c997ef 7928e606 5874ce55 b9205dad 96b2b02d dc7665aa 2ecfa2cc e87b91d1 1a175696 e904653d 762d8b76 369b3f85 174c0cdd bd25c5ee 0aba08c3 76f46052 cac408bc 30577e1b cf73196c 2212f63b 9b339c3d cb88a453 446669d3 fca70dcd f2bcbfae b2817f83 3586a9c9 d8c62833 c42fbf5e 559ba9a1 4cf67278 d6ab8a54 b0d1a73e 905f8a68 5438de9d 30d3a488 574d7940 9e323e8b cb8bd274 2bc05c8d f3cb2d05 4499dabf 3758b1a1 04a87284 ac0d2d07 f2f816fb 6aec80c0 5c803793 3e156c62 ddaa0036 e7b6188b 4a5e734a e6b90a01 f15b91da b9f97516 b6b35b41 e945358c 0e1c2e68 bf223dcd 39882f26 63b0d024 14b09882 6842dc80 0d660b21 cdd37ec2 428a204b b517c737 72ad70a4 976dba0a 6173454e 0c4dc96a 5b634588 d213c3bf 8396b144 e833c11d cc3ba082 67b234c3 c7ffa14a 87dd225e 240429f8 9457cd0c 31353745 ef3119c0 fd65a8ad ce5dc75d 523d44de d6aaff51 7af765bb f1e7ea6e d6640c9f efbba992 5cd158fc 41901707 7d5092b1 f22a12dc 78befeef 9834c2f4 a037cb72 30e29aaf 0c393aa8 26e2ad41 238a21bf e8dcb788 a7043e34 032495d0 051b541a 3b6d0beb 73a47996 213907b6 af9dbbf3 e12399a3 045a67ff fd5181fc 51891efe 8327235d b035b993 0f4d7439 d531eed2 c6076b4b 23d077bf 355262e9 c3c07a38 4d95ee23 a6ad665e 14c78ba2 2a4d076b 1e1b148a af918f6f e68aa717 3faa43d8 4d89cd2a 271eb821 7c74b194 a813974b 2e39acb2 0b3a9bba 71c977d1 421afdcb 198cfc19 a0de9d53 84ddce7b 516d4023 5ace2703 88a3c9ce a09156f0 f86de89e 02b46eb6 fa8aac87 4e02cb74 d7b606cb e1d4db51 707ae229 2f9fefbc 648eaee8 7fc02d03 a5ed6f46 e86d2f73 a9882ce0 1be8133a 0c3f7502 4b7f18b2 72bcd9bd 5c498dbc f6d726c2 931303ae c3012516 f8d89ccf 9dee5189 ff3b673b bac86b96 cebb7b04 05aed3e0 45cb59a0 d1039eb9 a208df71 7fd223f5 4e8602aa 492ee4bc e2e93c6e 3db9b521 106ad9a0 01932ab3 15d03f71 58ebb934 9a4e45d9 0f69cdfa 7d82d619 180bdf33 cd1dbf91 dd57a64b 2a6731a7 1ba44a89 6fd2d949 7111ce09 c3150c60 4124d9ba d5ee461d 2dc5e512 6a41f657 5ede48d8 22cebf79 10fce070 ba65026e 783503dc 4f7777f8 bac23728 2fc64af7 a2ba703f 5fe9a050 1a52b918 915d8b05 5f19c072 2565aa03 6a5d118d c0599154 2fb50a41 64ea7589 fad7b352 9553637c cab63096 379ce804 99cb7700 08004225 a64c621c ff939a2d a4d66f55 a473a61b 8526f25a ee9ca364 8b0feb8c 6deb05f0 8dd0363b d0796181 2ad8f1ba 553d0224 89105a32 ded0f389 9abc9a28 3a390798 1d9f2476 f7de3710 0e4d660b 85ef7adc e5a38e5b e4c0912b 811d9480 a8761ff7 42b61295 87e6bb37 47224f78 6d0ef48c f0e2db1d bcc5f307 3354344c dda71df3 a9907c02 ccf07f9f adbe9c0d 12aa0326 76af5028 8511dd8c 2f5deb25 864379de cc50c8c1 f3d63edf 7314a0f5 9cb435e8 6ea6d59a 015d72e3 88d02c0e 1e94f3cb f3b29c25 53edcc9f 72029ff2 fb98ac8f 001b5e67 d1eb32aa 4aab7268 bd48a996 9ada07b2 9e6291a0 1daff5b4 025ef31e 9a0cbc69 7f08b62e bed56839 37f4b9e3 fe552d54 2d0323e2 8704e965 0b955c7b c3c926a4 6140a518 6491d23f 8b25f259 1e3c710d 4e776308 8b8d8b7a 0af9ee13 94a7c0e7 640c69d5 4853797f d0e58645 c474b479 34c375e0 c0981ca4 afdf90ac 36e7d3f4 39a852bc 5c5712ea 9568bb7d 1371b9b2 a14a907d 0d676f24 c54f9f18 1086a4e2 c6874210 cc17897b 63952869 af59c7ac 4a63abb3 c5518e9c 127fa594 bd51a6ed c38c1d11 ab008d89 61cb0d87 1c97cf95 0dd0e7f0 b5749322 4172d79a 043e5d42 504032e0 2783d457 caa71c51 82cc3022 2c0e2d40 c908cb27 1a1a445b 4609d26c e44cf9e7 86112714 b9d48cf3 5e61f6a9 042cd033 847bbfcc 59ca8377 e7dae281 bf69ae19 1ff8f1e7 9c8b2dac 00e05bf7 daae31a4 af3fd58a 3991fd0c 7cfe7688 f8eab37f 973d6696 404e4316 ceafb027 e6699c45 425225b4 3739c654 bae669d7 6b40e39d 20db4e2d cfcfb68f 63ed6dc8 dfaca133 c89a5adc 8ca780af c6d55180 ce339d18 39f77a79 7c740365 7854821d 03ff1308 27dac76d 127fa594 55b0d7cd 75ce9a96 43bce2a4 24083efc 25860119 39e673b8 9cca00e6 43dc8e58 c8f97497 6f2d3eb9 d467fb54 f8e098e7 30e4f03b a1df424d 84c03780 bcce561d a4a7886d edad1080 402e4e7e dc4b69ce 680806c7 f378df97 d1160b27 4e874f7d d06cc133",
+      "faults": [
+        {
+          "words": "0e16465b",
+          "kind": "wrong",
+          "said": "Овальний барельєф над таблицею із зображенням гармат",
+          "why": "На таблиці під барельєфом у Миргороді немає зображення гармат — там зображено герб, булаву, шаблю, щит і стріли.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a9049ea8",
+          "kind": "stronger",
+          "said": "Помер він 1678 року, повернувшись із походу.",
+          "why": "Джерело подає цю звістку лише з посиланням на німецьку біографію («Згідно з німецькою біографією...») і в примітці ставить застереження («Коли це так...»), а на сторінці це викладено як беззастережний факт.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f191be7e",
+          "kind": "stronger",
+          "said": "Паткуль та його поводження з козаками описані і в книжці, і в енциклопедії.",
+          "why": "Енциклопедія (Горобець, ЕІУ) лише побіжно згадує «утиски козаків з боку царського ген. Паткуля», не описуючи ані Паткуля, ані його поводження з козаками (муштру, відбирання коней подає лише Крупницький).",
+          "settled": "corrected"
+        },
+        {
+          "words": "e4d26406",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 74 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=76⟩.",
+          "why": "На с. 74 (PDF с. 76) ідеться про 1732 рік (дозвіл на поїздку до Сорочинців і таємне розслідування), а не про похід у Польщу 1704–1705 рр., Велунь чи самовільне повернення Апостола.",
+          "settled": "kept: corrected; the link was taken out at 17 and 53, and the source supports it at 1, 2, 3, 5, 69, 70 and 73"
+        },
+        {
+          "words": "711aee2a",
+          "kind": "stronger",
+          "said": "Мовчати перед старшими він узагалі не дуже вмів.",
+          "why": "Крупницький на с. 10 пише лише про сміливість Апостола й Горленка говорити в очі Мазепі щодо шведської орієнтації, а не виводить загальної риси «узагалі не дуже вмів мовчати перед старшими».",
+          "settled": "corrected"
+        },
+        {
+          "words": "d748d278",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 12 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=14⟩.",
+          "why": "Цитата «Це найбільш неясна сторінка в житті Апостола» та всі три припущення Крупницького повністю розміщені на с. 11 (PDF с. 13); на с. 12 (PDF с. 14) ідеться вже про версію Адлерсфельда й пізніші події.",
+          "settled": "kept: corrected; the link was taken out at 24, and the source supports it at 25, 29, 30, 31 and 32"
+        },
+        {
+          "words": "5b7f0d70",
+          "kind": "wrong",
+          "said": "За припущенням Ольги Ковалевської, в бою під час Перського походу він утратив праве око. А чому ж на деяких зображеннях ушкоджене ліве?",
+          "why": "В інтерв’ю ZAXID.NET Ольга Ковалевська подає втрату правого ока під час Перського походу 1722–1723 рр. як твердження, а не як своє припущення; на с. 188 її монографії Перський похід не згадується.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c6432980",
+          "kind": "stronger",
+          "said": "Опис охоплює маєтки цілої родини.",
+          "why": "Джерело не каже про маєтки «цілої родини»: у реєстрі названо лише Данила Апостола, синів Петра й Павла, овдовілу дочку Параскеву та онука, без інших дочок і членів роду.",
+          "settled": "corrected"
+        },
+        {
+          "words": "deec04f3",
+          "kind": "reference",
+          "said": "Н. О. Герасименко, «Данило Апостол — гетьман Лівобережної України», с. 92 ⟨https://archive.org/download/uizhur/1992_3_text.pdf#page=94⟩.",
+          "why": "Сторінка 92 статті Герасименко (PDF с. 94) не містить жодних відомостей з абзацу 41 (смерть Полуботка й Петра І, маніфест Катерини І від 8 лютого 1725 р., звільнення, повернення майна й заборона виїзду з Петербурга); на ній ідеться про події 1727 р., Віденський і Ганноверський союзи та засідання Верховної таємної ради 1726 р. Відповідні відомості містяться на с. 96–97.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4da88926",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 61 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=63⟩.",
+          "why": "Сторінка 61 праці Крупницького (PDF с. 63) описує перебування гетьмана в Москві 1728 р. (зокрема зустрічі з Прокоповичем у лютому–квітні 1728 р.) і не містить жодних відомостей з абзацу 43 (вечір 31 жовтня 1725 р. в Петербурзі, прохання 3 лютого 1726 р. чи знання мов і щоденник Петра Апостола).",
+          "settled": "kept: corrected; the link was taken out at 43, and the source supports it at 52, 54 and 56"
+        },
+        {
+          "words": "7a3b21dc",
+          "kind": "uncheckable",
+          "said": "Володимир Пришляк, «Вів свою лїнїю українську…», с. 108 ⟨https://web.archive.org/web/2025id_/https://chtyvo.org.ua/authors/Pryshliak_Volodymyr/Viv_svoiu_lini…",
+          "why": "Адресу web.archive.org на сторінці не вдалося відкрити (проксі повернув HTTP 403), а chtyvo.org.ua припинив роботу, тому сам якір #page=8 архівної копії не перевірено; автора, назву й друковану с. 108 підтверджено за офіційним PDF видання на hrushevsky.history.org.ua.",
+          "settled": "kept: the archived PDF was opened: #page=8 shows printed p. 108 of Pryshliak's article"
+        },
+        {
+          "words": "98cd920e",
+          "kind": "uncheckable",
+          "said": "Володимир Пришляк, «Вів свою лїнїю українську…», с. 107 ⟨https://web.archive.org/web/2025id_/https://chtyvo.org.ua/authors/Pryshliak_Volodymyr/Viv_svoiu_lini…",
+          "why": "Адресу web.archive.org на сторінці не вдалося відкрити (проксі повернув HTTP 403), а chtyvo.org.ua припинив роботу, тому сам якір #page=7 архівної копії не перевірено; автора, назву й друковану с. 107 підтверджено за офіційним PDF видання на hrushevsky.history.org.ua.",
+          "settled": "kept: the archived PDF was opened: #page=7 shows printed p. 107 of Pryshliak's article"
+        },
+        {
+          "words": "4de991bf",
+          "kind": "uncheckable",
+          "said": "Іван Дзира, «Українсько-російські взаємини…», с. 3 ⟨https://web.archive.org/web/2023id_/https://chtyvo.org.ua/authors/Dzyra_Ivan/Ukrainsko-rosiiski_vzaiemyny…",
+          "why": "Адресу web.archive.org на сторінці не вдалося відкрити (проксі повернув HTTP 403), а chtyvo.org.ua припинив роботу, тому сам якір #page=1 архівної копії не перевірено; автора (Іван Дзира), назву й друковану с. 3 підтверджено за офіційним PDF «Сіверянського літопису» (2008, № 2) на siver-litopys-library.cn.ua.",
+          "settled": "kept: the archived PDF was opened: #page=1 shows printed p. 3 of Dzyra's article"
+        },
+        {
+          "words": "ebc99c04",
+          "kind": "uncheckable",
+          "said": "Іван Дзира, «Українсько-російські взаємини…», с. 4 ⟨https://web.archive.org/web/2023id_/https://chtyvo.org.ua/authors/Dzyra_Ivan/Ukrainsko-rosiiski_vzaiemyny…",
+          "why": "Адресу web.archive.org на сторінці не вдалося відкрити (проксі повернув HTTP 403), а chtyvo.org.ua припинив роботу, тому сам якір #page=2 архівної копії не перевірено; автора (Іван Дзира), назву й друковану с. 4 підтверджено за офіційним PDF «Сіверянського літопису» (2008, № 2) на siver-litopys-library.cn.ua.",
+          "settled": "kept: the archived PDF was opened: #page=2 shows printed p. 4 of Dzyra's article"
+        },
+        {
+          "words": "13be0dbd",
+          "kind": "uncheckable",
+          "said": "Іван Дзира, «Українсько-російські взаємини…», с. 12 ⟨https://web.archive.org/web/2023id_/https://chtyvo.org.ua/authors/Dzyra_Ivan/Ukrainsko-rosiiski_vzaiemyn…",
+          "why": "Адресу web.archive.org на сторінці не вдалося відкрити (проксі повернув HTTP 403), а chtyvo.org.ua припинив роботу, тому сам якір #page=10 архівної копії не перевірено; автора (Іван Дзира), назву й друковану с. 12 підтверджено за офіційним PDF «Сіверянського літопису» (2008, № 2) на siver-litopys-library.cn.ua.",
+          "settled": "kept: the archived PDF was opened: #page=10 shows printed p. 12 of Dzyra's article"
+        },
+        {
+          "words": "13be0dbd",
+          "kind": "uncheckable",
+          "said": "Іван Дзира, «Українсько-російські взаємини…», с. 12 ⟨https://web.archive.org/web/2023id_/https://chtyvo.org.ua/authors/Dzyra_Ivan/Ukrainsko-rosiiski_vzaiemyn…",
+          "why": "Адресу web.archive.org на сторінці не вдалося відкрити (проксі повернув HTTP 403), а chtyvo.org.ua припинив роботу, тому сам якір #page=10 архівної копії не перевірено; автора (Іван Дзира), назву й друковану с. 12 підтверджено за офіційним PDF «Сіверянського літопису» (2008, № 2) на siver-litopys-library.cn.ua.",
+          "settled": "kept: the archived PDF was opened: #page=10 shows printed p. 12 of Dzyra's article"
+        },
+        {
+          "words": "e4d26406",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 74 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=76⟩.",
+          "why": "Сторінка 74 праці Крупницького (PDF с. 76) стосується подій 1732 р. (поїздка до Сорочинців, таємне розслідування Наришкіна, скарга Танського) і не містить жодних відомостей про подання гетьманських статей 12 березня 1728 р. чи вимоги щодо виборів і російських військ (див. с. 62, 63, 66).",
+          "settled": "kept: corrected; the link was taken out at 17 and 53, and the source supports it at 1, 2, 3, 5, 69, 70 and 73"
+        },
+        {
+          "words": "9bdbbffb",
+          "kind": "reference",
+          "said": "В. М. Горобець, «Апостол Данило Павлович» ⟨https://history.org.ua/?termin=Apostol_D⟩.",
+          "why": "Стаття В. М. Горобця в ЕІУ лише побіжно згадує «Рішительні пункти» 1728 р. і не містить жодних відомостей з абзацу 53 (подання статей 12 березня канцлерові Головкіну, прохання про вільні вибори гетьмана чи зменшення/виведення російських військ).",
+          "settled": "kept: corrected; the link was taken out at 1, 5, 53, 56, 69 and 70, and the entry supports it at the other paragraphs"
+        },
+        {
+          "words": "13be0dbd",
+          "kind": "reference",
+          "said": "Іван Дзира, «Українсько-російські взаємини…», с. 12 ⟨https://web.archive.org/web/2023id_/https://chtyvo.org.ua/authors/Dzyra_Ivan/Ukrainsko-rosiiski_vzaiemyn…",
+          "why": "Сторінка 12 статті Дзири описує події 27 липня (абзац 55) та дипломатичний етикет у лютому 1728 р., і не містить жодних відомостей про 9 серпня, 22 серпня, шубу чи 18 вересня з абзацу 56.",
+          "settled": "kept: corrected; the link was taken out at 56, and the source supports it at 51, 52 and 55"
+        },
+        {
+          "words": "ec43048b",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 62 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=64⟩.",
+          "why": "Сторінка 62 Крупницького стосується подій 27 липня (абзац 55); про підписання 9 серпня й вручення «Рішительних пунктів» 22 серпня йдеться на с. 63–64.",
+          "settled": "kept: corrected; the link was taken out at 56, and the source supports it at 53 and 55"
+        },
+        {
+          "words": "9bdbbffb",
+          "kind": "reference",
+          "said": "В. М. Горобець, «Апостол Данило Павлович» ⟨https://history.org.ua/?termin=Apostol_D⟩.",
+          "why": "Стаття Горобця в ЕІУ не містить жодних фактів чи дат з абзацу 56 (9 серпня, 22 серпня, переговори, шуба, 18 вересня) і не згадує про різні дати проєкту й рішення.",
+          "settled": "kept: corrected; the link was taken out at 1, 5, 53, 56, 69 and 70, and the entry supports it at the other paragraphs"
+        },
+        {
+          "words": "618283f4",
+          "kind": "reference",
+          "said": "В. М. Горобець, «До питання про еволюцію гетьманської влади…», с. 73 ⟨https://archive.org/download/uizhur/1993_2-3_text.pdf#page=75⟩.",
+          "why": "Сторінка 73 статті Горобця містить таємну інструкцію Наумову перед виборами й не згадує ні про триразове опитування на площі в Глухові, ні про три села в Ніжинському полку, ні про їх продаж Фаю.",
+          "settled": "kept: corrected; the link was taken out at 60, and the source supports it at 45 and 47"
+        },
+        {
+          "words": "e3efd446",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 53 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=55⟩.",
+          "why": "Сторінка 53 Крупницького описує приїзд Наумова до Глухова й таємну інструкцію, але не згадує ні триразового опитування (це на с. 55), ні трьох сіл Ніжинського полку, ні продажу Фаю.",
+          "settled": "kept: corrected; the link was taken out at 60, and the source supports it at 45 and 47"
+        },
+        {
+          "words": "3ad64ee8",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 106 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=108⟩.",
+          "why": "Сторінка 106 Крупницького присвячена підсумкам підрахунку Мякотіна (абзац 65), тоді як усі факти абзацу 64 (літо 1729 р., 10 полків, канцеляристи, опитування старожилів, тривалість до 1731 р.) містяться лише на с. 105.",
+          "settled": "kept: corrected; the link was taken out at 64, and the source supports it at 65"
+        },
+        {
+          "words": "ab5bf4b7",
+          "kind": "stronger",
+          "said": "Знаряддя для роботи кожен мав принести із собою.",
+          "why": "Крупницький пише загально «на них покладено було обов’язок приносити з собою потрібний для праці реманент», не уточнюючи, що знаряддя мав принести саме кожен.",
+          "settled": "corrected"
+        },
+        {
+          "words": "98cd920e",
+          "kind": "reference",
+          "said": "Володимир Пришляк, «Вів свою лїнїю українську…», с. 107 ⟨https://web.archive.org/web/2025id_/https://chtyvo.org.ua/authors/Pryshliak_Volodymyr/Viv_svoiu_lini…",
+          "why": "Сторінка 107 статті Пришляка згадує лише пізніше повернення понад 7000 запорожців і не містить жодного факту з абзацу 67 (вихід з Олешків 23 травня 1728 р., Чортомлицька Січ, відмова уряду в червні 1728 р.).",
+          "settled": "kept: corrected; the link was taken out at 67 and 74, and the source supports it at 50"
+        },
+        {
+          "words": "cdaa734d",
+          "kind": "stronger",
+          "said": "Маркович занотував це 2 травня 1731 року.",
+          "why": "Крупницький датує 2 травня 1731 р. надсилання газет («що 2 травня 1731 р. гетьман (Апостол) прислав йому французькі газети»), а не прямо день, коли Маркович зробив запис.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9bdbbffb",
+          "kind": "reference",
+          "said": "В. М. Горобець, «Апостол Данило Павлович» ⟨https://history.org.ua/?termin=Apostol_D⟩.",
+          "why": "Стаття Горобця в ЕІУ не згадує ні про нагородження орденом Олександра Невського 1731 р., ні про указ від 6 січня 1732 р., ні про лист від 27 липня 1732 р. щодо поїздки в Сорочинці.",
+          "settled": "kept: corrected; the link was taken out at 1, 5, 53, 56, 69 and 70, and the entry supports it at the other paragraphs"
+        },
+        {
+          "words": "9bdbbffb",
+          "kind": "reference",
+          "said": "В. М. Горобець, «Апостол Данило Павлович» ⟨https://history.org.ua/?termin=Apostol_D⟩.",
+          "why": "Стаття Горобця в ЕІУ не згадує ні Наришкіна, ні його листа до канцлера, ні наказу від 6 січня 1732 р. про таємне розслідування.",
+          "settled": "kept: corrected; the link was taken out at 1, 5, 53, 56, 69 and 70, and the entry supports it at the other paragraphs"
+        },
+        {
+          "words": "a911ce2a",
+          "kind": "stronger",
+          "said": "У жовтневому розпорядженні згадано і дрова, і папір для правників.",
+          "why": "Герасименко повідомляє про накази двом різним адресатам (прилуцькому полковникові — щодо дров, підскарбіям — щодо паперу) із посиланням на кілька архівних аркушів і не каже, що йшлося про одне розпорядження.",
+          "settled": "corrected"
+        },
+        {
+          "words": "38a91f94",
+          "kind": "uncheckable",
+          "said": "ВУЕ, «Спасо-Преображенська церква у Великих Сорочинцях» ⟨https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D…",
+          "why": "Пошук у сервері sources (search_sources) не повернув тексту статті ВУЕ; прямий запит за адресою vue.gov.ua повернув сторінку блокування Cloudflare («Attention Required! | Cloudflare»), тому сторінку не вдалося відкрити.",
+          "settled": "kept: GPT-6.2 Sol opened the entry; it reads: «Будівництво розпочалося наприкінці 1718. У 1725 споруда була в цілому вивершена, освячена 1732 за участю Д. Апостола»"
+        },
+        {
+          "words": "98cd920e",
+          "kind": "reference",
+          "said": "Володимир Пришляк, «Вів свою лїнїю українську…», с. 107 ⟨https://web.archive.org/web/2025id_/https://chtyvo.org.ua/authors/Pryshliak_Volodymyr/Viv_svoiu_lini…",
+          "why": "Сторінка 107 Пришляка не підтверджує жодного з двох тверджень абзацу 74: троє росіян і троє українців там згадано щодо Генерального військового суду (не Правління гетьманського уряду після смерті гетьмана), а повернення запорожців віднесено до «періоду гетьманування Д. Апостола», а не «по смерті Апостола».",
+          "settled": "kept: corrected; the link was taken out at 67 and 74, and the source supports it at 50"
+        },
+        {
+          "words": "db34cf6e",
+          "kind": "wrong",
+          "said": "Вересень 1723: Посилає з війська чолобитні до Глухова.",
+          "why": "У джерелі чолобитні складено «від усього війська» під Коломаком, але надіслав їх Апостол до Глухова не «з війська», а «повернувшися з походу в кінці вересня (1723 р.)».",
+          "settled": "corrected"
+        },
+        {
+          "words": "a9544c1c",
+          "kind": "reference",
+          "said": "В. М. Горобець, «До питання про еволюцію гетьманської влади в Україні у першій третині XVIII ст.», «Український історичний журнал», 1993, № 2, с. 70–75 ⟨http…",
+          "why": "У бібліографічному описі вказано «№ 2», тоді як це здвоєний випуск «№ 2–3» (на обкладинці «2, 3/93», на титульному аркуші «№ 2-3 (383-384) ЛЮТИЙ-БЕРЕЗЕНЬ 1993», у вихідних даних «№ 2-3 (383 — 384)», у назві файлу «1993_2-3_text.pdf»; лише колонтитул на с. 70–75 подає «№ 2»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "2f27720b",
+          "kind": "uncheckable",
+          "said": "«Спасо-Преображенська церква у Великих Сорочинцях», Велика українська енциклопедія ⟨https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%B…",
+          "why": "Пошук у сервері sources (search_sources) статті ВУЕ не дав; спроба відкрити https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D1%85_%D0%A1%D0%BE%D1%80%D0%BE%D1%87%D0%B8%D0%BD%D1%86%D1%8F%D1%85 повернула HTTP 403 (блокування Cloudflare «Attention Required! | Cloudflare»).",
+          "settled": "kept: GPT-6.2 Sol opened the entry; it reads: «Будівництво розпочалося наприкінці 1718. У 1725 споруда була в цілому вивершена, освячена 1732 за участю Д. Апостола»"
+        },
+        {
+          "words": "f84282e2",
+          "kind": "uncheckable",
+          "said": "Велика українська енциклопедія датує початок робіт кінцем 1718 року, а освячення 1732 роком.",
+          "why": "Пошук у сервері sources (search_sources) статті ВУЕ не дав; спроба відкрити https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D1%85_%D0%A1%D0%BE%D1%80%D0%BE%D1%87%D0%B8%D0%BD%D1%86%D1%8F%D1%85 повернула HTTP 403 (блокування Cloudflare «Attention Required! | Cloudflare»).",
+          "settled": "kept: GPT-6.2 Sol opened the entry; it reads: «Будівництво розпочалося наприкінці 1718. У 1725 споруда була в цілому вивершена, освячена 1732 за участю Д. Апостола»"
+        },
+        {
+          "words": "91163975",
+          "kind": "uncheckable",
+          "said": "ВУЕ, «Спасо-Преображенська церква у Великих Сорочинцях» ⟨https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D…",
+          "why": "Пошук у сервері sources (search_sources) статті ВУЕ не дав; спроба відкрити https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D1%85_%D0%A1%D0%BE%D1%80%D0%BE%D1%87%D0%B8%D0%BD%D1%86%D1%8F%D1%85 повернула HTTP 403 (блокування Cloudflare «Attention Required! | Cloudflare»).",
+          "settled": "kept: GPT-6.2 Sol opened the entry; it reads: «Будівництво розпочалося наприкінці 1718. У 1725 споруда була в цілому вивершена, освячена 1732 за участю Д. Апостола»"
+        },
+        {
+          "words": "e87706f0",
+          "kind": "reference",
+          "said": "Н. О. Герасименко, «Данило Апостол — гетьман Лівобережної України», с. 101 ⟨https://archive.org/download/uizhur/1992_3_text.pdf#page=103⟩.",
+          "why": "Посилання подано в рубриці «Про поховання Уляни», однак на с. 101 Герасименко згадує лише поховання самого гетьмана Д. Апостола та призначення пенсії Ульяні Василівні й нічого не пише про її поховання.",
+          "settled": "kept: corrected; the link was taken out at the note on the burial of Uliana, and the source supports it at the notes on the hetman's death and on parents and children"
+        },
+        {
+          "words": "079cfd97",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 9 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=11⟩.",
+          "why": "Посилання подано під приміткою «Про роки війни й мирний договір», однак на с. 9 Крупницький пише лише про участь Апостола в походах 1701 і 1704 рр. і не називає ні років Північної війни (1700–1721), ні мирного договору 1721 року.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4391f751",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 14 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=16⟩.",
+          "why": "Посилання подано в рубриці «Північна війна. Про роки війни й мирний договір», але на с. 14 Крупницького йдеться про 1722–1725 рр. (Малоросійську колегію, коломацькі петиції, арешт і звільнення Апостола) й узагалі не згадано ні Північної війни, ні її років, ні мирного договору.",
+          "settled": "kept: corrected; the link was taken out of the note on the Northern War and stands only under «Про звільнення Апостола з в’язниці», which is on that page"
+        },
+        {
+          "words": "4391f751",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 14 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=16⟩.",
+          "why": "Посилання подано під приміткою «Про Віденський і Ганноверський союзи», однак с. 14 Крупницького не згадує жодних європейських союзів (там ідеться лише про звільнення Апостола з в’язниці 1725 року).",
+          "settled": "kept: corrected; the note now has a label of its own for this page: «Про звільнення Апостола з в’язниці», and the alliances rest on p. 92 of Herasymenko"
+        },
+        {
+          "words": "c3eadbdb",
+          "kind": "reference",
+          "said": "Н. О. Герасименко, «Данило Апостол — гетьман Лівобережної України», с. 97 ⟨https://archive.org/download/uizhur/1992_3_text.pdf#page=99⟩.",
+          "why": "Посилання подано під приміткою «Про Віденський і Ганноверський союзи», однак на с. 97 Герасименко йдеться про маніфест Катерини І від 8 лютого 1725 р. та вибори 1727 р.; про Віденський і Ганноверський союзи написано на с. 92.",
+          "settled": "kept: corrected; the note now has a label of its own for this page: «Про звільнення Апостола з в’язниці», and the alliances rest on p. 92 of Herasymenko"
+        },
+        {
+          "words": "76c39d89",
+          "kind": "reference",
+          "said": "Володимир Пришляк, «Вів свою лїнїю українську…», с. 107 ⟨https://web.archive.org/web/2025id_/https://chtyvo.org.ua/authors/Pryshliak_Volodymyr/Viv_svoiu_lini…",
+          "why": "Посилання подано в рубриці «Війна за польський престол. Про участь козаків», однак на с. 107 Пришляка йдеться про оцінку Грушевського, повернення запорожців і портрети гетьмана; війна за польський престол і участь у ній козаків там узагалі не згадуються.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a0bf76e4",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 183 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=185⟩.",
+          "why": "Посилання подано в рубриці «Війна за польський престол. Про участь козаків», однак на с. 183 Крупницького підсумовано гетьманування Апостола й згадано перехід запорожців, а про війну за польський престол і участь козаків у ній немає жодного слова.",
+          "settled": "corrected"
+        },
+        {
+          "words": "91163975",
+          "kind": "uncheckable",
+          "said": "ВУЕ, «Спасо-Преображенська церква у Великих Сорочинцях» ⟨https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D…",
+          "why": "Пошук у сервері sources (search_sources) статті ВУЕ не дав; спроба відкрити https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D1%85_%D0%A1%D0%BE%D1%80%D0%BE%D1%87%D0%B8%D0%BD%D1%86%D1%8F%D1%85 повернула HTTP 403 (блокування Cloudflare «Attention Required! | Cloudflare»).",
+          "settled": "kept: GPT-6.2 Sol opened the entry; it reads: «Будівництво розпочалося наприкінці 1718. У 1725 споруда була в цілому вивершена, освячена 1732 за участю Д. Апостола»"
+        }
+      ]
+    },
+    {
+      "page": "bio/danylo-apostol",
+      "date": "2026-12-29",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 921,
+      "of": 921,
+      "text": "3069f5f6",
+      "ids": "3c5ff92c 4cfed7e4 8275896b 4c6ce1da 71d7841b f81677dd 4a30fd01 21c56a75 bf541fc6 029667ea 3fadb734 a1ca0ee8 757e1e64 30994c96 c1b4a895 0c8a36e3 2d555fae 2054ab39 d1085b76 d09593b7 d7037d1e 69bc3f4e 7d789f44 d0c5e457 b508dbdd 5cb3624a d9675aec 919d46a3 bab27389 74480276 b35943a7 c2f0c4bc 981320cb 1050867b 69a90e19 34f279de 598897ab 315f5e1c 490c5e88 9e76033d 46cd661a fc08ab6a 3db75905 77dd5f78 94332a35 d93fa30a 92fdc61f 50a6f62f 3f7bc534 19104d78 7fc488a3 131de1de 4b296917 aacfbb68 cf8f99a2 fa36b169 e7b2510f 1f3eb47b 420aad6b d6af3085 327cb6cd 30869bd0 22fd6cf5 57db9f1c 256f2dac 74b313f8 5916be2d d57fec61 570759d3 26528722 1694f998 41f9717b 4564cda6 533791dc 1ed9a494 490d1caf 50dc322c 4d963872 6f27bd06 eebf65e9 26ba7f54 09cc14d3 efba7253 9216705c d159d364 47f60b6e 88876226 1b96440d cbcd3609 6a5c6fd9 c539ee83 625fd6fc 1ac2299b 87c92a9b 1a596d51 5759bb3f 31c37873 becc758d 22c7712c f51c7a95 48be8898 769f2c05 8b4c129a c3e57002 a4e10ba1 0adb58cb ac2a4247 ca25f24b ba548ecf 3141fd3b 6e5539b7 97ee0a6d 36fedc90 ee4e747d 90db7ba3 26a112c0 5664cd04 6d902cc6 ded5bd01 61cb5f03 76e6ffdb 4ae8730a 57b7bf42 c10a0a09 4e6f1510 7572ba36 53d4026c 6fcfc178 5ee46222 938e1318 9ef0b923 14fbf3eb fda0114c ca48bdb7 7d05b55f 40bd881c d13f818c 38051539 c2e0956a 35bccfcc 2650e2ba 71ac13f7 a19323f0 54b11043 330783ba ba4f9b50 5a9e0bb9 126dcfe9 b72561c3 ca363561 3eb93c1d d7283dd4 4fb92e95 55120412 204aa83f e3d8f684 555d7634 84c6fe85 3812340b d0cac4b7 9eed6e68 c4ccbabb f9c47c52 cc30f9d6 dbabb0c7 2bf3e408 f063fe03 9c2fe202 1196144d f996960f 583d494c 5979c5e8 28562c8d a18b5f76 0017a8c5 4b89a752 73c1a7f7 3eea77ec 3dd9ba08 b4fd71da 1362aa4e ef4d869f 7ae33b29 cda6c8e1 2a1ca523 9749b5ae 539aaf0f 53526aab 919965b5 c48e2e03 d4e954bc 52021761 5522d284 87dcb1f4 a058e828 48fc6267 c86781c6 27fdb07d 19977faf a7a67cfb 07e42571 ce30cd35 e803f384 66dd9e3d c2601337 3b46a6cd 475a7d3d 66673349 58dc1218 2d9791cc 93d99cca b474570b c44ee264 51bf05ea 69d27b83 71bf4d19 3285ebf2 b998d496 f674c97e 9cdfd3df 18a51dc0 b5efdbe0 941add7f ed21c3fd 7fbc4050 a719b583 d3f4d844 4fc76e0e 9acb3501 1841021f 45ccbb42 08233713 c02c5908 5fe1006d 59717d1d 9f95d89a 867ab604 ecdb10ed 7473d7bc ec479bb4 742fd6a5 93261009 0cc8515b 1ccf258f 3eee8ce7 795b3146 fa81b951 ce2ea2eb 50f43537 95eae5fc a662d2fe 990121ed 48e7358d 548301c5 53242777 5dd292e7 a0f947c1 bc61d01f 57dbc156 af626540 b86385ae 00390841 2442f181 00086181 69fd29e4 a579479f 2be4b5da 42934b9a 6e1266ef 7240ecdf 1afd87b1 142b8ff3 42b0d96f bfcb3a0f 2428f090 a7660038 050d59b6 2e45afa5 247fac65 ae581b25 9157ea4a 776324ce 899d72a0 24e0cfa7 3c7b5bde 1e9b993e c7e4ddc5 96214c4e 7a2fd874 6bdf64bd b54e6eef ab9c5b37 cc7d941b 0164ab9f 21033599 9b16f44a a1417b00 27ed401d d40529c4 2324ebf8 e350423a 5e37ad9a 41392169 0289040b 5357a7a0 a4eddefe 2547e21a 1b257e9b 851b0ebe bdb587bd 90b07390 e3ffe129 cd686055 ed254130 08a92233 e912d189 f6d07248 6c0456c0 140f5633 99374dca bbc3b68c a96290af e06df237 a034542a d59a5552 f0a1dc58 914c29ee abef5461 1774b80e 46f0c7b5 c87310cd 3c038d87 b983129f 4deeca67 a13ffa24 2b14260b c5e3a0a8 0396b3a8 880ce392 26d9967b bf8bbaf8 f1bd1931 08835b20 1b0fc633 cdbf41e4 0568cc1e 0cb4c7e4 12a28b1f feaf96af 48f033c5 ef0f03bf a28abbd1 bc278758 e9a15f4c 83fab7cd 9f7de9b5 d7e9189b e6296652 fbcbb781 cf78f03d f0e0859f 2ff19877 bd51bee6 521287b0 4bb4a745 865cee23 a4bf51dd bb07519d f83cdb09 e149d20a 64088044 9df75494 ba3e2557 381164a7 c710f044 ca489c60 dd87ac61 13e30861 d4946f75 c0ceb14b 9e2b5dff f7a42410 246df1dc 8b245b97 e87a6470 0c2b5029 c7eb5953 c8757ddf b0da677e a44baa08 81e79337 427bf97f 247eb6db 20d99737 66e873c8 73f7c396 a65f2efc 12b1024d a1681e3a 0ca3d8da 03c7fc44 483da0eb b6727973 afa008b1 a6333265 8d70213b 687289bc 3174283e e77aa7a5 f267b4a0 dcac4a3b db2bfc98 f84af5eb f0d1c63f 04976ee9 54966753 637c60e0 50dc7ffe c8c534fe efb908eb 9d69bf90 0ec90404 7a7ae2e1 b7217a34 54145b77 c6521ef4 b12c8ab5 c56f330f b399bc87 7fc3a6ae cb9de6e8 c924a2f7 43f3a09d 0aeff75f cb7ad661 27104659 7e101edf 48b3e20e fbc31b64 d47693aa 8b5892da 6439439f 70dab6f7 bf6bde18 073d776c 10c0759e 5b1e35e1 553a3908 f790f26d 67e8a406 9925fd65 25f0f14a 42608da0 ad712624 7465712c 7f4db584 c22dcbe3 ed1456aa d3df64ce 7b8120d9 9741608e d2e15b00 2ec6269d e439b937 bd72a0b8 97214bd8 ff316012 6c9ff100 d605823a f0230398 fb972aae 2532b146 83e2144f a053eb02 7a27e5c1 a640c234 0ed77132 b398358c b16e0918 4e11929f 5fc6fad6 bf35c1fb a8f2d855 ff9cfe5c b94484c3 0598a1dc 8f479bfd 3f5a5ce6 098ae62c ff65460b 4c730c52 9e8b8bdf 153e0bd3 0e92daa3 07661e69 26765c8c 1fe703e5 acfb8c6b 24872ccd 39b8857a e26a2715 86776549 c06d565f 6cdbcec3 5989b927 1265e633 6d552473 30e5db62 79cebf7b c1257bb5 f10696ff b951ed97 1f7c2b37 da5b1302 95a9d99e 08b5b2b9 dec0ffde 73bd96f4 36c997ef 7928e606 5874ce55 b9205dad 96b2b02d dc7665aa 2ecfa2cc e87b91d1 1a175696 e904653d 762d8b76 369b3f85 174c0cdd bd25c5ee 0aba08c3 76f46052 cac408bc 30577e1b cf73196c 2212f63b 9b339c3d cb88a453 446669d3 fca70dcd f2bcbfae b2817f83 3586a9c9 d8c62833 c42fbf5e 559ba9a1 4cf67278 d6ab8a54 b0d1a73e 905f8a68 5438de9d 30d3a488 574d7940 9e323e8b cb8bd274 2bc05c8d f3cb2d05 4499dabf 3758b1a1 04a87284 ac0d2d07 f2f816fb 6aec80c0 5c803793 3e156c62 ddaa0036 e7b6188b 4a5e734a e6b90a01 f15b91da b9f97516 b6b35b41 e945358c 0e1c2e68 bf223dcd 39882f26 63b0d024 14b09882 6842dc80 0d660b21 cdd37ec2 428a204b b517c737 72ad70a4 976dba0a 6173454e 0c4dc96a 5b634588 d213c3bf 8396b144 e833c11d cc3ba082 67b234c3 c7ffa14a 87dd225e 240429f8 9457cd0c 31353745 ef3119c0 fd65a8ad ce5dc75d 523d44de d6aaff51 7af765bb f1e7ea6e d6640c9f efbba992 5cd158fc 41901707 7d5092b1 f22a12dc 78befeef 9834c2f4 a037cb72 30e29aaf 0c393aa8 26e2ad41 238a21bf e8dcb788 a7043e34 032495d0 051b541a 3b6d0beb 73a47996 213907b6 af9dbbf3 e12399a3 045a67ff fd5181fc 51891efe 8327235d b035b993 0f4d7439 d531eed2 c6076b4b 23d077bf 355262e9 c3c07a38 4d95ee23 a6ad665e 14c78ba2 2a4d076b 1e1b148a af918f6f e68aa717 3faa43d8 4d89cd2a 271eb821 7c74b194 a813974b 2e39acb2 0b3a9bba 71c977d1 421afdcb 198cfc19 a0de9d53 84ddce7b 516d4023 5ace2703 88a3c9ce a09156f0 f86de89e 02b46eb6 fa8aac87 4e02cb74 d7b606cb e1d4db51 707ae229 2f9fefbc 648eaee8 7fc02d03 a5ed6f46 e86d2f73 a9882ce0 1be8133a 0c3f7502 4b7f18b2 72bcd9bd 5c498dbc f6d726c2 931303ae c3012516 f8d89ccf 9dee5189 ff3b673b bac86b96 cebb7b04 05aed3e0 45cb59a0 d1039eb9 a208df71 7fd223f5 4e8602aa 492ee4bc e2e93c6e 3db9b521 106ad9a0 01932ab3 15d03f71 58ebb934 9a4e45d9 0f69cdfa 7d82d619 180bdf33 cd1dbf91 dd57a64b 2a6731a7 1ba44a89 6fd2d949 7111ce09 c3150c60 4124d9ba d5ee461d 2dc5e512 6a41f657 5ede48d8 22cebf79 10fce070 ba65026e 783503dc 4f7777f8 bac23728 2fc64af7 a2ba703f 5fe9a050 1a52b918 915d8b05 5f19c072 2565aa03 6a5d118d c0599154 2fb50a41 64ea7589 fad7b352 9553637c cab63096 379ce804 99cb7700 08004225 a64c621c ff939a2d a4d66f55 a473a61b 8526f25a ee9ca364 8b0feb8c 6deb05f0 8dd0363b d0796181 2ad8f1ba 553d0224 89105a32 ded0f389 9abc9a28 3a390798 1d9f2476 f7de3710 0e4d660b 85ef7adc e5a38e5b e4c0912b 811d9480 a8761ff7 42b61295 87e6bb37 47224f78 6d0ef48c f0e2db1d bcc5f307 3354344c dda71df3 a9907c02 ccf07f9f adbe9c0d 12aa0326 76af5028 8511dd8c 2f5deb25 864379de cc50c8c1 f3d63edf 7314a0f5 9cb435e8 6ea6d59a 015d72e3 88d02c0e 1e94f3cb f3b29c25 53edcc9f 72029ff2 fb98ac8f 001b5e67 d1eb32aa 4aab7268 bd48a996 9ada07b2 9e6291a0 1daff5b4 025ef31e 9a0cbc69 7f08b62e bed56839 37f4b9e3 fe552d54 2d0323e2 8704e965 0b955c7b c3c926a4 6140a518 6491d23f 8b25f259 1e3c710d 4e776308 8b8d8b7a 0af9ee13 94a7c0e7 640c69d5 4853797f d0e58645 c474b479 34c375e0 c0981ca4 afdf90ac 36e7d3f4 39a852bc 5c5712ea 9568bb7d 1371b9b2 a14a907d 0d676f24 c54f9f18 1086a4e2 c6874210 cc17897b 63952869 af59c7ac 4a63abb3 c5518e9c 127fa594 bd51a6ed c38c1d11 ab008d89 61cb0d87 1c97cf95 0dd0e7f0 b5749322 4172d79a 043e5d42 504032e0 2783d457 caa71c51 82cc3022 2c0e2d40 c908cb27 1a1a445b 4609d26c e44cf9e7 86112714 b9d48cf3 5e61f6a9 042cd033 847bbfcc 59ca8377 e7dae281 bf69ae19 1ff8f1e7 9c8b2dac 00e05bf7 daae31a4 af3fd58a 3991fd0c 7cfe7688 f8eab37f 973d6696 404e4316 ceafb027 e6699c45 425225b4 3739c654 bae669d7 6b40e39d 20db4e2d cfcfb68f 63ed6dc8 dfaca133 c89a5adc 8ca780af c6d55180 ce339d18 39f77a79 7c740365 7854821d 03ff1308 27dac76d 127fa594 55b0d7cd 75ce9a96 43bce2a4 24083efc 25860119 39e673b8 9cca00e6 43dc8e58 c8f97497 6f2d3eb9 d467fb54 f8e098e7 30e4f03b a1df424d 84c03780 bcce561d a4a7886d edad1080 402e4e7e dc4b69ce 680806c7 f378df97 d1160b27 4e874f7d d06cc133",
+      "faults": [
+        {
+          "words": "fd8d773b",
+          "kind": "stronger",
+          "said": "гетьман: Виборний очільник козацького війська й держави. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Ознаку «виборний» словник подає для ватажка Січі XVI ст. У визначенні правителя України з XVII ст. цієї ознаки немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "68e10fce",
+          "kind": "stronger",
+          "said": "указ: Письмове розпорядження найвищої влади. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник називає юридичну силу акта. Обов’язкової письмової форми у визначенні немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "fb5b6a90",
+          "kind": "stronger",
+          "said": "муштрувати: Навчати військового строю й беззастережного послуху. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник називає механічну дисципліну й заучування правил шикування. «Беззастережний послух» як окрема мета навчання у визначенні відсутній.",
+          "settled": "corrected"
+        },
+        {
+          "words": "81c6244b",
+          "kind": "stronger",
+          "said": "чолобитна: Письмове прохання або скарга до володаря. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник охоплює звернення до місцевих і центральних органів управління. У глосі адресат звужений до володаря.",
+          "settled": "corrected"
+        },
+        {
+          "words": "031eed84",
+          "kind": "stronger",
+          "said": "заслання: Покарання, коли людину змушують жити у визначеному місці далеко від дому. УМІФ · ВТС",
+          "why": "ВТС не визначає відстані від дому. Глоса додає обов’язкову ознаку «далеко від дому».",
+          "settled": "corrected"
+        },
+        {
+          "words": "78c9ec2e",
+          "kind": "stronger",
+          "said": "варта: Група озброєних людей, які охороняють когось або щось. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник уточнює «перев. озброєних». Глоса подає озброєність як обов’язкову ознаку.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a9049ea8",
+          "kind": "stronger",
+          "said": "Помер він 1678 року, повернувшись із походу.",
+          "why": "Повідомлення про смерть після походу Крупницький приписує німецькій біографії. У примітці він розглядає його умовно, з огляду на лист Павла від 24 жовтня 1678 року.",
+          "settled": "corrected"
+        },
+        {
+          "words": "711aee2a",
+          "kind": "stronger",
+          "said": "Мовчати перед старшими він узагалі не дуже вмів.",
+          "why": "Крупницький описує поведінку двох полковників перед Мазепою в суперечці про політичний курс. Загальної звички Апостола перед усіма старшими він тут не засвідчує.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b200c29b",
+          "kind": "stronger",
+          "said": "У березні 1723 року Апостол сам написав цареві, просив призначити нового гетьмана й узяти до уваги і його кандидатуру.",
+          "why": "Крупницький повідомляє про безпосереднє звернення до царя. Він не уточнює, що Апостол сам написав листа.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7645e981",
+          "kind": "stronger",
+          "said": "Гетьманові заборонили зносини з іншими країнами, а важливіших справ він не міг вирішувати без згоди царського резидента або міністра.",
+          "why": "Заборона мала виняток для дрібних прикордонних справ. Умова про згоду резидента на важливіші справи відповідає викладові Крупницького.",
+          "settled": "corrected"
+        },
+        {
+          "words": "98718658",
+          "kind": "stronger",
+          "said": "Коли людина була невдоволена присудом, скаржитися мала по черзі, від нижчого суду до вищого.",
+          "why": "Черговість була загальним правилом. У деяких справах, зокрема з державцями, можна було звернутися з сільського суду просто до полкового, оминувши сотенний.",
+          "settled": "kept: corrected; the rule stays, and the next sentence now gives the exception: «А в деяких справах із сільського суду йшли просто до полкового»"
+        },
+        {
+          "words": "db34cf6e",
+          "kind": "wrong",
+          "said": "Вересень 1723: Посилає з війська чолобитні до Глухова.",
+          "why": "Чолобитні склали від усього війська під Коломаком. До Глухова Апостол надіслав їх наприкінці вересня, уже повернувшись із походу.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a9544c1c",
+          "kind": "reference",
+          "said": "В. М. Горобець, «До питання про еволюцію гетьманської влади в Україні у першій третині XVIII ст.», «Український історичний журнал», 1993, № 2, с. 70–75 ⟨http…",
+          "why": "На титулі випуску вказано здвоєний номер 2–3. У колонтитулах статті надруковано № 2.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4391f751",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 14 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=16⟩.",
+          "why": "У розділі про союзи посилання на с. 14 веде до звільнення старшини. Обидва союзи названо в Герасименко на с. 92.",
+          "settled": "kept: corrected; the note now has a label of its own for this page: «Про звільнення Апостола з в’язниці», and the alliances rest on p. 92 of Herasymenko"
+        },
+        {
+          "words": "c3eadbdb",
+          "kind": "reference",
+          "said": "Н. О. Герасименко, «Данило Апостол — гетьман Лівобережної України», с. 97 ⟨https://archive.org/download/uizhur/1992_3_text.pdf#page=99⟩.",
+          "why": "На с. 97 ідеться про маніфест, перебування в Петербурзі та вибори. Обидва союзи описано на с. 92.",
+          "settled": "kept: corrected; the note now has a label of its own for this page: «Про звільнення Апостола з в’язниці», and the alliances rest on p. 92 of Herasymenko"
+        },
+        {
+          "words": "76c39d89",
+          "kind": "reference",
+          "said": "Володимир Пришляк, «Вів свою лїнїю українську…», с. 107 ⟨https://web.archive.org/web/2025id_/https://chtyvo.org.ua/authors/Pryshliak_Volodymyr/Viv_svoiu_lini…",
+          "why": "Пришляк на с. 107 описує повернення запорожців. Участь козаків у війні за польський престол засвідчує Крупницький на с. 172.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a0bf76e4",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 183 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=185⟩.",
+          "why": "С. 183 стосується переходу січовиків у підданство Російської імперії. Про участь у війні за польський престол ідеться на с. 172.",
+          "settled": "corrected"
+        },
+        {
+          "words": "897c8afb",
+          "kind": "uncheckable",
+          "said": "Сучасну Маячку зі свідченням писаря пов’язуємо лише за назвою.",
+          "why": "Перевірив свідчення, позначку на карті й перелік джерел до місць. Підставу для ототожнення сучасного села з місцем зі свідчення писаря окремо не наведено.",
+          "settled": "kept: our own note on the map: it says openly that the link rests on the name alone; the clerk’s testimony has «под Моячкою» (Krupnytskyi, p. 8)"
+        },
+        {
+          "words": "275ceb51",
+          "kind": "uncheckable",
+          "said": "Береги й річки на сучасній географічній основі Natural Earth ⟨https://www.naturalearthdata.com/⟩.",
+          "why": "Відкрив каталог Natural Earth і зіставив його з картами в entry.json. Каталог містить потрібні шари, але в записі карти немає назви набору чи посилання на конкретні дані, за якими можна підтвердити походження контурів.",
+          "settled": "kept: our own note on the map: additions.md of this life names the layers, Natural Earth Land and Rivers + Lake Centerlines 1:50m; Gemini 4 Neon found no fault here"
+        }
+      ]
+    },
+    {
+      "page": "bio/danylo-apostol",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 106,
+      "of": 905,
+      "text": "5e78e99e",
+      "ids": "126b5f66 135ba2c2 afad6a82 b3900da1 fbea2242 6c319129 bbc54e8b f9c6882b 4d866f3e e0e28cee db49640e 1ba5893e d04a77e9 f21c9025 472dada7 f623f8fe 967e079e 5021088a 35af4e72 fbf00a56 3e52fb0b 4bf70ea2 77983140 7c54c40f 7e491562 150df76f a499a3c0 ec2d84e5 e251e8fa 49327493 cec2fd20 437fa087 0062c224 29fd3041 85aa5a77 24fe5b75 986e8143 472fcf93 808fee6c bbdc6c0a a9ffb8fc d7299c81 626ed680 aa4c8329 f35562b3 ed6aa581 88f4100f a39e1a8d 88b67458 016f8e03 3e9d480d 13ff1585 a501d566 084a06d7 9dc739ee b86443c2 c3307a49 3ef4ff9b cea61aa8 2ede21bc 7732134c 4fd03799 d4e24bf3 7a6163a1 5aeeb0bd 270126ae acf850eb 207f2dc0 c504bd79 ee81a55a 2a15f544 e6a71930 114a1143 d5900866 2884752f f10b39fd 2c0be626 17e1c7f9 8787eb39 58c661ef 64f1470a 78d39ab7 3a631eeb bb065e6f 632e8a22 fc4db67a 35a4555f 2d6c9885 05de512b f039a40d ef5fdbfe 2bb01625 50b211b2 cd5b0941 37c56100 c63b72ff 3ebbc655 dc062a92 9c8b1a02 58c66558 bcd5f109 eec5d073 4a107f7b 47b59feb c05a6a46 3f2af468",
+      "faults": [
+        {
+          "words": "1acc7e7e",
+          "kind": "uncheckable",
+          "said": "Рід Апостолів, за переказом, вийшов із Молдавії та оселився в Миргородському полку.",
+          "why": "У примітці 4 названо Крупницького (с. 3, с. 8) і Герасименко (с. 97). Герасименко на с. 97 не пише про походження роду (на с. 93 — «Рід Апостолів походив з Молдавії (Валахії)», без слів «за переказом» і без «оселився в Миргородському полку»). Текст PDF Крупницького (https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел порожній (195 позначок [next page of the PDF] без розпізнаного тексту), і праці немає на сервері sources.",
+          "settled": "kept: check 4 confirmed e0e28cee against the text of the scan."
+        },
+        {
+          "words": "24ca28e0",
+          "kind": "uncheckable",
+          "said": "Данилів батько Павло, як розповідає німецька біографія гетьмана, служив сотником у князя Яреми Вишневецького й за вірну службу дістав маєток Хомутець.",
+          "why": "Герасименко на с. 97 лише згадує публікацію біографії в «Die Europäische Fama» без сюжету про службу сотником у Яреми Вишневецького й отримання Хомутця; цитований PDF Крупницького (с. 3, с. 8, https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел не містить витягнутого тексту (лише 195 позначок [next page of the PDF]), і праці немає на сервері sources.",
+          "settled": "kept: check 4 confirmed db49640e against the text of the scan."
+        },
+        {
+          "words": "65fd3643",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 3 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=5⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел містить лише 195 позначок [next page of the PDF] без тексту (нерозпізнаний скан), а в базі сервера sources цієї книжки немає; с. 3 (#page=5) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 1ba5893e against the text of the scan."
+        },
+        {
+          "words": "de071d98",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 8 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=10⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має текстового шару (195 позначок [next page of the PDF] без тексту), а на сервері sources цієї книжки немає; с. 8 (#page=10) не вдалося прочитати.",
+          "settled": "kept: corrected in note 4. Krupnytskyi p. 3 covers Pavlo and Khomutets. The p. 8 link remains for other passages, including the 1688 arrest in note 10."
+        },
+        {
+          "words": "354cff0c",
+          "kind": "uncheckable",
+          "said": "Помер він, за німецькою біографією, 1678 року, повернувшись із походу.",
+          "why": "У примітці 6 названо лише Крупницького (с. 4, с. 5), але його PDF (https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел порожній (нерозпізнаний скан без тексту), і праці немає на сервері sources; інші доступні джерела не згадують смерть Павла після повернення з походу.",
+          "settled": "kept: check 4 confirmed 472dada7 against the text of the scan."
+        },
+        {
+          "words": "e13f9064",
+          "kind": "uncheckable",
+          "said": "Якщо так, зауважує Крупницький, то смерть мала б настати наприкінці року, бо є ще лист миргородського полковника Апостола з датою 24 жовтня 1678 року.",
+          "why": "Твердження прямо приписано Крупницькому (с. 4–5), однак його PDF (https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел не містить тексту (лише 195 позначок [next page of the PDF]), і праці немає на сервері sources.",
+          "settled": "kept: check 4 confirmed f623f8fe against the text of the scan."
+        },
+        {
+          "words": "3e117103",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 4 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=6⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 4 (#page=6) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 967e079e against the text of the scan."
+        },
+        {
+          "words": "5e19fc2c",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 5 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=7⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 5 (#page=7) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 5021088a against the text of the scan."
+        },
+        {
+          "words": "cf7e96f0",
+          "kind": "uncheckable",
+          "said": "У вересні 1701 року вони з московським військом вступили в Ліфляндію, на землі теперішніх Латвії та Естонії.",
+          "why": "ЕІУ (https://history.org.ua/?termin=Apostol_D) підтверджує похід 1701 р. в Ліфляндію (частини сучас. Латвії та Естонії), а Герасименко (с. 93) — допомогу російським військам, але жодне доступне джерело не називає місяця («у вересні»). Друге цитоване джерело, Крупницький с. 9 (https://files.diasporiana.org.ua/books/1503/file.pdf#page=11), у файлі джерел не має тексту і відсутнє на сервері sources.",
+          "settled": "kept: check 4 confirmed fbf00a56 against the text of the scan."
+        },
+        {
+          "words": "57775827",
+          "kind": "uncheckable",
+          "said": "У грудні під Ерастфером козацька кіннота захопила шведські гармати.",
+          "why": "ЕІУ (https://history.org.ua/?termin=Apostol_D) пише: «Прославився в битві 1701 під Ераствером (нині тер. Естонії), де керована ним козац. кіннота навальною атакою захопила артилерію противника», але не зазначає місяця («у грудні») і подає написання «Ераствером». Друге цитоване джерело, Крупницький с. 9 (https://files.diasporiana.org.ua/books/1503/file.pdf#page=11), у файлі джерел порожнє (без тексту) і відсутнє на сервері sources.",
+          "settled": "kept: check 4 confirmed 3e52fb0b against the text of the scan."
+        },
+        {
+          "words": "b9f919e0",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 9 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=11⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не містить витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 9 (#page=11) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 4bf70ea2 against the text of the scan."
+        },
+        {
+          "words": "524eb614",
+          "kind": "uncheckable",
+          "said": "Про муштру й відібраних коней пише Крупницький.",
+          "why": "Речення прямо посилається на текст Крупницького (с. 9), однак PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел порожній (без витягнутого тексту) і книжки немає на сервері sources.",
+          "settled": "kept: check 4 confirmed 7c54c40f against the text of the scan."
+        },
+        {
+          "words": "b9f919e0",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 9 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=11⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 9 (#page=11) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 150df76f against the text of the scan."
+        },
+        {
+          "words": "84e4fb48",
+          "kind": "uncheckable",
+          "said": "Не мовчав Апостол і перед Мазепою.",
+          "why": "У примітці 20 названо лише Крупницького (с. 10, https://files.diasporiana.org.ua/books/1503/file.pdf#page=12), чий PDF у файлі джерел не має витягнутого тексту, а в базі сервера sources цієї книжки немає.",
+          "settled": "kept: check 4 confirmed ec2d84e5 against the text of the scan."
+        },
+        {
+          "words": "ebe9cd92",
+          "kind": "uncheckable",
+          "said": "Він і прилуцький полковник Дмитро Горленко «насмілювалися говорити Мазепі в очі те, про що інші тільки думали».",
+          "why": "Пряму цитату взято з Крупницького (с. 10, https://files.diasporiana.org.ua/books/1503/file.pdf#page=12), але PDF у файлі джерел не містить тексту (лише 195 позначок [next page of the PDF]), і книжки немає на сервері sources.",
+          "settled": "kept: check 4 confirmed e251e8fa against the text of the scan."
+        },
+        {
+          "words": "e2c8d7fe",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 10 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=12⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 10 (#page=12) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 49327493 against the text of the scan."
+        },
+        {
+          "words": "33cd8284",
+          "kind": "uncheckable",
+          "said": "У березні 1723 року Апостол звернувся безпосередньо до царя, просив призначити нового гетьмана й узяти до уваги і його кандидатуру.",
+          "why": "Герасименко на с. 96 пише лише: «Представники козацької старшини звернулися до царя за дозволом на вибори гетьмана. Претендентами на цю посаду виступили двоє: миргородський полковник Д. Апостол і чернігівський полковник та наказний гетьман П. Полуботок» — без дати «у березні 1723 року» і без особистого звернення Апостола до царя. Цитовані сторінки Крупницького (с. 13, с. 14, https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел не мають тексту і відсутні на сервері sources.",
+          "settled": "kept: check 4 confirmed bbdc6c0a against the text of the scan."
+        },
+        {
+          "words": "a800a96b",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 13 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=15⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 13 (#page=15) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed a9ffb8fc against the text of the scan."
+        },
+        {
+          "words": "29187065",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 14 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=16⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 14 (#page=16) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 626ed680 against the text of the scan."
+        },
+        {
+          "words": "78591439",
+          "kind": "uncheckable",
+          "said": "Описано маєтки самого Данила, синів Петра й Павла, дочки Параскеви й онука.",
+          "why": "У примітці 40 названо лише Крупницького (с. 6, https://files.diasporiana.org.ua/books/1503/file.pdf#page=8), чий PDF у файлі джерел не містить витягнутого тексту і відсутній на сервері sources; інші доступні джерела цього опису маєтків не містять.",
+          "settled": "kept: check 4 confirmed aa4c8329 against the text of the scan."
+        },
+        {
+          "words": "7b437c98",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 6 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=8⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 6 (#page=8) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed f35562b3 against the text of the scan."
+        },
+        {
+          "words": "9b8d40a6",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 63 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=65⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 63 (#page=65) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 88f4100f against the text of the scan."
+        },
+        {
+          "words": "4da88926",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 61 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=63⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 61 (#page=63) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed a39e1a8d against the text of the scan."
+        },
+        {
+          "words": "ba5fa307",
+          "kind": "uncheckable",
+          "said": "А важливіших справ він не міг вирішувати без згоди царського резидента або міністра.",
+          "why": "Доступні джерела примітки 57 формулюють інакше: Кресін (ЕІУ) пише «всі справи гетьман має вирішувати за порадою царського резидента, ген. старшини і полковників \"за попереднім військовим звичаєм\" (післямова)», а Горобець (ЕІУ) — «правив під наглядом царського міністра (резидента)» (не «важливіших справ» і не «без згоди»). Цитовані сторінки Крупницького (с. 63, 64, 66, 67, 70, 71 у https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел не мають тексту і відсутні на сервері sources, тому перевірити формулювання за Крупницьким неможливо.",
+          "settled": "kept: check 4 confirmed 3e9d480d against the text of the scan."
+        },
+        {
+          "words": "49cd1392",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 66 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=68⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 66 (#page=68) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 13ff1585 against the text of the scan."
+        },
+        {
+          "words": "9b8d40a6",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 63 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=65⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 63 (#page=65) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed a501d566 against the text of the scan."
+        },
+        {
+          "words": "b857ba00",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 64 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=66⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 64 (#page=66) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 084a06d7 against the text of the scan."
+        },
+        {
+          "words": "3d2e4653",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 67 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=69⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 67 (#page=69) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed c3307a49 against the text of the scan."
+        },
+        {
+          "words": "740f072e",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 70 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=72⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 70 (#page=72) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 3ef4ff9b against the text of the scan."
+        },
+        {
+          "words": "62f54a4e",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 71 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=73⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 71 (#page=73) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed cea61aa8 against the text of the scan."
+        },
+        {
+          "words": "866774e1",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 55 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=57⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 55 (#page=57) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 7732134c against the text of the scan."
+        },
+        {
+          "words": "bbfb6a52",
+          "kind": "uncheckable",
+          "said": "А в деяких справах із сільського суду йшли просто до полкового.",
+          "why": "Герасименко на с. 100 пише лише про поступеневу систему апеляції («Вищий суд не мав права приймати справи, що не розглядалися в нижчих») і не згадує винятків, коли із сільського суду йшли просто до полкового. Цитовані сторінки Крупницького (с. 96, с. 97, https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел не мають тексту і відсутні на сервері sources.",
+          "settled": "kept: check 4 confirmed d4e24bf3 against the text of the scan."
+        },
+        {
+          "words": "483af44a",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 96 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=98⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 96 (#page=98) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 5aeeb0bd against the text of the scan."
+        },
+        {
+          "words": "33a3ec05",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 97 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=99⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 97 (#page=99) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed acf850eb against the text of the scan."
+        },
+        {
+          "words": "4739b434",
+          "kind": "uncheckable",
+          "said": "Знаряддя для роботи вони мали приносити із собою.",
+          "why": "У примітці 66 названо лише Крупницького (с. 171, https://files.diasporiana.org.ua/books/1503/file.pdf#page=173), але його PDF у файлі джерел не має витягнутого тексту, а в базі сервера sources книжки немає; інші доступні джерела про знаряддя на Українській лінії не пишуть.",
+          "settled": "kept: check 4 confirmed 207f2dc0 against the text of the scan."
+        },
+        {
+          "words": "efe53558",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 171 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=173⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 171 (#page=173) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed c504bd79 against the text of the scan."
+        },
+        {
+          "words": "fdb33e7c",
+          "kind": "uncheckable",
+          "said": "А російський уряд остерігався нової війни з Туреччиною і в червні відмовився взяти запорожців під свій захист.",
+          "why": "У примітці 67 названо лише Крупницького (с. 172, с. 183, https://files.diasporiana.org.ua/books/1503/file.pdf), чий PDF у файлі джерел не містить витягнутого тексту і відсутній на сервері sources. Стаття І. Дзири (с. 8, не цитована тут) підтверджує червневу відмову (грамота 11.06.1728), але не згадує побоювання нової війни з Туреччиною.",
+          "settled": "kept: check 4 confirmed ee81a55a against the text of the scan."
+        },
+        {
+          "words": "8a2e134c",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 172 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=174⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 172 (#page=174) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 2a15f544 against the text of the scan."
+        },
+        {
+          "words": "3ea78dbf",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 183 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=185⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 183 (#page=185) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed e6a71930 against the text of the scan."
+        },
+        {
+          "words": "0d12489f",
+          "kind": "uncheckable",
+          "said": "За щоденником Марковича, це було 2 травня 1731 року.",
+          "why": "Герасименко на с. 97 цитує щоденник Я. Марковича лише про глухівські вибори 1 жовтня 1727 р., а не про 2 травня 1731 р. і французькі газети. Цитовані сторінки Крупницького (с. 6, с. 55, https://files.diasporiana.org.ua/books/1503/file.pdf) у файлі джерел не мають тексту і відсутні на сервері sources.",
+          "settled": "kept: Krupnytskyi, p. 6 (PDF page 8), page image checked on 2026-12-29. The passage about Markovych and the French newspapers reads «2 травня 1731 р.». OCR misread 1731 as 1781."
+        },
+        {
+          "words": "7b437c98",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 6 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=8⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 6 (#page=8) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 2884752f against the text of the scan."
+        },
+        {
+          "words": "866774e1",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 55 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=57⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 55 (#page=57) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed f10b39fd against the text of the scan."
+        },
+        {
+          "words": "8a2e134c",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 172 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=174⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 172 (#page=174) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 58c661ef against the text of the scan."
+        },
+        {
+          "words": "576413f7",
+          "kind": "uncheckable",
+          "said": "Маєток Павла · Хомутець",
+          "why": "Точка stops[1] прив’язана до абзацу 4 («дістав маєток Хомутець»), що спирається на Крупницького (с. 3, https://files.diasporiana.org.ua/books/1503/file.pdf#page=5), чий PDF у файлі джерел не містить витягнутого тексту і відсутній на сервері sources. Інші доступні джерела називають Павла «хомутецьким сотником» (ЕІУ) або згадують скуповування «земельних ділянок» у селах Харківці, Хомутці та Бакумівці (Герасименко, с. 93), не називаючи Хомутець маєтком Павла.",
+          "settled": "kept: check 4 confirmed 64f1470a against the text of the scan."
+        },
+        {
+          "words": "2e8ba958",
+          "kind": "uncheckable",
+          "said": "23 травня 1728 · Чортомлицька Січ · Місце приблизне",
+          "why": "Точка stops[13] прив’язана до абзацу 67, де єдині цитовані джерела — Крупницький с. 172 і с. 183 (https://files.diasporiana.org.ua/books/1503/file.pdf), але цей PDF у файлі джерел не містить тексту і відсутній на сервері sources. (У статті І. Дзири на с. 8 названо іншу дату переходу на Чортомлик — 27 травня, після арешту Гордієнка 24 травня.)",
+          "settled": "kept: check 4 confirmed 78d39ab7 against the text of the scan."
+        },
+        {
+          "words": "cadb2643",
+          "kind": "uncheckable",
+          "said": "Вересень 1723: Повернувшись із походу, надсилає чолобитні до Глухова.",
+          "why": "Запис прив’язаний до абзацу 36 (джерела: Крупницький с. 14, Горобець ЕІУ, Герасименко с. 96). Ані Герасименко с. 96 («восени 1723 р. ... стояли табором на річці Коломак... У вересні 1723 р. ... 1 жовтня 1723 р. ... було передано Петру І»), ані Горобець ЕІУ («влітку 1723 у військ. таборі на р. Коломак, організував подачу імп. Петру I колективної чолобитної») не згадують повернення з походу чи надсилання чолобитних до Глухова; Крупницький с. 14 (https://files.diasporiana.org.ua/books/1503/file.pdf#page=16) у файлі джерел порожній (без тексту) і відсутній на сервері sources.",
+          "settled": "kept: check 4 confirmed 3a631eeb against the text of the scan."
+        },
+        {
+          "words": "d71441c6",
+          "kind": "uncheckable",
+          "said": "У маєткахАбзац 40 «Спис нараховує 206 одних тільки „наємних“ людей» Чому в описі майна Апостолів з’явилися люди?",
+          "why": "Картка містить пряму цитату «Спис нараховує 206 одних тільки „наємних“ людей», приписану Крупницькому 1948, с. 6 (https://files.diasporiana.org.ua/books/1503/file.pdf#page=8), але PDF Крупницького у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]) і відсутній на сервері sources.",
+          "settled": "kept: check 4 confirmed ef5fdbfe against the text of the scan."
+        },
+        {
+          "words": "91163975",
+          "kind": "uncheckable",
+          "said": "ВУЕ, «Спасо-Преображенська церква у Великих Сорочинцях» ⟨https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D…",
+          "why": "Статті ВУЕ (https://vue.gov.ua/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D1%85_%D0%A1%D0%BE%D1%80%D0%BE%D1%87%D0%B8%D0%BD%D1%86%D1%8F%D1%85) немає серед 12 завантажених веbdжерел у файлі джерел, а також її не знайдено на сервері sources; відкрити сторінку в ізольованому середовищі неможливо.",
+          "settled": "kept: check 4 confirmed dc062a92 against the text of the scan."
+        },
+        {
+          "words": "4391f751",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 14 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=16⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 14 (#page=16) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed c05a6a46 against the text of the scan."
+        },
+        {
+          "words": "fd9b1467",
+          "kind": "uncheckable",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 172 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=174⟩.",
+          "why": "PDF https://files.diasporiana.org.ua/books/1503/file.pdf у файлі джерел не має витягнутого тексту (195 позначок [next page of the PDF]), і книжки немає на сервері sources; с. 172 (#page=174) не вдалося прочитати.",
+          "settled": "kept: check 4 confirmed 3f2af468 against the text of the scan."
+        }
+      ],
+      "started_at": "2026-12-29T06:21:52Z",
+      "finished_at": "2026-12-29T06:30:08Z"
+    },
+    {
+      "page": "bio/danylo-apostol",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 50,
+      "of": 905,
+      "text": "5e78e99e",
+      "ids": "e0e28cee db49640e 1ba5893e f21c9025 472dada7 f623f8fe 967e079e 5021088a fbf00a56 3e52fb0b 4bf70ea2 7c54c40f 150df76f ec2d84e5 e251e8fa 49327493 bbdc6c0a a9ffb8fc 626ed680 aa4c8329 f35562b3 88f4100f a39e1a8d 3e9d480d 13ff1585 a501d566 084a06d7 c3307a49 3ef4ff9b cea61aa8 7732134c d4e24bf3 5aeeb0bd acf850eb 207f2dc0 c504bd79 ee81a55a 2a15f544 e6a71930 d5900866 2884752f f10b39fd 58c661ef 64f1470a 78d39ab7 3a631eeb ef5fdbfe dc062a92 c05a6a46 3f2af468",
+      "faults": [
+        {
+          "words": "de071d98",
+          "kind": "reference",
+          "said": "Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 8 ⟨https://files.diasporiana.org.ua/books/1503/file.pdf#page=10⟩.",
+          "why": "На с. 8 (page 10 of the PDF) ідеться про події 1688–1695 рр. і ставлення Мазепи до Данила Апостола, а про походження роду з Молдавії, Павла Апостола, Ярему Вишневецького й Хомутець там не йдеться (усе це міститься на с. 3, #page=5); с. 8 лише побіжно згадує «німецьку біографію 1728 р.» в іншому контексті.",
+          "settled": "kept: corrected in note 4. Krupnytskyi p. 3 covers Pavlo and Khomutets. The p. 8 link remains for other passages, including the 1688 arrest in note 10."
+        },
+        {
+          "words": "0d12489f",
+          "kind": "uncheckable",
+          "said": "За щоденником Марковича, це було 2 травня 1731 року.",
+          "why": "У розпізнаному OCR тексті стоїть «2 травня 1781 р.» замість «2 травня 1731 року»; висновок залежить від однієї цифри (3/8), яку OCR міг перекрутити — page image needed (page 8 of the PDF, с. 6). Також перевірено сервер sources (search_sources, search_literary): ні праці Крупницького, ні цього запису зі щоденника Марковича там немає.",
+          "settled": "kept: Krupnytskyi, p. 6 (PDF page 8), page image checked on 2026-12-29. The passage about Markovych and the French newspapers reads «2 травня 1731 р.». OCR misread 1731 as 1781."
+        }
+      ],
+      "started_at": "2026-12-29T06:45:13Z",
+      "finished_at": "2026-12-29T06:54:26Z"
+    }
+  ],
+  "sentences": {
+    "whats_new": "3c5ff92c 4cfed7e4 8275896b 4c6ce1da 71d7841b f81677dd 4a30fd01 21c56a75",
+    "title": "bf541fc6",
+    "role": "029667ea",
+    "period": "3fadb734",
+    "opening": "a1ca0ee8 757e1e64 30994c96 c1b4a895 0c8a36e3",
+    "pictures": "2d555fae 2054ab39 d1085b76 d09593b7 d7037d1e 69bc3f4e 7d789f44 126b5f66 b508dbdd 5cb3624a d9675aec 919d46a3 bab27389 74480276 b35943a7 c2f0c4bc 981320cb 1050867b 69a90e19 34f279de 598897ab 315f5e1c 490c5e88",
+    "glossary": "135ba2c2 afad6a82 fc08ab6a 3db75905 77dd5f78 94332a35 d93fa30a 92fdc61f 50a6f62f 3f7bc534 b3900da1 fbea2242 131de1de 4b296917 aacfbb68 cf8f99a2 fa36b169 e7b2510f 6c319129 420aad6b bbc54e8b 327cb6cd 30869bd0 22fd6cf5 57db9f1c 256f2dac 74b313f8 5916be2d d57fec61 570759d3 26528722 1694f998 f9c6882b 4564cda6 533791dc 1ed9a494 490d1caf 50dc322c 4d963872 6f27bd06 eebf65e9 26ba7f54 09cc14d3 efba7253",
+    "chapters 1": "9216705c d159d364 47f60b6e 88876226 1b96440d cbcd3609 6a5c6fd9 625fd6fc 1ac2299b 87c92a9b 1a596d51 5759bb3f 31c37873 becc758d 22c7712c f51c7a95 48be8898 769f2c05 8b4c129a c3e57002",
+    "chapters 2": "a4e10ba1 4d866f3e e0e28cee db49640e 1ba5893e d04a77e9 97ee0a6d 36fedc90 ee4e747d 90db7ba3 26a112c0 6d902cc6 ded5bd01 472dada7 f623f8fe 967e079e 5021088a 57b7bf42 c10a0a09 4e6f1510 7572ba36 53d4026c 6fcfc178 5ee46222 938e1318 9ef0b923 14fbf3eb fda0114c ca48bdb7 7d05b55f 40bd881c d13f818c 38051539 c2e0956a 35bccfcc 2650e2ba 71ac13f7 a19323f0 54b11043 330783ba ba4f9b50 5a9e0bb9 126dcfe9 b72561c3 ca363561 3eb93c1d",
+    "chapters 3": "d7283dd4 4fb92e95 55120412 204aa83f e3d8f684 555d7634 84c6fe85 3812340b d0cac4b7 9eed6e68 c4ccbabb f9c47c52 cc30f9d6 dbabb0c7 2bf3e408 f063fe03 9c2fe202 1196144d f996960f 583d494c 5979c5e8 28562c8d a18b5f76 0017a8c5 4b89a752 73c1a7f7 3eea77ec 3dd9ba08 b4fd71da 1362aa4e",
+    "chapters 4": "ef4d869f 35af4e72 cda6c8e1 2a1ca523 fbf00a56 3e52fb0b 4bf70ea2 77983140 c48e2e03 d4e954bc 52021761 7c54c40f 7e491562 150df76f a058e828 48fc6267 c86781c6 27fdb07d 19977faf a7a67cfb ce30cd35 e803f384 66dd9e3d c2601337 3b46a6cd 475a7d3d 66673349 58dc1218 2d9791cc 93d99cca b474570b",
+    "chapters 5": "c44ee264 a499a3c0 ec2d84e5 e251e8fa 3285ebf2 49327493 f674c97e 9cdfd3df 18a51dc0 b5efdbe0 941add7f ed21c3fd 7fbc4050 a719b583 d3f4d844 4fc76e0e 9acb3501 1841021f 45ccbb42 08233713 c02c5908 5fe1006d 59717d1d 9f95d89a 867ab604 ecdb10ed 7473d7bc ec479bb4 742fd6a5 93261009 0cc8515b 1ccf258f 3eee8ce7 fa81b951 ce2ea2eb 50f43537 95eae5fc a662d2fe 990121ed 48e7358d 548301c5 53242777 5dd292e7 a0f947c1 bc61d01f 57dbc156 af626540 b86385ae 00390841 2442f181 00086181 69fd29e4 a579479f 2be4b5da 42934b9a 6e1266ef 7240ecdf 1afd87b1 142b8ff3 42b0d96f bfcb3a0f 2428f090 a7660038 050d59b6 2e45afa5 247fac65 ae581b25 9157ea4a 776324ce 899d72a0 24e0cfa7 3c7b5bde 1e9b993e",
+    "chapters 6": "c7e4ddc5 cec2fd20 7a2fd874 6bdf64bd b54e6eef ab9c5b37 cc7d941b 0164ab9f 21033599 9b16f44a a1417b00 27ed401d d40529c4 2324ebf8 e350423a 437fa087 0062c224 29fd3041 85aa5a77 24fe5b75 986e8143 472fcf93",
+    "chapters 7": "1b257e9b 808fee6c bdb587bd 90b07390 e3ffe129 cd686055 ed254130 08a92233 e912d189 f6d07248 6c0456c0 140f5633 bbdc6c0a a9ffb8fc d7299c81 626ed680 a034542a d59a5552 f0a1dc58 914c29ee abef5461 1774b80e 46f0c7b5 c87310cd 3c038d87 b983129f 4deeca67 a13ffa24 2b14260b c5e3a0a8 0396b3a8 880ce392 26d9967b bf8bbaf8 f1bd1931 08835b20 1b0fc633 cdbf41e4 0568cc1e 0cb4c7e4 aa4c8329 f35562b3 48f033c5 ef0f03bf a28abbd1 bc278758 e9a15f4c 83fab7cd 9f7de9b5",
+    "chapters 8": "e6296652 fbcbb781 cf78f03d f0e0859f 2ff19877 bd51bee6 521287b0 4bb4a745 865cee23 a4bf51dd bb07519d f83cdb09 e149d20a 64088044 ed6aa581 381164a7 c710f044 ca489c60 dd87ac61",
+    "chapters 9": "13e30861 d4946f75 c0ceb14b 9e2b5dff f7a42410 246df1dc 8b245b97 e87a6470 0c2b5029 c7eb5953 c8757ddf b0da677e a44baa08 81e79337 427bf97f 247eb6db 20d99737 66e873c8 73f7c396 a65f2efc 12b1024d a1681e3a 0ca3d8da 03c7fc44 483da0eb b6727973 afa008b1 a6333265 8d70213b 687289bc 3174283e e77aa7a5 f267b4a0 dcac4a3b db2bfc98 f84af5eb f0d1c63f 04976ee9 54966753 637c60e0 50dc7ffe c8c534fe efb908eb 9d69bf90 0ec90404 7a7ae2e1 b7217a34 54145b77 c6521ef4 b12c8ab5 c56f330f b399bc87 7fc3a6ae cb9de6e8 c924a2f7 43f3a09d",
+    "chapters 10": "0aeff75f cb7ad661 27104659 7e101edf 48b3e20e fbc31b64 d47693aa 8b5892da 6439439f 70dab6f7 bf6bde18 073d776c 10c0759e 5b1e35e1 553a3908 f790f26d 67e8a406 9925fd65 25f0f14a 42608da0 ad712624 c22dcbe3 ed1456aa d3df64ce 7b8120d9 9741608e d2e15b00 2ec6269d e439b937 bd72a0b8 97214bd8 ff316012 6c9ff100 d605823a f0230398 fb972aae 2532b146 83e2144f a053eb02 88f4100f b398358c b16e0918 a39e1a8d",
+    "chapters 11": "bf35c1fb 88b67458 ff9cfe5c b94484c3 0598a1dc 8f479bfd 3f5a5ce6 016f8e03 3e9d480d 13ff1585 a501d566 084a06d7 9dc739ee b86443c2 c3307a49 3ef4ff9b cea61aa8 1fe703e5 acfb8c6b 24872ccd 39b8857a e26a2715 86776549 c06d565f 6cdbcec3 5989b927 1265e633 6d552473 30e5db62 79cebf7b c1257bb5 f10696ff b951ed97 2ede21bc 7732134c dec0ffde 73bd96f4 36c997ef 7928e606 5874ce55 b9205dad 96b2b02d dc7665aa 2ecfa2cc e87b91d1",
+    "chapters 12": "1a175696 4fd03799 762d8b76 369b3f85 174c0cdd d4e24bf3 7a6163a1 5aeeb0bd 270126ae acf850eb 30577e1b cf73196c 2212f63b 9b339c3d cb88a453 fca70dcd f2bcbfae b2817f83 3586a9c9 d8c62833 c42fbf5e 559ba9a1 4cf67278 d6ab8a54 b0d1a73e 905f8a68 5438de9d 207f2dc0 c504bd79 9e323e8b cb8bd274 2bc05c8d ee81a55a 2a15f544 e6a71930",
+    "chapters 13": "ac0d2d07 114a1143 6aec80c0 5c803793 d5900866 2884752f f10b39fd 2c0be626 e6b90a01 f15b91da b9f97516 b6b35b41 e945358c 0e1c2e68 bf223dcd 39882f26 14b09882 6842dc80 0d660b21 cdd37ec2 428a204b b517c737 72ad70a4 6173454e 0c4dc96a 5b634588 d213c3bf 8396b144 e833c11d cc3ba082 67b234c3 c7ffa14a 87dd225e 240429f8 17e1c7f9 8787eb39 ef3119c0",
+    "chapters 14": "fd65a8ad ce5dc75d 523d44de d6aaff51 7af765bb f1e7ea6e d6640c9f efbba992 5cd158fc 41901707 7d5092b1 f22a12dc 78befeef 9834c2f4 a037cb72 58c661ef 26e2ad41 238a21bf e8dcb788 a7043e34 032495d0 051b541a 3b6d0beb 73a47996 213907b6 af9dbbf3 e12399a3 045a67ff fd5181fc 51891efe 8327235d",
+    "maps": "b035b993 0f4d7439 d531eed2",
+    "stops": "c6076b4b 64f1470a 355262e9 c3c07a38 4d95ee23 a6ad665e 14c78ba2 2a4d076b 1e1b148a af918f6f e68aa717 3faa43d8 4d89cd2a 78d39ab7 7c74b194 a813974b",
+    "years": "2e39acb2 0b3a9bba 71c977d1 421afdcb 198cfc19 a0de9d53 84ddce7b 516d4023 5ace2703 88a3c9ce a09156f0 f86de89e 02b46eb6 fa8aac87 4e02cb74 d7b606cb e1d4db51 707ae229 2f9fefbc 648eaee8 7fc02d03 a5ed6f46 e86d2f73 a9882ce0 3a631eeb bb065e6f 4b7f18b2 72bcd9bd 5c498dbc f6d726c2 931303ae c3012516 f8d89ccf 9dee5189 ff3b673b bac86b96 cebb7b04 05aed3e0 45cb59a0 d1039eb9 a208df71 7fd223f5 4e8602aa 492ee4bc e2e93c6e 3db9b521 106ad9a0 01932ab3 15d03f71 58ebb934 9a4e45d9 0f69cdfa 7d82d619",
+    "family": "180bdf33 cd1dbf91 dd57a64b 2a6731a7 1ba44a89 632e8a22 fc4db67a c3150c60 4124d9ba d5ee461d 2dc5e512 6a41f657 5ede48d8 22cebf79",
+    "world": "10fce070 ba65026e 783503dc 4f7777f8 bac23728 2fc64af7",
+    "witness": "a2ba703f 5fe9a050 1a52b918 915d8b05 5f19c072",
+    "unknown": "2565aa03 6a5d118d c0599154 35a4555f 2d6c9885",
+    "visit": "fad7b352 9553637c cab63096",
+    "reading": "379ce804 99cb7700",
+    "sentence": "08004225",
+    "attribution": "a64c621c",
+    "exercises": "ff939a2d a4d66f55 a473a61b 8526f25a ee9ca364 8b0feb8c 6deb05f0 8dd0363b d0796181 2ad8f1ba 553d0224 89105a32 ded0f389 9abc9a28 3a390798 1d9f2476 f7de3710 0e4d660b 85ef7adc e5a38e5b e4c0912b 811d9480 a8761ff7 42b61295 87e6bb37 47224f78 6d0ef48c f0e2db1d bcc5f307 3354344c dda71df3 a9907c02 ccf07f9f adbe9c0d 12aa0326 76af5028 8511dd8c 2f5deb25 864379de cc50c8c1 f3d63edf 7314a0f5 9cb435e8 6ea6d59a 015d72e3 88d02c0e 1e94f3cb 05de512b f039a40d 72029ff2 fb98ac8f 001b5e67 d1eb32aa 4aab7268 bd48a996 9ada07b2 9e6291a0 1daff5b4 025ef31e 9a0cbc69 7f08b62e bed56839 37f4b9e3 ef5fdbfe 2bb01625 8704e965 0b955c7b c3c926a4 6140a518",
+    "sourceIntro": "6491d23f 8b25f259 1e3c710d 4e776308",
+    "sources": "50b211b2 0af9ee13 94a7c0e7 cd5b0941 37c56100 d0e58645 c474b479 34c375e0 c0981ca4 afdf90ac 36e7d3f4 39a852bc 5c5712ea 9568bb7d c63b72ff a14a907d 0d676f24 c54f9f18 1086a4e2 c6874210 cc17897b 63952869 af59c7ac 3ebbc655 dc062a92 127fa594 bd51a6ed c38c1d11 ab008d89 61cb0d87 1c97cf95 0dd0e7f0 b5749322 4172d79a 043e5d42 504032e0 9c8b1a02 caa71c51 82cc3022 2c0e2d40 c908cb27 1a1a445b 4609d26c e44cf9e7 86112714 b9d48cf3 5e61f6a9 042cd033 847bbfcc 58c66558 bcd5f109 1ff8f1e7 9c8b2dac eec5d073 af3fd58a 7cfe7688 f8eab37f 4a107f7b 47b59feb c05a6a46 404e4316 e6699c45 425225b4 3739c654 bae669d7 6b40e39d 3f2af468 dfaca133 c89a5adc 8ca780af c6d55180 ce339d18 39f77a79 7c740365 7854821d 03ff1308 27dac76d 127fa594 55b0d7cd 75ce9a96 43bce2a4 24083efc 25860119 39e673b8 9cca00e6 43dc8e58 c8f97497 6f2d3eb9 d467fb54 f8e098e7 30e4f03b a1df424d 84c03780 bcce561d a4a7886d edad1080 402e4e7e dc4b69ce 680806c7 f378df97 d1160b27 4e874f7d d06cc133"
+  }
+}
