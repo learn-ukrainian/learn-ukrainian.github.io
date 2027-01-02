@@ -53,6 +53,27 @@ def _lines(text: str, policy: dict, reader: object) -> Result:
     return Result("".join(kept), tuple(dropped))
 
 
+def _edge_lines(text: str, policy: dict, reader: object) -> Result:
+    """Excise matching lines only at the declared page edges, never in the body."""
+    require(policy.keys() <= {"patterns", "top_lines", "bottom_lines"}, "transform_policy")
+    patterns, top, bottom = policy.get("patterns", []), policy.get("top_lines", 0), policy.get("bottom_lines", 0)
+    require(
+        isinstance(patterns, (list, tuple)) and bool(patterns) and all(isinstance(p, str) for p in patterns),
+        "transform_policy",
+    )
+    # type() rather than isinstance(): a boolean is not a line count.
+    require(all(type(n) is int and n >= 0 for n in (top, bottom)) and top + bottom > 0, "transform_policy")
+    lines = text.splitlines(keepends=True)
+    kept, dropped = [], []
+    for index, line in enumerate(lines, 1):
+        at_edge = index <= top or index > len(lines) - bottom
+        if at_edge and any(re.fullmatch(p, line.rstrip("\r\n")) for p in patterns):
+            dropped.append((index, index))
+        else:
+            kept.append(line)
+    return Result("".join(kept), tuple(dropped))
+
+
 def _dehyphenate(text: str, policy: dict, reader: object) -> Result:
     require(reader is not None and hasattr(reader, "is_word"), "transform_policy")
     joins = []
@@ -203,6 +224,7 @@ REGISTRY = MappingProxyType(
         "verbatim": _verbatim,
         "ulif_html_text@1": _html,
         "line_excision@1": _lines,
+        "line_excision@2": _edge_lines,
         "dehyphenate@1": _dehyphenate,
         "dehyphenate@2": _dehyphenate_v2,
     }
