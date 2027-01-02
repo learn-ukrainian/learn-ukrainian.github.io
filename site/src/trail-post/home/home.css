@@ -1,0 +1,477 @@
+/* The front page. The ribbon begins at the red button and ends with the page. */
+.home {
+  --in: 4.6rem;
+  --ribbon: 14px;
+  --at: 1.2rem;
+  --stitch: light-dark(#f1b64c, #7d2c17);
+}
+.lu-i18n [data-loc='uk'],
+html[data-chrome-locale='uk'] .lu-i18n [data-loc='en'] {
+  display: none;
+}
+html[data-chrome-locale='uk'] .lu-i18n [data-loc='uk'] {
+  display: inline;
+}
+[data-trail-post][data-section='/'] .wrap {
+  width: min(1180px, 100% - 2.5rem);
+}
+#lu-locale-toggle {
+  min-width: 44px;
+  justify-content: center;
+}
+
+/* The cover of the book. */
+.home .hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 55%);
+  align-items: stretch;
+  padding-bottom: 0;
+}
+.home .hail {
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(0rem, 3vw, 2.6rem);
+}
+.home h1 {
+  font-size: min(clamp(2.7rem, 6vw, 5rem), 17cqi);
+}
+.home .start {
+  align-self: stretch;
+  position: relative;
+  z-index: 1;
+}
+.home .cover {
+  position: relative;
+  align-self: start;
+  padding-bottom: 2.6rem;
+}
+
+/* A stamp with the first word. Its teeth are holes in a tile of 14 pixels. */
+.home .post {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  min-width: 182px;
+  min-height: 112px;
+  padding: 14px 20px;
+  color: var(--tp-stamp-ink);
+  background:
+    linear-gradient(var(--tp-stamp-paper) 0 0) center / calc(100% - 14px) calc(100% - 14px)
+      no-repeat,
+    radial-gradient(circle, #0000 3.6px, var(--tp-stamp-paper) 4.1px) -7px -7px / 14px 14px;
+  filter: drop-shadow(0 3px 7px #0005);
+  rotate: 3deg;
+  transition: rotate 0.2s;
+}
+.home .post:is(:hover, [data-state='playing']) {
+  rotate: 0deg;
+}
+.home .post b {
+  font: 700 2.1rem/1.15 var(--serif);
+}
+.home .post span {
+  font: 600 0.95rem/1.35 var(--sans);
+}
+.home .post i {
+  font-style: normal;
+  color: #a1341c;
+}
+.home .post[data-state='playing'] i {
+  color: #13604f;
+}
+
+/* The ribbon: it leaves the button, passes every part and ends in two tails. */
+.home .tail {
+  flex: 1;
+  position: relative;
+  min-height: 5.5rem;
+  padding-left: var(--in);
+}
+.home .road {
+  position: relative;
+  padding: 1.4rem 0 3.4rem var(--in);
+}
+.home :is(.tail, .road)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: var(--at);
+  width: var(--ribbon);
+  background:
+    conic-gradient(from -45deg at 50% 78%, var(--stitch) 90deg, #0000 0) 0 0 / 100% 14px,
+    var(--primary);
+}
+.home .tail::before {
+  top: -4px;
+}
+.home .road::before {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%);
+}
+.home .stop {
+  position: relative;
+  padding-block: 1.6rem 2.6rem;
+}
+.home .mark {
+  position: absolute;
+  left: calc(var(--at) + var(--ribbon) / 2 - var(--in));
+  top: 1.35rem;
+  width: 54px;
+  height: 54px;
+  padding: 7px;
+  translate: -50%;
+  /* The outline of the drawings. In .way the same name is the gold of the rules. */
+  --line: #172e2c;
+  color: var(--tp-stamp-ink);
+  background: var(--tp-stamp-paper);
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+}
+.home h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+.home h2 a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+.home h2 a:hover {
+  text-decoration-thickness: 3px;
+}
+.home .gist {
+  margin-top: 0.4rem;
+}
+
+/* The three newest lessons, the newest one the largest. */
+.home .windows {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.8rem;
+  margin-top: 1.5rem;
+}
+.home .windows li > span {
+  color: var(--soft);
+}
+.home .windows a {
+  display: grid;
+  gap: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+.home .windows .scene {
+  margin: 0 0 0.5rem;
+}
+.home .windows .scene > * {
+  width: 100%;
+  height: auto;
+  border-radius: 50% 50% 0.55rem 0.55rem / 14% 14% 0.55rem 0.55rem;
+}
+.home .windows .scene > svg {
+  display: block;
+}
+.home .windows b {
+  font: 700 1.35rem/1.25 var(--serif);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.home .windows li:first-child b {
+  font-size: 1.8rem;
+}
+.home .windows .tag {
+  margin-right: 0.6rem;
+}
+
+/* Two doors, and under them lives and events on one line of time. */
+.home .doors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 3rem;
+}
+.home .line {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 1.8rem;
+  margin-top: 1.4rem;
+}
+.home .line li {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+}
+/* The picture leads to the story too. */
+.home .line a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.home .line img {
+  align-self: end;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 15%;
+  background: var(--muted);
+}
+.home .line .event img {
+  aspect-ratio: 3 / 2;
+  border-radius: 0.4rem 0.4rem 0 0;
+}
+.home .line .life img {
+  justify-self: center;
+  width: min(100%, 12rem);
+  aspect-ratio: 4 / 5;
+}
+.home .line .life:not(.quiet) img {
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  outline: 1.5px solid var(--metal);
+  outline-offset: 4px;
+}
+.home .line .when {
+  grid-row: 2;
+  position: relative;
+  margin-right: -1.8rem;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--line);
+  font-size: 0.92rem;
+}
+.home .line li:last-child .when {
+  margin-right: 0;
+}
+.home .line .when::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  background: var(--primary);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+}
+.home .told {
+  grid-row: 3;
+}
+.home .told a {
+  font: 700 1.3rem/1.25 var(--serif);
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+.home :is(.told a, .windows a b):hover {
+  text-decoration-thickness: 2px;
+}
+.home .told p {
+  margin: 0.35rem 0 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+.home .note {
+  margin: 1.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+html[data-chrome-locale='uk'] .home .note {
+  display: none;
+}
+
+.home .with-words .scene {
+  margin-block: 0.9rem 0.8rem;
+}
+.home .with-words p {
+  margin: 0;
+  max-width: 48ch;
+}
+
+.home .fresh {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.4rem 2.2rem;
+  margin-top: 1.1rem;
+}
+.home .fresh li {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+.home .fresh time {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.home .fresh a {
+  font: 700 1.25rem/1.3 var(--serif);
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+.home .fresh p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.home .more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.2rem;
+  max-width: none;
+  margin: 1.4rem 0 0;
+  color: var(--soft);
+}
+.home .more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.home .soul {
+  max-width: none;
+  margin: 2.6rem 0 0;
+  text-align: center;
+  font: italic 1.7rem/1.3 var(--serif);
+}
+.home-foot {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.home-foot p {
+  max-width: 90ch;
+}
+.home-foot summary {
+  min-height: 44px;
+  align-content: center;
+}
+
+@media (width <= 1120px) {
+  [data-section='/'] .tools > a {
+    display: none;
+  }
+}
+@media (width <= 900px) {
+  .home .line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home .line li {
+    margin-bottom: 1.6rem;
+  }
+  .home .line li:nth-child(even) .when {
+    margin-right: 0;
+  }
+}
+@media (width <= 700px) {
+  .home {
+    --in: 2.2rem;
+    --at: 1px;
+    --ribbon: 10px;
+  }
+  .home .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 0.9rem;
+  }
+  /* First the picture and the word to hear, then the name and the one button. */
+  .home .cover {
+    order: -1;
+    padding-bottom: 0.7rem;
+  }
+  .home .post {
+    right: 0.5rem;
+    min-width: 126px;
+    min-height: 84px;
+    padding: 8px 14px;
+  }
+  .home .post b {
+    font-size: 1.55rem;
+  }
+  .home .post span {
+    font-size: 0.86rem;
+  }
+  .home .hail {
+    padding-top: 0.5rem;
+  }
+  .home .lead {
+    text-wrap: balance;
+    margin: 0.4rem 0 0.9rem;
+  }
+  .home .tail {
+    min-height: 4.2rem;
+  }
+  .home .road {
+    padding-top: 0.4rem;
+  }
+  .home .stop {
+    padding-block: 1.1rem 1.6rem;
+  }
+  .home .mark {
+    top: 1rem;
+    width: 38px;
+    height: 38px;
+    padding: 4px;
+    border-width: 2px;
+  }
+  .home .windows {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.2rem 1rem;
+  }
+  .home .windows li:first-child {
+    grid-column: 1 / -1;
+  }
+  .home .doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* A line for each announcement; its page tells the rest. */
+  .home .fresh {
+    gap: 0.9rem;
+  }
+  .home .fresh p {
+    display: none;
+  }
+  .home .line {
+    display: block;
+  }
+  .home .line li {
+    grid-template: auto 1fr / 6.4rem minmax(0, 1fr);
+    column-gap: 1.1rem;
+    margin: 0;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .home .line .life img,
+  .home .line .event img {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+  }
+  .home .line .event img {
+    aspect-ratio: 1;
+    border-radius: 0.4rem;
+  }
+  .home .line .when {
+    grid-area: 1 / 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .home .line .when::before {
+    display: none;
+  }
+  .home .told {
+    grid-area: 2 / 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .post {
+    transition: none;
+  }
+}
+@media print {
+  .home :is(.tail, .road)::before,
+  .home .post {
+    display: none;
+  }
+}
