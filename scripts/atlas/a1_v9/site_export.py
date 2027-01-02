@@ -6,6 +6,7 @@ Export fails closed (`Refusal`) whenever any required field — VESUM forms, ULI
 named dictionary meaning source (#14025), or admitted example provenance — loses its source.
 A proper name needs no meaning, no example and so no decision: its kind, forms and stress are the whole card.
 A refused card is left out and listed under `refused` with its reason; it never stops the other cards.
+Every value also needs a source that the permissions register admits to `site` now (#15281, export-provenance.md).
 
 Several cards may share one `slug`: the page is the spelling, the card is `#entry-<card_id>` (identity.md §0).
 """
@@ -20,8 +21,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import yaml
 from lu_machinery.common.scratch import ensure_scratch_root
 
+from scripts.atlas import word_card_foundation as foundation
 from scripts.curriculum.evidence.lock import atomic_write
 
 from . import sense_identity
@@ -50,6 +53,9 @@ ALLOWED_DICTIONARY_SOURCES = frozenset({"sum20_articles", "sum20_mirror_articles
 STRESS_NOT_ATTESTED = "unresolved:ulif_slot_omitted"
 # A misprint of УМІФ at Київ: the record keeps the note, the page goes without it.
 MISPRINTED_NAME_NOTES = ("(столиця Україні)",)
+
+# This export has no field for English or for any text that a model wrote: such a record is refused, never relabelled.
+GENERATED_TEXT_KEYS = frozenset({"translations", "gloss_en", "english_gloss"})
 
 
 def _nonempty_str(value: Any) -> bool:
@@ -182,9 +188,132 @@ def _stress_openly_unattested(cell: dict[str, Any], stress: Any) -> bool:
     )
 
 
+def site_source_ids(register_path: Path) -> frozenset[str]:
+    """The sources that the permissions register admits to the site now. An unreadable register stops the export."""
+    try:
+        scopes = [(row["id"], row["appears_in"]) for row in foundation.load_register(register_path)["sources"]]
+    except (OSError, UnicodeError, yaml.YAMLError, KeyError, TypeError) as error:
+        raise Refusal("permissions_register_unreadable") from error
+    require(
+        scopes
+        and all(_nonempty_str(source_id) and isinstance(scope, list) for source_id, scope in scopes)
+        and len({source_id for source_id, _ in scopes}) == len(scopes),
+        "permissions_register_malformed",
+    )
+    return frozenset(source_id for source_id, scope in scopes if "site" in scope)
+
+
+def _blocked_source(evidence: str, permitted: frozenset[str]) -> str | None:
+    """Name the source of `evidence` (`<table>:...`) when it may not reach the site; an unknown one never may."""
+    from .shared_card import _source_from_evidence  # shared_card imports this module
+
+    try:
+        source_id = _source_from_evidence(evidence)[0]
+    except Refusal:
+        return "unknown"
+    return None if source_id in permitted else source_id
+
+
+def _blocked_example_source(example: dict[str, Any], permitted: frozenset[str]) -> str | None:
+    """An example depends on its passage and on the dictionary that explains its marked word."""
+    from .shared_card import _example_source  # shared_card imports this module
+
+    passage = example["passage"]
+    gloss = (example.get("above_level") or {}).get("gloss") or {}
+    try:
+        # The book decides, not its table: learner and university books have register rows of their own.
+        source_id = _example_source(str(passage["table"]), passage.get("source_file"))
+    except Refusal:
+        return "unknown"
+    if source_id not in permitted:
+        return source_id
+    tables = [part["source"] for part in (gloss, gloss.get("pointer")) if part]
+    return next((blocked for table in tables if (blocked := _blocked_source(f"{table}:", permitted))), None)
+
+
+def withhold_ineligible_sources(record: dict[str, Any], permitted: frozenset[str]) -> dict[str, Any]:
+    """Drop the examples and further meanings of sources that may not reach the site; keep the independent rest.
+
+    A card cannot stand without its forms, stress and chosen meaning, so a blocked source of those refuses the card.
+    """
+
+    def need(*evidence: str) -> None:
+        for item in evidence:
+            blocked = _blocked_source(item, permitted)
+            require(blocked is None, f"source_not_site_eligible:{blocked}")
+
+    need("ulif:")
+    require("vesum" in permitted, "source_not_site_eligible:vesum")
+    forms = [form for cell in _iter_paradigm_cells(record["paradigm"]) for form in cell.get("forms") or []]
+    need(*(str(form["rule"]) for form in forms if str(form.get("rule") or "").startswith("pravopys_2019")))
+    for stress in (record["stress"], *(form.get("stress") or {} for form in forms)):
+        need(*(str(ev) for reading in stress.get("readings") or [] for ev in reading.get("evidence") or []))
+    if record.get("card_kind") == "name":
+        return record
+
+    dictionary, chosen_id = record["identity"]["dictionary"], record["views"]["a1"]["sense_id"]
+    need(f"{dictionary['source']}:")
+    senses = []
+    for sense in record["senses"]:
+        article = f"{(sense.get('partner_ref') or {}).get('target_source', dictionary['source'])}:"
+        if sense["sense_id"] == chosen_id:
+            need(article, *(f"{ref['source']}:" for ref in (sense.get("cross_reference") or {}).get("meanings") or []))
+        elif _blocked_source(article, permitted):
+            continue
+        senses.append(sense)
+
+    examples, blocked_examples = [], set()
+    for example in record["examples"]:
+        shown = example.get("state") == "admitted" and example.get("sense_id") == chosen_id
+        if shown and (blocked := _blocked_example_source(example, permitted)):
+            blocked_examples.add(blocked)
+        else:
+            examples.append(example)
+    require(
+        not blocked_examples
+        or any(ex.get("state") == "admitted" and ex.get("sense_id") == chosen_id for ex in examples),
+        "source_not_site_eligible:" + ",".join(sorted(blocked_examples)),
+    )
+    return {**record, "senses": senses, "examples": examples}
+
+
+def _withhold_ineligible_idioms(cards: list[dict[str, Any]], doc: dict[str, Any], permitted: frozenset[str]) -> None:
+    """Take the idioms of a blocked source from the document and from the cards, and count their links as waiting."""
+    blocked = {key for key, idiom in doc["idioms"].items() if _blocked_source(f"{idiom['source']}:", permitted)}
+    if not blocked:
+        return
+    for card in cards:
+        if "idioms" in card:
+            card["idioms"] = [link for link in card["idioms"] if link["key"] not in blocked]
+            if not card["idioms"]:
+                del card["idioms"]
+    removed = [variant for key in blocked for variant in doc["idioms"].pop(key)["variants"]]
+    counts, links = doc["counts"], sum(len(variant["entries"]) for variant in removed)
+    counts["cards_with_idioms"] = sum("idioms" in card for card in cards)
+    counts["links_placed"] -= links
+    counts["links_waiting"] = dict(sorted({**counts["links_waiting"], "source_not_site_eligible": links}.items()))
+    counts["idioms"] = len(doc["idioms"])
+    counts["variants"] -= len(removed)
+
+
+def _refuse_generated_text(record: dict[str, Any]) -> None:
+    """Text that a model wrote may not pass for a dictionary or book quotation, and may not vanish in silence."""
+    senses = [s for s in record.get("senses") or [] if isinstance(s, dict)]
+    examples = [e for e in record.get("examples") or [] if isinstance(e, dict)]
+    references = [m for s in senses for m in (s.get("cross_reference") or {}).get("meanings") or []]
+    glosses = [(e.get("above_level") or {}).get("gloss") or {} for e in examples]
+    for item in (record, *senses, *examples, *references, *glosses):
+        origin = (item.get("producer") or {}).get("kind", "source_extract")
+        require(
+            origin == "source_extract" and not any(item.get(key) for key in GENERATED_TEXT_KEYS),
+            "generated_text_in_site_record",
+        )
+
+
 def validate_finished_card_sources(record: dict[str, Any]) -> None:
     """Refuse any finished card whose forms, stress, meaning, example, or decision lacks a verified source."""
     require(isinstance(record, dict), "card_malformed")
+    _refuse_generated_text(record)
     pub = record.get("publication") or {}
     require(
         pub.get("status") == "ready" and not pub.get("blockers") and not pub.get("holds"),
@@ -614,7 +743,7 @@ def _project_marked_word(above: dict[str, Any], text: str) -> dict[str, Any]:
     label = SOURCE_NAMES.get(str(gloss.get("source")))
     printed = all(_nonempty_str(gloss.get(key)) for key in ("lemma", "definition", "definition_locator"))
     require(printed and label, "marked_word_meaning_missing")
-    out = {**gloss, "source_label": label}
+    out = {key: gloss[key] for key in ("lemma", "definition", "definition_locator", "source")} | {"source_label": label}
     if pointer := gloss.get("pointer"):
         out["pointer"] = {**pointer, "source_label": SOURCE_NAMES[pointer["source"]]}
     parts, end = [], 0
@@ -831,8 +960,10 @@ def export_site_cards(
 
     A card that is not finished or lacks a source goes to `refused`. The export itself fails when a card
     named in `words` is refused, or when no decided card is left. With `idioms_build` the cards name their idioms,
-    which stand in `a1-v9-word-idioms.json` beside the cards.
+    which stand in `a1-v9-word-idioms.json` beside the cards. The permissions register is read again on every
+    export, so a source that lost its `site` scope is gone from the next one.
     """
+    permitted = site_source_ids(foundation.REGISTER)
     target = out_path or (root / SITE_CARDS_FILE)
     idioms_target = target.with_name(SITE_IDIOMS_NAME)
     # Without the build the cards would lose the idioms that stand beside them.
@@ -883,7 +1014,10 @@ def export_site_cards(
             require(cid not in waiting_reasons, f"{what}_not_finished:{waiting_reasons.get(cid)}")
             require(cid in by_id, f"{what}_missing")
             sha256 = str(dec["_file_sha256"]) if dec else None
-            projected.append(project_site_card(by_id[cid], decision_file_sha256=sha256))
+            # The whole record is checked first, so that a blocked source never hides a broken one.
+            validate_finished_card_sources(by_id[cid])
+            record = withhold_ineligible_sources(by_id[cid], permitted)
+            projected.append(project_site_card(record, decision_file_sha256=sha256))
         except Refusal as refusal:
             reason = str(refusal)
         except (AttributeError, KeyError, TypeError, ValueError) as error:  # a malformed record is one bad card
@@ -899,6 +1033,8 @@ def export_site_cards(
     )
 
     idioms_doc = attach_idioms(projected, readers, idioms_build) if idioms_build else None
+    if idioms_doc:
+        _withhold_ineligible_idioms(projected, idioms_doc, permitted)
     used_files = sorted({c["provenance"]["decision"]["source_file"] for c in projected if "card_kind" not in c})
     doc: dict[str, Any] = {
         "schema": SITE_CARDS_SCHEMA,
