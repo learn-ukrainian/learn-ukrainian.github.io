@@ -74,7 +74,8 @@ const second = hear(work.script.conversation, 'the second call');
 
 function sign(question: string, left: LessonWord, right: LessonWord, answer: 'A' | 'B', why: string, retry: string) {
   return ask(question, [answer, why], [[answer === 'A' ? 'B' : 'A', retry]], {
-    image: doors(plain(left).toUpperCase(), plain(right).toUpperCase()), sounds: [left, right],
+    image: doors(plain(left).toUpperCase(), plain(right).toUpperCase()),
+    sounds: [answer === 'A' ? left : right],
   });
 }
 

@@ -9,6 +9,7 @@ The [direction](course/README.md) is agreed for trials. Lesson counts remain est
 | Review one working page at a time in the order A1 1, 7, 12 and A2 67. | Feedback on the first attempt can still change the next one. |
 | Use the site's Ukrainian folk prints throughout the course. Keep plenty of pictures, pair day and night scenes and credit the objects that inspired them. | A familiar picture can do new work. The learner can name the cat in 1 and say what the reader is doing in 7. |
 | Keep the same six parts in order. Listen, Read, Practise, Write, Your turn, Once more. Always close with a playable word list. | Learners should know where to find writing practice and the words they want to hear again. |
+| Neon drafts each new lesson. Astra edits every line, including feedback. Neon tries the edited page and checks the language. | One writer keeps the balance of teaching and practice steady. One editor keeps the same voice throughout. |
 | Take an answer on the page, respond to it and make another attempt possible. Test a mistake and a correction on desktop and phone. | A list of directions gives no evidence that the learner tried the task. |
 | Plan backwards from things people can do, covering all four skills and the three catalogues of the 2024 Standard. | A list of grammar topics can miss a whole ability, such as following an illustrated instruction. |
 | Keep a single sequence and distinguish hearing, reading, speaking and writing in the teaching record. | An expression learned by ear can contain letters a learner cannot yet read. |
