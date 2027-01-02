@@ -105,7 +105,7 @@ def test_record_hash_stability_under_key_reordering():
         "id": "T-001",
         "quote": "some quote text",
     }
-    assert pack.record_bytes(rec1) == pack.record_bytes(rec2)
+    assert lock.yaml_bytes(rec1) == lock.yaml_bytes(rec2)
     h1 = pack.record_hash({"texts": [rec1]}, "T-001")
     h2 = pack.record_hash({"texts": [rec2]}, "T-001")
     assert h1 == h2
@@ -118,7 +118,7 @@ def test_record_hash_stability_under_key_reordering():
         "id": "W-001",
         "pos": "noun",
     }
-    assert words.record_bytes(w1) == words.record_bytes(w2)
+    assert lock.yaml_bytes(w1) == lock.yaml_bytes(w2)
     assert words.record_hash({"words": [w1]}, "W-001") == words.record_hash({"words": [w2]}, "W-001")
 
 
@@ -126,7 +126,7 @@ def test_record_hash_changes_on_forms_reordering():
     """Reordering the forms list DOES change the hash (VESUM order preserved)."""
     w1 = make_record("W-001", "слово", ["слово", "слова"])
     w2 = make_record("W-001", "слово", ["слова", "слово"])
-    assert words.record_bytes(w1) != words.record_bytes(w2)
+    assert lock.yaml_bytes(w1) != lock.yaml_bytes(w2)
     h1 = words.record_hash({"words": [w1]}, "W-001")
     h2 = words.record_hash({"words": [w2]}, "W-001")
     assert h1 != h2

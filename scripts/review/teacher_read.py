@@ -839,13 +839,6 @@ def _raw_route_name_from_html(html_path: Path, dist: Path) -> str | None:
     return None
 
 
-def _route_name_from_html(html_path: Path, dist: Path) -> str | None:
-    name = _raw_route_name_from_html(html_path, dist)
-    if name is None:
-        return None
-    return name if PAGE_RE.fullmatch(name) else None
-
-
 def is_non_curriculum_page(page: str) -> bool:
     return page in NON_CURRICULUM_PAGES or page.startswith(NON_CURRICULUM_PREFIXES)
 

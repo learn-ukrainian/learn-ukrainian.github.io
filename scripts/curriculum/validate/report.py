@@ -116,7 +116,7 @@ class Report:
 
 def _render_lesson(lesson: dict) -> str:
     """One lesson's activity-report fields, whichever stage produced them
-    (plan_report, draft_report or rendered_report — issue #8889 r5 §A2)."""
+    (plan_report or draft_report — issue #8889 r5 §A2)."""
     parts = []
     if "kind" in lesson:
         parts.append(f"kind={lesson['kind']}")

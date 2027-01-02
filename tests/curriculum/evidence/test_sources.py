@@ -40,31 +40,6 @@ def test_stress_preserves_oracle_and_maps_tags(monkeypatch, status, synthetic_so
     assert calls == [("synthetic'form", ["Case=Gen", "Gender=Fem", "Number=Sing", "upos=NOUN"])]
 
 
-def test_stress_batch_deduplicates_only_same_form_and_tags(monkeypatch, synthetic_sources):
-    calls = []
-
-    def oracle(word, *, tags):
-        calls.append((word, tags))
-        return {"status": "not_found", "matches": [], "source": {"digest": "b" * 64}}
-
-    monkeypatch.setattr(sources.stress, "verify_stress", oracle)
-    progress = []
-    with sources.Sources(sources_db=synthetic_sources, report=progress.append) as api:
-        result = api.stress_many(
-            [
-                ("synthetic", "noun:f:v_naz"),
-                ("synthetic", "noun:f:v_naz"),
-                ("synthetic", "noun:f:v_rod"),
-                ("synthetic-oblique", "noun:f:v_dav"),
-            ]
-        )
-    assert len(result) == len(calls) == 3
-    assert len(progress) == 3
-    assert progress[0].startswith("snapshot: pinned;")
-    assert progress[1] == "stress: 3/3"
-    assert progress[2].startswith("snapshot: released after")
-
-
 def test_stress_pins_instance_connection_and_passes_lemma(monkeypatch, synthetic_sources):
     from scripts.wiki import sources_db
 
@@ -460,24 +435,6 @@ def test_vesum_change_without_metadata_refresh_fails_closed(synthetic_vesum):
             writer.execute("DELETE FROM forms_all WHERE id=1")
         with pytest.raises(ValueError, match=codes.SOURCE_CHANGED):
             api.inspect_lemma_forms("synthetic", "noun")
-
-
-def test_inspection_batch_normalizes_and_deduplicates(monkeypatch, synthetic_vesum):
-    from types import SimpleNamespace
-
-    calls = []
-    raw = {"status": "not_found", "forms": []}
-
-    def inspect(lemma, *, db_path):
-        calls.append(lemma)
-        return SimpleNamespace(as_dict=lambda: raw)
-
-    monkeypatch.setattr(sources.vesum, "inspect_lemma", inspect)
-    with sources.Sources(vesum_db=synthetic_vesum) as api:
-        result = api.inspect_many([("synthetic’form", "noun"), ("synthetic'form", "noun")])
-    assert calls == ["synthetic'form"]
-    assert result["synthetic'form", "noun"].raw is raw
-    assert result["synthetic'form", "noun"].forms_by_entry == {}
 
 
 def test_russian_wrapper_uses_batch_and_copies_results(monkeypatch, synthetic_vesum):

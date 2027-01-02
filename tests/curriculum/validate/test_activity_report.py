@@ -1,6 +1,6 @@
 """Tests for the activity report (issue #8889 r5 §A2–A3; header §4).
 
-Fixtures are small hand-built plan/draft/built-page dicts — plan_report only
+Fixtures are small hand-built plan/draft dicts — plan_report only
 needs the fields it reads (n, kind, activities: [{id, type, placement}]), so
 fixtures here are deliberately minimal, not full schema-valid module plans
 (those live in tests/curriculum/test_plan_validate.py).
@@ -8,16 +8,9 @@ fixtures here are deliberately minimal, not full schema-valid module plans
 
 from __future__ import annotations
 
-from pathlib import Path
-
-import yaml
-
 from scripts.curriculum.validate.activity_report import (
     NOT_AVAILABLE,
-    compare_v1,
     draft_report,
-    load_v1_activities,
-    rendered_report,
     v1_totals,
 )
 
@@ -160,35 +153,8 @@ def test_draft_report_module_total_is_not_available_when_any_lesson_draft_is_mis
     assert report["module"]["explanation_coverage"] == NOT_AVAILABLE
 
 
-def test_rendered_report_omitted_planned_activity_does_not_count_as_rendered() -> None:
-    # Regression for finding 1 (r2), rendered stage: a built page that omits
-    # a planned workbook activity's task entry entirely (not merely
-    # unrendered/unplayable) is a known fact, not an unknown one — the page
-    # was built, so the omission legitimately counts as not rendered, and the
-    # module total stays a real number rather than not_available_at_this_stage.
-    plan = _plan_with_one_lesson(
-        [
-            _activity("a1", "quiz", "workbook"),
-            _activity("a2", "match-up", "workbook"),
-        ]
-    )
-    built_pages = [{"n": 1, "workbook_tasks": [{"id": "a1", "rendered": True, "playable": True}]}]  # a2 absent
-    report = rendered_report(plan, built_pages)
-    assert report["lessons"][0]["planned_workbook"] == 2
-    assert report["lessons"][0]["rendered_and_playable"] == 1
-    assert report["module"]["planned_workbook_total"] == 2
-    assert report["module"]["rendered_and_playable_total"] == 1
-
-
-def test_draft_and_rendered_reports_expose_the_same_module_and_lesson_fields() -> None:
-    # Regression for finding 3 (r2) and its r3 follow-up: rendered_report's
-    # module dict omitted response_opportunities_total,
-    # response_opportunities_by_type and explanation_coverage entirely, and
-    # draft_report's module and lesson dicts likewise lacked
-    # planned_workbook(_total)/rendered_and_playable(_total) — unlike
-    # rendered_report's. The frozen §4 interface requires the full field set
-    # at both grains on both sides: a field a stage cannot know is
-    # not_available_at_this_stage, never silently omitted.
+def test_draft_report_exposes_planned_workbook_and_rendered_placeholder_fields() -> None:
+    """Defect class: draft_report drops planned_workbook or rendered_and_playable §4 fields."""
     plan = _plan_with_one_lesson([_activity("a1", "quiz", "workbook")])
     drafts = [
         {
@@ -197,110 +163,11 @@ def test_draft_and_rendered_reports_expose_the_same_module_and_lesson_fields() -
         }
     ]
     draft = draft_report(plan, drafts)
-    rendered = rendered_report(plan, built_pages=[])
-
-    assert draft["module"].keys() == rendered["module"].keys()
-    assert draft["lessons"][0].keys() == rendered["lessons"][0].keys()
-
-    assert rendered["module"]["response_opportunities_total"] == NOT_AVAILABLE
-    assert rendered["module"]["response_opportunities_by_type"] == NOT_AVAILABLE
-    assert rendered["module"]["explanation_coverage"] == NOT_AVAILABLE
-    assert rendered["lessons"][0]["response_opportunities"] == NOT_AVAILABLE
-    assert rendered["lessons"][0]["explanation_coverage"] == NOT_AVAILABLE
 
     assert draft["module"]["planned_workbook_total"] == 1
     assert draft["module"]["rendered_and_playable_total"] == NOT_AVAILABLE
     assert draft["lessons"][0]["planned_workbook"] == 1
     assert draft["lessons"][0]["rendered_and_playable"] == NOT_AVAILABLE
-
-
-def test_rendered_report_module_total_is_not_available_when_any_page_is_missing() -> None:
-    # Regression for finding 1, rendered stage.
-    plan = {
-        "slug": "mod-one",
-        "lessons": [
-            _lesson(1, "teach", [_activity("a1", "quiz", "workbook")]),
-            _lesson(2, "teach", [_activity("a2", "quiz", "workbook")]),
-        ],
-    }
-    built_pages = [{"n": 1, "workbook_tasks": [{"id": "a1", "rendered": True, "playable": True}]}]  # no page for 2
-    report = rendered_report(plan, built_pages)
-    assert report["module"]["planned_workbook_total"] == 2
-    assert report["module"]["rendered_and_playable_total"] == NOT_AVAILABLE
-
-
-def test_load_v1_activities_dict_shape(tmp_path: Path) -> None:
-    path = tmp_path / "activities.yaml"
-    path.write_text(
-        yaml.safe_dump(
-            {
-                "inline": [{"id": "act-1", "type": "quiz", "items": [1]}],
-                "workbook": [{"id": "act-2", "type": "error-correction", "items": [1, 2]}],
-            }
-        ),
-        encoding="utf-8",
-    )
-    v1 = load_v1_activities(path)
-    assert len(v1["inline"]) == 1
-    assert len(v1["workbook"]) == 1
-
-
-def test_load_v1_activities_flat_list_shape_is_all_inline(tmp_path: Path) -> None:
-    path = tmp_path / "activities.yaml"
-    path.write_text(yaml.safe_dump([{"id": "act-1", "type": "quiz", "items": [1, 2, 3]}]), encoding="utf-8")
-    v1 = load_v1_activities(path)
-    assert v1["workbook"] == []
-    assert len(v1["inline"]) == 1
-
-
-def test_compare_v1_counts_workbook_only_not_inline_plus_workbook(tmp_path: Path) -> None:
-    # Regression for finding 2: a fresh module with large inline activity
-    # (which contributes nothing to v1's workbook baseline) must not inflate
-    # the "fresh" workbook response-opportunities figure.
-    path = tmp_path / "activities.yaml"
-    path.write_text(
-        yaml.safe_dump({"inline": [], "workbook": [{"id": "act-1", "type": "quiz", "items": [1]}]}), encoding="utf-8"
-    )
-    plan = _plan_with_one_lesson(
-        [
-            _activity("a1", "quiz", "workbook"),
-            _activity("a2", "quiz", "inline"),
-        ]
-    )
-    drafts = [
-        {
-            "lesson": {"n": 1},
-            "activities": [
-                {"id": "a1", "items": [{"prompt": "p", "options": ["x"], "explanation": "e"}]},
-                {
-                    "id": "a2",
-                    "items": [{"prompt": "p", "options": ["x"], "explanation": "e"}] * 5,
-                },
-            ],
-        }
-    ]
-    fresh = draft_report(plan, drafts)
-    assert fresh["module"]["response_opportunities_total"] == 6  # 1 workbook + 5 inline
-    comparison = compare_v1(fresh, path)
-    assert comparison["fresh"]["workbook_response_opportunities"] == 1
-    assert comparison["workbook_response_opportunities_delta"] == 0
-
-
-def test_compare_v1_reads_activities_yaml_from_the_module_directory(tmp_path: Path) -> None:
-    # Regression for finding 6: v1_module_path is normally a module directory,
-    # not the activities.yaml file directly.
-    module_dir = tmp_path / "sounds-letters-and-hello"
-    module_dir.mkdir()
-    (module_dir / "activities.yaml").write_text(
-        yaml.safe_dump({"inline": [], "workbook": [{"id": "act-1", "type": "quiz", "items": [1, 2]}]}),
-        encoding="utf-8",
-    )
-    plan = _plan_with_one_lesson([_activity("a1", "quiz", "workbook")])
-    drafts = [{"lesson": {"n": 1}, "activities": [{"id": "a1", "items": [{"prompt": "p", "options": ["x"]}]}]}]
-    fresh = draft_report(plan, drafts)
-    comparison = compare_v1(fresh, module_dir)
-    assert comparison["v1"]["workbook_activities"] == 1
-    assert comparison["v1"]["workbook_response_opportunities"] == 2
 
 
 def test_v1_totals_counts_activities_and_items_by_placement_and_type() -> None:

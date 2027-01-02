@@ -112,13 +112,6 @@ def cited_rows(pack_doc: dict[str, Any]) -> list[tuple[str, str]]:
     return pairs
 
 
-def pack_scheme(pack_doc: dict[str, Any]) -> str:
-    built_with = pack_doc.get("built_with") if isinstance(pack_doc, dict) else None
-    if not isinstance(built_with, dict):
-        return sources.LEGACY_SOURCES_DB_SCHEME
-    return str(built_with.get("sources_db_scheme") or sources.LEGACY_SOURCES_DB_SCHEME)
-
-
 def collapse_with_indices(text: str) -> tuple[str, list[int]]:
     """Collapse runs of whitespace and record mapping back to original text character indices."""
     norm = sources.normalize_spelling(text)
@@ -779,11 +772,6 @@ PACK_RECORD_LISTS = (
 )
 
 
-def record_bytes(record: dict[str, Any]) -> bytes:
-    """Return deterministic YAML bytes for a single pack record (mapping keys sorted)."""
-    return lock.yaml_bytes(record)
-
-
 def record_hashes(pack: dict[str, Any] | Path | str, ids: Iterable[str] | None = None) -> dict[str, str]:
     """Compute sha256 hashes of specified record ids (or all records if ids is None) in a pack."""
     if isinstance(pack, (str, Path)):
@@ -814,7 +802,7 @@ def record_hashes(pack: dict[str, Any] | Path | str, ids: Iterable[str] | None =
     for rid in target_ids:
         if rid not in record_map:
             raise KeyError(f"Record id {rid!r} not found in pack")
-        result[rid] = hashlib.sha256(record_bytes(record_map[rid])).hexdigest()
+        result[rid] = hashlib.sha256(lock.yaml_bytes(record_map[rid])).hexdigest()
     return result
 
 

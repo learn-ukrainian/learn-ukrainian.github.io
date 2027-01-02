@@ -2,7 +2,7 @@
 
 Volume, variety and correctness are protected at module grain, not by a
 per-lesson numeric floor. Counts describe the lesson's content; a
-deterministic report is produced at three build stages, each reporting only
+deterministic report is produced at two build stages, each reporting only
 what that stage can know:
 
 * :func:`plan_report` — plan-validate, from the plan alone: activities per
@@ -12,29 +12,20 @@ what that stage can know:
 * :func:`draft_report` — the check runner, after the writer: response
   opportunities per the per-type unit table (:data:`RESPONSE_UNIT_TABLE`) and
   explanation coverage per scored unit.
-* :func:`rendered_report` — the built pages: how many planned workbook tasks
-  are actually rendered and playable, not cross-references.
 
 A field a stage cannot know is the string ``"not_available_at_this_stage"``,
-never a guessed number and never silently omitted. :func:`compare_v1` prints
-a v1 module's workbook activities and response opportunities beside a fresh
-module's report of any stage, for the plan-review v1 comparison (§A3);
-:func:`v1_totals` is the one v1 counter it and the plan-review manifest's
-v1 totals input (#9166) share.
+never a guessed number and never silently omitted. :func:`v1_totals` is the
+v1 counter used by the plan-review manifest's v1 totals input (#9166).
 
 Every function here is pure: dicts and lists in, a plain (YAML/JSON
 serialisable) dict out. Nothing here reads or writes a file — the callers
 (plan-validate for :func:`plan_report`; the fresh-build check runner for
-:func:`draft_report`; the built-output test for :func:`rendered_report`) own
-where their inputs come from.
+:func:`draft_report`) own where their inputs come from.
 """
 
 from __future__ import annotations
 
 from collections import Counter
-from pathlib import Path
-
-import yaml
 
 #: Activity types with no per-item "explanation" or per-unit response list:
 #: each activity is exactly one sequencing task, regardless of how many
@@ -324,8 +315,7 @@ def draft_report(plan: dict, drafts: list[dict]) -> dict:
     ``not_available_at_this_stage``. ``rendered_and_playable`` and
     ``rendered_and_playable_total`` are always
     ``not_available_at_this_stage`` here — no page has been built yet;
-    present for field-set parity with :func:`rendered_report`, per the
-    frozen §4 interface.
+    present per the frozen §4 interface.
     """
     drafts_by_lesson = {draft["lesson"]["n"]: draft for draft in drafts}
     lessons: list[dict] = []
@@ -442,79 +432,6 @@ def draft_report(plan: dict, drafts: list[dict]) -> dict:
     }
 
 
-def rendered_report(plan: dict, built_pages: list[dict]) -> dict:
-    """The rendered-stage activity report (issue #8889 r5 §A2, third bullet; §D).
-
-    ``built_pages`` is one ``{"n": <lesson n>, "workbook_tasks": [{"id":
-    <activity id>, "rendered": bool, "playable": bool}, ...]}`` per built
-    lesson page. A planned workbook activity absent from ``workbook_tasks``,
-    or present but not both rendered and playable, does not count — a
-    cross-reference is not a rendered task (§D).
-
-    ``workbook_tasks`` carries no per-unit payload (no ``items``/``pairs``/etc
-    to feed :data:`RESPONSE_UNIT_TABLE`), so this stage can never compute
-    response-opportunity units; ``workbook_response_opportunities_total``,
-    ``inline_response_opportunities_total``, ``response_opportunities_total``,
-    ``response_opportunities_by_type`` and ``explanation_coverage`` are always
-    ``not_available_at_this_stage`` here — present (at both module and lesson
-    grain) for field-set parity with :func:`draft_report`, per the frozen §4
-    interface.
-    """
-    pages_by_lesson = {page["n"]: page for page in built_pages}
-    lessons: list[dict] = []
-    module_planned = 0
-    module_rendered = 0
-    module_complete = True
-
-    for lesson in plan["lessons"]:
-        n = lesson["n"]
-        planned_ids = {activity["id"] for activity in _lesson_activities(lesson) if activity["placement"] == "workbook"}
-        module_planned += len(planned_ids)
-        page = pages_by_lesson.get(n)
-        if page is None:
-            lessons.append(
-                {
-                    "n": n,
-                    "planned_workbook": len(planned_ids),
-                    "rendered_and_playable": NOT_AVAILABLE,
-                    "response_opportunities": NOT_AVAILABLE,
-                    "explanation_coverage": NOT_AVAILABLE,
-                }
-            )
-            module_complete = False
-            continue
-        tasks = {task["id"]: task for task in page.get("workbook_tasks") or []}
-        rendered = sum(
-            1
-            for activity_id in planned_ids
-            if activity_id in tasks and tasks[activity_id].get("rendered") and tasks[activity_id].get("playable")
-        )
-        module_rendered += rendered
-        lessons.append(
-            {
-                "n": n,
-                "planned_workbook": len(planned_ids),
-                "rendered_and_playable": rendered,
-                "response_opportunities": NOT_AVAILABLE,
-                "explanation_coverage": NOT_AVAILABLE,
-            }
-        )
-
-    module = _module_workbook_stats(plan)
-    module.update(
-        {
-            "planned_workbook_total": module_planned,
-            "rendered_and_playable_total": module_rendered if module_complete else NOT_AVAILABLE,
-            "workbook_response_opportunities_total": NOT_AVAILABLE,
-            "inline_response_opportunities_total": NOT_AVAILABLE,
-            "response_opportunities_total": NOT_AVAILABLE,
-            "response_opportunities_by_type": NOT_AVAILABLE,
-            "explanation_coverage": NOT_AVAILABLE,
-        }
-    )
-    return {"stage": "rendered", "module_slug": plan.get("slug"), "lessons": lessons, "module": module}
-
-
 def v1_placements(data: object, source: object) -> dict[str, list[dict]]:
     """A parsed v1 activities.yaml as ``{"inline": [...], "workbook": [...]}``.
 
@@ -529,11 +446,6 @@ def v1_placements(data: object, source: object) -> dict[str, list[dict]]:
     if isinstance(data, dict):
         return {"inline": list(data.get("inline") or []), "workbook": list(data.get("workbook") or [])}
     raise ValueError(f"{source} holds neither a list nor a mapping at the top level")
-
-
-def load_v1_activities(path: Path) -> dict[str, list[dict]]:
-    """A v1 module's activities.yaml read from ``path`` (see :func:`v1_placements`)."""
-    return v1_placements(yaml.safe_load(path.read_text(encoding="utf-8")), path)
 
 
 def _counted(counter: Counter[str]) -> dict:
@@ -570,58 +482,3 @@ def v1_totals(v1: dict[str, list[dict]]) -> dict:
         placements[placement] = {key: _counted(counter) for key, counter in counts.items()}
     placements["all"] = {key: _counted(counter) for key, counter in all_counts.items()}
     return placements
-
-
-def _v1_activities_file(v1_module_path: Path) -> Path:
-    """The v1 module's activities file. ``v1_module_path`` is normally the
-    module directory (e.g. ``curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/``);
-    a direct path to the activities file itself is also accepted for
-    compatibility."""
-    if v1_module_path.is_dir():
-        return v1_module_path / "activities.yaml"
-    return v1_module_path
-
-
-def compare_v1(fresh_module_report: dict, v1_module_path: Path) -> dict:
-    """The v1 comparison (issue #8889 r5 §A3): v1's workbook activities and
-    response opportunities beside a fresh module's report of any stage.
-
-    ``fresh_module_report`` is the return value of :func:`plan_report`,
-    :func:`draft_report` or :func:`rendered_report`; response-opportunity
-    figures are ``not_available_at_this_stage`` when the fresh report's stage
-    does not carry them (only :func:`draft_report` does). Both sides of the
-    comparison are workbook-only — v1's ``inline`` activities never entered
-    the count, and the fresh side reads the module's
-    ``workbook_response_opportunities_total``, not its all-activities total.
-    """
-    v1 = load_v1_activities(_v1_activities_file(v1_module_path))
-    v1_workbook_units = v1_totals(v1)["workbook"]["response_opportunities"]
-    v1_units = v1_workbook_units["total"]
-
-    fresh_module = fresh_module_report.get("module", {})
-    fresh_workbook_activities = fresh_module.get("workbook_activities")
-    fresh_units = fresh_module.get("workbook_response_opportunities_total", NOT_AVAILABLE)
-
-    workbook_delta: int | str = NOT_AVAILABLE
-    units_delta: int | str = NOT_AVAILABLE
-    if isinstance(fresh_workbook_activities, int):
-        workbook_delta = fresh_workbook_activities - len(v1["workbook"])
-    if isinstance(fresh_units, int):
-        units_delta = fresh_units - v1_units
-
-    return {
-        "v1_module_path": str(v1_module_path),
-        "v1": {
-            "workbook_activities": len(v1["workbook"]),
-            "inline_activities": len(v1["inline"]),
-            "workbook_response_opportunities": v1_units,
-            "workbook_response_opportunities_by_type": v1_workbook_units["by_type"],
-        },
-        "fresh": {
-            "stage": fresh_module_report.get("stage"),
-            "workbook_activities": fresh_workbook_activities,
-            "workbook_response_opportunities": fresh_units,
-        },
-        "workbook_activities_delta": workbook_delta,
-        "workbook_response_opportunities_delta": units_delta,
-    }
