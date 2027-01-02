@@ -27,6 +27,8 @@ interface Props {
   isLesson?: boolean;
   /** A lesson of the new A1 course: it draws its own cover and parts, and its exercises stay in English. */
   isCourse?: boolean;
+  /** Opt-in Ukrainian-only interface for A2+ course lessons; leaves A1 defaults unchanged when false. */
+  ukrainianOnly?: boolean;
   spriteOrnaments?: readonly A1OrnamentId[];
 }
 
@@ -37,14 +39,15 @@ const {
   currentPath = '/a1-v1/',
   isLesson = false,
   isCourse = false,
+  ukrainianOnly = false,
   spriteOrnaments = [A1_BRAND_ORNAMENT],
 } = Astro.props;
 
 const canonicalPath = normalizeTrailPostPath(currentPath);
 const coursePage = isCourse && canonicalPath.match(/^\/(a1\/lesson-\d+)\/$/)?.[1];
-const uiCue = isCourse ? 'en' : resolveA1RouteUiCue(canonicalPath).cue;
-const useEnglishLessonChrome = isLesson && uiCue === 'paired';
-const inEnglish = useEnglishLessonChrome || isCourse;
+const uiCue = ukrainianOnly ? 'uk' : isCourse ? 'en' : resolveA1RouteUiCue(canonicalPath).cue;
+const useEnglishLessonChrome = !ukrainianOnly && isLesson && uiCue === 'paired';
+const inEnglish = !ukrainianOnly && (useEnglishLessonChrome || isCourse);
 const headerLinks = buildTrailPostHeaderLinks(canonicalPath);
 const menuDestinations = buildTrailPostMenuDestinations(canonicalPath);
 const footerLinks = buildTrailPostFooterLinks(canonicalPath);

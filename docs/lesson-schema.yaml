@@ -2818,6 +2818,11 @@ components:
         type: boolean
         description: Prints the text in the room of its button, without a button that would give the answer away.
         ukrainian_text: 'false'
+      - name: isUkrainian
+        type: boolean
+        description: UI language flag for Ukrainian accessible labels.
+        ukrainian_text: 'false'
+        default: false
     nested_types: {}
     example:
       url: Приклад

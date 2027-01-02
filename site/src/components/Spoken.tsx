@@ -79,18 +79,19 @@ interface ChoiceProps {
   /** All choices of the question. If one has a recording, each gets the same room, so the room tells nothing. */
   among: string[];
   answered: boolean;
+  isUkrainian?: boolean;
   children: ReactNode;
 }
 
 /** A choice of an answer with its recording beside it, never inside it, once the learner has answered. */
-export function Choice({ text, among, answered, children }: ChoiceProps) {
+export function Choice({ text, among, answered, isUkrainian, children }: ChoiceProps) {
   const sounds = useRecordings();
   if (!sounds || !among.some((choice) => recordingOf(choice, sounds))) return <>{children}</>;
   const sound = answered ? recordingOf(text, sounds) : undefined;
   return (
     <span data-aloud-choice="">
       {children}
-      <span data-aloud-room="">{sound && <SayWord inline url={sound.url} label={text} />}</span>
+      <span data-aloud-room="">{sound && <SayWord inline url={sound.url} label={text} isUkrainian={isUkrainian} />}</span>
     </span>
   );
 }

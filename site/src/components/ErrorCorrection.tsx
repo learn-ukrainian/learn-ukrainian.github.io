@@ -3,7 +3,6 @@ import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import {
   chromeFacingBilingual,
-  isA1ActivityPage,
   useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
@@ -268,7 +267,7 @@ export function ErrorCorrectionItem({
   const checkLabel = isUkrainian ? 'Перевірити' : 'Check';
   const revealCorrectionLabel = isUkrainian ? 'Показати виправлення' : 'Show correction';
   const retryBtnLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
-  const useUkrainianWordLabel = isUkrainian && isA1ActivityPage();
+  const useUkrainianWordLabel = Boolean(isUkrainian);
 
   return (
     <div className={styles.errorCorrectionItem} data-activity="error-correction-item" data-step={step}>
