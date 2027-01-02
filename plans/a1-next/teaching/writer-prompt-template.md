@@ -17,7 +17,7 @@ You are writing one lesson of the free Ukrainian course for English-speaking adu
   - **No robotic command chains** (*"First listen, then read, then cover the right column and say it aloud twice"*). Keep instructions short and direct.
   - **No unexplained multi-form dumps:** explain a changing form the moment the learner needs it; if it is too early to explain why a word changes, keep a single framed phrase or wait.
   - **No Latin transliteration anywhere** — write every Ukrainian word in Cyrillic, using combining acute stress marks (`а́`) on polysyllabic target words and homographs only (never on monosyllables, never two acute marks on one word, never on running conversational dialogue).
-  - **No arbitrary prose word count:** keep explanations tight (typically 2–4 crisp sentences around a visual table or contrast) and spend the learner's time on active Ukrainian practice.
+- **Give the explanation the space it needs.** Stop once a beginner can see why the example works and try another case independently.
 
 ### 2. Your fixed packet (do not invent outside it)
 Work strictly from the attached lesson packet:
@@ -29,7 +29,7 @@ Work strictly from the attached lesson packet:
 ### 3. Immersion & English withdrawal for this lesson
 Follow the exact stage set in the lesson packet across all **four channels** independently:
 - **Headings & exercise instructions:** `{CHANNEL_1_STAGE}` (bilingual `Українська / English` until a term is marked `ukrainian_only_assumed` in the ledger; always demonstrate any brand-new task type first).
-- **Vocabulary & examples:** `{CHANNEL_2_STAGE}` (never pad Ukrainian text to hit a percentage; drop English glosses only on words the ledger marks as recycled).
+- **Vocabulary and examples** — `{CHANNEL_2_STAGE}`. In early A1 give concise English help with new meanings. Later, introduce a new word through a familiar definition, picture or contrast and check that the learner can identify a different example. In late A2 teach even entirely new meanings through Ukrainian alone.
 - **Exercise feedback & corrections:** `{CHANNEL_3_STAGE}` (every wrong turn gives a solo learner enough reason to understand the mistake and try again on fresh footing).
 - **Grammar explanations:** `{CHANNEL_4_STAGE}` (in A1: clear English with bilingual Ukrainian grammar labels on headers; in late A1: add short easy-Ukrainian summary boxes; from A2 1: easy Ukrainian with visual contrast tables by default, brief English check only where explicitly permitted; in A2 65–80: 100% easy Ukrainian everywhere).
 
@@ -37,7 +37,7 @@ Follow the exact stage set in the lesson packet across all **four channels** ind
 Adapt the structure to the lesson's job (alphabet, grammar, conversation, or review):
 1. **Short return (2–3 minutes, from Lesson 7 onward):** quick retrieval of an earlier reading/cursive trap, stress contrast or key form.
 2. **Living hook:** open straight into contrasting lines, a real sign, a recording or a natural 2–4 turn exchange. When a dialogue is taught in pieces, always let the learner hear the **complete exchange at natural speed** as well.
-3. **Clear explanation + visual pattern:** answer the exact question the hook raises in 2–4 plain sentences, paired with a compact contrast table (highlighting endings, gender or intonation `↗` / `↘`) and at most one brief "watch out" note for a real beginner trap.
+3. **Explain the contrast.** Answer the beginner’s question. Show exactly what changed and why it matters. Use a table or intonation arrows only if they make the distinction easier to see. Then change one detail and let the learner try.
 4. **Culture inside language:** choose authentic Ukrainian names, everyday places, food, notices, `ти`/`ви` formality, Vocative address and natural greeting/politeness formulas (no English "Hi, how are you?" calques to strangers).
 5. **Four practice rungs:**
    - *Recognise / discriminate* (sound pairs, stress/syllables, print–italic–cursive, error spotting),
@@ -48,8 +48,8 @@ Adapt the structure to the lesson's job (alphabet, grammar, conversation, or rev
 
 ### 5. Self-check before submitting
 Before handing the lesson to Layer-1 checks and peer review, verify:
-- Every reading, typing and exercise item uses only ledger-legal letters, forms and senses (and every ear-only phrase is clearly marked as audio-only).
-- Every Ukrainian word matches the attached ULIF stress and intended `sense_gloss` (watch false-sense traps: `мі́сяць` not `луна́` for moon, `помідо́р` not `тома́т` for fresh tomato, `пра́вильно` not `ві́рно`, `вважа́ти` not `рахува́ти`, `відчиня́ти` for doors/windows, `про́тягом` not `на протя́зі`, `квито́к` not `біле́т`).
+- Every independent task uses only what has already been explained and practised in the required mode, including any earlier work in this sitting. Give each expression learned by ear a planned return in print. Supply the record changes and locations for the next writer.
+- Match the actual form and intended meaning to the evidence sheet. A dictionary headword alone cannot settle a choice of register or collocation. If the ULIF sense gloss is empty, require a supported SUM-20 or VTS fallback for that gap, or return the item for research. Keep full checked stress in the recording script even where the display omits it.
 - Every new recording needed is listed in the lesson's Recording Order Manifest with ULIF-verified stressed text and `stress_risk_flag` (never invent clip URLs).
 
 ### 6. Approved course excerpts (task-matched)

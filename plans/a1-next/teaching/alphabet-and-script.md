@@ -14,7 +14,7 @@ Ukrainian school primers — specifically М. Д. Захарійчук, *Укр�
    - Initial hearing and reading contrast before **`І`** (following Захарійчук ч. 1, p. 52: `мі` vs. `ма, мо, му, ми`, later `і` vs. `и`), distinguishing first auditory recognition from productive control,
    - Soft sign **`Ь`** and glide **`Й`** first (Lesson 4),
    - Only *after* `Й` and `Ь` are clear, the four iotated vowel letters **`Ї`** (always `[ji]`) and dual-value **`Я, Ю, Є`** (Lesson 5),
-   - Finally the **apostrophe `’`** as a hard separator after `б, п, в, м, ф, р` before `я, ю, є, ї` (Lesson 6, Правопис § 7).
+   - Finally the **apostrophe `’`**: introduce the apostrophe in verified examples in 6. Explain what it separates in each one. The preceding letter alone is insufficient to predict its use. See the 2019 Orthography §7, including the note under item 1.
 4. **Handwriting and typing from Day 1.** Print, italics and joined cursive are taught side by side from Lesson 1 using animated stroke guides and trace-then-copy practice, because adult learners who skip handwriting struggle immediately when real Ukrainian text shifts into italics or everyday handwritten notes. Typing starts in Lesson 1 with a restricted on-screen Ukrainian keyboard showing only the letters already taught (with an opt-in switch for learners who install their own Ukrainian layout).
 
 ## 2. Proposed 6-lesson alphabet sequence (33 letters + `’`, `дж`, `дз`)
