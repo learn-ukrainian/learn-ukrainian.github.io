@@ -7,17 +7,17 @@ shared word card (`word-card-v1`, made by `scripts/atlas/a1_v9/shared_card.py`) 
 The learner view (`scripts/atlas/a1_v9/site_export.py`, read by `site/src/lib/lexicon/a1-v9-cards.ts`) is one
 consumer of the same build. `scripts/atlas/learner_view_survival.py` compares the two card by card.
 
-**Result.** 53 outcomes that the shared cards hold and the page is meant to show are lost on the way to learners.
+**Result.** 111 outcomes that the shared cards hold and the page is meant to show are lost on the way to learners.
 Everything else that the page lacks is withheld on purpose, disputed, or already missing on the shared card.
 
 ## Root causes
 
 | Root cause | Meaning | Outcomes |
 | --- | --- | ---: |
-| `carried_or_projected` | the learner view holds the value, as it is or in learner form | 26,160 |
+| `carried_or_projected` | the learner view holds the value, as it is or in learner form | 26,102 |
 | `intentional_learner_omission` | the shared card holds it, the learner view leaves it out by decision | 723 |
 | `missing_source` | no evidence after a finished search, or no source in the frozen inputs | 13,347 |
-| `extraction_gap` | not extracted yet (50,602), or held by the shared card and lost in the export (53) | 50,655 |
+| `extraction_gap` | not extracted yet (50,602), or held by the shared card and lost in the export (111) | 50,713 |
 | `unresolved_conflict` | the sources disagree and nobody has decided | 41 |
 | `not_applicable` | the field cannot exist on this card; not a loss, so not a root cause | 2,525 |
 
@@ -68,10 +68,10 @@ The source of this table is `FIELD_DISPOSITIONS`; the numbers are outcomes on th
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `spelling` | carried | `headword` | the word itself | 832 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `stress` | carried | `stress.readings` | every sourced reading is shown | 712 | 0 | 0 | 0 | 0 | 0 | 120 |
-| `pos` | carried; `grammar`: projected | `grammar, name_kind, provenance.ulif_entries` | part of speech, gender, aspect, animacy and conjugation; the dictionary header stays on the shared card | 2,967 | 0 | 0 | 0 | 51 | 39 | 0 |
+| `pos` | carried; `grammar`: projected | `grammar, name_kind, provenance.ulif_entries` | part of speech, gender, aspect, animacy, conjugation; the dictionary header stays on the shared card | 2,920 | 0 | 0 | 0 | 98 | 39 | 0 |
 | `paradigm` | projected | `forms.tables` | slots are arranged as tables | 13,521 | 0 | 0 | 181 | 0 | 2 | 373 |
 | `homograph_of` | projected | `slug, linked_forms` | finished cards of one spelling share a page; a linked form is listed only where its spelling repeats | 7 | 158 | 0 | 667 | 0 | 0 | 0 |
-| `definition_uk` | carried | `meaning, meaning.other_senses` | every meaning with its lasting ws_ identity; candidates and dictionary redirects stay on the shared card | 6,219 | 44 | 0 | 148 | 0 | 0 | 39 |
+| `definition_uk` | carried | `meaning, meaning.other_senses` | every meaning with its lasting ws_ identity; candidates and dictionary redirects stay on the shared card | 6,208 | 44 | 0 | 148 | 11 | 0 | 39 |
 | `gloss_en` | not yet exported | — | no certified English gloss exists yet | 0 | 0 | 0 | 4,641 | 0 | 0 | 0 |
 | `examples` | projected | `examples` | admitted sentences of the chosen meaning only | 696 | 0 | 0 | 3,906 | 0 | 0 | 39 |
 | `government` | projected | `meaning.government` | only what the chosen meaning governs | 55 | 509 | 0 | 4,079 | 0 | 0 | 39 |
@@ -103,14 +103,16 @@ The Atlas team (#15285, with the dictionary work in #14568) owns all of these:
 
 1. **Second aspect partner, 2 cards** (`wc_g06dmpq2f7ks`, `wc_vp3aveq28p8m`). The shared card holds two bound
    partners, the table has one partner column.
-2. **Note on the missing plural, 51 cards.** The shared card says that ULIF prints no plural, the learner view does
-   not.
-3. **Conflicts, 41 outcomes.** Two are real: ULIF and the orthography of 2019 stress one form of two pronouns
+2. **Grammar without a place in the learner view, 98 cards:** the note that ULIF prints no plural (51), the class of a
+   pronoun (15), the type of a conjunction (15), the reflexive counterpart of a verb (9), and "plural only" (8).
+3. **Number marks of a meaning, 11 meanings.** The dictionary prints "plural only" (6) or "singular only" (5) above a
+   group of meanings, and the page shows the meaning without it.
+4. **Conflicts, 41 outcomes.** Two are real: ULIF and the orthography of 2019 stress one form of two pronouns
    differently. The other 39 are names. There the shared card compares the kind of name and the ULIF label as rival
    values of `grammatical_label`, although both are true. The repair belongs in the shared card.
-4. **Meanings without a lasting identity, 541 on published cards.** The page shows them with a reason in place of the
+5. **Meanings without a lasting identity, 541 on published cards.** The page shows them with a reason in place of the
    `ws_` number; the shared card holds them back until the registry allocates one.
-5. **Linked forms, 7 of 335.** The builder links them by a recorded binding. The shared card takes only the links
+6. **Linked forms, 7 of 335.** The builder links them by a recorded binding. The shared card takes only the links
    that the word list itself names, so these never reach it and the report cannot count them.
 
 Values that the shared card keeps without vouching for them are counted for each field with their reason
@@ -138,7 +140,7 @@ IDIOMS=data/datasets/word-cards/builds/ulif-idioms/ulif_idioms.json
 | ULIF idioms | `ulif_idioms@sha256:b1493206fc9560eb` |
 | Shared card rules | `a1-v9-shared-card.v1` |
 | Learner view file, SHA-256 | `309b8319beb303f20bfce126fa872bdc3ecde8a11ac53c7d9784fcaf918e7dec` |
-| Report, SHA-256 | `20059d0f0c3819df790ce0d8bd7a71cbd9107e78f3ede3bff09fb20125234bff` |
+| Report, SHA-256 | `863f43f080d1aff845d485eca26ab9a957710a0f465341a7a0ef6e038c19b4a6` |
 
 The comparison refuses two inputs of different builds. Only A1 is measured here; the broader inventory that #15285
 names is still open.

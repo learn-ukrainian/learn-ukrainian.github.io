@@ -58,7 +58,7 @@ FIELD_DISPOSITIONS: dict[str, dict[str, Any]] = {
     "pos": {
         "disposition": CARRIED,
         "learner_view": "grammar, name_kind, provenance.ulif_entries",
-        "why": "part of speech, gender, aspect, animacy and conjugation; the dictionary header stays on the shared card",
+        "why": "part of speech, gender, aspect, animacy, conjugation; the dictionary header stays on the shared card",
         "members": {"grammar": PROJECTED},
     },
     "paradigm": {"disposition": PROJECTED, "learner_view": "forms.tables", "why": "slots are arranged as tables"},
@@ -137,6 +137,24 @@ FIELD_DISPOSITIONS: dict[str, dict[str, Any]] = {
     "excluded": {"disposition": OMITTED, "learner_view": None, "why": "excluded by decision (fields-v10.md, row 27)"},
 }
 
+# Kept inside the `grammar` value of the shared card but no fact about the word: citations, the builder's own notes,
+# and the kind of a name, which is a `grammatical_label` of its own. Any other key that the view lacks is a loss.
+GRAMMAR_BOOKKEEPING = frozenset(
+    [
+        "meaning_form_link_sha256",
+        "profile",
+        "stored_pos",
+        "ulif_entries",
+        "vesum_citation",
+        "vesum_entry_ids",
+        "dictionary_citation",
+        "paradigm_number",
+        "comparison",
+        "name_kind",
+    ]
+)
+NUMBER_MARKS = {"plural_only": "мн.", "singular_only": "одн."}
+
 Verdict = tuple[str, str]
 CODE_RE = re.compile(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)+|[a-z]{4,}")
 
@@ -173,7 +191,7 @@ class _Pair:
         }
         self.meanings: dict[str, dict[str, Any]] = meanings
         self.forms = {
-            (f["origin"], f.get("vesum_form_id") or f.get("ulif_form_id") or f["plain"], f["display"])
+            _form_key(f, f["display"])
             for table in view["forms"]["tables"]
             for row in table["rows"]
             for cell in row["cells"]
@@ -211,6 +229,11 @@ class _World:
 
 def _values(card: dict[str, Any], field: str) -> list[Any]:
     return [a["value"] for a in card["assertions"] if a["status"] == "active" and a["field"] == field]
+
+
+def _form_key(form: dict[str, Any], display: str) -> tuple[Any, ...]:
+    row = form.get("vesum_form_id") or form.get("ulif_form_id") or form["plain"]
+    return form["origin"], row, display, form.get("condition") or None
 
 
 def _kept(ok: bool, code: str) -> Verdict:
@@ -255,29 +278,24 @@ def _label(pair: _Pair, _subject: str, value: Any) -> Verdict:
     return _kept(kind.get("note") == value["name_note"], "name_note_dropped")
 
 
-def _grammar(pair: _Pair, _subject: str, value: Any) -> Verdict:
+def _grammar(pair: _Pair, _subject: str, value: Any) -> list[Verdict]:
     if _from_header(value):
-        return OMITTED, "dictionary_header"
+        return [(OMITTED, "dictionary_header")]
     shown = pair.view["grammar"]
-    lost = [key for key in shown if value.get(key) and shown[key] != value[key]]
-    lost += [key for key in ("pos", "aspect", "gender", "animacy") if value.get(key) and key not in shown]
-    if lost:
-        return GAP, f"grammar_{min(lost)}_dropped"
-    for key in ("restrictions", "plural_note"):
-        if value.get(key):
-            return GAP, f"{key}_not_exported"
-    return SURVIVED, ""
+    facts = {key for key in value if value[key]} - GRAMMAR_BOOKKEEPING
+    lost = [
+        (GAP, f"grammar_{key}_dropped" if key in shown else f"grammar_{key}_not_exported")
+        for key in sorted(facts)
+        if shown.get(key) != value[key]
+    ]
+    return lost or [(SURVIVED, "")]
 
 
 def _paradigm(pair: _Pair, _subject: str, value: Any) -> Verdict:
     if pair.view["forms"]["profile"] in ("invariable", "indeclinable"):
         same = all(normalize_key(f["plain"]) == normalize_key(pair.view["headword"]) for f in value["forms"])
         return _kept(same, "form_dropped")
-    wanted = {
-        (f["origin"], f.get("vesum_form_id") or f.get("ulif_form_id") or f["plain"], _form_display(f))
-        for f in value["forms"]
-    }
-    return _kept(wanted <= pair.forms, "form_dropped")
+    return _kept({_form_key(f, _form_display(f)) for f in value["forms"]} <= pair.forms, "form_dropped")
 
 
 def _linked_form(pair: _Pair, _subject: str, value: Any) -> Verdict:
@@ -288,13 +306,28 @@ def _linked_form(pair: _Pair, _subject: str, value: Any) -> Verdict:
     return OMITTED, "linked_form_with_a_spelling_of_its_own"
 
 
-def _definition(pair: _Pair, subject: str, value: Any) -> Verdict:
+def _definition(pair: _Pair, subject: str, value: Any) -> list[Verdict]:
     if value.get("kind") == "dictionary_redirect":
-        return OMITTED, "dictionary_redirect"
+        return [(OMITTED, "dictionary_redirect")]
     sense = pair.sense(subject)
     if isinstance(sense, tuple):
-        return sense
-    return _kept(_norm(sense["definition"]) == _norm(value["definition"]), "definition_changed")
+        return [sense]
+    lost = []
+    if _norm(sense["definition"]) != _norm(value["definition"]):
+        lost.append((GAP, "definition_changed"))
+    if sense["sense_identity"].get("parent_sense_id") != value.get("parent_sense_id"):
+        lost.append((GAP, "parent_identity_dropped"))
+    for key, mark in NUMBER_MARKS.items():
+        if value.get(key) and mark not in sense["qualifier"]:
+            lost.append((GAP, f"{key}_not_shown"))
+    chosen = bool(value.get("selected_for_a1"))
+    pointed = {m["definition_sha256"] for m in (value.get("cross_reference") or {}).get("meanings") or []}
+    if chosen and not pointed <= {ref["definition_sha256"] for ref in sense.get("references") or []}:
+        lost.append((GAP, "pointed_meaning_dropped"))
+    if lost:
+        return lost
+    # Where another meaning points to a word, the page prints the pointer and not the meaning of that word.
+    return [(SURVIVED, ""), *([(OMITTED, "pointed_meaning_of_another_meaning")] if pointed and not chosen else [])]
 
 
 def _qualifier(pair: _Pair, subject: str, value: Any) -> Verdict:
@@ -316,7 +349,9 @@ def _example(pair: _Pair, subject: str, value: Any) -> Verdict:
     shown = [ex for ex in pair.view.get("examples") or [] if ex["text"] == text]
     if not shown:
         return GAP, "example_dropped"
-    return _kept(any(ex.get("canonical_sense_id") == subject for ex in shown), "sense_identity_dropped")
+    if not any(ex.get("canonical_sense_id") == subject for ex in shown):
+        return GAP, "sense_identity_dropped"
+    return _kept(value["attribution"] in {ex.get("attribution") for ex in shown}, "attribution_dropped")
 
 
 def _government(pair: _Pair, subject: str, value: Any) -> Verdict:
@@ -348,7 +383,7 @@ def _pointed_word(pair: _Pair, subject: str, value: Any) -> Verdict:
     return _kept(normalize_key(value["target"]) in normalize_key(sense["definition"]), "pointed_word_dropped")
 
 
-CHECKS: dict[str, Callable[[_Pair, str, Any], Verdict]] = {
+CHECKS: dict[str, Callable[[_Pair, str, Any], Verdict | list[Verdict]]] = {
     "spelling": _spelling, "stress": _stress, "pos": _pos, "grammatical_label": _label, "gender": _gender,
     "aspect": _aspect, "grammar": _grammar, "paradigm": _paradigm, "linked_forms": _linked_form,
     "definition_uk": _definition, "sense_label": _qualifier, "examples": _example, "government": _government,
@@ -364,19 +399,29 @@ def _homograph(pair: _Pair, link: dict[str, Any]) -> Verdict:
     return _kept(pair.world.slugs[other] == pair.view["slug"], "homonym_on_another_page")
 
 
-def _classify_value(pair: _Pair, field: str, subject: str, ref: str, assertions: dict, links: dict) -> Verdict:
-    """What became of one value that the shared card holds."""
+def _stated_once(refs: list[str], links: dict[str, Any], assertions: dict[str, Any]) -> list[str]:
+    """Each value once: a link that only repeats one of these assertions (an aspect pair) is no second value."""
+    out = []
+    for ref in refs:
+        if ref in links and links[ref]["type"] != "homograph_of":
+            ref = next(aid for aid in links[ref]["assertion_ids"] if aid in assertions)
+        out.append(ref)
+    return list(dict.fromkeys(out))
+
+
+def _classify_value(
+    pair: _Pair, field: str, subject: str, ref: str, assertions: dict[str, Any], links: dict[str, Any]
+) -> list[Verdict]:
+    """What became of one value that the shared card holds. The first cause is the one of the value."""
     disposition = disposition_of(field)
     if disposition == OMITTED:
-        return OMITTED, f"{field}_withheld_from_learners"
+        return [(OMITTED, f"{field}_withheld_from_learners")]
     if disposition == NOT_EXPORTED:
-        return GAP, f"{field}_not_yet_exported"
+        return [(GAP, f"{field}_not_yet_exported")]
     if ref in links:
-        if links[ref]["type"] == "homograph_of":
-            return _homograph(pair, links[ref])
-        # The link repeats the statement of its own assertion.
-        ref = next(aid for aid in links[ref]["assertion_ids"] if aid in assertions)
-    return CHECKS[field](pair, subject, assertions[ref]["value"])
+        return [_homograph(pair, links[ref])]
+    found = CHECKS[field](pair, subject, assertions[ref]["value"])
+    return found if isinstance(found, list) else [found]
 
 
 def classify_card(shared: dict[str, Any], view: dict[str, Any], world: _World) -> list[dict[str, Any]]:
@@ -389,16 +434,19 @@ def classify_card(shared: dict[str, Any], view: dict[str, Any], world: _World) -
         field, subject = outcome["field"], outcome["subject"]
         row = {"card_id": pair.card_id, "subject": subject, "field": field, "group": GROUP_OF[field]}
         if "reason" in outcome:
-            cause, stage, verdicts = REASON_CAUSE[outcome["reason"]], "source_to_shared", []
+            cause, stage, found = REASON_CAUSE[outcome["reason"]], "source_to_shared", []
             row["codes"] = [(cause, outcome["reason"])]
         else:
             stage = "shared_to_learner"
-            verdicts = [_classify_value(pair, field, subject, r, assertions, links) for r in outcome["evidence_refs"]]
-            causes = {cause for cause, _ in verdicts}
+            refs = _stated_once(outcome["evidence_refs"], links, assertions)
+            found = [_classify_value(pair, field, subject, ref, assertions, links) for ref in refs]
+            causes = {value[0][0] for value in found}
             # One lost value is a loss of the field, and one shown value is enough to call the rest a choice.
             cause = next(c for c in (GAP, SURVIVED, OMITTED) if c in causes)
-            row["codes"] = sorted({verdict for verdict in verdicts if verdict[1]})
-        rows.append({**row, "root_cause": cause, "stage": stage, "values": dict(Counter(c for c, _ in verdicts))})
+            row["codes"] = sorted({verdict for value in found for verdict in value if verdict[1]})
+        rows.append(
+            {**row, "root_cause": cause, "stage": stage, "values": dict(Counter(value[0][0] for value in found))}
+        )
     return rows
 
 
