@@ -92,7 +92,9 @@ Check every role under its own skill. Rotate both sides of transactions where th
 | 4.4.1.1, 4.4.1.2, 4.4.1.3 | 1–31 | 33–47 | 48–64 | Affirm and deny. Ask by intonation, question particle and specific or general question words. Direct, request, advise and propose. |
 | 4.4.2/1–2 | 9–15 | 17–31 | 32–48 | Connect statements using each additive link or mark a contrast. |
 | 4.4.2/3–6 | 25–55 | 57–63 | 64–80 | Embed place, direction and origin questions. Report a fact, give a cause using either link and distinguish purpose from cause. |
-| 4.5.1, 4.5.2 | 49–55 | 57–63 | 64–78 | Interpret and reuse synonyms, opposites, descriptive epithets and metaphors. Change the effect with address, omission or repetition. |
+| 4.5.1, 4.5.2/1 | 49–55 | 57–63 | 64–78 | Interpret and reuse synonyms, opposites, descriptive epithets and metaphors. Change the effect with direct address. |
+| 4.5.2/2 | 67 | 68–71 | 72–75 | Interpret what a speaker leaves out when a clause would repeat material. |
+| 4.5.2/3 | 75 | 76–77 | 78–80 | Recognise and use repetition for effect in a different exchange. |
 
 ## Where B1 starts
 
