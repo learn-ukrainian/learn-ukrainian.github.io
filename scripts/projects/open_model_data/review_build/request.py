@@ -1,23 +1,27 @@
 """Location-only host requests; admission policy belongs to component code."""
 
-import json
 import os
 import stat
 from pathlib import Path
 
+from .bounded_json import load_bounded_json
 from .contract import canonical
 from .errors import BuildError, require
 from .output import private_umask
 
 KEYS = frozenset({"schema", "databases", "ua_gec", "catalog", "register", "synthetic_sources", "antonenko_receipts"})
+# A request holds only a few paths.
+MAX_REQUEST_BYTES = 1024 * 1024
 
 
 def read_request(path: Path) -> tuple[bytes, dict]:
     try:
-        content = path.read_bytes()
+        with path.open("rb") as stream:
+            # One byte past the limit is enough for the reader to refuse it.
+            content = stream.read(MAX_REQUEST_BYTES + 1)
     except FileNotFoundError:
         raise BuildError("request_missing") from None
-    request = json.loads(content)
+    request = load_bounded_json(content, error_code="request_schema", max_bytes=MAX_REQUEST_BYTES)
     require(isinstance(request, dict), "request_schema")
     require(request.get("schema") == "omd-review-request.v2", "request_schema")
     require(request.keys() <= KEYS, "request_policy_key")

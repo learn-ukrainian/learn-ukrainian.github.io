@@ -11,6 +11,7 @@ from scripts.rag.word_identity import normalize_evidence_form
 
 from ..attribution import Attribution
 from ..bindings import normalize
+from ..bounded_json import DEFAULT_MAX_BYTES, load_bounded_json
 from ..contract import Candidate, Citation, Value, canonical, digest
 from ..errors import BuildError, require
 from ..output import OutputGuard
@@ -223,14 +224,12 @@ def validate_reconciliation(batch, decisions, receipts):
 
 
 def read_json(raw):
-    try:
-        return json.loads(raw)
-    except (ValueError, UnicodeError):
-        raise BuildError("adjudication_receipt") from None
+    return load_bounded_json(raw, error_code="adjudication_receipt")
 
 
 def result_receipt(raw, batch_sha256):
     """Select the unique batch-matching JSON fence; never normalize fields."""
+    require(len(raw) <= DEFAULT_MAX_BYTES, "adjudication_receipt")
     try:
         text = raw.decode("utf-8").strip()
     except UnicodeError:

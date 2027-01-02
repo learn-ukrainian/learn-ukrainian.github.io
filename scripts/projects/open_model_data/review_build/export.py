@@ -1,6 +1,5 @@
 """Subset verified artifacts using only their pinned register and record bytes."""
 
-import json
 import os
 import re
 from collections import defaultdict
@@ -8,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from .bounded_json import load_bounded_json
 from .build import _jsonl
 from .contract import canonical, digest
 from .errors import BuildError, require
@@ -28,10 +28,7 @@ def parse_filters(criteria: list[str]) -> dict[str, list[str]]:
 
 
 def _json(content: bytes):
-    try:
-        return json.loads(content)
-    except (ValueError, UnicodeError):
-        raise BuildError("export_input") from None
+    return load_bounded_json(content, error_code="export_input")
 
 
 def _verified_files(source: OutputGuard) -> tuple[dict, dict[str, bytes], str]:
