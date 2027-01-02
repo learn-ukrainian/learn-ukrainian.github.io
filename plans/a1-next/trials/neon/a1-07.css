@@ -1,0 +1,56 @@
+/* Use the embedded Cyrillic face for the vowel and its combining stress mark. */
+[data-trail-post]:has(.tp-lesson) {
+  --tp-sans: 'Noto Sans', sans-serif;
+  --tp-serif: var(--tp-sans);
+}
+
+[data-trail-post] .tp-lesson p i {
+  font-family: var(--tp-sans);
+}
+
+/* Give listening-host prompts their own clear row above choices. */
+#talks [data-activity='listening-host'],
+#transfer [data-activity='listening-host'] {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#talks [data-activity='listening-host']::after {
+  content: 'Listen';
+  font-weight: 700;
+}
+
+#transfer [data-activity='listening-host']::after {
+  content: 'On the phone';
+  font-weight: 700;
+}
+
+/* Keep whole-word cursive cards and the 4-column verb table inside narrow viewports. */
+@media (max-width: 640px) {
+  [data-trail-post] .tp-lesson #return .hands {
+    grid-template-columns: 1fr;
+  }
+
+  [data-trail-post] .tp-lesson #return .hands li {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  [data-trail-post] .tp-lesson #return .hands b {
+    font-size: 1.45rem;
+  }
+
+  [data-trail-post] .tp-lesson #return .hands img {
+    max-width: 100%;
+    height: 3.4rem;
+    width: auto;
+  }
+
+  [data-trail-post] .tp-lesson #pattern table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
