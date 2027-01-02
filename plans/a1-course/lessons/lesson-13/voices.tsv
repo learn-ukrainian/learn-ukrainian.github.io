@@ -1,0 +1,44 @@
+file	text	speaker	original
+and-ukrainian	А украї́нська?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+back	Сім, нуль, шість, ві́сім?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
+back-7021	Сім, нуль, два, оди́н?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+back-7031	Сім, нуль, три, оди́н?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+chotyry	чоти́ри	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_chotyry.mp3
+correct	Ні, не шість, а два.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+correct-3	Ні, не три, а два.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+desiat	де́сять	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_desiat.mp3
+deviat	де́в'ять	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_deviat.mp3
+diakuiu	Дя́кую!	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
+do-pobachennia	До поба́чення!	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+dobryi-vechir	До́брий ве́чір!	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
+duzhe-pryiemno-leda	Ду́же приє́мно!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+dva	два	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dva.mp3
+foto	фо́то	Po ukraińsku (Andriana)	https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav
+give	Сім, нуль, два, ві́сім.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+give-7021	Сім, нуль, два, оди́н.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+mii	мій	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/56_mii.mp3
+mobilnyi	мобі́льний	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-мобільний.ogg
+my-name-nina	Мене́ зва́ти Ні́на.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+my-number	Мій но́мер — сім, нуль, два, оди́н.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+ne	не	Anna Ohoiko	https://www.ukrainianlessons.com/ph-places/
+nina	Ні́на	Zhenia Muzyka	https://commons.wikimedia.org/wiki/File:Uk-Ніна.ogg
+nomer	но́мер	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-номер.ogg
+normalno	Норма́льно.	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-нормально.ogg
+normalno-zephyr	Норма́льно.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+nul	нуль	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_nul.mp3
+odyn	оди́н	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_odyn.mp3
+phone-question	А но́мер телефо́ну?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
+piat	п'ять	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_piat.mp3
+shist	шість	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_shist.mp3
+skilky	Скі́льки?	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/44_skilky.mp3
+tak-diakuiu	Так, дя́кую!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+telefon	телефо́н	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/50_telefon.mp3
+thanks-goodbye	Так, дя́кую! До поба́чення!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+trokhy	Тро́хи.	Halia Raptova	https://commons.wikimedia.org/wiki/File:Uk-трохи.ogg
+trokhy-zephyr	Тро́хи.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+visim	ві́сім	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_visim.mp3
+which	Яки́й? Яка́? Яке́? Які́?	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_yakyi_yaka_yake_yaki.mp3
+which-number	Яки́й но́мер телефо́ну?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+ya-nina	Я Ні́на.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+yak-spravy	Як спра́ви?	Anna Ohoiko	https://www.ukrainianlessons.com/episode1/
+yak-spravy-leda	Як спра́ви?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
