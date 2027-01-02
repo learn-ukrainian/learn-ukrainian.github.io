@@ -72,6 +72,13 @@ def _valid_word_card_v3() -> dict[str, Any]:
                 "government": [{"frame": "кого, що", "reading": "кого, що"}],
                 "definition": "Сприймати очима, спостерігати.",
                 "definition_locator": "sum20_mirror_articles:5703 [458:488]",
+                "lasting": {
+                    "sense_id": "ws_5v0mwxs1yer7",
+                    "reason": None,
+                    "parent_sense_id": None,
+                    "locator": "sum20_mirror_articles:5703 [458:488]",
+                    "definition_sha256": "86708343c961b91adc99a0061fabfc5bd8c14ff697b6466449c4112d90837814",
+                },
             }
         ],
         "examples": [
@@ -213,6 +220,7 @@ def test_exemplar_rebuild_fails_when_decision_source_binding_breaks(tmp_path: Pa
     [
         ("drop_meaning_source_table", "meaning_source_missing"),
         ("drop_meaning_locator", "meaning_locator_missing"),
+        ("drop_sense_identity", "sense_identity_missing"),
         ("drop_approved_sense", "meaning_sense_missing"),
         ("drop_examples", "example_source_missing"),
         ("drop_example_passage_sha", "example_provenance_missing"),
@@ -227,8 +235,8 @@ def test_exemplar_rebuild_fails_when_decision_source_binding_breaks(tmp_path: Pa
     ],
 )
 def test_validate_finished_card_sources_refuses_loss_of_any_source(mutation: str, expected_reason: str) -> None:
-    """Defect class: site card exporter silently emits a card after any field (meaning, example,
-    stress, VESUM forms, ULIF identity, or cross-family decision) loses its verified source."""
+    """Defect class: site card exporter silently emits a card after any field (meaning, sense identity,
+    example, stress, VESUM forms, ULIF identity, or cross-family decision) loses its verified source."""
     record = _valid_word_card_v3()
     site_export.validate_finished_card_sources(record)
 
@@ -236,6 +244,8 @@ def test_validate_finished_card_sources_refuses_loss_of_any_source(mutation: str
         record["identity"]["dictionary"]["source"] = "unsourced"
     elif mutation == "drop_meaning_locator":
         record["senses"][0]["definition_locator"] = ""
+    elif mutation == "drop_sense_identity":
+        record["senses"][0].pop("lasting", None)
     elif mutation == "drop_approved_sense":
         record["views"]["a1"]["sense_id"] = None
     elif mutation == "drop_examples":
@@ -297,7 +307,12 @@ def test_committed_exemplar_decision_and_site_card_stay_bound() -> None:
         card["provenance"]["decision"]["picked_by"]["family"] != card["provenance"]["decision"]["approved_by"]["family"]
     )
     assert card["meaning"]["sense_id"] == dec["sense_id"]
+    assert card["meaning"]["canonical_sense_id"] == "ws_5v0mwxs1yer7"
+    assert card["meaning"]["sense_identity"]["sense_id"] == "ws_5v0mwxs1yer7"
+    assert card["meaning"]["sense_identity"]["locator"] == card["meaning"]["definition_locator"]
     assert card["meaning"]["definition_sha256"] == dec["definition_sha256"]
     assert card["provenance"]["meaning_form_link_sha256"] == dec["meaning_form_link_sha256"]
     assert card["examples"][0]["text"] == dec["examples"][0]["text"]
+    assert card["examples"][0]["canonical_sense_id"] == "ws_5v0mwxs1yer7"
+    assert card["examples"][0]["sense_identity"] == card["meaning"]["sense_identity"]
     assert card["examples"][0]["passage"]["chunk_sha256"] == dec["examples"][0]["passage"]["chunk_sha256"]

@@ -26,6 +26,7 @@ const ALLOWED_DICTIONARY_TABLES = new Set([
 /** ULIF does not print this slot: an optional form is shown unmarked with a note, a required one is refused. */
 export const A1_V9_STRESS_NOT_ATTESTED = 'unresolved:ulif_slot_omitted';
 const SHA256_RE = /^[0-9a-f]{64}$/;
+const SENSE_ID_RE = /^ws_[0-9a-hjkmnp-tv-z]{12}$/;
 
 export class A1V9SiteCardError extends Error {
   constructor(message: string) {
@@ -82,12 +83,28 @@ export interface A1V9MarkedWord {
   };
 }
 
+export interface A1V9SenseIdentity {
+  sense_id: string | null;
+  reason: string | null;
+  parent_sense_id: string | null;
+  article: {
+    table: string;
+    id: number;
+    sha256: string;
+  };
+  partition: string;
+  locator: string;
+  definition_sha256: string;
+}
+
 export interface A1V9Example {
   text: string;
   above_level?: A1V9MarkedWord;
   /** Only for a sentence from Tatoeba. Its number is `passage.id`. */
   tatoeba?: { contributor: string; license: string };
   sense_id: string;
+  canonical_sense_id: string | null;
+  sense_identity: A1V9SenseIdentity;
   source_label: string;
   attribution: string;
   passage: {
@@ -108,6 +125,8 @@ export interface A1V9Example {
 
 export interface A1V9OtherSense {
   sense_id: string;
+  canonical_sense_id: string | null;
+  sense_identity: A1V9SenseIdentity;
   number: number | string | null;
   qualifier: string;
   definition: string;
@@ -154,6 +173,8 @@ export interface A1V9SiteCard {
   };
   meaning?: {
     sense_id: string;
+    canonical_sense_id: string | null;
+    sense_identity: A1V9SenseIdentity;
     number: number | string | null;
     qualifier: string;
     government: string;
@@ -337,6 +358,64 @@ export function validateA1V9SiteCard(raw: unknown): A1V9SiteCard {
   return card;
 }
 
+function validateSenseIdentity(
+  canonicalSenseId: unknown,
+  identity: unknown,
+  expectedLocator: string,
+  seenWs: Set<string>,
+): A1V9SenseIdentity {
+  assertCondition(identity !== null && typeof identity === 'object', 'sense_identity_missing');
+  const ident = identity as A1V9SenseIdentity;
+  const ws = ident.sense_id;
+  const reason = ident.reason;
+  if (ws !== null) {
+    assertCondition(typeof ws === 'string' && SENSE_ID_RE.test(ws) && reason === null, 'sense_identity_invalid');
+    assertCondition(!seenWs.has(ws), 'sense_identity_duplicate');
+    seenWs.add(ws);
+  } else {
+    assertCondition(isNonEmptyString(reason), 'sense_identity_invalid');
+  }
+  assertCondition(canonicalSenseId === ws, 'sense_identity_mismatch');
+  assertCondition(
+    ident.parent_sense_id === null ||
+      (ws !== null &&
+        typeof ident.parent_sense_id === 'string' &&
+        SENSE_ID_RE.test(ident.parent_sense_id) &&
+        ident.parent_sense_id !== ws),
+    'sense_identity_invalid',
+  );
+  assertCondition(
+    ident.article &&
+      ALLOWED_DICTIONARY_TABLES.has(ident.article.table) &&
+      isPositiveInt(ident.article.id) &&
+      isSha256(ident.article.sha256),
+    'sense_identity_article_missing',
+  );
+  assertCondition(isNonEmptyString(ident.partition), 'sense_identity_missing');
+  assertCondition(
+    isNonEmptyString(ident.locator) &&
+      ident.locator === expectedLocator &&
+      ident.locator.startsWith(`${ident.article.table}:${ident.article.id} [`) &&
+      isSha256(ident.definition_sha256),
+    'sense_identity_mismatch',
+  );
+  return ident;
+}
+
+function sameSenseIdentity(a: A1V9SenseIdentity, b: A1V9SenseIdentity): boolean {
+  return (
+    a.sense_id === b.sense_id &&
+    a.reason === b.reason &&
+    a.parent_sense_id === b.parent_sense_id &&
+    a.partition === b.partition &&
+    a.locator === b.locator &&
+    a.definition_sha256 === b.definition_sha256 &&
+    a.article?.table === b.article.table &&
+    a.article?.id === b.article.id &&
+    a.article?.sha256 === b.article.sha256
+  );
+}
+
 function validateMeaningAndExamples(card: A1V9SiteCard): void {
   // Meaning and named dictionary source (#14025)
   const meaning = card.meaning;
@@ -353,6 +432,22 @@ function validateMeaningAndExamples(card: A1V9SiteCard): void {
       isSha256(meaning.source.sha256),
     'meaning_source_missing',
   );
+  const seenWs = new Set<string>();
+  const primaryIdentity = validateSenseIdentity(
+    meaning.canonical_sense_id,
+    meaning.sense_identity,
+    meaning.definition_locator,
+    seenWs,
+  );
+  assertCondition(Array.isArray(meaning.other_senses), 'meaning_sense_missing');
+  for (const other of meaning.other_senses) {
+    assertCondition(
+      other && typeof other === 'object' && isNonEmptyString(other.sense_id) && isNonEmptyString(other.definition),
+      'meaning_sense_missing',
+    );
+    assertCondition(isNonEmptyString(other.definition_locator), 'meaning_locator_missing');
+    validateSenseIdentity(other.canonical_sense_id, other.sense_identity, other.definition_locator, seenWs);
+  }
 
   if (meaning.references !== undefined) {
     const { references } = meaning;
@@ -378,6 +473,14 @@ function validateMeaningAndExamples(card: A1V9SiteCard): void {
   // Example provenance and independent approval
   assertCondition(Array.isArray(card.examples) && card.examples.length > 0, 'example_source_missing');
   for (const ex of card.examples) {
+    assertCondition(
+      ex?.sense_id === meaning.sense_id &&
+        ex.canonical_sense_id === meaning.canonical_sense_id &&
+        ex.sense_identity !== null &&
+        typeof ex.sense_identity === 'object' &&
+        sameSenseIdentity(ex.sense_identity, primaryIdentity),
+      'example_sense_identity_mismatch',
+    );
     assertCondition(
       isNonEmptyString(ex?.text) &&
         isNonEmptyString(ex?.source_label) &&
