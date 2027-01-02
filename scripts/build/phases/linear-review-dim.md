@@ -30,7 +30,7 @@ truth and do not score them again. The deterministic floor includes
 (non-exhaustive): word counts, plan adherence, vesum_verified vocabulary
 coverage, textbook grounding, immersion ratios, AI-slop patterns, activity
 schema + types + props, formatting standards, `forbidden_words`
-(SEVERE_RUSSIANISMS hard list), `engagement_floor` (callout minimums +
+(russianisms strict gate), `engagement_floor` (callout minimums +
 META_NARRATION zero-tolerance ban), and Find-and-Fix
 `error_correction_options` (≥3 chips, non-tautology, render-faithful
 `correctForm` equality). A1 EN scaffolds on EC stems are writer doctrine +

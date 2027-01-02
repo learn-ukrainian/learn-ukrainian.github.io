@@ -65,7 +65,6 @@ git grep -lE 'scripts\.(wiki\.(sources_db|pravopys_official|slovnyk_me)|atlas\.(
 | `scripts/benchmarks/generate_synthetic_atlas.py` | Stay | Reads `aliases`, `articles`, `article_payloads`, `article_provenance`. |
 | `scripts/build/alphabet_modules.py` | Stay | Uses `verify_word`. |
 | `scripts/build/linear_pipeline.py` | Stay | Reads `textbooks`, `textbook`, `corpus`. Also calls `search_heritage`, `search_literary`. |
-| `scripts/build/module_memory.py` | Stay | Reads source identity and schema metadata for cached module evidence. |
 | `scripts/build/phases/linear-write-seminar-folk-rules.md` | Reference | Documentation mentions the store. |
 | `scripts/build/textbook_refs.py` | Stay | Reads `chunk`, `textbooks`. |
 | `scripts/ci/checks.sh` | Reference | Selects checks for store readers. |

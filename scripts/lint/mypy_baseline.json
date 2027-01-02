@@ -4513,21 +4513,6 @@
       "message": "Incompatible types in assignment (expression has type \"Any | None\", variable has type \"str\")"
     },
     {
-      "path": "scripts/build/alignment_manifest.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"_sqlite_indexed_table_names\" has incompatible type \"Connection\"; expected \"SQLiteConnection\""
-    },
-    {
-      "path": "scripts/build/alignment_manifest.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"_sqlite_table_snapshot\" has incompatible type \"Connection\"; expected \"SQLiteConnection\""
-    },
-    {
-      "path": "scripts/build/alignment_manifest.py",
-      "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"Path\""
-    },
-    {
       "path": "scripts/build/alphabet_modules.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"dict[str, Any]\""
@@ -5618,26 +5603,6 @@
       "message": "Returning Any from function declared to return \"list[dict[Any, Any]]\""
     },
     {
-      "path": "scripts/build/module_memory.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"_sqlite_table_digest\" has incompatible type \"Connection\"; expected \"SQLiteConnection\""
-    },
-    {
-      "path": "scripts/build/module_memory.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"_sqlite_table_digest\" has incompatible type \"Connection\"; expected \"SQLiteConnection\""
-    },
-    {
-      "path": "scripts/build/module_memory.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"_sqlite_table_names\" has incompatible type \"Connection\"; expected \"SQLiteConnection\""
-    },
-    {
-      "path": "scripts/build/module_memory.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"_sqlite_table_names\" has incompatible type \"Connection\"; expected \"SQLiteConnection\""
-    },
-    {
       "path": "scripts/build/phases/wiki_compressor.py",
       "code": "attr-defined",
       "message": "\"Collection[Any]\" has no attribute \"append\""
@@ -5686,21 +5651,6 @@
       "path": "scripts/build/promote_quality_gate.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"bytes\""
-    },
-    {
-      "path": "scripts/build/quick_verify.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"errors\" (hint: \"errors: list[<type>] = ...\")"
-    },
-    {
-      "path": "scripts/build/quick_verify.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"errors\" (hint: \"errors: list[<type>] = ...\")"
-    },
-    {
-      "path": "scripts/build/quick_verify.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"errors\" (hint: \"errors: list[<type>] = ...\")"
     },
     {
       "path": "scripts/build/session_analysis.py",

@@ -1975,13 +1975,6 @@
       "scope": "_check_section_placement"
     },
     {
-      "code": "LU001",
-      "line_fingerprint": "82c077f40501bdecf1ba568b62a2ab5103f655d2f58921b26824c96538cac253",
-      "occurrence": 0,
-      "path": "scripts/build/alignment_manifest.py",
-      "scope": "_decisions_subset"
-    },
-    {
       "code": "BLE001",
       "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
       "occurrence": 0,

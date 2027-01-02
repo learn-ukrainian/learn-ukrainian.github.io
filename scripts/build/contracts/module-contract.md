@@ -198,7 +198,7 @@ taught). A marker placed AFTER is PASS.
 
 ## §7 Forbidden-words contract
 
-**Authority:** `scripts/build/quick_verify.py` `SEVERE_RUSSIANISMS` +
+**Authority:** `scripts/build/linear_pipeline.py` `_russianisms_strict_gate` +
 the writer charter embedded in `scripts/build/phases/linear-write.md` and
 `scripts/build/phases/linear-write-grok.md`.
 

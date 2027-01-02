@@ -16219,10 +16219,8 @@ def _engagement_floor_gate(text: str, plan: Mapping[str, Any]) -> dict[str, Any]
 # Lower-severity findings appear in the report for visibility but do not
 # block the build — they surface to the LLM review dim as advisory signal.
 #
-# This replaces what V6 covered with a 10-word ``SEVERE_RUSSIANISMS`` list
-# in ``scripts/build/quick_verify.py`` (#1189). The V7 pipeline never wired
-# quick_verify in; this gate ports the canonical detection layer instead of
-# resurrecting the shorter list.
+# This replaces the retired V6 10-word hard-list check (#1189) by using the
+# canonical detection layer directly.
 
 
 def _russianisms_strict_gate(text: str) -> dict[str, Any]:
