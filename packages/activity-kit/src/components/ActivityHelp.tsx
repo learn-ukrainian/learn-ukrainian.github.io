@@ -114,6 +114,10 @@ const HELP_TEXT_UA: Record<string, { title: string; description: string }> = {
     title: 'Складіть речення',
     description: 'Натискайте на слова, щоб розташувати їх у правильному порядку та утворити граматично правильне речення.',
   },
+  'order': {
+    title: 'Розставте по порядку',
+    description: 'Розташуйте репліки або елементи у правильному порядку та натисніть «Перевірити».',
+  },
   'group-sort': {
     title: 'Розподіліть за категоріями',
     description: 'Перетягніть або натисніть на кожне слово, щоб помістити його у відповідний кошик категорії.',
@@ -177,7 +181,7 @@ export default function ActivityHelp({ activityType, isUkrainian }: ActivityHelp
       <button
         className={styles.helpButton}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Activity help"
+        aria-label={isUkrainian ? btnTitle : 'Activity help'}
         title={btnTitle}
       >
         ?

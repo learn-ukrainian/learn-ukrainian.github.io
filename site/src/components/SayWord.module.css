@@ -12,6 +12,7 @@
 .text b { color: var(--lu-blue); font-size: 1.12em; }
 .say[data-state='playing'] { border-color: var(--lu-blue); box-shadow: 0 0 0 2px var(--lu-blue); }
 .say[data-state='error']::after { content: 'no sound here'; font-size: 0.8rem; font-weight: 400; }
+:global(html[lang='uk']) .say[data-state='error']::after { content: 'звук недоступний'; }
 .answer { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; font-size: 1.2rem; }
 
 /* A video that loads only when it is started. */

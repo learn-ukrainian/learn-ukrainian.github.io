@@ -9,7 +9,6 @@ import { Choice, FeedbackSound, Spoken, withRecordings } from './Spoken';
 import SayWord, { type ItemSound } from './SayWord';
 import {
   chromeFacingBilingual,
-  isA1ActivityPage,
   useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
@@ -191,7 +190,7 @@ export function FillInQuestion({
   const answerLabel = isUkrainian ? '✗ Правильна відповідь:' : '✗ The answer is:';
   const checkLabel = isUkrainian ? 'Перевірити' : 'Check Answer';
   const emptyAnswerLabel = isUkrainian ? '(нічого не вставляємо)' : '(nothing goes here)';
-  const emptyChoiceLabel = isUkrainian && isA1ActivityPage() ? 'Порожньо' : 'empty';
+  const emptyChoiceLabel = isUkrainian ? 'Порожньо' : 'empty';
 
   if (mode === 'form-choice' || mode === 'orthography') {
     let modeParts = parts;
@@ -218,7 +217,7 @@ export function FillInQuestion({
       : <Spoken marks text={part} touch={touch} choices={options} answered={showResult} />;
     return (
       <div className={styles.fillInQuestion} data-activity="fillin-question" data-mode={mode}>
-        {sound && <SayWord url={sound.url} label="the word with the gap" />}
+        {sound && <SayWord url={sound.url} label={isUkrainian ? 'слово з пропуском' : 'the word with the gap'} isUkrainian={isUkrainian} />}
         <p className={styles.sentenceWithBlank}>
           {modeParts.map((part, at) => (
             <Fragment key={at}>
@@ -238,7 +237,7 @@ export function FillInQuestion({
         {options.length > 0 && (
           <div className={styles.optionChips} data-activity="fillin-chips">
             {coloredOptions.map((option, index) => (
-              <Choice key={index} text={option.text} among={mode === 'orthography' ? [] : options} answered={showResult}>
+              <Choice key={index} text={option.text} among={mode === 'orthography' ? [] : options} answered={showResult} isUkrainian={isUkrainian}>
               <button
                 type="button"
                 className={styles.chip}
@@ -456,13 +455,18 @@ interface FillInProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+   * @ukrainianText false
+   */
+  ukrainianOnly?: boolean;
 }
 
-function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false }: FillInProps) {
-  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const siteLocale = useChromeLocale();
-  const isUkrainian = followsUkrainian && !englishOnly;
-  const locale = englishOnly ? 'en' : siteLocale;
+function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false, ukrainianOnly = false }: FillInProps) {
+  const liveIsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const liveLocale = useChromeLocale();
+  const isUkrainian = ukrainianOnly ? true : englishOnly ? false : liveIsUkrainian;
+  const locale = ukrainianOnly ? 'uk' : englishOnly ? 'en' : liveLocale;
 
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [showResults, setShowResults] = useState(false);

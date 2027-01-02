@@ -313,7 +313,7 @@ export default function DialogueBox({
         (conversation !== false && (conversation || hasAnyAudio) ? (
           <div className={directStyles.dialogueHeader}>
             <h3 className={directStyles.dialogueTitle}>{headerLabel}</h3>
-            {conversation ? <WholeConversation {...conversation} /> : <button
+            {conversation ? <WholeConversation {...conversation} isUkrainian={isUkrainian} /> : <button
               type="button"
               className={`${directStyles.dialoguePlayAllBtn} ${
                 isPlayingAll ? directStyles.dialoguePlayAllBtnActive : ''

@@ -3,7 +3,6 @@ import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import {
   chromeFacingBilingual,
-  isA1ActivityPage,
   useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
@@ -268,7 +267,7 @@ export function ErrorCorrectionItem({
   const checkLabel = isUkrainian ? 'Перевірити' : 'Check';
   const revealCorrectionLabel = isUkrainian ? 'Показати виправлення' : 'Show correction';
   const retryBtnLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
-  const useUkrainianWordLabel = isUkrainian && isA1ActivityPage();
+  const useUkrainianWordLabel = Boolean(isUkrainian);
 
   return (
     <div className={styles.errorCorrectionItem} data-activity="error-correction-item" data-step={step}>
@@ -535,11 +534,18 @@ interface ErrorCorrectionProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+   * @ukrainianText false
+   */
+  ukrainianOnly?: boolean;
 }
 
-export default function ErrorCorrection({ items, children, instruction, isUkrainian: bakedIsUkrainian }: ErrorCorrectionProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const locale = useChromeLocale();
+export default function ErrorCorrection({ items, children, instruction, isUkrainian: bakedIsUkrainian, ukrainianOnly = false }: ErrorCorrectionProps) {
+  const liveIsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const liveLocale = useChromeLocale();
+  const isUkrainian = ukrainianOnly ? true : liveIsUkrainian;
+  const locale = ukrainianOnly ? 'uk' : liveLocale;
   const headerLabel = isUkrainian ? 'Знайдіть і виправте помилку' : 'Find and Fix';
   const shownInstruction = chromeFacingBilingual(instruction, locale);
 

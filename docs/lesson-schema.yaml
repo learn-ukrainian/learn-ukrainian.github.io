@@ -788,6 +788,10 @@ components:
         description: UI language flag for Ukrainian labels and feedback.
         ukrainian_text: 'false'
         default: false
+      - name: ukrainianOnly
+        type: boolean
+        description: Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+        ukrainian_text: 'false'
     nested_types:
       ErrorCorrectionItemData:
       - name: sentence
@@ -982,6 +986,10 @@ components:
         description: UI language flag for Ukrainian labels and feedback.
         ukrainian_text: 'false'
         default: false
+      - name: ukrainianOnly
+        type: boolean
+        description: Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+        ukrainian_text: 'false'
     nested_types:
       FillInItem:
       - name: maskLetter
@@ -1219,6 +1227,10 @@ components:
         description: UI language flag for Ukrainian labels and feedback.
         ukrainian_text: 'false'
         default: false
+      - name: ukrainianOnly
+        type: boolean
+        description: Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+        ukrainian_text: 'false'
     nested_types: {}
     example:
       groups: {}
@@ -2557,6 +2569,10 @@ components:
         type: boolean
         description: Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
         ukrainian_text: 'false'
+      - name: ukrainianOnly
+        type: boolean
+        description: Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+        ukrainian_text: 'false'
     nested_types:
       QuizQuestionItem:
       - name: sounds
@@ -2818,6 +2834,11 @@ components:
         type: boolean
         description: Prints the text in the room of its button, without a button that would give the answer away.
         ukrainian_text: 'false'
+      - name: isUkrainian
+        type: boolean
+        description: UI language flag for Ukrainian accessible labels.
+        ukrainian_text: 'false'
+        default: false
     nested_types: {}
     example:
       url: Приклад

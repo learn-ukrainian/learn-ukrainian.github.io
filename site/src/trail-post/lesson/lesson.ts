@@ -3,6 +3,7 @@ import type Anagram from '../../components/Anagram';
 import type CountSyllables from '../../components/CountSyllables';
 import type DialogueBox from '../../components/DialogueBox';
 import type DivideWords from '../../components/DivideWords';
+import type ErrorCorrection from '../../components/ErrorCorrection';
 import type FillIn from '../../components/FillIn';
 import type GroupSort from '../../components/GroupSort';
 import type Handwriting from '../../components/Handwriting';
@@ -46,7 +47,7 @@ export interface LessonWord extends ItemSound {
   image?: string;
 }
 
-type Task<Kind extends string, Props> = { kind: Kind; name: string } & Omit<Props, 'aloud' | 'isUkrainian' | 'englishOnly' | 'children'>;
+type Task<Kind extends string, Props> = { kind: Kind; name: string } & Omit<Props, 'aloud' | 'isUkrainian' | 'englishOnly' | 'ukrainianOnly' | 'children'>;
 /** One exercise. The page numbers them in order and keeps their directions and answers in English. */
 export type LessonExercise =
   | Task<'quiz', ComponentProps<typeof Quiz>>
@@ -65,7 +66,8 @@ export type LessonExercise =
   | Task<'talk', ComponentProps<typeof DialogueBox> & { instruction: string }>
   | Task<'sort', ComponentProps<typeof GroupSort>>
   | Task<'true-false', { instruction: string; items: (TrueFalseQuestionProps & { image: { src: string; alt: string }; sound: ItemSound })[] }>
-  | Task<'unjumble', { instruction: string; items: (UnjumbleQuestionProps & { sound: ItemSound })[] }>;
+  | Task<'unjumble', { instruction: string; items: (UnjumbleQuestionProps & { sound: ItemSound })[] }>
+  | Task<'error-correction', ComponentProps<typeof ErrorCorrection>>;
 
 export type LessonBlock =
   | { p: Prose }
@@ -109,7 +111,16 @@ export interface Lesson {
    * LessonBlock, LessonPage, pieces.py and sound.py, and keep the button below the table.
    */
   linesFirst?: true;
+  /** Opt-in Ukrainian-only chrome and activity interface (e.g. A2+ lessons); A1 defaults stay unchanged when omitted. */
+  ukrainianOnly?: true;
 }
+
+export const LESSON_UK_CHROME = {
+  lesson: 'Урок',
+  partsAriaLabel: 'Частини уроку',
+  exercise: 'Вправа',
+  byHandAlt: (letter: string) => `${letter} прописом`,
+} as const;
 
 /** The recordings that a lesson gives to all its texts, or nothing without the switch. */
 export const soundsForEveryText = (lesson: Lesson) => lesson.everyWordAloud && Object.values(lesson.sounds);

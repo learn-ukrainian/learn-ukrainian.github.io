@@ -11,12 +11,18 @@ import { TRAIL_POST_STRINGS as labels } from '../strings';
 import LessonBlock from './LessonBlock.astro';
 import Prose from './Prose.astro';
 import Scene from './Scene.astro';
-import { numberExercises, soundsForEveryText, type Lesson } from './lesson';
+import { LESSON_UK_CHROME, numberExercises, soundsForEveryText, type Lesson } from './lesson';
 
 interface Props { lesson: Lesson; path: string }
 const { lesson, path } = Astro.props;
-const entrance = { href: '/a1/', name: labels.map.uk };
-const pages = lessonNeighbours(units, path);
+const uk = Boolean(lesson.ukrainianOnly);
+const inA1Units = units.some((unit) => unit.lessons.some((item) => item.href === path));
+const entrance = uk && !inA1Units
+  ? { href: '/a2/', name: labels.map.uk }
+  : { href: '/a1/', name: labels.map.uk };
+const pages = uk && !inA1Units
+  ? { previous: undefined, current: { href: path, number: lesson.number, title: lesson.title }, next: undefined }
+  : lessonNeighbours(units, path);
 const lessons = import.meta.glob<{ lesson: Lesson }>('../../data/a1/lessons/*/lesson.ts', { eager: true });
 const following = Object.values(lessons).find(({ lesson }) => lesson.number === pages.next?.number);
 const { cover, sounds, credits } = lesson;
@@ -25,13 +31,13 @@ const aloud = soundsForEveryText(lesson);
 const parts = lesson.parts.map((part, index) => ({ ...part, mark: part.mark ?? A1_ORNAMENT_IDS[index % A1_ORNAMENT_IDS.length] }));
 const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId(mark)}`;
 ---
-<TrailPostA1Frame title={lesson.title} description={lesson.description} currentPath={path} isCourse spriteOrnaments={parts.map(({ mark }) => mark)}>
-  <div class="tp-lesson" data-a1-lesson={lesson.number} data-every-word-aloud={aloud && ''} data-lines-first={lesson.linesFirst && ''}>
+<TrailPostA1Frame title={lesson.title} description={lesson.description} currentPath={path} isCourse ukrainianOnly={uk} spriteOrnaments={parts.map(({ mark }) => mark)}>
+  <div class="tp-lesson" data-a1-lesson={uk && !inA1Units ? undefined : lesson.number} data-every-word-aloud={aloud && ''} data-lines-first={lesson.linesFirst && ''}>
     <div class="tp-wrap"><NextPage pages={pages} entrance={entrance} compact /></div>
     <header class="cover">
       <div class="tp-wrap cover-in">
         <div class="intro">
-          <p class="kicker">Lesson {lesson.number}</p>
+          <p class="kicker">{uk ? LESSON_UK_CHROME.lesson : 'Lesson'} {lesson.number}</p>
           <h1>{lesson.title}</h1>
           {lesson.subtitle && <p class="subtitle">{lesson.subtitle}</p>}
           <p class="lead"><Prose text={cover.lead} sounds={sounds} aloud={aloud} /></p>
@@ -42,7 +48,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
       <div class="trim" aria-hidden="true"><svg viewBox="0 0 200 40">{[0, 1, 2, 3, 4].map((i) => <use href={symbol('lozenge')} x={[4, 38, 78, 126, 164][i]} y={[4, 4, -2, 4, 4][i] + 2} width={i === 2 ? 40 : 32} height={i === 2 ? 40 : 32} />)}</svg></div>
     </header>
     <div class="tp-wrap way">
-      <nav class="trail" aria-label="Parts of this lesson" data-trail>
+      <nav class="trail" aria-label={uk ? LESSON_UK_CHROME.partsAriaLabel : 'Parts of this lesson'} data-trail>
         <button type="button" aria-expanded="false" aria-controls="trail-parts">
           <svg aria-hidden="true" viewBox="0 0 64 64"><use href={symbol('lozenge')} /></svg>
           <b>{parts[0].title}</b><span>1 / {parts.length}</span>
@@ -72,7 +78,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
           <section id={id}>
             <div class="part" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 64 64"><use href={symbol(mark)} /></svg></span></div>
             <h2><span>{index + 1}.</span> {title}</h2>
-            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} aloud={aloud} number={numbers.get(block)} linesFirst={lesson.linesFirst} />)}
+            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} aloud={aloud} number={numbers.get(block)} linesFirst={lesson.linesFirst} ukrainianOnly={uk} />)}
           </section>
         ))}
         <NextPage pages={pages} entrance={entrance}>

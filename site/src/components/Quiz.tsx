@@ -97,11 +97,13 @@ export function QuizQuestion({
 
   // Find the shuffled index of the correct answer
   const correctShuffledIndex = shuffledOptions.findIndex(o => o.originalIndex === correctIndex);
+  const clipPrefix = isUkrainian ? 'Запис' : 'Clip';
   const hasNumberedClips = indexedOptions.every(({ opt, originalIndex }) => (
-    optionMedia?.[originalIndex]?.kind === 'audio' && opt === `Clip ${originalIndex + 1}`
+    optionMedia?.[originalIndex]?.kind === 'audio' &&
+    (opt === `Clip ${originalIndex + 1}` || (Boolean(isUkrainian) && opt === `Запис ${originalIndex + 1}`))
   ));
   const clipsToChoose = optionMedia?.some((media) => media?.kind === 'audio');
-  const labels = shuffledOptions.map(({ opt }, index) => hasNumberedClips ? `Clip ${index + 1}` : opt);
+  const labels = shuffledOptions.map(({ opt }, index) => hasNumberedClips ? `${clipPrefix} ${index + 1}` : opt);
   const isCorrect = selected === correctShuffledIndex;
   const selectedOriginalIndex = selected !== null ? shuffledOptions[selected].originalIndex : null;
   const chosenWhy = selectedOriginalIndex !== null ? optionWhy?.[selectedOriginalIndex] : undefined;
@@ -156,7 +158,7 @@ export function QuizQuestion({
               {parseMarkdown(label)}
             </button>
           );
-          const choice = <Choice key={index} text={label} among={options} answered={showResult}>{button}</Choice>;
+          const choice = <Choice key={index} text={label} among={options} answered={showResult} isUkrainian={isUkrainian}>{button}</Choice>;
           if (media?.kind === 'audio') {
             return (
               <div key={index} className={styles.mediaChoice}>
@@ -278,13 +280,18 @@ interface QuizProps {
    * @ukrainianText false
    */
   englishOnly?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in Ukrainian whatever the site language is, including during SSR.
+   * @ukrainianText false
+   */
+  ukrainianOnly?: boolean;
 }
 
-function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false }: QuizProps) {
-  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const siteLocale = useChromeLocale();
-  const isUkrainian = followsUkrainian && !englishOnly;
-  const locale = englishOnly ? 'en' : siteLocale;
+function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false, ukrainianOnly = false }: QuizProps) {
+  const liveIsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const liveLocale = useChromeLocale();
+  const isUkrainian = ukrainianOnly ? true : englishOnly ? false : liveIsUkrainian;
+  const locale = ukrainianOnly ? 'uk' : englishOnly ? 'en' : liveLocale;
 
   const headerLabel = isUkrainian ? 'Тест' : 'Quiz';
   const audioCredits = questions?.flatMap(({ host, option_media, options }) => [

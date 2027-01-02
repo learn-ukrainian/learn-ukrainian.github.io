@@ -115,7 +115,7 @@ function Order({ items, correct_order, explanation, instruction, isUkrainian: ba
         >
           {selected.length > 0 ? (
             selected.map((item, idx) => (
-              <Choice key={item.id} text={item.text} among={sounds ? [] : items} answered={showResult}>
+              <Choice key={item.id} text={item.text} among={sounds ? [] : items} answered={showResult} isUkrainian={isUkrainian}>
               <button
                 className={styles.wordTile}
                 style={{ width: '100%', textAlign: 'left', padding: '0.5rem 0.75rem', cursor: showResult ? 'default' : 'pointer' }}
@@ -182,7 +182,7 @@ function Order({ items, correct_order, explanation, instruction, isUkrainian: ba
             {explanation && (
               <p className={styles.explanation} data-activity="order-explanation"><Spoken text={explanation} /></p>
             )}
-            {conversation && isCorrect && <div><WholeConversation {...conversation} /></div>}
+            {conversation && isCorrect && <div><WholeConversation {...conversation} isUkrainian={isUkrainian} /></div>}
             {sounds && <AnswerSound sounds={correct_order.map((index) => ({ url: sounds[items[index]], text: items[index] }))} />}
           </div>
         )}

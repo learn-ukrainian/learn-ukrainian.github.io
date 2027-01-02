@@ -50,13 +50,18 @@ export interface SayWordProps {
    * @ukrainianText false
    */
   waiting?: boolean;
+  /**
+   * @schemaDescription UI language flag for Ukrainian accessible labels.
+   * @ukrainianText false
+   */
+  isUkrainian?: boolean;
 }
 
 /**
  * A word that is its own play button. Without hydration it is plain HTML:
  * the page's script then plays every `[data-say]` button.
  */
-export default function SayWord({ url, text, mark, label, inline, italic, waiting }: SayWordProps) {
+export default function SayWord({ url, text, mark, label, inline, italic, waiting, isUkrainian }: SayWordProps) {
   const [state, setState] = useState<ClipPlaybackState>('idle');
   const at = text && mark ? text.indexOf(mark) : -1;
   // The mark of a small button comes from lesson.css, so a sentence with buttons still reads as its own text.
@@ -78,7 +83,7 @@ export default function SayWord({ url, text, mark, label, inline, italic, waitin
       data-say={url}
       data-state={state}
       data-inline={inline ? '' : undefined}
-      aria-label={text ? undefined : `Play ${label ?? 'the recording'}`}
+      aria-label={text ? undefined : (isUkrainian ? `Послухати ${label ?? 'запис'}` : `Play ${label ?? 'the recording'}`)}
       onClick={() => { playSound(url, setState); }}
     >
       {content}
@@ -86,8 +91,12 @@ export default function SayWord({ url, text, mark, label, inline, italic, waitin
   );
 }
 
+export interface WholeConversationProps extends ItemSound {
+  isUkrainian?: boolean;
+}
+
 /** One recording of a whole conversation. A second press stops it, and so does any other recording on the page. */
-export function WholeConversation({ url }: ItemSound) {
+export function WholeConversation({ url, isUkrainian }: WholeConversationProps) {
   const [state, setState] = useState<ClipPlaybackState>('idle');
   const started = useRef<number | null>(null);
   /** Stops this recording, never one that another button has started since. */
@@ -107,7 +116,7 @@ export function WholeConversation({ url }: ItemSound) {
       }}
     >
       <span className={styles.icon} aria-hidden="true" />
-      <span className={styles.text}>Play the conversation</span>
+      <span className={styles.text}>{isUkrainian ? 'Послухати діалог' : 'Play the conversation'}</span>
     </button>
   );
 }
