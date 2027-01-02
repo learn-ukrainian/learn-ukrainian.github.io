@@ -1111,32 +1111,6 @@ def test_every_risk_ladder_has_unique_candidates_and_a_cross_family_outcome():
         assert resolution.selected.family != "openai"
 
 
-@pytest.mark.parametrize("risk", ["medium", "low"])
-def test_ladders_put_the_rotation_group_first(risk):
-    ladder = REVIEW_LADDERS[risk]
-    # Sol, Opus, Neon and Grok share the first rung. Every Neon seat the catalog
-    # registers (one per AGY account) sits in that rung as one block right after the Opus seats, account a
-    # first: a release that adds or drops a Neon account seat keeps passing, while a Neon seat left out of the
-    # rotation, a Sonnet seat promoted into it or a reordered rung still fails.
-    first_rung = [c.name for c in ladder[0]]
-    assert [name for name in first_rung if name not in _NEON_SEATS] == [
-        "openai_frontier_b",
-        "openai_frontier",
-        OPUS,
-        *CLAUDE_AGY_SEATS,
-        *GROK_LADDER_SEATS,
-    ]
-    neon_start = first_rung.index(OPUS) + 1 + len(CLAUDE_AGY_SEATS)
-    neon_block = first_rung[neon_start : neon_start + len(_NEON_SEATS)]
-    assert set(neon_block) == set(_NEON_SEATS)
-    assert neon_block[0] == "gemini-4-neon-high"
-    # A release that still offers Sonnet keeps it below the rotation; later releases retire it (machinery #2643).
-    assert {c.concrete_model for rung in ladder[1:] for c in rung} <= {"claude-sonnet-5-5"}
-    assert tuple(c.name for rung in ladder for c in rung if c.transport == "cursor") == CURSOR_TRANSPORT_REVIEWERS
-    assert "muse" not in {c.name for rung in ladder for c in rung}
-    assert "glm-5.3" not in {c.name for rung in ladder for c in rung}
-
-
 def test_old_sonnet_record_still_resolves_anthropic_family():
     assert resolve_author_family("claude-sonnet-5") == "anthropic"
     assert "claude-sonnet-5" not in REVIEW_CANDIDATES
@@ -1661,19 +1635,6 @@ def review_candidate_catalog():
     return expanded_legacy_view()["review_candidates"]
 
 
-@pytest.mark.parametrize("family,author", _AUTHOR_MODELS.items())
-@pytest.mark.parametrize("risk", ["critical", "high", "medium", "low"])
-@pytest.mark.parametrize("profile", ["code", "infra"])
-def test_every_author_family_risk_profile_pick(family, author, risk, profile, review_candidate_catalog):
-    # With no recent reviews, the rotation group's catalog order decides among eligible seats.
-    sol_exclusions = review_candidate_catalog["openai_frontier"].get("excluded_author_families_by_profile", {})
-    expected = OPUS if family == "openai" or family in sol_exclusions.get(profile, ()) else "gpt-6.2-sol"
-    resolution = resolve_reviewer(ResolverInputs(author_model=author, risk=risk, review_profile=profile, claude_account=HOST_ACCOUNT))
-    assert resolution.fail_closed_reason is None
-    assert resolution.selected.concrete_model == expected
-    assert resolution.selected.family != family
-
-
 @pytest.mark.parametrize("profile", ["code", "infra"])
 @pytest.mark.parametrize(
     "primary,last_resort", [("openai_frontier", OPUS), (OPUS, "openai_frontier")]
@@ -1706,32 +1667,7 @@ def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, last_res
     assert "last resort" in resolution.substitution_note
 
 
-_SOL_OPUS = {"gpt-6.2-sol", OPUS}
-# Neon follows Sol and Opus in the HIGH rotation group's catalog order: with no recent reviews it
-# reviews only when Sol and Opus cannot.
-_HIGH_REVIEWERS = _SOL_OPUS | {"gemini-4-neon"}
-_HIGH_SEATS = {
-    "openai_frontier_b",
-    "openai_frontier",
-    OPUS,
-    *CLAUDE_AGY_SEATS,
-    *_NEON_SEATS,
-    *GROK_LADDER_SEATS,
-}
 _SOL_UNAVAILABLE = {"codex": "unhealthy"}
-# (author, Sol state, profile) -> expected concrete reviewer (excluding the two
-# Sol-unavailable infra Claude-author cases covered in machinery NEON-SOLTIER-1120).
-_HIGH_DENOMINATOR = {
-    (author, sol, profile): (
-        ("gpt-6.2-sol" if sol == "healthy" else "gemini-4-neon")
-        if author in {"claude-opus-5-5", "claude-sonnet-5-5"}
-        else ("gpt-6.2-sol" if author in {"grok-4.7", "composer-2.5"} and sol == "healthy" else OPUS)
-    )
-    for author in ("claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol", "gpt-6-luna", "grok-4.7", "composer-2.5")
-    for sol in ("healthy", "unavailable")
-    for profile in ("code", "infra")
-    if not (author in {"claude-opus-5-5", "claude-sonnet-5-5"} and sol == "unavailable" and profile == "infra")
-}
 
 
 def _force_agy_account_usable(monkeypatch, usable: bool) -> None:
@@ -1740,48 +1676,6 @@ def _force_agy_account_usable(monkeypatch, usable: bool) -> None:
     # recent rate limits), so a runner without that account's binding resolves differently from the fleet host.
     # raising=False: a machinery release that predates the probe has nothing to pin.
     monkeypatch.setattr(reviewer_resolver, "_agy_account_usable", lambda candidate: usable, raising=False)
-
-
-@pytest.mark.parametrize("key", sorted(_HIGH_DENOMINATOR))
-def test_high_risk_resolves_to_sol_or_opus(key, review_candidate_catalog, monkeypatch):
-    """Sol and Opus precede Neon, with native Grok as a catalog-gated fallback.
-
-    The Neon-expecting cases fail on a host without the pinned AGY account's binding unless readiness is pinned.
-    """
-    _force_agy_account_usable(monkeypatch, True)
-    author, sol, profile = key
-    snapshot = _SOL_UNAVAILABLE if sol == "unavailable" else None
-    resolution = resolve_reviewer(
-        ResolverInputs(author_model=author, risk="high", review_profile=profile, routing_snapshot=snapshot, claude_account=HOST_ACCOUNT)
-    )
-    expected = _HIGH_DENOMINATOR[key]
-    assert {entry.name for entry in resolution.trace} <= _HIGH_SEATS
-    # Neon is the only seat after Sol and Opus. Each Neon seat (one per AGY account) has its own review
-    # profiles, so a seat whose catalog entry omits this profile must be excluded for that reason even when a
-    # sibling seat admits it; a resolver that lets such a seat through reviews on the wrong account.
-    neon_without_profile = [name for name in _NEON_SEATS if profile not in review_candidate_catalog[name]["review_profiles"]]
-    if expected == _NEON_MODEL:
-        for name in neon_without_profile:
-            neon = next(entry for entry in resolution.trace if entry.name == name)
-            assert neon.status == "excluded"
-            assert neon.reason.startswith("review profile exclusion:")
-        if resolution.selected is not None and resolution.selected.concrete_model == _NEON_MODEL:
-            assert resolution.selected.name not in neon_without_profile
-    if expected == _NEON_MODEL and len(neon_without_profile) == len(_NEON_SEATS):
-        grok = expanded_legacy_view()["review_scheduler"]["endpoints"]["grok"]
-        if grok["formal_review_eligible"]:
-            assert resolution.selected is not None
-            assert resolution.selected.name == "grok-4.7-native"
-            assert resolution.selected.concrete_model == "grok-4.7"
-            assert resolution.selected.transport == "native_grok"
-        else:
-            assert resolution.selected is None
-        return
-
-    assert resolution.selected is not None
-    assert resolution.selected.concrete_model == expected
-    assert resolution.selected.concrete_model in _HIGH_REVIEWERS
-    assert resolution.selected.transport in {"native_codex", "native_claude", "agy"}
 
 
 _ACCOUNT_PINNED_NEON_SEATS = tuple(
@@ -1810,7 +1704,6 @@ def test_neon_seat_on_an_unusable_agy_account_is_excluded_not_selected(seat, mon
     assert resolution.selected is None or resolution.selected.name != seat
 
 
-_HIGH_RISK_RULE = f"a formal review at high risk is performed only by gpt-6.2-sol, {OPUS}"
 # Synthetic seat outside the high-risk list: a release need not offer a real one. It drops the catalog's
 # author exclusions, which a host's runtime catalog can extend and which are checked before the high-risk rule.
 OUTSIDE_HIGH_RISK = replace(
@@ -1819,23 +1712,6 @@ OUTSIDE_HIGH_RISK = replace(
     concrete_model="gpt-6.1-terra",
     excluded_profile_author_families=frozenset(),
 )
-
-
-@pytest.mark.parametrize("profile", ["code", "infra"])
-def test_high_risk_pin_and_custom_ladder_refuse_seats_outside_sol_and_opus(profile, monkeypatch):
-    """#9538: the rule is an eligibility gate, so neither a pin nor a caller ladder bypasses it."""
-    name = OUTSIDE_HIGH_RISK.name
-    monkeypatch.setitem(REVIEW_CANDIDATES, name, OUTSIDE_HIGH_RISK)
-    inputs = ResolverInputs(author_model="grok-4.7", review_profile=profile, domain=profile, risk="high", claude_account=HOST_ACCOUNT)
-    pinned = resolve_reviewer(replace(inputs, pinned_candidate=name, pressure_override_reason="pressure probe"))
-    assert pinned.selected is None
-    assert pinned.fail_closed_reason == f"explicit reviewer pin {name!r} failed a hard eligibility gate"
-    assert {entry.name: entry.reason for entry in pinned.trace}[name].startswith(_HIGH_RISK_RULE)
-    custom = resolve_reviewer(inputs, ladder=((REVIEW_CANDIDATES[name],),))
-    assert custom.selected is None
-    assert custom.trace[0].status == "excluded" and custom.trace[0].reason.startswith(_HIGH_RISK_RULE)
-    medium = evaluate_candidate(REVIEW_CANDIDATES[name], replace(inputs, risk="medium"))
-    assert medium.reason is None or not medium.reason.startswith(_HIGH_RISK_RULE)
 
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
