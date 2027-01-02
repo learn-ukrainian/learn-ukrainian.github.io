@@ -50,6 +50,14 @@ Compare groups at a similar vocabulary and teaching stage against the available 
 
 For both, require a fresh application before showing a solution. Include a plausible wrong turn, an explanation of what went wrong, a second attempt on changed material and a way to check it. A correct guess or a retry with the answer still visible gives insufficient evidence. Test the help path even if the first response was right.
 
-Inspect headings, examples, captions, audio, transcript, instructions, visible and accessible control names, empty states, wrong choices, hints, answer reveals, retries and final summaries. For instance, [FillIn](../../../site/src/components/FillIn.tsx#L188-L193) chooses labels according to the language setting. Check the rendered result for each route. If a control sends the learner back into English, identify it for repair before claiming full immersion.
+Inspect headings, examples, captions, audio, transcript, instructions, visible and accessible control names, empty states, wrong choices, hints, answer reveals, retries and final summaries. Compare with the instructional inventory in `language-of-learning.md` and the component audit in `media-and-components.md` on [the teaching draft](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/15339). Check each actual route before using it as evidence of immersion.
+
+Three places to test first on the current site are particularly easy to miss.
+
+- [FillIn](../../../site/src/components/FillIn.tsx#L188-L194) can show Ukrainian feedback and still select an English empty-choice label outside A1. Check what a screen reader announces as well as what is visible.
+- [MatchUpAloud](../../../site/src/components/MatchUpAloud.tsx) passes a fixed English setting to the matching task and its help. [Cloze](../../../packages/activity-kit/src/components/Cloze.tsx#L264-L295) depends on the language flag it receives. Test the help path in both.
+- [StressWords](../../../site/src/components/StressWords.tsx#L9-L60) has English feedback and five ordinal labels. Test a word stressed on the sixth vowel as well as a long word stressed earlier. The limit concerns the position of the stress.
+
+If a control sends the learner back into English, identify it for repair before claiming full immersion.
 
 The first trial can test whether the writing works under stated assumptions. Only the completed preceding sequence and fresh learner attempts can establish whether the transition actually works. Trace a failed step back to the earliest missing prerequisite, teach it there and try again with different material.
