@@ -80,8 +80,8 @@ in silence.
 - **Tatoeba has no register row.** Both adapters withhold its sentences. An A1 card whose only example is from
   Tatoeba is refused until the register owner adds a row.
 - **Learner books in shared cards.** `a1_v9/shared_card.py` files them under `textbooks`, which has dataset scope,
-  while the register lists them as `ulp_private`, which has none. University books (`uni-*`) likewise have a row of
-  their own, `textbooks_university`, without dataset scope. `admit` withholds a `textbooks` assertion that names
+  while the register lists them as `ulp_private`, which has none. University books (`uni-*`) and
+  `pohribnyi_1992` likewise have rows of their own without dataset scope. `admit` withholds a `textbooks` assertion that names
   such a book in its locator, record key or passage, with the reason `misattributed_source`. One that names no book cannot be recognised. The converter itself
   is a separate follow-up.
 - **The label needs the companion.** If a card calls a gloss an extract and the companion does not name it either,

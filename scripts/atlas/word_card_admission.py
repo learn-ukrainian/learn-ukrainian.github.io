@@ -22,7 +22,7 @@ _HISTORICAL_SOURCE_ID = "".join(("sum", "11"))
 # It is not a permissions-register source.
 _READ_LOG_INPUT_KEY = "consumed"
 # These books share the textbooks table, but have register rows and scopes of their own, or none.
-_RESTRICTED_BOOK = re.compile(r"(?:^|[\s:/])(?:ulp-\d|anna-ohoiko-|owned-|private-|uni-)")
+_RESTRICTED_BOOK = re.compile(r"(?:^|[\s:/])(?:ulp-\d|anna-ohoiko-|owned-|private-|uni-|pohribnyi-)")
 
 
 class AdmissionRefusal(ValueError):
@@ -200,7 +200,7 @@ def _origin(a: dict, card: dict, entry: dict | None, inventory: dict, destinatio
                     and inventory[key][1]["subject"] == subject
                     and foundation.nonempty(inventory[key][1]["value"])
                     and inventory[key][1]["producer"]["kind"] == "source_extract"]
-        if (len(meanings) != 1 or subject["kind"] != "sense"
+        if (a["source_id"] != "course_authored" or len(meanings) != 1 or subject["kind"] != "sense"
                 or not any(s["sense_id"] == subject["id"] and s["state"] == "active" for s in card["senses"])
                 or review["status"] != "reviewed" or destination not in review.get("approved_for", [])
                 or not review.get("record", "").strip() or not review.get("lane", "").strip()):

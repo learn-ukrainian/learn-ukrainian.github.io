@@ -370,6 +370,7 @@ def test_idioms_of_a_withdrawn_dictionary_leave_the_cards_and_the_count(
         ("sources: [", "permissions_register_unreadable"),
         ("sources: []", "permissions_register_malformed"),
         ("sources: [{id: ulif, appears_in: website}]", "permissions_register_malformed"),
+        ("sources: [{id: [ulif], appears_in: [site]}]", "permissions_register_malformed"),
         (
             "sources: [{id: ulif, appears_in: [site]}, {id: ulif, appears_in: [internal]}]",
             "permissions_register_malformed",
@@ -416,6 +417,14 @@ def test_a_gloss_without_its_companion_is_withheld(shared: Shared) -> None:
     assert set(shared.release("dataset")) == {"spelling", "textbook", "meaning_b"}
 
 
+def test_a_gloss_that_cites_a_dictionary_is_withheld(shared: Shared) -> None:
+    """Defect class: a model gloss with a sound derivation record goes out under the citation of a dictionary."""
+    gloss = shared.named["gloss_b"]
+    gloss["source_id"] = gloss["licence_ref"]["register_source_id"] = "ulif"
+    shared.derivations["entries"][2] = derivation(shared.named["meaning_b"], gloss, "model")
+    assert set(shared.release("dataset")) == {"spelling", "textbook", "meaning_b"}
+
+
 @pytest.mark.parametrize("source", ["ulif", "course_authored"])
 def test_a_gloss_relabelled_as_an_extract_is_refused(shared: Shared, source: str) -> None:
     """Defect class: a producer label alone turns a model gloss into an attested dictionary quotation."""
@@ -436,8 +445,9 @@ BOOK = "anna-ohoiko-1000-words-2nd-ed"
         {"value": {"text": "open example", "passage": {"table": "textbooks", "source_file": "ulp-1-00-lesson-notes"}}},
         {"value": {"text": "open example", "passage": {"table": "textbooks", "chunk_id": f"{BOOK}_s0001"}}},
         {"value": {"text": "open example", "passage": {"table": "textbooks", "source_file": "uni-ukrmova-2020"}}},
+        {"source_record_key": "textbooks:pohribnyi-ukrainska-literaturna-vymova-1992_s0001"},
     ],
-    ids=["locator", "record_key", "source_file", "chunk_id", "university"],
+    ids=["locator", "record_key", "source_file", "chunk_id", "university", "internal_only"],
 )
 def test_an_older_card_cannot_pass_a_restricted_book_off_as_a_school_textbook(
     shared: Shared, stale: dict[str, Any]

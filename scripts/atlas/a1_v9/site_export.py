@@ -196,8 +196,8 @@ def site_source_ids(register_path: Path) -> frozenset[str]:
         raise Refusal("permissions_register_unreadable") from error
     require(
         scopes
-        and len({source_id for source_id, _ in scopes}) == len(scopes)
-        and all(_nonempty_str(source_id) and isinstance(scope, list) for source_id, scope in scopes),
+        and all(_nonempty_str(source_id) and isinstance(scope, list) for source_id, scope in scopes)
+        and len({source_id for source_id, _ in scopes}) == len(scopes),
         "permissions_register_malformed",
     )
     return frozenset(source_id for source_id, scope in scopes if "site" in scope)
