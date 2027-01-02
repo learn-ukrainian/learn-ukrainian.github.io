@@ -27,6 +27,7 @@ RELEASE_PARENT = Path(str(files(MACHINERY))).parent
 
 @pytest.fixture(autouse=True)
 def isolated_live_snapshot(monkeypatch):
+    monkeypatch.delenv("LU_PLACED_WORKTREE", raising=False)
     monkeypatch.setattr("lu_machinery.fleet.credit_lane.read_routing_budget", lambda **_: None)
 
 
@@ -190,15 +191,21 @@ def test_git_and_cli_classify_both_rename_names_and_deletions(repo, capsys, oper
     assert main(["--state-file", str(state), *resolve_args]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["resolved_risk"] == "critical"
-    # The release's native Claude authority seat, whichever Claude model it names (#14203).
-    from lu_machinery.review.reviewer_resolver import REVIEW_CANDIDATES
+    # The installed release's first eligible critical-risk seat outside the OpenAI author family
+    # (0.1.197 puts native Claude first; machinery #4349 puts Neon first).
+    from lu_machinery.review.reviewer_resolver import REVIEW_LADDERS
 
-    assert payload["selected"]["concrete_model"] == next(
-        candidate.concrete_model
-        for candidate in REVIEW_CANDIDATES.values()
-        if candidate.family == "anthropic" and candidate.quality_tier == "frontier_authority"
-        and candidate.transport == "native_claude"
+    expected_reviewer = next(
+        candidate
+        for rung in REVIEW_LADDERS["critical"]
+        for candidate in rung
+        if candidate.formal_review_eligible
+        and candidate.family != "openai"
+        and "critical_review" in candidate.model_roles
     )
+    assert payload["selected"]["concrete_model"] == expected_reviewer.concrete_model
+    assert payload["selected"]["family"] == expected_reviewer.family
+    assert payload["selected"]["quality_tier"] == expected_reviewer.quality_tier
 
 
 def test_git_collection_failure_is_a_refusal(repo):
