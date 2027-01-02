@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from scripts.atlas.a1_v9 import site_export
+from scripts.atlas.a1_v9 import sense_identity, site_export
 from scripts.atlas.a1_v9.paradigm import StressContext
 from scripts.atlas.a1_v9.sources import Refusal, text_sha256
 from tests.atlas.test_a1_v9_exemplar_rebuild import _valid_word_card_v3
@@ -145,6 +145,9 @@ def _metro() -> dict[str, Any]:
         "або по спеціально відведених ділянках вулиці."
     )
     record["senses"][0]["definition"] = "Те саме, що метрополіте́н."
+    record["senses"][0]["lasting"]["definition_sha256"] = text_sha256(
+        sense_identity.normal(record["senses"][0]["definition"])
+    )
     record["senses"][0]["cross_reference"] = {
         "status": "resolved",
         "choice": "only",
@@ -501,3 +504,305 @@ def test_the_kind_of_a_name_is_shown_as_its_sources_print_it(note: str, shown: s
         broken = {**record, "name_kind": {**record["name_kind"], **change}}
         with pytest.raises(Refusal, match=code):
             site_export.validate_finished_card_sources(broken)
+
+
+def _sense(
+    sense_id: str,
+    number: int | str,
+    definition: str,
+    locator: str,
+    *,
+    ws: str | None = None,
+    reason: str | None = None,
+    parent: str | None = None,
+    qualifier: str = "",
+    partner_ref: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    item: dict[str, Any] = {
+        "sense_id": sense_id,
+        "number": number,
+        "qualifier": qualifier,
+        "definition": definition,
+        "definition_locator": locator,
+        "lasting": {
+            "sense_id": ws,
+            "reason": reason,
+            "parent_sense_id": parent,
+            "locator": locator,
+            "definition_sha256": text_sha256(sense_identity.normal(definition)),
+        },
+    }
+    if partner_ref is not None:
+        item["partner_ref"] = partner_ref
+    return item
+
+
+def _with_attached_senses(senses: list[dict[str, Any]], *, chosen: str) -> dict[str, Any]:
+    record = _valid_word_card_v3()
+    record["senses"] = senses
+    record["views"]["a1"]["sense_id"] = chosen
+    record["examples"][0]["sense_id"] = chosen
+    return record
+
+
+def test_canonical_sense_ids_survive_when_local_dictionary_numbering_shifts() -> None:
+    """Defect class: when a new dictionary snapshot inserts a sense and shifts local numbering (s1 -> s2,
+    s1.1 -> s2.1, s2 -> s3), exported senses or admitted examples lose or reassign their durable ws_ IDs."""
+    primary_def = "Сприймати очима, спостерігати."
+    sub_def = "Зустрічати кого-небудь; мати особисту зустріч із кимсь."
+    second_def = "Добре розуміти, усвідомлювати."
+    inserted_def = "Сприймати зором."
+
+    snap1 = _with_attached_senses(
+        [
+            {
+                "sense_id": "s1",
+                "number": 1,
+                "qualifier": "кого, що.",
+                "definition": primary_def,
+                "definition_locator": "sum20_mirror_articles:5703 [100:130]",
+            },
+            {
+                "sense_id": "s1.1",
+                "number": "1.1",
+                "qualifier": "",
+                "definition": sub_def,
+                "definition_locator": "sum20_mirror_articles:5703 [200:255]",
+            },
+            {
+                "sense_id": "s2",
+                "number": 2,
+                "qualifier": "",
+                "definition": second_def,
+                "definition_locator": "sum20_mirror_articles:5703 [300:330]",
+            },
+        ],
+        chosen="s1",
+    )
+    minted_ids = iter(["ws_aaaaaaaaaaa1", "ws_aaaaaaaaaaa2", "ws_aaaaaaaaaaa3"])
+    registry = sense_identity.update(sense_identity.empty(), [snap1], choose=lambda: next(minted_ids))
+    sense_identity.attach(registry, snap1)
+    card1 = site_export.project_site_card(snap1, decision_file_sha256="0" * 64)
+
+    # Snapshot 2 inserts a new meaning at #1, shifting local display numbering: s1 -> s2, s1.1 -> s2.1, s2 -> s3.
+    snap2 = _with_attached_senses(
+        [
+            {
+                "sense_id": "s1",
+                "number": 1,
+                "qualifier": "",
+                "definition": inserted_def,
+                "definition_locator": "sum20_mirror_articles:5703 [35:51]",
+            },
+            {
+                "sense_id": "s2",
+                "number": 2,
+                "qualifier": "кого, що.",
+                "definition": primary_def,
+                "definition_locator": "sum20_mirror_articles:5703 [458:488]",
+            },
+            {
+                "sense_id": "s2.1",
+                "number": "2.1",
+                "qualifier": "",
+                "definition": sub_def,
+                "definition_locator": "sum20_mirror_articles:5703 [727:782]",
+            },
+            {
+                "sense_id": "s3",
+                "number": 3,
+                "qualifier": "",
+                "definition": second_def,
+                "definition_locator": "sum20_mirror_articles:5703 [1277:1307]",
+            },
+        ],
+        chosen="s2",
+    )
+    sense_identity.attach(registry, snap2)
+    card2 = site_export.project_site_card(snap2, decision_file_sha256="0" * 64)
+
+    assert (card1["meaning"]["sense_id"], card2["meaning"]["sense_id"]) == ("s1", "s2")
+    assert card1["meaning"]["canonical_sense_id"] == card2["meaning"]["canonical_sense_id"] == "ws_aaaaaaaaaaa1"
+    assert card2["meaning"]["sense_identity"] == {
+        "sense_id": "ws_aaaaaaaaaaa1",
+        "reason": None,
+        "parent_sense_id": None,
+        "article": {
+            "table": "sum20_mirror_articles",
+            "id": 5703,
+            "sha256": snap2["identity"]["dictionary"]["sha256"],
+        },
+        "partition": "article",
+        "locator": "sum20_mirror_articles:5703 [458:488]",
+        "definition_sha256": text_sha256(sense_identity.normal(primary_def)),
+    }
+    assert (card1["examples"][0]["sense_id"], card2["examples"][0]["sense_id"]) == ("s1", "s2")
+    assert card1["examples"][0]["canonical_sense_id"] == card2["examples"][0]["canonical_sense_id"] == "ws_aaaaaaaaaaa1"
+    assert card2["examples"][0]["sense_identity"] == card2["meaning"]["sense_identity"]
+
+    other1 = {s["sense_id"]: s for s in card1["meaning"]["other_senses"]}
+    other2 = {s["sense_id"]: s for s in card2["meaning"]["other_senses"]}
+    assert other1["s1.1"]["canonical_sense_id"] == other2["s2.1"]["canonical_sense_id"] == "ws_aaaaaaaaaaa2"
+    assert other2["s2.1"]["sense_identity"]["parent_sense_id"] == "ws_aaaaaaaaaaa1"
+    assert other1["s2"]["canonical_sense_id"] == other2["s3"]["canonical_sense_id"] == "ws_aaaaaaaaaaa3"
+    # The newly inserted meaning has not been allocated yet: explicitly reported as unresolved, never guessed.
+    assert other2["s1"]["canonical_sense_id"] is None
+    assert other2["s1"]["sense_identity"]["reason"] == "not_allocated"
+    assert other2["s1"]["sense_identity"]["locator"] == "sum20_mirror_articles:5703 [35:51]"
+
+
+def test_partner_ref_sense_retains_its_own_article_and_partition_provenance() -> None:
+    """Defect class: a «Док. до X» sense read from a partner verb's article loses its partner article/partition
+    in exported sense_identity provenance."""
+    partner_sha = "a" * 64
+    partner_ref = {
+        "target": "бачити",
+        "target_source": "sum20_articles",
+        "target_id": 9102,
+        "target_sha256": partner_sha,
+        "target_partition": "homonym:2",
+    }
+    record = _with_attached_senses(
+        [
+            _sense(
+                "s1",
+                1,
+                "Сприймати очима, спостерігати.",
+                "sum20_articles:9102 [12:42]",
+                ws="ws_bbbbbbbbbbb1",
+                partner_ref=partner_ref,
+            )
+        ],
+        chosen="s1",
+    )
+    card = site_export.project_site_card(record, decision_file_sha256="0" * 64)
+    ident = card["meaning"]["sense_identity"]
+    assert ident["sense_id"] == "ws_bbbbbbbbbbb1"
+    assert ident["article"] == {"table": "sum20_articles", "id": 9102, "sha256": partner_sha}
+    assert ident["partition"] == "homonym:2"
+    assert card["examples"][0]["sense_identity"] == ident
+
+
+def test_unresolved_primary_sense_exports_explicit_reason_to_meaning_and_examples() -> None:
+    """Defect class: an unresolved primary sense drops its explicit reason, fabricates a ws_ ID, or fails to
+    propagate its unresolved state to admitted examples."""
+    record = _with_attached_senses(
+        [
+            _sense(
+                "s2",
+                2,
+                "Сприймати очима, спостерігати.",
+                "sum20_mirror_articles:5703 [458:488]",
+                ws=None,
+                reason="another_homonym",
+            )
+        ],
+        chosen="s2",
+    )
+    card = site_export.project_site_card(record, decision_file_sha256="0" * 64)
+    assert card["meaning"]["sense_id"] == "s2"
+    assert card["meaning"]["canonical_sense_id"] is None
+    assert card["meaning"]["sense_identity"]["reason"] == "another_homonym"
+    assert card["meaning"]["sense_identity"]["article"]["id"] == 5703
+    assert card["examples"][0]["canonical_sense_id"] is None
+    assert card["examples"][0]["sense_identity"]["reason"] == "another_homonym"
+
+
+@pytest.mark.parametrize(
+    ("mutate", "expected_code"),
+    [
+        (lambda r: r["senses"][0].pop("lasting"), "sense_identity_missing"),
+        (lambda r: r["senses"][0]["lasting"].update(sense_id="s2", reason=None), "sense_identity_invalid"),
+        (
+            lambda r: r["senses"][0]["lasting"].update(sense_id="ws_5v0mwxs1yer7", reason="not_allocated"),
+            "sense_identity_invalid",
+        ),
+        (lambda r: r["senses"][0]["lasting"].update(sense_id=None, reason=None), "sense_identity_invalid"),
+        (lambda r: r["senses"][0]["lasting"].update(sense_id=None, reason="   "), "sense_identity_invalid"),
+        (lambda r: r["senses"][0]["lasting"].update(parent_sense_id="s1"), "sense_identity_invalid"),
+        (lambda r: r["senses"][0]["lasting"].update(parent_sense_id="ws_5v0mwxs1yer7"), "sense_identity_invalid"),
+        (
+            lambda r: r["senses"][0]["lasting"].update(
+                sense_id=None, reason="not_allocated", parent_sense_id="ws_17wpc2ke7e00"
+            ),
+            "sense_identity_invalid",
+        ),
+        (
+            lambda r: r["senses"][0]["lasting"].update(locator="sum20_mirror_articles:5703 [0:10]"),
+            "sense_identity_mismatch",
+        ),
+        (
+            lambda r: (
+                r["senses"][0].update(definition_locator="sum20_mirror_articles:9999 [10:40]"),
+                r["senses"][0]["lasting"].update(locator="sum20_mirror_articles:9999 [10:40]"),
+            ),
+            "sense_identity_mismatch",
+        ),
+        (lambda r: r["senses"][0]["lasting"].update(definition_sha256="0" * 64), "sense_identity_mismatch"),
+        (
+            lambda r: r["senses"].append(
+                {
+                    "sense_id": "s3",
+                    "number": 3,
+                    "definition": "Добре розуміти.",
+                    "definition_locator": "sum20_mirror_articles:5703 [1277:1292]",
+                }
+            ),
+            "sense_identity_missing",
+        ),
+        (
+            lambda r: r["senses"].append(
+                _sense(
+                    "s3",
+                    3,
+                    "Добре розуміти.",
+                    "sum20_mirror_articles:5703 [1277:1292]",
+                    ws="ws_5v0mwxs1yer7",
+                )
+            ),
+            "sense_identity_duplicate",
+        ),
+        (
+            lambda r: r["senses"][0].update(
+                partner_ref={"target_source": "sum11", "target_id": 1, "target_sha256": "a" * 64}
+            ),
+            "sense_identity_article_missing",
+        ),
+        (
+            lambda r: r["examples"][0].update(canonical_sense_id="ws_17wpc2ke7e00"),
+            "example_sense_identity_mismatch",
+        ),
+        (
+            lambda r: r["examples"][0].update(lasting={"sense_id": "ws_17wpc2ke7e00"}),
+            "example_sense_identity_mismatch",
+        ),
+    ],
+    ids=[
+        "missing_lasting",
+        "local_id_as_ws",
+        "both_ws_and_reason",
+        "neither_ws_nor_reason",
+        "blank_reason",
+        "bad_parent_id",
+        "self_parent_id",
+        "parent_when_unresolved",
+        "locator_mismatch",
+        "locator_wrong_article",
+        "definition_hash_mismatch",
+        "secondary_sense_missing_lasting",
+        "duplicate_ws_across_senses",
+        "bad_partner_ref",
+        "example_canonical_sense_id_mismatch",
+        "example_lasting_mismatch",
+    ],
+)
+def test_corrupted_or_mismatched_sense_identity_is_refused_fail_closed(
+    mutate: Callable[[dict[str, Any]], Any], expected_code: str
+) -> None:
+    """Defect class: a card with missing, forged, duplicated, or mismatched sense identity metadata
+    escapes fail-closed validation during site export."""
+    record = _valid_word_card_v3()
+    site_export.validate_finished_card_sources(record)
+    mutate(record)
+    with pytest.raises(Refusal, match=expected_code):
+        site_export.validate_finished_card_sources(record)

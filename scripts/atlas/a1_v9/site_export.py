@@ -24,6 +24,7 @@ from lu_machinery.common.scratch import ensure_scratch_root
 
 from scripts.curriculum.evidence.lock import atomic_write
 
+from . import sense_identity
 from .build import build_course, named_references
 from .decisions import DECISIONS_DIR, load_decisions
 from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, WORD, _words, attribution, display_text
@@ -240,7 +241,99 @@ def _valid_name_kind(kind: dict[str, Any], citation: list[Any], ulif_entries: li
     )
 
 
+def _sense_article_and_partition(sense: dict[str, Any], dictionary: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """Return `(article, partition)` for one sense: its partner article for «Док. до X», else the card's own."""
+    pref = sense.get("partner_ref")
+    if pref is not None:
+        require(isinstance(pref, dict), "sense_identity_article_missing")
+        assert isinstance(pref, dict)
+        source = pref.get("target_source")
+        entry_id = pref.get("target_id")
+        sha256 = pref.get("target_sha256")
+        partition = str(pref.get("target_partition") or "article")
+        require(
+            isinstance(source, str)
+            and source in ALLOWED_DICTIONARY_SOURCES
+            and source in SOURCE_NAMES
+            and isinstance(entry_id, int)
+            and not isinstance(entry_id, bool)
+            and entry_id > 0
+            and _nonempty_str(sha256),
+            "sense_identity_article_missing",
+        )
+        assert isinstance(entry_id, int)
+        return {"table": str(source), "id": entry_id, "sha256": str(sha256)}, partition
+    return (
+        {
+            "table": str(dictionary["source"]),
+            "id": int(dictionary["id"]),
+            "sha256": str(dictionary["sha256"]),
+        },
+        str(dictionary.get("partition") or "article"),
+    )
+
+
+def _validate_sense_identity(sense: dict[str, Any], dictionary: dict[str, Any], seen_ws: set[str]) -> str | None:
+    """Fail closed unless a sense carries a valid `lasting` ws_ identity or explicit unresolved reason."""
+    require(_nonempty_str(sense.get("definition")), "meaning_sense_missing")
+    require(_nonempty_str(sense.get("definition_locator")), "meaning_locator_missing")
+    article, _partition = _sense_article_and_partition(sense, dictionary)
+    lasting = sense.get("lasting")
+    require(isinstance(lasting, dict), "sense_identity_missing")
+    assert isinstance(lasting, dict)
+    require("sense_id" in lasting and "reason" in lasting, "sense_identity_invalid")
+    ws = lasting["sense_id"]
+    reason = lasting["reason"]
+    if ws is not None:
+        require(
+            isinstance(ws, str) and bool(sense_identity.SENSE_ID.fullmatch(ws)) and reason is None,
+            "sense_identity_invalid",
+        )
+        assert isinstance(ws, str)
+        require(ws not in seen_ws, "sense_identity_duplicate")
+        seen_ws.add(ws)
+    else:
+        require(_nonempty_str(reason), "sense_identity_invalid")
+    parent = lasting.get("parent_sense_id")
+    if parent is not None:
+        require(
+            ws is not None
+            and isinstance(parent, str)
+            and bool(sense_identity.SENSE_ID.fullmatch(parent))
+            and parent != ws,
+            "sense_identity_invalid",
+        )
+    locator = lasting.get("locator")
+    def_sha = lasting.get("definition_sha256")
+    expected_prefix = f"{article['table']}:{article['id']} ["
+    require(
+        _nonempty_str(locator)
+        and locator == sense["definition_locator"]
+        and str(locator).startswith(expected_prefix)
+        and _nonempty_str(def_sha)
+        and def_sha == text_sha256(sense_identity.normal(sense["definition"])),
+        "sense_identity_mismatch",
+    )
+    return ws if isinstance(ws, str) else None
+
+
+def _project_sense_identity(sense: dict[str, Any], dictionary: dict[str, Any]) -> dict[str, Any]:
+    """Project one sense's durable `ws_` identity (or unresolved reason) with article, partition, locator and hash."""
+    lasting = sense["lasting"]
+    article, partition = _sense_article_and_partition(sense, dictionary)
+    return {
+        "sense_id": lasting["sense_id"],
+        "reason": lasting["reason"],
+        "parent_sense_id": lasting.get("parent_sense_id"),
+        "article": article,
+        "partition": partition,
+        "locator": str(lasting["locator"]),
+        "definition_sha256": str(lasting["definition_sha256"]),
+    }
+
+
 def _valid_meaning_and_examples(record: dict[str, Any]) -> None:
+    dictionary = record["identity"]["dictionary"]
     views_a1 = (record.get("views") or {}).get("a1") or {}
     sense_id = views_a1.get("sense_id")
     require(_nonempty_str(sense_id), "meaning_sense_missing")
@@ -249,6 +342,17 @@ def _valid_meaning_and_examples(record: dict[str, Any]) -> None:
     require(chosen_sense is not None and _nonempty_str(chosen_sense.get("definition")), "meaning_sense_missing")
     assert chosen_sense is not None
     require(_nonempty_str(chosen_sense.get("definition_locator")), "meaning_locator_missing")
+    seen_ws: set[str] = set()
+    chosen_ws = _validate_sense_identity(chosen_sense, dictionary, seen_ws)
+    for other in senses:
+        if (
+            isinstance(other, dict)
+            and other.get("sense_id") != sense_id
+            and other.get("definition")
+            and not other.get("candidate_only")
+        ):
+            require(_nonempty_str(other.get("sense_id")), "meaning_sense_missing")
+            _validate_sense_identity(other, dictionary, seen_ws)
     _valid_cross_reference(chosen_sense, (record.get("grammar") or {}).get("pos"))
 
     decision = views_a1.get("decision") or {}
@@ -270,6 +374,18 @@ def _valid_meaning_and_examples(record: dict[str, Any]) -> None:
     ]
     require(bool(admitted_examples), "example_source_missing")
     for ex in admitted_examples:
+        if "canonical_sense_id" in ex:
+            require(ex["canonical_sense_id"] == chosen_ws, "example_sense_identity_mismatch")
+        if "lasting" in ex and ex["lasting"] is not None:
+            require(
+                isinstance(ex["lasting"], dict) and ex["lasting"].get("sense_id") == chosen_ws,
+                "example_sense_identity_mismatch",
+            )
+        if "sense_identity" in ex and ex["sense_identity"] is not None:
+            require(
+                isinstance(ex["sense_identity"], dict) and ex["sense_identity"].get("sense_id") == chosen_ws,
+                "example_sense_identity_mismatch",
+            )
         require(_nonempty_str(ex.get("text")), "example_source_missing")
         require(_nonempty_str(ex.get("attribution")), "example_source_missing")
         require(_nonempty_str(ex.get("value_sha256")), "example_source_missing")
@@ -527,17 +643,22 @@ def _project_meaning(record: dict[str, Any]) -> dict[str, Any]:
     sense_id = record["views"]["a1"]["sense_id"]
     senses = record["senses"]
     chosen = next(s for s in senses if s["sense_id"] == sense_id)
-    other_senses = [
-        {
-            "sense_id": s["sense_id"],
-            "number": s.get("number"),
-            "qualifier": s.get("qualifier") or "",
-            "definition": s["definition"],
-            "definition_locator": s.get("definition_locator") or "",
-        }
-        for s in senses
-        if s["sense_id"] != sense_id and s.get("definition") and not s.get("candidate_only")
-    ]
+    chosen_identity = _project_sense_identity(chosen, dictionary)
+    other_senses = []
+    for s in senses:
+        if s["sense_id"] != sense_id and s.get("definition") and not s.get("candidate_only"):
+            other_identity = _project_sense_identity(s, dictionary)
+            other_senses.append(
+                {
+                    "sense_id": s["sense_id"],
+                    "canonical_sense_id": other_identity["sense_id"],
+                    "sense_identity": other_identity,
+                    "number": s.get("number"),
+                    "qualifier": s.get("qualifier") or "",
+                    "definition": s["definition"],
+                    "definition_locator": s.get("definition_locator") or "",
+                }
+            )
 
     admitted = [ex for ex in record["examples"] if ex.get("state") == "admitted" and ex.get("sense_id") == sense_id]
     projected_examples = [
@@ -550,6 +671,8 @@ def _project_meaning(record: dict[str, Any]) -> dict[str, Any]:
             ),
             **({"tatoeba": {k: ex["tatoeba"][k] for k in ("contributor", "license")}} if ex.get("tatoeba") else {}),
             "sense_id": ex["sense_id"],
+            "canonical_sense_id": chosen_identity["sense_id"],
+            "sense_identity": {**chosen_identity, "article": dict(chosen_identity["article"])},
             "source_label": _human_example_source(ex),
             "attribution": ex["attribution"],
             "passage": {
@@ -574,6 +697,8 @@ def _project_meaning(record: dict[str, Any]) -> dict[str, Any]:
     return {
         "meaning": {
             "sense_id": chosen["sense_id"],
+            "canonical_sense_id": chosen_identity["sense_id"],
+            "sense_identity": chosen_identity,
             "number": chosen.get("number"),
             "qualifier": chosen.get("qualifier") or "",
             "government": sense_government_text(chosen),

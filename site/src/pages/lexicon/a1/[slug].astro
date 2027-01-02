@@ -170,7 +170,13 @@ function formatCell(cell: A1V9TableCell): string {
           <strong>Керування:</strong> {card.meaning.government}
         </p>
       )}
-      <p class="a1-word-card__definition" data-meaning-definition>
+      <p
+        class="a1-word-card__definition"
+        data-meaning-definition
+        data-sense-id={card.meaning.sense_id}
+        data-canonical-sense-id={card.meaning.canonical_sense_id ?? undefined}
+        data-sense-identity-reason={card.meaning.sense_identity.reason ?? undefined}
+      >
         {card.meaning.qualifier && <span class="a1-word-card__qualifier">{card.meaning.qualifier} </span>}
         {card.meaning.definition}
       </p>
@@ -200,7 +206,11 @@ function formatCell(cell: A1V9TableCell): string {
           <summary>Інші значення у словнику ({card.meaning.other_senses.length})</summary>
           <ul class="a1-word-card__other-senses">
             {card.meaning.other_senses.map((sense) => (
-              <li data-sense-id={sense.sense_id}>
+              <li
+                data-sense-id={sense.sense_id}
+                data-canonical-sense-id={sense.canonical_sense_id ?? undefined}
+                data-sense-identity-reason={sense.sense_identity.reason ?? undefined}
+              >
                 {sense.number !== null && sense.number !== '' && (
                   <strong class="a1-word-card__sense-num">{sense.number}. </strong>
                 )}
@@ -218,7 +228,12 @@ function formatCell(cell: A1V9TableCell): string {
     <section class="a1-word-card__section" aria-labelledby={headingId('examples')} data-examples-section>
       <SectionHeading id={headingId('examples')}>Приклад уживання</SectionHeading>
       {card.examples.map((example) => (
-        <figure class="a1-word-card__example" data-example-sense={example.sense_id}>
+        <figure
+          class="a1-word-card__example"
+          data-example-sense={example.sense_id}
+          data-canonical-sense-id={example.canonical_sense_id ?? undefined}
+          data-sense-identity-reason={example.sense_identity.reason ?? undefined}
+        >
           {example.above_level ? (
             <>
               <blockquote>

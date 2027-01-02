@@ -15,6 +15,7 @@
  * - A definition names several meanings of another word and the page shows one of them, or several without numbers.
  * - An idiom without its meaning or source is shown, a coarse one stands among the first ten, or their number is wrong.
  * - Of two cards with one spelling, one hides the other, has no lasting address, or stops the build (#15283).
+ * - Exported senses or examples omit or forge durable `ws_` sense identities or hide unresolved reasons (#15282).
  */
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
@@ -118,6 +119,41 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     expect(html).toContain('УМІФ');
     expect(html).toContain('2.1.');
     expect(html).toContain('3.');
+
+    const dom = new (new Window().DOMParser)().parseFromString(html, 'text/html');
+    const primaryDef = dom.querySelector('[data-meaning-definition]')!;
+    expect(primaryDef.getAttribute('data-sense-id')).toBe('s2');
+    expect(primaryDef.getAttribute('data-canonical-sense-id')).toBe('ws_5v0mwxs1yer7');
+    expect(primaryDef.getAttribute('data-sense-identity-reason')).toBeNull();
+    const otherS1 = dom.querySelector('li[data-sense-id="s1"]')!;
+    expect(otherS1.getAttribute('data-canonical-sense-id')).toBe('ws_17wpc2ke7e00');
+    const exampleEl = dom.querySelector('[data-example-sense="s2"]')!;
+    expect(exampleEl.getAttribute('data-canonical-sense-id')).toBe('ws_5v0mwxs1yer7');
+  });
+
+  test('exposes explicit unresolved reason without a fake ws_ attribute when a sense is unresolved (#15282)', async () => {
+    const dom = await renderCard((card) => {
+      card.meaning!.canonical_sense_id = null;
+      card.meaning!.sense_identity.sense_id = null;
+      card.meaning!.sense_identity.reason = 'not_allocated';
+      card.examples![0]!.canonical_sense_id = null;
+      card.examples![0]!.sense_identity = structuredClone(card.meaning!.sense_identity);
+      const secondary = card.meaning!.other_senses[0]!;
+      secondary.canonical_sense_id = null;
+      secondary.sense_identity.sense_id = null;
+      secondary.sense_identity.parent_sense_id = null;
+      secondary.sense_identity.reason = 'another_homonym';
+    });
+    const primaryDef = dom.querySelector('[data-meaning-definition]')!;
+    expect(primaryDef.getAttribute('data-sense-id')).toBe('s2');
+    expect(primaryDef.getAttribute('data-canonical-sense-id')).toBeNull();
+    expect(primaryDef.getAttribute('data-sense-identity-reason')).toBe('not_allocated');
+    const exampleEl = dom.querySelector('[data-example-sense="s2"]')!;
+    expect(exampleEl.getAttribute('data-canonical-sense-id')).toBeNull();
+    expect(exampleEl.getAttribute('data-sense-identity-reason')).toBe('not_allocated');
+    const secondaryEl = dom.querySelector('li[data-sense-id="s1"]')!;
+    expect(secondaryEl.getAttribute('data-canonical-sense-id')).toBeNull();
+    expect(secondaryEl.getAttribute('data-sense-identity-reason')).toBe('another_homonym');
   });
 
   test('shows every meaning that a definition names, in order, with its number', async () => {
@@ -258,6 +294,43 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
         card.meaning!.definition_locator = '';
       },
       'meaning_locator_missing',
+    ],
+    [
+      'missing primary sense identity metadata',
+      (card: A1V9SiteCard) => {
+        delete (card.meaning as { sense_identity?: unknown }).sense_identity;
+      },
+      'sense_identity_missing',
+    ],
+    [
+      'local sense id forged as canonical ws_ id',
+      (card: A1V9SiteCard) => {
+        card.meaning!.canonical_sense_id = 's2';
+        card.meaning!.sense_identity.sense_id = 's2';
+      },
+      'sense_identity_invalid',
+    ],
+    [
+      'mismatched canonical_sense_id vs sense_identity.sense_id',
+      (card: A1V9SiteCard) => {
+        card.meaning!.canonical_sense_id = 'ws_17wpc2ke7e00';
+      },
+      'sense_identity_mismatch',
+    ],
+    [
+      'duplicate ws_ id across primary and secondary senses',
+      (card: A1V9SiteCard) => {
+        card.meaning!.other_senses[0]!.canonical_sense_id = card.meaning!.canonical_sense_id;
+        card.meaning!.other_senses[0]!.sense_identity.sense_id = card.meaning!.canonical_sense_id;
+      },
+      'sense_identity_duplicate',
+    ],
+    [
+      'example canonical_sense_id disagrees with primary meaning',
+      (card: A1V9SiteCard) => {
+        card.examples![0]!.canonical_sense_id = 'ws_17wpc2ke7e00';
+      },
+      'example_sense_identity_mismatch',
     ],
     [
       'missing example list',

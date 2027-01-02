@@ -6,6 +6,7 @@
       "examples": [
         {
           "attribution": "Заболотний · 9-klas-ukrlit-zabolotnyi-2026 · Сторінка 260",
+          "canonical_sense_id": "ws_5v0mwxs1yer7",
           "passage": {
             "chunk_id": "9-klas-ukrlit-zabolotnyi-2026_s0268",
             "chunk_sha256": "eddd5869184c92ee4f9bfb49151b9ad4cedeaca6bb414776676ba60d7254e48f",
@@ -23,6 +24,19 @@
             "verdict": "APPROVE"
           },
           "sense_id": "s2",
+          "sense_identity": {
+            "article": {
+              "id": 5703,
+              "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+              "table": "sum20_mirror_articles"
+            },
+            "definition_sha256": "86708343c961b91adc99a0061fabfc5bd8c14ff697b6466449c4112d90837814",
+            "locator": "sum20_mirror_articles:5703 [458:488]",
+            "parent_sense_id": null,
+            "partition": "article",
+            "reason": null,
+            "sense_id": "ws_5v0mwxs1yer7"
+          },
           "source_label": "Українська література, 9 клас (Заболотний)",
           "text": "Я його у вікно бачила.",
           "value_sha256": "99e5007cf3627346af13b4b62149a9de6dd88023fd89b5539be119dc5e0ae50d"
@@ -943,6 +957,7 @@
       "headword": "бачити",
       "lesson": 25,
       "meaning": {
+        "canonical_sense_id": "ws_5v0mwxs1yer7",
         "definition": "Сприймати очима, спостерігати.",
         "definition_locator": "sum20_mirror_articles:5703 [458:488]",
         "definition_sha256": "86708343c961b91adc99a0061fabfc5bd8c14ff697b6466449c4112d90837814",
@@ -950,64 +965,189 @@
         "number": 2,
         "other_senses": [
           {
+            "canonical_sense_id": "ws_17wpc2ke7e00",
             "definition": "Сприймати зором.",
             "definition_locator": "sum20_mirror_articles:5703 [35:51]",
             "number": 1,
             "qualifier": "",
-            "sense_id": "s1"
+            "sense_id": "s1",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "f5a3e5e54de024163173e1f543737451d9c68e9960b33a305fde83033e864ebc",
+              "locator": "sum20_mirror_articles:5703 [35:51]",
+              "parent_sense_id": null,
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_17wpc2ke7e00"
+            }
           },
           {
+            "canonical_sense_id": "ws_ysyr54rg3bsj",
             "definition": "Зустрічати кого-небудь; мати особисту зустріч із кимсь.",
             "definition_locator": "sum20_mirror_articles:5703 [727:782]",
             "number": "2.1",
             "qualifier": "",
-            "sense_id": "s2.1"
+            "sense_id": "s2.1",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "7cadc55405bc6a9a4032e99c28494080bb54c05f1abc5c21158618ede813cb9e",
+              "locator": "sum20_mirror_articles:5703 [727:782]",
+              "parent_sense_id": "ws_5v0mwxs1yer7",
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_ysyr54rg3bsj"
+            }
           },
           {
+            "canonical_sense_id": "ws_3axq50vn5cab",
             "definition": "Уявляти собі що-небудь.",
             "definition_locator": "sum20_mirror_articles:5703 [1034:1057]",
             "number": "2.2",
             "qualifier": "",
-            "sense_id": "s2.2"
+            "sense_id": "s2.2",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "770e51567bde26787ffd2785571bb2c15583bd83ab59a3d93a056f60023da892",
+              "locator": "sum20_mirror_articles:5703 [1034:1057]",
+              "parent_sense_id": "ws_5v0mwxs1yer7",
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_3axq50vn5cab"
+            }
           },
           {
+            "canonical_sense_id": "ws_20ndthj4k39m",
             "definition": "Зазнати, пережити що-небудь.",
             "definition_locator": "sum20_mirror_articles:5703 [1157:1185]",
             "number": "2.3",
             "qualifier": "",
-            "sense_id": "s2.3"
+            "sense_id": "s2.3",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "33d22946503160630500fc8ffa84d75bf1504b19a107bb8168b82f4a834ef7e1",
+              "locator": "sum20_mirror_articles:5703 [1157:1185]",
+              "parent_sense_id": "ws_5v0mwxs1yer7",
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_20ndthj4k39m"
+            }
           },
           {
+            "canonical_sense_id": "ws_egfdyh1dshra",
             "definition": "Добре розуміти, усвідомлювати.",
             "definition_locator": "sum20_mirror_articles:5703 [1277:1307]",
             "number": 3,
             "qualifier": "",
-            "sense_id": "s3"
+            "sense_id": "s3",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "1fb917284b119b6e08b575ff403dc11db9832d2e0955dae94b88daa5275a7384",
+              "locator": "sum20_mirror_articles:5703 [1277:1307]",
+              "parent_sense_id": null,
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_egfdyh1dshra"
+            }
           },
           {
+            "canonical_sense_id": "ws_mt8268yades3",
             "definition": "Мати, вбачати.",
             "definition_locator": "sum20_mirror_articles:5703 [1551:1565]",
             "number": "3.1",
             "qualifier": "в кому, в чому кого, що.",
-            "sense_id": "s3.1"
+            "sense_id": "s3.1",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "f6ff9700cf6edef86bf6489a3d2ba44daf3d4765a4030beccbddde48ba7d9c9e",
+              "locator": "sum20_mirror_articles:5703 [1551:1565]",
+              "parent_sense_id": "ws_egfdyh1dshra",
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_mt8268yades3"
+            }
           },
           {
+            "canonical_sense_id": "ws_e9ag28krvd6x",
             "definition": "Вважати, визнавати.",
             "definition_locator": "sum20_mirror_articles:5703 [1641:1660]",
             "number": 4,
             "qualifier": "кого, що чим.",
-            "sense_id": "s4"
+            "sense_id": "s4",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "fa20e8ea55149ff310bafa3cf9e733ab20bca6406c77045070a5e76bda7241ed",
+              "locator": "sum20_mirror_articles:5703 [1641:1660]",
+              "parent_sense_id": null,
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_e9ag28krvd6x"
+            }
           },
           {
+            "canonical_sense_id": "ws_3vvxwnks3ps7",
             "definition": "Уживається при потребі звернути чиюсь увагу на що-небудь.",
             "definition_locator": "sum20_mirror_articles:5703 [1790:1847]",
             "number": 5,
             "qualifier": "ба́чиш (ба́чите, ба́чте), у знач. вставн. сл.",
-            "sense_id": "s5"
+            "sense_id": "s5",
+            "sense_identity": {
+              "article": {
+                "id": 5703,
+                "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+                "table": "sum20_mirror_articles"
+              },
+              "definition_sha256": "289c708aaf666f39e93b534f45fa23315859dec35fa5abe70b692fab182471ea",
+              "locator": "sum20_mirror_articles:5703 [1790:1847]",
+              "parent_sense_id": null,
+              "partition": "article",
+              "reason": null,
+              "sense_id": "ws_3vvxwnks3ps7"
+            }
           }
         ],
         "qualifier": "кого, що.",
         "sense_id": "s2",
+        "sense_identity": {
+          "article": {
+            "id": 5703,
+            "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+            "table": "sum20_mirror_articles"
+          },
+          "definition_sha256": "86708343c961b91adc99a0061fabfc5bd8c14ff697b6466449c4112d90837814",
+          "locator": "sum20_mirror_articles:5703 [458:488]",
+          "parent_sense_id": null,
+          "partition": "article",
+          "reason": null,
+          "sense_id": "ws_5v0mwxs1yer7"
+        },
         "source": {
           "id": 5703,
           "label": "СУМ-20 (дзеркало)",
