@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import re
+import sqlite3
 import sys
 import unicodedata
 from contextlib import ExitStack
@@ -68,9 +69,47 @@ def _text_in_source(snippet: str, haystack: str) -> bool:
 
 def _load_built_cards(built_path: Path | None) -> dict[str, Any]:
     if not built_path or not built_path.exists():
-        return {}
+        raise FileNotFoundError(f"built_cards_missing:{built_path}")
     with built_path.open(encoding="utf-8") as fh:
-        return {rec["headword"]: rec for ln in fh if ln.strip() for rec in (json.loads(ln),)}
+        built = {rec["headword"]: rec for ln in fh if ln.strip() for rec in (json.loads(ln),)}
+    if not built:
+        raise ValueError(f"built_cards_empty:{built_path}")
+    return built
+
+
+def _expand_dual_stress(form_stressed: str) -> set[str]:
+    s = unicodedata.normalize("NFC", form_stressed).lower()
+    acutes = [i for i, ch in enumerate(s) if ch == ACUTE]
+    if len(acutes) <= 1:
+        return {s}
+    return {s} | {"".join(ch for i, ch in enumerate(s) if ch != ACUTE or i == k) for k in acutes}
+
+
+def _stress_in_sources(tok: str, sources_con: Any, source_locator: str | None = None) -> bool:
+    norm_tok = unicodedata.normalize("NFC", tok).lower()
+    bare = plain(norm_tok)
+    u_rows = [r[0] for r in sources_con.execute("SELECT form_stressed FROM ulif_forms WHERE form_unstressed=?", (bare,)).fetchall()]
+    if not u_rows and plain(tok) != bare:
+        u_rows = [r[0] for r in sources_con.execute("SELECT form_stressed FROM ulif_forms WHERE form_unstressed=?", (plain(tok),)).fetchall()]
+    if any(norm_tok in _expand_dual_stress(r) for r in u_rows):
+        return True
+    if source_locator:
+        src_txt = _fetch_source_text(source_locator, sources_con, None, None, {}, {})
+        if src_txt and norm_tok in _norm_ws(src_txt).lower():
+            return True
+    if u_rows:
+        return False
+    for sql, params in (
+        ("SELECT article_text FROM sum20_articles WHERE normalized_lookup_key=?", (bare,)),
+        ("SELECT article_text FROM sum20_mirror_articles WHERE normalized_lookup_key=?", (bare,)),
+        ("SELECT text FROM slovnyk_me_entries WHERE normalized_word=? AND dictionary_slug='vts'", (bare,)),
+    ):
+        try:
+            if any(norm_tok in _norm_ws(r[0]).lower() for r in sources_con.execute(sql, params).fetchall() if r[0]):
+                return True
+        except sqlite3.OperationalError:
+            continue
+    return False
 
 
 def collect_all(out_path: Path, built_path: Path = BUILT_CARDS_DEFAULT) -> dict[str, Any]:
@@ -195,11 +234,23 @@ def verify_forms_and_stresses(cards_data: dict[str, Any], sources_con: Any, vesu
                         check(cid, slot, f, exp_pos, lemmas)
                         if f.get("pair"):
                             check(cid, slot, f["pair"], exp_pos, lemmas)
-        for mk in [m for s in card.get("senses", []) for m in s.get("marks", [])] + [i["note"] for i in card.get("extra_idioms", []) if i.get("note")]:
-            for w in (tok for tok in WORD_RE.findall(mk) if ACUTE in tok):
+        text_checks: list[tuple[str, str, str | None]] = [
+            ("usage_mark", mk, None)
+            for mk in [m for s in card.get("senses", []) for m in s.get("marks", [])]
+            + [i["note"] for i in card.get("extra_idioms", []) if i.get("note")]
+        ]
+        for slot_name, fld in (("diminutives", "word"), ("word_family", "word"), ("collocations", "phrase")):
+            for entry in card.get(slot_name, []):
+                text_checks.append((slot_name, entry.get(fld, ""), entry.get("stress_source") or entry.get("source_locator")))
+        for s in card.get("senses", []):
+            for rel in ("synonyms", "antonyms"):
+                for term in s.get(rel, []):
+                    text_checks.append((f"{rel}:{s.get('number', '')}", term, None))
+        for slot_name, text, loc in text_checks:
+            for w in (tok for tok in WORD_RE.findall(text) if ACUTE in tok):
                 compared += 1
-                if not sources_con.execute("SELECT 1 FROM ulif_forms WHERE lower(form_stressed)=? LIMIT 1", (w.lower(),)).fetchone():
-                    different.append({"card": cid, "slot": "usage_mark", "form": w, "reason": f"mark_stress_unattested:{w}"})
+                if not _stress_in_sources(w, sources_con, loc):
+                    different.append({"card": cid, "slot": slot_name, "form": w, "reason": f"stress_unattested:{w}"})
     return {"compared": compared, "different": len(different), "errors": different}
 
 
@@ -265,8 +316,10 @@ def verify_texts(cards_data: dict[str, Any], sources_con: Any, movaua: Any, movn
     q_in, q_on = 0, 0
     built = _load_built_cards(built_path)
     for bs_c in cards_data["cards"]:
-        bc = built.get(bs_c["headword_forms"][0]["plain"])
+        hw = bs_c["headword_forms"][0]["plain"]
+        bc = built.get(hw)
         if not bc:
+            missing.append({"card": bs_c["id"], "kind": "missing_built_card", "locator": str(built_path), "text": hw})
             continue
         by_sid = {s["sense_id"]: s for s in bs_c.get("senses", [])}
         for bs in bc.get("senses", []):
@@ -332,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     pc.add_argument("--out", type=Path, required=True)
     pc.add_argument("--built", type=Path, default=BUILT_CARDS_DEFAULT)
     pv = sub.add_parser("verify")
-    for flag, default in (("--cards", DEFAULT_CARDS), ("--labels", DEFAULT_LABELS), ("--open", DEFAULT_OPEN), ("--html", None)):
+    for flag, default in (("--cards", DEFAULT_CARDS), ("--labels", DEFAULT_LABELS), ("--open", DEFAULT_OPEN), ("--html", None), ("--built", BUILT_CARDS_DEFAULT)):
         pv.add_argument(flag, type=Path, default=default)
     pv.add_argument("--skip-stores", action="store_true")
     args = ap.parse_args(argv)
@@ -346,7 +399,7 @@ def main(argv: list[str] | None = None) -> int:
         movaua, movne = _ro_connect(PRIMARY_DATA / "movaua.db"), _ro_connect(PRIMARY_DATA / "movne_pytannya.db")
         with ExitStack() as stack:
             r = SourceReaders(PRIMARY_DATA.parent if PRIMARY_DATA.exists() else ROOT, stack)
-            report["ac01"], report["ac02"] = verify_forms_and_stresses(cards_data, r.sources, r.vesum), verify_texts(cards_data, r.sources, movaua, movne, idioms_db, r.tatoeba)
+            report["ac01"], report["ac02"] = verify_forms_and_stresses(cards_data, r.sources, r.vesum), verify_texts(cards_data, r.sources, movaua, movne, idioms_db, r.tatoeba, built_path=args.built)
         for c in (movaua, movne):
             c.close() if c else None
     print(json.dumps(report, ensure_ascii=False, indent=2))

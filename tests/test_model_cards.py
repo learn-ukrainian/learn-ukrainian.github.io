@@ -27,11 +27,17 @@ def _make_mini_stores(tmp_path: Path) -> tuple[sqlite3.Connection, sqlite3.Conne
             (10, 100, "писати", "писа́ти"),
             (11, 100, "пишу", "пишу́"),
             (12, 101, "хвалити", "хвали́ти"),
+            (13, 102, "величенький", "величе́нький"),
+            (14, 103, "величезний", "величе́зний"),
+            (15, 104, "роки", "ро́ки́"),
+            (16, 105, "один", "оди́н"),
+            (17, 105, "одного", "одного́"),
         ],
     )
     src.execute("INSERT INTO sum20_mirror_articles VALUES (85858, 'ПИСА́ТИ. 1. Зображувати графічні знаки. Писати текст.')")
     src.execute("INSERT INTO sum20_mirror_articles VALUES (81714, 'ПЕРЕД (ПЕ́РЕДІ, ПЕ́РЕДО), прийм.')")
     src.execute("INSERT INTO pravopys_paragraphs VALUES ('44', 'Частки пишемо окремо.')")
+    src.execute("INSERT INTO pravopys_paragraphs VALUES ('105', 'У займенниках оди́н до о́дного наголос на першому складі.')")
     src.execute("INSERT INTO textbooks VALUES (1, 'Ти пишеш слова ручкою.')")
 
     ves = sqlite3.connect(":memory:")
@@ -195,3 +201,68 @@ def test_render_page_only_unknown_id_fails_closed() -> None:
     data = json.loads(mc.DEFAULT_CARDS.read_text(encoding="utf-8"))
     with pytest.raises(ValueError, match="card_not_found:missing"):
         render_page(data, only_id="missing")
+
+
+def test_ac01_rejects_wrong_stress_in_diminutives_word_family_synonyms_antonyms_and_collocations(tmp_path: Path) -> None:
+    """Defect class: wrong stress in diminutives, word_family, synonyms, antonyms, or collocations slips past ULIF check."""
+    src, ves = _make_mini_stores(tmp_path)
+    base: dict[str, Any] = {
+        "cards": [{
+            "id": "pysaty",
+            "pos": "дієслово",
+            "headword_forms": [{"plain": "писати", "stressed": "писа́ти", "origin": "vesum", "vesum_form_id": 100, "ulif_form_ids": [10]}],
+            "senses": [{"number": "1", "marks": [], "synonyms": ["ро́ки"], "antonyms": ["величе́нький"]}],
+            "diminutives": [{"word": "величе́нький"}],
+            "word_family": [{"word": "величе́зний, величе́нький"}],
+            "collocations": [{"phrase": "оди́н до о́дного", "source_locator": "pravopys_paragraphs:105"}],
+        }],
+    }
+    assert mc.verify_forms_and_stresses(base, src, ves)["different"] == 0
+
+    for label, mutate in (
+        ("diminutives", lambda c: c["diminutives"][0].update({"word": "вели́ченький"})),
+        ("word_family", lambda c: c["word_family"][0].update({"word": "величе́зний, вели́ченький"})),
+        ("synonyms", lambda c: c["senses"][0].update({"synonyms": ["вели́ченький"]})),
+        ("antonyms", lambda c: c["senses"][0].update({"antonyms": ["вели́ченький"]})),
+        ("collocations", lambda c: c["collocations"][0].update({"phrase": "вели́ченький дім", "source_locator": "pravopys_paragraphs:44"})),
+    ):
+        broken = copy.deepcopy(base)
+        mutate(broken["cards"][0])
+        res = mc.verify_forms_and_stresses(broken, src, ves)
+        assert res["different"] == 1, f"{label} did not reject вели́ченький: {res}"
+
+    # Contextual override without supporting source_locator must also fail
+    bad_override = copy.deepcopy(base)
+    bad_override["cards"][0]["collocations"] = [{"phrase": "оди́н до о́дного", "source_locator": "pravopys_paragraphs:44"}]
+    assert mc.verify_forms_and_stresses(bad_override, src, ves)["different"] == 1
+
+
+def test_ac02_fails_closed_when_built_cards_input_is_missing_or_incomplete(tmp_path: Path) -> None:
+    """Defect class: missing, empty, or incomplete built-cards input silently skips qualifier verification."""
+    src, _ = _make_mini_stores(tmp_path)
+    cards: dict[str, Any] = {
+        "cards": [{
+            "id": "pysaty",
+            "headword_forms": [{"plain": "писати"}],
+            "senses": [{
+                "number": "1", "sense_id": "s1", "marks": [],
+                "definition": "Зображувати графічні знаки.", "source_locator": "sum20_mirror_articles:85858",
+                "examples": [],
+            }],
+        }],
+    }
+    with pytest.raises(FileNotFoundError, match="built_cards_missing"):
+        mc.verify_texts(cards, src, None, None, {}, {}, built_path=tmp_path / "missing.jsonl")
+    with pytest.raises(FileNotFoundError, match="built_cards_missing"):
+        mc.verify_texts(cards, src, None, None, {}, {}, built_path=None)
+
+    empty_built = tmp_path / "empty.jsonl"
+    empty_built.write_text("", encoding="utf-8")
+    with pytest.raises(ValueError, match="built_cards_empty"):
+        mc.verify_texts(cards, src, None, None, {}, {}, built_path=empty_built)
+
+    other_built = tmp_path / "other.jsonl"
+    other_built.write_text(json.dumps({"headword": "день", "senses": []}, ensure_ascii=False) + "\n", encoding="utf-8")
+    res = mc.verify_texts(cards, src, None, None, {}, {}, built_path=other_built)
+    assert res["different"] == 1
+    assert res["errors"][0]["kind"] == "missing_built_card"
