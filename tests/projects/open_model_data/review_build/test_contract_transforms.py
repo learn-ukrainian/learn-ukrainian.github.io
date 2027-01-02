@@ -14,6 +14,7 @@ from scripts.projects.open_model_data.review_build.contract import (
     digest,
     record_id,
 )
+from scripts.projects.open_model_data.review_build.errors import BuildError
 from scripts.projects.open_model_data.review_build.transforms import transform
 
 
@@ -83,6 +84,75 @@ def test_line_excision_only_removes_declared_whole_lines(seed):
     result = transform("line_excision@1", "".join(lines), {"patterns": [r"SYNTHETIC HEAD \d+"]})
     assert result.text == "".join(line for line in lines if not line.startswith("SYNTHETIC HEAD"))
     assert result.dropped_lines == tuple((i, i) for i, line in enumerate(lines, 1) if line.startswith("SYNTHETIC HEAD"))
+
+
+EDGE_PATTERNS = [r"SYNTHETIC HEAD", r"\d+"]
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_edge_excision_keeps_body_lines_that_match_a_running_head(newline):
+    """Defect: a genuine body line identical to a running head or page number is lost."""
+    page = ["SYNTHETIC HEAD", "body a", "SYNTHETIC HEAD", "1991", "body b", "42"]
+    text = newline.join(page)
+    result = transform("line_excision@2", text, {"patterns": EDGE_PATTERNS, "top_lines": 1, "bottom_lines": 1})
+    assert result.text == newline.join(page[1:5]) + newline
+    assert result.dropped_lines == ((1, 1), (6, 6))
+    # The unbounded version excises the matching body lines too.
+    unbounded = transform("line_excision@1", text, {"patterns": EDGE_PATTERNS})
+    assert unbounded.dropped_lines == ((1, 1), (3, 3), (4, 4), (6, 6))
+
+
+@pytest.mark.parametrize(
+    ("edges", "dropped"),
+    [
+        ({"top_lines": 2}, (1, 2)),
+        ({"bottom_lines": 2}, (5, 6)),
+        ({"top_lines": 1, "bottom_lines": 1}, (1, 6)),
+        ({"top_lines": 3, "bottom_lines": 3}, (1, 2, 3, 4, 5, 6)),
+        # Overlapping or oversized edges cover a short page once, without repeats.
+        ({"top_lines": 5, "bottom_lines": 4}, (1, 2, 3, 4, 5, 6)),
+        ({"bottom_lines": 50}, (1, 2, 3, 4, 5, 6)),
+    ],
+)
+def test_edge_excision_boundaries_are_exact(edges, dropped):
+    """Defect: an edge is off by one, at the wrong end, or counted twice on a short page."""
+    lines = [f"{i}\n" for i in range(1, 7)]
+    result = transform("line_excision@2", "".join(lines), {"patterns": [r"\d+"], **edges})
+    assert result.dropped_lines == tuple((i, i) for i in dropped)
+    assert result.text == "".join(line for i, line in enumerate(lines, 1) if i not in dropped)
+
+
+def test_edge_excision_keeps_edge_lines_that_match_no_pattern():
+    """Defect: edge lines are dropped by position alone or by a partial match."""
+    text = "SYNTHETIC HEAD and body\r\nbody\npage 42"
+    result = transform("line_excision@2", text, {"patterns": EDGE_PATTERNS, "top_lines": 2, "bottom_lines": 2})
+    assert (result.text, result.dropped_lines) == (text, ())
+
+
+@pytest.mark.parametrize(
+    "policy",
+    [
+        {"patterns": EDGE_PATTERNS},
+        {"patterns": EDGE_PATTERNS, "top_lines": 0, "bottom_lines": 0},
+        {"patterns": EDGE_PATTERNS, "top_lines": True},
+        {"patterns": EDGE_PATTERNS, "top_lines": 1, "bottom_lines": False},
+        {"patterns": EDGE_PATTERNS, "top_lines": -1, "bottom_lines": 2},
+        {"patterns": EDGE_PATTERNS, "top_lines": 2, "bottom_lines": -1},
+        {"patterns": EDGE_PATTERNS, "top_lines": 1.0},
+        {"patterns": EDGE_PATTERNS, "top_lines": "1"},
+        {"patterns": EDGE_PATTERNS, "top_lines": 1, "bottom_lines": None},
+        {"patterns": EDGE_PATTERNS, "top_lines": 1, "botom_lines": 1},
+        {"patterns": [], "top_lines": 1},
+        {"patterns": r"\d+", "top_lines": 1},
+        {"patterns": [1], "top_lines": 1},
+        {"top_lines": 1},
+    ],
+)
+def test_edge_excision_refuses_an_invalid_policy(policy):
+    """Defect: a malformed or misspelled edge policy silently changes what is excised."""
+    with pytest.raises(BuildError) as refused:
+        transform("line_excision@2", "SYNTHETIC HEAD\nbody\n42", policy)
+    assert refused.value.code == "transform_policy"
 
 
 @pytest.mark.parametrize("seed", range(12))
